@@ -227,6 +227,8 @@ theorem r1233c64_weighted [CharZero K] (I : Interp K) :
   grind
 #print axioms r1233c64_weighted
 theorem r1233c64_real : r1233c64.Holds .real := single (r1233c64_weighted _)
+
+theorem r1233c64_complex : r1233c64.Holds .complex := single (r1233c64_weighted _)
 #print axioms r1233c64_real
 
 theorem r1234c115_weighted [CharZero K] (I : Interp K) :
@@ -269,6 +271,8 @@ theorem r1234c115_weighted [CharZero K] (I : Interp K) :
   grind
 #print axioms r1234c115_weighted
 theorem r1234c115_real : r1234c115.Holds .real := single (r1234c115_weighted _)
+
+theorem r1234c115_complex : r1234c115.Holds .complex := single (r1234c115_weighted _)
 #print axioms r1234c115_real
 
 theorem r1136c39_weighted [CharZero K] (I : Interp K) :
@@ -309,6 +313,8 @@ theorem r1136c39_weighted [CharZero K] (I : Interp K) :
   grind
 #print axioms r1136c39_weighted
 theorem r1136c39_real : r1136c39.Holds .real := single (r1136c39_weighted _)
+
+theorem r1136c39_complex : r1136c39.Holds .complex := single (r1136c39_weighted _)
 #print axioms r1136c39_real
 
 theorem r1213c2_weighted  :

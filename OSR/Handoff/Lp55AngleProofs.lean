@@ -94,6 +94,8 @@ theorem atanhLinFixed_step (I : Interp K) : WeightedStep I atanhLinFixed.conditi
     ring
 theorem atanhLinFixed_real : atanhLinFixed.Holds .real := scaled (by decide) (atanhLinFixed_step .real)
 
+theorem atanhLinFixed_complex : atanhLinFixed.Holds .complex := scaled (by decide) (atanhLinFixed_step .complex)
+
 theorem atanhSq_step (I : Interp K) : WeightedStep I atanhSq.conditions atanhSq.body atanhSq.integrals[0].2 coeff := by
   intro env gs x u src
   have two : I.toInt? (2:K)=some 2 := by simpa using I.toInt?_cast 2
@@ -121,4 +123,6 @@ theorem atanhSq_step (I : Interp K) : WeightedStep I atanhSq.conditions atanhSq.
   · rw [law.2]
     ring
 theorem atanhSq_real : atanhSq.Holds .real := scaled (by decide) (atanhSq_step .real)
+
+theorem atanhSq_complex : atanhSq.Holds .complex := scaled (by decide) (atanhSq_step .complex)
 end OSR.Lp55Angle

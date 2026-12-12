@@ -50,7 +50,11 @@ theorem powerRule (op : Op1) (U : Expr) :
 theorem cotExp_real : cotExp.Holds .real := expRule _ .arctan _
 theorem cotPower_real : cotPower.Holds .real := powerRule _ .arctan _
 theorem cothExp_real : cothExp.Holds .real := expRule _ .arctanh _
+
+theorem cothExp_complex : cothExp.Holds .complex := expRule _ .arctanh _
 theorem cothPower_real : cothPower.Holds .real := powerRule _ .arctanh _
+
+theorem cothPower_complex : cothPower.Holds .complex := powerRule _ .arctanh _
 theorem cotExp_complex : cotExp.Holds .complex := expRule _ .arctan _
 theorem cotPower_complex : cotPower.Holds .complex := powerRule _ .arctan _
 

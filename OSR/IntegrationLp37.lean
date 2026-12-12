@@ -147,6 +147,9 @@ import OSR.Handoff.Lp66Cx11
 import OSR.Handoff.Lp66Cx12
 import OSR.Handoff.Lp66Cx13
 import OSR.Handoff.Lp66Cx14
+import OSR.IntegrationRec128
+import OSR.IntegrationRec300
+import OSR.IntegrationRec302
 
 /-! # Integration evidence of lot lp37
 
@@ -3036,7 +3039,43 @@ def evidence4 : List Evidence := [
     findings := ["complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and a residual integrand is undefined there (Lean theorem OSR.Lp66Cx14.rubi716r2_counterexample_complex)."]},
   { id := "integration.rubi_7_1_2_r1",
     counterexamples := [(.complex, ``OSR.Lp66Cx14.rubi712r1_counterexample_complex)],
-    findings := ["complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and a residual integrand is undefined there (Lean theorem OSR.Lp66Cx14.rubi712r1_counterexample_complex)."] }]
+    findings := ["complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and a residual integrand is undefined there (Lean theorem OSR.Lp66Cx14.rubi712r1_counterexample_complex)."] },
+  { id := "integration.rubi_7_3_4_r140",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi734r140_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi734r140_complex)."] },
+  { id := "integration.rubi_7_3_4_r41",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi734r41_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi734r41_complex)."] },
+  { id := "integration.rubi_7_3_4_r138",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi734r138_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi734r138_complex)."] },
+  { id := "integration.rubi_7_3_4_r132",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi734r132_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi734r132_complex)."] },
+  { id := "integration.rubi_7_3_1_r160",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi731r160_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi731r160_complex)."] },
+  { id := "integration.rubi_7_3_1_r61",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi731r61_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi731r61_complex)."] },
+  { id := "integration.rubi_7_3_1_r158",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi731r158_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi731r158_complex)."] },
+  { id := "integration.rubi_7_3_1_r152",
+    proofs := [(.complex, ``OSR.IntegrationRec128.rubi731r152_complex)],
+    findings := ["complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec128.rubi731r152_complex)."] },
+  { id := "integration.rubi_5_1_6_r3_nondegenerate",
+    proofs := [(.complex, ``OSR.IntegrationRec302.rubi516r3Nondeg_complex)],
+    findings := ["complex: proved with the principal arcsine off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec302.rubi516r3Nondeg_complex)."] },
+  { id := "integration.rubi_5_1_6_r4_nondegenerate",
+    proofs := [(.complex, ``OSR.IntegrationRec302.rubi516r4Nondeg_complex)],
+    findings := ["complex: proved with the principal arccosine off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec302.rubi516r4Nondeg_complex)."] },
+  { id := "integration.rubi_5_1_6_r1_nondegenerate",
+    proofs := [(.complex, ``OSR.IntegrationRec300.rubi516r1Nondeg_complex)],
+    findings := ["complex: proved with the principal arcsine off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec300.rubi516r1Nondeg_complex)."] },
+  { id := "integration.rubi_5_1_6_r2_nondegenerate",
+    proofs := [(.complex, ``OSR.IntegrationRec300.rubi516r2Nondeg_complex)],
+    findings := ["complex: proved with the principal arccosine off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.IntegrationRec300.rubi516r2Nondeg_complex)."] }]
 
 /-- The evidence records (split into parts to keep each list literal small). -/
 def evidence : List Evidence := evidence0 ++ evidence1 ++ evidence2 ++ evidence3 ++ evidence4

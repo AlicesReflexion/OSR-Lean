@@ -129,6 +129,8 @@ theorem r141c16Nondeg_weighted (I : Interp K) :
     linear_combination w*(env "a"+env "b"*env "v")^jm*fac
 #print axioms r141c16Nondeg_weighted
 theorem r141c16Nondeg_real : r141c16Nondeg.Holds .real := scaled (C:=coeff3) (by decide) (r141c16Nondeg_weighted _)
+
+theorem r141c16Nondeg_complex : r141c16Nondeg.Holds .complex := scaled (C:=coeff3) (by decide) (r141c16Nondeg_weighted _)
 #print axioms r141c16Nondeg_real
 private def coeff4 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int (2)))) (.pow (.var "d") (.int (-1)))) (.var "m")
 

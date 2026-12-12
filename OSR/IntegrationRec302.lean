@@ -222,6 +222,8 @@ theorem rubi516r3Nondeg_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : 
 
 theorem rubi516r3Nondeg_real : rubi516r3Nondeg.Holds .real := rubi516r3Nondeg_holds Interp.real
 
+theorem rubi516r3Nondeg_complex : rubi516r3Nondeg.Holds .complex := rubi516r3Nondeg_holds Interp.complex
+
 /-- RUBI rubi516r4Nondeg: `x ↦ c + d x`, up to identities on 1 subterm. -/
 theorem rubi516r4Nondeg_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) :
     AntiderivSubstHolds I "x" rubi516r4Nondeg.conditions rubi516r4Nondeg.body rubi516r4Nondeg.result rubi516r4Nondeg.integrals
@@ -248,6 +250,8 @@ theorem rubi516r4Nondeg_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : 
         simp [Defined, eval, hm1, hd])
 
 theorem rubi516r4Nondeg_real : rubi516r4Nondeg.Holds .real := rubi516r4Nondeg_holds Interp.real
+
+theorem rubi516r4Nondeg_complex : rubi516r4Nondeg.Holds .complex := rubi516r4Nondeg_holds Interp.complex
 
 /-- RUBI rubi535r5Nondeg: `x ↦ c + d x`, up to identities on 1 subterm. -/
 theorem rubi535r5Nondeg_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) :

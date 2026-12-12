@@ -280,7 +280,9 @@ private def strengthenedIds : List String := [
   -- proved over ℂ with the square root as a variable (lp49)
   "integration.rubi_1_2_1_7_r29_nondegenerate", "integration.rubi_1_2_1_7_r30_nondegenerate", "integration.rubi_1_2_1_7_r31_nondegenerate", "integration.rubi_1_2_1_7_r32_nondegenerate", "integration.rubi_1_2_1_4_r74_nondegenerate", "integration.rubi_1_2_1_4_r90_nondegenerate", "integration.rubi_1_2_1_4_r91_nondegenerate", "integration.rubi_1_2_1_7_r27_nondegenerate", "integration.rubi_1_2_1_7_r28_nondegenerate", "integration.rubi_4_1_4_2_r31_nondegenerate",
   -- proved over ℂ with order conditions between real values (lp60)
-  "integration.rubi_4_5_10_r5_nondegenerate", "integration.rubi_4_7_6_r19_nondegenerate", "integration.rubi_4_7_6_r21_nondegenerate", "integration.rubi_4_7_6_r9_nondegenerate", "integration.rubi_1_2_1_4_r70_nondegenerate", "integration.rubi_4_7_6_r18_nondegenerate", "integration.rubi_4_7_6_r20_nondegenerate", "integration.rubi_4_7_6_r8_nondegenerate", "integration.rubi_1_1_1_7_r14_nondegenerate", "integration.rubi_4_1_5_r29_nondegenerate", "integration.rubi_4_1_5_r30_nondegenerate", "integration.rubi_6_7_6_r18_nondegenerate", "integration.rubi_6_7_6_r20_nondegenerate"]
+  "integration.rubi_4_5_10_r5_nondegenerate", "integration.rubi_4_7_6_r19_nondegenerate", "integration.rubi_4_7_6_r21_nondegenerate", "integration.rubi_4_7_6_r9_nondegenerate", "integration.rubi_1_2_1_4_r70_nondegenerate", "integration.rubi_4_7_6_r18_nondegenerate", "integration.rubi_4_7_6_r20_nondegenerate", "integration.rubi_4_7_6_r8_nondegenerate", "integration.rubi_1_1_1_7_r14_nondegenerate", "integration.rubi_4_1_5_r29_nondegenerate", "integration.rubi_4_1_5_r30_nondegenerate", "integration.rubi_6_7_6_r18_nondegenerate", "integration.rubi_6_7_6_r20_nondegenerate",
+  -- proved over ℂ by instantiating generic real proofs (lp61)
+  "integration.rubi_5_1_6_r3_nondegenerate", "integration.rubi_5_1_6_r4_nondegenerate", "integration.rubi_5_1_6_r1_nondegenerate", "integration.rubi_5_1_6_r2_nondegenerate"]
 
 #guard strengthenedIds.all fun id =>
   match Integration.catalogVerified.find? (·.rule.id == id) with
@@ -307,8 +309,6 @@ private def strengthenedRealIds : List String := [
   "integration.rubi_5_3_4_r144_nondegenerate",
   "integration.rubi_5_3_7_r17_nondegenerate", "integration.rubi_5_3_7_r18_nondegenerate", "integration.rubi_5_3_7_r21_nondegenerate",
   "integration.rubi_5_3_4_r23_nondegenerate", "integration.rubi_5_3_4_r24_nondegenerate", "integration.rubi_5_3_4_r65_nondegenerate", "integration.rubi_5_3_4_r66_nondegenerate", "integration.rubi_6_7_8_r49_nondegenerate", "integration.rubi_6_7_8_r50_nondegenerate", "integration.rubi_5_3_4_r46_nondegenerate", "integration.rubi_5_3_4_r47_nondegenerate", "integration.rubi_5_3_4_r48_nondegenerate",
-  "integration.rubi_5_1_6_r3_nondegenerate", "integration.rubi_5_1_6_r4_nondegenerate",
-  "integration.rubi_5_1_6_r1_nondegenerate", "integration.rubi_5_1_6_r2_nondegenerate",
   "integration.rubi_4_5_1_2_r53_nondegenerate", "integration.rubi_4_5_1_2_r54_nondegenerate", "integration.rubi_4_5_3_1_r33_nondegenerate",
   "integration.rubi_4_5_2_2_r1_nondegenerate", "integration.rubi_4_5_4_2_r17_nondegenerate", "integration.rubi_4_5_4_2_r18_nondegenerate", "integration.rubi_4_5_1_4_r3_nondegenerate",
   "integration.rubi_4_5_3_1_r27_nondegenerate", "integration.rubi_4_5_3_1_r4_nondegenerate", "integration.rubi_4_5_3_1_r6_nondegenerate", "integration.rubi_4_5_1_2_r49_nondegenerate", "integration.rubi_4_5_3_1_r29_nondegenerate", "integration.rubi_4_5_3_1_r7_nondegenerate", "integration.rubi_4_5_4_1_r3_nondegenerate", "integration.rubi_4_5_4_2_r25_nondegenerate", "integration.rubi_4_5_4_2_r26_nondegenerate",

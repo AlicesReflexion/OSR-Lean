@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strengthened variants corrected in this release.
 
 ### Added
+- Prove 40 Integration rules over ℂ (12 main-catalogue rules and 28 rules of the
+  RUBI 4.17.3.0 release). 33 proofs instantiate the generic real proofs with
+  `Interp.complex`, now that `arctanh`, `arcsin`, `arccos` and the order
+  conditions have a complex meaning. Seven proofs of `arctan` rules already
+  compiled and are now registered. All of them use provisional mappings.
 - Refute 127 more Integration rules over ℂ, which contain `arcsin`, `arccos` or
   `arcsinh`, by transporting their real counterexamples
   (`OSR/Handoff/Lp66Cx*.lean`).

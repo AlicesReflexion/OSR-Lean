@@ -173,6 +173,8 @@ theorem r141c57_weighted (I : Interp K) :
   grind
 #print axioms r141c57_weighted
 theorem r141c57_real : r141c57.Holds .real := single (r141c57_weighted _)
+
+theorem r141c57_complex : r141c57.Holds .complex := single (r141c57_weighted _)
 #print axioms r141c57_real
 
 theorem r141c66_weighted (I : Interp K) :

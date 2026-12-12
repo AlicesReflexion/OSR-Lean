@@ -44,6 +44,8 @@ theorem r141c42_weighted (I : Interp K) :
   grind
 #print axioms r141c42_weighted
 theorem r141c42_real : r141c42.Holds .real := single (r141c42_weighted _)
+
+theorem r141c42_complex : r141c42.Holds .complex := single (r141c42_weighted _)
 #print axioms r141c42_real
 
 theorem r141c43_weighted (I : Interp K) :
@@ -84,6 +86,8 @@ theorem r141c43_weighted (I : Interp K) :
   grind
 #print axioms r141c43_weighted
 theorem r141c43_real : r141c43.Holds .real := single (r141c43_weighted _)
+
+theorem r141c43_complex : r141c43.Holds .complex := single (r141c43_weighted _)
 #print axioms r141c43_real
 
 theorem r141c46_weighted (I : Interp K) :
@@ -122,6 +126,8 @@ theorem r141c46_weighted (I : Interp K) :
   grind
 #print axioms r141c46_weighted
 theorem r141c46_real : r141c46.Holds .real := single (r141c46_weighted _)
+
+theorem r141c46_complex : r141c46.Holds .complex := single (r141c46_weighted _)
 #print axioms r141c46_real
 
 theorem r141c52Nondeg_weighted (I : Interp K) :

@@ -48,6 +48,8 @@ private theorem r1112c5_proof (I : Interp K) : AntiderivRecHolds I "x"
     all_goals aesop
   · normalise [r1112c5,Defined,eval,hm,i2,i3,i4,factor,mul_zpow]
 theorem r1112c5_real : r1112c5.Holds .real := r1112c5_proof Interp.real
+
+theorem r1112c5_complex : r1112c5.Holds .complex := r1112c5_proof Interp.complex
 #print axioms r1112c5_real
 
 private theorem r1123c5_proof (I : Interp K) : AntiderivRecHolds I "x"
@@ -73,6 +75,8 @@ private theorem r1123c5_proof (I : Interp K) : AntiderivRecHolds I "x"
     all_goals aesop
   · normalise [r1123c5,Defined,eval,hp,i2,i3,i4,factor,mul_zpow]
 theorem r1123c5_real : r1123c5.Holds .real := r1123c5_proof Interp.real
+
+theorem r1123c5_complex : r1123c5.Holds .complex := r1123c5_proof Interp.complex
 #print axioms r1123c5_real
 
 private theorem r1131c47_proof (I : Interp K) : AntiderivRecHolds I "x"
@@ -106,6 +110,8 @@ private theorem r1131c47_proof (I : Interp K) : AntiderivRecHolds I "x"
     all_goals aesop
   · normalise [r1131c47,Defined,eval,hn,hp,i2,i3,i4,h2n,sgn,factor,mul_zpow]
 theorem r1131c47_real : r1131c47.Holds .real := r1131c47_proof Interp.real
+
+theorem r1131c47_complex : r1131c47.Holds .complex := r1131c47_proof Interp.complex
 #print axioms r1131c47_real
 
 private theorem r1113c1_proof (I : Interp K) : AntiderivRecHolds I "x"
@@ -170,6 +176,8 @@ private theorem r1124c1_proof (I : Interp K) : AntiderivRecHolds I "x"
   · normalise [r1124c1,Defined,eval,hm,hp,i2,i3,i4,factor,mul_zpow]
     ring
 theorem r1124c1_real : r1124c1.Holds .real := r1124c1_proof Interp.real
+
+theorem r1124c1_complex : r1124c1.Holds .complex := r1124c1_proof Interp.complex
 #print axioms r1124c1_real
 
 private theorem r1132c1_proof (I : Interp K) : AntiderivRecHolds I "x"
@@ -208,6 +216,8 @@ private theorem r1132c1_proof (I : Interp K) : AntiderivRecHolds I "x"
   · normalise [r1132c1,Defined,eval,hm,hn,hp,i2,i3,i4,h2n,sgn,factor,mul_zpow]
     ring
 theorem r1132c1_real : r1132c1.Holds .real := r1132c1_proof Interp.real
+
+theorem r1132c1_complex : r1132c1.Holds .complex := r1132c1_proof Interp.complex
 #print axioms r1132c1_real
 
 private theorem r1129c5_proof (I : Interp K) : AntiderivRecHolds I "x"
@@ -240,6 +250,8 @@ private theorem r1129c5_proof (I : Interp K) : AntiderivRecHolds I "x"
     all_goals aesop
   · normalise [r1129c5,Defined,eval,E0,hn,hp,i2,i3,i4,factor,mul_zpow]
 theorem r1129c5_real : r1129c5.Holds .real := r1129c5_proof Interp.real
+
+theorem r1129c5_complex : r1129c5.Holds .complex := r1129c5_proof Interp.complex
 #print axioms r1129c5_real
 
 private theorem r1213c8_proof (I : Interp K) : AntiderivRecHolds I "x"
@@ -272,6 +284,8 @@ private theorem r1213c8_proof (I : Interp K) : AntiderivRecHolds I "x"
     all_goals aesop
   · normalise [r1213c8,Defined,eval,E0,hn,hp,i2,i3,i4,factor,mul_zpow]
 theorem r1213c8_real : r1213c8.Holds .real := r1213c8_proof Interp.real
+
+theorem r1213c8_complex : r1213c8.Holds .complex := r1213c8_proof Interp.complex
 #print axioms r1213c8_real
 
 private theorem r1213c29_proof (I : Interp K) : AntiderivRecHolds I "x"

@@ -46,7 +46,11 @@ theorem cotPolynomialSplit_complex : cotPolynomialSplit.Holds .complex := basic 
 theorem cotLogSplit_real : cotLogSplit.Holds .real := rightWeight _ _ _ _
 theorem cotLogSplit_complex : cotLogSplit.Holds .complex := rightWeight _ _ _ _
 theorem cothPolynomialSplit_real : cothPolynomialSplit.Holds .real := basic _ _ _
+
+theorem cothPolynomialSplit_complex : cothPolynomialSplit.Holds .complex := basic _ _ _
 theorem cothLogSplit_real : cothLogSplit.Holds .real := rightWeight _ _ _ _
+
+theorem cothLogSplit_complex : cothLogSplit.Holds .complex := rightWeight _ _ _ _
 #print axioms cotPolynomialSplit_real
 #print axioms cotPolynomialSplit_complex
 #print axioms cotLogSplit_real

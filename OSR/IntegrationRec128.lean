@@ -424,21 +424,37 @@ theorem rubi731r152_holds (I : Interp 𝕜) :
     try ring
 
 theorem rubi734r140_real : rubi734r140.Holds .real := rubi734r140_holds Interp.real
+
+theorem rubi734r140_complex : rubi734r140.Holds .complex := rubi734r140_holds Interp.complex
 theorem rubi534r41_real : rubi534r41.Holds .real := rubi534r41_holds Interp.real
 theorem rubi534r41_complex : rubi534r41.Holds .complex := rubi534r41_holds Interp.complex
 theorem rubi734r41_real : rubi734r41.Holds .real := rubi734r41_holds Interp.real
+
+theorem rubi734r41_complex : rubi734r41.Holds .complex := rubi734r41_holds Interp.complex
 theorem rubi734r138_real : rubi734r138.Holds .real := rubi734r138_holds Interp.real
+
+theorem rubi734r138_complex : rubi734r138.Holds .complex := rubi734r138_holds Interp.complex
 theorem rubi534r140_real : rubi534r140.Holds .real := rubi534r140_holds Interp.real
 theorem rubi534r140_complex : rubi534r140.Holds .complex := rubi534r140_holds Interp.complex
 theorem rubi734r132_real : rubi734r132.Holds .real := rubi734r132_holds Interp.real
+
+theorem rubi734r132_complex : rubi734r132.Holds .complex := rubi734r132_holds Interp.complex
 theorem rubi534r138_real : rubi534r138.Holds .real := rubi534r138_holds Interp.real
 theorem rubi534r138_complex : rubi534r138.Holds .complex := rubi534r138_holds Interp.complex
 theorem rubi534r132_real : rubi534r132.Holds .real := rubi534r132_holds Interp.real
 theorem rubi534r132_complex : rubi534r132.Holds .complex := rubi534r132_holds Interp.complex
 theorem rubi731r160_real : rubi731r160.Holds .real := rubi731r160_holds Interp.real
+
+theorem rubi731r160_complex : rubi731r160.Holds .complex := rubi731r160_holds Interp.complex
 theorem rubi731r61_real : rubi731r61.Holds .real := rubi731r61_holds Interp.real
+
+theorem rubi731r61_complex : rubi731r61.Holds .complex := rubi731r61_holds Interp.complex
 theorem rubi731r158_real : rubi731r158.Holds .real := rubi731r158_holds Interp.real
+
+theorem rubi731r158_complex : rubi731r158.Holds .complex := rubi731r158_holds Interp.complex
 theorem rubi731r152_real : rubi731r152.Holds .real := rubi731r152_holds Interp.real
+
+theorem rubi731r152_complex : rubi731r152.Holds .complex := rubi731r152_holds Interp.complex
 
 end Proofs
 
