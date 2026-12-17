@@ -1,5 +1,6 @@
 import OSR.Handoff.Lp46Algebra
 open OSR OSR.Calculus OSR.Lp46Algebra Filter Topology
+attribute [local irreducible] Real.instLE
 namespace OSR.Lp46AlgebraWitnesses
 variable {K : Type} [NontriviallyNormedField K]
 private theorem castN1 (I : Interp K) : I.toInt? (-1:K)=some (-1:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
