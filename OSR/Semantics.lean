@@ -1,5 +1,9 @@
-import OSR.Rule
-import OSR.LogicOps
+module
+
+public import OSR.Rule
+public import OSR.LogicOps
+
+@[expose] public section
 
 /-!
 # Registry contents for the Trigonometry pilot

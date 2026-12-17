@@ -1,5 +1,9 @@
-import OSR.Handoff.Next2HyperProposals
-import OSR.Export
+module
+
+public import OSR.Handoff.Next2HyperProposals
+public import OSR.Export
+
+@[expose] public section
 
 open OSR OSR.Calculus Lean
 

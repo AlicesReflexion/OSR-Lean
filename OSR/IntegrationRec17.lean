@@ -1,4 +1,8 @@
-import OSR.IntegrationRec16
+module
+
+public import OSR.IntegrationRec16
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): integration by parts of `x^m (a + b xⁿ)ᵖ`

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec9
+module
+
+public import OSR.IntegrationRec9
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): reduction of quadratic powers

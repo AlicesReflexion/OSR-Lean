@@ -1,4 +1,8 @@
-import OSR.IntegrationRec18
+module
+
+public import OSR.IntegrationRec18
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a refutation at `x = π`

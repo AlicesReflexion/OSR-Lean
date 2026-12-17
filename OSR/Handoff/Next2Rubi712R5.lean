@@ -1,6 +1,10 @@
-import OSR.Handoff.Next2HyperSupport
-import OSR.Handoff.BinomialOpen
-import OSR.Handoff.ReauthRealDerivatives
+module
+
+public import OSR.Handoff.Next2HyperSupport
+public import OSR.Handoff.BinomialOpen
+public import OSR.Handoff.ReauthRealDerivatives
+
+@[expose] public section
 
 namespace OSR.Next2Hyper
 

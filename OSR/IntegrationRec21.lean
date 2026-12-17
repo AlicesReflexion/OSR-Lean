@@ -1,4 +1,8 @@
-import OSR.IntegrationRec20
+module
+
+public import OSR.IntegrationRec20
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): more EqQ leftovers

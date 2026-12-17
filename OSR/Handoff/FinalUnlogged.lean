@@ -1,4 +1,8 @@
-import OSR.Handoff.FinalSubst
+module
+
+public import OSR.Handoff.FinalSubst
+
+@[expose] public section
 open OSR OSR.Calculus OSR.FinalSubst Filter Topology
 namespace OSR.FinalUnlogged
 open Lean.Parser.Tactic

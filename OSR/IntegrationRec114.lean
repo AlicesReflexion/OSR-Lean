@@ -1,5 +1,9 @@
-import OSR.IntegrationRec91
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationRec91
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variant of 3.4 #7 (integration by parts of `(f x)^m (a + b log(c (d + e xⁿ)^p))`)

@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.RecLin
+module
+
+public import OSR.IntegrationNum1
+public import OSR.RecLin
+
+@[expose] public section
 
 /-! Real proof scratch for strengthened RUBI 1.1.3.5 #3.
 

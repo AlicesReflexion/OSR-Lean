@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationRec91
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `sinh u cosh u = sinh (2 u) / 2`

@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp52HyperRules
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Analysis.SpecialFunctions.Arsinh
+module
+
+public import OSR.Handoff.Lp52HyperRules
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp52HyperRules
 set_option linter.unusedSimpArgs false

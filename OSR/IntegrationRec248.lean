@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 /-! # Strengthened inverse tangent and trigonometric variants: rewrites and splits
 

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationRec91
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): half-argument forms of `g (1 ± cosh u)`

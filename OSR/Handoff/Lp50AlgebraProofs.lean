@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp50Algebra
-import OSR.Handoff.Lp49AlgebraKernels
-import OSR.Handoff.Lp48AlgebraNecessity
+module
+
+public import OSR.Handoff.Lp50Algebra
+public import OSR.Handoff.Lp49AlgebraKernels
+public import OSR.Handoff.Lp48AlgebraNecessity
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp50Algebra OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
 namespace OSR.Lp50AlgebraProofs
 open Lean.Parser.Tactic

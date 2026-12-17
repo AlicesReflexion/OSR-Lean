@@ -1,4 +1,8 @@
-import OSR.Handoff.Lp39NewAlgebra
+module
+
+public import OSR.Handoff.Lp39NewAlgebra
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp39QuarticSubst
 private abbrev X : Expr := .var "x"

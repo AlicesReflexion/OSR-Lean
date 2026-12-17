@@ -1,4 +1,8 @@
-import OSR.IntegrationRec30
+module
+
+public import OSR.IntegrationRec30
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): improper trinomials with equal powers

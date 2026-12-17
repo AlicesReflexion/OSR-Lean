@@ -1,4 +1,8 @@
-import OSR.IntegrationRec13
+module
+
+public import OSR.IntegrationRec13
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): rules with `EqQ` conditions, refuted

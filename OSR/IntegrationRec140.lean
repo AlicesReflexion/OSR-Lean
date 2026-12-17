@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationRec91
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `(f x)^m (a + b A(c x))^p/(d + e x)` split

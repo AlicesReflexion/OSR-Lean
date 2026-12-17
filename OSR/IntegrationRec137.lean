@@ -1,4 +1,8 @@
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `∫ (f x)^m (a + b A(c x))^p/√(d + e x²)` by parts

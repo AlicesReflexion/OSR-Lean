@@ -1,6 +1,10 @@
-import OSR.IntegrationRec91
-import OSR.IntegrationRec138
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationRec91
+public import OSR.IntegrationRec138
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): arctanh by parts and `a + b cosh² + c sinh²`

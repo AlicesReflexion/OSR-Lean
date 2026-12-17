@@ -1,7 +1,11 @@
-import OSR.Handoff.Lp51HyperRules
-import OSR.Handoff.Lp51HyperRootKernel
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.SpecialFunctions.Arsinh
+module
+
+public import OSR.Handoff.Lp51HyperRules
+public import OSR.Handoff.Lp51HyperRootKernel
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+
+@[expose] public section
 attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp51HyperRules

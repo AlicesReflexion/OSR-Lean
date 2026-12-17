@@ -1,4 +1,8 @@
-import OSR.IntegrationRec35
+module
+
+public import OSR.IntegrationRec35
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): linearity in a polynomial factor

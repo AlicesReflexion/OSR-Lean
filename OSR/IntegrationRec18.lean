@@ -1,4 +1,8 @@
-import OSR.IntegrationRec17
+module
+
+public import OSR.IntegrationRec17
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): rewritings into a residual integral

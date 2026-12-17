@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationRec91
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): 1.2.3.3 #41, #42, #47 and 1.2.3.4 #92, #93, #100

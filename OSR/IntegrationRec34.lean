@@ -1,4 +1,8 @@
-import OSR.IntegrationRec33
+module
+
+public import OSR.IntegrationRec33
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): flipping a binomial in `x^(-n)`

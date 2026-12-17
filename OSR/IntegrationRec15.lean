@@ -1,4 +1,8 @@
-import OSR.IntegrationRec14
+module
+
+public import OSR.IntegrationRec14
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): more `EqQ` rules

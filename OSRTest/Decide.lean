@@ -1,4 +1,8 @@
-import OSR
+module
+
+public import OSR
+
+@[expose] public section
 
 /-!
 # Tests of the decision of closed conditions

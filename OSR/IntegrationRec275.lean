@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 /-! # Strengthened tangent variants: `(a + b tan)^E` plus a residual integral
 

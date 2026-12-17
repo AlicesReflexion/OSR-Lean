@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 /-! # Strengthened hyperbolic variant: `sinh / (a + b cosh)` with `a² = b²`
 

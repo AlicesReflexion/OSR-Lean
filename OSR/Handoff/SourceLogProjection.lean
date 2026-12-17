@@ -1,7 +1,11 @@
-import OSR.Handoff.CalculusLogCut
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import OSR.IntegrationRec173
-import OSR.IntegrationRec174
+module
+
+public import OSR.Handoff.CalculusLogCut
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import OSR.IntegrationRec173
+public import OSR.IntegrationRec174
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.SourceLogProjection
 

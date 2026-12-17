@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationRec91
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `(d1 + e1 x)^p (d2 + e2 x)^p = (d1 d2 + e1 e2 x²)^p`

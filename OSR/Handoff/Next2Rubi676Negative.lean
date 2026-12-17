@@ -1,4 +1,8 @@
-import OSR.Handoff.Next2Rubi676Witness
+module
+
+public import OSR.Handoff.Next2Rubi676Witness
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Rubi676

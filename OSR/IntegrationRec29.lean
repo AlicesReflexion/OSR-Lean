@@ -1,4 +1,8 @@
-import OSR.IntegrationRec28
+module
+
+public import OSR.IntegrationRec28
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a wider pass over the registered-head rules

@@ -1,5 +1,9 @@
-import OSR.Handoff.NextInvSupport
-import OSR.Handoff.ReauthRealDerivatives
+module
+
+public import OSR.Handoff.NextInvSupport
+public import OSR.Handoff.ReauthRealDerivatives
+
+@[expose] public section
 
 namespace OSR.FinalInverse
 open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology

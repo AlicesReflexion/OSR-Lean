@@ -1,4 +1,8 @@
-import OSR.IntegrationRec32
+module
+
+public import OSR.IntegrationRec32
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): partial fractions of a pair of binomials

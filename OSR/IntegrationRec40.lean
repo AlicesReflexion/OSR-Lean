@@ -1,4 +1,8 @@
-import OSR.IntegrationRec39
+module
+
+public import OSR.IntegrationRec39
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): corrected variants, fourth batch

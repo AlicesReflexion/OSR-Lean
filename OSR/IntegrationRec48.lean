@@ -1,4 +1,8 @@
-import OSR.IntegrationRec47
+module
+
+public import OSR.IntegrationRec47
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variants with residual integrals, second batch

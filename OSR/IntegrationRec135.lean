@@ -1,4 +1,8 @@
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): integration by parts of `A(c x/√(a + b x²))`

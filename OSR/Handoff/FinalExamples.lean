@@ -1,5 +1,9 @@
-import OSR.Handoff.FinalParityChart
-import OSR.Handoff.FinalUnlogged
+module
+
+public import OSR.Handoff.FinalParityChart
+public import OSR.Handoff.FinalUnlogged
+
+@[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalExamples
 

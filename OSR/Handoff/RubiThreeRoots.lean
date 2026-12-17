@@ -1,4 +1,8 @@
-import OSR.Handoff.TrinomialSupport
+module
+
+public import OSR.Handoff.TrinomialSupport
+
+@[expose] public section
 
 namespace OSR.IntegrationProofs
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv OSR.TrinomialProofs Filter Topology

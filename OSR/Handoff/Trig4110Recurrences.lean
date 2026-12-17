@@ -1,5 +1,9 @@
-import OSR.Handoff.BinomialOpen
-import OSR.Handoff.Trig4142Primitive
+module
+
+public import OSR.Handoff.BinomialOpen
+public import OSR.Handoff.Trig4142Primitive
+
+@[expose] public section
 
 namespace OSR.Trig4110Rec
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv OSR.BinomialProducts OSR.Trig4142 Filter Topology

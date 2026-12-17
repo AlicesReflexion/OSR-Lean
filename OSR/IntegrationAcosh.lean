@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 open Filter Topology
 
 namespace OSR.IntegrationAcosh

@@ -1,4 +1,8 @@
-import OSR.Handoff.NextInvPowers
+module
+
+public import OSR.Handoff.NextInvPowers
+
+@[expose] public section
 
 namespace OSR.NextInv
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology

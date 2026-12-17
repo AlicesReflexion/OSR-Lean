@@ -1,9 +1,13 @@
-import OSR.IntegrationNum1
-import OSR.Handoff.ReauthInv
-import OSR.Handoff.ReauthClosedForm
-import OSR.Handoff.Next2HyperProofs
-import OSR.Handoff.Lp42HyperRadical
-import OSR.Handoff.Lp43HyperSign
+module
+
+public import OSR.IntegrationNum1
+public import OSR.Handoff.ReauthInv
+public import OSR.Handoff.ReauthClosedForm
+public import OSR.Handoff.Next2HyperProofs
+public import OSR.Handoff.Lp42HyperRadical
+public import OSR.Handoff.Lp43HyperSign
+
+@[expose] public section
 
 /-! # Corrected variants (Specification V1-R-005g)
 

@@ -1,4 +1,8 @@
-import OSR.LogicCore
+module
+
+public import OSR.LogicCore
+
+@[expose] public section
 
 /-!
 # Logic

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec19
+module
+
+public import OSR.IntegrationRec19
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): EqQ leftovers proved by pointwise identities

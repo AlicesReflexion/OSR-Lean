@@ -1,11 +1,15 @@
-import OSR.IntegrationRec120
-import OSR.IntegrationRec122
-import OSR.IntegrationRec193
-import OSR.IntegrationRec194
-import OSR.IntegrationRec195
-import OSR.IntegrationRec196
-import OSR.IntegrationRec3
-import OSR.IntegrationRecovered
+module
+
+public import OSR.IntegrationRec120
+public import OSR.IntegrationRec122
+public import OSR.IntegrationRec193
+public import OSR.IntegrationRec194
+public import OSR.IntegrationRec195
+public import OSR.IntegrationRec196
+public import OSR.IntegrationRec3
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 /-! RUBI entries from the default source profile. The original mathematical
 conditions are retained. Catalogue membership and proof status are independent. -/

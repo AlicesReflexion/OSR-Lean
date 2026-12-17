@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationNum1
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-! # Strengthened trigonometric and hyperbolic variants without residual integrals
 

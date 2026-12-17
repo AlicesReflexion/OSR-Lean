@@ -1,5 +1,9 @@
-import OSR.Catalog
-import OSR.Termination
+module
+
+public import OSR.Catalog
+public import OSR.Termination
+
+@[expose] public section
 
 /-!
 # Trigonometry pilot

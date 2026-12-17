@@ -1,4 +1,8 @@
-import OSR.IntegrationRec
+module
+
+public import OSR.IntegrationRec
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): fourth batch of rules with residual integrals

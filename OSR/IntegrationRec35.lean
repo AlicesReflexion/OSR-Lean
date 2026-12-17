@@ -1,4 +1,8 @@
-import OSR.IntegrationRec34
+module
+
+public import OSR.IntegrationRec34
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): flipping binomials in `xⁿ`

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec6
+module
+
+public import OSR.IntegrationRec6
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): proofs from the numerical backlog

@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 /-! # Strengthened variants with two integer exponents: explicit terms plus a residual integral

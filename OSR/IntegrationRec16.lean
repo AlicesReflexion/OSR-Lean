@@ -1,4 +1,8 @@
-import OSR.IntegrationRec15
+module
+
+public import OSR.IntegrationRec15
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): proofs of rules with `EqQ` conditions

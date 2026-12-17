@@ -1,7 +1,11 @@
-import OSR.Handoff.Lp46HyperRules
-import OSR.SymDeriv
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Analysis.SpecialFunctions.Arsinh
+module
+
+public import OSR.Handoff.Lp46HyperRules
+public import OSR.SymDeriv
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+
+@[expose] public section
 attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Lp46HyperRules

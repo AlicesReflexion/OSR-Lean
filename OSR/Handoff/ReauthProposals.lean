@@ -1,4 +1,8 @@
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 namespace OSR.Reauth
 open OSR OSR.Calculus OSR.IntegrationFindings

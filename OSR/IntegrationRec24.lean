@@ -1,4 +1,8 @@
-import OSR.IntegrationRec23
+module
+
+public import OSR.IntegrationRec23
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a by-parts rule for a product of two binomials

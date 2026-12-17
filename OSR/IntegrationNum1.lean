@@ -1,4 +1,8 @@
-import OSR.IntegrationFindings
+module
+
+public import OSR.IntegrationFindings
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variants checked numerically

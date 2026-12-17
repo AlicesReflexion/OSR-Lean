@@ -1,4 +1,8 @@
-import OSR.IntegrationRec46
+module
+
+public import OSR.IntegrationRec46
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variants of rules with residual integrals

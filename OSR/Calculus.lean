@@ -1,6 +1,10 @@
-import OSR.Catalog
-import OSR.Decide
-import OSR.OMObject
+module
+
+public import OSR.Catalog
+public import OSR.Decide
+public import OSR.OMObject
+
+@[expose] public section
 
 /-!
 # Calculus

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec10
+module
+
+public import OSR.IntegrationRec10
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): more results dividing by a vanishing coefficient

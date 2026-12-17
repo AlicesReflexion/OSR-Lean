@@ -1,4 +1,8 @@
-import OSR.IntegrationRec29
+module
+
+public import OSR.IntegrationRec29
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): random-sampling refutations of the wider pass

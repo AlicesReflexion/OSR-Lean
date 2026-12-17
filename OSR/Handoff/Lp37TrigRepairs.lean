@@ -1,5 +1,9 @@
-import OSR.Handoff.SourceLinear
-import OSR.Handoff.Lp37TrigStrict
+module
+
+public import OSR.Handoff.SourceLinear
+public import OSR.Handoff.Lp37TrigStrict
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SourceLinear Filter Topology
 namespace OSR.Lp37TrigRepairs

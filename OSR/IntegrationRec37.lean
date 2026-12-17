@@ -1,4 +1,8 @@
-import OSR.IntegrationRec36
+module
+
+public import OSR.IntegrationRec36
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): corrected variants (non-degeneracy)

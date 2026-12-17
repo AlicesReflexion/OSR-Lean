@@ -1,4 +1,8 @@
-import OSR.IntegrationRec3
+module
+
+public import OSR.IntegrationRec3
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): proofs of rules the numerical search could not refute

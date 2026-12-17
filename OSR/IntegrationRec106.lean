@@ -1,5 +1,9 @@
-import OSR.IntegrationRec91
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationRec91
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variants of logarithmic rules, sampled with their equality conditions solved

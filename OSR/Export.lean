@@ -1,4 +1,8 @@
-import OSR.Catalog
+module
+
+public import OSR.Catalog
+
+@[expose] public section
 
 /-!
 # OSR v1 interchange encoding

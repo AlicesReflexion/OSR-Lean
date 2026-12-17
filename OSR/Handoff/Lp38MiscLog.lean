@@ -1,5 +1,9 @@
-import OSR.IntegrationRec112
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationRec112
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp38MiscLog

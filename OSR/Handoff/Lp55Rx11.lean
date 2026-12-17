@@ -1,6 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.IntegrationRec185
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1
+public import OSR.IntegrationRec185
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Explicit terms by the symbolic derivative
 

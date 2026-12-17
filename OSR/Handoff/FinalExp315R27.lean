@@ -1,4 +1,8 @@
-import OSR.Handoff.FinalInverseSupport
+module
+
+public import OSR.Handoff.FinalInverseSupport
+
+@[expose] public section
 
 namespace OSR.FinalExp
 

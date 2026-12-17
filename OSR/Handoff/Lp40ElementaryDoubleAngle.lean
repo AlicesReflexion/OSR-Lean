@@ -1,6 +1,10 @@
-import OSR.Handoff.Lp40Elementary
-import OSR.Handoff.Lp40ElementaryExtra
-import OSR.Handoff.Lp40ElementaryExamples
+module
+
+public import OSR.Handoff.Lp40Elementary
+public import OSR.Handoff.Lp40ElementaryExtra
+public import OSR.Handoff.Lp40ElementaryExamples
+
+@[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp40Elementary

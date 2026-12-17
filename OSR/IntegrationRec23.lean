@@ -1,4 +1,8 @@
-import OSR.IntegrationRec22
+module
+
+public import OSR.IntegrationRec22
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): splitting a logarithm of a quotient

@@ -1,6 +1,10 @@
-import OSR.IntegrationRec207
-import OSR.IntegrationRec208
-import OSR.IntegrationRec209
+module
+
+public import OSR.IntegrationRec207
+public import OSR.IntegrationRec208
+public import OSR.IntegrationRec209
+
+@[expose] public section
 
 /-! Proof promotion for a previously unproved substitution rule. -/
 

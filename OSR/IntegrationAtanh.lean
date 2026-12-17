@@ -1,4 +1,8 @@
-import OSR.Calculus
+module
+
+public import OSR.Calculus
+
+@[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationAtanh
 private abbrev x : Expr := .var "x"

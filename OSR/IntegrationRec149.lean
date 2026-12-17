@@ -1,5 +1,9 @@
-import OSR.IntegrationRec91
-import OSR.IntegrationRec138
+module
+
+public import OSR.IntegrationRec91
+public import OSR.IntegrationRec138
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `artanh(a + b f^(c + d x))` split into logarithms

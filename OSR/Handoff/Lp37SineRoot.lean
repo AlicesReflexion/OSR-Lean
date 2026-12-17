@@ -1,5 +1,9 @@
-import OSR.Handoff.SourceLinear
-import OSR.IntegrationRecovered
+module
+
+public import OSR.Handoff.SourceLinear
+public import OSR.IntegrationRecovered
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SourceLinear OSR.IntegrationRecovered Filter Topology
 namespace OSR.Lp37SineRoot

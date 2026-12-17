@@ -1,4 +1,8 @@
-import OSR
+module
+
+public import OSR
+
+@[expose] public section
 
 /-!
 # Integration tests

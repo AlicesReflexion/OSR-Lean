@@ -1,6 +1,10 @@
-import OSR.IntegrationNum1
-import OSR.Handoff.Lp55QuadraticRules
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1
+public import OSR.Handoff.Lp55QuadraticRules
+public import OSR.SymDeriv
+
+@[expose] public section
 
 /-! # Explicit terms by the symbolic derivative
 

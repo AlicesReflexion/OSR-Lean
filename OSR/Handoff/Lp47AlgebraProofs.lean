@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp47Algebra
-import OSR.Handoff.Lp47AlgebraWeighted
+module
+
+public import OSR.Handoff.Lp47Algebra
+public import OSR.Handoff.Lp47AlgebraWeighted
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47Algebra OSR.Lp47AlgebraWeighted
 namespace OSR.Lp47AlgebraProofs
 open Lean.Parser.Tactic

@@ -1,5 +1,9 @@
-import OSR.IntegrationRec117
-import OSR.IntegrationNum1
+module
+
+public import OSR.IntegrationRec117
+public import OSR.IntegrationNum1
+
+@[expose] public section
 
 open Lean.Parser.Tactic
 syntax "miscSimp" simpArgs (location)? : tactic

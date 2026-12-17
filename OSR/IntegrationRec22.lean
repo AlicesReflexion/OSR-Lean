@@ -1,4 +1,8 @@
-import OSR.IntegrationRec21
+module
+
+public import OSR.IntegrationRec21
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a scaling rule under a logarithm

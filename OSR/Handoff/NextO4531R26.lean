@@ -1,5 +1,9 @@
-import OSR.Handoff.TrigPowerShift
-import OSR.Handoff.NextOosSupport
+module
+
+public import OSR.Handoff.TrigPowerShift
+public import OSR.Handoff.NextOosSupport
+
+@[expose] public section
 
 namespace OSR.NextOos
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology

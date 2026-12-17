@@ -1,5 +1,9 @@
-import OSR.Handoff.ReauthProposals
-import OSR.SymDeriv
+module
+
+public import OSR.Handoff.ReauthProposals
+public import OSR.SymDeriv
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Reauth

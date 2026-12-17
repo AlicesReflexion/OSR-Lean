@@ -1,5 +1,9 @@
-import OSR.Handoff.Lp55AngleRules
-import OSR.Handoff.Lp47AlgebraWeighted
+module
+
+public import OSR.Handoff.Lp55AngleRules
+public import OSR.Handoff.Lp47AlgebraWeighted
+
+@[expose] public section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
 namespace OSR.Lp55Angle
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]

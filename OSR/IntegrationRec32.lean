@@ -1,4 +1,8 @@
-import OSR.IntegrationRec31
+module
+
+public import OSR.IntegrationRec31
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): a trinomial with a negative exponent

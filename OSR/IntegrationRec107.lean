@@ -1,5 +1,9 @@
-import OSR.IntegrationRec98
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationRec98
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): strengthened variant of 3.2.3 #8

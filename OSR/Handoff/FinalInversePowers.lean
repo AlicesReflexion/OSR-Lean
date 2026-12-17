@@ -1,4 +1,8 @@
-import OSR.Handoff.FinalInverseLocal
+module
+
+public import OSR.Handoff.FinalInverseLocal
+
+@[expose] public section
 
 namespace OSR.FinalInverse
 open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology

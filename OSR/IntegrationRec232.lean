@@ -1,4 +1,8 @@
-import OSR.IntegrationRec131
+module
+
+public import OSR.IntegrationRec131
+
+@[expose] public section
 
 /-! # Strengthened inverse hyperbolic tangent rule: `artanh(tan(a + b x))`
 

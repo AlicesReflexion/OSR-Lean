@@ -1,4 +1,8 @@
-import OSR.Handoff.Next2Samples
+module
+
+public import OSR.Handoff.Next2Samples
+
+@[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Samples

@@ -1,4 +1,8 @@
-import OSR.IntegrationRec7
+module
+
+public import OSR.IntegrationRec7
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): reduction of `x^m sinᵖ(a + b xⁿ)` and `x^m cosᵖ(a + b xⁿ)` by parts

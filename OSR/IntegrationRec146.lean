@@ -1,4 +1,8 @@
-import OSR.IntegrationRec91
+module
+
+public import OSR.IntegrationRec91
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): `sec² u/(b + a sec² u + c tan² u) = 2/(2a + b + c + (b - c) cos 2u)`

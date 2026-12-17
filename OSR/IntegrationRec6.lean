@@ -1,4 +1,8 @@
-import OSR.IntegrationRec5
+module
+
+public import OSR.IntegrationRec5
+
+@[expose] public section
 
 /-!
 # Integration (RUBI): refutations found by a wider numerical search (second pass)

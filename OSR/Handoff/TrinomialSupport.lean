@@ -1,5 +1,9 @@
-import OSR.IntegrationNum1
-import OSR.SymDeriv
+module
+
+public import OSR.IntegrationNum1
+public import OSR.SymDeriv
+
+@[expose] public section
 
 namespace OSR.TrinomialProofs
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1
