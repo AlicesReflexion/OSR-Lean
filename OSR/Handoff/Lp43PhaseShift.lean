@@ -14,7 +14,7 @@ private abbrev sinE := Expr.app1 .sin
 private abbrev inv (u : Expr) := Expr.pow u (z (-1))
 private abbrev dx := mul (v "d") (v "x")
 
-def shifted : CRule where
+@[no_expose] def shifted : CRule where
   id := "integration.release4173_4_1_1_1_r5"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m:5"
   shape := .antideriv
@@ -26,7 +26,7 @@ def shifted : CRule where
   description := "Integrate sine with an affine phase shifted by a quarter turn."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#5", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def fixedSlope : CRule := {shifted with
+@[no_expose] def fixedSlope : CRule := {shifted with
   id := shifted.id ++ "_nondegenerate"
   conditions := shifted.conditions ++ [.ne (v "d") (z 0)]}
 

@@ -5,7 +5,6 @@ public import OSR.SymDeriv
 
 @[expose] public section
 
-attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 namespace OSR.IntegrationRec319
 
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology

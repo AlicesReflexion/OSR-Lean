@@ -16,7 +16,7 @@ private abbrev root := Expr.app2 .root radicand (z 2)
 private abbrev substitution := mul X (inv root)
 private abbrev residual := mul (z 1) (inv (add (z 1) (mul (mul (z (-1)) (v "b")) (.pow X (z 2)))))
 
-def quarticSubst : CRule where
+@[no_expose] def quarticSubst : CRule where
   id := "integration.release4173_1_2_2_1_r24"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:24"
   shape := .antiderivSubst
@@ -30,7 +30,7 @@ def quarticSubst : CRule where
   description := "Substitute the reciprocal quartic square root multiplied by the variable."
   provenance := { method := .derived, sources := [{ name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m#24", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT" }] }
 
-def quarticSubstNondeg : CRule := {quarticSubst with
+@[no_expose] def quarticSubstNondeg : CRule := {quarticSubst with
   id := quarticSubst.id++"_nondegenerate"
   conditions := quarticSubst.conditions++[.ne (v "c") (z 0)]}
 

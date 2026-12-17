@@ -5,7 +5,6 @@ public import OSR.Handoff.Lp46AlgebraKernels
 public import OSR.Handoff.Lp41ShiftedPower
 
 @[expose] public section
-attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 open OSR OSR.Calculus OSR.Lp46Algebra Filter Topology
 namespace OSR.Lp46AlgebraProofs
 open Lean.Parser.Tactic

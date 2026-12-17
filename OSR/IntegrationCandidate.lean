@@ -19,7 +19,7 @@ private abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
 private abbrev atan : Expr := .app1 .arctan arg
 
 /-- RUBI 5.3.7 #19, with its original equality condition. -/
-def rubi537r19 : CRule where
+@[no_expose] def rubi537r19 : CRule where
   id := "integration.rubi_5_3_7_r19"
   legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:19"
   shape := .antideriv; x := "x"

@@ -17,7 +17,7 @@ private abbrev rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
 private abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
 private abbrev atanh : Expr := .app1 .arctanh arg
 
-def rubi737r19 : CRule where
+@[no_expose] def rubi737r19 : CRule where
   id := "integration.rubi_7_3_7_r19"
   legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:19"
   shape := .antideriv; x := "x"

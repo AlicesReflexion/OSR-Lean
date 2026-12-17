@@ -6,7 +6,6 @@ public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 
 @[expose] public section
-attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 namespace OSR.Lp46HyperRules
 set_option linter.unusedSimpArgs false

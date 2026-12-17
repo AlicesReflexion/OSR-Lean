@@ -6,7 +6,6 @@ public import OSR.RecLin
 
 @[expose] public section
 
-attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp -- Mathlib v4.36 made these transparent; see UPGRADE-NOTES.md
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp40Elementary
 set_option linter.unusedSimpArgs false

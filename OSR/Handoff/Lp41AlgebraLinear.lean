@@ -9,7 +9,7 @@ open OSR OSR.Calculus OSR.Lp41Algebra Filter Topology
 namespace OSR.Lp41AlgebraLinear
 private abbrev denominator := Expr.app2 .mul (Expr.app2 .mul (.var "b") (.var "c")) (.var "n")
 
-def r1127c10Nondeg : CRule := { r1127c10 with
+@[no_expose] def r1127c10Nondeg : CRule := { r1127c10 with
   id := r1127c10.id ++ "_nondegenerate"
   conditions := r1127c10.conditions ++ [.ne denominator (.int 0)] }
 
