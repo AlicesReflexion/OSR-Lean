@@ -85,7 +85,7 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
 -- pattern, legacy identifier and conditions, and is proved.
-#guard IntegrationCorrected.entries.length == 18
+#guard IntegrationCorrected.entries.length == 22
 #guard IntegrationCorrected.entries.all fun v =>
   match Integration.catalog.find? (fun o => o.rule.id != v.rule.id && v.rule.id.startsWith (o.rule.id ++ "_")) with
   | none => false
@@ -1181,7 +1181,11 @@ private def rules : List CRule :=
   "integration.rubi_1_1_3_2_r83_lower",
   "integration.rubi_1_1_3_2_r83_endpoint",
   "integration.rubi_1_1_3_5_r30_split",
-  "integration.rubi_1_1_1_3_r30_parts"]
+  "integration.rubi_1_1_1_3_r30_parts",
+  "integration.rubi_1_1_1_3_r26_split",
+  "integration.rubi_1_1_1_3_r28_split",
+  "integration.release4173_1_1_1_3_r29_split",
+  "integration.release4173_1_1_1_3_r31_split"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),
