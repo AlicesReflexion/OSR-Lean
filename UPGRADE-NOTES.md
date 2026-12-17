@@ -81,6 +81,7 @@ then compiled on its own with `lake env lean` without errors.
 | `OSR/Handoff/Lp40ElementaryProofs.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
 | `OSR/Handoff/Lp41HyperProofs.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
 | `OSR/Handoff/AlgebraicRootSplit.lean` | `tauto` splits real `≤` | compat line |
+| `OSR/IntegrationRec319.lean` | `tauto` splits real `≤` | compat line |
 
 ## Status (2026-12-17, hand-back)
 
@@ -90,10 +91,11 @@ then compiled on its own with `lake env lean` without errors.
 - `lake build OSR.Integration` (its import closure is 1,098 of OSR's 1,104
   modules) was started with `LEAN_NUM_THREADS=2` under `nice -n 10` on a
   heavily loaded machine.  At hand-back about 280 modules had been built and
-  19 had failed; the 14 Handoff failures are fixed above.
-- Not yet fixed: `OSR/IntegrationRec319.lean` (same `tauto`-on-real-`≤`
-  failure; compat line being checked), `IntegrationRec294`, `296`, `297`,
-  and `298` (not yet inspected; each takes 4 to 7 minutes to elaborate).
+  19 had failed; 15 of them are fixed above.
+- Not yet fixed: `OSR/IntegrationRec294`, `296`, `297`, and `298`.  All
+  four fail with `whnf`/`isDefEq` heartbeat timeouts (at 1,000,000
+  heartbeats), the same signature the compat line fixed in the Handoff
+  files; each takes 4 to 7 minutes to elaborate on this machine.
 - Not yet run: the rest of the build, `lake build OSRTest`, `just check`
   (leanchecker), and `just export` with the status comparison below.
 
