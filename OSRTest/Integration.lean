@@ -85,9 +85,13 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
 -- pattern, legacy identifier and conditions, and is proved.
-#guard IntegrationCorrected.entries.length == 22
+#guard IntegrationCorrected.entries.length == 41
 #guard IntegrationCorrected.entries.all fun v =>
-  match Integration.catalog.find? (fun o => o.rule.id != v.rule.id && v.rule.id.startsWith (o.rule.id ++ "_")) with
+  -- Use the parent named in the finding. A shorter prefix can be an unrelated
+  -- rule (power vs power_binomial_times_linear), or the parent's own ancestor.
+  match Integration.catalog.find? (fun o => v.rule.id.startsWith (o.rule.id ++ "_") &&
+      v.findings.any (fun f => f.startsWith ("corrected: corrects " ++ o.rule.id ++ ",") ||
+        f.startsWith ("corrected: corrects " ++ o.rule.id ++ ":"))) with
   | none => false
   | some o =>
     o.rule.legacyId == v.rule.legacyId && o.rule.body == v.rule.body &&
@@ -1185,7 +1189,26 @@ private def rules : List CRule :=
   "integration.rubi_1_1_1_3_r26_split",
   "integration.rubi_1_1_1_3_r28_split",
   "integration.release4173_1_1_1_3_r29_split",
-  "integration.release4173_1_1_1_3_r31_split"]
+  "integration.release4173_1_1_1_3_r31_split",
+  "integration.rubi_1_1_3_2_r83_split",
+  "integration.rubi_1_1_3_2_r83_log",
+  "integration.release4173_1_1_1_2_r15_logs",
+  "integration.release4173_1_1_1_2_r15_coincident",
+  "integration.release4173_1_1_1_2_r15_constant",
+  "integration.linear_times_two_powers_transfer",
+  "integration.rubi_1_1_1_3_r25_transfer",
+  "integration.rubi_1_1_1_3_r24_transfer",
+  "integration.release4173_1_1_1_3_r27_transfer",
+  "integration.rubi_1_1_1_3_r27_transfer",
+  "integration.power_binomial_times_linear_transfer",
+  "integration.release4173_1_1_3_4_r19_transfer",
+  "integration.release4173_1_2_1_3_r57_transfer",
+  "integration.release4173_1_2_1_3_r55_transfer",
+  "integration.rubi_1_1_3_5_r6_transfer",
+  "integration.rubi_1_1_3_5_r7_transfer",
+  "integration.rubi_1_1_3_5_r8_transfer",
+  "integration.rubi_1_1_3_5_r31_proportional",
+  "integration.rubi_1_1_3_5_r31_constant"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),
