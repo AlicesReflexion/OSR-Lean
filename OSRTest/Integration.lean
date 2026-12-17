@@ -85,7 +85,7 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
 -- pattern, legacy identifier and conditions, and is proved.
-#guard IntegrationCorrected.entries.length == 14
+#guard IntegrationCorrected.entries.length == 18
 #guard IntegrationCorrected.entries.all fun v =>
   match Integration.catalog.find? (fun o => o.rule.id != v.rule.id && v.rule.id.startsWith (o.rule.id ++ "_")) with
   | none => false
@@ -1176,7 +1176,11 @@ private def rules : List CRule :=
   "integration.rubi_7_2_4_r4_nondegenerate_corrected", "integration.rubi_7_2_4_r6_nondegenerate_corrected", "integration.rubi_7_2_4_r19_nondegenerate_corrected",
   "integration.rubi_5_1_4_r3_nondegenerate_corrected", "integration.rubi_5_1_4_r4_nondegenerate_corrected", "integration.rubi_5_1_4_r7_nondegenerate_corrected",
   "integration.rubi_5_1_4_r8_nondegenerate_corrected", "integration.rubi_5_1_4_r29_nondegenerate_corrected", "integration.rubi_5_1_4_r30_nondegenerate_corrected",
-  "integration.rubi_4_7_9_r79_nondegenerate_corrected", "integration.release4173_7_3_7_r22_corrected_sign", "integration.release4173_7_3_7_r20_corrected_log_sign"]
+  "integration.rubi_4_7_9_r79_nondegenerate_corrected", "integration.release4173_7_3_7_r22_corrected_sign", "integration.release4173_7_3_7_r20_corrected_log_sign",
+  "integration.rubi_1_1_3_2_r83_lower",
+  "integration.rubi_1_1_3_2_r83_endpoint",
+  "integration.rubi_1_1_3_5_r30_split",
+  "integration.rubi_1_1_1_3_r30_parts"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),
