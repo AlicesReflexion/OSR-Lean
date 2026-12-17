@@ -388,133 +388,133 @@ private def migrated (legacy : String) : Provenance :=
 private def elem (n : Nat) : String := s!"calculus:2-derivatives/2.2-elementary-derivatives:{n}"
 private def lim (n : Nat) : String := s!"calculus:1-limits/1.1-basic-limits:{n}"
 
-def derivId : CRule where
+@[no_expose] def derivId : CRule where
   id := "calculus.derivative.id"; legacyId := some (elem 1); shape := .deriv; x := "x"
   body := x; result := one; priority := 110
   description := "Derivative of the identity"; provenance := migrated (elem 1)
 
-def derivSin : CRule where
+@[no_expose] def derivSin : CRule where
   id := "calculus.derivative.sin"; legacyId := some (elem 2); shape := .deriv; x := "x"
   body := sin x; result := cos x; priority := 120
   description := "Derivative of sine"; provenance := migrated (elem 2)
 
-def derivCos : CRule where
+@[no_expose] def derivCos : CRule where
   id := "calculus.derivative.cos"; legacyId := some (elem 3); shape := .deriv; x := "x"
   body := cos x; result := mul (.int (-1)) (sin x); priority := 130
   description := "Derivative of cosine"; provenance := migrated (elem 3)
 
-def derivExp : CRule where
+@[no_expose] def derivExp : CRule where
   id := "calculus.derivative.exp"; legacyId := some (elem 4); shape := .deriv; x := "x"
   body := exp x; result := exp x; priority := 140
   description := "Derivative of the exponential"; provenance := migrated (elem 4)
 
-def derivLn : CRule where
+@[no_expose] def derivLn : CRule where
   id := "calculus.derivative.ln"; legacyId := some (elem 5); shape := .deriv; x := "x"
   body := ln x; result := div one x; priority := 150
   description := "Derivative of the natural logarithm"; provenance := migrated (elem 5)
 
-def derivTan : CRule where
+@[no_expose] def derivTan : CRule where
   id := "calculus.derivative.tan"; legacyId := some (elem 6); shape := .deriv; x := "x"
   body := tan x; result := div one (sq (cos x)); priority := 160
   description := "Derivative of tangent"; provenance := migrated (elem 6)
 
-def derivArctan : CRule where
+@[no_expose] def derivArctan : CRule where
   id := "calculus.derivative.arctan"; legacyId := some (elem 10); shape := .deriv; x := "x"
   body := arctan x; result := div one (add one (sq x)); priority := 200
   description := "Derivative of the inverse tangent"; provenance := migrated (elem 10)
 
-def limitSinDiv : CRule where
+@[no_expose] def limitSinDiv : CRule where
   id := "calculus.limit.sin_div"; legacyId := some (lim 2); shape := .limit; x := "x"
   body := div (sin x) x; result := one; priority := 20
   description := "Limit of sin(x)/x at 0"; provenance := migrated (lim 2)
 
-def limitTanDiv : CRule where
+@[no_expose] def limitTanDiv : CRule where
   id := "calculus.limit.tan_div"; legacyId := some (lim 3); shape := .limit; x := "x"
   body := div (tan x) x; result := one; priority := 30
   description := "Limit of tan(x)/x at 0"; provenance := migrated (lim 3)
 
-def limitOneSubCos : CRule where
+@[no_expose] def limitOneSubCos : CRule where
   id := "calculus.limit.one_sub_cos_div_sq"; legacyId := some (lim 4); shape := .limit; x := "x"
   body := div (sub one (cos x)) (sq x); result := div one (.int 2); priority := 40
   description := "Limit of (1 - cos(x))/x^2 at 0"; provenance := migrated (lim 4)
 
-def limitExpSub : CRule where
+@[no_expose] def limitExpSub : CRule where
   id := "calculus.limit.exp_sub_one_div"; legacyId := some (lim 5); shape := .limit; x := "x"
   body := div (sub (exp x) one) x; result := one; priority := 50
   description := "Limit of (exp(x) - 1)/x at 0"; provenance := migrated (lim 5)
 
-def limitLogAdd : CRule where
+@[no_expose] def limitLogAdd : CRule where
   id := "calculus.limit.log_one_add_div"; legacyId := some (lim 6); shape := .limit; x := "x"
   body := div (ln (add one x)) x; result := one; priority := 60
   description := "Limit of log(1 + x)/x at 0"; provenance := migrated (lim 6)
 
 
-def derivSinh : CRule where
+@[no_expose] def derivSinh : CRule where
   id := "calculus.derivative.sinh"; legacyId := some (elem 7); shape := .deriv; x := "x"
   body := f1 .sinh x; result := f1 .cosh x; priority := 170
   description := "Derivative of the hyperbolic sine"; provenance := migrated (elem 7)
 
-def derivCosh : CRule where
+@[no_expose] def derivCosh : CRule where
   id := "calculus.derivative.cosh"; legacyId := some (elem 8); shape := .deriv; x := "x"
   body := f1 .cosh x; result := f1 .sinh x; priority := 180
   description := "Derivative of the hyperbolic cosine"; provenance := migrated (elem 8)
 
-def derivTanh : CRule where
+@[no_expose] def derivTanh : CRule where
   id := "calculus.derivative.tanh"; legacyId := some (elem 9); shape := .deriv; x := "x"
   body := f1 .tanh x; result := div one (sq (f1 .cosh x)); priority := 190
   description := "Derivative of the hyperbolic tangent"; provenance := migrated (elem 9)
 
-def derivArctanh : CRule where
+@[no_expose] def derivArctanh : CRule where
   id := "calculus.derivative.arctanh"; legacyId := some (elem 11); shape := .deriv; x := "x"
   body := f1 .arctanh x; result := div one (sub one (sq x)); priority := 210
   description := "Derivative of the inverse hyperbolic tangent"; provenance := migrated (elem 11)
 
-def derivArcsin : CRule where
+@[no_expose] def derivArcsin : CRule where
   id := "calculus.derivative.arcsin"; legacyId := some (elem 12); shape := .deriv; x := "x"
   body := f1 .arcsin x; result := div one (root2 (sub one (sq x))); priority := 220
   description := "Derivative of the inverse sine"; provenance := migrated (elem 12)
 
-def derivArccos : CRule where
+@[no_expose] def derivArccos : CRule where
   id := "calculus.derivative.arccos"; legacyId := some (elem 13); shape := .deriv; x := "x"
   body := f1 .arccos x; result := div mone (root2 (sub one (sq x))); priority := 230
   description := "Derivative of the inverse cosine"; provenance := migrated (elem 13)
 
-def derivCot : CRule where
+@[no_expose] def derivCot : CRule where
   id := "calculus.derivative.cot"; legacyId := some (elem 14); shape := .deriv; x := "x"
   body := f1 .cot x; result := div mone (sq (sin x)); priority := 240
   description := "Derivative of cotangent"; provenance := migrated (elem 14)
 
-def derivSec : CRule where
+@[no_expose] def derivSec : CRule where
   id := "calculus.derivative.sec"; legacyId := some (elem 15); shape := .deriv; x := "x"
   body := f1 .sec x; result := mul (f1 .sec x) (tan x); priority := 250
   description := "Derivative of secant"; provenance := migrated (elem 15)
 
-def derivCsc : CRule where
+@[no_expose] def derivCsc : CRule where
   id := "calculus.derivative.csc"; legacyId := some (elem 16); shape := .deriv; x := "x"
   body := f1 .csc x; result := mul (mul mone (f1 .csc x)) (f1 .cot x); priority := 260
   description := "Derivative of cosecant"; provenance := migrated (elem 16)
 
-def derivCoth : CRule where
+@[no_expose] def derivCoth : CRule where
   id := "calculus.derivative.coth"; legacyId := some (elem 17); shape := .deriv; x := "x"
   body := f1 .coth x; result := div mone (sq (f1 .sinh x)); priority := 270
   description := "Derivative of the hyperbolic cotangent"; provenance := migrated (elem 17)
 
-def derivSech : CRule where
+@[no_expose] def derivSech : CRule where
   id := "calculus.derivative.sech"; legacyId := some (elem 18); shape := .deriv; x := "x"
   body := f1 .sech x; result := mul (mul mone (f1 .sech x)) (f1 .tanh x); priority := 280
   description := "Derivative of the hyperbolic secant"; provenance := migrated (elem 18)
 
-def derivCsch : CRule where
+@[no_expose] def derivCsch : CRule where
   id := "calculus.derivative.csch"; legacyId := some (elem 19); shape := .deriv; x := "x"
   body := f1 .csch x; result := mul (mul mone (f1 .csch x)) (f1 .coth x); priority := 290
   description := "Derivative of the hyperbolic cosecant"; provenance := migrated (elem 19)
 
-def derivArcsinh : CRule where
+@[no_expose] def derivArcsinh : CRule where
   id := "calculus.derivative.arcsinh"; legacyId := some (elem 20); shape := .deriv; x := "x"
   body := f1 .arcsinh x; result := div one (root2 (add one (sq x))); priority := 300
   description := "Derivative of the inverse hyperbolic sine"; provenance := migrated (elem 20)
 
-def derivArccosh : CRule where
+@[no_expose] def derivArccosh : CRule where
   id := "calculus.derivative.arccosh"; legacyId := some (elem 21); shape := .deriv; x := "x"
   body := f1 .arccosh x; result := div one (root2 (sub (sq x) one)); priority := 310
   description := "Derivative of the inverse hyperbolic cosine"; provenance := migrated (elem 21)
@@ -523,20 +523,20 @@ def derivArccosh : CRule where
 private def basic (n : Nat) : String := s!"calculus:2-derivatives/2.1-basic-derivatives:{n}"
 
 /-- `limit(a, both_sides, λx. c) ⟶ c` for `c` free of `x`. -/
-def limitConst : CRule where
+@[no_expose] def limitConst : CRule where
   id := "calculus.limit.const"; legacyId := some (lim 1); shape := .limit; x := "x"
   point := .var "a"; body := .var "c"; result := .var "c"; independent := ["c"]; priority := 10
   description := "Limit of a constant"; provenance := migrated (lim 1)
 
 /-- `diff(λx. c) ⟶ λx. 0` for `c` free of `x`. -/
-def derivConst : CRule where
+@[no_expose] def derivConst : CRule where
   id := "calculus.derivative.const"; legacyId := some (basic 1); shape := .deriv; x := "x"
   body := .var "c"; result := .int 0; independent := ["c"]; priority := 70
   description := "Derivative of a constant"; provenance := migrated (basic 1)
 
 /-- `diff(λx. x^n) ⟶ λx. n x^(n - 1)` for `n` free of `x`: false at `n = 0`,
 `x = 0` (`derivPow_counterexample`). -/
-def derivPow : CRule where
+@[no_expose] def derivPow : CRule where
   id := "calculus.derivative.power"; legacyId := some (basic 2); shape := .deriv; x := "x"
   body := .pow x (.var "n"); result := mul (.var "n") (.pow x (add (.var "n") (.int (-1))))
   independent := ["n"]; priority := 80
@@ -544,7 +544,7 @@ def derivPow : CRule where
 
 /-- The strengthened power rule: `derivPow` with the condition `n ≠ 0`
 (Specification V1-R-005e), which excludes the counterexample. -/
-def derivPowNonzero : CRule where
+@[no_expose] def derivPowNonzero : CRule where
   id := "calculus.derivative.power_nonzero"; legacyId := some (basic 2); shape := .deriv; x := "x"
   body := .pow x (.var "n"); result := mul (.var "n") (.pow x (add (.var "n") (.int (-1))))
   independent := ["n"]; conditions := [.ne (.var "n") (.int 0)]; priority := 80
@@ -1074,7 +1074,7 @@ private def arctanComplexFinding : String :=
   "complex: not proved; the mapping of transc1#arctan to Complex.arctan is provisional."
 
 /-- The Calculus catalogue (limits, then derivatives, in v0.1 load order). -/
-def catalog : List CEntry := [
+@[no_expose] def catalog : List CEntry := [
   { rule := limitConst, ruleDecl := ``limitConst,
     proofs := [(.real, ``limitConst_real), (.complex, ``limitConst_complex)] },
   { rule := derivConst, ruleDecl := ``derivConst,

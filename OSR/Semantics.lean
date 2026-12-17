@@ -186,7 +186,7 @@ theorem real_abs_cmp (a : ℝ) : 0 ≤ |a| := abs_nonneg a
 
 /-! ## Entries -/
 
-private def arithInterp (d : Domain) (c : Lean.Name) (obl : List Obligation)
+def arithInterp (d : Domain) (c : Lean.Name) (obl : List Obligation)
     (defn : String := "everywhere") : Interpretation :=
   { domain := d, leanConst := c, assurance := .formallyRelated, definedness := defn,
     justification := "Field operation of the carrier; the CMPs listed hold in any field.",
