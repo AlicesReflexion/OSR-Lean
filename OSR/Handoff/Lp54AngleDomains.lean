@@ -42,8 +42,8 @@ theorem cotWeighted_active : Active .real cotWeighted := by
     norm_num [cotWeighted,weighted,Defined,eval,Interp.real,neg,zero,two,hz]
   · norm_num [cotWeighted,weighted,eval,Interp.real,neg,zero,two]
 
-private noncomputable def nativeCot (z : ℝ) : ℝ := if z = 0 then Real.pi/2 else Real.arctan z⁻¹
-private noncomputable def nativeResidual (y c : ℝ) : Option ℝ :=
+noncomputable def nativeCot (z : ℝ) : ℝ := if z = 0 then Real.pi/2 else Real.arctan z⁻¹
+noncomputable def nativeResidual (y c : ℝ) : Option ℝ :=
   if c=0 then none else some (Real.arctan (y/c))
 
 /-- Classify the native real argument rewrite on all nonzero input denominators. -/

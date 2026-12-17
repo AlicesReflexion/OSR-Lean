@@ -1696,7 +1696,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:11" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#11"
 
 /-- integration.rubi_1_2_3_3_r17 with non-degeneracy conditions (numerically checked) -/
-def rubi1233r17Nondeg : CRule where
+@[no_expose] def rubi1233r17Nondeg : CRule where
   id := "integration.rubi_1_2_3_3_r17_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q")) (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))))
@@ -1713,7 +1713,7 @@ def rubi1233r17Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:17" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#17"
 
 /-- integration.rubi_1_2_3_3_r18 with non-degeneracy conditions (numerically checked) -/
-def rubi1233r18Nondeg : CRule where
+@[no_expose] def rubi1233r18Nondeg : CRule where
   id := "integration.rubi_1_2_3_3_r18_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))))
@@ -1729,7 +1729,7 @@ def rubi1233r18Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:18" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#18"
 
 /-- integration.rubi_1_2_3_3_r26 with non-degeneracy conditions (numerically checked) -/
-def rubi1233r26Nondeg : CRule where
+@[no_expose] def rubi1233r26Nondeg : CRule where
   id := "integration.rubi_1_2_3_3_r26_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:26"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1746,7 +1746,7 @@ def rubi1233r26Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:26" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#26"
 
 /-- integration.rubi_1_2_3_3_r51 with non-degeneracy conditions (numerically checked) -/
-def rubi1233r51Nondeg : CRule where
+@[no_expose] def rubi1233r51Nondeg : CRule where
   id := "integration.rubi_1_2_3_3_r51_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:51"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.var "n")))) (.var "r"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1763,7 +1763,7 @@ def rubi1233r51Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:51" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#51"
 
 /-- integration.rubi_1_2_3_4_r18 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r18Nondeg : CRule where
+@[no_expose] def rubi1234r18Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r18_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1780,7 +1780,7 @@ def rubi1234r18Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:18" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#18"
 
 /-- integration.rubi_1_2_3_4_r31 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r31Nondeg : CRule where
+@[no_expose] def rubi1234r31Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r31_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:31"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1801,7 +1801,7 @@ def rubi1234r31Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:31" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#31"
 
 /-- integration.rubi_1_2_3_4_r32 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r32Nondeg : CRule where
+@[no_expose] def rubi1234r32Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r32_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:32"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1821,7 +1821,7 @@ def rubi1234r32Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:32" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#32"
 
 /-- integration.rubi_1_2_3_4_r35 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r35Nondeg : CRule where
+@[no_expose] def rubi1234r35Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r35_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:35"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1840,7 +1840,7 @@ def rubi1234r35Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:35" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#35"
 
 /-- integration.rubi_1_2_3_4_r36 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r36Nondeg : CRule where
+@[no_expose] def rubi1234r36Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r36_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:36"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1858,7 +1858,7 @@ def rubi1234r36Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:36" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#36"
 
 /-- integration.rubi_1_2_3_4_r37 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r37Nondeg : CRule where
+@[no_expose] def rubi1234r37Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r37_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:37"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1878,7 +1878,7 @@ def rubi1234r37Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:37" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#37"
 
 /-- integration.rubi_1_2_3_4_r39 with non-degeneracy conditions (numerically checked) -/
-def rubi1234r39Nondeg : CRule where
+@[no_expose] def rubi1234r39Nondeg : CRule where
   id := "integration.rubi_1_2_3_4_r39_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:39"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1897,7 +1897,7 @@ def rubi1234r39Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:39" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#39"
 
 /-- integration.rubi_1_2_3_5_r3 with non-degeneracy conditions (numerically checked) -/
-def rubi1235r3Nondeg : CRule where
+@[no_expose] def rubi1235r3Nondeg : CRule where
   id := "integration.rubi_1_2_3_5_r3_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:3"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n2")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1912,7 +1912,7 @@ def rubi1235r3Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:3" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p.m#3"
 
 /-- integration.rubi_1_2_3_5_r6 with non-degeneracy conditions (numerically checked) -/
-def rubi1235r6Nondeg : CRule where
+@[no_expose] def rubi1235r6Nondeg : CRule where
   id := "integration.rubi_1_2_3_5_r6_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:6"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "f") (.pow (.var "x") (.var "n2")))) (.app2 .mul (.var "g") (.pow (.var "x") (.var "n3")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1929,7 +1929,7 @@ def rubi1235r6Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:6" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p.m#6"
 
 /-- integration.rubi_1_2_3_5_r7 with non-degeneracy conditions (numerically checked) -/
-def rubi1235r7Nondeg : CRule where
+@[no_expose] def rubi1235r7Nondeg : CRule where
   id := "integration.rubi_1_2_3_5_r7_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:7"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n2")))) (.app2 .mul (.var "g") (.pow (.var "x") (.var "n3")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1946,7 +1946,7 @@ def rubi1235r7Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:7" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p.m#7"
 
 /-- integration.rubi_1_2_3_5_r8 with non-degeneracy conditions (numerically checked) -/
-def rubi1235r8Nondeg : CRule where
+@[no_expose] def rubi1235r8Nondeg : CRule where
   id := "integration.rubi_1_2_3_5_r8_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:8"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "g") (.pow (.var "x") (.var "n3")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1963,7 +1963,7 @@ def rubi1235r8Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:8" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p.m#8"
 
 /-- integration.rubi_1_2_3_5_r9 with non-degeneracy conditions (numerically checked) -/
-def rubi1235r9Nondeg : CRule where
+@[no_expose] def rubi1235r9Nondeg : CRule where
   id := "integration.rubi_1_2_3_5_r9_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:9"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "g") (.pow (.var "x") (.var "n3")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1980,7 +1980,7 @@ def rubi1235r9Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:9" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p.m#9"
 
 /-- integration.rubi_1_2_3_6_r3 with non-degeneracy conditions (numerically checked) -/
-def rubi1236r3Nondeg : CRule where
+@[no_expose] def rubi1236r3Nondeg : CRule where
   id := "integration.rubi_1_2_3_6_r3_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p:3"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "f") (.pow (.var "x") (.var "n2"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -1996,7 +1996,7 @@ def rubi1236r3Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p:3" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p.m#3"
 
 /-- integration.rubi_1_2_3_6_r4 with non-degeneracy conditions (numerically checked) -/
-def rubi1236r4Nondeg : CRule where
+@[no_expose] def rubi1236r4Nondeg : CRule where
   id := "integration.rubi_1_2_3_6_r4_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p:4"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.app2 .add (.var "d") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n2"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
@@ -2012,7 +2012,7 @@ def rubi1236r4Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p:4" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p.m#4"
 
 /-- integration.rubi_1_3_1_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi131r1Nondeg : CRule where
+@[no_expose] def rubi131r1Nondeg : CRule where
   id := "integration.rubi_1_3_1_r1_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.1 P(x)^p:1"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.var "p"))
@@ -2029,7 +2029,7 @@ def rubi131r1Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.1 P(x)^p:1" "1 Algebraic functions/1.3 Miscellaneous/1.3.1 P(x)^p.m#1"
 
 /-- integration.rubi_1_3_3_r23 with non-degeneracy conditions (numerically checked) -/
-def rubi133r23Nondeg : CRule where
+@[no_expose] def rubi133r23Nondeg : CRule where
   id := "integration.rubi_1_3_3_r23_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:23"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .root (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.int 2))) (.app2 .mul (.app2 .mul (.var "b") (.var "x")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))) (.int 2)) (.pow (.app2 .mul (.var "x") (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
@@ -2045,7 +2045,7 @@ def rubi133r23Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:23" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#23"
 
 /-- integration.rubi_1_3_3_r27 with non-degeneracy conditions (numerically checked) -/
-def rubi133r27Nondeg : CRule where
+@[no_expose] def rubi133r27Nondeg : CRule where
   id := "integration.rubi_1_3_3_r27_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:27"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1))))
@@ -2060,7 +2060,7 @@ def rubi133r27Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:27" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#27"
 
 /-- integration.rubi_1_3_3_r28 with non-degeneracy conditions (numerically checked) -/
-def rubi133r28Nondeg : CRule where
+@[no_expose] def rubi133r28Nondeg : CRule where
   id := "integration.rubi_1_3_3_r28_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:28"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1))))
@@ -2075,7 +2075,7 @@ def rubi133r28Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:28" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#28"
 
 /-- integration.rubi_1_3_3_r36 with non-degeneracy conditions (numerically checked) -/
-def rubi133r36Nondeg : CRule where
+@[no_expose] def rubi133r36Nondeg : CRule where
   id := "integration.rubi_1_3_3_r36_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:36"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))
@@ -2091,7 +2091,7 @@ def rubi133r36Nondeg : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:36" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#36"
 
 /-- integration.rubi_2_3_r37 with non-degeneracy conditions (numerically checked) -/
-def rubi23r37Nondeg : CRule where
+@[no_expose] def rubi23r37Nondeg : CRule where
   id := "integration.rubi_2_3_r37_nondegenerate"; legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:37"
   shape := .antiderivRec; x := "x"
   body := (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))
@@ -2103,7 +2103,7 @@ def rubi23r37Nondeg : CRule where
   description := "RUBI 2.3 #37"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:37" "2 Exponentials/2.3 Miscellaneous exponentials.m#37"
 
-def rubi23r54Nondeg : CRule where
+@[no_expose] def rubi23r54Nondeg : CRule where
   id := "integration.rubi_2_3_r54_nondegenerate"; legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:54"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "G") (.app2 .mul (.var "h") (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.pow (.var "H") (.app2 .mul (.var "t") (.app2 .add (.var "r") (.app2 .mul (.var "s") (.var "x")))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p")))
@@ -2118,7 +2118,7 @@ def rubi23r54Nondeg : CRule where
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:54" "2 Exponentials/2.3 Miscellaneous exponentials.m#54"
 
 /-- integration.rubi_3_1_2_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi312r2Nondeg : CRule where
+@[no_expose] def rubi312r2Nondeg : CRule where
   id := "integration.rubi_3_1_2_r2_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:2"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.var "x") (.int (-1))))
@@ -2132,7 +2132,7 @@ def rubi312r2Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:2" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#2"
 
 /-- integration.rubi_3_1_2_r7 with non-degeneracy conditions (numerically checked) -/
-def rubi312r7Nondeg : CRule where
+@[no_expose] def rubi312r7Nondeg : CRule where
   id := "integration.rubi_3_1_2_r7_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:7"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.int (-1))))
@@ -2147,7 +2147,7 @@ def rubi312r7Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:7" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#7"
 
 /-- integration.rubi_3_1_4_r3 with non-degeneracy conditions (numerically checked) -/
-def rubi314r3Nondeg : CRule where
+@[no_expose] def rubi314r3Nondeg : CRule where
   id := "integration.rubi_3_1_4_r3_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:3"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
@@ -2166,7 +2166,7 @@ def rubi314r3Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:3" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#3"
 
 /-- integration.rubi_3_1_5_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi315r1Nondeg : CRule where
+@[no_expose] def rubi315r1Nondeg : CRule where
   id := "integration.rubi_3_1_5_r1_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.int 2)) (.int (-1))))
@@ -2179,7 +2179,7 @@ def rubi315r1Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:1" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#1"
 
 /-- integration.rubi_3_1_5_r27 with non-degeneracy conditions (numerically checked) -/
-def rubi315r27Nondeg : CRule where
+@[no_expose] def rubi315r27Nondeg : CRule where
   id := "integration.rubi_3_1_5_r27_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "q"))) (.pow (.var "x") (.int (-1))))
@@ -2193,7 +2193,7 @@ def rubi315r27Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#27"
 
 /-- integration.rubi_3_1_5_r4 with non-degeneracy conditions (numerically checked) -/
-def rubi315r4Nondeg : CRule where
+@[no_expose] def rubi315r4Nondeg : CRule where
   id := "integration.rubi_3_1_5_r4_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:4"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
@@ -2212,7 +2212,7 @@ def rubi315r4Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:4" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#4"
 
 /-- integration.rubi_3_2_1_r15 with non-degeneracy conditions (numerically checked) -/
-def rubi321r15Nondeg : CRule where
+@[no_expose] def rubi321r15Nondeg : CRule where
   id := "integration.rubi_3_2_1_r15_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:15"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
@@ -2231,7 +2231,7 @@ def rubi321r15Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:15" "3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m#15"
 
 /-- integration.rubi_3_2_1_r16 with non-degeneracy conditions (numerically checked) -/
-def rubi321r16Nondeg : CRule where
+@[no_expose] def rubi321r16Nondeg : CRule where
   id := "integration.rubi_3_2_1_r16_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:16"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
@@ -2253,7 +2253,7 @@ def rubi321r16Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:16" "3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m#16"
 
 /-- integration.rubi_3_2_1_r17 with non-degeneracy conditions (numerically checked) -/
-def rubi321r17Nondeg : CRule where
+@[no_expose] def rubi321r17Nondeg : CRule where
   id := "integration.rubi_3_2_1_r17_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:17"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
@@ -2272,7 +2272,7 @@ def rubi321r17Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:17" "3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m#17"
 
 /-- integration.rubi_3_2_1_r18 with non-degeneracy conditions (numerically checked) -/
-def rubi321r18Nondeg : CRule where
+@[no_expose] def rubi321r18Nondeg : CRule where
   id := "integration.rubi_3_2_1_r18_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:18"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
@@ -2293,7 +2293,7 @@ def rubi321r18Nondeg : CRule where
   description := "RUBI 3.2.1 #18"
   provenance := migrated "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:18" "3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m#18"
 
-def rubi322r1Nondeg : CRule where
+@[no_expose] def rubi322r1Nondeg : CRule where
   id := "integration.rubi_3_2_2_r1_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x")))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))))
@@ -2311,7 +2311,7 @@ def rubi322r1Nondeg : CRule where
   description := "RUBI 3.2.2 #1"
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:1" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#1"
 
-def rubi322r16Nondeg : CRule where
+@[no_expose] def rubi322r16Nondeg : CRule where
   id := "integration.rubi_3_2_2_r16_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:16"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .mul (.var "h") (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
@@ -2327,7 +2327,7 @@ def rubi322r16Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:16" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#16"
 
 /-- integration.rubi_3_2_2_r17 with non-degeneracy conditions (numerically checked) -/
-def rubi322r17Nondeg : CRule where
+@[no_expose] def rubi322r17Nondeg : CRule where
   id := "integration.rubi_3_2_2_r17_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .mul (.var "h") (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
@@ -2346,7 +2346,7 @@ def rubi322r17Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:17" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#17"
 
 /-- integration.rubi_3_2_2_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi322r2Nondeg : CRule where
+@[no_expose] def rubi322r2Nondeg : CRule where
   id := "integration.rubi_3_2_2_r2_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:2"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x")))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))))
@@ -2368,7 +2368,7 @@ def rubi322r2Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:2" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#2"
 
 /-- integration.rubi_3_2_2_r3 with non-degeneracy conditions (numerically checked) -/
-def rubi322r3Nondeg : CRule where
+@[no_expose] def rubi322r3Nondeg : CRule where
   id := "integration.rubi_3_2_2_r3_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:3"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
@@ -2388,7 +2388,7 @@ def rubi322r3Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:3" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#3"
 
 /-- integration.rubi_3_2_2_r4 with non-degeneracy conditions (numerically checked) -/
-def rubi322r4Nondeg : CRule where
+@[no_expose] def rubi322r4Nondeg : CRule where
   id := "integration.rubi_3_2_2_r4_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
@@ -2410,7 +2410,7 @@ def rubi322r4Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#4"
 
 /-- integration.rubi_3_2_2_r5 with non-degeneracy conditions (numerically checked) -/
-def rubi322r5Nondeg : CRule where
+@[no_expose] def rubi322r5Nondeg : CRule where
   id := "integration.rubi_3_2_2_r5_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
@@ -2429,7 +2429,7 @@ def rubi322r5Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#5"
 
 /-- integration.rubi_3_2_2_r7 with non-degeneracy conditions (numerically checked) -/
-def rubi322r7Nondeg : CRule where
+@[no_expose] def rubi322r7Nondeg : CRule where
   id := "integration.rubi_3_2_2_r7_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:7"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
@@ -2449,7 +2449,7 @@ def rubi322r7Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:7" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#7"
 
 /-- integration.rubi_3_2_2_r8 with non-degeneracy conditions (numerically checked) -/
-def rubi322r8Nondeg : CRule where
+@[no_expose] def rubi322r8Nondeg : CRule where
   id := "integration.rubi_3_2_2_r8_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:8"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
@@ -2472,7 +2472,7 @@ def rubi322r8Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:8" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#8"
 
 /-- integration.rubi_3_2_3_r11 with non-degeneracy conditions (numerically checked) -/
-def rubi323r11Nondeg : CRule where
+@[no_expose] def rubi323r11Nondeg : CRule where
   id := "integration.rubi_3_2_3_r11_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:11"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))))) (.var "n")) (.pow (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x"))) (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1))))
@@ -2488,7 +2488,7 @@ def rubi323r11Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:11" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#11"
 
 /-- integration.rubi_3_3_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi33r1Nondeg : CRule where
+@[no_expose] def rubi33r1Nondeg : CRule where
   id := "integration.rubi_3_3_r1_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:1"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.var "p"))
@@ -2502,7 +2502,7 @@ def rubi33r1Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:1" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#1"
 
 /-- integration.rubi_3_3_r14 with non-degeneracy conditions (numerically checked) -/
-def rubi33r14Nondeg : CRule where
+@[no_expose] def rubi33r14Nondeg : CRule where
   id := "integration.rubi_3_3_r14_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:14"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.int (-1))))
@@ -2518,7 +2518,7 @@ def rubi33r14Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:14" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#14"
 
 /-- integration.rubi_3_3_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi33r2Nondeg : CRule where
+@[no_expose] def rubi33r2Nondeg : CRule where
   id := "integration.rubi_3_3_r2_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:2"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.var "p")))
@@ -2534,7 +2534,7 @@ def rubi33r2Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:2" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#2"
 
 /-- integration.rubi_3_3_r20 with non-degeneracy conditions (numerically checked) -/
-def rubi33r20Nondeg : CRule where
+@[no_expose] def rubi33r20Nondeg : CRule where
   id := "integration.rubi_3_3_r20_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:20"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "r"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.var "p")))
@@ -2554,7 +2554,7 @@ def rubi33r20Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:20" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#20"
 
 /-- integration.rubi_3_3_r37 with non-degeneracy conditions (numerically checked) -/
-def rubi33r37Nondeg : CRule where
+@[no_expose] def rubi33r37Nondeg : CRule where
   id := "integration.rubi_3_3_r37_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:37"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "k") (.app2 .mul (.var "l") (.var "x"))) (.var "r")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.var "p"))) (.app2 .add (.var "f") (.app2 .mul (.var "g") (.app1 .ln (.app2 .mul (.var "h") (.pow (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.var "m")))))))
@@ -2570,7 +2570,7 @@ def rubi33r37Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:37" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#37"
 
 /-- integration.rubi_3_3_r46 with non-degeneracy conditions (numerically checked) -/
-def rubi33r46Nondeg : CRule where
+@[no_expose] def rubi33r46Nondeg : CRule where
   id := "integration.rubi_3_3_r46_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:46"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "k") (.app2 .mul (.var "l") (.var "x"))) (.var "r")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))))))) (.app2 .add (.var "f") (.app2 .mul (.var "g") (.app1 .ln (.app2 .mul (.var "h") (.pow (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.var "m")))))))
@@ -2585,7 +2585,7 @@ def rubi33r46Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:46" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#46"
 
 /-- integration.rubi_3_4_r28 with non-degeneracy conditions (numerically checked) -/
-def rubi34r28Nondeg : CRule where
+@[no_expose] def rubi34r28Nondeg : CRule where
   id := "integration.rubi_3_4_r28_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:28"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")))) (.var "p")))))) (.var "q"))
@@ -2601,7 +2601,7 @@ def rubi34r28Nondeg : CRule where
   description := "RUBI 3.4 #28"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:28" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#28"
 
-def rubi35r20Nondeg : CRule where
+@[no_expose] def rubi35r20Nondeg : CRule where
   id := "integration.rubi_3_5_r20_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:20"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "e") (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.var "r")))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "b") (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.var "q")))) (.var "p"))) (.pow (.var "x") (.int (-1))))
@@ -2616,7 +2616,7 @@ def rubi35r20Nondeg : CRule where
   provenance := migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:20" "3 Logarithms/3.5 Miscellaneous logarithms.m#20"
 
 /-- integration.rubi_4_1_0_1_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi4101r1Nondeg : CRule where
+@[no_expose] def rubi4101r1Nondeg : CRule where
   id := "integration.rubi_4_1_0_1_r1_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:1"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2630,7 +2630,7 @@ def rubi4101r1Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:1" "4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n.m#1"
 
 /-- integration.rubi_4_1_0_2_r15 with non-degeneracy conditions (numerically checked) -/
-def rubi4102r15Nondeg : CRule where
+@[no_expose] def rubi4102r15Nondeg : CRule where
   id := "integration.rubi_4_1_0_2_r15_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:15"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "a") (.app1 .sec (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2643,7 +2643,7 @@ def rubi4102r15Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:15" "4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n.m#15"
 
 /-- integration.rubi_4_1_0_2_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi4102r2Nondeg : CRule where
+@[no_expose] def rubi4102r2Nondeg : CRule where
   id := "integration.rubi_4_1_0_2_r2_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:2"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "m")) (.pow (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "n")))
@@ -2660,7 +2660,7 @@ def rubi4102r2Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:2" "4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n.m#2"
 
 /-- integration.rubi_4_1_0_3_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi4103r2Nondeg : CRule where
+@[no_expose] def rubi4103r2Nondeg : CRule where
   id := "integration.rubi_4_1_0_3_r2_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.0.3 (a csc)^m (b sec)^n:2"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "m")) (.pow (.app1 .sec (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "n")))
@@ -2677,7 +2677,7 @@ def rubi4103r2Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.3 (a csc)^m (b sec)^n:2" "4 Trig functions/4.1 Sine/4.1.0.3 (a csc)^m (b sec)^n.m#2"
 
 /-- integration.rubi_4_1_1_1_r11 with non-degeneracy conditions (numerically checked) -/
-def rubi4111r11Nondeg : CRule where
+@[no_expose] def rubi4111r11Nondeg : CRule where
   id := "integration.rubi_4_1_1_1_r11_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:11"
   shape := .antideriv; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int 2))
@@ -2689,7 +2689,7 @@ def rubi4111r11Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:11" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#11"
 
 /-- integration.rubi_4_1_1_1_r16 with non-degeneracy conditions (numerically checked) -/
-def rubi4111r16Nondeg : CRule where
+@[no_expose] def rubi4111r16Nondeg : CRule where
   id := "integration.rubi_4_1_1_1_r16_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:16"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int 2)) (.int (-1))))
@@ -2704,7 +2704,7 @@ def rubi4111r16Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:16" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#16"
 
 /-- integration.rubi_4_1_1_1_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi4111r2Nondeg : CRule where
+@[no_expose] def rubi4111r2Nondeg : CRule where
   id := "integration.rubi_4_1_1_1_r2_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:2"
   shape := .antideriv; x := "x"
   body := (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.var "d") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.int 2))
@@ -2716,7 +2716,7 @@ def rubi4111r2Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:2" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#2"
 
 /-- integration.rubi_4_1_1_1_r6 with non-degeneracy conditions (numerically checked) -/
-def rubi4111r6Nondeg : CRule where
+@[no_expose] def rubi4111r6Nondeg : CRule where
   id := "integration.rubi_4_1_1_1_r6_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:6"
   shape := .antideriv; x := "x"
   body := (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))
@@ -2728,7 +2728,7 @@ def rubi4111r6Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:6" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#6"
 
 /-- integration.rubi_4_1_1_2_r24 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r24Nondeg : CRule where
+@[no_expose] def rubi4112r24Nondeg : CRule where
   id := "integration.rubi_4_1_1_2_r24_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:24"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
@@ -2746,7 +2746,7 @@ def rubi4112r24Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:24" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#24"
 
 /-- integration.rubi_4_1_1_2_r25 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r25Nondeg : CRule where
+@[no_expose] def rubi4112r25Nondeg : CRule where
   id := "integration.rubi_4_1_1_2_r25_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:25"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
@@ -2764,7 +2764,7 @@ def rubi4112r25Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:25" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#25"
 
 /-- integration.rubi_4_1_1_2_r26 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r26Nondeg : CRule where
+@[no_expose] def rubi4112r26Nondeg : CRule where
   id := "integration.rubi_4_1_1_2_r26_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:26"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
@@ -2782,7 +2782,7 @@ def rubi4112r26Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:26" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#26"
 
 /-- integration.rubi_4_1_1_2_r3_x with non-degeneracy conditions (numerically checked) -/
-def rubi4112r3xNondeg : CRule where
+@[no_expose] def rubi4112r3xNondeg : CRule where
   id := "integration.rubi_4_1_1_2_r3_x_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:3"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -2796,7 +2796,7 @@ def rubi4112r3xNondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:3" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#3"
 
 /-- integration.rubi_4_1_1_2_r33 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r33xNondeg : CRule where
+@[no_expose] def rubi4112r33xNondeg : CRule where
   id := "integration.rubi_4_1_1_2_r33_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:33"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
@@ -2812,7 +2812,7 @@ def rubi4112r33xNondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:33" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#33"
 
 /-- integration.rubi_4_1_1_3_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi4113r1xNondeg : CRule where
+@[no_expose] def rubi4113r1xNondeg : CRule where
   id := "integration.rubi_4_1_1_3_r1_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.3 (g tan)^p (a+b sin)^m:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
@@ -2828,7 +2828,7 @@ def rubi4113r1xNondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.3 (g tan)^p (a+b sin)^m:1" "4 Trig functions/4.1 Sine/4.1.1.3 (g tan)^p (a+b sin)^m.m#1"
 
 /-- integration.rubi_4_1_10_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r1Nondeg : CRule where
+@[no_expose] def rubi4110r1Nondeg : CRule where
   id := "integration.rubi_4_1_10_r1_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))
@@ -2842,7 +2842,7 @@ def rubi4110r1Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:1" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#1"
 
 /-- integration.rubi_4_1_10_r15 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r15Nondeg : CRule where
+@[no_expose] def rubi4110r15Nondeg : CRule where
   id := "integration.rubi_4_1_10_r15_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:15"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.pow (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2856,7 +2856,7 @@ def rubi4110r15Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:15" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#15"
 
 /-- integration.rubi_4_1_10_r16 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r16Nondeg : CRule where
+@[no_expose] def rubi4110r16Nondeg : CRule where
   id := "integration.rubi_4_1_10_r16_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:16"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2872,7 +2872,7 @@ def rubi4110r16Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:16" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#16"
 
 /-- integration.rubi_4_1_10_r19 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r19Nondeg : CRule where
+@[no_expose] def rubi4110r19Nondeg : CRule where
   id := "integration.rubi_4_1_10_r19_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2888,7 +2888,7 @@ def rubi4110r19Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:19" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#19"
 
 /-- integration.rubi_4_1_10_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r2Nondeg : CRule where
+@[no_expose] def rubi4110r2Nondeg : CRule where
   id := "integration.rubi_4_1_10_r2_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:2"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))
@@ -2902,7 +2902,7 @@ def rubi4110r2Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:2" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#2"
 
 /-- integration.rubi_4_1_10_r20 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r20Nondeg : CRule where
+@[no_expose] def rubi4110r20Nondeg : CRule where
   id := "integration.rubi_4_1_10_r20_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:20"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.pow (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2917,7 +2917,7 @@ def rubi4110r20Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:20" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#20"
 
 /-- integration.rubi_4_1_10_r21 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r21Nondeg : CRule where
+@[no_expose] def rubi4110r21Nondeg : CRule where
   id := "integration.rubi_4_1_10_r21_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:21"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
@@ -2934,7 +2934,7 @@ def rubi4110r21Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:21" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#21"
 
 /-- integration.rubi_4_1_10_r29 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r29Nondeg : CRule where
+@[no_expose] def rubi4110r29Nondeg : CRule where
   id := "integration.rubi_4_1_10_r29_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:29"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.int (-1))))
@@ -2951,7 +2951,7 @@ def rubi4110r29Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:29" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#29"
 
 /-- integration.rubi_4_1_10_r30 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r30Nondeg : CRule where
+@[no_expose] def rubi4110r30Nondeg : CRule where
   id := "integration.rubi_4_1_10_r30_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:30"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n")))
@@ -2971,7 +2971,7 @@ def rubi4110r30Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:30" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#30"
 
 /-- integration.rubi_4_1_10_r8 with non-degeneracy conditions (numerically checked) -/
-def rubi4110r8Nondeg : CRule where
+@[no_expose] def rubi4110r8Nondeg : CRule where
   id := "integration.rubi_4_1_10_r8_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))
@@ -2986,7 +2986,7 @@ def rubi4110r8Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:8" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#8"
 
 /-- integration.rubi_4_1_11_r13_x with non-degeneracy conditions (numerically checked) -/
-def rubi4111r13xNondeg : CRule where
+@[no_expose] def rubi4111r13xNondeg : CRule where
   id := "integration.rubi_4_1_11_r13_x_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:13"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))
@@ -3003,7 +3003,7 @@ def rubi4111r13xNondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:13" "4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin.m#13"
 
 /-- integration.rubi_4_1_11_r14 with non-degeneracy conditions (numerically checked) -/
-def rubi4111r14Nondeg : CRule where
+@[no_expose] def rubi4111r14Nondeg : CRule where
   id := "integration.rubi_4_1_11_r14_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:14"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))
@@ -3020,7 +3020,7 @@ def rubi4111r14Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:14" "4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin.m#14"
 
 /-- integration.rubi_4_1_12_r10 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r10Nondeg : CRule where
+@[no_expose] def rubi4112r10Nondeg : CRule where
   id := "integration.rubi_4_1_12_r10_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:10"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))) (.var "p"))
@@ -3039,7 +3039,7 @@ def rubi4112r10Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:10" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#10"
 
 /-- integration.rubi_4_1_12_r11_x with non-degeneracy conditions (numerically checked) -/
-def rubi4112r11xNondeg : CRule where
+@[no_expose] def rubi4112r11xNondeg : CRule where
   id := "integration.rubi_4_1_12_r11_x_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:11"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))) (.var "p"))
@@ -3056,7 +3056,7 @@ def rubi4112r11xNondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:11" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#11"
 
 /-- integration.rubi_4_1_12_r12 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r12Nondeg : CRule where
+@[no_expose] def rubi4112r12Nondeg : CRule where
   id := "integration.rubi_4_1_12_r12_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:12"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))) (.var "p"))
@@ -3073,7 +3073,7 @@ def rubi4112r12Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:12" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#12"
 
 /-- integration.rubi_4_1_12_r31_b with non-degeneracy conditions (numerically checked) -/
-def rubi4112r31yNondeg : CRule where
+@[no_expose] def rubi4112r31yNondeg : CRule where
   id := "integration.rubi_4_1_12_r31_b_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:31"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
@@ -3088,7 +3088,7 @@ def rubi4112r31yNondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:31" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#31"
 
 /-- integration.rubi_4_1_12_r32 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r32Nondeg : CRule where
+@[no_expose] def rubi4112r32Nondeg : CRule where
   id := "integration.rubi_4_1_12_r32_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:32"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
@@ -3103,7 +3103,7 @@ def rubi4112r32Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:32" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#32"
 
 /-- integration.rubi_4_1_12_r51 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r51Nondeg : CRule where
+@[no_expose] def rubi4112r51Nondeg : CRule where
   id := "integration.rubi_4_1_12_r51_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:51"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
@@ -3118,7 +3118,7 @@ def rubi4112r51Nondeg : CRule where
   description := "RUBI 4.1.12 #51"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:51" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#51"
 
-def rubi4112r52Nondeg : CRule where
+@[no_expose] def rubi4112r52Nondeg : CRule where
   id := "integration.rubi_4_1_12_r52_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:52"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
@@ -3134,7 +3134,7 @@ def rubi4112r52Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:52" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#52"
 
 /-- integration.rubi_4_1_12_r75 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r75Nondeg : CRule where
+@[no_expose] def rubi4112r75Nondeg : CRule where
   id := "integration.rubi_4_1_12_r75_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:75"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))) (.var "p")))
@@ -3151,7 +3151,7 @@ def rubi4112r75Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:75" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#75"
 
 /-- integration.rubi_4_1_12_r76 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r76Nondeg : CRule where
+@[no_expose] def rubi4112r76Nondeg : CRule where
   id := "integration.rubi_4_1_12_r76_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:76"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))) (.var "p")))
@@ -3168,7 +3168,7 @@ def rubi4112r76Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:76" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#76"
 
 /-- integration.rubi_4_1_12_r9 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r9Nondeg : CRule where
+@[no_expose] def rubi4112r9Nondeg : CRule where
   id := "integration.rubi_4_1_12_r9_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:9"
   shape := .antiderivSubst; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))) (.var "p"))
@@ -3187,7 +3187,7 @@ def rubi4112r9Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:9" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#9"
 
 /-- integration.rubi_4_1_2_1_r1 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r1Nondeg : CRule where
+@[no_expose] def rubi4121r1Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r1_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:1"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -3200,7 +3200,7 @@ def rubi4121r1Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:1" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#1"
 
 /-- integration.rubi_4_1_2_1_r13 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r13Nondeg : CRule where
+@[no_expose] def rubi4121r13Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r13_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:13"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
@@ -3214,7 +3214,7 @@ def rubi4121r13Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:13" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#13"
 
 /-- integration.rubi_4_1_2_1_r15 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r15Nondeg : CRule where
+@[no_expose] def rubi4121r15Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r15_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:15"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "m")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -3228,7 +3228,7 @@ def rubi4121r15Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:15" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#15"
 
 /-- integration.rubi_4_1_2_1_r16 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r16Nondeg : CRule where
+@[no_expose] def rubi4121r16Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r16_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:16"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -3243,7 +3243,7 @@ def rubi4121r16Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:16" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#16"
 
 /-- integration.rubi_4_1_2_1_r17 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r17Nondeg : CRule where
+@[no_expose] def rubi4121r17Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r17_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -3259,7 +3259,7 @@ def rubi4121r17Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:17" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#17"
 
 /-- integration.rubi_4_1_2_1_r18 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r18Nondeg : CRule where
+@[no_expose] def rubi4121r18Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r18_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -3275,7 +3275,7 @@ def rubi4121r18Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:18" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#18"
 
 /-- integration.rubi_4_1_2_1_r19 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r19Nondeg : CRule where
+@[no_expose] def rubi4121r19Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r19_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.int (-1))))
@@ -3291,7 +3291,7 @@ def rubi4121r19Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:19" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#19"
 
 /-- integration.rubi_4_1_2_1_r2 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r2Nondeg : CRule where
+@[no_expose] def rubi4121r2Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r2_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:2"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
@@ -3305,7 +3305,7 @@ def rubi4121r2Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:2" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#2"
 
 /-- integration.rubi_4_1_2_1_r23 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r23Nondeg : CRule where
+@[no_expose] def rubi4121r23Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r23_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:23"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
@@ -3321,7 +3321,7 @@ def rubi4121r23Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:23" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#23"
 
 /-- integration.rubi_4_1_2_1_r25 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r25Nondeg : CRule where
+@[no_expose] def rubi4121r25Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r25_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:25"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
@@ -3336,7 +3336,7 @@ def rubi4121r25Nondeg : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:25" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#25"
 
 /-- integration.rubi_4_1_2_1_r26 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r26Nondeg : CRule where
+@[no_expose] def rubi4121r26Nondeg : CRule where
   id := "integration.rubi_4_1_2_1_r26_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:26"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))

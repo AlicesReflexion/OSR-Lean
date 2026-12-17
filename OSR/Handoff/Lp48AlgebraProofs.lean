@@ -11,7 +11,7 @@ local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-private def coefficient : Expr :=
+def coefficient : Expr :=
   .app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))
 
 theorem r141c42_weighted (I : Interp K) :

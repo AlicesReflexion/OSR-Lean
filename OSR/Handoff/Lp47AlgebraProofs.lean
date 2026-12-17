@@ -110,7 +110,7 @@ private theorem affine_ratio {F : Type*} [Field F] {a b c d e y : F}
     _ = e*(b*c+b*d*y) := by rw [show a*d=b*c by linear_combination -rel]
     _ = d*(c+d*y)*(b*e*d⁻¹) := by field_simp [hd]
 
-private def multiplier : Expr := .pow (.app2 .mul (.app2 .mul (.var "b") (.var "e"))
+def multiplier : Expr := .pow (.app2 .mul (.app2 .mul (.var "b") (.var "e"))
   (.pow (.var "d") (.int (-1)))) (.var "p")
 
 theorem r141c56Nondeg_weighted (I : Interp K) :
