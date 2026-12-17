@@ -23,19 +23,42 @@ Rules followed by every patch:
 
 ## Mathlib changes that broke proofs
 
-### `Real.le` is no longer irreducible
+### `irreducible_def` replaced by `@[no_expose] def`
 
-Mathlib `56a0058` defined `≤` on `ℝ` with `private irreducible_def le`.
-Mathlib `fc4f59e` uses a plain `private def le` (in
-`Mathlib/Basic/Real/Basic.lean`), so `x ≤ y` on `ℝ` now unfolds to
-`x < y ∨ x = y` at default transparency.  The `sampleDomain` tactic used in
-the witness files runs `repeat' constructor`, which now splits a real `0 ≤ e`
-goal into `Or.inl` and leaves the unprovable `0 < e` (for example `0 < z ^ 2`
-for every `z`), where it used to stop and let `positivity` close `0 ≤ e`.
+Between `56a0058` and `fc4f59e` Mathlib replaced `irreducible_def` with
+`@[no_expose] def` throughout (about a hundred definitions), relying on the
+module system to keep the bodies opaque.  OSR's files are not `module`s, and
+a non-module file sees the bodies of `@[no_expose]` definitions, so these
+definitions became transparent to OSR's tactics.  Two kinds of failure
+follow, both in proofs that are unchanged and were fine at `56a0058`:
 
-Fix: `attribute [local irreducible] Real.instLE` after the imports, which
-restores the old opacity of real `≤` for that file only.  The proofs are
-unchanged.
+- **Real `≤` and `<` unfold.**  `Real.le` and `Real.lt` used to be
+  `private irreducible_def`.  Now `x ≤ y` on `ℝ` unfolds to `x < y ∨ x = y`,
+  so `constructor` (in `repeat' constructor`, e.g. the `sampleDomain`
+  macro) splits a goal `0 ≤ e` into `Or.inl` and leaves the false `0 < e`
+  (e.g. `0 < z ^ 2` for every `z`), and `tauto` splits a hypothesis
+  `0 ≤ e` into cases it cannot reassemble.
+- **Real arithmetic and `Complex.exp` unfold.**  `Real.add`, `Real.mul`,
+  `Real.neg`, `Real.inv'`, `Real.zero`, `Real.one`, `Real.sup`, `Real.inf`,
+  and `Complex.exp` used to be irreducible.  Defeq checks and `whnf` (for
+  example elaborating `zero ▸ Real.sinh_zero`, or `HasDerivAt.comp` on a
+  real expression) now unfold real addition down to Cauchy sequences
+  (`CauSeq.lim`, `Real.rec`) and run out of heartbeats.
+
+Fix, per affected file: one line after the imports,
+
+```lean
+attribute [local irreducible] Real.instZero Real.instOne Real.instAdd Real.instNeg Real.instMul Real.instInv Real.instLT Real.instLE Real.instMax Real.instMin Complex.exp
+```
+
+The private definitions cannot be named from outside Mathlib, so the line
+makes the public instances that wrap them irreducible instead.  The effect is
+local to the file and restores the opacity those proofs were written
+against.  No proof text changes.
+
+A global alternative is to make every OSR file a `module` (then
+`@[no_expose]` bodies are hidden again); that is a much larger change, left
+for upstream to decide.
 
 ## Files changed
 
