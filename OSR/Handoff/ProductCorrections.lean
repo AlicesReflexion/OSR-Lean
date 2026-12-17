@@ -9,6 +9,11 @@ public import OSR.Handoff.LinearTransfer
 public import OSR.Handoff.MixedTransfer
 public import OSR.Handoff.BinomialTransfer
 public import OSR.Handoff.BinomialMerge
+public import OSR.Handoff.EvenBinomial
+public import OSR.Handoff.ConstantFactor
+public import OSR.Handoff.NumeratorReduction
+public import OSR.Handoff.QuadraticHermite
+public import OSR.Handoff.PolynomialEndpoints
 
 @[expose] public section
 
@@ -112,13 +117,89 @@ def entries : List CEntry := [
     proofs := [(.real, ``OSR.BinomialMerge.constantFirst_real), (.complex, ``OSR.BinomialMerge.constantFirst_complex)],
     findings := [
       "corrected: corrects integration.rubi_1_1_3_5_r31: when b = 0 pull out the constant power a^p and remove the first factor.",
-      recFinding] }]
+      recFinding] },
+  { rule := OSR.EvenBinomial.extractScale, ruleDecl := ``OSR.EvenBinomial.extractScale,
+    proofs := [(.real, ``OSR.EvenBinomial.extractScale_real), (.complex, ``OSR.EvenBinomial.extractScale_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_1_2_8_r43: extract the integer power e^m and split the numerator into two monomials. No extra guard.",
+      recFinding] },
+  { rule := OSR.EvenBinomial.constantSlope, ruleDecl := ``OSR.EvenBinomial.constantSlope,
+    proofs := [(.real, ``OSR.EvenBinomial.constantSlope_real), (.complex, ``OSR.EvenBinomial.constantSlope_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_1_2_8_r112: when d = 0 replace the division by d by extraction of c^n.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.sineFactor, ruleDecl := ``OSR.ConstantFactor.sineFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.sineFactor_real), (.complex, ``OSR.ConstantFactor.sineFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_5_1_6_r3: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.sinhFactor, ruleDecl := ``OSR.ConstantFactor.sinhFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.sinhFactor_real), (.complex, ``OSR.ConstantFactor.sinhFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_1_6_r2: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.tanhFactor, ruleDecl := ``OSR.ConstantFactor.tanhFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.tanhFactor_real), (.complex, ``OSR.ConstantFactor.tanhFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_3_2_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.tanhMiscFactor, ruleDecl := ``OSR.ConstantFactor.tanhMiscFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.tanhMiscFactor_real), (.complex, ``OSR.ConstantFactor.tanhMiscFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_3_5_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.oneFactor, ruleDecl := ``OSR.ConstantFactor.oneFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.oneFactor_real), (.complex, ``OSR.ConstantFactor.oneFactor_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_2_1_2_r1: when c = 0 the zero discriminant forces b = 0. Take a^p outside the integral instead of dividing by c^p.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.twoFactors, ruleDecl := ``OSR.ConstantFactor.twoFactors,
+    proofs := [(.real, ``OSR.ConstantFactor.twoFactors_real), (.complex, ``OSR.ConstantFactor.twoFactors_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_2_1_3_r4: when c = 0 the zero discriminant forces b = 0. Take a^p outside the integral instead of dividing by c^p.",
+      recFinding] },
+  { rule := OSR.NumeratorReduction.squareTransfer, ruleDecl := ``OSR.NumeratorReduction.squareTransfer,
+    proofs := [(.real, ``OSR.NumeratorReduction.squareTransfer_real), (.complex, ``OSR.NumeratorReduction.squareTransfer_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_1_1_1_3_r19: for d ≠ 0 remove one copy of a+b x by expanding it in the basis 1, c+d x.",
+      recFinding] },
+  { rule := OSR.NumeratorReduction.pureTransfer, ruleDecl := ``OSR.NumeratorReduction.pureTransfer,
+    proofs := [(.real, ``OSR.NumeratorReduction.pureTransfer_real), (.complex, ``OSR.NumeratorReduction.pureTransfer_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_1_1_3_3_r15: for b ≠ 0 replace the recurrence by a sum of two pure binomial powers.",
+      recFinding] },
+  { rule := OSR.QuadraticHermite.hermite, ruleDecl := ``OSR.QuadraticHermite.hermite,
+    proofs := [(.real, ``OSR.QuadraticHermite.hermite_real), (.complex, ``OSR.QuadraticHermite.hermite_complex)],
+    findings := [
+      "corrected: corrects integration.linear_times_trinomial_power: for 4ac-b² ≠ 0 replace the recurrence by a rational term times Q^(p+1) and one integral of Q^(p+1), Q = a+b x+c x². No division by c.",
+      recFinding] },
+  { rule := OSR.PolynomialEndpoints.cubic, ruleDecl := ``OSR.PolynomialEndpoints.cubic,
+    proofs := [(.real, ``OSR.PolynomialEndpoints.cubic_real), (.complex, ``OSR.PolynomialEndpoints.cubic_complex)],
+    findings := [
+      "corrected: corrects integration.linear_times_trinomial_power: at p = 1 use a polynomial primitive without division by a coefficient."] },
+  { rule := OSR.QuadraticHermite.releaseHermite, ruleDecl := ``OSR.QuadraticHermite.releaseHermite,
+    proofs := [(.real, ``OSR.QuadraticHermite.releaseHermite_real), (.complex, ``OSR.QuadraticHermite.releaseHermite_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_2_1_2_r68: for 4ac-b² ≠ 0 replace the recurrence by a rational term times Q^(p+1) and one integral of Q^(p+1), Q = a+b x+c x². No division by c.",
+      recFinding] },
+  { rule := OSR.PolynomialEndpoints.releaseCubic, ruleDecl := ``OSR.PolynomialEndpoints.releaseCubic,
+    proofs := [(.real, ``OSR.PolynomialEndpoints.releaseCubic_real), (.complex, ``OSR.PolynomialEndpoints.releaseCubic_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_2_1_2_r68: at p = 1 use a polynomial primitive without division by a coefficient."] },
+  { rule := OSR.PolynomialEndpoints.flat, ruleDecl := ``OSR.PolynomialEndpoints.flat,
+    proofs := [(.real, ``OSR.PolynomialEndpoints.flat_real), (.complex, ``OSR.PolynomialEndpoints.flat_complex)],
+    findings := [
+      "corrected: corrects integration.linear_power: when b = 0 multiply the constant integrand by x instead of dividing by b."] },
+  { rule := OSR.PolynomialEndpoints.scaledFlat, ruleDecl := ``OSR.PolynomialEndpoints.scaledFlat,
+    proofs := [(.real, ``OSR.PolynomialEndpoints.scaledFlat_real), (.complex, ``OSR.PolynomialEndpoints.scaledFlat_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_1_1_1_r23: when b = 0 multiply the constant integrand by x instead of dividing by b."] }]
 
 set_option maxHeartbeats 800000 in
 theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.ProductCorrections

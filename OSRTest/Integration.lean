@@ -85,7 +85,7 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Corrected variants (V1-R-005g): each changes the replacement of a refuted parent, keeps its
 -- pattern, legacy identifier and conditions, and is proved.
-#guard IntegrationCorrected.entries.length == 41
+#guard IntegrationCorrected.entries.length == 57
 #guard IntegrationCorrected.entries.all fun v =>
   -- Use the parent named in the finding. A shorter prefix can be an unrelated
   -- rule (power vs power_binomial_times_linear), or the parent's own ancestor.
@@ -1208,7 +1208,23 @@ private def rules : List CRule :=
   "integration.rubi_1_1_3_5_r7_transfer",
   "integration.rubi_1_1_3_5_r8_transfer",
   "integration.rubi_1_1_3_5_r31_proportional",
-  "integration.rubi_1_1_3_5_r31_constant"]
+  "integration.rubi_1_1_3_5_r31_constant",
+  "integration.release4173_1_1_2_8_r43_scale",
+  "integration.release4173_1_1_2_8_r112_constant",
+  "integration.rubi_5_1_6_r3_constant",
+  "integration.rubi_7_1_6_r2_constant",
+  "integration.rubi_7_3_2_r9_constant",
+  "integration.rubi_7_3_5_r9_constant",
+  "integration.release4173_1_2_1_2_r1_constant",
+  "integration.release4173_1_2_1_3_r4_constant",
+  "integration.rubi_1_1_1_3_r19_transfer",
+  "integration.rubi_1_1_3_3_r15_transfer",
+  "integration.linear_times_trinomial_power_hermite",
+  "integration.linear_times_trinomial_power_cubic",
+  "integration.release4173_1_2_1_2_r68_hermite",
+  "integration.release4173_1_2_1_2_r68_cubic",
+  "integration.linear_power_constant",
+  "integration.release4173_1_1_1_1_r23_constant"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),

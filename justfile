@@ -167,6 +167,11 @@ check:
 	lake env leanchecker OSR.Handoff.MixedTransfer
 	lake env leanchecker OSR.Handoff.BinomialTransfer
 	lake env leanchecker OSR.Handoff.BinomialMerge
+	lake env leanchecker OSR.Handoff.EvenBinomial
+	lake env leanchecker OSR.Handoff.ConstantFactor
+	lake env leanchecker OSR.Handoff.NumeratorReduction
+	lake env leanchecker OSR.Handoff.QuadraticHermite
+	lake env leanchecker OSR.Handoff.PolynomialEndpoints
 	lake env leanchecker OSR.Handoff.HyperbolicPullback
 	lake env leanchecker OSR.Handoff.ProductCorrections
 	lake env leanchecker OSR.Handoff.ScaleReduction
