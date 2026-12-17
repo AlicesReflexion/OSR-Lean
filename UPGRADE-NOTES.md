@@ -62,6 +62,59 @@ for upstream to decide.
 
 ## Files changed
 
-| File | Cause | Patch |
+Each file below failed at the new pin, got the compat line (above), and was
+then compiled on its own with `lake env lean` without errors.
+
+| File | Failure at the new pin | Patch |
 |---|---|---|
-| `OSR/Handoff/Lp46AlgebraWitnesses.lean` | `Real.le` reducible | local `irreducible` on `Real.instLE` |
+| `OSR/Handoff/Lp46AlgebraWitnesses.lean` | `constructor` splits real `≤` (`sampleDomain`) | compat line |
+| `OSR/Handoff/Lp45AlgebraProofs.lean` | `tauto` splits real `≤` | compat line |
+| `OSR/Handoff/Lp46HyperAffine.lean` | `tauto` on real `≤`; defeq timeouts in `simp only`/`rw` | compat line |
+| `OSR/Handoff/Lp49ElementaryTangent.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp45ElementaryRec34.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp44ElementarySine.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp47ElementaryPowers.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp46AlgebraProofs.lean` | `tauto` splits real `≤` | compat line |
+| `OSR/Handoff/Lp44ElementaryProducts.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp40HyperIdentities.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp51HyperRoots.lean` | `tauto` splits real `≤` | compat line |
+| `OSR/Handoff/Lp40ElementaryProofs.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/Lp41HyperProofs.lean` | heartbeat timeouts: `whnf`/`isDefEq` unfold real arithmetic or `Complex.exp` | compat line |
+| `OSR/Handoff/AlgebraicRootSplit.lean` | `tauto` splits real `≤` | compat line |
+
+## Status (2026-12-17, hand-back)
+
+- The configuration bump reuses an existing Mathlib build unchanged:
+  `lake build Mathlib --no-build` reports all 18,249 jobs up to date with
+  `.lake/packages` symlinked to Cedar's packages.
+- `lake build OSR.Integration` (its import closure is 1,098 of OSR's 1,104
+  modules) was started with `LEAN_NUM_THREADS=2` under `nice -n 10` on a
+  heavily loaded machine.  At hand-back about 280 modules had been built and
+  19 had failed; the 14 Handoff failures are fixed above.
+- Not yet fixed: `OSR/IntegrationRec319.lean` (same `tauto`-on-real-`≤`
+  failure; compat line being checked), `IntegrationRec294`, `296`, `297`,
+  and `298` (not yet inspected; each takes 4 to 7 minutes to elaborate).
+- Not yet run: the rest of the build, `lake build OSRTest`, `just check`
+  (leanchecker), and `just export` with the status comparison below.
+
+## Next steps
+
+1. Finish the build: `LEAN_NUM_THREADS=2 nice -n 10 lake build OSR.Integration`.
+   For each failure, add the compat line after the imports and recompile
+   the file alone (`lake env lean <file>`).  If the line does not fix a file,
+   use `set_option diagnostics true` to see which definition unfolds and
+   extend the line for that file only.
+2. `lake build` (whole library), then `lake build OSRTest`.
+3. `just export /tmp/osr-after` and compare with the v1 artifacts in
+   `OpenSymbolicRules/<Set>/v1/*.osr.json` (exported from upstream `807ac35`;
+   same source digest `0af1472e…` for Integration): every rule's
+   verification records must match except `lean_toolchain`,
+   `mathlib_revision`, and `source_digest`.  Expected Integration counts:
+   ℝ 1,800 proved / certified, 2,296 counterexamples; ℂ 419 certified,
+   381 proved and not certified, 1,821 counterexamples, 1,468 unproved,
+   7 unsupported.
+4. `just check` (leanchecker replay of every module; about 3 GB per replay).
+
+## Verification
+
+To be filled in when the export comparison has run.
