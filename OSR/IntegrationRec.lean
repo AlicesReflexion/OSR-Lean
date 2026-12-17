@@ -567,7 +567,7 @@ for `b c - a d ≠ 0`, `n < 0`. -/
 private abbrev np2 : Expr := add (add (v "n") (v "p")) (.int 2)
 
 /-- `Int[(a + b x) (c + d x)^n (e + f x)^p, x]` for `n + p + 2 ≠ 0`. -/
-def linTwoPow : CRule where
+@[no_expose] def linTwoPow : CRule where
   id := "integration.linear_times_two_powers"; legacyId := some s!"{lin3}:8"
   shape := .antiderivRec; x := "x"
   body := mul (mul (add (v "a") (mul (v "b") x)) (.pow linCD (v "n"))) (.pow (add (v "e") (mul (v "f") x)) (v "p"))
@@ -585,7 +585,7 @@ def linTwoPow : CRule where
   provenance := migrated s!"{lin3}:8" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#8"
 
 /-- `Int[(f x)^m (a + b Log[c (d + e x^n)^p]), x]`, by parts, for `m ≠ -1`. -/
-def logBinWeighted : CRule where
+@[no_expose] def logBinWeighted : CRule where
   id := "integration.power_log_binomial"; legacyId := some s!"{logBin}:7"
   shape := .antiderivRec; x := "x"
   body := mul (.pow (mul (v "f") x) (v "m")) (add (v "a") (mul (v "b") logBinExpr))

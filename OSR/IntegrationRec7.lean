@@ -34,7 +34,7 @@ private def migrated (legacy rubi : String) : Provenance :=
 /-! ## Rules -/
 
 /-- Split (d + e x)^q (a + b log(c x^n))^p / x -/
-def powLinLogOverX : CRule where
+@[no_expose] def powLinLogOverX : CRule where
   id := "integration.split_power_linear_log_over_x"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:15"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))
@@ -51,7 +51,7 @@ def powLinLogOverX : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:15" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#15"
 
 /-- Rewrite a + b cos^2 + c sin^2 by the double angle -/
-def powOverTrigSq : CRule where
+@[no_expose] def powOverTrigSq : CRule where
   id := "integration.power_over_trig_squares"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:71"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.int 2)))) (.app2 .mul (.var "c") (.pow (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.int 2)))) (.int (-1))))
@@ -67,7 +67,7 @@ def powOverTrigSq : CRule where
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:71" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#71"
 
 /-- (e x)^m sin(c + d x^n) by parts for m < -1 -/
-def powSinPowBack : CRule where
+@[no_expose] def powSinPowBack : CRule where
   id := "integration.power_sin_power_by_parts"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:35"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))
@@ -82,7 +82,7 @@ def powSinPowBack : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:35" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#35"
 
 /-- (e x)^m cos(c + d x^n) by parts for m < -1 -/
-def powCosPowBack : CRule where
+@[no_expose] def powCosPowBack : CRule where
   id := "integration.power_cos_power_by_parts"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:36"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))
@@ -97,7 +97,7 @@ def powCosPowBack : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:36" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#36"
 
 /-- Integrate (a + b log(c x^n))^p (d + e log(f x^r))^q by parts -/
-def logPowLogPow : CRule where
+@[no_expose] def logPowLogPow : CRule where
   id := "integration.power_log_times_power_log"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:24"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.app1 .ln (.app2 .mul (.var "f") (.pow (.var "x") (.var "r")))))) (.var "q")))
@@ -114,7 +114,7 @@ def logPowLogPow : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:24" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#24"
 
 /-- Integrate (d + e x^2)^q (a + b log(c x^n)) by parts -/
-def quadPowLog : CRule where
+@[no_expose] def quadPowLog : CRule where
   id := "integration.quadratic_power_log_by_parts"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))
@@ -128,7 +128,7 @@ def quadPowLog : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:8" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#8"
 
 /-- Split (d + e x)^q (a + b log(c x^n))^p / x (RUBI 3.1.4) -/
-def powLinLogOverX2 : CRule where
+@[no_expose] def powLinLogOverX2 : CRule where
   id := "integration.split_power_linear_log_over_x_monomial"; legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:16"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))
@@ -145,7 +145,7 @@ def powLinLogOverX2 : CRule where
   provenance := migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:16" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#16"
 
 /-- Reduce sin(d (a + b log(c x^n)))^p -/
-def sinPowLog : CRule where
+@[no_expose] def sinPowLog : CRule where
   id := "integration.sin_power_log_reduction"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:3"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app1 .sin (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))) (.var "p"))
@@ -160,7 +160,7 @@ def sinPowLog : CRule where
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:3" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#3"
 
 /-- Reduce cos(d (a + b log(c x^n)))^p -/
-def cosPowLog : CRule where
+@[no_expose] def cosPowLog : CRule where
   id := "integration.cos_power_log_reduction"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:4"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app1 .cos (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))) (.var "p"))

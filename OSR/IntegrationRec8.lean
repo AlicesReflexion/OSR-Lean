@@ -34,7 +34,7 @@ private def migrated (legacy rubi : String) : Provenance :=
 /-! ## Rules -/
 
 /-- x^m sin(a + b x^n)^p reduced by parts twice, for m < -2n + 1 -/
-def powSinPowReduce : CRule where
+@[no_expose] def powSinPowReduce : CRule where
   id := "integration.power_sin_power_reduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:47"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
@@ -53,7 +53,7 @@ def powSinPowReduce : CRule where
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:47" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#47"
 
 /-- x^m cos(a + b x^n)^p reduced by parts twice, for m < -2n + 1 -/
-def powCosPowReduce : CRule where
+@[no_expose] def powCosPowReduce : CRule where
   id := "integration.power_cos_power_reduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:48"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
