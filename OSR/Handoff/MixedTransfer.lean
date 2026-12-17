@@ -122,13 +122,31 @@ def quadraticTransfer : CRule where
     {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
      locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#57"}]}
 
-theorem quadraticTransfer_holds (C : Calc I) : quadraticTransfer.HoldsIn I := by
-  show AntiderivRecHolds I "x" quadraticTransfer.conditions quadraticTransfer.body
-    quadraticTransfer.result quadraticTransfer.integrals
+def negativeQuadraticTransfer : CRule where
+  id := "integration.release4173_1_2_1_3_r55_transfer"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:55"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul (.app2 .mul (.pow (affine "d" "e") (.var "m")) (affine "f" "g")) quadratic
+  result := combine "d" "e" "f" "g"
+  integrals := [("I1", weighted (.var "m")), ("I2", weighted (increment "m"))]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p"]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0)]
+  priority := 1272
+  description := "RUBI 1.2.1.3 #55: eliminate f+g x without dividing by the discriminant"
+  provenance := {method := .derived, sources := [
+    {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
+     locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#55"}]}
+
+theorem quadraticTransfer_holds (C : Calc I) (cs : List Cond) (hs : Cond.ne (.var "e") (.int 0) ∈ cs) :
+    AntiderivRecHolds I "x" cs quadraticTransfer.body quadraticTransfer.result quadraticTransfer.integrals := by
   refine antiderivRec_lin2 C _ (weighted (.var "m")) (weighted (increment "m"))
     (offset "d" "e" "f" "g") (ratio "e" "g") (by decide) (by decide) ?_
   intro env hcs t hF
-  have he := hcs (.ne (.var "e") (.int 0)) (by simp [quadraticTransfer])
+  have he := hcs _ hs
   norm_num [Cond.Holds, Defined, eval] at he
   have h0 := hF.self_of_nhds
   rcases hm : I.toInt? (env "m") with _ | m
@@ -145,9 +163,15 @@ theorem quadraticTransfer_holds (C : Calc I) : quadraticTransfer.HoldsIn I := by
   ring
 
 theorem quadraticTransfer_real : quadraticTransfer.Holds .real :=
-  quadraticTransfer_holds Calc.real
+  quadraticTransfer_holds Calc.real quadraticTransfer.conditions (by simp [quadraticTransfer])
 
 theorem quadraticTransfer_complex : quadraticTransfer.Holds .complex :=
-  quadraticTransfer_holds Calc.complex
+  quadraticTransfer_holds Calc.complex quadraticTransfer.conditions (by simp [quadraticTransfer])
+
+theorem negativeQuadraticTransfer_real : negativeQuadraticTransfer.Holds .real :=
+  quadraticTransfer_holds Calc.real negativeQuadraticTransfer.conditions (by simp [negativeQuadraticTransfer])
+
+theorem negativeQuadraticTransfer_complex : negativeQuadraticTransfer.Holds .complex :=
+  quadraticTransfer_holds Calc.complex negativeQuadraticTransfer.conditions (by simp [negativeQuadraticTransfer])
 
 end OSR.MixedTransfer
