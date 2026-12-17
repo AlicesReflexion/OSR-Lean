@@ -159,6 +159,13 @@ check:
 	lake env leanchecker OSR.Handoff.BinomialOpen
 	lake env leanchecker OSR.Handoff.BinomialPrimitive
 	lake env leanchecker OSR.Handoff.BinomialProductRec
+	lake env leanchecker OSR.Handoff.ScaleReduction
+	lake env leanchecker OSR.Handoff.ScaleEndpoint
+	lake env leanchecker OSR.Handoff.BinomialSplit
+	lake env leanchecker OSR.Handoff.LinearParts
+	lake env leanchecker OSR.Handoff.LinearSplit
+	lake env leanchecker OSR.Handoff.BinomialCorrections
+	lake env leanchecker OSR.Handoff.Rubi1135Complex
 	lake env leanchecker OSR.Handoff.Rubi1135Eight
 	lake env leanchecker OSR.Handoff.Rubi1135Seven
 	lake env leanchecker OSR.Handoff.Rubi1135Six

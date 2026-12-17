@@ -37,7 +37,7 @@ def rubi1113r26Split : CRule where
   x := "x"
   shape := .antiderivRec
   body := rubi1113r30Parts.body
-  independent := rubi1113r30Parts.independent
+  independent := ["a", "b", "c", "d", "e", "f", "p", "m", "n"]
   conditions := negative
   result := result
   integrals := residuals
@@ -55,7 +55,7 @@ def rubi1113r28Split : CRule where
   x := "x"
   shape := .antiderivRec
   body := rubi1113r30Parts.body
-  independent := rubi1113r30Parts.independent
+  independent := ["a", "b", "c", "d", "e", "f", "p", "m", "n"]
   conditions := positive
   result := result
   integrals := residuals
@@ -73,7 +73,7 @@ def release4173_1113r29Split : CRule where
   x := "x"
   shape := .antiderivRec
   body := rubi1113r30Parts.body
-  independent := rubi1113r30Parts.independent
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
   conditions := negative
   result := result
   integrals := residuals
@@ -89,7 +89,7 @@ def release4173_1113r31Split : CRule where
   x := "x"
   shape := .antiderivRec
   body := rubi1113r30Parts.body
-  independent := rubi1113r30Parts.independent
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
   conditions := positive
   result := result
   integrals := residuals
