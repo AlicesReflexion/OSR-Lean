@@ -197,7 +197,6 @@ theorem singleCosine_holds (C : Calc I) : singleCosine.HoldsIn I := by
   all_goals try solve | grind -ring
   obtain ⟨⟨hb, hf⟩, hm1⟩ := hd
   field_simp
-  <;> ring
 
 theorem singleCosine_real : singleCosine.Holds .real :=
   singleCosine_holds Calc.real
