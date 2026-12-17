@@ -229,4 +229,104 @@ theorem twoFactors_real : twoFactors.Holds .real :=
 theorem twoFactors_complex : twoFactors.Holds .complex :=
   twoFactors_holds Calc.complex
 
+def coshFactor : CRule where
+  id := "integration.rubi_7_2_6_r2_constant"
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:2"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul linear (outer .arccosh "n" (affine "c" "d"))
+  result := .app2 .mul (outer .arccosh "n" (.var "c")) (.var "I1")
+  integrals := [("I1", linear)]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n"]
+  conditions := [.eq (.var "d") (.int 0)]
+  priority := 19707
+  description := "RUBI 7.2.6 #2: remove a constant arccosh factor"
+  provenance := {method := .derived, sources := [
+    {name := "OpenSymbolicRules/Integration", revision := some "f84ed2a81702836c019e647e0a586b8d576ae7c6", license := some "MIT",
+     locator := "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:2"},
+    {name := "Rubi", revision := some "4.16.1", license := some "MIT",
+     locator := "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#2"}]}
+
+theorem coshFactor_holds (C : Calc I) : coshFactor.HoldsIn I := by
+  refine extract C coshFactor.conditions linear (outer .arccosh "n" (affine "c" "d"))
+    (outer .arccosh "n" (.var "c")) (by decide) (by simp [linear, affine, Defined, Ok, Expr.varList, imp_iff_not_or, or_comm]) ?_
+  intro env hc t
+  have hd := hc (.eq (.var "d") (.int 0)) (by simp [coshFactor])
+  norm_num [Cond.Holds, Defined, eval] at hd
+  simp [outer, affine, Defined, eval, hd]
+
+theorem coshFactor_real : coshFactor.Holds .real :=
+  coshFactor_holds Calc.real
+
+theorem coshFactor_complex : coshFactor.Holds .complex :=
+  coshFactor_holds Calc.complex
+
+def tanFactor : CRule where
+  id := "integration.rubi_5_3_5_r9_constant"
+  legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:9"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul linear (outer .arctan "p" (affine "c" "d"))
+  result := .app2 .mul (outer .arctan "p" (.var "c")) (.var "I1")
+  integrals := [("I1", linear)]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .eq (.var "d") (.int 0)]
+  priority := 19093
+  description := "RUBI 5.3.5 #9: remove a constant arctan factor"
+  provenance := {method := .derived, sources := [
+    {name := "OpenSymbolicRules/Integration", revision := some "f84ed2a81702836c019e647e0a586b8d576ae7c6", license := some "MIT",
+     locator := "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:9"},
+    {name := "Rubi", revision := some "4.16.1", license := some "MIT",
+     locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p.m#9"}]}
+
+theorem tanFactor_holds (C : Calc I) : tanFactor.HoldsIn I := by
+  refine extract C tanFactor.conditions linear (outer .arctan "p" (affine "c" "d"))
+    (outer .arctan "p" (.var "c")) (by decide) (by simp [linear, affine, Defined, Ok, Expr.varList, imp_iff_not_or, or_comm]) ?_
+  intro env hc t
+  have hd := hc (.eq (.var "d") (.int 0)) (by simp [tanFactor])
+  norm_num [Cond.Holds, Defined, eval] at hd
+  simp [outer, affine, Defined, eval, hd]
+
+theorem tanFactor_real : tanFactor.Holds .real :=
+  tanFactor_holds Calc.real
+
+theorem tanFactor_complex : tanFactor.Holds .complex :=
+  tanFactor_holds Calc.complex
+
+def expTerm (u : Expr) : Expr := .app1 .exp (.app2 .mul (.var "n")
+  (.app1 .arctanh (.app2 .mul (.var "c") u)))
+
+def expFactor : CRule where
+  id := "integration.release4173_7_3_6_r43_constant"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:43"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul onePower (expTerm (affine "a" "b"))
+  result := .app2 .mul (expTerm (.var "a")) (.var "I1")
+  integrals := [("I1", onePower)]
+  independent := ["a", "b", "c", "d", "e", "m", "n"]
+  conditions := [.eq (.var "b") (.int 0)]
+  priority := 6804
+  description := "RUBI 7.3.6 #43: remove a constant exponential"
+  provenance := {method := .derived, sources := [
+    {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
+     locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#43"}]}
+
+theorem expFactor_holds (C : Calc I) : expFactor.HoldsIn I := by
+  refine extract C expFactor.conditions onePower (expTerm (affine "a" "b"))
+    (expTerm (.var "a")) (by decide)
+    (by simp [onePower, affine, Defined, Ok, Expr.varList, imp_iff_not_or, or_comm]) ?_
+  intro env hc t
+  have hb := hc (.eq (.var "b") (.int 0)) (by simp [expFactor])
+  norm_num [Cond.Holds, Defined, eval] at hb
+  simp [expTerm, affine, Defined, eval, hb]
+
+theorem expFactor_real : expFactor.Holds .real :=
+  expFactor_holds Calc.real
+
+theorem expFactor_complex : expFactor.Holds .complex :=
+  expFactor_holds Calc.complex
+
 end OSR.ConstantFactor

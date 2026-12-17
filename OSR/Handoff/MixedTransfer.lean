@@ -174,4 +174,30 @@ theorem negativeQuadraticTransfer_real : negativeQuadraticTransfer.Holds .real :
 theorem negativeQuadraticTransfer_complex : negativeQuadraticTransfer.Holds .complex :=
   quadraticTransfer_holds Calc.complex negativeQuadraticTransfer.conditions (by simp [negativeQuadraticTransfer])
 
+def negativePoleTransfer : CRule where
+  id := "integration.release4173_1_2_1_3_r54_transfer"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:54"
+  shape := .antiderivRec
+  x := "x"
+  body := .app2 .mul (.app2 .mul (.pow (affine "d" "e") (.var "m")) (affine "f" "g")) quadratic
+  result := combine "d" "e" "f" "g"
+  integrals := [("I1", weighted (.var "m")), ("I2", weighted (increment "m"))]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p"]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .gt (.var "m") (.int 0),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0)]
+  priority := 1271
+  description := "RUBI 1.2.1.3 #54: absorb the numerator into the linear power"
+  provenance := {method := .derived, sources := [
+    {name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT",
+     locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#54"}]}
+
+theorem negativePoleTransfer_real : negativePoleTransfer.Holds .real :=
+  quadraticTransfer_holds Calc.real negativePoleTransfer.conditions (by simp [negativePoleTransfer])
+
+theorem negativePoleTransfer_complex : negativePoleTransfer.Holds .complex :=
+  quadraticTransfer_holds Calc.complex negativePoleTransfer.conditions (by simp [negativePoleTransfer])
+
 end OSR.MixedTransfer
