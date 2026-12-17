@@ -141,6 +141,7 @@ private def degenerateCoefficientIds : List String := [
 -- least one, declares it in a `strengthened:` finding and is proved in both
 -- domains.
 private def strengthenedIds : List String := [
+  "integration.rubi_7_1_6_r2_nondegenerate", "integration.rubi_7_3_2_r9_nondegenerate", "integration.rubi_7_3_5_r9_nondegenerate",
   "integration.rubi_1_1_3_5_r6_nondegenerate", "integration.rubi_1_1_3_5_r7_nondegenerate", "integration.rubi_1_1_3_5_r8_nondegenerate",
   "integration.source_4_3_10_r9_nondegenerate",
   "integration.rubi_6_7_7_r30_nondegenerate", "integration.rubi_6_7_8_r3_nondegenerate", "integration.rubi_6_7_8_r4_nondegenerate", "integration.rubi_4_1_5_r1_nondegenerate",
@@ -336,7 +337,6 @@ private def strengthenedRealIds : List String := [
   "integration.rubi_4_5_7_r6_nondegenerate", "integration.rubi_4_5_1_1_r17_nondegenerate", "integration.rubi_4_5_1_2_r45_nondegenerate", "integration.rubi_4_5_1_2_r1_nondegenerate",
   "integration.rubi_7_2_6_r2_nondegenerate", "integration.rubi_7_2_3_r4_nondegenerate", "integration.rubi_7_2_3_r5_nondegenerate",
   "integration.rubi_7_2_2_r2_nondegenerate", "integration.rubi_7_2_5_r2_nondegenerate", "integration.rubi_7_2_6_r1_nondegenerate", "integration.rubi_7_2_1_r2_nondegenerate", "integration.rubi_7_2_1_r3_nondegenerate", "integration.rubi_7_2_2_r6_nondegenerate", "integration.rubi_7_2_2_r1_nondegenerate",
-  "integration.rubi_7_1_6_r2_nondegenerate",
   "integration.rubi_7_1_3_r2_nondegenerate", "integration.rubi_7_1_4_r23_nondegenerate", "integration.rubi_7_1_5_r11_nondegenerate",
   "integration.rubi_7_1_6_r1_nondegenerate", "integration.rubi_7_1_1_r2_nondegenerate", "integration.rubi_7_1_1_r3_nondegenerate", "integration.rubi_7_1_3_r7_nondegenerate", "integration.rubi_7_1_4_r1_nondegenerate", "integration.rubi_7_1_2_r6_nondegenerate", "integration.rubi_7_1_2_r2_nondegenerate", "integration.rubi_7_1_5_r2_nondegenerate",
   "integration.rubi_7_3_1_r164_nondegenerate", "integration.rubi_7_3_4_r144_nondegenerate",
@@ -347,7 +347,7 @@ private def strengthenedRealIds : List String := [
   "integration.rubi_7_3_1_r39_nondegenerate", "integration.rubi_7_3_4_r19_nondegenerate",
   "integration.rubi_7_3_7_r45_nondegenerate", "integration.rubi_7_3_4_misc_r45_nondegenerate",
   "integration.rubi_7_3_7_r21_nondegenerate", "integration.rubi_7_3_4_misc_r21_nondegenerate", "integration.rubi_7_3_7_r17_nondegenerate", "integration.rubi_7_3_4_misc_r17_nondegenerate",
-  "integration.rubi_7_3_2_r1_nondegenerate", "integration.rubi_7_3_5_r1_nondegenerate", "integration.rubi_7_3_2_r2_nondegenerate", "integration.rubi_7_3_5_r2_nondegenerate", "integration.rubi_7_3_5_r5_nondegenerate", "integration.rubi_7_3_2_r5_b_nondegenerate", "integration.rubi_7_3_2_r9_nondegenerate", "integration.rubi_7_3_5_r9_nondegenerate", "integration.rubi_7_3_2_r10_nondegenerate", "integration.rubi_7_3_5_r10_nondegenerate", "integration.rubi_7_3_1_pow_r5_nondegenerate", "integration.rubi_7_3_2_r13_nondegenerate",
+  "integration.rubi_7_3_2_r1_nondegenerate", "integration.rubi_7_3_5_r1_nondegenerate", "integration.rubi_7_3_2_r2_nondegenerate", "integration.rubi_7_3_5_r2_nondegenerate", "integration.rubi_7_3_5_r5_nondegenerate", "integration.rubi_7_3_2_r5_b_nondegenerate", "integration.rubi_7_3_2_r10_nondegenerate", "integration.rubi_7_3_5_r10_nondegenerate", "integration.rubi_7_3_1_pow_r5_nondegenerate", "integration.rubi_7_3_2_r13_nondegenerate",
   "integration.rubi_7_3_1_r172_nondegenerate", "integration.rubi_7_3_2_r5_nondegenerate", "integration.rubi_7_3_1_r173_nondegenerate", "integration.rubi_7_3_2_r6_nondegenerate",
   "integration.rubi_7_3_1_r21_nondegenerate", "integration.rubi_7_3_4_r1_nondegenerate",
   "integration.rubi_7_3_1_r136_nondegenerate", "integration.rubi_7_3_4_r116_nondegenerate",
