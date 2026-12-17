@@ -27,10 +27,10 @@ namespace OSR.IntegrationRec3
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def repo : String := "OpenSymbolicRules/Integration"
+def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
-private def migrated (legacy rubi : String) : Provenance :=
+def migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
@@ -39,7 +39,7 @@ private def migrated (legacy rubi : String) : Provenance :=
 /-! ## Rules -/
 
 /-- RUBI 1.1.1.3 #12 -/
-@[no_expose] def rubi1113r12 : CRule where
+def rubi1113r12 : CRule where
   id := "integration.rubi_1_1_1_3_r12"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:12"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "p")) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int (-1))))
@@ -53,7 +53,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:12" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#12"
 
 /-- RUBI 1.1.1.3 #13 -/
-@[no_expose] def rubi1113r13 : CRule where
+def rubi1113r13 : CRule where
   id := "integration.rubi_1_1_1_3_r13"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:13"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "p")) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int (-1))))
@@ -66,7 +66,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:13" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#13"
 
 /-- RUBI 1.1.1.4 #38 -/
-@[no_expose] def rubi1114r38 : CRule where
+def rubi1114r38 : CRule where
   id := "integration.rubi_1_1_1_4_r38"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:38"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "p")) (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "q"))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int (-1))))
@@ -80,7 +80,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:38" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#38"
 
 /-- RUBI 1.1.3.5 #25 -/
-@[no_expose] def rubi1135r25 : CRule where
+def rubi1135r25 : CRule where
   id := "integration.rubi_1_1_3_5_r25"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:25"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "q")) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "r"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int (-1))))
@@ -94,7 +94,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:25" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#25"
 
 /-- RUBI 1.1.3.6 #17 -/
-@[no_expose] def rubi1136r17 : CRule where
+def rubi1136r17 : CRule where
   id := "integration.rubi_1_1_3_6_r17"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))))
@@ -109,7 +109,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:17" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#17"
 
 /-- RUBI 1.1.3.6 #18 -/
-@[no_expose] def rubi1136r18 : CRule where
+def rubi1136r18 : CRule where
   id := "integration.rubi_1_1_3_6_r18"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.var "r")))
@@ -126,7 +126,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:18" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#18"
 
 /-- RUBI 1.2.1.1 #5 -/
-@[no_expose] def rubi1211r5 : CRule where
+def rubi1211r5 : CRule where
   id := "integration.rubi_1_2_1_1_r5"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:5"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))
@@ -141,7 +141,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:5" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#5"
 
 /-- RUBI 1.2.1.2 #20 -/
-@[no_expose] def rubi1212r20 : CRule where
+def rubi1212r20 : CRule where
   id := "integration.rubi_1_2_1_2_r20"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:20"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
@@ -154,7 +154,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:20" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#20"
 
 /-- RUBI 1.2.1.3 #19 -/
-@[no_expose] def rubi1213r19 : CRule where
+def rubi1213r19 : CRule where
   id := "integration.rubi_1_2_1_3_r19"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
@@ -167,7 +167,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:19" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#19"
 
 /-- RUBI 2.1 #9 -/
-@[no_expose] def rubi21r9 : CRule where
+def rubi21r9 : CRule where
   id := "integration.rubi_2_1_r9"; legacyId := some "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:9"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))) (.int (-1))))
@@ -181,7 +181,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:9" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#9"
 
 /-- RUBI 2.2 #1 -/
-@[no_expose] def rubi22r1 : CRule where
+def rubi22r1 : CRule where
   id := "integration.rubi_2_2_r1"; legacyId := some "rubi:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))) (.int (-1))))
@@ -195,7 +195,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p:1" "2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p.m#1"
 
 /-- RUBI 2.3 #11 -/
-@[no_expose] def rubi23r11 : CRule where
+def rubi23r11 : CRule where
   id := "integration.rubi_2_3_r11"; legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:11"
   shape := .antiderivRec; x := "x"
   body := (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))
@@ -210,7 +210,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:11" "2 Exponentials/2.3 Miscellaneous exponentials.m#11"
 
 /-- RUBI 3.1.2 #5 -/
-@[no_expose] def rubi312r5 : CRule where
+def rubi312r5 : CRule where
   id := "integration.rubi_3_1_2_r5"; legacyId := some "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:5"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
@@ -224,7 +224,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:5" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#5"
 
 /-- RUBI 3.1.3 #4 -/
-@[no_expose] def rubi313r4 : CRule where
+def rubi313r4 : CRule where
   id := "integration.rubi_3_1_3_r4"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
@@ -238,7 +238,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#4"
 
 /-- RUBI 3.1.4 #8 -/
-@[no_expose] def rubi314r8 : CRule where
+def rubi314r8 : CRule where
   id := "integration.rubi_3_1_4_r8"; legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r"))))) (.int (-1))))
@@ -252,7 +252,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:8" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#8"
 
 /-- RUBI 3.1.5 #13 -/
-@[no_expose] def rubi315r13 : CRule where
+def rubi315r13 : CRule where
   id := "integration.rubi_3_1_5_r13"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:13"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.int (-1))))
@@ -267,7 +267,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:13" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#13"
 
 /-- RUBI 3.1.5 #14 -/
-@[no_expose] def rubi315r14 : CRule where
+def rubi315r14 : CRule where
   id := "integration.rubi_3_1_5_r14"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:14"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r"))))) (.int (-1))))
@@ -281,7 +281,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:14" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#14"
 
 /-- RUBI 3.1.5 #28 -/
-@[no_expose] def rubi315r28 : CRule where
+def rubi315r28 : CRule where
   id := "integration.rubi_3_1_5_r28"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:28"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.app1 .ln (.app2 .mul (.var "f") (.pow (.var "x") (.var "r")))))) (.var "q")))
@@ -299,7 +299,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:28" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#28"
 
 /-- RUBI 3.1.5 #33 -/
-@[no_expose] def rubi315r33 : CRule where
+def rubi315r33 : CRule where
   id := "integration.rubi_3_1_5_r33"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:33"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "m")))) (.var "r")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))
@@ -314,7 +314,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:33" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#33"
 
 /-- RUBI 3.2.1 #1 -/
-@[no_expose] def rubi321r1 : CRule where
+def rubi321r1 : CRule where
   id := "integration.rubi_3_2_1_r1"; legacyId := some "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:1"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p"))
@@ -329,7 +329,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:1" "3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m#1"
 
 /-- RUBI 3.3 #31 -/
-@[no_expose] def rubi33r31 : CRule where
+def rubi33r31 : CRule where
   id := "integration.rubi_3_3_r31"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:31"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .mul (.var "f") (.pow (.var "x") (.var "m")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))
@@ -343,7 +343,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:31" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#31"
 
 /-- RUBI 3.3 #35 -/
-@[no_expose] def rubi33r35 : CRule where
+def rubi33r35 : CRule where
   id := "integration.rubi_3_3_r35"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:35"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.var "p")) (.app2 .add (.var "f") (.app2 .mul (.var "g") (.app1 .ln (.app2 .mul (.var "h") (.pow (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.var "m")))))))
@@ -358,7 +358,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:35" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#35"
 
 /-- RUBI 3.4 #2 -/
-@[no_expose] def rubi34r2 : CRule where
+def rubi34r2 : CRule where
   id := "integration.rubi_3_4_r2"; legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:2"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (-1))))) (.var "p")))))) (.var "q"))
@@ -372,7 +372,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:2" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#2"
 
 /-- RUBI 3.4 #9 -/
-@[no_expose] def rubi34r9 : CRule where
+def rubi34r9 : CRule where
   id := "integration.rubi_3_4_r9"; legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:9"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.var "q")))
@@ -388,7 +388,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:9" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#9"
 
 /-- RUBI 4.1.12 #33 -/
-@[no_expose] def rubi4112r33 : CRule where
+def rubi4112r33 : CRule where
   id := "integration.rubi_4_1_12_r33"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:33"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))
@@ -403,7 +403,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:33" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#33"
 
 /-- RUBI 4.1.12 #34 -/
-@[no_expose] def rubi4112r34 : CRule where
+def rubi4112r34 : CRule where
   id := "integration.rubi_4_1_12_r34"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:34"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))
@@ -418,7 +418,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:34" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#34"
 
 /-- RUBI 4.1.12 #83 -/
-@[no_expose] def rubi4112r83 : CRule where
+def rubi4112r83 : CRule where
   id := "integration.rubi_4_1_12_r83"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:83"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
@@ -432,7 +432,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:83" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#83"
 
 /-- RUBI 4.1.12 #84 -/
-@[no_expose] def rubi4112r84 : CRule where
+def rubi4112r84 : CRule where
   id := "integration.rubi_4_1_12_r84"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:84"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
@@ -446,7 +446,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:84" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#84"
 
 /-- RUBI 4.1.13 #19 -/
-@[no_expose] def rubi4113r19 : CRule where
+def rubi4113r19 : CRule where
   id := "integration.rubi_4_1_13_r19"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.app1 .sin (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))))
@@ -461,7 +461,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n:19" "4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n.m#19"
 
 /-- RUBI 4.1.13 #20 -/
-@[no_expose] def rubi4113r20 : CRule where
+def rubi4113r20 : CRule where
   id := "integration.rubi_4_1_13_r20"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n:20"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.app1 .cos (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))))
@@ -476,7 +476,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n:20" "4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n.m#20"
 
 /-- RUBI 4.7.6 #1 -/
-@[no_expose] def rubi476r1 : CRule where
+def rubi476r1 : CRule where
   id := "integration.rubi_4_7_6_r1"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n"))) (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))
@@ -491,7 +491,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:1" "4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p.m#1"
 
 /-- RUBI 4.7.6 #16 -/
-@[no_expose] def rubi476r16 : CRule where
+def rubi476r16 : CRule where
   id := "integration.rubi_4_7_6_r16"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:16"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "n")))
@@ -506,7 +506,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:16" "4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p.m#16"
 
 /-- RUBI 4.7.6 #17 -/
-@[no_expose] def rubi476r17 : CRule where
+def rubi476r17 : CRule where
   id := "integration.rubi_4_7_6_r17"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "n")))
@@ -521,7 +521,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:17" "4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p.m#17"
 
 /-- RUBI 4.7.6 #2 -/
-@[no_expose] def rubi476r2 : CRule where
+def rubi476r2 : CRule where
   id := "integration.rubi_4_7_6_r2"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:2"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n")))
@@ -536,7 +536,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:2" "4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p.m#2"
 
 /-- RUBI 4.7.8 #13 -/
-@[no_expose] def rubi478r13 : CRule where
+def rubi478r13 : CRule where
   id := "integration.rubi_4_7_8_r13"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:13"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app1 .sin (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))) (.var "p")))
@@ -551,7 +551,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:13" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#13"
 
 /-- RUBI 4.7.8 #14 -/
-@[no_expose] def rubi478r14 : CRule where
+def rubi478r14 : CRule where
   id := "integration.rubi_4_7_8_r14"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:14"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app1 .cos (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))) (.var "p")))
@@ -566,7 +566,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:14" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#14"
 
 /-- RUBI 4.7.9 #1 -/
-@[no_expose] def rubi479r1 : CRule where
+def rubi479r1 : CRule where
   id := "integration.rubi_4_7_9_r1"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -583,7 +583,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:1" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#1"
 
 /-- RUBI 4.7.9 #11 -/
-@[no_expose] def rubi479r11 : CRule where
+def rubi479r11 : CRule where
   id := "integration.rubi_4_7_9_r11"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:11"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -602,7 +602,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:11" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#11"
 
 /-- RUBI 4.7.9 #12 -/
-@[no_expose] def rubi479r12 : CRule where
+def rubi479r12 : CRule where
   id := "integration.rubi_4_7_9_r12"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:12"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -621,7 +621,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:12" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#12"
 
 /-- RUBI 4.7.9 #16 -/
-@[no_expose] def rubi479r16 : CRule where
+def rubi479r16 : CRule where
   id := "integration.rubi_4_7_9_r16"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:16"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -638,7 +638,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:16" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#16"
 
 /-- RUBI 4.7.9 #2 -/
-@[no_expose] def rubi479r2 : CRule where
+def rubi479r2 : CRule where
   id := "integration.rubi_4_7_9_r2"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:2"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -655,7 +655,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:2" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#2"
 
 /-- RUBI 4.7.9 #25 -/
-@[no_expose] def rubi479r25 : CRule where
+def rubi479r25 : CRule where
   id := "integration.rubi_4_7_9_r25"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:25"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -674,7 +674,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:25" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#25"
 
 /-- RUBI 4.7.9 #26 -/
-@[no_expose] def rubi479r26 : CRule where
+def rubi479r26 : CRule where
   id := "integration.rubi_4_7_9_r26"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:26"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -693,7 +693,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:26" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#26"
 
 /-- RUBI 4.7.9 #27 -/
-@[no_expose] def rubi479r27 : CRule where
+def rubi479r27 : CRule where
   id := "integration.rubi_4_7_9_r27"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:27"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -712,7 +712,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:27" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#27"
 
 /-- RUBI 4.7.9 #30 -/
-@[no_expose] def rubi479r30 : CRule where
+def rubi479r30 : CRule where
   id := "integration.rubi_4_7_9_r30"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:30"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
@@ -731,7 +731,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:30" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#30"
 
 /-- RUBI 1.2.2.4 #57 -/
-@[no_expose] def rubi1224r57 : CRule where
+def rubi1224r57 : CRule where
   id := "integration.rubi_1_2_2_4_r57"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:57"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))
@@ -747,7 +747,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:57" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#57"
 
 /-- RUBI 1.2.2.4 #58 -/
-@[no_expose] def rubi1224r58 : CRule where
+def rubi1224r58 : CRule where
   id := "integration.rubi_1_2_2_4_r58"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:58"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))
@@ -762,7 +762,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:58" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#58"
 
 /-- RUBI 2.1 #10 -/
-@[no_expose] def rubi21r10 : CRule where
+def rubi21r10 : CRule where
   id := "integration.rubi_2_1_r10"; legacyId := some "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:10"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))) (.var "p")))
@@ -779,7 +779,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:10" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#10"
 
 /-- RUBI 4.1.12 #45 -/
-@[no_expose] def rubi4112r45 : CRule where
+def rubi4112r45 : CRule where
   id := "integration.rubi_4_1_12_r45"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:45"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
@@ -797,7 +797,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:45" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#45"
 
 /-- RUBI 4.1.12 #46 -/
-@[no_expose] def rubi4112r46 : CRule where
+def rubi4112r46 : CRule where
   id := "integration.rubi_4_1_12_r46"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:46"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))

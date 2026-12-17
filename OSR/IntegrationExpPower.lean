@@ -7,16 +7,16 @@ public import OSR.Calculus
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationExpPower
 
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev inv (a : Expr) : Expr := pow a (.int (-1))
-private abbrev body : Expr := pow (pow (v "F") (mul (v "c")
+abbrev v (s : String) : Expr := .var s
+abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev pow (a b : Expr) : Expr := .pow a b
+abbrev inv (a : Expr) : Expr := pow a (.int (-1))
+abbrev body : Expr := pow (pow (v "F") (mul (v "c")
   (add (v "a") (mul (v "b") (v "x"))))) (v "n")
 
 /-- RUBI 4.17.3.0 (pinned source), 2.3 #1, with its original independence condition. -/
-@[no_expose] def rubi23r1 : CRule where
+def rubi23r1 : CRule where
   id := "integration.rubi_2_3_r1"
   legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:1"
   shape := .antideriv; x := "x"

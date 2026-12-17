@@ -33,7 +33,7 @@ theorem radical_pos {a b e f t : ℝ} (distinct : a ^ 2 + -(b ^ 2) ≠ 0)
   apply distinct
   linear_combination (a - b * Real.sin (e+f*t)) * hz + b^2 * circle
 
-private def extra : Cond :=
+def extra : Cond :=
   .or (.ne (.var "f") (.int 0))
     (.ne (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.var "e")))) (.int 0))
 

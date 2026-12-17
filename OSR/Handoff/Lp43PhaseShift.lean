@@ -6,15 +6,15 @@ public import OSR.Calculus
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp43PhaseShift
-private abbrev v := Expr.var
-private abbrev z := Expr.int
-private abbrev add := Expr.app2 .add
-private abbrev mul := Expr.app2 .mul
-private abbrev sinE := Expr.app1 .sin
-private abbrev inv (u : Expr) := Expr.pow u (z (-1))
-private abbrev dx := mul (v "d") (v "x")
+abbrev v := Expr.var
+abbrev z := Expr.int
+abbrev add := Expr.app2 .add
+abbrev mul := Expr.app2 .mul
+abbrev sinE := Expr.app1 .sin
+abbrev inv (u : Expr) := Expr.pow u (z (-1))
+abbrev dx := mul (v "d") (v "x")
 
-@[no_expose] def shifted : CRule where
+def shifted : CRule where
   id := "integration.release4173_4_1_1_1_r5"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m:5"
   shape := .antideriv
@@ -26,7 +26,7 @@ private abbrev dx := mul (v "d") (v "x")
   description := "Integrate sine with an affine phase shifted by a quarter turn."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#5", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-@[no_expose] def fixedSlope : CRule := {shifted with
+def fixedSlope : CRule := {shifted with
   id := shifted.id ++ "_nondegenerate"
   conditions := shifted.conditions ++ [.ne (v "d") (z 0)]}
 

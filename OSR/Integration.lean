@@ -726,31 +726,31 @@ open OSR OSR.Calculus OSR.IntegrationRec OSR.IntegrationRec2 OSR.IntegrationRec3
   OSR.IntegrationRec45 OSR.IntegrationRec46
   OSR.IntegrationRec47 OSR.IntegrationRec48 OSR.IntegrationRec49 OSR.IntegrationNum1 OSR.IntegrationRec50 OSR.IntegrationRec51 OSR.IntegrationRec52 OSR.IntegrationRec53 OSR.IntegrationRec54 OSR.IntegrationRec55 OSR.IntegrationRec56 OSR.IntegrationRec57 OSR.IntegrationRec58 OSR.IntegrationRec59 OSR.IntegrationRec60 OSR.IntegrationRec61 OSR.IntegrationRec62 OSR.IntegrationRec63 OSR.IntegrationRec64 OSR.IntegrationRec65 OSR.IntegrationRec66 OSR.IntegrationNum1 OSR.IntegrationRec67 OSR.IntegrationRec68 OSR.IntegrationRec69 OSR.IntegrationRec70 OSR.IntegrationRec71 OSR.IntegrationRec72 OSR.IntegrationRec73 OSR.IntegrationRec74 OSR.IntegrationRec75 OSR.IntegrationRec76 OSR.IntegrationRec77 OSR.IntegrationRec78 OSR.IntegrationRec79 OSR.IntegrationRec80 OSR.IntegrationRec81 OSR.IntegrationRec82 OSR.IntegrationRec83 OSR.IntegrationNum1 OSR.IntegrationRec84 OSR.IntegrationRec85 OSR.IntegrationRec86 OSR.IntegrationRec87 OSR.IntegrationRec88 OSR.IntegrationRec89 OSR.IntegrationRec90 OSR.IntegrationRec91 OSR.IntegrationRec92 OSR.IntegrationRec93 OSR.IntegrationRec94 OSR.IntegrationRec95 OSR.IntegrationRec96 OSR.IntegrationRec97 OSR.IntegrationRec98 OSR.IntegrationRec99 OSR.IntegrationRec100 OSR.IntegrationRec101 OSR.IntegrationRec102 OSR.IntegrationRec103 OSR.IntegrationRec104 OSR.IntegrationRec105 OSR.IntegrationRec106 OSR.IntegrationRec107 OSR.IntegrationRec108 OSR.IntegrationRec109 OSR.IntegrationRec110 OSR.IntegrationRec111 OSR.IntegrationRec112 OSR.IntegrationRec113 OSR.IntegrationRec114 OSR.IntegrationRec115 OSR.IntegrationRec116 OSR.IntegrationRec117 OSR.IntegrationRec118 OSR.IntegrationRec119 OSR.IntegrationRec120 OSR.IntegrationRec121 OSR.IntegrationRec122 OSR.IntegrationRec123 OSR.IntegrationRec124 OSR.IntegrationRec125 OSR.IntegrationRec126 OSR.IntegrationRec127 OSR.IntegrationRec128 OSR.IntegrationRec129 OSR.IntegrationRec130 OSR.IntegrationRec131 OSR.IntegrationRec132 OSR.IntegrationRec133 OSR.IntegrationRec134 OSR.IntegrationRec135 OSR.IntegrationRec136 OSR.IntegrationRec137 OSR.IntegrationRec138 OSR.IntegrationRec139 OSR.IntegrationRec140 OSR.IntegrationRec141 OSR.IntegrationRec142 OSR.IntegrationRec143 OSR.IntegrationRec144 OSR.IntegrationRec145 OSR.IntegrationRec146 OSR.IntegrationRec147 OSR.IntegrationRec148 OSR.IntegrationRec149 OSR.IntegrationRec150 OSR.IntegrationRec151 OSR.IntegrationRec152 OSR.IntegrationRec153 OSR.IntegrationRec154 OSR.IntegrationRec155 OSR.IntegrationRec156 OSR.IntegrationRec157 OSR.IntegrationRec158 OSR.IntegrationRec159 OSR.IntegrationRec160 OSR.IntegrationRec161 OSR.IntegrationRec162 OSR.IntegrationRec163 OSR.IntegrationRec164 OSR.IntegrationRec165 OSR.IntegrationRec166 OSR.IntegrationRec167 OSR.IntegrationRec168 OSR.IntegrationRec169 OSR.IntegrationRec170 OSR.IntegrationRec171 OSR.IntegrationRec172 OSR.IntegrationRec173 OSR.IntegrationRec174 OSR.IntegrationRec175 OSR.IntegrationRec176 OSR.IntegrationRec177 OSR.IntegrationRec178 OSR.IntegrationRec179 OSR.IntegrationRec180 OSR.IntegrationRec181 OSR.IntegrationRec182 OSR.IntegrationRec183 OSR.IntegrationRec184 OSR.IntegrationRec185 OSR.IntegrationRec186 OSR.IntegrationRec187 OSR.IntegrationRec188 OSR.IntegrationRec189 OSR.IntegrationRec190 OSR.IntegrationRec191 OSR.IntegrationRec192 OSR.IntegrationRec193 OSR.IntegrationRec194 OSR.IntegrationRec195 OSR.IntegrationRec196 OSR.IntegrationFindings Filter Topology
 
-private abbrev x : Expr := .var "x"
-private abbrev v (n : String) : Expr := .var n
-private abbrev ln (e : Expr) : Expr := .app1 .ln e
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev inv (e : Expr) : Expr := .pow e (.int (-1))
+abbrev x : Expr := .var "x"
+abbrev v (n : String) : Expr := .var n
+abbrev ln (e : Expr) : Expr := .app1 .ln e
+abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev inv (e : Expr) : Expr := .pow e (.int (-1))
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def repo : String := "OpenSymbolicRules/Integration"
+def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
 /-- Provenance: the converted v0.1 rule and the RUBI source it came from. -/
-private def migrated (legacy rubi : String) : Provenance :=
+def migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
 
-private def linear : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m"
-private def logPow : String := "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p"
-private def logMono : String := "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p"
-private def logMisc : String := "rubi:3 Logarithms/3.5 Miscellaneous logarithms"
-private def simplification : String := "rubi:9 Miscellaneous/9.1 Integrand simplification rules"
+def linear : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m"
+def logPow : String := "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p"
+def logMono : String := "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p"
+def logMisc : String := "rubi:3 Logarithms/3.5 Miscellaneous logarithms"
+def simplification : String := "rubi:9 Miscellaneous/9.1 Integrand simplification rules"
 
 /-- `c ln(c x^n)` as converted: `Log[c x^n]`. -/
-private abbrev logCxn (c n : String) : Expr := ln (mul (v c) (.pow x (v n)))
+abbrev logCxn (c n : String) : Expr := ln (mul (v c) (.pow x (v n)))
 
 /-! ## Rules -/
 
@@ -781,10 +781,10 @@ def logLinearOverX : CRule where
   provenance := migrated s!"{logMono}:1" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#1"
 
 /-- `log(d x^n)`. -/
-private abbrev logDxn : Expr := logCxn "d" "n"
+abbrev logDxn : Expr := logCxn "d" "n"
 
 /-- `a + b log(c log(d x^n)^p)`. -/
-private abbrev logLogLinear : Expr :=
+abbrev logLogLinear : Expr :=
   add (v "a") (mul (v "b") (ln (mul (v "c") (.pow logDxn (v "p")))))
 
 /-- `Int[(a + b Log[c Log[d x^n]^p])/x, x] :=
@@ -822,14 +822,14 @@ def constTimesLinear : CRule where
 `NeQ[a, b]` becomes the condition `a ≠ b` (`relation1#neq`), read
 semantically: both sides are defined and their values differ. -/
 
-private def trigLog : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p"
+def trigLog : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p"
 
-private abbrev sin (e : Expr) : Expr := .app1 .sin e
-private abbrev cos (e : Expr) : Expr := .app1 .cos e
-private abbrev sq (e : Expr) : Expr := .pow e (.int 2)
-private abbrev succ (n : String) : Expr := add (v n) (.int 1)
+abbrev sin (e : Expr) : Expr := .app1 .sin e
+abbrev cos (e : Expr) : Expr := .app1 .cos e
+abbrev sq (e : Expr) : Expr := .pow e (.int 2)
+abbrev succ (n : String) : Expr := add (v n) (.int 1)
 /-- `m ≠ -1`. -/
-private abbrev neMinusOne (m : String) : Cond := .ne (v m) (.int (-1))
+abbrev neMinusOne (m : String) : Cond := .ne (v m) (.int (-1))
 
 /-- `Int[x^m, x] := x^(m+1)/(m+1)` for `m ≠ -1`. -/
 def power : CRule where
@@ -850,7 +850,7 @@ def linearPower : CRule where
   provenance := migrated s!"{linear}:4" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#4"
 
 /-- `a + b log(c x^n)`. -/
-private abbrev logLinear : Expr := add (v "a") (mul (v "b") (logCxn "c" "n"))
+abbrev logLinear : Expr := add (v "a") (mul (v "b") (logCxn "c" "n"))
 
 /-- `Int[(d x)^m (a + b Log[c x^n]), x] := (d x)^(m+1) (a + b Log[c x^n])/(d (m+1))
 - b n (d x)^(m+1)/(d (m+1)^2)` for `m ≠ -1`. -/
@@ -865,10 +865,10 @@ def powerLogLinear : CRule where
   provenance := migrated s!"{logMono}:4" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#4"
 
 /-- `d (a + b log(c x^n))`. -/
-private abbrev trigArg : Expr := mul (v "d") logLinear
+abbrev trigArg : Expr := mul (v "d") logLinear
 
 /-- `b^2 d^2 n^2 + 1`. -/
-private abbrev trigDen : Expr := add (mul (mul (sq (v "b")) (sq (v "d"))) (sq (v "n"))) (.int 1)
+abbrev trigDen : Expr := add (mul (mul (sq (v "b")) (sq (v "d"))) (sq (v "n"))) (.int 1)
 
 /-- `Int[Sin[d (a + b Log[c x^n])], x] := x Sin[…]/(b^2 d^2 n^2 + 1)
 - b d n x Cos[…]/(b^2 d^2 n^2 + 1)` for `b^2 d^2 n^2 + 1 ≠ 0`. -/
@@ -894,12 +894,12 @@ def cosLog : CRule where
   provenance := migrated s!"{trigLog}:2" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#2"
 
 /-- `(e x)^(m+1)`. -/
-private abbrev ex1 : Expr := .pow (mul (v "e") x) (succ "m")
+abbrev ex1 : Expr := .pow (mul (v "e") x) (succ "m")
 /-- `b^2 d^2 e n^2 + e (m+1)^2`. -/
-private abbrev powTrigDen : Expr :=
+abbrev powTrigDen : Expr :=
   add (mul (mul (mul (sq (v "b")) (sq (v "d"))) (v "e")) (sq (v "n"))) (mul (v "e") (sq (succ "m")))
 /-- `b^2 d^2 n^2 + (m+1)^2 ≠ 0`. -/
-private abbrev powTrigCond : Cond :=
+abbrev powTrigCond : Cond :=
   .ne (add (mul (mul (sq (v "b")) (sq (v "d"))) (sq (v "n"))) (sq (succ "m"))) (.int 0)
 
 /-- `Int[(e x)^m Sin[d (a + b Log[c x^n])], x]`. -/

@@ -27,43 +27,43 @@ namespace OSR.IntegrationRec
 
 open OSR OSR.Calculus Filter Topology
 
-private abbrev x : Expr := .var "x"
-private abbrev v (n : String) : Expr := .var n
-private abbrev ln (e : Expr) : Expr := .app1 .ln e
-private abbrev sin (e : Expr) : Expr := .app1 .sin e
-private abbrev cos (e : Expr) : Expr := .app1 .cos e
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev inv (e : Expr) : Expr := .pow e (.int (-1))
-private abbrev sq (e : Expr) : Expr := .pow e (.int 2)
-private abbrev neg (e : Expr) : Expr := mul (.int (-1)) e
+abbrev x : Expr := .var "x"
+abbrev v (n : String) : Expr := .var n
+abbrev ln (e : Expr) : Expr := .app1 .ln e
+abbrev sin (e : Expr) : Expr := .app1 .sin e
+abbrev cos (e : Expr) : Expr := .app1 .cos e
+abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev inv (e : Expr) : Expr := .pow e (.int (-1))
+abbrev sq (e : Expr) : Expr := .pow e (.int 2)
+abbrev neg (e : Expr) : Expr := mul (.int (-1)) e
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def repo : String := "OpenSymbolicRules/Integration"
+def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
-private def migrated (legacy rubi : String) : Provenance :=
+def migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
 
-private def sine : String := "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p"
-private def sineM : String := "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m"
-private def logPow : String := "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p"
-private def logMisc : String := "rubi:3 Logarithms/3.5 Miscellaneous logarithms"
-private def trigLog : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p"
-private def quad : String := "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p"
+def sine : String := "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p"
+def sineM : String := "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m"
+def logPow : String := "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p"
+def logMisc : String := "rubi:3 Logarithms/3.5 Miscellaneous logarithms"
+def trigLog : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p"
+def quad : String := "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p"
 
 /-! ## Rules -/
 
 /-- `d (e + f x)^2`. -/
-private abbrev sqArg : Expr := mul (v "d") (sq (add (v "e") (mul (v "f") x)))
+abbrev sqArg : Expr := mul (v "d") (sq (add (v "e") (mul (v "f") x)))
 /-- `d x^n`. -/
-private abbrev powArg : Expr := mul (v "d") (.pow x (v "n"))
+abbrev powArg : Expr := mul (v "d") (.pow x (v "n"))
 
 /-- `Int[Sin[c + d (e + f x)^2], x] := Sin[c] Int[Cos[d (e + f x)^2], x]
 + Cos[c] Int[Sin[d (e + f x)^2], x]`. -/
-@[no_expose] def sinAddSq : CRule where
+def sinAddSq : CRule where
   id := "integration.sin_add_square"; legacyId := some s!"{sine}:3"; shape := .antiderivRec
   x := "x"; body := sin (add (v "c") sqArg)
   result := add (mul (sin (v "c")) (v "I1")) (mul (cos (v "c")) (v "I2"))
@@ -73,7 +73,7 @@ private abbrev powArg : Expr := mul (v "d") (.pow x (v "n"))
   provenance := migrated s!"{sine}:3" s!"{sineM}#3"
 
 /-- `Int[Cos[c + d (e + f x)^2], x] := Cos[c] Int[Cos[…], x] - Sin[c] Int[Sin[…], x]`. -/
-@[no_expose] def cosAddSq : CRule where
+def cosAddSq : CRule where
   id := "integration.cos_add_square"; legacyId := some s!"{sine}:4"; shape := .antiderivRec
   x := "x"; body := cos (add (v "c") sqArg)
   result := add (mul (cos (v "c")) (v "I1")) (mul (neg (sin (v "c"))) (v "I2"))
@@ -83,7 +83,7 @@ private abbrev powArg : Expr := mul (v "d") (.pow x (v "n"))
   provenance := migrated s!"{sine}:4" s!"{sineM}#4"
 
 /-- `Int[Sin[c + d x^n]/x, x] := Sin[c] Int[Cos[d x^n]/x, x] + Cos[c] Int[Sin[d x^n]/x, x]`. -/
-@[no_expose] def sinAddPowOverX : CRule where
+def sinAddPowOverX : CRule where
   id := "integration.sin_add_power_over_x"; legacyId := some s!"{sine}:25"
   shape := .antiderivRec; x := "x"
   body := mul (sin (add (v "c") powArg)) (inv x)
@@ -94,7 +94,7 @@ private abbrev powArg : Expr := mul (v "d") (.pow x (v "n"))
   provenance := migrated s!"{sine}:25" s!"{sineM}#25"
 
 /-- `Int[Cos[c + d x^n]/x, x] := Cos[c] Int[Cos[d x^n]/x, x] - Sin[c] Int[Sin[d x^n]/x, x]`. -/
-@[no_expose] def cosAddPowOverX : CRule where
+def cosAddPowOverX : CRule where
   id := "integration.cos_add_power_over_x"; legacyId := some s!"{sine}:26"
   shape := .antiderivRec; x := "x"
   body := mul (cos (add (v "c") powArg)) (inv x)
@@ -105,15 +105,15 @@ private abbrev powArg : Expr := mul (v "d") (.pow x (v "n"))
   provenance := migrated s!"{sine}:26" s!"{sineM}#26"
 
 /-- `a + b x^n/2`. -/
-private abbrev halfArg : Expr := add (v "a") (mul (mul (v "b") (.pow x (v "n"))) (inv (.int 2)))
+abbrev halfArg : Expr := add (v "a") (mul (mul (v "b") (.pow x (v "n"))) (inv (.int 2)))
 /-- `x^m cos(2 a + b x^n)`. -/
-private abbrev doubleArg : Expr :=
+abbrev doubleArg : Expr :=
   mul (.pow x (v "m")) (cos (add (mul (.int 2) (v "a")) (mul (v "b") (.pow x (v "n")))))
 /-- `1/2`, as converted: `1 · 2^(-1)`. -/
-private abbrev half : Expr := mul (.int 1) (inv (.int 2))
+abbrev half : Expr := mul (.int 1) (inv (.int 2))
 
 /-- `Int[x^m Sin[a + b x^n/2]^2, x] := 1/2 Int[x^m, x] - 1/2 Int[x^m Cos[2 a + b x^n], x]`. -/
-@[no_expose] def powSinSq : CRule where
+def powSinSq : CRule where
   id := "integration.power_sin_square"; legacyId := some s!"{sine}:39"; shape := .antiderivRec
   x := "x"; body := mul (.pow x (v "m")) (sq (sin halfArg))
   result := add (mul half (v "I1")) (mul (mul (mul (.int (-1)) (.int 1)) (inv (.int 2))) (v "I2"))
@@ -123,7 +123,7 @@ private abbrev half : Expr := mul (.int 1) (inv (.int 2))
   provenance := migrated s!"{sine}:39" s!"{sineM}#39"
 
 /-- `Int[x^m Cos[a + b x^n/2]^2, x] := 1/2 Int[x^m, x] + 1/2 Int[x^m Cos[2 a + b x^n], x]`. -/
-@[no_expose] def powCosSq : CRule where
+def powCosSq : CRule where
   id := "integration.power_cos_square"; legacyId := some s!"{sine}:40"; shape := .antiderivRec
   x := "x"; body := mul (.pow x (v "m")) (sq (cos halfArg))
   result := add (mul half (v "I1")) (mul half (v "I2"))
@@ -133,12 +133,12 @@ private abbrev half : Expr := mul (.int 1) (inv (.int 2))
   provenance := migrated s!"{sine}:40" s!"{sineM}#40"
 
 /-- `log(d x^n)`. -/
-private abbrev logDxn : Expr := ln (mul (v "d") (.pow x (v "n")))
+abbrev logDxn : Expr := ln (mul (v "d") (.pow x (v "n")))
 /-- `log(c log(d x^n)^p)`. -/
-private abbrev logLog : Expr := ln (mul (v "c") (.pow logDxn (v "p")))
+abbrev logLog : Expr := ln (mul (v "c") (.pow logDxn (v "p")))
 
 /-- `Int[Log[c Log[d x^n]^p], x] := x Log[c Log[d x^n]^p] - n p Int[1/Log[d x^n], x]`. -/
-@[no_expose] def logPowLog : CRule where
+def logPowLog : CRule where
   id := "integration.log_power_log"; legacyId := some s!"{logMisc}:1"; shape := .antiderivRec
   x := "x"; body := logLog
   result := add (mul x logLog) (mul (mul (mul (.int (-1)) (v "n")) (v "p")) (v "I1"))
@@ -148,11 +148,11 @@ private abbrev logLog : Expr := ln (mul (v "c") (.pow logDxn (v "p")))
   provenance := migrated s!"{logMisc}:1" "3 Logarithms/3.5 Miscellaneous logarithms.m#1"
 
 /-- `a + b log(c x^n)`. -/
-private abbrev logLin : Expr := add (v "a") (mul (v "b") (ln (mul (v "c") (.pow x (v "n")))))
+abbrev logLin : Expr := add (v "a") (mul (v "b") (ln (mul (v "c") (.pow x (v "n")))))
 
 /-- `Int[(a + b Log[c x^n])^p, x] := x (a + b Log[c x^n])^p
 - b n p Int[(a + b Log[c x^n])^(p - 1), x]` for `p > 0` and `2 p ∈ ℤ`. -/
-@[no_expose] def logLinPow : CRule where
+def logLinPow : CRule where
   id := "integration.log_linear_power"; legacyId := some s!"{logPow}:2"; shape := .antiderivRec
   x := "x"; body := .pow logLin (v "p")
   result := add (mul x (.pow logLin (v "p")))
@@ -164,10 +164,10 @@ private abbrev logLin : Expr := add (v "a") (mul (v "b") (ln (mul (v "c") (.pow 
   provenance := migrated s!"{logPow}:2" "3 Logarithms/3.1.1 (a+b log(c x^n))^p.m#2"
 
 /-- `a x log(b x)`. -/
-private abbrev xLog : Expr := mul (mul (v "a") x) (ln (mul (v "b") x))
+abbrev xLog : Expr := mul (mul (v "a") x) (ln (mul (v "b") x))
 
 /-- `Int[Sin[a x Log[b x]] Log[b x], x] := -Cos[a x Log[b x]]/a - Int[Sin[a x Log[b x]], x]`. -/
-@[no_expose] def sinXLog : CRule where
+def sinXLog : CRule where
   id := "integration.sin_x_log_times_log"; legacyId := some s!"{trigLog}:45"
   shape := .antiderivRec; x := "x"
   body := mul (sin xLog) (ln (mul (v "b") x))
@@ -178,7 +178,7 @@ private abbrev xLog : Expr := mul (mul (v "a") x) (ln (mul (v "b") x))
   provenance := migrated s!"{trigLog}:45" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#45"
 
 /-- `Int[Cos[a x Log[b x]] Log[b x], x] := Sin[a x Log[b x]]/a - Int[Cos[a x Log[b x]], x]`. -/
-@[no_expose] def cosXLog : CRule where
+def cosXLog : CRule where
   id := "integration.cos_x_log_times_log"; legacyId := some s!"{trigLog}:46"
   shape := .antiderivRec; x := "x"
   body := mul (cos xLog) (ln (mul (v "b") x))
@@ -189,11 +189,11 @@ private abbrev xLog : Expr := mul (mul (v "a") x) (ln (mul (v "b") x))
   provenance := migrated s!"{trigLog}:46" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#46"
 
 /-- `a + c x^2`. -/
-private abbrev quadExpr : Expr := add (v "a") (mul (v "c") (sq x))
+abbrev quadExpr : Expr := add (v "a") (mul (v "c") (sq x))
 
 /-- `Int[(d + e x) (a + c x^2)^p, x] := e (a + c x^2)^(p+1)/(2 c (p+1))
 + d Int[(a + c x^2)^p, x]` for `p ≠ -1`. -/
-@[no_expose] def linearQuadPow : CRule where
+def linearQuadPow : CRule where
   id := "integration.linear_times_quadratic_power"; legacyId := some s!"{quad}:14"
   shape := .antiderivRec; x := "x"
   body := mul (add (v "d") (mul (v "e") x)) (.pow quadExpr (v "p"))
@@ -209,20 +209,20 @@ private abbrev quadExpr : Expr := add (v "a") (mul (v "c") (sq x))
 
 /-! ### Second batch -/
 
-private def linPair : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
-private def binPair : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q"
-private def binTriple : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r"
-private def quadLin : String := "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p"
-private def quadPair : String := "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q"
-private def sineQuad : String := "rubi:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n"
-private def logBin : String := "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p"
+def linPair : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
+def binPair : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q"
+def binTriple : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r"
+def quadLin : String := "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p"
+def quadPair : String := "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q"
+def sineQuad : String := "rubi:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n"
+def logBin : String := "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p"
 
 /-- `b c - a d`. -/
-private abbrev detBC : Expr := add (mul (v "b") (v "c")) (mul (mul (.int (-1)) (v "a")) (v "d"))
+abbrev detBC : Expr := add (mul (v "b") (v "c")) (mul (mul (.int (-1)) (v "a")) (v "d"))
 
 /-- `Int[1/((a + b x) (c + d x)), x] := b/(b c - a d) Int[1/(a + b x), x]
 - d/(b c - a d) Int[1/(c + d x), x]` for `b c - a d ≠ 0`. -/
-@[no_expose] def pfLinear : CRule where
+def pfLinear : CRule where
   id := "integration.partial_fractions_linear"; legacyId := some s!"{linPair}:3"
   shape := .antiderivRec; x := "x"
   body := mul (.int 1) (inv (mul (add (v "a") (mul (v "b") x)) (add (v "c") (mul (v "d") x))))
@@ -235,11 +235,11 @@ private abbrev detBC : Expr := add (mul (v "b") (v "c")) (mul (mul (.int (-1)) (
   provenance := migrated s!"{linPair}:3" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#3"
 
 /-- `a + b x^n`, `c + d x^n`. -/
-private abbrev binA : Expr := add (v "a") (mul (v "b") (.pow x (v "n")))
-private abbrev binB : Expr := add (v "c") (mul (v "d") (.pow x (v "n")))
+abbrev binA : Expr := add (v "a") (mul (v "b") (.pow x (v "n")))
+abbrev binB : Expr := add (v "c") (mul (v "d") (.pow x (v "n")))
 
 /-- `Int[1/((a + b x^n) (c + d x^n)), x]`, the same partial fractions. -/
-@[no_expose] def pfPower : CRule where
+def pfPower : CRule where
   id := "integration.partial_fractions_power"; legacyId := some s!"{binPair}:19"
   shape := .antiderivRec; x := "x"
   body := mul (.int 1) (inv (mul binA binB))
@@ -252,7 +252,7 @@ private abbrev binB : Expr := add (v "c") (mul (v "d") (.pow x (v "n")))
 
 /-- `Int[(a + b x^n)^p (c + d x^n)^q (e + f x^n), x] :=
 e Int[(a + b x^n)^p (c + d x^n)^q, x] + f Int[x^n (a + b x^n)^p (c + d x^n)^q, x]`. -/
-@[no_expose] def splitBinomial : CRule where
+def splitBinomial : CRule where
   id := "integration.split_linear_factor_binomial"; legacyId := some s!"{binTriple}:11"
   shape := .antiderivRec; x := "x"
   body := mul (mul (.pow binA (v "p")) (.pow binB (v "q"))) (add (v "e") (mul (v "f") (.pow x (v "n"))))
@@ -264,12 +264,12 @@ e Int[(a + b x^n)^p (c + d x^n)^q, x] + f Int[x^n (a + b x^n)^p (c + d x^n)^q, x
   provenance := migrated s!"{binTriple}:11" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#11"
 
 /-- `a + c x^2`, `d + f x^2`. -/
-private abbrev quadA : Expr := add (v "a") (mul (v "c") (sq x))
-private abbrev quadD : Expr := add (v "d") (mul (v "f") (sq x))
+abbrev quadA : Expr := add (v "a") (mul (v "c") (sq x))
+abbrev quadD : Expr := add (v "d") (mul (v "f") (sq x))
 
 /-- `Int[(g + h x) (a + c x^2)^p (d + f x^2)^q, x] :=
 g Int[(a + c x^2)^p (d + f x^2)^q, x] + h Int[x (a + c x^2)^p (d + f x^2)^q, x]`. -/
-@[no_expose] def splitQuadratic : CRule where
+def splitQuadratic : CRule where
   id := "integration.split_linear_factor_quadratic"; legacyId := some s!"{quadPair}:13"
   shape := .antiderivRec; x := "x"
   body := mul (mul (add (v "g") (mul (v "h") x)) (.pow quadA (v "p"))) (.pow quadD (v "q"))
@@ -281,13 +281,13 @@ g Int[(a + c x^2)^p (d + f x^2)^q, x] + h Int[x (a + c x^2)^p (d + f x^2)^q, x]`
   provenance := migrated s!"{quadPair}:13" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q.m#13"
 
 /-- `a + b x + c x^2`. -/
-private abbrev trinom : Expr := add (add (v "a") (mul (v "b") x)) (mul (v "c") (sq x))
+abbrev trinom : Expr := add (add (v "a") (mul (v "b") x)) (mul (v "c") (sq x))
 /-- `2 c d - b e`. -/
-private abbrev detCD : Expr := add (mul (mul (.int 2) (v "c")) (v "d")) (mul (mul (.int (-1)) (v "b")) (v "e"))
+abbrev detCD : Expr := add (mul (mul (.int 2) (v "c")) (v "d")) (mul (mul (.int (-1)) (v "b")) (v "e"))
 
 /-- `Int[(d + e x) Sin[a + b x + c x^2], x] := -e Cos[…]/(2 c)
 + (2 c d - b e)/(2 c) Int[Sin[…], x]` for `2 c d - b e ≠ 0`. -/
-@[no_expose] def linSinQuad : CRule where
+def linSinQuad : CRule where
   id := "integration.linear_sin_trinomial"; legacyId := some s!"{sineQuad}:17"
   shape := .antiderivRec; x := "x"
   body := mul (add (v "d") (mul (v "e") x)) (sin trinom)
@@ -299,7 +299,7 @@ private abbrev detCD : Expr := add (mul (mul (.int 2) (v "c")) (v "d")) (mul (mu
   provenance := migrated s!"{sineQuad}:17" "4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n.m#17"
 
 /-- `Int[(d + e x) Cos[a + b x + c x^2], x]`, as `linSinQuad`. -/
-@[no_expose] def linCosQuad : CRule where
+def linCosQuad : CRule where
   id := "integration.linear_cos_trinomial"; legacyId := some s!"{sineQuad}:18"
   shape := .antiderivRec; x := "x"
   body := mul (add (v "d") (mul (v "e") x)) (cos trinom)
@@ -312,7 +312,7 @@ private abbrev detCD : Expr := add (mul (mul (.int 2) (v "c")) (v "d")) (mul (mu
 
 /-- `Int[(d + e x) (a + b x + c x^2)^p, x] := e (…)^(p+1)/(2 c (p+1))
 + (2 c d - b e)/(2 c) Int[(…)^p, x]` for `2 c d - b e ≠ 0`, `p ≠ -1`. -/
-@[no_expose] def linTrinomPow : CRule where
+def linTrinomPow : CRule where
   id := "integration.linear_times_trinomial_power"; legacyId := some s!"{quad}:13"
   shape := .antiderivRec; x := "x"
   body := mul (add (v "d") (mul (v "e") x)) (.pow trinom (v "p"))
@@ -329,7 +329,7 @@ private abbrev detCD : Expr := add (mul (mul (.int 2) (v "c")) (v "d")) (mul (mu
 /-- `Int[(d + e x) (f + g x)/(a + b x + c x^2), x] := e g x/c
 + 1/c Int[(c d f - a e g + (c e f + c d g - b e g) x)/(a + b x + c x^2), x]`
 for `b^2 - 4 a c ≠ 0`. -/
-@[no_expose] def prodOverTrinom : CRule where
+def prodOverTrinom : CRule where
   id := "integration.product_over_trinomial"; legacyId := some s!"{quadLin}:11"
   shape := .antiderivRec; x := "x"
   body := mul (mul (add (v "d") (mul (v "e") x)) (add (v "f") (mul (v "g") x))) (inv trinom)
@@ -348,7 +348,7 @@ for `b^2 - 4 a c ≠ 0`. -/
 
 /-- `Int[(d + e x) (f + g x)/(a + c x^2), x] := e g x/c
 + 1/c Int[(c d f - a e g + c (e f + d g) x)/(a + c x^2), x]`. -/
-@[no_expose] def prodOverQuad : CRule where
+def prodOverQuad : CRule where
   id := "integration.product_over_quadratic"; legacyId := some s!"{quadLin}:12"
   shape := .antiderivRec; x := "x"
   body := mul (mul (add (v "d") (mul (v "e") x)) (add (v "f") (mul (v "g") x))) (inv quadA)
@@ -364,7 +364,7 @@ for `b^2 - 4 a c ≠ 0`. -/
 
 /-- `Int[(a + b x^n)^p (e + f x^n)/(c + d x^n), x] := f/d Int[(a + b x^n)^p, x]
 + (d e - c f)/d Int[(a + b x^n)^p/(c + d x^n), x]`. -/
-@[no_expose] def powerRatio : CRule where
+def powerRatio : CRule where
   id := "integration.power_ratio_split"; legacyId := some s!"{binTriple}:10"
   shape := .antiderivRec; x := "x"
   body := mul (mul (.pow binA (v "p")) (add (v "e") (mul (v "f") (.pow x (v "n"))))) (inv binB)
@@ -376,12 +376,12 @@ for `b^2 - 4 a c ≠ 0`. -/
   provenance := migrated s!"{binTriple}:10" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#10"
 
 /-- `log(c (d + e x^n)^p)`. -/
-private abbrev logBinExpr : Expr :=
+abbrev logBinExpr : Expr :=
   ln (mul (v "c") (.pow (add (v "d") (mul (v "e") (.pow x (v "n")))) (v "p")))
 
 /-- `Int[Log[c (d + e x^n)^p], x] := x Log[c (d + e x^n)^p]
 - e n p Int[x^n/(d + e x^n), x]`. -/
-@[no_expose] def logPowBinom : CRule where
+def logPowBinom : CRule where
   id := "integration.log_power_binomial"; legacyId := some s!"{logBin}:1"
   shape := .antiderivRec; x := "x"
   body := logBinExpr
@@ -393,20 +393,20 @@ private abbrev logBinExpr : Expr :=
 
 /-! ### Third batch -/
 
-private def quadM : String := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m"
-private def binW : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q"
-private def active : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions"
-private def lin3 : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p"
-private def lin4 : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q"
+def quadM : String := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m"
+def binW : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q"
+def active : String := "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions"
+def lin3 : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p"
+def lin4 : String := "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q"
 
 /-- `d + e x`. -/
-private abbrev linDE : Expr := add (v "d") (mul (v "e") x)
+abbrev linDE : Expr := add (v "d") (mul (v "e") x)
 /-- `c d^2 + a e^2`. -/
-private abbrev detQ : Expr := add (mul (v "c") (sq (v "d"))) (mul (v "a") (sq (v "e")))
+abbrev detQ : Expr := add (mul (v "c") (sq (v "d"))) (mul (v "a") (sq (v "e")))
 
 /-- `Int[1/((d + e x) (a + c x^2)), x] := e^2/(c d^2 + a e^2) Int[1/(d + e x), x]
 + 1/(c d^2 + a e^2) Int[(c d - c e x)/(a + c x^2), x]` for `c d^2 + a e^2 ≠ 0`. -/
-@[no_expose] def pfLinQuad : CRule where
+def pfLinQuad : CRule where
   id := "integration.partial_fractions_linear_quadratic"; legacyId := some s!"{quad}:79"
   shape := .antiderivRec; x := "x"
   body := mul (.int 1) (inv (mul linDE quadA))
@@ -418,13 +418,13 @@ private abbrev detQ : Expr := add (mul (v "c") (sq (v "d"))) (mul (v "a") (sq (v
   provenance := migrated s!"{quad}:79" s!"{quadM}#79"
 
 /-- `c d^2 - b d e + a e^2`. -/
-private abbrev detT : Expr :=
+abbrev detT : Expr :=
   add (add (mul (v "c") (sq (v "d"))) (mul (mul (mul (.int (-1)) (v "b")) (v "d")) (v "e")))
     (mul (v "a") (sq (v "e")))
 
 /-- `Int[1/((d + e x) (a + b x + c x^2)), x]`, the partial fractions with
 `c d^2 - b d e + a e^2` (and RUBI's two other conditions). -/
-@[no_expose] def pfLinTrinom : CRule where
+def pfLinTrinom : CRule where
   id := "integration.partial_fractions_linear_trinomial"; legacyId := some s!"{quad}:78"
   shape := .antiderivRec; x := "x"
   body := mul (.int 1) (inv (mul linDE trinom))
@@ -440,11 +440,11 @@ private abbrev detT : Expr :=
   provenance := migrated s!"{quad}:78" s!"{quadM}#78"
 
 /-- `(e x)^m`. -/
-private abbrev exm : Expr := .pow (mul (v "e") x) (v "m")
+abbrev exm : Expr := .pow (mul (v "e") x) (v "m")
 
 /-- `Int[(e x)^m/((a + b x^n) (c + d x^n)), x]`, the partial fractions of
 `pfPower` with the factor `(e x)^m`. -/
-@[no_expose] def pfPowerWeighted : CRule where
+def pfPowerWeighted : CRule where
   id := "integration.partial_fractions_power_weighted"; legacyId := some s!"{binW}:63"
   shape := .antiderivRec; x := "x"
   body := mul exm (inv (mul binA binB))
@@ -457,11 +457,11 @@ private abbrev exm : Expr := .pow (mul (v "e") x) (v "m")
   provenance := migrated s!"{binW}:63" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#63"
 
 /-- `c + d x`. -/
-private abbrev linCD : Expr := add (v "c") (mul (v "d") x)
+abbrev linCD : Expr := add (v "c") (mul (v "d") x)
 
 /-- `Int[(e + f x)^m (a + b Sin[c + d x] Cos[c + d x])^n, x] :=
 Int[(e + f x)^m (a + b Sin[2 c + 2 d x]/2)^n, x]`. -/
-@[no_expose] def sinCosDouble : CRule where
+def sinCosDouble : CRule where
   id := "integration.sin_cos_double_angle"; legacyId := some s!"{active}:68"
   shape := .antiderivRec; x := "x"
   body := mul (.pow (add (v "e") (mul (v "f") x)) (v "m"))
@@ -476,7 +476,7 @@ Int[(e + f x)^m (a + b Sin[2 c + 2 d x]/2)^n, x]`. -/
 
 /-- `Int[(e + f x^n)/((a + b x^n) (c + d x^n)), x] := (b e - a f)/(b c - a d)
 Int[1/(a + b x^n), x] - (d e - c f)/(b c - a d) Int[1/(c + d x^n), x]`. -/
-@[no_expose] def pfGeneral : CRule where
+def pfGeneral : CRule where
   id := "integration.partial_fractions_general"; legacyId := some s!"{binTriple}:2"
   shape := .antiderivRec; x := "x"
   body := mul (add (v "e") (mul (v "f") (.pow x (v "n")))) (inv (mul binA binB))
@@ -490,12 +490,12 @@ Int[1/(a + b x^n), x] - (d e - c f)/(b c - a d) Int[1/(c + d x^n), x]`. -/
   provenance := migrated s!"{binTriple}:2" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#2"
 
 /-- `(c + d x)^n (e + f x)^p`. -/
-private abbrev twoPow : Expr :=
+abbrev twoPow : Expr :=
   mul (.pow linCD (v "n")) (.pow (add (v "e") (mul (v "f") x)) (v "p"))
 
 /-- `Int[(c + d x)^n (e + f x)^p (g + h x)/(a + b x), x] := h/b Int[…, x]
 + (b g - a h)/b Int[…/(a + b x), x]`. -/
-@[no_expose] def linOverLin : CRule where
+def linOverLin : CRule where
   id := "integration.linear_factor_over_linear"; legacyId := some s!"{lin4}:17"
   shape := .antiderivRec; x := "x"
   body := mul (mul twoPow (add (v "g") (mul (v "h") x))) (inv (add (v "a") (mul (v "b") x)))
@@ -507,14 +507,14 @@ private abbrev twoPow : Expr :=
   provenance := migrated s!"{lin4}:17" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#17"
 
 /-- `b^2 - 4 a c`, `(b^2 - 4 a c)/(4 c)`, `(b + 2 c x)^2/(4 c)`. -/
-private abbrev discr : Expr := add (sq (v "b")) (mul (mul (mul (.int (-1)) (.int 4)) (v "a")) (v "c"))
-private abbrev discrOver : Expr := mul discr (inv (mul (.int 4) (v "c")))
-private abbrev squareOver : Expr :=
+abbrev discr : Expr := add (sq (v "b")) (mul (mul (mul (.int (-1)) (.int 4)) (v "a")) (v "c"))
+abbrev discrOver : Expr := mul discr (inv (mul (.int 4) (v "c")))
+abbrev squareOver : Expr :=
   mul (sq (add (v "b") (mul (mul (.int 2) (v "c")) x))) (inv (mul (.int 4) (v "c")))
 
 /-- `Int[Sin[a + b x + c x^2], x] := Cos[(b^2 - 4 a c)/(4 c)] Int[Sin[(b + 2 c x)^2/(4 c)], x]
 - Sin[(b^2 - 4 a c)/(4 c)] Int[Cos[(b + 2 c x)^2/(4 c)], x]` (completing the square). -/
-@[no_expose] def sinTrinomSq : CRule where
+def sinTrinomSq : CRule where
   id := "integration.sin_trinomial_square"; legacyId := some s!"{sineQuad}:3"
   shape := .antiderivRec; x := "x"
   body := sin trinom
@@ -525,7 +525,7 @@ private abbrev squareOver : Expr :=
   provenance := migrated s!"{sineQuad}:3" "4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n.m#3"
 
 /-- `Int[Cos[a + b x + c x^2], x]`, completing the square. -/
-@[no_expose] def cosTrinomSq : CRule where
+def cosTrinomSq : CRule where
   id := "integration.cos_trinomial_square"; legacyId := some s!"{sineQuad}:4"
   shape := .antiderivRec; x := "x"
   body := cos trinom
@@ -537,7 +537,7 @@ private abbrev squareOver : Expr :=
 
 /-- `Int[(c + d x^n)/(a + b x^n), x] := c x/a - (b c - a d)/a Int[1/(b + a x^(-n)), x]`
 for `b c - a d ≠ 0`, `n < 0`. -/
-@[no_expose] def binomRatio : CRule where
+def binomRatio : CRule where
   id := "integration.binomial_ratio_negative_power"; legacyId := some s!"{binPair}:14"
   shape := .antiderivRec; x := "x"
   body := mul binB (inv binA)
@@ -550,7 +550,7 @@ for `b c - a d ≠ 0`, `n < 0`. -/
   provenance := migrated s!"{binPair}:14" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#14"
 
 /-- `Int[(e x)^m (a + b Log[c Log[d x^n]^p]), x]`, by parts, for `m ≠ -1`. -/
-@[no_expose] def logLogWeighted : CRule where
+def logLogWeighted : CRule where
   id := "integration.power_log_log"; legacyId := some s!"{logMisc}:3"
   shape := .antiderivRec; x := "x"
   body := mul exm (add (v "a") (mul (v "b") logLog))
@@ -564,10 +564,10 @@ for `b c - a d ≠ 0`, `n < 0`. -/
   provenance := migrated s!"{logMisc}:3" "3 Logarithms/3.5 Miscellaneous logarithms.m#3"
 
 /-- `n + p + 2`. -/
-private abbrev np2 : Expr := add (add (v "n") (v "p")) (.int 2)
+abbrev np2 : Expr := add (add (v "n") (v "p")) (.int 2)
 
 /-- `Int[(a + b x) (c + d x)^n (e + f x)^p, x]` for `n + p + 2 ≠ 0`. -/
-@[no_expose] def linTwoPow : CRule where
+def linTwoPow : CRule where
   id := "integration.linear_times_two_powers"; legacyId := some s!"{lin3}:8"
   shape := .antiderivRec; x := "x"
   body := mul (mul (add (v "a") (mul (v "b") x)) (.pow linCD (v "n"))) (.pow (add (v "e") (mul (v "f") x)) (v "p"))
@@ -585,7 +585,7 @@ private abbrev np2 : Expr := add (add (v "n") (v "p")) (.int 2)
   provenance := migrated s!"{lin3}:8" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#8"
 
 /-- `Int[(f x)^m (a + b Log[c (d + e x^n)^p]), x]`, by parts, for `m ≠ -1`. -/
-@[no_expose] def logBinWeighted : CRule where
+def logBinWeighted : CRule where
   id := "integration.power_log_binomial"; legacyId := some s!"{logBin}:7"
   shape := .antiderivRec; x := "x"
   body := mul (.pow (mul (v "f") x) (v "m")) (add (v "a") (mul (v "b") logBinExpr))

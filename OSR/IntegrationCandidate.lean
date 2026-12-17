@@ -6,20 +6,20 @@ public import OSR.Calculus
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationCandidate
-private abbrev x : Expr := .var "x"
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev inv (a : Expr) : Expr := pow a (.int (-1))
-private abbrev sq (a : Expr) : Expr := pow a (.int 2)
-private abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
-private abbrev rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
-private abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
-private abbrev atan : Expr := .app1 .arctan arg
+abbrev x : Expr := .var "x"
+abbrev v (s : String) : Expr := .var s
+abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev pow (a b : Expr) : Expr := .pow a b
+abbrev inv (a : Expr) : Expr := pow a (.int (-1))
+abbrev sq (a : Expr) : Expr := pow a (.int 2)
+abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
+abbrev rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
+abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
+abbrev atan : Expr := .app1 .arctan arg
 
 /-- RUBI 5.3.7 #19, with its original equality condition. -/
-@[no_expose] def rubi537r19 : CRule where
+def rubi537r19 : CRule where
   id := "integration.rubi_5_3_7_r19"
   legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:19"
   shape := .antideriv; x := "x"

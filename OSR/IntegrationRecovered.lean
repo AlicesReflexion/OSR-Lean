@@ -13,18 +13,18 @@ conditions are retained. Catalogue membership and proof status are independent. 
 namespace OSR.IntegrationRecovered
 open Calculus
 
-private def source (legacy locator revision : String) : Provenance :=
+def source (legacy locator revision : String) : Provenance :=
   { method := .derived, sources := [
     { name := "OpenSymbolicRules/Integration", locator := legacy,
       revision := some "155e92f4dd42b84291dcd3516f4b932857923b98", license := some "MIT" },
     { name := "Rubi", locator, revision := some revision, license := some "MIT" }] }
 
-private abbrev v (s : String) : Expr := .var s
-private abbrev z (n : Int) : Expr := .int n
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev pow (a b : Expr) : Expr := .pow a b
-private abbrev root (a b : Expr) : Expr := .app2 .root a b
+abbrev v (s : String) : Expr := .var s
+abbrev z (n : Int) : Expr := .int n
+abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev pow (a b : Expr) : Expr := .pow a b
+abbrev root (a b : Expr) : Expr := .app2 .root a b
 
 /-- RUBI 1.1.1.2, source rule 22 (OSR legacy ID). -/
 def rubi_1_1_1_2_r22 : CRule where

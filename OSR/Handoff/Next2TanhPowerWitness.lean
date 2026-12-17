@@ -7,7 +7,7 @@ public import OSR.IntegrationNum1
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Tanh
 
-private def sample (s : String) : ℝ := if s="m" then 0 else 1
+def sample (s : String) : ℝ := if s="m" then 0 else 1
 
 def Admits (R : CRule) (t : ℝ) : Prop :=
   (∀ k ∈ R.conditions, k.Holds Interp.real sample) ∧

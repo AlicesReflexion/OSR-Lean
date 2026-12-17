@@ -39,14 +39,14 @@ theorem arcosh_derivative (a b t : ℝ) (ha : 0 < a) (hu : a < b*t) :
 
 
 open OSR OSR.Calculus
-private abbrev x : Expr := .var "x"
-private abbrev v (s : String) : Expr := .var s
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev inv (a : Expr) : Expr := .pow a (.int (-1))
-private abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
+abbrev x : Expr := .var "x"
+abbrev v (s : String) : Expr := .var s
+abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev inv (a : Expr) : Expr := .pow a (.int (-1))
+abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
 
-@[no_expose] def rubi1112r21 : CRule where
+def rubi1112r21 : CRule where
   id := "integration.rubi_1_1_1_2_r21"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:21"
   shape := .antideriv; x := "x"

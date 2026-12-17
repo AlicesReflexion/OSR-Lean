@@ -22,10 +22,10 @@ namespace OSR.IntegrationRec8
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def repo : String := "OpenSymbolicRules/Integration"
+def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
-private def migrated (legacy rubi : String) : Provenance :=
+def migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
@@ -34,7 +34,7 @@ private def migrated (legacy rubi : String) : Provenance :=
 /-! ## Rules -/
 
 /-- x^m sin(a + b x^n)^p reduced by parts twice, for m < -2n + 1 -/
-@[no_expose] def powSinPowReduce : CRule where
+def powSinPowReduce : CRule where
   id := "integration.power_sin_power_reduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:47"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
@@ -53,7 +53,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:47" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#47"
 
 /-- x^m cos(a + b x^n)^p reduced by parts twice, for m < -2n + 1 -/
-@[no_expose] def powCosPowReduce : CRule where
+def powCosPowReduce : CRule where
   id := "integration.power_cos_power_reduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:48"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))

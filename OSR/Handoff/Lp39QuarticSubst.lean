@@ -5,18 +5,18 @@ public import OSR.Handoff.Lp39NewAlgebra
 @[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp39QuarticSubst
-private abbrev X : Expr := .var "x"
-private abbrev v (s : String) : Expr := .var s
-private abbrev z (n : ℤ) : Expr := .int n
-private abbrev mul (a b : Expr) := Expr.app2 .mul a b
-private abbrev add (a b : Expr) := Expr.app2 .add a b
-private abbrev inv (a : Expr) := Expr.pow a (z (-1))
-private abbrev radicand := add (mul (v "b") (.pow X (z 2))) (mul (v "c") (.pow X (z 4)))
-private abbrev root := Expr.app2 .root radicand (z 2)
-private abbrev substitution := mul X (inv root)
-private abbrev residual := mul (z 1) (inv (add (z 1) (mul (mul (z (-1)) (v "b")) (.pow X (z 2)))))
+abbrev X : Expr := .var "x"
+abbrev v (s : String) : Expr := .var s
+abbrev z (n : ℤ) : Expr := .int n
+abbrev mul (a b : Expr) := Expr.app2 .mul a b
+abbrev add (a b : Expr) := Expr.app2 .add a b
+abbrev inv (a : Expr) := Expr.pow a (z (-1))
+abbrev radicand := add (mul (v "b") (.pow X (z 2))) (mul (v "c") (.pow X (z 4)))
+abbrev root := Expr.app2 .root radicand (z 2)
+abbrev substitution := mul X (inv root)
+abbrev residual := mul (z 1) (inv (add (z 1) (mul (mul (z (-1)) (v "b")) (.pow X (z 2)))))
 
-@[no_expose] def quarticSubst : CRule where
+def quarticSubst : CRule where
   id := "integration.release4173_1_2_2_1_r24"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:24"
   shape := .antiderivSubst
@@ -30,7 +30,7 @@ private abbrev residual := mul (z 1) (inv (add (z 1) (mul (mul (z (-1)) (v "b"))
   description := "Substitute the reciprocal quartic square root multiplied by the variable."
   provenance := { method := .derived, sources := [{ name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m#24", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT" }] }
 
-@[no_expose] def quarticSubstNondeg : CRule := {quarticSubst with
+def quarticSubstNondeg : CRule := {quarticSubst with
   id := quarticSubst.id++"_nondegenerate"
   conditions := quarticSubst.conditions++[.ne (v "c") (z 0)]}
 

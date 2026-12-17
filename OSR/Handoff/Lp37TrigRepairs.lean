@@ -9,7 +9,7 @@ open OSR OSR.Calculus OSR.SourceLinear Filter Topology
 namespace OSR.Lp37TrigRepairs
 set_option maxHeartbeats 500000
 
-private def extra : Cond :=
+def extra : Cond :=
   .or (.ne (.var "f") (.int 0))
     (.ne (.app2 .add (.app2 .mul (.var "a") (.app1 .sin (.var "e"))) (.var "b")) (.int 0))
 

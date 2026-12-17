@@ -18,10 +18,10 @@ namespace OSR.IntegrationRec4
 
 open OSR OSR.Calculus Filter Topology
 
-private def repo : String := "OpenSymbolicRules/Integration"
-private def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def repo : String := "OpenSymbolicRules/Integration"
+def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
-private def migrated (legacy rubi : String) : Provenance :=
+def migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
@@ -30,7 +30,7 @@ private def migrated (legacy rubi : String) : Provenance :=
 /-! ## Rules -/
 
 /-- (a + b x^n)^p = x^(n p) (b + a x^(-n))^p under the integral, for n < 0 -/
-@[no_expose] def binomNegPow : CRule where
+def binomNegPow : CRule where
   id := "integration.binomial_negative_power"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:5"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))
@@ -44,7 +44,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:5" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#5"
 
 /-- (a + b x^n)^p sin(c + d x), rewritten for n, p < 0 -/
-@[no_expose] def binomPowSin : CRule where
+def binomPowSin : CRule where
   id := "integration.binomial_power_sin"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:7"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))
@@ -60,7 +60,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:7" "4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin.m#7"
 
 /-- (a + b x^n)^p cos(c + d x), rewritten for n, p < 0 -/
-@[no_expose] def binomPowCos : CRule where
+def binomPowCos : CRule where
   id := "integration.binomial_power_cos"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))
@@ -76,7 +76,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:8" "4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin.m#8"
 
 /-- x^m (a + b x^n)^p sin(c + d x), rewritten for n, p < 0 -/
-@[no_expose] def monoBinomPowSin : CRule where
+def monoBinomPowSin : CRule where
   id := "integration.monomial_binomial_power_sin"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))
@@ -92,7 +92,7 @@ private def migrated (legacy rubi : String) : Provenance :=
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:19" "4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin.m#19"
 
 /-- x^m (a + b x^n)^p cos(c + d x), rewritten for n, p < 0 -/
-@[no_expose] def monoBinomPowCos : CRule where
+def monoBinomPowCos : CRule where
   id := "integration.monomial_binomial_power_cos"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.11 (e x)^m (a+b x^n)^p sin:20"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))
