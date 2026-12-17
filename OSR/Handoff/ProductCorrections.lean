@@ -16,6 +16,8 @@ public import OSR.Handoff.QuadraticHermite
 public import OSR.Handoff.PolynomialEndpoints
 public import OSR.Handoff.LogWeight
 public import OSR.Handoff.LogRaise
+public import OSR.Handoff.TrinomialWeight
+public import OSR.Handoff.SineTransfer
 
 @[expose] public section
 
@@ -212,13 +214,62 @@ def entries : List CEntry := [
     findings := [
       "corrected: corrects integration.rubi_3_1_2_r10: when b n (p+1) ≠ 0 raise the logarithm power by parts without forming (m+1)/n.",
       recFinding,
-      "complex: counterexample at x = -1, a = p = 0, m = -1, b = c = d = n = 1: the result reduces locally to the discontinuous principal logarithm."] }]
+      "complex: counterexample at x = -1, a = p = 0, m = -1, b = c = d = n = 1: the result reduces locally to the discontinuous principal logarithm."] },
+  { rule := OSR.ConstantFactor.coshFactor, ruleDecl := ``OSR.ConstantFactor.coshFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.coshFactor_real), (.complex, ``OSR.ConstantFactor.coshFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_7_2_6_r2: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.tanFactor, ruleDecl := ``OSR.ConstantFactor.tanFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.tanFactor_real), (.complex, ``OSR.ConstantFactor.tanFactor_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_5_3_5_r9: when d = 0 pull out the constant inverse-function power instead of substituting a constant.",
+      recFinding] },
+  { rule := OSR.ConstantFactor.expFactor, ruleDecl := ``OSR.ConstantFactor.expFactor,
+    proofs := [(.real, ``OSR.ConstantFactor.expFactor_real), (.complex, ``OSR.ConstantFactor.expFactor_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_7_3_6_r43: when b = 0 extract the constant exponential instead of dividing by b.",
+      recFinding] },
+  { rule := OSR.MixedTransfer.negativePoleTransfer, ruleDecl := ``OSR.MixedTransfer.negativePoleTransfer,
+    proofs := [(.real, ``OSR.MixedTransfer.negativePoleTransfer_real), (.complex, ``OSR.MixedTransfer.negativePoleTransfer_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_1_2_1_3_r54: for e ≠ 0 transfer f+g x to the linear power, leaving the quadratic unchanged.",
+      recFinding] },
+  { rule := OSR.TrinomialWeight.split35, ruleDecl := ``OSR.TrinomialWeight.split35,
+    proofs := [(.real, ``OSR.TrinomialWeight.split35_real), (.complex, ``OSR.TrinomialWeight.split35_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_1_2_3_4_r35: extract f^m and split the numerator into monomial weights x^m and x^(m+n), with no new guards.",
+      recFinding] },
+  { rule := OSR.TrinomialWeight.split39, ruleDecl := ``OSR.TrinomialWeight.split39,
+    proofs := [(.real, ``OSR.TrinomialWeight.split39_real), (.complex, ``OSR.TrinomialWeight.split39_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_1_2_3_4_r39: extract f^m and split the numerator into monomial weights x^m and x^(m+n), with no new guards.",
+      recFinding] },
+  { rule := OSR.SineTransfer.lower, ruleDecl := ``OSR.SineTransfer.lower,
+    proofs := [(.real, ``OSR.SineTransfer.lower_real), (.complex, ``OSR.SineTransfer.lower_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_4_1_2_1_r89: for d ≠ 0 and m > 0 expand one copy of the first sine factor in the basis 1, c+d sin(e+f x).",
+      recFinding] },
+  { rule := OSR.SineTransfer.releaseLower, ruleDecl := ``OSR.SineTransfer.releaseLower,
+    proofs := [(.real, ``OSR.SineTransfer.releaseLower_real), (.complex, ``OSR.SineTransfer.releaseLower_complex)],
+    findings := [
+      "corrected: corrects integration.release4173_4_1_2_1_r92: for d ≠ 0 and m > 0 expand one copy of the first sine factor in the basis 1, c+d sin(e+f x).",
+      recFinding] },
+  { rule := OSR.SineTransfer.weightedLower, ruleDecl := ``OSR.SineTransfer.weightedLower,
+    proofs := [(.real, ``OSR.SineTransfer.weightedLower_real), (.complex, ``OSR.SineTransfer.weightedLower_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_4_1_2_2_r87: for d ≠ 0 and m > 0 expand one copy of the first sine factor in the basis 1, c+d sin(e+f x).",
+      recFinding] },
+  { rule := OSR.SineTransfer.singleCosine, ruleDecl := ``OSR.SineTransfer.singleCosine,
+    proofs := [(.real, ``OSR.SineTransfer.singleCosine_real), (.complex, ``OSR.SineTransfer.singleCosine_complex)],
+    findings := [
+      "corrected: corrects integration.rubi_4_1_1_2_r22: when p = 1 and b f (m+1) ≠ 0 use a closed primitive obtained by raising the sine power."] }]
 
 set_option maxHeartbeats 800000 in
 theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 end OSR.ProductCorrections
