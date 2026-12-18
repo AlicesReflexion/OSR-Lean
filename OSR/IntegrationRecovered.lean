@@ -2554,7 +2554,7 @@ def rubi_7_3_7_r43 : CRule where
   provenance := source "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:43"
     "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent.m#43" "4.16.1"
 
-private def part1 : List CEntry := [
+def part1 : List CEntry := [
   { rule := rubi_1_1_1_2_r22, ruleDecl := ``rubi_1_1_1_2_r22,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2587,7 +2587,7 @@ private def part1 : List CEntry := [
     counterexamples := [(.real, ``rubi_1_2_1_3_r5_counterexample_real), (.complex, ``rubi_1_2_1_3_r5_counterexample_complex)], findings := ["Same pattern, guards and result as integration.rubi_1_2_1_3_r5.", "counterexample: at a = 1, e = 1, f = 1, g = 1, m = 1, p = -2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1213r5_counterexample_real and rubi1213r5_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add.", "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.", "conditions: RUBI's EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; EqQ[Add[Multiply[2, c, f], Multiply[-1, b, g]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.", "matching: the optional wildcards d., e., m., g., b., c. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part2 : List CEntry := [
+def part2 : List CEntry := [
   { rule := rubi_1_2_2_3_r34, ruleDecl := ``rubi_1_2_2_3_r34,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2620,7 +2620,7 @@ private def part2 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part3 : List CEntry := [
+def part3 : List CEntry := [
   { rule := rubi_4_1_0_1_r11, ruleDecl := ``rubi_4_1_0_1_r11,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2653,7 +2653,7 @@ private def part3 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part4 : List CEntry := [
+def part4 : List CEntry := [
   { rule := rubi_4_1_2_2_r74, ruleDecl := ``rubi_4_1_2_2_r74,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2686,7 +2686,7 @@ private def part4 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part5 : List CEntry := [
+def part5 : List CEntry := [
   { rule := rubi_4_1_2_3_r17, ruleDecl := ``rubi_4_1_2_3_r17,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2719,7 +2719,7 @@ private def part5 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part6 : List CEntry := [
+def part6 : List CEntry := [
   { rule := rubi_4_1_4_2_r32, ruleDecl := ``rubi_4_1_4_2_r32,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2752,7 +2752,7 @@ private def part6 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part7 : List CEntry := [
+def part7 : List CEntry := [
   { rule := rubi_4_3_7_r3, ruleDecl := ``rubi_4_3_7_r3,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#sec (sec z = 1/cos z) is interpreted over ℂ as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2785,7 +2785,7 @@ private def part7 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part8 : List CEntry := [
+def part8 : List CEntry := [
   { rule := rubi_4_5_1_2_r21, ruleDecl := ``rubi_4_5_1_2_r21,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; relation1#gt is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2818,7 +2818,7 @@ private def part8 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part9 : List CEntry := [
+def part9 : List CEntry := [
   { rule := rubi_4_5_2_1_r23, ruleDecl := ``rubi_4_5_2_1_r23,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2851,7 +2851,7 @@ private def part9 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; relation1#geq is interpreted over ℂ between real values only (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part10 : List CEntry := [
+def part10 : List CEntry := [
   { rule := rubi_4_5_2_2_r3, ruleDecl := ``rubi_4_5_2_2_r3,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2884,7 +2884,7 @@ private def part10 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part11 : List CEntry := [
+def part11 : List CEntry := [
   { rule := rubi_4_5_3_1_r40, ruleDecl := ``rubi_4_5_3_1_r40,
     proofs := [], unproved := [.real, .complex],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },
@@ -2917,7 +2917,7 @@ private def part11 : List CEntry := [
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] }
 ]
 
-private def part12 : List CEntry := [
+def part12 : List CEntry := [
   { rule := rubi_6_7_9_r46, ruleDecl := ``rubi_6_7_9_r46,
     proofs := [], unproved := [.real],
     counterexamples := [], findings := ["The source conditions are transcribed. A derivative proof or a counterexample is pending.", "complex: not proved; transc1#coth is interpreted over ℂ as cosh z / sinh z, as in the CMP; no complex proof is given yet.", "Optional source patterns are explicit metavariables in v1; omitted arguments are not matched."] },

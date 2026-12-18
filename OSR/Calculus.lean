@@ -1067,14 +1067,14 @@ structure CEntry where
   findings : List String := []
   deriving Repr, Inhabited
 
-private def lnComplexFinding : String :=
+def lnComplexFinding : String :=
   "complex: not proved; ln is defined for z ≠ 0 but the principal logarithm is not differentiable on the negative real axis (its branch cut), so the statement fails there."
 
-private def arctanComplexFinding : String :=
+def arctanComplexFinding : String :=
   "complex: not proved; the mapping of transc1#arctan to Complex.arctan is provisional."
 
 /-- The Calculus catalogue (limits, then derivatives, in v0.1 load order). -/
-@[no_expose] def catalog : List CEntry := [
+def catalog : List CEntry := [
   { rule := limitConst, ruleDecl := ``limitConst,
     proofs := [(.real, ``limitConst_real), (.complex, ``limitConst_complex)] },
   { rule := derivConst, ruleDecl := ``derivConst,

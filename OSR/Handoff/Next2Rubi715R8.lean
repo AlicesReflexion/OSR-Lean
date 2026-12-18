@@ -19,7 +19,7 @@ macro_rules
 @[local simp] private theorem readPlus (k : ℤ) : intValue? ((k:ℝ)+1)=some (k+1) := (intValue?_eq _ _).2 (by push_cast; rfl)
 @[local simp] private theorem readMinus (k : ℤ) : intValue? ((k:ℝ)+ -1)=some (k-1) := (intValue?_eq _ _).2 (by push_cast; ring)
 
-private def sample (k : String) : ℝ := if k="m" then -1 else 1
+def sample (k : String) : ℝ := if k="m" then -1 else 1
 
 theorem rubi715r8Nondeg_admissible :
     (∀ c ∈ rubi715r8Nondeg.conditions, c.Holds Interp.real sample) ∧

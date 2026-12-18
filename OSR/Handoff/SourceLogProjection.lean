@@ -18,9 +18,9 @@ theorem cut_of_open_argument {f : ℂ → ℂ} {f' t : ℂ} (h : HasStrictDerivA
   change Tendsto Complex.log (𝓝 (f t)) _
   rw [← h.map_nhds_eq nz]
   exact (Filter.tendsto_map'_iff).2 hc
-private abbrev v (s : String) : Expr := .var s
-private abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-private abbrev add (a b : Expr) : Expr := .app2 .add a b
+abbrev v (s : String) : Expr := .var s
+abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev add (a b : Expr) : Expr := .app2 .add a b
 def transverse : Cond := .eq (add (mul (v "c") (v "B")) (mul (mul (.int (-1)) (v "b")) (v "C"))) (.int 0)
 def transverse22 : Cond := .eq (mul (v "b") (v "C")) (.int 0)
 def slopeGuard : Cond := .ne (v "e") (.int 0)

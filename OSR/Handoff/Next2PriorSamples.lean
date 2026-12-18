@@ -7,7 +7,7 @@ public import OSR.Handoff.Next2Samples
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Samples
 
-private def trigParam : String → ℝ
+def trigParam : String → ℝ
   | "m" => -1 | "n" => 0 | "e" => 0 | _ => 1
 
 private theorem cos_near : ∀ᶠ w in 𝓝 (0:ℝ), Real.cos w ≠ 0 :=

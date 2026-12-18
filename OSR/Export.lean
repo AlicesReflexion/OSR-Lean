@@ -69,15 +69,15 @@ structure BuildInfo where
   sourceDigest : String
   deriving Repr
 
-private def str (s : String) : Json := Json.str s
-private def strs (l : List String) : Json := Json.arr (l.map Json.str).toArray
-private def opt (k : String) (v : Option String) : List (String × Json) :=
+def str (s : String) : Json := Json.str s
+def strs (l : List String) : Json := Json.arr (l.map Json.str).toArray
+def opt (k : String) (v : Option String) : List (String × Json) :=
   match v with
   | some s => [(k, Json.str s)]
   | none => []
 
 /-- An OMV variable. -/
-@[no_expose] def omv (n : String) : Json := Json.mkObj [("kind", str "OMV"), ("name", str n)]
+def omv (n : String) : Json := Json.mkObj [("kind", str "OMV"), ("name", str n)]
 
 /-- A condition as an OpenMath application. -/
 def condJson : Cond → Json
@@ -89,7 +89,7 @@ def condJson : Cond → Json
   | .or c d => Expr.omaJson ⟨"logic1", "or"⟩ [condJson c, condJson d]
 
 /-- Provenance as JSON. -/
-@[no_expose] def provenanceJson (p : Provenance) : Json :=
+def provenanceJson (p : Provenance) : Json :=
   Json.mkObj [
     ("method", str p.method.key),
     ("sources", Json.arr (p.sources.map fun s =>
@@ -97,7 +97,7 @@ def condJson : Cond → Json
         opt "revision" s.revision ++ opt "license" s.license)).toArray)]
 
 /-- A verification record as JSON. -/
-@[no_expose] def verificationJson (b : BuildInfo) (module : String) (v : Verification) : Json :=
+def verificationJson (b : BuildInfo) (module : String) (v : Verification) : Json :=
   Json.mkObj ([
     ("domain", str v.domain.key),
     ("carrier", Expr.omsJson v.domain.carrier),
@@ -114,7 +114,7 @@ def condJson : Cond → Json
     opt "statement" v.statement)
 
 /-- A rule as JSON. -/
-@[no_expose] def ruleJson (b : BuildInfo) (module : String) (e : CatalogEntry) (vs : List Verification) : Json :=
+def ruleJson (b : BuildInfo) (module : String) (e : CatalogEntry) (vs : List Verification) : Json :=
   let r := e.rule
   Json.mkObj ([
     ("id", str r.id),
@@ -134,7 +134,7 @@ def condJson : Cond → Json
     opt "legacy_id" r.legacyId)
 
 /-- A registry entry as JSON. -/
-@[no_expose] def symbolJson (e : SymbolEntry) : Json :=
+def symbolJson (e : SymbolEntry) : Json :=
   let cd := Registry.cds.find? (·.cd == e.symbol.cd)
   Json.mkObj ([
     ("cd", str e.symbol.cd),
@@ -159,7 +159,7 @@ def condJson : Cond → Json
     | none => [])
 
 /-- Profiles: rule ids of each profile, ordered by priority then catalogue order. -/
-@[no_expose] def profilesJson (entries : List CatalogEntry) : Json :=
+def profilesJson (entries : List CatalogEntry) : Json :=
   let names := (entries.map (·.rule.profiles)).flatten.eraseDups
   Json.mkObj (names.map fun p =>
     let rs := entries.filter (p ∈ ·.rule.profiles)
@@ -167,7 +167,7 @@ def condJson : Cond → Json
     (p, Json.mkObj [("rules", strs (sorted.map (·.rule.id)))]))
 
 /-- A complete rule-set document. -/
-@[no_expose] def rulesetJson (name : String) (b : BuildInfo) (module : String)
+def rulesetJson (name : String) (b : BuildInfo) (module : String)
     (entries : List (CatalogEntry × List Verification)) : Json :=
   let syms := ((entries.map (·.1.rule.symbols)).flatten.eraseDups).filterMap Registry.lookup
   Json.mkObj [

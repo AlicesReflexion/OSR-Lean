@@ -10,9 +10,9 @@ namespace OSR.Lp54Angle
 open OSR.Lp40HyperRules (Rel add mul pow mulRel powRel addRel recursive)
 variable {K : Type} [NontriviallyNormedField K] (I : Interp K) (E : String → K)
 
-private abbrev inv (u : Expr) := pow u (.int (-1))
-@[no_expose] abbrev leftArg (X : Expr) := inv (mul (.var "c") (inv (add (.var "a") (mul (.var "b") X))))
-@[no_expose] abbrev rightArg (X : Expr) := add (mul (.var "a") (inv (.var "c"))) (mul (mul (.var "b") X) (inv (.var "c")))
+abbrev inv (u : Expr) := pow u (.int (-1))
+abbrev leftArg (X : Expr) := inv (mul (.var "c") (inv (add (.var "a") (mul (.var "b") X))))
+abbrev rightArg (X : Expr) := add (mul (.var "a") (inv (.var "c"))) (mul (mul (.var "b") X) (inv (.var "c")))
 
 private theorem affineReciprocal (X : Expr) : Rel I E (leftArg X) (rightArg X) := by
   have neg : I.toInt? (-1:K)=some (-1) := by simpa using I.toInt?_cast (-1)

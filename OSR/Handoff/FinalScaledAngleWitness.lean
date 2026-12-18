@@ -6,7 +6,7 @@ public import OSR.Handoff.FinalSubst
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.FinalScaledAngle
 
-private def sample {R : Type} [Field R] (phase : R) (k : String) : R :=
+def sample {R : Type} [Field R] (phase : R) (k : String) : R :=
   if k = "n2" then 2 else if k = "d" then phase else 1
 
 def Feasible {R : Type} [NontriviallyNormedField R] (I : Interp R) (r : CRule)

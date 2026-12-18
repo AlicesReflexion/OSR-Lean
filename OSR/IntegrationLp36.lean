@@ -892,7 +892,7 @@ def stale : Domain → String → Bool
     f == "domain: proved over ℝ only; the complex domain is unproved."
   | _, _ => false
 
-private def pendingSentence : String :=
+def pendingSentence : String :=
   "The source conditions are transcribed. A derivative proof or a counterexample is pending."
 
 /-- The entry with its later evidence: new proofs and counterexamples, the adjudicated
