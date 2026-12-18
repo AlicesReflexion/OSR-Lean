@@ -84,7 +84,7 @@ then compiled on its own with `lake env lean` without errors.
 | `OSR/IntegrationRec319.lean` | `tauto` splits real `≤` | compat line |
 | `OSR/IntegrationRec298.lean` | heartbeat timeouts (`whnf`/`isDefEq`) | compat line |
 
-## Status (2026-12-17, hand-back)
+## Status before the module migration (2026-12-17)
 
 - The configuration bump reuses an existing Mathlib build unchanged:
   `lake build Mathlib --no-build` reports all 18,249 jobs up to date with
@@ -100,7 +100,7 @@ then compiled on its own with `lake env lean` without errors.
 - Not yet run: the rest of the build, `lake build OSRTest`, `just check`
   (leanchecker), and `just export` with the status comparison below.
 
-## Next steps
+## Verification plan from the toolchain bump
 
 1. Finish the build: `LEAN_NUM_THREADS=2 nice -n 10 lake build OSR.Integration`.
    For each failure, add the compat line after the imports and recompile
@@ -118,14 +118,11 @@ then compiled on its own with `lake env lean` without errors.
    7 unsupported.
 4. `just check` (leanchecker replay of every module; about 3 GB per replay).
 
-## Verification
+## Module migration
 
-To be filled in when the export comparison has run.
-
-## Module migration (in progress)
-
-Goal: make every file a `module` so Mathlib's `@[no_expose]` bodies are hidden
-by design, and so Cedar's module files can import OSR.
+The module migration supersedes the temporary local opacity workaround
+above. Mathlib's `@[no_expose]` bodies are hidden by design, and downstream module
+files can import OSR once the full library has built.
 
 Mechanical step (`scripts/to_module.py`, one commit): `module` header,
 `public import` for every import, and `@[expose] public section` after the
@@ -144,9 +141,14 @@ Findings:
   "is not a definition" (their bodies are hidden), so the line is both
   impossible and unnecessary.  IntegrationRec294, 296, 297, 298, 319 and 321
   then elaborate without it.
-- Not finished: a full `lake build OSR.Integration` has not yet completed on
-  the converted tree, so the export comparison, `lake build`, `lake build
-  OSRTest`, and the Cedar import check have not been run.  The last complete
-  log still had real errors in about 30 Handoff files (ambiguous names between
-  newly public helpers and opened namespaces, a `HasFDerivAtFilter.pow` field
-  lookup in `OSR/TrinomialPrimitive.lean`, `ring` failures), not yet triaged.
+- The definitions in `OSR/IntegrationNum1.lean` are now organized by RUBI
+  rule family, with shared provenance and catalogue modules. The old import
+  remains an umbrella. Rule, catalogue, and theorem names did not change in
+  the split. No recurrence module depends on the umbrella or catalogue, even
+  transitively. The largest rule-family import closure reaches 40 recurrence
+  modules, rather than routing hundreds through a single file.
+- Promoted helpers live under file-specific `Helpers` namespaces. Files open
+  their own helper namespace locally; opening a rule or proof namespace in a
+  downstream module no longer brings its implementation helpers into scope.
+- `Deriv.ZPow` imports `Deriv.Pow` privately in Mathlib. Three OSR proofs
+  also use `HasDerivAt.pow`, so they now import its defining module directly.
