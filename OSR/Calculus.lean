@@ -363,7 +363,7 @@ def CRule.Holds (r : CRule) : Domain → Prop
 
 abbrev Helpers.x : Expr := .var "x"
 
-open Helpers
+open OSR.Calculus.Helpers
 abbrev Helpers.sin (e : Expr) : Expr := .app1 .sin e
 abbrev Helpers.cos (e : Expr) : Expr := .app1 .cos e
 abbrev Helpers.tan (e : Expr) : Expr := .app1 .tan e

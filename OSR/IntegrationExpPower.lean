@@ -9,7 +9,7 @@ namespace OSR.IntegrationExpPower
 
 abbrev Helpers.v (s : String) : Expr := .var s
 
-open Helpers
+open OSR.IntegrationExpPower.Helpers
 abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
 abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
 abbrev Helpers.pow (a b : Expr) : Expr := .pow a b

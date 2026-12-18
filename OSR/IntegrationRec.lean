@@ -29,7 +29,7 @@ open OSR OSR.Calculus Filter Topology
 
 abbrev Helpers.x : Expr := .var "x"
 
-open Helpers
+open OSR.IntegrationRec.Helpers
 abbrev Helpers.v (n : String) : Expr := .var n
 abbrev Helpers.ln (e : Expr) : Expr := .app1 .ln e
 abbrev Helpers.sin (e : Expr) : Expr := .app1 .sin e

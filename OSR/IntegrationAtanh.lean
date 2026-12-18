@@ -7,7 +7,7 @@ open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationAtanh
 abbrev Helpers.x : Expr := .var "x"
 
-open Helpers
+open OSR.IntegrationAtanh.Helpers
 abbrev Helpers.v (s : String) : Expr := .var s
 abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
 abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b

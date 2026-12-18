@@ -24,7 +24,7 @@ open OSR OSR.Calculus Filter Topology
 
 def Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-open Helpers
+open OSR.IntegrationRec42.Helpers
 def Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
 
 def Helpers.migrated (legacy rubi : String) : Provenance :=

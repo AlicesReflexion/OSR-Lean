@@ -71,7 +71,7 @@ structure BuildInfo where
 
 def Helpers.str (s : String) : Json := Json.str s
 
-open Helpers
+open OSR.Export.Helpers
 def Helpers.strs (l : List String) : Json := Json.arr (l.map Json.str).toArray
 def Helpers.opt (k : String) (v : Option String) : List (String × Json) :=
   match v with

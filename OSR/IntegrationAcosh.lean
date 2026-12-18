@@ -41,7 +41,7 @@ theorem arcosh_derivative (a b t : ℝ) (ha : 0 < a) (hu : a < b*t) :
 open OSR OSR.Calculus
 abbrev Helpers.x : Expr := .var "x"
 
-open Helpers
+open OSR.IntegrationAcosh.Helpers
 abbrev Helpers.v (s : String) : Expr := .var s
 abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
 abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b

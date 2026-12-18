@@ -19,7 +19,7 @@ def Helpers.source (legacy locator revision : String) : Provenance :=
       revision := some "155e92f4dd42b84291dcd3516f4b932857923b98", license := some "MIT" },
     { name := "Rubi", locator, revision := some revision, license := some "MIT" }] }
 
-open Helpers
+open OSR.IntegrationRecovered.Helpers
 
 abbrev Helpers.v (s : String) : Expr := .var s
 abbrev Helpers.z (n : Int) : Expr := .int n

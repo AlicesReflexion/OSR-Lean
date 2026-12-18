@@ -728,7 +728,7 @@ open OSR OSR.Calculus OSR.IntegrationRec OSR.IntegrationRec2 OSR.IntegrationRec3
 
 abbrev Helpers.x : Expr := .var "x"
 
-open Helpers
+open OSR.Integration.Helpers
 abbrev Helpers.v (n : String) : Expr := .var n
 abbrev Helpers.ln (e : Expr) : Expr := .app1 .ln e
 abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b

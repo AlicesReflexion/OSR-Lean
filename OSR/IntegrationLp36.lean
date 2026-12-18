@@ -895,7 +895,7 @@ def stale : Domain → String → Bool
 def Helpers.pendingSentence : String :=
   "The source conditions are transcribed. A derivative proof or a counterexample is pending."
 
-open Helpers
+open OSR.IntegrationLp36.Helpers
 
 /-- The entry with its later evidence: new proofs and counterexamples, the adjudicated
 domains removed from `unproved` and their stale findings dropped. -/
