@@ -3,6 +3,10 @@ module
 public import OSR.Handoff.Next2HyperProposals
 public import OSR.Export
 
+meta import OSR.Handoff.Next2HyperProposals
+meta import OSR.IntegrationNum1.InverseHyperbolic
+meta import OSR.Export
+
 @[expose] public section
 
 open OSR OSR.Calculus Lean

@@ -10,6 +10,19 @@ public import OSR.Handoff.FinalRadicalSingleRules
 public import OSR.Handoff.FinalUnlogged
 public import OSR.Export
 
+meta import OSR.Handoff.Final322Fifth
+meta import OSR.Handoff.Final322Fourth
+meta import OSR.Handoff.FinalInverseCosRadical
+meta import OSR.Handoff.FinalInversePowers
+meta import OSR.Handoff.FinalParityChart
+meta import OSR.Handoff.FinalRadicalDoubleRules
+meta import OSR.Handoff.FinalRadicalSingleRules
+meta import OSR.Handoff.FinalUnlogged
+meta import OSR.IntegrationNum1.InverseTrigonometric
+meta import OSR.IntegrationNum1.Logarithmic
+meta import OSR.IntegrationNum1.Sine
+meta import OSR.Export
+
 @[expose] public section
 open OSR OSR.Calculus Lean
 namespace OSR.FinalChanges
