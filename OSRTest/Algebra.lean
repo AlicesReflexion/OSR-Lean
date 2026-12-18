@@ -2,6 +2,8 @@ module
 
 public import OSR
 
+meta import OSR
+
 @[expose] public section
 
 /-!

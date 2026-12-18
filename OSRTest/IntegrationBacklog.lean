@@ -4,6 +4,10 @@ public import OSR.IntegrationRec207
 public import OSR.IntegrationRec208
 public import OSR.IntegrationRec209
 
+meta import OSR.IntegrationRec207
+meta import OSR.IntegrationRec208
+meta import OSR.IntegrationRec209
+
 @[expose] public section
 
 /-! Proof promotion for a previously unproved substitution rule. -/

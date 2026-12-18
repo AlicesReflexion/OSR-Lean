@@ -2,6 +2,8 @@ module
 
 public import OSR.IntegrationRecovered
 
+meta import OSR.IntegrationRecovered
+
 @[expose] public section
 
 open OSR OSR.Calculus OSR.IntegrationRecovered
