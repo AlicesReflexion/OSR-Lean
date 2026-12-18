@@ -3095,7 +3095,7 @@ def stale : Domain → String → Bool
   | .real, f => f == "domain: proved over ℂ only; the real domain is unproved."
   | _, _ => false
 
-private def pendingSentence : String :=
+def Helpers.pendingSentence : String :=
   "The source conditions are transcribed. A derivative proof or a counterexample is pending."
 
 /-- The entry with its later evidence: new proofs and counterexamples, the adjudicated
@@ -3110,7 +3110,7 @@ def apply (e : CEntry) : CEntry :=
       counterexamples := e.counterexamples ++ v.counterexamples,
       unproved := e.unproved.filter (fun d => !ds.contains d),
       findings := ((e.findings.filter fun f => !ds.any (stale · f)).map fun f =>
-        if ds.contains .real && f == pendingSentence then "The source conditions are transcribed." else f)
+        if ds.contains .real && f == Helpers.pendingSentence then "The source conditions are transcribed." else f)
         ++ v.findings }
 
 theorem apply_rule (e : CEntry) : (apply e).rule = e.rule := by
