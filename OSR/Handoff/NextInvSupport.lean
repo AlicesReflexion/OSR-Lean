@@ -1,7 +1,7 @@
 module
 
 public import OSR.Handoff.BinomialOpen
-public import OSR.IntegrationNum1
+public import OSR.IntegrationFindings
 public import OSR.SymDeriv
 
 @[expose] public section

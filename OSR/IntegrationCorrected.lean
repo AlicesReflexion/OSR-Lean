@@ -1,6 +1,7 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.InverseHyperbolic
+public import OSR.IntegrationNum1.InverseTrigonometric
 public import OSR.Handoff.ReauthInv
 public import OSR.Handoff.ReauthClosedForm
 public import OSR.Handoff.Next2HyperProofs

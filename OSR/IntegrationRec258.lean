@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Hyperbolic
 
 @[expose] public section
 

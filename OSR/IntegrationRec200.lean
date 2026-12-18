@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationFindings
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ with the power of `c * x` under the converted exponent condition.
 
 namespace OSR.IntegrationRec200
 
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 /-- The coefficient identity needed after differentiating the product. -/
 theorem binomial_product_coefficient {K : Type} [CommRing K]

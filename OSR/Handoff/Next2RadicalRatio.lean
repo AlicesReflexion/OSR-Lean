@@ -2,7 +2,7 @@ module
 
 public import OSR.Handoff.ReauthRealDerivatives
 public import OSR.Handoff.NextInvSupport
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.InverseHyperbolic
 
 @[expose] public section
 

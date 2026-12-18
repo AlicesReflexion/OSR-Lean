@@ -1,7 +1,7 @@
 module
 
 public import OSR.SymDeriv
-public import OSR.IntegrationNum1
+public import OSR.IntegrationFindings
 
 @[expose] public section
 

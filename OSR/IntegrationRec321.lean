@@ -1,6 +1,8 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.IntegrationNum1.Secant
 public import OSR.SymDeriv
 
 @[expose] public section

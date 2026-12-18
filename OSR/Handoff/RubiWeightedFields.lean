@@ -1,6 +1,7 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationNum1.TrinomialProducts
 public import OSR.Handoff.WeightedTrinomial
 
 @[expose] public section

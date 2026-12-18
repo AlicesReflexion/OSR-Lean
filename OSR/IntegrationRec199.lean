@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationFindings
 
 @[expose] public section
 
@@ -12,7 +12,7 @@ An algebraic step towards the strengthened RUBI 1.1.3.2 #4 rule.
 
 namespace OSR.IntegrationRec199
 
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 /-- The cross term vanishes under the converted equality condition. -/
 theorem binomial_product_derivative_factor {K : Type} [CommRing K]

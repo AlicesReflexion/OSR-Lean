@@ -1,10 +1,10 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationFindings
 
 @[expose] public section
 
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37SecantPole
 
 /-- Every admissible parameter assignment puts a secant pole inside the source domain. -/

@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Hyperbolic
 public import OSR.Handoff.CalculusLogCut
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 

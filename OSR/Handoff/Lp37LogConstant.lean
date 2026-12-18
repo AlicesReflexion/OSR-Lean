@@ -1,7 +1,7 @@
 module
 
 public import OSR.IntegrationRec95
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Logarithmic
 
 @[expose] public section
 

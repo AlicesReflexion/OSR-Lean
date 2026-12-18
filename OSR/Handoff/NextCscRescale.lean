@@ -1,7 +1,7 @@
 module
 
 public import OSR.RecLin
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Secant
 
 @[expose] public section
 

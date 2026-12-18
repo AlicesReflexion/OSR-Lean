@@ -1,6 +1,8 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.BinomialProducts
+public import OSR.IntegrationNum1.InverseTrigonometric
+public import OSR.IntegrationNum1.Sine
 public import OSR.SymDeriv
 
 @[expose] public section

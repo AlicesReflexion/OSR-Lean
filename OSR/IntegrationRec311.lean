@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.InverseTrigonometric
 public import OSR.RecLin
 
 @[expose] public section

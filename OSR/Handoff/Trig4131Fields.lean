@@ -2,7 +2,7 @@ module
 
 public import OSR.Handoff.Trig4142Primitive
 public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Sine
 
 @[expose] public section
 

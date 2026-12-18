@@ -1,6 +1,7 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.Sine
 public import OSR.SymDeriv
 
 @[expose] public section

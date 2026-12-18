@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.TrinomialProducts
 public import OSR.TrinomialPrimitive
 
 @[expose] public section

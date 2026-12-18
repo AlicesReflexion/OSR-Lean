@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Logarithmic
 public import OSR.IntegrationRec7
 
 @[expose] public section

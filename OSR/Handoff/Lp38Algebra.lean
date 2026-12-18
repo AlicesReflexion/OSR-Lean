@@ -1,7 +1,7 @@
 module
 
 public import OSR.IntegrationRec97
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Logarithmic
 
 @[expose] public section
 open OSR OSR.Calculus OSR.IntegrationRec97 OSR.IntegrationNum1 Filter Topology

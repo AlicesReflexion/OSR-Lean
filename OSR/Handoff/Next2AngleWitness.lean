@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.InverseTrigonometric
 
 @[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology

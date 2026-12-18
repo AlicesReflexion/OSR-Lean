@@ -1,6 +1,7 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Exponential
+public import OSR.IntegrationNum1.MiscTrigonometric
 
 @[expose] public section
 

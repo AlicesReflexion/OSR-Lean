@@ -1,6 +1,7 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.MiscAlgebraic
+public import OSR.IntegrationNum1.TrinomialProducts
 
 @[expose] public section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology

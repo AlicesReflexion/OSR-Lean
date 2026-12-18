@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1
+public import OSR.IntegrationFindings
 public import OSR.IntegrationRec186
 public import OSR.SymDeriv
 
@@ -13,7 +13,7 @@ concrete interpretation: pointwise obligations at `t`, the derivative of the exp
 `SymDeriv.d`. -/
 
 namespace OSR.Lp54Cx8
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationRec186 OSR.SymDeriv Filter Topology
+open OSR OSR.Calculus OSR.IntegrationRec186 OSR.SymDeriv Filter Topology
 
 private theorem zsplit {K : Type} [DivisionRing K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
     X ^ (j + n) = X ^ j * X ^ n := by

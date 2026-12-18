@@ -1,7 +1,7 @@
 module
 
 public import OSR.Handoff.Lp37LogBoundary
-public import OSR.IntegrationNum1
+public import OSR.IntegrationNum1.Logarithmic
 public import OSR.IntegrationRec97
 public import OSR.IntegrationRec98
 
