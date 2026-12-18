@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Tangent
 public import OSR.Handoff.Trig4Support
 
 @[expose] public section

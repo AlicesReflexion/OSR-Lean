@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.InverseHyperbolic
 public import OSR.Handoff.Next2ArcoshDomain
 public import OSR.Handoff.BinomialOpen
 

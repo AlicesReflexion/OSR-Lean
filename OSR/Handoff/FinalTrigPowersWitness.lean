@@ -1,5 +1,9 @@
 module
 
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.IntegrationNum1.Secant
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationNum1.Tangent
 public import OSR.Handoff.FinalSubst
 public import OSR.Handoff.NextInvSupport
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Hyperbolic
 public import OSR.Handoff.ReauthLogInteger
 
 @[expose] public section

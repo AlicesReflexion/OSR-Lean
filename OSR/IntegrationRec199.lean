@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.BinomialProducts
 public import OSR.IntegrationFindings
 
 @[expose] public section
@@ -11,6 +12,8 @@ An algebraic step towards the strengthened RUBI 1.1.3.2 #4 rule.
 -/
 
 namespace OSR.IntegrationRec199
+
+open OSR.IntegrationNum1
 
 open OSR OSR.Calculus Filter Topology
 

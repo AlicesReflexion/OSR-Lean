@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Sine
 public import OSR.Handoff.BinomialOpen
 public import OSR.Handoff.Trig4142Primitive
 

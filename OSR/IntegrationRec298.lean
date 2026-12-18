@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.TrinomialProducts
 public import OSR.IntegrationNum1.Hyperbolic
 public import OSR.IntegrationNum1.Secant
 public import OSR.IntegrationNum1.Sine

@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Sine
 public import OSR.Handoff.FinalSubst
 
 @[expose] public section

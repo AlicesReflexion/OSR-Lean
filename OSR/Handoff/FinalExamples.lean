@@ -1,5 +1,10 @@
 module
 
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.Logarithmic
+public import OSR.IntegrationNum1.MiscTrigonometric
+public import OSR.IntegrationNum1.Sine
+public import OSR.IntegrationNum1.Tangent
 public import OSR.Handoff.FinalParityChart
 public import OSR.Handoff.FinalUnlogged
 

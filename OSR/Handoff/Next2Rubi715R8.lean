@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.InverseHyperbolic
 public import OSR.Handoff.NextInvSupport
 public import OSR.Handoff.ReauthRealDerivatives
 

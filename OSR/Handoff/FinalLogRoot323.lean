@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Logarithmic
 public import OSR.Handoff.FinalSubst
 public import OSR.Handoff.NextInvSupport
 

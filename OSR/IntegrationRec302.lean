@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Sine
 public import OSR.IntegrationRec301
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationRec91
+public import OSR.IntegrationFindings
 
 @[expose] public section
 

@@ -1,11 +1,14 @@
 module
 
+public import OSR.IntegrationNum1.MiscTrigonometric
 public import OSR.IntegrationFindings
 
 @[expose] public section
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37SecantPole
+
+open OSR.IntegrationNum1
 
 /-- Every admissible parameter assignment puts a secant pole inside the source domain. -/
 theorem obstruction_real (env : String → ℝ)

@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.MiscTrigonometric
 public import OSR.IntegrationNum1.InverseHyperbolic
 public import OSR.IntegrationNum1.InverseTrigonometric
 public import OSR.Handoff.ReauthInv

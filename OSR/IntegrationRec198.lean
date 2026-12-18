@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.BinomialProducts
 public import OSR.IntegrationFindings
 
 @[expose] public section
@@ -18,6 +19,8 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 
 namespace OSR.IntegrationRec198
+
+open OSR.IntegrationNum1
 
 open OSR OSR.Calculus Filter Topology
 

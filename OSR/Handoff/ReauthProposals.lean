@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.MiscTrigonometric
 public import OSR.IntegrationNum1.InverseTrigonometric
 public import OSR.IntegrationNum1.Secant
 public import OSR.IntegrationNum1.Sine
@@ -7,6 +8,8 @@ public import OSR.IntegrationNum1.Sine
 @[expose] public section
 
 namespace OSR.Reauth
+
+open OSR.IntegrationNum1
 open OSR OSR.Calculus OSR.IntegrationFindings
 
 def _root_.OSR.Handoff.ReauthProposals.Helpers.repo : String := "OpenSymbolicRules/Integration"

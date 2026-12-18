@@ -1,5 +1,7 @@
 module
 
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.MiscTrigonometric
 public import OSR.Handoff.FinalSubst
 
 @[expose] public section

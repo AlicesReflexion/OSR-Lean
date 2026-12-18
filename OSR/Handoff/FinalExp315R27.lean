@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Logarithmic
 public import OSR.Handoff.FinalInverseSupport
 
 @[expose] public section

@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Tangent
 public import OSR.Handoff.FinalSubst
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 

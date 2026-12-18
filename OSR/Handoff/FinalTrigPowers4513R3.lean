@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Secant
 public import OSR.Handoff.FinalSubst
 public import OSR.Handoff.NextInvSupport
 

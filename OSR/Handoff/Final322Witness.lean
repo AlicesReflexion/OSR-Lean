@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Logarithmic
 public import OSR.Handoff.Final322First
 public import OSR.Handoff.Final322Fourth
 public import OSR.Handoff.Final322Fifth

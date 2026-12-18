@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Tangent
 public import OSR.IntegrationRec131
 
 @[expose] public section

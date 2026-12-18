@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.BinomialProducts
 public import OSR.IntegrationFindings
 
 @[expose] public section
@@ -12,6 +13,8 @@ with the power of `c * x` under the converted exponent condition.
 -/
 
 namespace OSR.IntegrationRec200
+
+open OSR.IntegrationNum1
 
 open OSR OSR.Calculus Filter Topology
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Secant
 public import OSR.Handoff.TrigPowerShift
 public import OSR.Handoff.NextOosSupport
 public import OSR.RecLin

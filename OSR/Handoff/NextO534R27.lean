@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.InverseTrigonometric
 public import OSR.Handoff.TrigPowerShift
 public import OSR.Handoff.NextOosSupport
 

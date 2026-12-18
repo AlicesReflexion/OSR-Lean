@@ -1,5 +1,7 @@
 module
 
+public import OSR.IntegrationNum1.Hyperbolic
+public import OSR.IntegrationNum1.Logarithmic
 public import OSR.Handoff.NextInvSupport
 public import OSR.Handoff.Trig4Support
 public import OSR.Handoff.TrinomialSupport

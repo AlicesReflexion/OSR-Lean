@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.Sine
 public import OSR.Handoff.TrigPowerShift
 public import OSR.RecLin
 

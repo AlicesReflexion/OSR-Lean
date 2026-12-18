@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.BinomialProducts
 public import OSR.Handoff.TrinomialSupport
 
 @[expose] public section

@@ -1,5 +1,6 @@
 module
 
+public import OSR.IntegrationNum1.TrinomialProducts
 public import OSR.Handoff.FinalAlgSupport
 
 @[expose] public section
