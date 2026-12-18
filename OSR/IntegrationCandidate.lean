@@ -55,9 +55,9 @@ theorem rubi537r19_counterexample_real : ¬ rubi537r19.Holds .real := by
     have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
     have hsa : Real.sqrt (2 + -w^2) ≠ 0 := by simpa [sub_eq_add_neg] using hs
-    simp [rubi537r19, rad, arg, atan, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hw0, hsa, show w ^ 2 ≤ 2 by linarith [hpos]]
+    simp [rubi537r19, rad, arg, atan, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hw0, hsa, show w ^ 2 ≤ 2 by linarith [hpos]]
   · have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [rubi537r19, rad, arg, atan, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
+    simp [rubi537r19, rad, arg, atan, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
 
 end OSR.IntegrationCandidate
