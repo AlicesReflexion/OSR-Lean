@@ -60,7 +60,7 @@ theorem rubi1135r3Nondeg_real : rubi1135r3Nondeg.Holds .real := by
     let R := Interp.real.root (env "c" + env "d"*y) 2
     have h := splitFraction (env "a") (env "b") (env "e") (env "f") y R hb0 hA
     norm_num [y, R, mul_inv_rev] at h ⊢
-    simp only [add_comm, mul_comm] at h ⊢
+    simp only [mul_comm] at h ⊢
     linear_combination h
 
 end OSR.Algebraic1135r3
