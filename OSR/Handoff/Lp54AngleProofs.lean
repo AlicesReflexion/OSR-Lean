@@ -10,9 +10,11 @@ namespace OSR.Lp54Angle
 open OSR.Lp40HyperRules (Rel add mul pow mulRel powRel addRel recursive)
 variable {K : Type} [NontriviallyNormedField K] (I : Interp K) (E : String → K)
 
-abbrev inv (u : Expr) := pow u (.int (-1))
-abbrev leftArg (X : Expr) := inv (mul (.var "c") (inv (add (.var "a") (mul (.var "b") X))))
-abbrev rightArg (X : Expr) := add (mul (.var "a") (inv (.var "c"))) (mul (mul (.var "b") X) (inv (.var "c")))
+abbrev _root_.OSR.Handoff.Lp54AngleProofs.Helpers.inv (u : Expr) := pow u (.int (-1))
+
+open OSR.Handoff.Lp54AngleProofs.Helpers
+abbrev _root_.OSR.Handoff.Lp54AngleProofs.Helpers.leftArg (X : Expr) := inv (mul (.var "c") (inv (add (.var "a") (mul (.var "b") X))))
+abbrev _root_.OSR.Handoff.Lp54AngleProofs.Helpers.rightArg (X : Expr) := add (mul (.var "a") (inv (.var "c"))) (mul (mul (.var "b") X) (inv (.var "c")))
 
 private theorem affineReciprocal (X : Expr) : Rel I E (leftArg X) (rightArg X) := by
   have neg : I.toInt? (-1:K)=some (-1) := by simpa using I.toInt?_cast (-1)
@@ -27,8 +29,8 @@ private theorem unary {L R : Expr} (op : Op1) (h : Rel I E L R) :
     | (obtain ⟨hd,he⟩ := h src; exact ⟨hd,congrArg _ he⟩)
     | (obtain ⟨hd,he⟩ := h src.1; exact ⟨⟨hd, he ▸ src.2⟩,congrArg _ he⟩)
 
-abbrev x := Expr.var "x"
-abbrev xn := pow x (.var "n")
+abbrev _root_.OSR.Handoff.Lp54AngleProofs.Helpers.x := Expr.var "x"
+abbrev _root_.OSR.Handoff.Lp54AngleProofs.Helpers.xn := pow x (.var "n")
 
 /-- Both transformations lift to an arbitrary expression in x as a common weight. -/
 theorem weightedExp (U : Expr) (op : Op1) : Rel I E

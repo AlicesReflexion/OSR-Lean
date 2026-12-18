@@ -361,32 +361,34 @@ def CRule.Holds (r : CRule) : Domain → Prop
 
 /-! ## Rules -/
 
-abbrev x : Expr := .var "x"
-abbrev sin (e : Expr) : Expr := .app1 .sin e
-abbrev cos (e : Expr) : Expr := .app1 .cos e
-abbrev tan (e : Expr) : Expr := .app1 .tan e
-abbrev exp (e : Expr) : Expr := .app1 .exp e
-abbrev ln (e : Expr) : Expr := .app1 .ln e
-abbrev arctan (e : Expr) : Expr := .app1 .arctan e
-abbrev f1 (o : Op1) (e : Expr) : Expr := .app1 o e
-abbrev root2 (e : Expr) : Expr := .app2 .root e (.int 2)
-abbrev mone : Expr := .int (-1)
-abbrev add (a b : Expr) : Expr := .app2 .add a b
-abbrev sub (a b : Expr) : Expr := .app2 .sub a b
-abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-abbrev div (a b : Expr) : Expr := .app2 .div a b
-abbrev sq (e : Expr) : Expr := .pow e (.int 2)
-abbrev one : Expr := .int 1
+abbrev Helpers.x : Expr := .var "x"
 
-def repo : String := "OpenSymbolicRules/Calculus"
-def rev : String := "eb9eb87aa7ffcd6dd7da055fa6b6d87f35f840da"
+open Helpers
+abbrev Helpers.sin (e : Expr) : Expr := .app1 .sin e
+abbrev Helpers.cos (e : Expr) : Expr := .app1 .cos e
+abbrev Helpers.tan (e : Expr) : Expr := .app1 .tan e
+abbrev Helpers.exp (e : Expr) : Expr := .app1 .exp e
+abbrev Helpers.ln (e : Expr) : Expr := .app1 .ln e
+abbrev Helpers.arctan (e : Expr) : Expr := .app1 .arctan e
+abbrev Helpers.f1 (o : Op1) (e : Expr) : Expr := .app1 o e
+abbrev Helpers.root2 (e : Expr) : Expr := .app2 .root e (.int 2)
+abbrev Helpers.mone : Expr := .int (-1)
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.sub (a b : Expr) : Expr := .app2 .sub a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.div (a b : Expr) : Expr := .app2 .div a b
+abbrev Helpers.sq (e : Expr) : Expr := .pow e (.int 2)
+abbrev Helpers.one : Expr := .int 1
 
-def migrated (legacy : String) : Provenance :=
+def Helpers.repo : String := "OpenSymbolicRules/Calculus"
+def Helpers.rev : String := "eb9eb87aa7ffcd6dd7da055fa6b6d87f35f840da"
+
+def Helpers.migrated (legacy : String) : Provenance :=
   { method := .derived,
     sources := [{ name := repo, locator := legacy, revision := some rev, license := some "MIT" }] }
 
-def elem (n : Nat) : String := s!"calculus:2-derivatives/2.2-elementary-derivatives:{n}"
-def lim (n : Nat) : String := s!"calculus:1-limits/1.1-basic-limits:{n}"
+def Helpers.elem (n : Nat) : String := s!"calculus:2-derivatives/2.2-elementary-derivatives:{n}"
+def Helpers.lim (n : Nat) : String := s!"calculus:1-limits/1.1-basic-limits:{n}"
 
 def derivId : CRule where
   id := "calculus.derivative.id"; legacyId := some (elem 1); shape := .deriv; x := "x"
@@ -520,7 +522,7 @@ def derivArccosh : CRule where
   description := "Derivative of the inverse hyperbolic cosine"; provenance := migrated (elem 21)
 
 
-def basic (n : Nat) : String := s!"calculus:2-derivatives/2.1-basic-derivatives:{n}"
+def Helpers.basic (n : Nat) : String := s!"calculus:2-derivatives/2.1-basic-derivatives:{n}"
 
 /-- `limit(a, both_sides, λx. c) ⟶ c` for `c` free of `x`. -/
 def limitConst : CRule where
@@ -1067,10 +1069,10 @@ structure CEntry where
   findings : List String := []
   deriving Repr, Inhabited
 
-def lnComplexFinding : String :=
+def Helpers.lnComplexFinding : String :=
   "complex: not proved; ln is defined for z ≠ 0 but the principal logarithm is not differentiable on the negative real axis (its branch cut), so the statement fails there."
 
-def arctanComplexFinding : String :=
+def Helpers.arctanComplexFinding : String :=
   "complex: not proved; the mapping of transc1#arctan to Complex.arctan is provisional."
 
 /-- The Calculus catalogue (limits, then derivatives, in v0.1 load order). -/

@@ -7,8 +7,10 @@ public import OSR.Handoff.SourceWitness
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp37TrigStationary
 
-def stationary : Cond := .eq (.var "f") (.int 0)
-def regular : Cond := .ne (.app1 .cos (.var "e")) (.int 0)
+def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.stationary : Cond := .eq (.var "f") (.int 0)
+
+open OSR.Handoff.Lp37TrigStationary.Helpers
+def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.regular : Cond := .ne (.app1 .cos (.var "e")) (.int 0)
 
 def rubi4521r29Nondeg : CRule :=
   { IntegrationRecovered.rubi_4_5_2_1_r29 with

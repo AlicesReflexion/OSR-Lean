@@ -9,10 +9,12 @@ public import OSR.IntegrationNum1.Sine
 namespace OSR.Reauth
 open OSR OSR.Calculus OSR.IntegrationFindings
 
-def repo : String := "OpenSymbolicRules/Integration"
-def rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+def _root_.OSR.Handoff.ReauthProposals.Helpers.repo : String := "OpenSymbolicRules/Integration"
 
-def migrated (legacy rubi : String) : Provenance :=
+open OSR.Handoff.ReauthProposals.Helpers
+def _root_.OSR.Handoff.ReauthProposals.Helpers.rev : String := "f84ed2a81702836c019e647e0a586b8d576ae7c6"
+
+def _root_.OSR.Handoff.ReauthProposals.Helpers.migrated (legacy rubi : String) : Provenance :=
   { method := .derived,
     sources := [
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },

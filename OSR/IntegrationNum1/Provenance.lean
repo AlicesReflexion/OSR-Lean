@@ -6,7 +6,7 @@ public import OSR.IntegrationFindings
 
 /-! Shared source information for the strengthened RUBI variants. -/
 
-namespace OSR.IntegrationNum1
+namespace OSR.IntegrationNum1.Helpers
 
 open OSR OSR.Calculus OSR.IntegrationFindings
 
@@ -19,4 +19,4 @@ def migrated (legacy rubi : String) : Provenance :=
       { name := repo, locator := legacy, revision := some rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
 
-end OSR.IntegrationNum1
+end OSR.IntegrationNum1.Helpers

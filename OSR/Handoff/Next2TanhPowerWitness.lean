@@ -7,7 +7,9 @@ public import OSR.IntegrationNum1.InverseHyperbolic
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 namespace OSR.Next2Tanh
 
-def sample (s : String) : ℝ := if s="m" then 0 else 1
+def _root_.OSR.Handoff.Next2TanhPowerWitness.Helpers.sample (s : String) : ℝ := if s="m" then 0 else 1
+
+open OSR.Handoff.Next2TanhPowerWitness.Helpers
 
 def Admits (R : CRule) (t : ℝ) : Prop :=
   (∀ k ∈ R.conditions, k.Holds Interp.real sample) ∧

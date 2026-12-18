@@ -6,17 +6,19 @@ public import OSR.Calculus
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.IntegrationCandidate
-abbrev x : Expr := .var "x"
-abbrev v (s : String) : Expr := .var s
-abbrev add (a b : Expr) : Expr := .app2 .add a b
-abbrev mul (a b : Expr) : Expr := .app2 .mul a b
-abbrev pow (a b : Expr) : Expr := .pow a b
-abbrev inv (a : Expr) : Expr := pow a (.int (-1))
-abbrev sq (a : Expr) : Expr := pow a (.int 2)
-abbrev sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
-abbrev rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
-abbrev arg : Expr := mul (mul (v "c") x) (inv rad)
-abbrev atan : Expr := .app1 .arctan arg
+abbrev Helpers.x : Expr := .var "x"
+
+open Helpers
+abbrev Helpers.v (s : String) : Expr := .var s
+abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev Helpers.pow (a b : Expr) : Expr := .pow a b
+abbrev Helpers.inv (a : Expr) : Expr := pow a (.int (-1))
+abbrev Helpers.sq (a : Expr) : Expr := pow a (.int 2)
+abbrev Helpers.sqrt (a : Expr) : Expr := .app2 .root a (.int 2)
+abbrev Helpers.rad : Expr := sqrt (add (v "a") (mul (v "b") (sq x)))
+abbrev Helpers.arg : Expr := mul (mul (v "c") x) (inv rad)
+abbrev Helpers.atan : Expr := .app1 .arctan arg
 
 /-- RUBI 5.3.7 #19, with its original equality condition. -/
 def rubi537r19 : CRule where

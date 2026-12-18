@@ -7,7 +7,9 @@ public import OSR.Handoff.Lp41ShiftedPower
 
 open OSR OSR.Calculus OSR.Lp41Algebra Filter Topology
 namespace OSR.Lp41AlgebraLinear
-abbrev denominator := Expr.app2 .mul (Expr.app2 .mul (.var "b") (.var "c")) (.var "n")
+abbrev _root_.OSR.Handoff.Lp41AlgebraLinear.Helpers.denominator := Expr.app2 .mul (Expr.app2 .mul (.var "b") (.var "c")) (.var "n")
+
+open OSR.Handoff.Lp41AlgebraLinear.Helpers
 
 def r1127c10Nondeg : CRule := { r1127c10 with
   id := r1127c10.id ++ "_nondegenerate"

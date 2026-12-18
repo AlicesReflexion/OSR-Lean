@@ -5,16 +5,18 @@ public import OSR.Handoff.Lp39NewAlgebra
 @[expose] public section
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp39QuarticSubst
-abbrev X : Expr := .var "x"
-abbrev v (s : String) : Expr := .var s
-abbrev z (n : ℤ) : Expr := .int n
-abbrev mul (a b : Expr) := Expr.app2 .mul a b
-abbrev add (a b : Expr) := Expr.app2 .add a b
-abbrev inv (a : Expr) := Expr.pow a (z (-1))
-abbrev radicand := add (mul (v "b") (.pow X (z 2))) (mul (v "c") (.pow X (z 4)))
-abbrev root := Expr.app2 .root radicand (z 2)
-abbrev substitution := mul X (inv root)
-abbrev residual := mul (z 1) (inv (add (z 1) (mul (mul (z (-1)) (v "b")) (.pow X (z 2)))))
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.X : Expr := .var "x"
+
+open OSR.Handoff.Lp39QuarticSubst.Helpers
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.v (s : String) : Expr := .var s
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.z (n : ℤ) : Expr := .int n
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.mul (a b : Expr) := Expr.app2 .mul a b
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.add (a b : Expr) := Expr.app2 .add a b
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.inv (a : Expr) := Expr.pow a (z (-1))
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.radicand := add (mul (v "b") (.pow X (z 2))) (mul (v "c") (.pow X (z 4)))
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.root := Expr.app2 .root radicand (z 2)
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.substitution := mul X (inv root)
+abbrev _root_.OSR.Handoff.Lp39QuarticSubst.Helpers.residual := mul (z 1) (inv (add (z 1) (mul (mul (z (-1)) (v "b")) (.pow X (z 2)))))
 
 def quarticSubst : CRule where
   id := "integration.release4173_1_2_2_1_r24"

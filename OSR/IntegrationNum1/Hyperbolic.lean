@@ -9,6 +9,7 @@ public import OSR.IntegrationNum1.Provenance
 namespace OSR.IntegrationNum1
 
 open OSR OSR.Calculus OSR.IntegrationFindings
+open OSR.IntegrationNum1.Helpers (migrated)
 
 /-- integration.rubi_6_1_11_r13 with non-degeneracy conditions (numerically checked) -/
 def rubi6111r13Nondeg : CRule where

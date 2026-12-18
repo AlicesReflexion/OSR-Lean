@@ -13,8 +13,10 @@ set_option linter.unusedSimpArgs false
 @[local simp] private theorem i1 : intValue? (1:ℝ)=some (1) := (intValue?_eq _ _).2 (by norm_num)
 @[local simp] private theorem i2 : intValue? (2:ℝ)=some (2) := (intValue?_eq _ _).2 (by norm_num)
 
-def witness (hyper raise : Bool) (k:String) : ℝ :=
+def _root_.OSR.Handoff.Lp51HyperBoundaries.Helpers.witness (hyper raise : Bool) (k:String) : ℝ :=
   if k="a" then 2 else if k="e" then (if hyper then 1 else -1) else if k="p" && raise then -2 else 1
+
+open OSR.Handoff.Lp51HyperBoundaries.Helpers
 
 private theorem intHalfShift {p:ℝ} {a b:ℤ} (ha:intValue? p=some a)
     (hb : intValue? (p+(1/2))=some b ∨ intValue? (p+ -(1/2))=some b) : False := by

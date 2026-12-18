@@ -6,13 +6,15 @@ public import OSR.Calculus
 
 open OSR OSR.Calculus Filter Topology
 namespace OSR.Lp43PhaseShift
-abbrev v := Expr.var
-abbrev z := Expr.int
-abbrev add := Expr.app2 .add
-abbrev mul := Expr.app2 .mul
-abbrev sinE := Expr.app1 .sin
-abbrev inv (u : Expr) := Expr.pow u (z (-1))
-abbrev dx := mul (v "d") (v "x")
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.v := Expr.var
+
+open OSR.Handoff.Lp43PhaseShift.Helpers
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.z := Expr.int
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.add := Expr.app2 .add
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.mul := Expr.app2 .mul
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.sinE := Expr.app1 .sin
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.inv (u : Expr) := Expr.pow u (z (-1))
+abbrev _root_.OSR.Handoff.Lp43PhaseShift.Helpers.dx := mul (v "d") (v "x")
 
 def shifted : CRule where
   id := "integration.release4173_4_1_1_1_r5"

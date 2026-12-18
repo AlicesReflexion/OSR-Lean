@@ -12,9 +12,11 @@ local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 variable {K : Type} [NontriviallyNormedField K]
-def coefficient : Expr :=
+def _root_.OSR.Handoff.Lp50AlgebraProofs.Helpers.coefficient : Expr :=
   .app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))
-def slopeRatio : Expr :=
+
+open OSR.Handoff.Lp50AlgebraProofs.Helpers
+def _root_.OSR.Handoff.Lp50AlgebraProofs.Helpers.slopeRatio : Expr :=
   .pow (.app2 .mul (.var "e") (.pow (.var "g") (.int (-1)))) (.var "m")
 
 theorem r1212c1_necessary (I : Interp K) (env : String → K) :

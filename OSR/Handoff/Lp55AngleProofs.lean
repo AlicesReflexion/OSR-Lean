@@ -7,7 +7,9 @@ public import OSR.Handoff.Lp47AlgebraWeighted
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
 namespace OSR.Lp55Angle
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-abbrev coeff := Expr.pow (.var "d") (.var "p")
+abbrev _root_.OSR.Handoff.Lp55AngleProofs.Helpers.coeff := Expr.pow (.var "d") (.var "p")
+
+open OSR.Handoff.Lp55AngleProofs.Helpers
 
 omit [CharZero K] in
 private theorem factor (A D U V : K) (j : ℤ) (e : A=D*U/V) (adm : j<0 → A≠0) :
