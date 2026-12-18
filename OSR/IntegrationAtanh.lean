@@ -58,10 +58,10 @@ theorem rubi737r19_counterexample_real : ¬ rubi737r19.Holds .real := by
     have hatneg : Real.artanh (w * (Real.sqrt (3+w^2))⁻¹) < 0 := Real.artanh_neg ⟨harglower,hargneg⟩
     have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [rubi737r19, rad, arg, atanh, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hpos.le, hspos.ne', harglower, hargupper, ne_of_lt hatneg]
+    simp [rubi737r19, rad, arg, atanh, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1, hpos.le, hspos.ne', harglower, hargupper, ne_of_lt hatneg]
   · have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
     have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [rubi737r19, rad, arg, atanh, inv, sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
+    simp [rubi737r19, rad, arg, atanh, inv, Helpers.sq, mul, add, x, v, Defined, eval, Interp.real, env, Function.update, h2, hm1]
     have hn : Real.artanh (-(1/2 : ℝ)) < 0 := Real.artanh_neg (by norm_num)
     norm_num at *
     exact hn.le
