@@ -51,7 +51,7 @@ theorem rubi4123r21Nondeg_real : rubi4123r21Nondeg.Holds .real := by
       simpa [k,rubi4123r21Nondeg,IntegrationRecovered.rubi_4_1_2_3_r21,eval,Interp.real,recEnv,gf] using hd
 
 /-- Deleting the stationary phase permits the source to meet a cosine zero. -/
-private def moving : CRule :=
+def _root_.OSR.Handoff.Lp37TrigSineStationary.Helpers.moving : CRule :=
   { IntegrationRecovered.rubi_4_1_2_3_r21 with
     conditions := IntegrationRecovered.rubi_4_1_2_3_r21.conditions ++ [regular] }
 private def variablePhase (s : String) : ℝ :=
@@ -76,7 +76,7 @@ theorem rubi4123r21_drop_stationary : ¬ (moving.Holds .real) := by
   · intro Φ
     norm_num [moving,IntegrationRecovered.rubi_4_1_2_3_r21,variablePhase,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,recEnv]
 
-private def fixedOnly : CRule :=
+def _root_.OSR.Handoff.Lp37TrigSineStationary.Helpers.fixedOnly : CRule :=
   { IntegrationRecovered.rubi_4_1_2_3_r21 with
     conditions := IntegrationRecovered.rubi_4_1_2_3_r21.conditions ++ [stationary] }
 private noncomputable def constantPole (s : String) : ℝ :=
