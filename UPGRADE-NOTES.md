@@ -121,3 +121,32 @@ then compiled on its own with `lake env lean` without errors.
 ## Verification
 
 To be filled in when the export comparison has run.
+
+## Module migration (in progress)
+
+Goal: make every file a `module` so Mathlib's `@[no_expose]` bodies are hidden
+by design, and so Cedar's module files can import OSR.
+
+Mechanical step (`scripts/to_module.py`, one commit): `module` header,
+`public import` for every import, and `@[expose] public section` after the
+imports (every definition stays public with an exposed body, as in a non-module
+file).  1,126 files converted; `OSRTest/RubiCosecant.lean` was already a module.
+
+Findings:
+
+- An exposed definition may not mention a `private` declaration.  Private
+  def/abbrev helpers used by public defs (rule definitions, `entries`,
+  witnesses) were made public (`scripts/expose_rules.py`; the log-driven
+  helper `scripts/fix_private_refs.py` finds the offending files).  Proofs
+  elsewhere unfold rule definitions (`CRule` defs), so they stay exposed.
+- The `attribute [local irreducible] Real.instZero ...` workaround is removed
+  from all 16 files that had it: in a module, `Real.instZero` etc. report
+  "is not a definition" (their bodies are hidden), so the line is both
+  impossible and unnecessary.  IntegrationRec294, 296, 297, 298, 319 and 321
+  then elaborate without it.
+- Not finished: a full `lake build OSR.Integration` has not yet completed on
+  the converted tree, so the export comparison, `lake build`, `lake build
+  OSRTest`, and the Cedar import check have not been run.  The last complete
+  log still had real errors in about 30 Handoff files (ambiguous names between
+  newly public helpers and opened namespaces, a `HasFDerivAtFilter.pow` field
+  lookup in `OSR/TrinomialPrimitive.lean`, `ring` failures), not yet triaged.
