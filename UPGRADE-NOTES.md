@@ -152,3 +152,17 @@ Findings:
   downstream module no longer brings its implementation helpers into scope.
 - `Deriv.ZPow` imports `Deriv.Pow` privately in Mathlib. Three OSR proofs
   also use `HasDerivAt.pow`, so they now import its defining module directly.
+- The Handoff catalogue diagnostics (`#eval`) and executable test assertions
+  (`#guard`) also import their dependencies with `meta import`. The ordinary
+  imports still supply the declarations used in rules and theorem types.
+
+### Migration verification
+
+`lake build OSR.Integration`, `lake build`, and `lake build OSRTest` passed
+under `LEAN_NUM_THREADS=1`, with no `sorry` or `sorryAx` in their successful
+build logs. `just export` reproduced the shipped Integration catalogue
+(4,096 rules; 8,192 verification records), with differences limited to the
+Lean toolchain, Mathlib revision, and source digest fields. A downstream module
+imported `OSR` and checked `OSR.Integration.power_real` and
+`OSR.Algebraic1135r3.rubi1135r3Nondeg_real`: each uses only `propext`,
+`Classical.choice`, and `Quot.sound`.
