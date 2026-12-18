@@ -86,9 +86,8 @@ then compiled on its own with `lake env lean` without errors.
 
 ## Status before the module migration (2026-12-17)
 
-- The configuration bump reuses an existing Mathlib build unchanged:
-  `lake build Mathlib --no-build` reports all 18,249 jobs up to date with
-  `.lake/packages` symlinked to Cedar's packages.
+- The configuration bump reuses an existing Mathlib build at the same pin:
+  `lake build Mathlib --no-build` reports all 18,249 jobs up to date.
 - `lake build OSR.Integration` (its import closure is 1,098 of OSR's 1,104
   modules) was started with `LEAN_NUM_THREADS=2` under `nice -n 10` on a
   heavily loaded machine.  At hand-back about 280 modules had been built and
