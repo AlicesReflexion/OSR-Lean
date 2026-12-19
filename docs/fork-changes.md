@@ -59,7 +59,7 @@ than `arith1#power` is certifiable in that domain, exactly as in v1.
 
 ### Rules proved under the extension
 
-37 rules, each over ℝ and all but two over ℂ (theorem names in
+38 rules, each over ℝ and all but two over ℂ (theorem names in
 `OSR.FractionalPower`, `<name>_real` and `<name>_complex`):
 
 | Rule (`integration.` omitted) | Theorem stem |
@@ -82,6 +82,7 @@ than `arith1#power` is certifiable in that domain, exactly as in v1.
 | `quadratic_power_reduction` | `quadPowReduce` |
 | `rubi_1_2_1_2_r67_nondegenerate` | `rubi1212r67Nondeg` |
 | `release4173_1_1_2_8_r{43,112}_nondegenerate` | `r1128c43Nondeg`, `r1128c112Nondeg` |
+| `release4173_1_1_1_1_r4` | `r1111c4` |
 | `release4173_1_1_2_2_r4`, `release4173_1_1_2_4_r20`, `release4173_1_2_2_2_r16` | `r1122c4`, `r1124c20`, `r1222c16` |
 
 Over ℂ, the two power-logarithm rules are not proved: the principal

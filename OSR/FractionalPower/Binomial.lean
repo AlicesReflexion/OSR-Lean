@@ -595,4 +595,21 @@ theorem logBinWeightedNondeg_holds (P : PowerExt Interp.real) (K : PowerCalc Int
 theorem logBinWeightedNondeg_real : OSR.IntegrationRec114.logBinWeightedNondeg.HoldsF .real :=
   logBinWeightedNondeg_holds PowerExt.real PowerCalc.real
 
+/-- `integration.release4173_1_1_1_1_r4` in the extension, for any power reading. -/
+theorem r1111c4_holds (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" OSR.Lp47Algebra.r1111c4.conditions OSR.Lp47Algebra.r1111c4.body
+      OSR.Lp47Algebra.r1111c4.result OSR.Lp47Algebra.r1111c4.integrals := by
+  intro env hcs t hF
+  simp [OSR.Lp47Algebra.r1111c4, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "j" = j, env "n" = n, env "p" = p, env "u" = u at *
+  obtain ⟨rfl, rfl⟩ := hcs
+  simp only [zero_add] at *
+  exact ⟨hF, fun Φ h1 => h1⟩
+
+theorem r1111c4_real : OSR.Lp47Algebra.r1111c4.HoldsF .real :=
+  r1111c4_holds Interp.real PowerExt.real
+
+theorem r1111c4_complex : OSR.Lp47Algebra.r1111c4.HoldsF .complex :=
+  r1111c4_holds Interp.complex PowerExt.complex
+
 end OSR.FractionalPower

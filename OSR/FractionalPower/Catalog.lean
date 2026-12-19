@@ -106,6 +106,8 @@ def catalog : List Entry := [
     proofs := [(.real, ``r1122c4_real), (.complex, ``r1122c4_complex)] },
   { rule := Lp42Algebra.r1222c16, ruleDecl := ``Lp42Algebra.r1222c16,
     proofs := [(.real, ``r1222c16_real), (.complex, ``r1222c16_complex)] },
+  { rule := Lp47Algebra.r1111c4, ruleDecl := ``Lp47Algebra.r1111c4,
+    proofs := [(.real, ``r1111c4_real), (.complex, ``r1111c4_complex)] },
   { rule := IntegrationRec10.quadPowReduce, ruleDecl := ``IntegrationRec10.quadPowReduce,
     proofs := [(.real, ``quadPowReduce_real), (.complex, ``quadPowReduce_complex)] },
   { rule := IntegrationRec114.logBinWeightedNondeg, ruleDecl := ``IntegrationRec114.logBinWeightedNondeg,
