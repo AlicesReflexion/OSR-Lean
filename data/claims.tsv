@@ -1,0 +1,3 @@
+# Section claims, ticked in the chapter tracking issues. One line per claim, tab-separated:
+# section	numbering (release or 4.16.1)	GitHub handle	date claimed (YYYY-MM-DD)
+1.2.1.3	release	csp256	2026-12-19
