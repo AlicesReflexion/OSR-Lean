@@ -702,18 +702,25 @@ def exponent_note(m: dict) -> str:
             f"be integers, and {fmt(x['free'])} have exponents that may be non-integers.")
 
 
+def unstated(m: dict) -> list[str]:
+    """The statuses of rules with no statement that occur anywhere ("nm", "ns"), as table columns."""
+    return [k for k in ("nm", "ns") if m["rubi"]["R"].get(k)]
+
+
 def table_head(m: dict, first: str) -> list[str]:
+    extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
     return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted | ℝ unproved "
-            "| Unsupported (ℝ) | Non-integer powers, not yet stated | Not started | ℂ proved "
+            f"| Unsupported (ℝ){extra} | ℂ proved "
             "| ℂ integer exponents only | ℂ refuted | ℂ unproved | ℂ unsupported |",
-            "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+            "|---|" + "--:|" * (12 + len(unstated(m)))]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
     R, C = k["R"], k["C"]
+    extra = "".join(f" | {fmt(R.get(s, 0))}" for s in unstated(m))
     return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))} | {fmt(R.get('r', 0))} "
-            f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))} "
-            f"| {fmt(R.get('nm', 0))} | {fmt(R.get('ns', 0))} | {fmt(proved(C))} | {fmt(integer_only(C))} "
+            f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))}{extra} "
+            f"| {fmt(proved(C))} | {fmt(integer_only(C))} "
             f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))} |")
 
 
@@ -886,6 +893,24 @@ def section_line(s: dict) -> str:
             f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}{who}")
 
 
+def real_open(r: dict) -> str:
+    """The open real statuses of a chapter, as the end of a sentence."""
+    parts = [f"{fmt(r.get('u', 0))} are unproved", f"{fmt(r.get('x', 0))} are unsupported"]
+    if r.get("nm"):
+        parts.append(f"{fmt(r['nm'])} need non-integer powers and are not yet stated")
+    if r.get("ns"):
+        parts.append(f"{fmt(r['ns'])} are not started")
+    return ", ".join(parts[:-1]) + ", and " + parts[-1]
+
+
+def stated_note(m: dict) -> str:
+    if unstated(m):
+        return ("Statements for not-started rules are being generated from Rubi's rule data, so please "
+                "don't write them by hand. ")
+    return ("Every rule OSR can express is stated, most of them mechanically from Rubi's rule data, so "
+            "please don't state a rule by hand: an unsupported rule needs a registry change first. ")
+
+
 def issue_body(data: dict, c: dict) -> str:
     m = data["meta"]
     secs = [s for s in data["sections"] if s["ch"] == c["num"] and s["rubi"]["total"]]
@@ -896,8 +921,7 @@ def issue_body(data: dict, c: dict) -> str:
         f"This issue tracks chapter {c['num']} of Rubi, {c['title'].lower()}: {fmt(k['total'])} rules in "
         f"{len(secs)} sections. Over ℝ, {fmt(proved(k['R']))} are proved for every real exponent and "
         f"{fmt(integer_only(k['R']))} for integer exponents only, {fmt(k['R'].get('r', 0))} are "
-        f"refuted as transcribed, {fmt(k['R'].get('nm', 0))} need non-integer powers and are not yet stated, and "
-        f"{fmt(k['R'].get('ns', 0))} are not started. Over ℂ, {fmt(proved(k['C']))} are proved for every "
+        f"refuted as transcribed, {real_open(k['R'])}. Over ℂ, {fmt(proved(k['C']))} are proved for every "
         f"complex exponent and {fmt(integer_only(k['C']))} for integer exponents only, "
         f"{fmt(k['C'].get('r', 0))} are refuted, and {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} are open.",
         "",
@@ -909,8 +933,7 @@ def issue_body(data: dict, c: dict) -> str:
         "",
         "The most valuable open work is on rules proved for integer exponents only: a v1 proof says "
         "nothing about non-integer exponents such as m = 1/2. Prove them for every exponent under the "
-        "non-integer power extension, as CONTRIBUTING.md describes. Statements for not-started rules are "
-        "being generated from Rubi's rule data, so please don't write them by hand. "
+        f"non-integer power extension, as CONTRIBUTING.md describes. {stated_note(m)}"
         "Sections follow the Rubi 4.17.3.0 release, and each rule is listed once. A section marked "
         "Rubi 4.16.1 numbering holds rules that the release lacks; the status page shows every rule's "
         "other locators.",

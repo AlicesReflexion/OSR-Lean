@@ -8,12 +8,12 @@ Tracking issue: #
 ## Rules
 
 <!-- One line per rule this pull request covers, with its status before and after, per domain.
-Statuses: not started, unproved, proved, refuted; add a line for each new variant. -->
+Statuses: unproved, proved for integer exponents only, fully proved, refuted; add a line for each new variant. -->
 
 | Rule | ℝ before → after | ℂ before → after | Theorems |
 |---|---|---|---|
-| 7.1.1 #1 `integration.rubi_7_1_1_r1` | not started → proved | not started → unproved | `rubi711r1_real` |
-| 7.1.1 #2 `integration.rubi_7_1_1_r2_nondegenerate` (new variant) | — → proved | — → unproved | `rubi711r2Nondeg_real` |
+| 7.1.1 #1 `integration.rubi_7_1_1_r1` | unproved → fully proved | unproved → unproved | `rubi711r1_real` |
+| 7.1.1 #2 `integration.rubi_7_1_1_r2_nondegenerate` (new variant) | — → fully proved | — → unproved | `rubi711r2Nondeg_real` |
 
 ## Checklist
 

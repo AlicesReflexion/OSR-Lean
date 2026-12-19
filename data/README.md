@@ -5,8 +5,8 @@ converted by the Open Symbolic Rules project from a later maintenance
 revision of Rubi's source: 8,268 rules. Some rules appear more than once, in
 two sections or under two numbers, so they state 7,521 distinct rules.
 Together with the release rule list below, it is the set of rules this
-repository aims to state and prove, and the source of the "not started" rows
-of [STATUS.md](../STATUS.md) and the status page.
+repository aims to state and prove, and the source of the rows of
+[STATUS.md](../STATUS.md) and the status page.
 
 Columns, tab-separated, one rule per line after the header:
 
