@@ -261,4 +261,150 @@ theorem rubi1133r15Nondeg_real : OSR.IntegrationNum1.rubi1133r15Nondeg.HoldsF .r
 theorem rubi1133r15Nondeg_complex : OSR.IntegrationNum1.rubi1133r15Nondeg.HoldsF .complex :=
   rubi1133r15Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
 
+/-- `integration.rubi_1_1_3_4_r27_nondegenerate` in the extension, for any domain satisfying `PowerCalc`. -/
+theorem rubi1134r27Nondeg_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" OSR.IntegrationNum1.rubi1134r27Nondeg.conditions OSR.IntegrationNum1.rubi1134r27Nondeg.body
+      OSR.IntegrationNum1.rubi1134r27Nondeg.result OSR.IntegrationNum1.rubi1134r27Nondeg.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationNum1.rubi1134r27Nondeg, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+    env "m" = m, env "n" = n, env "p" = p at *
+  obtain ⟨-, ⟨k, hk⟩, -, -, -, ⟨ha, he⟩, hm1⟩ := hcs
+  have hn := (I.toInt?_eq _ _).1 hk
+  obtain ⟨⟨hE, hX, hA⟩, -⟩ := hF
+  have hmn : ∀ v, P.powDefined (e * v) m → P.powDefined (e * v) (m + n) := fun v hv =>
+    K.defined_of_eq k hv (by rw [hn])
+  have hPen : P.pow e n = e ^ k := by rw [hn, K.pow_int]
+  have hPne : P.pow e n ≠ 0 := by rw [hPen]; exact zpow_ne_zero k he
+  have hEnd : P.powDefined e n := by rw [hn]; exact K.int_defined e k he
+  refine ⟨⟨⟨hE.mono hmn, hX, hA⟩, hX⟩, fun Φ h1 => ⟨⟨⟨⟨hE.mono fun v hv => K.defined_add_one hv, hX,
+    hA.mono fun v hv => K.defined_add_one hv⟩, Or.inl ⟨⟨ha, he⟩, hm1⟩⟩, hEnd,
+    Or.inl ⟨⟨ha, hPne⟩, hm1⟩⟩, ?_⟩⟩
+  have hE0 := hE.self_of_nhds; have hX0 := hX.self_of_nhds; have hA0 := hA.self_of_nhds
+  have hEt := K.ne_zero _ _ hE0; have hT := K.ne_zero _ _ hX0; have hAn := K.ne_zero _ _ hA0
+  have hi1 := K.mul_pow_neg_one (mul_ne_zero (mul_ne_zero ha he) hm1)
+  have hi2 := K.mul_pow_neg_one (mul_ne_zero (mul_ne_zero ha hPne) hm1)
+  have hP1 := K.hasDerivAt_comp (f := fun v => e * v) (K.defined_add_one hE0)
+    ((hasDerivAt_id' t).const_mul e)
+  have hB := K.hasDerivAt_binomial1 hX0 (K.defined_add_one hA0)
+  have hY := (K.pow_eq_sub_one_mul n hT).symm
+  convert (((hP1.const_mul (P.pow c 2)).mul hB).mul_const (P.pow (a * e * (m + 1)) (-1))).add
+    ((h1.const_mul (P.pow (a * P.pow e n * (m + 1)) (-1))).neg) using 1
+  generalize P.pow (a * e * (m + 1)) (-1) = D1 at hi1 ⊢
+  generalize P.pow (a * P.pow e n * (m + 1)) (-1) = D2 at hi2 ⊢
+  simp only [add_sub_cancel_right]
+  rw [K.pow_eq k hEt (show m + n = m + (k : 𝕜) by rw [hn]), K.pow_add_one m hEt, K.pow_add_one p hAn]
+  rw [hPen] at hi2
+  generalize P.pow (e * t) m = E, P.pow (a + b * P.pow t n) p = Z at *
+  have hPX : P.pow t n = t ^ k := by rw [hn, K.pow_int]
+  rw [hPX] at hY ⊢
+  generalize P.pow t (n - 1) = Y at hY ⊢
+  simp only [K.pow_two, mul_zpow] at hi2 ⊢
+  generalize e ^ k = ek, t ^ k = X at *
+  linear_combination
+    (-(c ^ 2 * E * Z * ((m + 1) * (a + b * X) + (p + 1) * b * n * X) * ek * D2)) * hi1 +
+    (-(E * Z * (c + d * X) ^ 2) + c ^ 2 * E * Z * ((m + 1) * (a + b * X) + (p + 1) * b * n * X) * e * D1) * hi2 +
+    (-(c ^ 2 * E * Z * e * D1 * (p + 1) * b * n)) * hY
+
+theorem rubi1134r27Nondeg_real : OSR.IntegrationNum1.rubi1134r27Nondeg.HoldsF .real :=
+  rubi1134r27Nondeg_holds Interp.real PowerExt.real PowerCalc.real
+
+theorem rubi1134r27Nondeg_complex : OSR.IntegrationNum1.rubi1134r27Nondeg.HoldsF .complex :=
+  rubi1134r27Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
+
+/-- `integration.rubi_1_1_3_4_r28_nondegenerate` in the extension, for any domain satisfying `PowerCalc`. -/
+theorem rubi1134r28Nondeg_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" OSR.IntegrationNum1.rubi1134r28Nondeg.conditions OSR.IntegrationNum1.rubi1134r28Nondeg.body
+      OSR.IntegrationNum1.rubi1134r28Nondeg.result OSR.IntegrationNum1.rubi1134r28Nondeg.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationNum1.rubi1134r28Nondeg, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+    env "m" = m, env "n" = n, env "p" = p at *
+  obtain ⟨-, ⟨k, hk⟩, -, -, ⟨⟨⟨ha, hb2⟩, he⟩, hn0⟩, hp1⟩ := hcs
+  have hn := (I.toInt?_eq _ _).1 hk
+  obtain ⟨⟨hE, hX, hA⟩, -⟩ := hF
+  refine ⟨⟨⟨hE, hX, hA.mono fun v hv => K.defined_add_one hv⟩, hX⟩, fun Φ h1 =>
+    ⟨⟨⟨⟨hE.mono fun v hv => K.defined_add_one hv, hX, hA.mono fun v hv => K.defined_add_one hv⟩,
+      Or.inl ⟨⟨⟨⟨ha, hb2⟩, he⟩, hn0⟩, hp1⟩⟩, Or.inl ⟨⟨⟨ha, hb2⟩, hn0⟩, hp1⟩⟩, ?_⟩⟩
+  have hE0 := hE.self_of_nhds; have hX0 := hX.self_of_nhds; have hA0 := hA.self_of_nhds
+  have hEt := K.ne_zero _ _ hE0; have hT := K.ne_zero _ _ hX0; have hAn := K.ne_zero _ _ hA0
+  have hi1 := K.mul_pow_neg_one (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ha hb2) he) hn0) hp1)
+  have hi2 := K.mul_pow_neg_one (mul_ne_zero (mul_ne_zero (mul_ne_zero ha hb2) hn0) hp1)
+  have hP1 := K.hasDerivAt_comp (f := fun v => e * v) (K.defined_add_one hE0)
+    ((hasDerivAt_id' t).const_mul e)
+  have hB := K.hasDerivAt_binomial1 hX0 (K.defined_add_one hA0)
+  have hY := (K.pow_eq_sub_one_mul n hT).symm
+  convert ((((hP1.const_mul (P.pow (b * c + -(a * d)) 2)).mul hB).mul_const
+      (P.pow (a * P.pow b 2 * e * n * (p + 1)) (-1))).neg).add
+    (h1.const_mul (P.pow (a * P.pow b 2 * n * (p + 1)) (-1))) using 1
+  generalize P.pow (a * P.pow b 2 * e * n * (p + 1)) (-1) = D1 at hi1 ⊢
+  generalize P.pow (a * P.pow b 2 * n * (p + 1)) (-1) = D2 at hi2 ⊢
+  simp only [add_sub_cancel_right]
+  rw [K.pow_add_one m hEt, K.pow_add_one p hAn]
+  generalize P.pow (e * t) m = E, P.pow (a + b * P.pow t n) p = Z at *
+  generalize P.pow t (n - 1) = Y at hY ⊢
+  simp only [K.pow_two] at hi1 hi2 ⊢
+  generalize P.pow t n = X at *
+  linear_combination
+    ((b * c - a * d) ^ 2 * E * Z * ((m + 1) * (a + b * X) + (p + 1) * b * n * X) * D2) * hi1 +
+    (-(E * Z * (c + d * X) ^ 2) -
+      (b * c - a * d) ^ 2 * E * Z * ((m + 1) * (a + b * X) + (p + 1) * b * n * X) * e * D1) * hi2 +
+    ((b * c - a * d) ^ 2 * E * Z * e * D1 * (p + 1) * b * n) * hY
+
+theorem rubi1134r28Nondeg_real : OSR.IntegrationNum1.rubi1134r28Nondeg.HoldsF .real :=
+  rubi1134r28Nondeg_holds Interp.real PowerExt.real PowerCalc.real
+
+theorem rubi1134r28Nondeg_complex : OSR.IntegrationNum1.rubi1134r28Nondeg.HoldsF .complex :=
+  rubi1134r28Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
+
+/-- `integration.rubi_1_1_3_4_r29_nondegenerate` in the extension, for any domain satisfying `PowerCalc`. -/
+theorem rubi1134r29Nondeg_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" OSR.IntegrationNum1.rubi1134r29Nondeg.conditions OSR.IntegrationNum1.rubi1134r29Nondeg.body
+      OSR.IntegrationNum1.rubi1134r29Nondeg.result OSR.IntegrationNum1.rubi1134r29Nondeg.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationNum1.rubi1134r29Nondeg, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+    env "m" = m, env "n" = n, env "p" = p at *
+  obtain ⟨-, ⟨k, hk⟩, -, hM, hEd, ⟨hb, hEne⟩, -⟩ := hcs
+  have hn := (I.toInt?_eq _ _).1 hk
+  obtain ⟨⟨hE, hX, hA⟩, -⟩ := hF
+  have hmn : ∀ v, P.powDefined (e * v) m → P.powDefined (e * v) (m + n + 1) := fun v hv =>
+    K.defined_of_eq (k + 1) hv (by rw [hn]; push_cast; ring)
+  refine ⟨⟨⟨hE, hX, hA⟩, hX⟩, fun Φ h1 => ⟨⟨⟨⟨hE.mono hmn, hX, hA.mono fun v hv => K.defined_add_one hv⟩,
+    hEd, Or.inl ⟨⟨hb, hEne⟩, hM⟩⟩, Or.inl ⟨hb, hM⟩⟩, ?_⟩⟩
+  have hE0 := hE.self_of_nhds; have hX0 := hX.self_of_nhds; have hA0 := hA.self_of_nhds
+  have hEt := K.ne_zero _ _ hE0; have hT := K.ne_zero _ _ hX0; have hAn := K.ne_zero _ _ hA0
+  have he : e ≠ 0 := left_ne_zero_of_mul hEt
+  have hi1 := K.mul_pow_neg_one (mul_ne_zero (mul_ne_zero hb hEne) hM)
+  have hi2 := K.mul_pow_neg_one (mul_ne_zero hb hM)
+  have hP1 := K.hasDerivAt_comp (f := fun v => e * v) (hmn t hE0) ((hasDerivAt_id' t).const_mul e)
+  have hB := K.hasDerivAt_binomial1 hX0 (K.defined_add_one hA0)
+  have hY := (K.pow_eq_sub_one_mul n hT).symm
+  convert (((hP1.const_mul (P.pow d 2)).mul hB).mul_const
+      (P.pow (b * P.pow e (n + 1) * (m + n * (p + 2) + 1)) (-1))).add
+    (h1.const_mul (P.pow (b * (m + n * (p + 2) + 1)) (-1))) using 1
+  generalize P.pow (b * P.pow e (n + 1) * (m + n * (p + 2) + 1)) (-1) = D1 at hi1 ⊢
+  generalize P.pow (b * (m + n * (p + 2) + 1)) (-1) = D2 at hi2 ⊢
+  simp only [add_sub_cancel_right]
+  rw [K.pow_eq k hEt (show m + n = m + (k : 𝕜) by rw [hn]),
+    K.pow_eq (k + 1) hEt (show m + n + 1 = m + ((k + 1 : ℤ) : 𝕜) by rw [hn]; push_cast; ring),
+    K.pow_add_one p hAn]
+  rw [show n + 1 = ((k + 1 : ℤ) : 𝕜) by rw [hn]; push_cast; ring, K.pow_int] at hi1
+  generalize P.pow (e * t) m = E, P.pow (a + b * P.pow t n) p = Z at *
+  have hPX : P.pow t n = t ^ k := by rw [hn, K.pow_int]
+  rw [hPX] at hY ⊢
+  generalize P.pow t (n - 1) = Y at hY ⊢
+  simp only [K.pow_two, mul_zpow, zpow_add_one₀ he, zpow_add_one₀ hT] at hi1 ⊢
+  generalize e ^ k = ek, t ^ k = X at *
+  linear_combination (-(E * Z * (d ^ 2 * X * ((m + n + 1) * (a + b * X) + b * n * (p + 1) * X)) * D2)) * hi1 +
+    (-(E * Z * (c + d * X) ^ 2) +
+      E * Z * (d ^ 2 * X * ((m + n + 1) * (a + b * X) + b * n * (p + 1) * X)) * ek * e * D1) * hi2 +
+    (-(d ^ 2 * E * Z * ek * e * X * D1 * (p + 1) * b * n)) * hY
+
+theorem rubi1134r29Nondeg_real : OSR.IntegrationNum1.rubi1134r29Nondeg.HoldsF .real :=
+  rubi1134r29Nondeg_holds Interp.real PowerExt.real PowerCalc.real
+
+theorem rubi1134r29Nondeg_complex : OSR.IntegrationNum1.rubi1134r29Nondeg.HoldsF .complex :=
+  rubi1134r29Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
+
 end OSR.FractionalPower

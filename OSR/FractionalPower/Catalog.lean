@@ -105,6 +105,12 @@ def catalog : List Entry := [
   { rule := Lp42Algebra.r1122c4, ruleDecl := ``Lp42Algebra.r1122c4,
     proofs := [(.real, ``r1122c4_real), (.complex, ``r1122c4_complex)] },
   { rule := Lp42Algebra.r1222c16, ruleDecl := ``Lp42Algebra.r1222c16,
-    proofs := [(.real, ``r1222c16_real), (.complex, ``r1222c16_complex)] }]
+    proofs := [(.real, ``r1222c16_real), (.complex, ``r1222c16_complex)] },
+  { rule := IntegrationNum1.rubi1134r27Nondeg, ruleDecl := ``IntegrationNum1.rubi1134r27Nondeg,
+    proofs := [(.real, ``rubi1134r27Nondeg_real), (.complex, ``rubi1134r27Nondeg_complex)] },
+  { rule := IntegrationNum1.rubi1134r28Nondeg, ruleDecl := ``IntegrationNum1.rubi1134r28Nondeg,
+    proofs := [(.real, ``rubi1134r28Nondeg_real), (.complex, ``rubi1134r28Nondeg_complex)] },
+  { rule := IntegrationNum1.rubi1134r29Nondeg, ruleDecl := ``IntegrationNum1.rubi1134r29Nondeg,
+    proofs := [(.real, ``rubi1134r29Nondeg_real), (.complex, ``rubi1134r29Nondeg_complex)] }]
 
 end OSR.FractionalPower
