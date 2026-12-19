@@ -4,9 +4,9 @@ OSR-Lean states Rubi's integration rules as data and proves or refutes each
 one in Lean 4 with Mathlib, over ℝ and over ℂ. Rubi has over 8,000 rules, and
 so far only part of them is stated in Lean. Statements for the rest are being
 generated from Rubi's rule data, so please don't write those by hand. The open
-work is on the stated rules: proving them over ℂ, correcting refuted ones, and
-proving them for non-integer powers. Help is welcome, whether you prove one rule
-or a whole section.
+work is on the stated rules: extending proofs that cover integer exponents
+only to every exponent, proving rules over ℂ, and correcting refuted ones.
+Help is welcome, whether you prove one rule or a whole section.
 
 - [Status page](https://sharom-labs.github.io/OSR-Lean/): every rule, its
   status, and its Lean theorems.
@@ -28,7 +28,7 @@ Each rule has one status per domain. What helps depends on the status:
 | Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
 | Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
 | Non-integer powers, not yet stated | The rule needs powers with non-integer or symbolic exponents, which v1 cannot state. These statements are being generated too; once stated, prove them under the extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
-| Proved, but not for non-integer powers | A v1 proof covers integer exponents only. Proving the rule under `fractional_powers/1` as well covers the other exponents; the status page then marks it "also for non-integer powers". |
+| Proved for integer exponents only | The most valuable open work. OSR v1 reads a power only at integer exponents, so a v1 proof of a rule with a symbolic exponent, such as (a+b x)^m, says nothing about m = 1/2 unless the rule's conditions force the exponent to be an integer. Prove the rule under the non-integer power extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)); it then counts as proved for every exponent. |
 
 Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
 `Coefficient`, …) that have no symbol in the registry
@@ -277,9 +277,14 @@ To prove a rule under the extension:
 
 `just export` audits each record (the rule equals its v1 entry, each theorem
 has type `HoldsF` of that rule and uses only the standard axioms) and writes
-`integration.fractional_powers.json`. The status inventory counts a rule
-proved only under the extension as "proved under fractional_powers/1", apart
-from v1 proofs.
+`integration.fractional_powers.json`. The status inventory counts a rule as
+proved for every exponent once it is proved under the extension, or once its
+v1 proof has only integer exponents (constants, or variables that its
+conditions force to be integers); otherwise a v1 proof counts as proved for
+integer exponents only. Over ℝ, instances with a negative base and a
+non-integer exponent are excluded, not unproved: such a power is undefined in
+the reals. Over ℂ, bases on the branch cut (the non-positive reals) are
+excluded except for integer exponents.
 
 ### Generated files
 
