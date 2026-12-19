@@ -216,5 +216,6 @@ public import OSR.IntegrationRec195
 public import OSR.IntegrationRec196
 public import OSR.Integration
 public import OSR.Export
+public import OSR.FractionalPower.Catalog
 
 @[expose] public section

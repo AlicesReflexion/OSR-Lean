@@ -1237,7 +1237,8 @@ private def rules : List CRule :=
   "integration.rubi_4_1_2_1_r89_transfer",
   "integration.release4173_4_1_2_1_r92_transfer",
   "integration.rubi_4_1_2_2_r87_transfer",
-  "integration.rubi_4_1_1_2_r22_primitive"]
+  "integration.rubi_4_1_1_2_r22_primitive",
+  "integration.rubi_1_1_3_4_r27_integer_order_free", "integration.rubi_1_1_3_4_r28_integer_order_free", "integration.rubi_1_1_3_4_r29_integer_order_free"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),

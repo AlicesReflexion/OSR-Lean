@@ -937,6 +937,14 @@ check:
 	lake env leanchecker OSR.Handoff.Lp66Cx1
 	lake env leanchecker OSR.Handoff.Lp66Cx2
 	lake env leanchecker OSR.Handoff.Lp66Cx3
+	lake env leanchecker OSR.Rubi.Section1_1_3_4
+	lake env leanchecker OSR.FractionalPower.Semantics
+	lake env leanchecker OSR.FractionalPower.Toolkit
+	lake env leanchecker OSR.FractionalPower.Direct
+	lake env leanchecker OSR.FractionalPower.Linear
+	lake env leanchecker OSR.FractionalPower.Binomial
+	lake env leanchecker OSR.FractionalPower.Quadratic
+	lake env leanchecker OSR.FractionalPower.Catalog
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

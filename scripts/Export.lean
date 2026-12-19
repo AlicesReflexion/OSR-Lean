@@ -984,6 +984,134 @@ conformance cases.
   IO.FS.writeFile (outDir ++ s!"/conformance/{cs.name}.cases.json") (cases.pretty ++ "\n")
   return audited.length
 
+/-! ## Fractional powers (extension `fractional_powers/1`) -/
+
+/-- Audit one record of the extension: the rule is the v1 catalogue's rule,
+and each proof is a theorem of type exactly
+`OSR.Calculus.CRule.HoldsF <decl> <domain>` with the standard axioms.  The
+mapping assurance is that of the rule's symbols other than `arith1#power`,
+whose extension reading is related to CMP 1 by `real_pow_cmp1` and
+`complex_pow_cmp1`. -/
+unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verification) := do
+  let r ← evalCRule e.ruleDecl
+  unless r == e.rule do
+    throwError "{e.rule.id}: extension record differs from declaration {e.ruleDecl}"
+  let some v1 := Integration.catalog.find? (·.rule.id == e.rule.id)
+    | throwError "{e.rule.id}: not in the v1 Integration catalogue"
+  unless v1.rule == e.rule && v1.ruleDecl == e.ruleDecl do
+    throwError "{e.rule.id}: extension record differs from the v1 catalogue entry"
+  let mut out := []
+  for (d, thm) in e.proofs do
+    let some info := (← getEnv).find? thm
+      | throwError "{e.rule.id}: proof {thm} does not exist"
+    unless info matches .thmInfo _ do
+      throwError "{e.rule.id}: {thm} is not a theorem"
+    let domainConst := match d with
+      | .real => ``OSR.Domain.real
+      | .complex => ``OSR.Domain.complex
+      | .boolean => ``OSR.Domain.boolean
+    let expected := mkApp2 (mkConst ``OSR.Calculus.CRule.HoldsF) (mkConst e.ruleDecl)
+      (mkConst domainConst)
+    unless info.type == expected do
+      throwError "{e.rule.id}: {thm} has type{indentExpr info.type}\nexpected{indentExpr expected}"
+    let axioms := (← collectAxioms thm).toList.mergeSort (·.toString ≤ ·.toString)
+    let forbidden := axioms.filter (· ∉ standardAxioms)
+    unless forbidden.isEmpty do
+      throwError "{e.rule.id}: {thm} depends on forbidden axioms {forbidden}"
+    let assurance := Registry.mappingAssurance (e.rule.symbols.filter (· != powerSymbol)) d
+    let stmt := s!"OSR.Calculus.CRule.HoldsF {e.ruleDecl} {domainConst}"
+    let v : Verification := {
+      domain := d
+      status := .proved
+      theoremName := some thm
+      statement := some stmt
+      axioms := axioms
+      mappingAssurance := assurance
+      certified := assurance.certifiable }
+    out := out ++ [v]
+  return out
+
+/-- The extension's semantics, as exported. -/
+def fractionalSemantics : Json := Json.mkObj [
+  ("id", jstr FractionalPower.extensionId),
+  ("extends", jstr formatVersion),
+  ("symbol", jstr powerSymbol.uri),
+  ("real", jstr "u^p is Real.rpow u p, defined where u > 0, or u ≠ 0 and p is an integer; where p is a closed expression with an integer value k, also as in v1 (k ≥ 0 or u ≠ 0)"),
+  ("complex", jstr "u^p is the principal Complex.cpow u p, defined where u is in Complex.slitPlane, or u ≠ 0 and p is an integer; where p is a closed expression with an integer value k, also as in v1 (k ≥ 0 or u ≠ 0)"),
+  ("other_symbols", jstr "as in v1"),
+  ("statement", jstr "OSR.Calculus.CRule.HoldsF: the v1 statement of the rule's shape with OSR.FractionalPower.evalF and DefinedF in place of OSR.eval and OSR.Defined"),
+  ("v1_records", jstr "unchanged; a record here is separate evidence for the same rule under the extension"),
+  ("reference", jstr "OSR.FractionalPower in OpenSymbolicRules/Lean (OSR/FractionalPower/Semantics.lean)")]
+
+unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat := do
+  let ids := FractionalPower.catalog.map (·.rule.id)
+  unless ids.eraseDups.length == ids.length do
+    throwError "duplicate rule identifiers in the fractional-power records"
+  let mut audited := []
+  for e in FractionalPower.catalog do
+    audited := audited ++ [(e, ← withCurrHeartbeats (auditFractionalEntry e))]
+  let env ← getEnv
+  let moduleOf (env : Environment) (v : Verification) : String :=
+    match v.theoremName.bind env.getModuleIdxFor? with
+    | some i => toString (env.header.moduleNames[i.toNat]?.getD .anonymous)
+    | none => "OSR.FractionalPower"
+  let count (d : Domain) (p : Verification → Bool) :=
+    (audited.filter fun (_, vs) => vs.any fun v => v.domain == d && p v).length
+  let dom (d : Domain) := Json.mkObj [
+    ("proved", toJson (count d (·.status == .proved))),
+    ("certified", toJson (count d (·.certified)))]
+  let doc := Json.mkObj [
+    ("osr_format", jstr formatVersion),
+    ("extension", fractionalSemantics),
+    ("ruleset", jstr "integration"),
+    ("rules_file", jstr "integration.osr.json"),
+    ("build", Json.mkObj [
+      ("generator", jstr "OpenSymbolicRules/Lean scripts/Export.lean"),
+      ("lean_toolchain", jstr build.leanToolchain),
+      ("mathlib_revision", jstr build.mathlibRevision),
+      ("source_digest", jstr s!"sha256:{build.sourceDigest}")]),
+    ("metrics", Json.mkObj [("records", toJson audited.length),
+      ("real", dom .real), ("complex", dom .complex)]),
+    ("records", Json.arr (audited.map fun (e, vs) => Json.mkObj ([
+      ("id", jstr e.rule.id),
+      ("verification", Json.arr (vs.map fun v =>
+        (verificationJson build (moduleOf env v) v).mergeObj
+          (Json.mkObj [("extension", jstr FractionalPower.extensionId)])).toArray)] ++
+      (match e.rule.legacyId with | some l => [("legacy_id", jstr l)] | none => []))).toArray)]
+  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.json") (doc.pretty ++ "\n")
+  let cell (vs : List Verification) (d : Domain) : String :=
+    match vs.find? (·.domain == d) with
+    | some v => s!"`{(v.theoremName.map toString).getD "—"}`" ++
+        (if v.certified then " (certified)" else s!" (not certified: {v.mappingAssurance.key} mapping)")
+    | none => "—"
+  let rows := audited.map fun (e, vs) => s!"| `{e.rule.id}` | {cell vs .real} | {cell vs .complex} |"
+  let md := s!"# Integration under `{FractionalPower.extensionId}`
+
+Generated by `scripts/Export.lean`. Do not edit by hand.
+
+- Lean toolchain: `{build.leanToolchain}`
+- Mathlib revision: `{build.mathlibRevision}`
+- Source digest: `sha256:{build.sourceDigest}`
+- Accepted axioms: `propext`, `Classical.choice`, `Quot.sound`
+
+The extension reads `arith1#power` at non-integer exponents: over ℝ as
+`Real.rpow u p` where `u > 0`, over ℂ as the principal `Complex.cpow u p`
+where `u` is off the cut; an integer exponent is the integer power of a
+nonzero base, and a closed integer exponent keeps its v1 meaning. The v1
+records in `integration.osr.json` are unchanged.
+
+| Metric | ℝ | ℂ |
+|---|---|---|
+| Records | {audited.length} | {audited.length} |
+| Proved | {count .real (·.status == .proved)} | {count .complex (·.status == .proved)} |
+| Certified | {count .real (·.certified)} | {count .complex (·.certified)} |
+
+| Rule | ℝ | ℂ |
+|---|---|---|
+" ++ String.intercalate "\n" rows ++ "\n"
+  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.report.md") md
+  return audited.length
+
 unsafe def runExport : MetaM Unit := do
   let some outDir ← IO.getEnv "OSR_OUT_DIR" | throwError "OSR_OUT_DIR is not set"
   let some digest ← IO.getEnv "OSR_SOURCE_DIGEST" | throwError "OSR_SOURCE_DIGEST is not set"
@@ -1005,5 +1133,7 @@ unsafe def runExport : MetaM Unit := do
   for cs in [calculusSet, integrationSet] do
     let n ← exportCalcSet outDir build cs
     logInfo m!"exported {n} {cs.name} rules to {outDir}"
+  let n ← exportFractional outDir build
+  logInfo m!"exported {n} fractional-power records to {outDir}"
 
 #eval runExport

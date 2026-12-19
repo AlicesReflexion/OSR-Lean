@@ -116,10 +116,11 @@ Some rules of your section may already be stated in older modules (search
 for the `legacyId`, below). Import that module and reuse its declaration;
 never declare the same rule twice.
 
-To wire the module in:
+To wire the module in, as the first section module,
+[`OSR/Rubi/Section1_1_3_4.lean`](OSR/Rubi/Section1_1_3_4.lean), is wired:
 
 1. define `entries : List CEntry` and `entries_wellFormed` at the end of your
-   module, as `OSR/IntegrationCorrected.lean` does;
+   module;
 2. in `OSR/Integration.lean`, add `public import OSR.Rubi.Section7_1_1`, append
    `Rubi.Section7_1_1.entries` to `catalog`, and extend `catalog_wellFormed`
    by one case;
@@ -242,8 +243,9 @@ Release rule 1.1.1.1 #4 is a complete example
 ([`OSR/FractionalPower/Binomial.lean`](OSR/FractionalPower/Binomial.lean)):
 `r1111c4_holds` proves the rule once over any field with a `PowerCalc`
 structure ([`OSR/FractionalPower/Toolkit.lean`](OSR/FractionalPower/Toolkit.lean)),
-and `r1111c4_real` and `r1111c4_complex` instantiate it (that file predates
-the section modules and uses its own namespace, hence the plain names):
+and `r1111c4_real` and `r1111c4_complex` instantiate it. The rules proved
+before section modules existed keep these names in `OSR.FractionalPower`;
+new proofs follow the steps below.
 
 ```lean
 theorem r1111c4_real : OSR.Lp47Algebra.r1111c4.HoldsF .real := …
@@ -254,14 +256,17 @@ To prove a rule under the extension:
 
 1. State the rule as for v1 (it must be an entry of the v1 catalogue; the
    export checks this). If the rule is listed in `Integration.notMigrated`,
-   remove it there. Leave its v1 domains unproved where v1 cannot read it:
-   a v1 proof of a rule whose conditions no integer exponent meets would be
-   vacuous.
+   remove it there. A rule whose conditions no integer exponent meets (for
+   example `0 < p < 1`) gets no v1 proof: its integrand is never defined
+   under v1, so a v1 proof would be vacuous. Its v1 domains stay unproved,
+   and it is proved under the extension only.
 2. Prove it in your section's module (`OSR/Rubi/Section1_1_1_2.lean`,
    namespace `OSR.Rubi.Section1_1_1_2`), next to its v1 statement, with the
    theorem names `<declaration>_holdsF_real` and
    `<declaration>_holdsF_complex` (type `<declaration>.HoldsF .real` and
-   `.complex`), so they do not clash with the v1 theorems.
+   `.complex`), so they do not clash with the v1 theorems. The module imports
+   `OSR.FractionalPower.Toolkit` for `PowerCalc` and the extension's
+   statement.
 3. In [`OSR/FractionalPower/Catalog.lean`](OSR/FractionalPower/Catalog.lean),
    import your module and add one `Entry` naming the rule and its theorems.
    Apart from the wiring every section module needs, that is the only

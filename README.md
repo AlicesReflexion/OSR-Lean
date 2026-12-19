@@ -86,6 +86,15 @@ integrals (`int(λx. H)(x)`) give 22 proofs and 100 counterexamples, see
 Every profile is proved to terminate.  See
 [`docs/audit-m0.md`](docs/audit-m0.md) and the generated reports.
 
+Non-integer exponents have their own semantics, the extension
+`fractional_powers/1` (`Real.rpow` at a positive base, the principal
+`Complex.cpow` off the cut).  Under it 38 integration rules are proved over ℝ
+(38 certified) and 36 over ℂ (21 certified; as in v1, the others use the
+provisional complex order); these records are exported separately to
+`integration.fractional_powers.json` and leave every v1 record unchanged.  The
+catalogue also gains three integer-exponent order-free variants of RUBI 1.1.3.4
+#27–#29.  See [`docs/fork-changes.md`](docs/fork-changes.md).
+
 ## Example
 
 The Pythagorean identity is data:
