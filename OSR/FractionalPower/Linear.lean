@@ -242,4 +242,37 @@ theorem linTwoPowNondeg_real : OSR.IntegrationRec93.linTwoPowNondeg.HoldsF .real
 theorem linTwoPowNondeg_complex : OSR.IntegrationRec93.linTwoPowNondeg.HoldsF .complex :=
   linTwoPowNondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
 
+/-- `integration.rubi_1_1_1_3_r19_nondegenerate` in the extension, for any domain satisfying `PowerCalc`. -/
+theorem rubi1113r19Nondeg_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" OSR.IntegrationNum1.rubi1113r19Nondeg.conditions OSR.IntegrationNum1.rubi1113r19Nondeg.body
+      OSR.IntegrationNum1.rubi1113r19Nondeg.result OSR.IntegrationNum1.rubi1113r19Nondeg.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationNum1.rubi1113r19Nondeg, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
+    env "n" = n, env "p" = p at *
+  obtain ⟨-, ⟨hd, hf⟩, hN⟩ := hcs
+  obtain ⟨hC, hE⟩ := hF
+  refine ⟨⟨hC, hE⟩, fun Φ h1 => ⟨⟨⟨hC.mono fun v hv => K.defined_add_one hv,
+    hE.mono fun v hv => K.defined_add_one hv⟩, Or.inl ⟨⟨hd, hf⟩, hN⟩⟩, ?_⟩⟩
+  have hC0 := hC.self_of_nhds; have hE0 := hE.self_of_nhds
+  have hCn := K.ne_zero _ _ hC0; have hEn := K.ne_zero _ _ hE0
+  have hi := K.mul_pow_neg_one (mul_ne_zero (mul_ne_zero hd hf) hN)
+  have hL : HasDerivAt (fun v => b * (a + b * v)) (b * b) t := by
+    simpa using (((hasDerivAt_id' t).const_mul b).const_add a).const_mul b
+  convert ((((hL.mul (K.hasDerivAt_affine1 (K.defined_add_one hC0))).mul
+    (K.hasDerivAt_affine1 (K.defined_add_one hE0))).mul_const (P.pow (d * f * (n + p + 3)) (-1))).add
+    (h1.const_mul (P.pow (d * f * (n + p + 3)) (-1)))) using 1
+  generalize P.pow (d * f * (n + p + 3)) (-1) = D at hi ⊢
+  simp only [Pi.mul_apply, add_sub_cancel_right]
+  rw [K.pow_add_one n hCn, K.pow_add_one p hEn]
+  simp only [K.pow_two]
+  generalize P.pow (c + d * t) n = X, P.pow (e + f * t) p = Y
+  linear_combination (-(X * Y * (a + b * t) ^ 2)) * hi
+
+theorem rubi1113r19Nondeg_real : OSR.IntegrationNum1.rubi1113r19Nondeg.HoldsF .real :=
+  rubi1113r19Nondeg_holds Interp.real PowerExt.real PowerCalc.real
+
+theorem rubi1113r19Nondeg_complex : OSR.IntegrationNum1.rubi1113r19Nondeg.HoldsF .complex :=
+  rubi1113r19Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
+
 end OSR.FractionalPower

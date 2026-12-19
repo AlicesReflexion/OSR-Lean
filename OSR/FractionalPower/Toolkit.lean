@@ -28,6 +28,7 @@ structure PowerCalc (I : Interp 𝕜) (P : PowerExt I) : Prop where
   pow_add_int : ∀ u p (k : ℤ), u ≠ 0 → P.pow u (p + k) = P.pow u p * u ^ k
   pow_int : ∀ u (k : ℤ), P.pow u k = u ^ k
   deriv : ∀ u p, P.powDefined u p → HasDerivAt (fun w => P.pow w p) (p * P.pow u (p - 1)) u
+  defined_nhds : ∀ u p, P.powDefined u p → ∀ᶠ w in 𝓝 u, P.powDefined w p
 
 namespace PowerCalc
 
@@ -198,6 +199,17 @@ theorem defined_add_neg_two (K : PowerCalc I P) {u p : 𝕜} (h : P.powDefined u
 theorem defined_add_two (K : PowerCalc I P) {u p : 𝕜} (h : P.powDefined u p) :
     P.powDefined u (p + 2) := K.defined_of_eq 2 h (by push_cast; ring)
 
+/-- Definedness of a power of an affine function is open in its argument. -/
+theorem defined_affine_nhds (K : PowerCalc I P) {a b u p : 𝕜} (h : P.powDefined (a + b * u) p) :
+    ∀ᶠ w in 𝓝 u, P.powDefined (a + b * w) p :=
+  ((continuous_const.add (continuous_const.mul continuous_id)).tendsto u).eventually
+    (K.defined_nhds _ _ h)
+
+/-- Definedness of an integer power of a nonzero base holds near that base. -/
+theorem int_defined_nhds (K : PowerCalc I P) {u : 𝕜} (hu : u ≠ 0) (k : ℤ) :
+    ∀ᶠ w in 𝓝 u, P.powDefined w k :=
+  Filter.mem_of_superset (isOpen_ne.mem_nhds hu) fun w hw => K.int_defined w k hw
+
 end PowerCalc
 
 /-- The real extension satisfies `PowerCalc`. -/
@@ -209,6 +221,8 @@ theorem PowerCalc.real : PowerCalc Interp.real PowerExt.real where
   pow_add_int u p k hu := Real.rpow_add_intCast hu p k
   pow_int u k := Real.rpow_intCast u k
   deriv u p h := Real.hasDerivAt_rpow_const (Or.inl (h.elim (fun h => h.ne') (fun h => h.1)))
+  defined_nhds u p h := h.elim (fun h => Filter.Eventually.mono (lt_mem_nhds h) fun _ hw => Or.inl hw)
+    fun ⟨hu, hk⟩ => Filter.mem_of_superset (isOpen_ne.mem_nhds hu) fun _ hw => Or.inr ⟨hw, hk⟩
 
 /-- The complex extension satisfies `PowerCalc`. -/
 theorem PowerCalc.complex : PowerCalc Interp.complex PowerExt.complex where
@@ -228,5 +242,7 @@ theorem PowerCalc.complex : PowerCalc Interp.complex PowerExt.complex where
         funext w; exact Complex.cpow_intCast w k
       rw [e, show (k : ℂ) - 1 = ((k - 1 : ℤ) : ℂ) by push_cast; ring, Complex.cpow_intCast]
       exact hasDerivAt_zpow k u (Or.inl hu)
+  defined_nhds u p h := h.elim (fun h => Filter.mem_of_superset (Complex.isOpen_slitPlane.mem_nhds h) fun _ hw => Or.inl hw)
+    fun ⟨hu, hk⟩ => Filter.mem_of_superset (isOpen_ne.mem_nhds hu) fun _ hw => Or.inr ⟨hw, hk⟩
 
 end OSR.FractionalPower

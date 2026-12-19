@@ -231,4 +231,34 @@ theorem rubi1135r31Nondeg_real : OSR.IntegrationNum1.rubi1135r31Nondeg.HoldsF .r
 theorem rubi1135r31Nondeg_complex : OSR.IntegrationNum1.rubi1135r31Nondeg.HoldsF .complex :=
   rubi1135r31Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
 
+/-- `integration.rubi_1_1_3_3_r15_nondegenerate` in the extension, for any domain satisfying `PowerCalc`. -/
+theorem rubi1133r15Nondeg_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" OSR.IntegrationNum1.rubi1133r15Nondeg.conditions OSR.IntegrationNum1.rubi1133r15Nondeg.body
+      OSR.IntegrationNum1.rubi1133r15Nondeg.result OSR.IntegrationNum1.rubi1133r15Nondeg.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationNum1.rubi1133r15Nondeg, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
+  obtain ⟨-, -, hb, hN⟩ := hcs
+  obtain ⟨⟨hX, hA⟩, -⟩ := hF
+  refine ⟨⟨hX, hA⟩, fun Φ h1 => ⟨⟨⟨hX, hA.mono fun v hv => K.defined_add_one hv⟩, Or.inl ⟨hb, hN⟩⟩, ?_⟩⟩
+  have hX0 := hX.self_of_nhds; have hA0 := hA.self_of_nhds
+  have hTn := K.ne_zero _ _ hX0; have hAn := K.ne_zero _ _ hA0
+  have hi := K.mul_pow_neg_one (mul_ne_zero hb hN)
+  have hB := K.hasDerivAt_binomial1 hX0 (K.defined_add_one hA0)
+  convert ((((hasDerivAt_id' t).const_mul d).mul hB).mul_const (P.pow (b * (n * (p + 1) + 1)) (-1))).add
+    (h1.const_mul ((b * c * (n * (p + 1) + 1) + -(a * d)) * P.pow (b * (n * (p + 1) + 1)) (-1))) using 1
+  generalize P.pow (b * (n * (p + 1) + 1)) (-1) = D at hi ⊢
+  simp only [add_sub_cancel_right]
+  rw [K.pow_add_one p hAn]
+  generalize P.pow (a + b * P.pow t n) p = X
+  rw [K.pow_eq_sub_one_mul n hTn]
+  generalize P.pow t (n - 1) = Y
+  linear_combination (-(X * (c + d * (Y * t)))) * hi
+
+theorem rubi1133r15Nondeg_real : OSR.IntegrationNum1.rubi1133r15Nondeg.HoldsF .real :=
+  rubi1133r15Nondeg_holds Interp.real PowerExt.real PowerCalc.real
+
+theorem rubi1133r15Nondeg_complex : OSR.IntegrationNum1.rubi1133r15Nondeg.HoldsF .complex :=
+  rubi1133r15Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
+
 end OSR.FractionalPower

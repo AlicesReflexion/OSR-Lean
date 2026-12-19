@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.Direct
 public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
+public import OSR.FractionalPower.Quadratic
 
 @[expose] public section
 
@@ -88,6 +89,22 @@ def catalog : List Entry := [
   { rule := IntegrationNum1.rubi1135r30Nondeg, ruleDecl := ``IntegrationNum1.rubi1135r30Nondeg,
     proofs := [(.real, ``rubi1135r30Nondeg_real), (.complex, ``rubi1135r30Nondeg_complex)] },
   { rule := IntegrationNum1.rubi1135r31Nondeg, ruleDecl := ``IntegrationNum1.rubi1135r31Nondeg,
-    proofs := [(.real, ``rubi1135r31Nondeg_real), (.complex, ``rubi1135r31Nondeg_complex)] }]
+    proofs := [(.real, ``rubi1135r31Nondeg_real), (.complex, ``rubi1135r31Nondeg_complex)] },
+  { rule := IntegrationNum1.rubi1113r19Nondeg, ruleDecl := ``IntegrationNum1.rubi1113r19Nondeg,
+    proofs := [(.real, ``rubi1113r19Nondeg_real), (.complex, ``rubi1113r19Nondeg_complex)] },
+  { rule := IntegrationNum1.rubi1133r15Nondeg, ruleDecl := ``IntegrationNum1.rubi1133r15Nondeg,
+    proofs := [(.real, ``rubi1133r15Nondeg_real), (.complex, ``rubi1133r15Nondeg_complex)] },
+  { rule := IntegrationRec93.linTrinomPowNondeg, ruleDecl := ``IntegrationRec93.linTrinomPowNondeg,
+    proofs := [(.real, ``linTrinomPowNondeg_real), (.complex, ``linTrinomPowNondeg_complex)] },
+  { rule := Lp45Algebra.r1128c43Nondeg, ruleDecl := ``Lp45Algebra.r1128c43Nondeg,
+    proofs := [(.real, ``r1128c43Nondeg_real), (.complex, ``r1128c43Nondeg_complex)] },
+  { rule := Lp45Algebra.r1128c112Nondeg, ruleDecl := ``Lp45Algebra.r1128c112Nondeg,
+    proofs := [(.real, ``r1128c112Nondeg_real), (.complex, ``r1128c112Nondeg_complex)] },
+  { rule := Lp42Algebra.r1124c20, ruleDecl := ``Lp42Algebra.r1124c20,
+    proofs := [(.real, ``r1124c20_real), (.complex, ``r1124c20_complex)] },
+  { rule := Lp42Algebra.r1122c4, ruleDecl := ``Lp42Algebra.r1122c4,
+    proofs := [(.real, ``r1122c4_real), (.complex, ``r1122c4_complex)] },
+  { rule := Lp42Algebra.r1222c16, ruleDecl := ``Lp42Algebra.r1222c16,
+    proofs := [(.real, ``r1222c16_real), (.complex, ``r1222c16_complex)] }]
 
 end OSR.FractionalPower
