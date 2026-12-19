@@ -27,11 +27,26 @@ Rubi 4.17.3.0 renumbered parts of chapters 1, 7, and 9. The list keeps the
 sections of both releases, so a few section numbers appear twice with
 different titles.
 
+## Release rule list
+
+`rubi-release-rules.tsv` has the same columns for the 7,375 rules of the
+pinned Rubi 4.17.3.0 release (source commit `f7fa0fd`), the "later Rubi
+maintenance release" of the status page. Some of them are stated in Lean as
+release entries (legacy ids `rubi@f7fa0fd…:<section>.m:<n>`). The status
+inventory compares each such entry with the rules of the same section in
+`rubi-rules.tsv`, after normalizing the terms: `Star` is read as `Multiply`,
+nested `Add` and `Multiply` are flattened and their arguments sorted, the
+conditions are compared as a set, and pattern variables are renamed in order
+of first appearance. An entry equal to a rule in all three of pattern,
+conditions, and result is merged into that rule's row; any other entry keeps
+its own row.
+
 ## Provenance
 
-Rubi (<https://github.com/RuleBasedIntegration/Rubi>) is MIT-licensed. The
-conversion is the `rules/` directory of OpenSymbolicRules Integration at
-commit `cdbe5b7`, MIT-licensed; its license is in
-[LICENSE-rubi-conversion](LICENSE-rubi-conversion). The file was written
-from it by `scripts/vendor_rubi_rules.py`. Do not edit it by hand; regenerate
-it with that script.
+Rubi (<https://github.com/RuleBasedIntegration/Rubi>) is MIT-licensed; its
+license is in [LICENSE-rubi](LICENSE-rubi). The conversions are the `rules/`
+and `editions/rubi-4.17.3.0/rules/` directories of OpenSymbolicRules
+Integration at commit `cdbe5b7`, MIT-licensed; their license is in
+[LICENSE-rubi-conversion](LICENSE-rubi-conversion). Both files were written
+from them by `scripts/vendor_rubi_rules.py`. Do not edit them by hand;
+regenerate them with that script.

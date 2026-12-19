@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Vendor the Rubi rule list into data/rubi-rules.tsv.
+"""Vendor a Rubi rule list into data/.
 
-Reads the rules directory of the OSR draft conversion of Rubi
-(`rules/**/*.json` of OpenSymbolicRules/Integration, MIT) and writes one
+Reads a rules directory of the OSR draft conversion of Rubi (MIT): `rules/`
+of OpenSymbolicRules/Integration for `data/rubi-rules.tsv`, or
+`editions/rubi-4.17.3.0/rules/` for `data/rubi-release-rules.tsv`. Writes one
 tab-separated line per converted rule: section path, rule number, Rubi
 version, and the pattern, conditions, and result in Mathematica FullForm.
 Run it only to refresh the vendored copy; the status inventory reads the
 TSV, not the conversion. Standard library only; deterministic.
 
     python3 scripts/vendor_rubi_rules.py RULES_DIR [--out data/rubi-rules.tsv]
+    python3 scripts/vendor_rubi_rules.py EDITION_RULES_DIR --out data/rubi-release-rules.tsv
 """
 
 from __future__ import annotations

@@ -15,6 +15,7 @@
 !*.html
 !*.tsv
 !data/LICENSE-rubi-conversion
+!data/LICENSE-rubi
 !justfile
 !lean-toolchain
 
