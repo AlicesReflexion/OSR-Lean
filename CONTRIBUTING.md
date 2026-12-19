@@ -31,17 +31,20 @@ Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
 (`OSR/Semantics.lean`). If a rule needs a new symbol, say so on the tracking
 issue before you start; registry changes are reviewed separately.
 
-Some rules are already stated from the later Rubi maintenance release, under
-ids starting with `integration.release4173_`. When such a release entry
-states the same rule as a rule of the list, it counts for that rule, and the
-status page marks the rule "release #n". So a rule shown as not started has
-no statement yet, under either source.
+Some rules are already stated from the Rubi 4.17.3.0 release, under ids
+starting with `integration.release4173_`. When such a release entry states a
+rule of the list, it counts for that rule. So a rule shown as not started has
+no statement yet, under any of its locators.
 
 ## The unit of work: one section
 
 You claim one Rubi section at a time, such as
-`7.1.1 (a+b arcsinh(c x))^n`. The section's rules are the lines of
-[`data/rubi-rules.tsv`](data/rubi-rules.tsv) with that section path.
+`7.1.1 (a+b arcsinh(c x))^n`. The section's rules are its rows on the status
+page. Sections follow the Rubi 4.17.3.0 release, and each rule is in exactly
+one section, even when [`data/rubi-rules.tsv`](data/rubi-rules.tsv) lists it
+in two sections or under two numbers; the page shows a rule's other locators
+after "also", as in "also 4.16.1 §9.1 #3". A section marked Rubi 4.16.1
+numbering holds rules that the release lacks.
 
 1. Comment on the chapter's tracking issue with the section's number and title.
    A maintainer ticks the section and adds your handle.
@@ -120,14 +123,21 @@ To wire the module in:
 3. add `lake env leanchecker OSR.Rubi.Section7_1_1` to the `check` recipe in
    `justfile`.
 
-If a section number appears twice in `data/rubi-rules.tsv` (Rubi 4.17.3.0
-renumbered parts of chapters 1, 7, and 9), ask on the tracking issue for the
-module name and the id suffix (existing ids use a short word, as in
-`rubi_7_3_4_misc_r15`).
+For a section marked Rubi 4.16.1 numbering, whose number is also a section
+of the release, ask on the tracking issue for the module name and the id
+suffix (existing ids use a short word, as in `rubi_7_3_4_misc_r15`).
 
 ### Rules
 
-For rule `#n` of section `7.1.1`:
+A rule's names come from its locator in `data/rubi-rules.tsv`: the section
+path and number of the row's locator marked 4.16.1 or list (the row's own
+number when it carries that mark, else the first such locator after "also").
+Every row of a section has one. A release number is not a rule-list number:
+the list may number a different rule `n` in the same section. The locator can
+also be in another section than the one you claimed; the declarations still
+go in your section's module.
+
+For the rule at rule-list locator `#n` of section `7.1.1`:
 
 | Item | Convention | Example |
 |---|---|---|
@@ -137,9 +147,10 @@ For rule `#n` of section `7.1.1`:
 | `description` | `RUBI` + section + `#n` | `RUBI 7.1.1 #1` |
 | `provenance` | `migrated legacyId rubiLocator` (`OSR/IntegrationNum1/Provenance.lean`); the locator is the section path + `.m#` + `n` | `migrated "rubi:7 …:1" "7 …/7.1.1 (a+b arcsinh(c x))^n.m#1"` |
 
-The status inventory finds a rule by its `legacyId`, so copy the section path
-from the TSV exactly. `migrated` records Rubi 4.16.1; for a rule whose
-`rubi_version` in the TSV is 4.17.3.0, ask on the tracking issue. To check whether a rule is already stated:
+The status inventory finds a rule by its `legacyId` and recognizes any of the
+row's locators, so copy the section path from the TSV exactly. `migrated`
+records Rubi 4.16.1; for a locator marked list (`rubi_version` 4.17.3.0 in
+the TSV), ask on the tracking issue. To check whether a rule is already stated:
 `grep -rn 'legacyId := some "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.1 (a+b arcsinh(c x))^n:1"' OSR`.
 
 Transcribe the rule as Rubi states it, following
