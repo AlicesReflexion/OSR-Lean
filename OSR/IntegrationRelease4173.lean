@@ -1,6 +1,7 @@
 module
 
 public import OSR.Calculus
+public import OSR.Rubi.Section1_2_1_3
 public import OSR.Handoff.Lp39NewAlgebra
 public import OSR.Handoff.SourceLogProjection
 public import OSR.Handoff.Lp39AlgebraFalse
@@ -2054,9 +2055,10 @@ def entries3 : List CEntry := [
       "independence: m is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent.",
       "complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and the result is undefined there (Lean theorem OSR.Lp62Cx3.r37_counterexample_complex)."] },
   { rule := OSR.Lp43Algebra.r1213c60, ruleDecl := ``OSR.Lp43Algebra.r1213c60,
-    proofs := [(.real, ``OSR.Lp43AlgebraRoots.r1213c60_real)],
-    unproved := [.complex],
+    proofs := [(.real, ``OSR.Lp43AlgebraRoots.r1213c60_real),
+      (.complex, ``OSR.Rubi.Section1_2_1_3.r1213c60_complex)],
     findings := [
+      "complex: The principal square root is differentiated on the slit plane; the substituted quadratic stays on that plane near the residual evaluation point.",
       "domain: the derivative calculation takes place strictly inside the square-root domain. Local nonvanishing/positivity of the residual is proved at the actual substituted argument.",
       "coverage: The square root is the ordinary real nonnegative root. Definedness and the reciprocal in the input give strict positivity at the differentiated point. Over ℂ the square root is the principal one, defined off its branch cut (provisional mapping).",
       "independence: The source explicitly requires a, b, c, f, g free of x.",
@@ -2076,9 +2078,10 @@ def entries3 : List CEntry := [
       "independence: n, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.",
       "complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and the result is undefined there (Lean theorem OSR.Lp62Cx3.r38_counterexample_complex)."] },
   { rule := OSR.Lp50Algebra.r1213c66, ruleDecl := ``OSR.Lp50Algebra.r1213c66,
-    proofs := [(.real, ``OSR.Lp50AlgebraProofs.r1213c66_real)],
-    unproved := [.complex],
+    proofs := [(.real, ``OSR.Lp50AlgebraProofs.r1213c66_real),
+      (.complex, ``OSR.Rubi.Section1_2_1_3.r1213c66_complex)],
     findings := [
+      "complex: In v1 the exponents are integers; the factorization and nonzero denominator argument also hold over ℂ.",
       "scope: The factorization relation together with c<0 and d>0 forces e≠0, so no additional guard is required for c/e. Lean evaluates the source powers with integer exponents.",
       "independence: The source explicitly requires a, b, c, d, e, f, g, m, n, p free of x."] },
   { rule := OSR.Lp53RefR3.r39, ruleDecl := ``OSR.Lp53RefR3.r39,

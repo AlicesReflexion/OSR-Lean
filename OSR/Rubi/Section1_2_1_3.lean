@@ -1,6 +1,10 @@
 module
 
 public import OSR.FractionalPower.Toolkit
+public import OSR.Rubi.Stated.Section1_2_1_3
+public import OSR.Handoff.Lp43Algebra
+public import OSR.Handoff.Lp49AlgebraKernels
+public import OSR.SymDeriv
 public import OSR.Handoff.Lp40Algebra
 public import OSR.Handoff.Lp44Algebra
 public import OSR.Handoff.ConstantFactor
@@ -565,5 +569,333 @@ theorem r1213c66_holdsF_real : r1213c66.HoldsF .real := by
   have heq := (step t hL.self_of_nhds hQ.self_of_nhds).2.2
   convert h using 1
   linear_combination -PowerExt.real.pow (f + g * t) n * heq
+
+-- The expansion helper is read as the value of its input; it changes no integrand here.
+omit [CharZero 𝕜] in
+private theorem rubi1213r91_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r91.conditions rubi1213r91.body
+      rubi1213r91.result rubi1213r91.integrals := by
+  intro env _ t hF
+  simp [rubi1213r91, DefinedF, evalF, recEnv] at hF ⊢
+  exact hF
+
+theorem rubi1213r91_holdsF_real : rubi1213r91.HoldsF .real :=
+  rubi1213r91_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r91_holdsF_complex : rubi1213r91.HoldsF .complex :=
+  rubi1213r91_holdsF Interp.complex PowerExt.complex
+
+-- The expansion helper is read as the value of its input; it changes no integrand here.
+omit [CharZero 𝕜] in
+private theorem rubi1213r96_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r96.conditions rubi1213r96.body
+      rubi1213r96.result rubi1213r96.integrals := by
+  intro env _ t hF
+  simp [rubi1213r96, DefinedF, evalF, recEnv] at hF ⊢
+  exact hF
+
+theorem rubi1213r96_holdsF_real : rubi1213r96.HoldsF .real :=
+  rubi1213r96_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r96_holdsF_complex : rubi1213r96.HoldsF .complex :=
+  rubi1213r96_holdsF Interp.complex PowerExt.complex
+
+-- The expansion helper is read as the value of its input; it changes no integrand here.
+omit [CharZero 𝕜] in
+private theorem rubi1213r101_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r101.conditions rubi1213r101.body
+      rubi1213r101.result rubi1213r101.integrals := by
+  intro env _ t hF
+  simp [rubi1213r101, DefinedF, evalF, recEnv] at hF ⊢
+  exact hF
+
+theorem rubi1213r101_holdsF_real : rubi1213r101.HoldsF .real :=
+  rubi1213r101_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r101_holdsF_complex : rubi1213r101.HoldsF .complex :=
+  rubi1213r101_holdsF Interp.complex PowerExt.complex
+
+-- The expansion helper is read as the value of its input; it changes no integrand here.
+omit [CharZero 𝕜] in
+private theorem rubi1213r121_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r121.conditions rubi1213r121.body
+      rubi1213r121.result rubi1213r121.integrals := by
+  intro env _ t hF
+  simp [rubi1213r121, DefinedF, evalF, recEnv, mul_comm, and_comm] at hF ⊢
+  exact hF
+
+theorem rubi1213r121_holdsF_real : rubi1213r121.HoldsF .real :=
+  rubi1213r121_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r121_holdsF_complex : rubi1213r121.HoldsF .complex :=
+  rubi1213r121_holdsF Interp.complex PowerExt.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r91_holds (I : Interp 𝕜) :
+    AntiderivRecHolds I "x" rubi1213r91.conditions rubi1213r91.body
+      rubi1213r91.result rubi1213r91.integrals := by
+  intro env _ t hF
+  simp [rubi1213r91, Defined, eval, recEnv] at hF ⊢
+  exact hF
+
+theorem rubi1213r91_real : rubi1213r91.Holds .real :=
+  rubi1213r91_holds Interp.real
+
+theorem rubi1213r91_complex : rubi1213r91.Holds .complex :=
+  rubi1213r91_holds Interp.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r96_holds (I : Interp 𝕜) :
+    AntiderivRecHolds I "x" rubi1213r96.conditions rubi1213r96.body
+      rubi1213r96.result rubi1213r96.integrals := by
+  intro env _ t hF
+  simp [rubi1213r96, Defined, eval, recEnv] at hF ⊢
+  exact hF
+
+theorem rubi1213r96_real : rubi1213r96.Holds .real :=
+  rubi1213r96_holds Interp.real
+
+theorem rubi1213r96_complex : rubi1213r96.Holds .complex :=
+  rubi1213r96_holds Interp.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r121_holds (I : Interp 𝕜) :
+    AntiderivRecHolds I "x" rubi1213r121.conditions rubi1213r121.body
+      rubi1213r121.result rubi1213r121.integrals := by
+  intro env _ t hF
+  simp [rubi1213r121, Defined, eval, recEnv, mul_comm, and_comm] at hF ⊢
+  exact hF
+
+theorem rubi1213r121_real : rubi1213r121.Holds .real :=
+  rubi1213r121_holds Interp.real
+
+theorem rubi1213r121_complex : rubi1213r121.Holds .complex :=
+  rubi1213r121_holds Interp.complex
+
+/-- Set the two affine factors and the quadratic to one, with zero slopes. -/
+private def constantTrinomial (m p : 𝕜) (s : String) : 𝕜 :=
+  if s = "m" then m else if s = "p" then p else if s = "a" ∨ s = "d" ∨ s = "f" then 1 else 0
+
+omit [CharZero 𝕜] in
+private theorem undefinedConstantRec (I : Interp 𝕜) (F G : Expr) (H : Expr)
+    (cs : List Cond) (env : String → 𝕜) (hc : ∀ c ∈ cs, c.Holds I env)
+    (src : ∀ z, Defined I (Function.update env "x" z) F)
+    (bad : ∀ Φ, ¬ Defined I (recEnv env ["I1"] Φ "x" 0) G) :
+    ¬ AntiderivRecHolds I "x" cs F G [("I1", H)] := by
+  let k := eval I (Function.update env "x" 0) H
+  apply not_antiderivRecHolds_result (ints := [("I1", H)]) env 0 hc
+    (Eventually.of_forall src) (fun _ z => k * z) _ (bad _)
+  intro i hi
+  simp only [List.mem_singleton] at hi
+  subst i
+  simpa [k] using (hasDerivAt_id' (0:𝕜)).const_mul k
+
+private theorem rubi1213r116_singular (I : Interp 𝕜)
+    (hc : ∀ c ∈ rubi1213r116.conditions, c.Holds I (constantTrinomial (1:𝕜) (-2:𝕜))) :
+    ¬ AntiderivRecHolds I "x" rubi1213r116.conditions rubi1213r116.body
+      rubi1213r116.result rubi1213r116.integrals := by
+  have i2 : I.toInt? (2:𝕜) = some 2 := (I.toInt?_eq _ _).2 (by norm_num)
+  have im : I.toInt? (1:𝕜) = some (1) := (I.toInt?_eq _ _).2 (by simp)
+  have ip : I.toInt? (-2:𝕜) = some (-2) := (I.toInt?_eq _ _).2 (by simp)
+  have ineg : I.toInt? (-1:𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
+  apply undefinedConstantRec I _ _ _ _ (constantTrinomial (1:𝕜) (-2:𝕜)) hc
+  · intro z
+    norm_num [rubi1213r116, Defined, eval, constantTrinomial, i2, im, ip]
+  · intro Φ
+    norm_num [rubi1213r116, Defined, eval, recEnv, constantTrinomial, ineg]
+
+theorem rubi1213r116_counterexample_real : ¬ rubi1213r116.Holds .real := by
+  apply rubi1213r116_singular Interp.real
+  intro c hc
+  simp [rubi1213r116] at hc
+  rcases hc with rfl | rfl
+  all_goals norm_num [Cond.Holds, Defined, eval, constantTrinomial, Interp.real]
+
+theorem rubi1213r116_counterexample_complex : ¬ rubi1213r116.Holds .complex := by
+  apply rubi1213r116_singular Interp.complex
+  intro c hc
+  simp [rubi1213r116] at hc
+  rcases hc with rfl | rfl
+  all_goals norm_num [Cond.Holds, Defined, eval, constantTrinomial, Interp.complex]
+
+private theorem rubi1213r117_singular (I : Interp 𝕜)
+    (hc : ∀ c ∈ rubi1213r117.conditions, c.Holds I (constantTrinomial (1:𝕜) (-2:𝕜))) :
+    ¬ AntiderivRecHolds I "x" rubi1213r117.conditions rubi1213r117.body
+      rubi1213r117.result rubi1213r117.integrals := by
+  have i2 : I.toInt? (2:𝕜) = some 2 := (I.toInt?_eq _ _).2 (by norm_num)
+  have im : I.toInt? (1:𝕜) = some (1) := (I.toInt?_eq _ _).2 (by simp)
+  have ip : I.toInt? (-2:𝕜) = some (-2) := (I.toInt?_eq _ _).2 (by simp)
+  have ineg : I.toInt? (-1:𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
+  apply undefinedConstantRec I _ _ _ _ (constantTrinomial (1:𝕜) (-2:𝕜)) hc
+  · intro z
+    norm_num [rubi1213r117, Defined, eval, constantTrinomial, i2, im, ip]
+  · intro Φ
+    norm_num [rubi1213r117, Defined, eval, recEnv, constantTrinomial, ineg]
+
+theorem rubi1213r117_counterexample_real : ¬ rubi1213r117.Holds .real := by
+  apply rubi1213r117_singular Interp.real
+  intro c hc
+  simp [rubi1213r117] at hc
+  subst c
+  norm_num [Cond.Holds, Defined, eval, constantTrinomial, Interp.real]
+
+theorem rubi1213r117_counterexample_complex : ¬ rubi1213r117.Holds .complex := by
+  apply rubi1213r117_singular Interp.complex
+  intro c hc
+  simp [rubi1213r117] at hc
+  subst c
+  norm_num [Cond.Holds, Defined, eval, constantTrinomial, Interp.complex]
+
+private theorem rubi1213r127_singular (I : Interp 𝕜)
+    (hc : ∀ c ∈ rubi1213r127.conditions, c.Holds I (constantTrinomial (-2:𝕜) (-1:𝕜))) :
+    ¬ AntiderivRecHolds I "x" rubi1213r127.conditions rubi1213r127.body
+      rubi1213r127.result rubi1213r127.integrals := by
+  have i2 : I.toInt? (2:𝕜) = some 2 := (I.toInt?_eq _ _).2 (by norm_num)
+  have im : I.toInt? (-2:𝕜) = some (-2) := (I.toInt?_eq _ _).2 (by simp)
+  have ip : I.toInt? (-1:𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
+  have ineg : I.toInt? (-1:𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
+  apply undefinedConstantRec I _ _ _ _ (constantTrinomial (-2:𝕜) (-1:𝕜)) hc
+  · intro z
+    norm_num [rubi1213r127, Defined, eval, constantTrinomial, i2, im, ip]
+  · intro Φ
+    norm_num [rubi1213r127, Defined, eval, recEnv, constantTrinomial, ineg]
+
+theorem rubi1213r127_counterexample_real : ¬ rubi1213r127.Holds .real := by
+  apply rubi1213r127_singular Interp.real
+  intro c hc
+  simp [rubi1213r127] at hc
+  rcases hc with rfl | rfl | rfl
+  all_goals norm_num [Cond.Holds, Defined, eval, constantTrinomial, Interp.real]
+
+theorem rubi1213r127_counterexample_complex : ¬ rubi1213r127.Holds .complex := by
+  apply rubi1213r127_singular Interp.complex
+  intro c hc
+  simp [rubi1213r127] at hc
+  rcases hc with rfl | rfl | rfl
+  all_goals norm_num [Cond.Holds, Defined, eval, constantTrinomial, Interp.complex]
+
+theorem rubi1213r93_counterexample_real : ¬ rubi1213r93.Holds .real := by
+  apply not_antiderivSubstHolds_integrand (constantTrinomial 0 0) 0
+  · simp [rubi1213r93]
+  · have i2 : intValue? (2:ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+    have im : intValue? (-1:ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+    exact Eventually.of_forall fun _ => by
+      norm_num [rubi1213r93, Defined, eval, Interp.real, constantTrinomial, i2, im]
+  · have i2 : intValue? (2:ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+    have i4 : intValue? (4:ℝ) = some 4 := (intValue?_eq _ _).2 (by norm_num)
+    have im : intValue? (-1:ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+    simp [rubi1213r93, Defined, eval, Interp.real, constantTrinomial, im, i2, i4]
+
+theorem rubi1213r93_counterexample_complex : ¬ rubi1213r93.Holds .complex := by
+  apply not_antiderivSubstHolds_integrand (constantTrinomial 0 0) 0
+  · simp [rubi1213r93]
+  · have i2 : intValue? (2:ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+    have im : intValue? (-1:ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+    exact Eventually.of_forall fun _ => by
+      norm_num [rubi1213r93, Defined, eval, Interp.complex, constantTrinomial, i2, im, FnC.sqrt,
+        Complex.mem_slitPlane_iff]
+  · have i2 : intValue? (2:ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+    have i4 : intValue? (4:ℂ) = some 4 := (intValue?_eq _ _).2 (by norm_num)
+    have im : intValue? (-1:ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+    simp [rubi1213r93, Defined, eval, Interp.complex, constantTrinomial, im, i2, i4]
+
+open OSR.Lp43Algebra (r1213c60)
+
+/-- The square-root substitution is valid on the complex slit plane. -/
+theorem r1213c60_complex : r1213c60.Holds .complex := by
+  intro env _ t source
+  have i2 : intValue? (2:ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+  have i4 : intValue? (4:ℂ) = some 4 := (intValue?_eq _ _).2 (by norm_num)
+  have im : intValue? (-1:ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+  have root_slit {u : ℂ} (hn : FnC.sqrt u ≠ 0)
+      (hu : u ∈ Complex.slitPlane ∨ u = 0) : u ∈ Complex.slitPlane := by
+    apply hu.resolve_right
+    intro h
+    exact hn (by simp [h, FnC.sqrt])
+  have H := source.self_of_nhds
+  simp [r1213c60, Defined, eval, Interp.complex, i2, im] at H
+  obtain ⟨⟨ht, hq⟩, hn, hqn⟩ := H
+  have ht' := root_slit hn ht
+  have hq' := root_slit hqn hq
+  have sq : FnC.sqrt t ^ 2 = t := Complex.cpow_ofNat_inv_pow _ 2
+  have fourth : FnC.sqrt t ^ 4 = t ^ 2 := by rw [show (4:ℕ) = 2*2 by decide, pow_mul, sq]
+  have cv : ContinuousAt (fun u : ℂ => env "a" + env "b" * u ^ 2 + env "c" * u ^ 4) (FnC.sqrt t) := by
+    fun_prop
+  have nearH := cv.tendsto.eventually (Complex.isOpen_slitPlane.mem_nhds
+    (show env "a" + env "b" * FnC.sqrt t ^ 2 + env "c" * FnC.sqrt t ^ 4 ∈ Complex.slitPlane by
+      rwa [sq, fourth]))
+  constructor
+  · intro i mem
+    simp only [r1213c60, List.mem_singleton] at mem
+    subst i
+    constructor
+    · filter_upwards [source] with z hz
+      intro g eq
+      simp [r1213c60] at eq
+      subst g
+      simp [r1213c60, Defined, eval, Interp.complex, i2, im] at hz ⊢
+      exact hz.1.1
+    · change ∀ᶠ u in 𝓝 (FnC.sqrt t), _
+      filter_upwards [nearH] with u hu
+      simp [r1213c60, Defined, eval, Interp.complex, i2]
+      exact ⟨Or.inl hu, OSR.SymDeriv.FnC.sqrt_ne_zero hu⟩
+  · intro Φ deriv
+    have slope := deriv (r1213c60.integrals[0]) (by exact List.getElem_mem ..)
+    simp [r1213c60, substAt, eval, Interp.complex, i2, i4, im, sq, fourth] at slope
+    have rt := (OSR.SymDeriv.FnC.hasStrictDerivAt_sqrt_comp (hasStrictDerivAt_id t) ht').hasDerivAt
+    have hh := (slope.comp t rt).const_mul (2:ℂ)
+    refine ⟨?_, ?_⟩
+    · simp [r1213c60, Defined]
+    · convert hh using 1
+      · funext z
+        simp [r1213c60, substEnv, substAt, eval, Interp.complex]
+      · simp [r1213c60, eval, Interp.complex, i2, im]
+        field_simp [hn, hqn]
+
+open OSR.Lp50Algebra (r1213c66)
+open OSR.Lp47AlgebraWeighted (WeightedStep weightedEnv single)
+open OSR.Lp49AlgebraKernels (split_quadratic sumlaw)
+
+private theorem r1213c66_complex_step :
+    WeightedStep Interp.complex r1213c66.conditions r1213c66.body r1213c66.integrals[0].2 (.int 1) := by
+  intro env gs z w source
+  have im : intValue? (-1:ℂ)=some (-1:ℤ) := (intValue?_eq _ _).2 (by simp)
+  have i2 : intValue? (2:ℂ)=some (2:ℤ) := (intValue?_eq _ _).2 (by norm_num)
+  have rel := gs r1213c66.conditions[0] (by exact List.getElem_mem ..)
+  simp [r1213c66, Defined, eval, i2, Interp.complex, Cond.Holds] at rel
+  have hd := gs r1213c66.conditions[2] (by exact List.getElem_mem ..)
+  simp [r1213c66, Defined, eval, Interp.complex, Cond.Holds] at hd
+  have hc := gs r1213c66.conditions[3] (by exact List.getElem_mem ..)
+  simp [r1213c66, Defined, eval, Interp.complex, Cond.Holds] at hc
+  rcases hm : intValue? (env "m") with _|jm
+  · simp [r1213c66, weightedEnv, Defined, eval, i2, Interp.complex, hm] at source
+  rcases hn : intValue? (env "n") with _|jn
+  · simp [r1213c66, weightedEnv, Defined, eval, i2, Interp.complex, hm,hn] at source
+  rcases hp : intValue? (env "p") with _|jp
+  · simp [r1213c66, weightedEnv, Defined, eval, i2, Interp.complex, hm,hn,hp] at source
+  have vm := (intValue?_eq _ _).1 hm
+  have vj := (intValue?_eq _ _).1 hp
+  have hsum : intValue? (env "m"+env "p")=some (jm+jp) := (intValue?_eq _ _).2 (by rw [vm,vj];push_cast;ring)
+  simp [r1213c66,weightedEnv,Defined,eval,im,i2,Interp.complex,hm,hn,hp,hsum] at source ⊢
+  have d0 : env "d" ≠ 0 := by
+    intro h
+    simp [h] at hd
+  have c0 : env "c" ≠ 0 := by
+    intro h
+    simp [h] at hc
+  have e0 : env "e"≠0 := by
+    intro h
+    rw [h] at rel
+    simp [c0,d0] at rel
+  have fac := split_quadratic (env "a") (env "b") (env "c") (env "d") (env "e") z d0 e0 rel
+  have parts (h : jp<0) : env "d"+env "e"*z≠0 ∧ env "a"*(env "d")⁻¹+env "c"*(env "e")⁻¹*z≠0 := by
+    have hh : env "a"+env "b"*z+env "c"*z^2≠0 := by grind
+    rw [fac] at hh
+    exact ⟨left_ne_zero_of_mul hh,right_ne_zero_of_mul hh⟩
+  obtain ⟨dom,val⟩ := sumlaw (env "d"+env "e"*z) jm jp (by grind) (fun h => (parts h).1)
+  rw [fac,mul_zpow,val]
+  grind
+
+theorem r1213c66_complex : r1213c66.Holds .complex := single r1213c66_complex_step
 
 end OSR.Rubi.Section1_2_1_3
