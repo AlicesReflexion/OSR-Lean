@@ -10,7 +10,8 @@ public import OSR.Integration
 
 Rules whose integrand has a power of a quadratic (or of a quartic in `x^2`):
 the linear factor over a trinomial power, the split of a linear factor
-`c + d x`, and the substitution `u = x^2` for an odd integer power of `x`.
+`c + d x`, and the substitution `u = x^2` for an odd integer power of `x`, and the
+shift `u = d + e x` that completes the square of a trinomial.
 -/
 
 namespace OSR.FractionalPower
@@ -211,5 +212,47 @@ theorem r1222c16_real : OSR.Lp42Algebra.r1222c16.HoldsF .real :=
 
 theorem r1222c16_complex : OSR.Lp42Algebra.r1222c16.HoldsF .complex :=
   r1222c16_holds Interp.complex PowerExt.complex PowerCalc.complex
+
+/-- `integration.rubi_1_2_1_2_r67_nondegenerate` in the extension, for any domain satisfying `PowerCalc`. -/
+theorem rubi1212r67Nondeg_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivSubstHoldsF I P "x" OSR.IntegrationNum1.rubi1212r67Nondeg.conditions OSR.IntegrationNum1.rubi1212r67Nondeg.body
+      OSR.IntegrationNum1.rubi1212r67Nondeg.result OSR.IntegrationNum1.rubi1212r67Nondeg.integrals OSR.IntegrationNum1.rubi1212r67Nondeg.substs := by
+  intro env hcs t hF
+  simp [OSR.IntegrationNum1.rubi1212r67Nondeg, CondF, DefinedF, evalF, substEnvF, substAtF] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env "p" = p at *
+  obtain ⟨hdisc, hrel, he⟩ := hcs
+  obtain ⟨hD, hA⟩ := hF
+  have hc : c ≠ 0 := by
+    rintro rfl
+    have hb : b = 0 := (mul_eq_zero.1 (show b * e = 0 by linear_combination -hrel)).resolve_right he
+    apply hdisc
+    rw [K.pow_two, hb]; ring
+  have he2 : P.pow e 2 ≠ 0 := by rw [K.pow_two]; exact pow_ne_zero 2 he
+  have hg : ∀ v, a + -(P.pow b 2 * P.pow (4 * c) (-1)) + c * P.pow (d + e * v) 2 * P.pow (P.pow e 2) (-1) =
+      a + b * v + c * P.pow v 2 := by
+    intro v
+    simp only [K.pow_two, K.pow_neg_one]
+    have h : a + -(b ^ 2 * (4 * c)⁻¹) + c * (d + e * v) ^ 2 * (e ^ 2)⁻¹ - (a + b * v + c * v ^ 2) =
+        (2 * c * d + -(b * e)) * (v * e⁻¹ + (2 * c * d + b * e) * (4 * c)⁻¹ * (e ^ 2)⁻¹) := by
+      field_simp; ring
+    rw [hrel, zero_mul, sub_eq_zero] at h
+    exact h
+  have hcont : Continuous fun u => a + -(P.pow b 2 * P.pow (4 * c) (-1)) + c * P.pow u 2 * P.pow (P.pow e 2) (-1) := by
+    simp only [K.pow_two]; fun_prop
+  refine ⟨⟨K.defined_nhds _ _ hD.self_of_nhds, ⟨Or.inl hc, Or.inl he2⟩,
+    (hcont.tendsto (d + e * t)).eventually (K.defined_nhds _ _ (by rw [hg t]; exact hA.self_of_nhds))⟩,
+    fun Φ h1 => ⟨Or.inl he, ?_⟩⟩
+  have hl : HasDerivAt (fun v => d + e * v) e t := by
+    simpa using ((hasDerivAt_id' t).const_mul e).const_add d
+  convert ((h1.comp t hl).const_mul (P.pow e (-1))) using 1
+  · rfl
+  rw [hg t, K.pow_neg_one]
+  field_simp
+
+theorem rubi1212r67Nondeg_real : OSR.IntegrationNum1.rubi1212r67Nondeg.HoldsF .real :=
+  rubi1212r67Nondeg_holds Interp.real PowerExt.real PowerCalc.real
+
+theorem rubi1212r67Nondeg_complex : OSR.IntegrationNum1.rubi1212r67Nondeg.HoldsF .complex :=
+  rubi1212r67Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
 
 end OSR.FractionalPower

@@ -106,6 +106,8 @@ def catalog : List Entry := [
     proofs := [(.real, ``r1122c4_real), (.complex, ``r1122c4_complex)] },
   { rule := Lp42Algebra.r1222c16, ruleDecl := ``Lp42Algebra.r1222c16,
     proofs := [(.real, ``r1222c16_real), (.complex, ``r1222c16_complex)] },
+  { rule := IntegrationNum1.rubi1212r67Nondeg, ruleDecl := ``IntegrationNum1.rubi1212r67Nondeg,
+    proofs := [(.real, ``rubi1212r67Nondeg_real), (.complex, ``rubi1212r67Nondeg_complex)] },
   { rule := IntegrationNum1.rubi1134r27Nondeg, ruleDecl := ``IntegrationNum1.rubi1134r27Nondeg,
     proofs := [(.real, ``rubi1134r27Nondeg_real), (.complex, ``rubi1134r27Nondeg_complex)] },
   { rule := IntegrationNum1.rubi1134r28Nondeg, ruleDecl := ``IntegrationNum1.rubi1134r28Nondeg,
