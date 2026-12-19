@@ -2,28 +2,31 @@
 """Status inventory of Rubi's integration rules in OSR.
 
 Reads an export directory written by `just export` (`integration.osr.json`
-and `integration.report.json`) and the vendored Rubi rule list
-(`data/rubi-rules.tsv`), and writes `site/data.json` (the status page's
+and `integration.report.json`) and the vendored Rubi rule lists in `data/`,
+and writes `site/data.json` (the status page's
 data), `STATUS.md`, and the status block of `README.md`. With `--issues DIR`
 it also writes one tracking-issue body per chapter.
 
-    python3 scripts/status_inventory.py EXPORT_DIR [--rules TSV] [--commit REV]
-        [--issue-map FILE] [--issues DIR]
+    python3 scripts/status_inventory.py EXPORT_DIR [--rules TSV] [--release-rules TSV]
+        [--commit REV] [--issue-map FILE] [--issues DIR]
 
-Each Rubi rule (a distinct section path and rule number of the rule list)
-gets one status per domain, the best over its v1 records (the rule as
-transcribed and its strengthened, corrected, or generalized variants):
-proved > proved with a provisional mapping > unproved > unsupported >
-refuted. Rules without a record are "not migrated" if the report lists them
-and "not started" otherwise.
+Rules are identified across the rule list (`data/rubi-rules.tsv`) and the
+Rubi 4.17.3.0 release (`data/rubi-release-rules.tsv`) by their pattern,
+conditions, and result after normalization (`Star` read as `Multiply`, `Add`
+and `Multiply` flattened, commutative arguments sorted, conditions compared
+as a set, pattern variables renamed in order of first appearance). Each
+distinct rule of the list is one row, placed at its section and number in
+the release where the release has it, else at its 4.16.1 or list locator; the
+row keeps every other locator. Rules of the release alone that are stated in
+Lean (`rubi@<commit>:` legacy ids) or listed as not migrated are separate
+release entries.
 
-Records of the later Rubi maintenance release (`rubi@<commit>:` legacy ids)
-are release entries. An entry that states the same rule as a rule of its
-section (equal pattern, conditions, and result in `data/rubi-release-rules.tsv`
-and `data/rubi-rules.tsv` after normalization: `Star` read as `Multiply`,
-`Add` and `Multiply` flattened, commutative arguments sorted, pattern
-variables renamed in order of first appearance) is merged into that rule's
-row, whose status is then the best of both. Other entries keep their own row.
+A row gets one status per domain, the best over the v1 records of all its
+locators (the rule as transcribed and its strengthened, corrected, or
+generalized variants): proved > proved with a provisional mapping > unproved
+> unsupported > refuted. Rows without a record are "not migrated" if the
+report lists them and "not started" otherwise.
+
 Output is deterministic for the same inputs. Standard library only.
 """
 
@@ -53,6 +56,7 @@ LABELS = {
 }
 RANK = {"p": 5, "pv": 4, "u": 3, "x": 2, "r": 1}
 ORDER = ["p", "pv", "r", "u", "x", "nm", "ns"]
+KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
 DOMAINS = {"real": "R", "complex": "C"}
 SYMBOL = {"R": "ℝ", "C": "ℂ"}
 
@@ -90,22 +94,7 @@ def chapter_of(path: str):
     return int(num), title
 
 
-def load_sources(tsv: pathlib.Path):
-    """Distinct Rubi rules of the vendored list, grouped by section path."""
-    sections: dict[str, dict] = {}
-    with tsv.open(encoding="utf-8") as f:
-        header = f.readline().rstrip("\n").split("\t")
-        col = {name: i for i, name in enumerate(header)}
-        for line in f:
-            cells = line.rstrip("\n").split("\t")
-            sec = sections.setdefault(cells[col["section"]], {"rules": set(), "versions": set()})
-            sec["rules"].add(int(cells[col["rule"]]))
-            if cells[col["rubi_version"]]:
-                sec["versions"].add(cells[col["rubi_version"]])
-    return sections
-
-
-# ------------------------------------------------- matching release entries
+# ------------------------------------------------------------ rule identity
 
 _TOKEN = re.compile(r"\s*([\[\]{},]|[^\[\]{},\s]+)")
 _PATTERN_VAR = re.compile(r"([A-Za-z][A-Za-z0-9]*)([_.]+)")
@@ -222,20 +211,16 @@ def canonical_rule(pattern: str, conditions: str, result: str):
     return tuple(tuple(_key(_normalize(t, r)) for t in (P, C, R)) for r in (same, renamed))
 
 
-def load_canonical(tsv: pathlib.Path, wanted=None):
-    """Canonical forms per (section path, rule number), for the wanted keys."""
-    out: dict[tuple[str, int], list] = collections.defaultdict(list)
-    if not tsv.exists():
-        return out
+def load_rules(tsv: pathlib.Path):
+    """Rules of a vendored list: (section path, rule number, Rubi version, canonical forms)."""
+    out = []
     with tsv.open(encoding="utf-8") as f:
         header = f.readline().rstrip("\n").split("\t")
         col = {name: i for i, name in enumerate(header)}
         for line in f:
             c = line.rstrip("\n").split("\t")
-            key = (c[col["section"]], int(c[col["rule"]]))
-            if wanted is not None and key not in wanted:
-                continue
-            out[key].append(canonical_rule(c[col["pattern"]], c[col["conditions"]], c[col["result"]]))
+            out.append((c[col["section"]], int(c[col["rule"]]), c[col["rubi_version"]],
+                        canonical_rule(c[col["pattern"]], c[col["conditions"]], c[col["result"]])))
     return out
 
 
@@ -254,126 +239,125 @@ def first_finding(rule: dict) -> str:
     return f if len(f) <= 280 else f[:277] + "…"
 
 
-def build(export: dict, report: dict, sources: dict, issue_map: dict, commit: str,
-          rules_tsv: pathlib.Path, release_tsv: pathlib.Path):
-    # Rows for the conversion's rules, keyed by (path, n).
-    rows: dict[tuple[str, int], dict] = {}
-    for path, sec in sources.items():
-        for n in sec["rules"]:
-            rows[(path, n)] = {"recs": []}
-    release: dict[tuple[str, int], dict] = {}
-    unmatched = []
+def build(export: dict, report: dict, rules: list, release_rules: list, issue_map: dict, commit: str):
+    # Every rule of both lists is a node addressed by a locator (kind, path, n):
+    # "r" for the release, "o" for a rule of the list from Rubi 4.16.1, "l" for
+    # a later rule of the list, numbered by the list.
+    locs: list[tuple[str, str, int]] = []
+    node_forms = []
+    by_key = {False: {}, True: {}}  # from the release? -> (path, n) -> node
+    for is_release, items in ((False, rules), (True, release_rules)):
+        for path, n, version, forms in items:
+            kind = "r" if is_release else ("o" if version == "4.16.1" else "l")
+            by_key[is_release][(path, n)] = len(locs)
+            locs.append((kind, path, n))
+            node_forms.append(forms)
+
+    # Nodes with equal canonical forms (exact, or after renaming pattern
+    # variables) state the same rule.
+    parent = list(range(len(locs)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    seen: dict[str, int] = {}
+    for i, forms in enumerate(node_forms):
+        for form in forms:
+            if form in seen:
+                a, b = find(i), find(seen[form])
+                if a != b:
+                    parent[max(a, b)] = min(a, b)
+            else:
+                seen[form] = i
+
+    # Records and not-migrated report entries, by node.
+    recs_of = collections.defaultdict(list)
+    unknown = []
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
-        if parsed is None:
-            unmatched.append(rule["id"])
+        node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
+        if node is None:
+            unknown.append(f"{rule['id']} ({rule.get('legacy_id')})")
             continue
-        path, n, is_release = parsed
         st = {DOMAINS[v["domain"]]: v for v in rule["verification"]}
-        rec = {
+        recs_of[node].append({
             "id": rule["id"].removeprefix("integration."),
             "R": record_status(st["R"]),
             "C": record_status(st["C"]),
             "tR": st["R"].get("theorem", ""),
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
-        }
-        key = (path, n)
-        if is_release or key not in rows:
-            entry = release.setdefault(key, {"recs": [], "rel": 1, "pinned": is_release})
-            entry["recs"].append(rec)
-        else:
-            rows[key]["recs"].append(rec)
-    if unmatched:
-        sys.exit(f"records without a Rubi legacy id: {', '.join(unmatched[:5])}")
-
-    # Rules the report lists as outside the fragment. Release cells become
-    # release entries without records, matched like the others below.
-    not_migrated = {}
+        })
+    why_of = {}
     for x in report["not_migrated"]:
         parsed = parse_legacy(x["legacy_id"])
-        if not parsed:
+        node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
+        if node is None:
+            unknown.append(f"not migrated: {x['legacy_id']}")
             continue
-        why = " ".join(x["reason"].split())
-        if parsed[2]:
-            entry = release.setdefault(parsed[:2], {"recs": [], "rel": 1, "pinned": True})
-            entry["why"] = why
-        else:
-            not_migrated[parsed[:2]] = why
+        why_of[node] = " ".join(x["reason"].split())
+    if unknown:
+        sys.exit("legacy ids not in data/rubi-rules.tsv or data/rubi-release-rules.tsv:\n  "
+                 + "\n  ".join(unknown[:20]))
 
-    # Merge each release entry into the rule of the same section that states
-    # the same rule (pattern, conditions, and result after normalization).
-    release_forms = load_canonical(release_tsv, {k for k, e in release.items() if e["pinned"]})
-    rule_forms = load_canonical(rules_tsv)
-    by_form: dict[tuple, dict] = {}
-    anywhere: dict[tuple, list] = collections.defaultdict(list)
-    for (p, n), forms in rule_forms.items():
-        for exact, renamed in forms:
-            for form in (exact, renamed):
-                by_form.setdefault((p, form), set()).add(n)
-                anywhere[form].append((p, n))
-    merge = {"merged": 0, "merged_not_migrated": 0, "separate": 0, "other_section": 0, "no_rule_data": 0}
-    for key in sorted(release):
-        entry = release[key]
-        p, n = key
-        forms = release_forms.get(key)
-        if not forms:
-            merge["no_rule_data"] += 1
+    # One row per rule: every rule of the list, and each rule of the release
+    # alone that is stated in Lean or listed as not migrated (a separate
+    # release entry). Its home is its release locator where the release has
+    # it, else its 4.16.1 locator, else its list locator.
+    members = collections.defaultdict(list)
+    for i in range(len(locs)):
+        members[find(i)].append(i)
+    kind_rank = {"r": 0, "o": 1, "l": 2}
+
+    def loc_key(i):
+        kind, path, n = locs[i]
+        return kind_rank[kind], chapter_of(path)[0], section_key(path), n
+
+    rows = []
+    merge = collections.Counter()
+    for group in members.values():
+        listed = [i for i in group if locs[i][0] != "r"]
+        stated = [i for i in group if i in recs_of or i in why_of]
+        if not listed and not stated:
             continue
-        exact, renamed = forms[0]
-        targets = by_form.get((p, exact), set()) | by_form.get((p, renamed), set())
-        if targets:
-            target = n if n in targets else min(targets)
-            row = rows[(p, target)]
-            row["recs"] += entry["recs"]
-            row.setdefault("rn", []).append(n)
-            if entry.get("why"):
-                row["why"] = entry["why"]
-            del release[key]
-            merge["merged" if entry["recs"] else "merged_not_migrated"] += 1
-            continue
-        merge["separate"] += 1
-        others = sorted(set(anywhere.get(exact, []) + anywhere.get(renamed, [])))
-        if others:
-            merge["other_section"] += 1
-            entry["same"] = [f"{split_section(op)[0]} {split_section(op)[1]} #{on}" for op, on in others]
-
-
-    def settle(row: dict, key):
+        group = sorted(group, key=loc_key)
+        row = {"locs": [locs[i] for i in group], "recs": [r for i in group for r in recs_of.get(i, [])]}
+        if not listed:
+            row["rel"] = 1
+        whys = [why_of[i] for i in group if i in why_of]
+        row["recs"].sort(key=lambda r: r["id"])
         if row["recs"]:
-            row["recs"].sort(key=lambda r: r["id"])
             for d in "RC":
                 row[d] = max((r[d] for r in row["recs"]), key=RANK.__getitem__)
-        elif key in not_migrated or row.get("why"):
+        elif whys:
             row["R"] = row["C"] = "nm"
-            row["why"] = row.get("why") or not_migrated[key]
+            row["why"] = whys[0]
         else:
             row["R"] = row["C"] = "ns"
-        if row["recs"]:
-            row.pop("why", None)
-
-    for key, row in rows.items():
-        settle(row, key)
-    for key, row in release.items():
-        settle(row, key)
-
-    # Sections in chapter and numeric order; release paths not in the
-    # conversion get their own section entries.
-    paths = sorted(set(sources) | {k[0] for k in release}, key=lambda p: (chapter_of(p)[0], section_key(p)))
+        rows.append(row)
+        if listed:
+            merge["list_rules"] += len(listed)
+            merge["release_merged"] += sum(1 for i in stated if locs[i][0] == "r")
+            merge["home_" + locs[group[0]][0]] += 1
+    # Sections: every path a locator names, in chapter and numeric order.
+    release_paths = {path for path, *_ in release_rules}
+    paths = sorted({loc[1] for row in rows for loc in row["locs"]},
+                   key=lambda p: (chapter_of(p)[0], section_key(p)))
     sec_index = {p: i for i, p in enumerate(paths)}
+    rows.sort(key=lambda r: (sec_index[r["locs"][0][1]], bool(r.get("rel")),
+                             kind_rank[r["locs"][0][0]], r["locs"][0][2]))
     chapters: dict[int, dict] = {}
     sections = []
     for p in paths:
         cnum, ctitle = chapter_of(p)
         num, title = split_section(p)
-        src = sources.get(p)
-        sections.append({
-            "path": p,
-            "num": num,
-            "title": title,
-            "ch": cnum,
-            "versions": sorted(src["versions"]) if src else [],
-        })
+        sec = {"path": p, "num": num, "title": title, "ch": cnum}
+        if p not in release_paths:
+            sec["old"] = 1
+        sections.append(sec)
         chapters.setdefault(cnum, {"num": cnum, "title": ctitle})
 
     def counts(items):
@@ -385,29 +369,16 @@ def build(export: dict, report: dict, sources: dict, issue_map: dict, commit: st
         return {"total": c["total"], "R": {k: c["R"][k] for k in ORDER if c["R"][k]},
                 "C": {k: c["C"][k] for k in ORDER if c["C"][k]}}
 
-    by_section = collections.defaultdict(list)
-    rel_by_section = collections.defaultdict(list)
-    for (p, n), row in rows.items():
-        by_section[p].append((n, row))
-    for (p, n), row in release.items():
-        rel_by_section[p].append((n, row))
-    for i, s in enumerate(sections):
-        s["rubi"] = counts(r for _, r in by_section[s["path"]])
-        s["release"] = counts(r for _, r in rel_by_section[s["path"]])
+    main_rows = [r for r in rows if not r.get("rel")]
+    rel_rows = [r for r in rows if r.get("rel")]
+    for s in sections:
+        s["rubi"] = counts(r for r in main_rows if r["locs"][0][1] == s["path"])
+        s["release"] = counts(r for r in rel_rows if r["locs"][0][1] == s["path"])
     for c in chapters.values():
-        mine = [r for (p, _), r in rows.items() if chapter_of(p)[0] == c["num"]]
-        rel = [r for (p, _), r in release.items() if chapter_of(p)[0] == c["num"]]
-        c["rubi"] = counts(mine)
-        c["release"] = counts(rel)
+        c["rubi"] = counts(r for r in main_rows if chapter_of(r["locs"][0][1])[0] == c["num"])
+        c["release"] = counts(r for r in rel_rows if chapter_of(r["locs"][0][1])[0] == c["num"])
         c["issue"] = issue_map.get(str(c["num"])) or (
             f"{REPO_URL}/issues?q=is%3Aissue+label%3Atracking+in%3Atitle+%22Chapter+{c['num']}%3A%22")
-
-    out_rows = []
-    for p in paths:
-        for n, row in sorted(by_section[p], key=lambda t: t[0]):
-            out_rows.append(compact(sec_index[p], n, row))
-        for n, row in sorted(rel_by_section[p], key=lambda t: t[0]):
-            out_rows.append(compact(sec_index[p], n, row))
 
     build_info = export.get("build", {})
     meta = {
@@ -417,34 +388,38 @@ def build(export: dict, report: dict, sources: dict, issue_map: dict, commit: st
         "source_digest": build_info.get("source_digest", ""),
         "records": len(export["rules"]),
         "not_migrated_listed": len(report["not_migrated"]),
-        "rubi_rules": len(rows),
-        "release_entries": len(release),
-        "release_merged": merge["merged"],
-        "release_merged_not_migrated": merge["merged_not_migrated"],
-        "release_other_section": merge["other_section"],
-        "release_no_rule_data": merge["no_rule_data"],
+        "list_rules": len(rules),
+        "release_rules": len(release_rules),
+        "rubi_rules": len(main_rows),
+        "home_release": merge["home_r"],
+        "home_416": merge["home_o"],
+        "home_list": merge["home_l"],
+        "release_entries": len(rel_rows),
+        "release_merged": merge["release_merged"],
         "labels": LABELS,
+        "kinds": KINDS,
         "order": ORDER,
-        "rubi": counts(rows.values()),
-        "release": counts(release.values()),
+        "rubi": counts(main_rows),
+        "release": counts(rel_rows),
         "repo": REPO_URL,
         "contributing": CONTRIBUTING_URL,
         "tracking": REPO_URL + "/issues?q=label%3Atracking",
     }
     return {"meta": meta, "chapters": [chapters[k] for k in sorted(chapters)],
-            "sections": sections, "rows": out_rows}
+            "sections": sections, "rows": [compact(r, sec_index) for r in rows]}
 
 
-def compact(sec: int, n: int, row: dict) -> dict:
-    out = {"s": sec, "n": n, "R": row["R"], "C": row["C"]}
+def compact(row: dict, sec_index: dict) -> dict:
+    kind, path, n = row["locs"][0]
+    out = {"s": sec_index[path], "n": n, "R": row["R"], "C": row["C"]}
+    if kind != "r":
+        out["k"] = kind
+    if len(row["locs"]) > 1:
+        out["a"] = [[k, sec_index[p], m] for k, p, m in row["locs"][1:]]
     if row.get("rel"):
         out["rel"] = 1
     if row.get("why"):
         out["why"] = row["why"]
-    if row.get("rn"):
-        out["rn"] = sorted(row["rn"])
-    if row.get("same"):
-        out["same"] = row["same"]
     if row["recs"]:
         out["recs"] = row["recs"]
     return out
@@ -465,6 +440,18 @@ def snapshot(m: dict) -> str:
     return f"the export of the main line{at} ({toolchain(m)})"
 
 
+def sec_name(s: dict) -> str:
+    return f"{s['num']} {s['title']}" + (" (Rubi 4.16.1 numbering)" if s.get("old") else "")
+
+
+def placement(m: dict) -> str:
+    return (f"Each rule is counted once, at its section and number in the Rubi 4.17.3.0 release; "
+            f"{fmt(m['home_416'] + m['home_list'])} rules that the release lacks keep their place in the "
+            f"rule list. The list's {fmt(m['list_rules'])} rules are {fmt(m['rubi_rules'])} distinct rules: "
+            "rules with the same pattern, conditions, and result, up to the names of pattern variables, "
+            "are the same rule, wherever they appear.")
+
+
 def status_md(data: dict) -> str:
     m = data["meta"]
     t = m["rubi"]
@@ -474,7 +461,7 @@ def status_md(data: dict) -> str:
         "<!-- Generated by scripts/status_inventory.py; do not edit. -->",
         "",
         f"Status of the {fmt(m['rubi_rules'])} distinct Rubi rules in `data/rubi-rules.tsv`, per domain, "
-        f"from {snapshot(m)}, which has {fmt(m['records'])} rule records. "
+        f"from {snapshot(m)}, which has {fmt(m['records'])} rule records. {placement(m)} "
         "A rule counts as proved if it, or a strengthened or corrected variant of it, has a Lean proof. "
         "Proofs on working branches appear here after the next export. "
         f"The status page is <{SITE_URL}>; [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help.",
@@ -490,10 +477,9 @@ def status_md(data: dict) -> str:
     rel = m["release"]
     lines += [
         "",
-        f"Of the export's {fmt(m['release_merged'] + m['release_entries'])} entries from a later Rubi "
-        f"maintenance release, {fmt(m['release_merged'])} state a rule of the list (same section, pattern, "
-        "conditions, and result) and are counted with it. The other "
-        f"{fmt(m['release_entries'])} differ from every rule of their section and are counted separately "
+        f"Of the export's {fmt(m['release_merged'] + m['release_entries'])} entries from the Rubi 4.17.3.0 "
+        f"release, {fmt(m['release_merged'])} state a rule of the list and are counted with it. The other "
+        f"{fmt(m['release_entries'])} state rules the list lacks and are counted separately "
         f"(ℝ: {fmt(rel['R'].get('p', 0))} proved, {fmt(rel['R'].get('r', 0))} refuted; "
         f"ℂ: {fmt(proved_c(rel['C']))} proved, {fmt(rel['C'].get('r', 0))} refuted, "
         f"{fmt(rel['C'].get('u', 0))} unproved).",
@@ -516,8 +502,8 @@ def status_md(data: dict) -> str:
         "## By section",
         "",
         "ℂ proved includes proofs whose symbol mapping is provisional; ℂ unproved includes unsupported. "
-        "Some section numbers appear twice: Rubi 4.17.3.0 renumbered parts of chapters 1, 7, and 9, "
-        "and the conversion keeps both; the title tells them apart.",
+        "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
+        "that the release lacks, under their 4.16.1 section.",
     ]
     for c in data["chapters"]:
         secs = [s for s in data["sections"] if s["ch"] == c["num"] and s["rubi"]["total"]]
@@ -532,9 +518,9 @@ def status_md(data: dict) -> str:
         ]
         for s in secs:
             k = s["rubi"]
-            title = s["title"].replace("|", "\\|")
+            name = sec_name(s).replace("|", "\\|")
             lines.append(
-                f"| {s['num']} {title} | {fmt(k['total'])} | {fmt(k['R'].get('p', 0))} | {fmt(k['R'].get('r', 0))} "
+                f"| {name} | {fmt(k['total'])} | {fmt(k['R'].get('p', 0))} | {fmt(k['R'].get('r', 0))} "
                 f"| {fmt(k['R'].get('nm', 0))} | {fmt(k['R'].get('ns', 0))} | {fmt(proved_c(k['C']))} "
                 f"| {fmt(k['C'].get('r', 0))} | {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} |")
     lines.append("")
@@ -564,8 +550,9 @@ def readme_status(data: dict) -> str:
         f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |",
         "",
         f"A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
-        f"Entries from a later Rubi maintenance release that state one of these rules count with it; "
-        f"the {fmt(m['release_entries'])} that differ are listed separately. "
+        f"Each rule is counted once, at its place in the Rubi 4.17.3.0 release where the release has it. "
+        f"Lean entries from that release that state one of these rules count with it; "
+        f"the {fmt(m['release_entries'])} that state rules the list lacks are listed separately. "
         f"[STATUS.md](STATUS.md) has the counts per chapter and section, and the "
         f"[status page]({SITE_URL}) lists every rule with its Lean theorems.",
         README_END,
@@ -605,7 +592,8 @@ def section_line(s: dict) -> str:
     n = k["total"]
     rel = s["release"]["total"]
     extra = f"; {fmt(rel)} separate release entr{'y' if rel == 1 else 'ies'}" if rel else ""
-    return (f"- [ ] {s['num']} ({s['title']}): {fmt(n)} rule{'s' if n != 1 else ''} — "
+    title = s["title"] + ("; Rubi 4.16.1 numbering" if s.get("old") else "")
+    return (f"- [ ] {s['num']} ({title}): {fmt(n)} rule{'s' if n != 1 else ''} — "
             f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}{extra}")
 
 
@@ -630,8 +618,9 @@ def issue_body(data: dict, c: dict) -> str:
         f"and the [status page]({SITE_URL}) for every rule's status and Lean theorems.",
         "",
         "Rules that need non-integer powers are not open yet: their interpretation is being designed. "
-        "Some section numbers appear twice (Rubi 4.17.3.0 renumbered parts of chapters 1, 7, and 9); "
-        "the title tells them apart.",
+        "Sections follow the Rubi 4.17.3.0 release, and each rule is listed once. A section marked "
+        "Rubi 4.16.1 numbering holds rules that the release lacks; the status page shows every rule's "
+        "other locators.",
         "",
         "## Sections",
         "",
@@ -640,8 +629,8 @@ def issue_body(data: dict, c: dict) -> str:
     if rel:
         lines += [
             "",
-            f"The chapter also has {fmt(rel)} {'entry' if rel == 1 else 'entries'} from a later Rubi maintenance "
-            "release that differ from every rule of their section, listed on the status page by section.",
+            f"The chapter also has {fmt(rel)} {'entry' if rel == 1 else 'entries'} from the Rubi 4.17.3.0 "
+            "release that state rules the list lacks, listed on the status page by section.",
         ]
     lines += [
         "",
@@ -671,10 +660,10 @@ def main(argv=None) -> int:
     export = json.loads((a.export / "integration.osr.json").read_text(encoding="utf-8"))
     report = json.loads((a.export / "integration.report.json").read_text(encoding="utf-8"))
     issue_map = json.loads(a.issue_map.read_text(encoding="utf-8")) if a.issue_map else {}
-    sources = load_sources(a.rules)
-    if not sources:
-        sys.exit(f"no Rubi rules found under {a.rules}")
-    data = build(export, report, sources, issue_map, a.commit, a.rules, a.release_rules)
+    rules = load_rules(a.rules)
+    if not rules:
+        sys.exit(f"no Rubi rules found in {a.rules}")
+    data = build(export, report, rules, load_rules(a.release_rules), issue_map, a.commit)
 
     site = a.out / "site"
     site.mkdir(parents=True, exist_ok=True)
@@ -695,9 +684,9 @@ def main(argv=None) -> int:
 
     t = data["meta"]["rubi"]
     m = data["meta"]
-    print(f"{fmt(m['rubi_rules'])} Rubi rules; release entries: {fmt(m['release_merged'])} merged into the rule "
-          f"they restate, {fmt(m['release_entries'])} separate ({fmt(m['release_other_section'])} of them equal to "
-          f"a rule of another section, {fmt(m['release_no_rule_data'])} without rule data)")
+    print(f"{fmt(m['list_rules'])} rules of the list -> {fmt(m['rubi_rules'])} distinct rules "
+          f"(home: {fmt(m['home_release'])} release, {fmt(m['home_416'])} 4.16.1, {fmt(m['home_list'])} list); "
+          f"release entries: {fmt(m['release_merged'])} merged, {fmt(m['release_entries'])} separate")
     for d in "RC":
         print(f"  {SYMBOL[d]}: " + ", ".join(f"{LABELS[k]} {fmt(v)}" for k, v in t[d].items()))
     return 0

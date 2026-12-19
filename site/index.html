@@ -106,7 +106,7 @@ footer p{font-size:14px;color:var(--dim)}
 
 <section class="band" id="help"><div class="wrap">
 <h2>How to help</h2>
-<p>The unit of work is one Rubi section, such as 1.1.1.2 (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>. Each chapter has a tracking issue that lists its sections.</p>
+<p>The unit of work is one Rubi section, such as 1.1.1.2 (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>. Sections follow the Rubi 4.17.3.0 release, and each rule appears in one section only. Each chapter has a tracking issue that lists its sections.</p>
 <ol class="steps">
 <li>Pick a section below or in a chapter's tracking issue, and comment on that issue with the section's number and title. A maintainer ticks the section and adds your handle.</li>
 <li>Open a draft pull request within 3 days. A claim lapses after 14 days without commits. Please take one section at a time until your first pull request is merged.</li>
@@ -120,7 +120,7 @@ footer p{font-size:14px;color:var(--dim)}
 <section class="band alt" id="rules"><div class="wrap">
 <h2>Every rule</h2>
 <div class="ctl">
-<label for="q">Search section, rule, record, or theorem<input id="q" type="search" placeholder="e.g. 1.1.1.2 or 4.5.1.2#7" autocomplete="off"></label>
+<label for="q">Search section, rule, record, or theorem<input id="q" type="search" placeholder="e.g. 1.1.1.2, 4.5.1.2#7, or 4.16.1" autocomplete="off"></label>
 <label for="ch">Chapter<select id="ch"></select></label>
 <label for="fr">Over ℝ<select id="fr"></select></label>
 <label for="fc">Over ℂ<select id="fc"></select></label>
@@ -144,7 +144,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>(n||0).toLocaleString('en-US');
 const pct=(n,t)=>t?Math.round(100*(n||0)/t):0;
 const PER=100;
-let D,L,ORDER,rows=[],view=[],page=0;
+let D,L,K,ORDER,rows=[],view=[],page=0;
 
 const root=document.documentElement;
 function setTheme(light){if(light)root.dataset.theme='light';else delete root.dataset.theme;
@@ -179,33 +179,33 @@ function render(){
     const s=D.sections[r.s];
     if(r.s!==last){
       last=r.s;const c=D.chapters.find(c=>c.num===s.ch);
-      html+=`<tr class="grp"><td colspan="4"><b>${esc(s.num)} ${esc(s.title)}</b> <span class="dim small">${esc(s.path.split('/').slice(0,-1).join(' / '))}</span><span class="small dim">${fmt(s.rubi.total)} rules · ${secCounts(s.rubi)}${s.release.total?` · ${fmt(s.release.total)} release entries`:''} · <a href="${esc(c.issue)}">Chapter ${c.num} tracking issue</a></span></td></tr>`;
+      html+=`<tr class="grp"><td colspan="4"><b>${esc(s.num)} ${esc(s.title)}</b>${s.old?' (Rubi 4.16.1 numbering)':''} <span class="dim small">${esc(s.path.split('/').slice(0,-1).join(' / '))}</span><span class="small dim">${fmt(s.rubi.total)} rules · ${secCounts(s.rubi)}${s.release.total?` · ${fmt(s.release.total)} release entries`:''} · <a href="${esc(c.issue)}">Chapter ${c.num} tracking issue</a></span></td></tr>`;
     }
     const recs=r.recs||[];
     const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code> · ℝ ${esc(L[x.R])} · ℂ ${esc(L[x.C])}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
-    const note=r.same?`<br><span class="dim">Same rule as ${r.same.map(esc).join(', ')}</span>`:'';
-    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.rel?' <span class="dim">(release entry)</span>':''}${r.rn?` <span class="dim">(release #${r.rn.join(', #')})</span>`:''}${note}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
+    const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r.rel?' <span class="dim">(release entry)</span>':''}${also}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
   $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
 }
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);return r.json()}).then(d=>{
-  D=d;L=d.meta.labels;ORDER=d.meta.order;rows=d.rows;
-  rows.forEach(r=>{const s=d.sections[r.s];r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${(r.rn||[]).map(n=>'release#'+n).join(' ')} `+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
+  D=d;L=d.meta.labels;K=d.meta.kinds;ORDER=d.meta.order;rows=d.rows;
+  rows.forEach(r=>{const s=d.sections[r.s];r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
   const pC=(C.p||0)+(C.pv||0);
   $('title').textContent=`${fmt(R.p)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals. ${fmt(R.ns)} are not started.`;
   $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi, the rule-based integrator. This page tracks every Rubi rule: ${pct(R.p,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(R.ns,N)}% waiting for someone to state them.`;
   $('figs').innerHTML=[[R.p,'proved over ℝ'],[pC,'proved over ℂ'],[R.r,'refuted over ℝ, as transcribed'],[(C.u||0)+(C.x||0),'open over ℂ'],[R.nm,'not migrated (mostly non-integer powers)'],[R.ns,'not started']].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
   $('legend').innerHTML=ORDER.map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
-  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('')+chartRow('Separate release entries',`${fmt(m.release.total)} from a later Rubi maintenance release, not in the list`,m.release);
+  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('')+chartRow('Separate release entries',`${fmt(m.release.total)} rules of the Rubi 4.17.3.0 release that the list lacks`,m.release);
   const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
   $('snap').innerHTML=`Statuses from the export of the main line at ${commit} (Lean ${esc(m.lean_toolchain.split(':').pop())}, Mathlib <code>${esc(m.mathlib_revision.slice(0,7))}</code>), ${fmt(m.records)} rule records. Proofs on the working branches appear after the next export.`;
   $('links').innerHTML=[[m.tracking,'Chapter tracking issues'],[m.contributing,'CONTRIBUTING.md'],[m.repo,'Repository']].map(([h,l])=>`<a href="${esc(h)}">${l}</a>`).join('');
   $('ch').innerHTML='<option value="">All</option>'+d.chapters.map(c=>`<option value="${c.num}">${c.num} ${esc(c.title)}</option>`).join('');
   const opts=k=>'<option value="">Any</option>'+ORDER.filter(s=>rows.some(r=>r[k]===s)).map(s=>`<option value="${s}">${esc(L[s])}</option>`).join('');
   $('fr').innerHTML=opts('R');$('fc').innerHTML=opts('C');
-  $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rules not migrated), and Rubi's rule list for rules not yet stated in Lean. Of the ${fmt(m.release_merged+m.release.total)} entries from a later Rubi maintenance release, ${fmt(m.release_merged)} state a rule of the list (same section, pattern, conditions, and result) and are counted with it, marked "release #n"; the other ${fmt(m.release.total)} are listed as release entries. Expand a row's records to see the Lean theorems and the first finding.`;
+  $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rules not migrated), Rubi's rule list (${fmt(m.list_rules)} rules), and the rules of the Rubi 4.17.3.0 release (${fmt(m.release_rules)}). A rule found more than once, in both lists or twice in one, is one row: rules with the same pattern, conditions, and result, up to the names of pattern variables, are the same rule. Each row sits at its section and number in the 4.17.3.0 release; a rule the release lacks keeps its 4.16.1 number, or else its number in the list, and the row shows its other locators after "also". Of the export's entries from the release, ${fmt(m.release_merged)} state a rule of the list; the other ${fmt(m.release.total)} are listed as release entries. Expand a row's records to see the Lean theorems and the first finding.`;
   ['q','ch','fr','fc','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
   $('prev').addEventListener('click',()=>{page--;render();$('rules').scrollIntoView()});
   $('next').addEventListener('click',()=>{page++;render();$('rules').scrollIntoView()});
