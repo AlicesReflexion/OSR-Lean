@@ -20,7 +20,7 @@ Statuses: not started, unproved, proved, refuted; add a line for each new varian
 - [ ] No `sorry`, `admit`, new `axiom`, or `native_decide`; every theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
 - [ ] Every existing status is unchanged, except unproved → proved or refuted, and added variants.
 - [ ] Rules are transcribed as Rubi states them; refuted rules are kept, with a counterexample and a finding.
-- [ ] Ids, `legacyId`s, and theorem names follow CONTRIBUTING.md; `legacyId` matches `data/rubi-rules.tsv`.
+- [ ] Ids, `legacyId`s, and theorem names follow CONTRIBUTING.md; `legacyId` matches `data/rubi-rules.tsv` (or, for a release-only rule, `data/rubi-release-rules.tsv`).
 - [ ] The module is wired in (`OSR/Integration.lean` catalogue and `justfile` `check`).
 - [ ] My module and `OSR.Integration` build locally.
 - [ ] No generated file is edited (`STATUS.md`, `site/`, `data/rubi-rules.tsv`, README counts).

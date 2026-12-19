@@ -134,10 +134,9 @@ suffix (existing ids use a short word, as in `rubi_7_3_4_misc_r15`).
 A rule's names come from its locator in `data/rubi-rules.tsv`: the section
 path and number of the row's locator marked 4.16.1 or list (the row's own
 number when it carries that mark, else the first such locator after "also").
-Every row has one except a row marked release only, which has no number in
-the list; ask on the tracking issue how to name such a rule before you state
-it. A release number is not a rule-list number:
-the list may number a different rule `n` in the same section. The locator can
+Every row has one except a row marked release only (see below). A release
+number is not a rule-list number: the list may number a different rule `n` in
+the same section. The locator can
 also be in another section than the one you claimed; the declarations still
 go in your section's module.
 
@@ -156,6 +155,26 @@ row's locators, so copy the section path from the TSV exactly. `migrated`
 records Rubi 4.16.1; for a locator marked list (`rubi_version` 4.17.3.0 in
 the TSV), ask on the tracking issue. To check whether a rule is already stated:
 `grep -rn 'legacyId := some "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.1 (a+b arcsinh(c x))^n:1"' OSR`.
+
+A row marked release only has no number in the list. Name it by its release
+locator, the row's own section and number, as the existing release entries
+do (`OSR/IntegrationRelease4173.lean`, `OSR/Handoff/Lp51Algebra.lean`). The
+section path is the one in
+[`data/rubi-release-rules.tsv`](data/rubi-release-rules.tsv). For rule `#n`
+of release section `1.1.1.1`:
+
+| Item | Convention | Example |
+|---|---|---|
+| Declaration | `r` + section digits + `c` + `n` | `r1111c10` |
+| `id` | `integration.release4173_` + section with `_` + `_r` + `n` | `integration.release4173_1_1_1_1_r10` |
+| `legacyId` | `rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:` + section path + `.m:` + `n` | `rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:10` |
+| `description` | `Rubi 4.17.3.0` + section + `#n` | `Rubi 4.17.3.0 1.1.1.1 #10` |
+| `provenance` | one `Rubi` source: the section path + `.m#` + `n`, revision `f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4` | `{method := .derived, sources := [{name := "Rubi", locator := "1 …/1.1.1.1 (a+b x)^m.m#10", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}` |
+
+Theorem names and variants follow the table below with the declaration
+name in place of `rubi711r1` (`r1111c10_real`, `r1111c10Nondeg`, id suffix
+`_nondegenerate`). Before you start, grep for the `legacyId`: some
+release-only rules are already stated.
 
 Transcribe the rule as Rubi states it, following
 [docs/integration.md](docs/integration.md#encoding): no simplification,
