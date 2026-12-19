@@ -164,8 +164,8 @@ def rubi733r16Expo : CRule where
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:16" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#16"
 
 /-- RUBI 7.3.3 #17 -/
-def rubi733r17 : CRule where
-  id := "integration.rubi_7_3_3_r17"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:17"
+def rubi733r17Expo : CRule where
+  id := "integration.rubi_7_3_3_expo_r17"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x"))))))
   result := (.app2 .mul (.pow (.var "c") (.var "p")) (.var "I1"))
@@ -181,8 +181,8 @@ def rubi733r17 : CRule where
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:17" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#17"
 
 /-- RUBI 7.3.3 #19 -/
-def rubi733r19 : CRule where
-  id := "integration.rubi_7_3_3_r19"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:19"
+def rubi733r19Expo : CRule where
+  id := "integration.rubi_7_3_3_expo_r19"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x"))))))
   result := (.app2 .mul (.pow (.var "c") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.var "I1"))
@@ -198,8 +198,8 @@ def rubi733r19 : CRule where
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:19" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#19"
 
 /-- RUBI 7.3.3 #20 -/
-def rubi733r20 : CRule where
-  id := "integration.rubi_7_3_3_r20"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:20"
+def rubi733r20Expo : CRule where
+  id := "integration.rubi_7_3_3_expo_r20"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:20"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x"))))))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "c") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (-1)))) (.var "I1"))
@@ -215,8 +215,8 @@ def rubi733r20 : CRule where
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:20" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#20"
 
 /-- RUBI 7.3.3 #22 -/
-def rubi733r22 : CRule where
-  id := "integration.rubi_7_3_3_r22"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:22"
+def rubi733r22Expo : CRule where
+  id := "integration.rubi_7_3_3_expo_r22"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:22"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .mul (.var "x") (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x")))))) (.pow (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "n")) (.var "x"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x")))))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.int (-1)) (.int 1)))) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
@@ -1004,28 +1004,28 @@ def statedEntries : List CEntry := [
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "d., p., n. and a."] },
-  { rule := rubi733r17, ruleDecl := ``rubi733r17, proofs := [], unproved := [.real, .complex],
+  { rule := rubi733r17Expo, ruleDecl := ``rubi733r17Expo, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[Power[a, 2], c], d], 0]; IntegerQ[p]; ILtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]; Not[IntegerQ[Add[p, Multiply[-1, n, Power[2, -1]]]]]",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "d., p. and a."] },
-  { rule := rubi733r19, ruleDecl := ``rubi733r19, proofs := [], unproved := [.real, .complex],
+  { rule := rubi733r19Expo, ruleDecl := ``rubi733r19Expo, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Not[Or[IntegerQ[p], GtQ[c, 0]]]; IGtQ[Multiply[n, Power[2, -1]], 0]",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "d., p. and a."] },
-  { rule := rubi733r20, ruleDecl := ``rubi733r20, proofs := [], unproved := [.real, .complex],
+  { rule := rubi733r20Expo, ruleDecl := ``rubi733r20Expo, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Not[Or[IntegerQ[p], GtQ[c, 0]]]; ILtQ[Multiply[n, Power[2, -1]], 0]",
       "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "d., p. and a."] },
-  { rule := rubi733r22, ruleDecl := ``rubi733r22, proofs := [], unproved := [.real, .complex],
+  { rule := rubi733r22Expo, ruleDecl := ``rubi733r22Expo, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       condFinding "EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Not[IntegerQ[n]]",
       "non-integer powers: the integrand has the non-integer exponent 3/2; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",

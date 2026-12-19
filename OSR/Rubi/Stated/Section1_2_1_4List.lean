@@ -53,8 +53,8 @@ def rubi1214r5 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:5" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#5"
 
 /-- RUBI 1.2.1.4 #6 -/
-def rubi1214r6 : CRule where
-  id := "integration.rubi_1_2_1_4_r6"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:6"
+def rubi1214r6Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r6"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:6"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
   result := (.var "I1")
@@ -71,8 +71,8 @@ def rubi1214r6 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:6" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#6"
 
 /-- RUBI 1.2.1.4 #7 -/
-def rubi1214r7 : CRule where
-  id := "integration.rubi_1_2_1_4_r7"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:7"
+def rubi1214r7Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r7"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:7"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.var "I1")
@@ -91,8 +91,8 @@ def rubi1214r7 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:7" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#7"
 
 /-- RUBI 1.2.1.4 #8 -/
-def rubi1214r8 : CRule where
-  id := "integration.rubi_1_2_1_4_r8"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:8"
+def rubi1214r8Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r8"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.var "d") (.app2 .mul (.int 2) (.var "m"))) (.pow (.pow (.var "a") (.var "m")) (.int (-1)))) (.var "I1"))
@@ -148,8 +148,8 @@ def rubi1214r10 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:10" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#10"
 
 /-- RUBI 1.2.1.4 #11 -/
-def rubi1214r11 : CRule where
-  id := "integration.rubi_1_2_1_4_r11"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:11"
+def rubi1214r11Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r11"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:11"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "e")) (.var "p")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "e")) (.var "p")) (.int (-1)))) (.var "I1")))
@@ -276,8 +276,8 @@ def rubi1214r17 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:17" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#17"
 
 /-- RUBI 1.2.1.4 #18 -/
-def rubi1214r18 : CRule where
-  id := "integration.rubi_1_2_1_4_r18"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:18"
+def rubi1214r18Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r18"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .mul (.var "g") (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "m")) (.pow (.app2 .mul (.app2 .mul (.var "e") (.var "g")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -296,8 +296,8 @@ def rubi1214r18 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:18" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#18"
 
 /-- RUBI 1.2.1.4 #19 -/
-def rubi1214r19 : CRule where
-  id := "integration.rubi_1_2_1_4_r19"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:19"
+def rubi1214r19Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r19"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .mul (.var "g") (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "m")) (.pow (.app2 .mul (.app2 .mul (.var "e") (.var "g")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -337,8 +337,8 @@ def rubi1214r20 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:20" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#20"
 
 /-- RUBI 1.2.1.4 #21 -/
-def rubi1214r21 : CRule where
-  id := "integration.rubi_1_2_1_4_r21"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:21"
+def rubi1214r21Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r21"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:21"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m"))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .mul (.var "g") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "m")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g")))) (.pow (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.var "I1")))
@@ -358,8 +358,8 @@ def rubi1214r21 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:21" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#21"
 
 /-- RUBI 1.2.1.4 #22 -/
-def rubi1214r22 : CRule where
-  id := "integration.rubi_1_2_1_4_r22"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:22"
+def rubi1214r22Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r22"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:22"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "g")) (.var "n")) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -395,8 +395,8 @@ def rubi1214r23 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:23" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#23"
 
 /-- RUBI 1.2.1.4 #24 -/
-def rubi1214r24 : CRule where
-  id := "integration.rubi_1_2_1_4_r24"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:24"
+def rubi1214r24Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r24"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:24"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.var "f")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.var "g"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "g")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 2)))) (.pow (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.var "f")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.var "g"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "g")))) (.int (-1)))) (.var "I1")))
@@ -414,8 +414,8 @@ def rubi1214r24 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:24" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#24"
 
 /-- RUBI 1.2.1.4 #25 -/
-def rubi1214r25 : CRule where
-  id := "integration.rubi_1_2_1_4_r25"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:25"
+def rubi1214r25Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r25"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:25"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 2)))) (.pow (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g")))) (.int (-1)))) (.var "I1")))
@@ -432,8 +432,8 @@ def rubi1214r25 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:25" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#25"
 
 /-- RUBI 1.2.1.4 #26 -/
-def rubi1214r26 : CRule where
-  id := "integration.rubi_1_2_1_4_r26"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:26"
+def rubi1214r26Old : CRule where
+  id := "integration.rubi_1_2_1_4_old_r26"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:26"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.var "f")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.var "g"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "g")))) (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.var "I1")))
@@ -1661,20 +1661,20 @@ def statedEntries : List CEntry := [
       condFinding "NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; Or[Or[Or[Not[IntegerQ[n]], Not[IntegerQ[Multiply[2, p]]]], IGtQ[n, 2]], And[GtQ[p, 0], NeQ[n, 2]]]",
       "non-integer powers: the conditions require the exponents n and p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "n., a., b., c. and e."] },
-  { rule := rubi1214r6, ruleDecl := ``rubi1214r6, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r6Old, ruleDecl := ``rubi1214r6Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; Or[Or[Or[Not[IntegerQ[n]], Not[IntegerQ[Multiply[2, p]]]], IGtQ[n, 2]], And[GtQ[p, 0], NeQ[n, 2]]]",
       "non-integer powers: the conditions require the exponents n and p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "n., c. and e."] },
-  { rule := rubi1214r7, ruleDecl := ``rubi1214r7, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r7Old, ruleDecl := ``rubi1214r7Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; ILtQ[m, 0]; IntegerQ[n]; Or[LtQ[n, 0], GtQ[p, 0]]",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g., a., b. and c."] },
-  { rule := rubi1214r8, ruleDecl := ``rubi1214r8, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r8Old, ruleDecl := ``rubi1214r8Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[f, 0]; ILtQ[m, -1]; Not[And[And[IGtQ[n, 0], ILtQ[Add[m, n], 0]], Not[GtQ[p, 1]]]]",
@@ -1696,7 +1696,7 @@ def statedEntries : List CEntry := [
       "helpers: RUBI's Simp are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "f., g., a., b., c. and e."] },
-  { rule := rubi1214r11, ruleDecl := ``rubi1214r11, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r11Old, ruleDecl := ``rubi1214r11Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; IGtQ[n, 0]; ILtQ[Add[n, Multiply[2, p]], 0]",
@@ -1738,14 +1738,14 @@ def statedEntries : List CEntry := [
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; EqQ[Add[m, Multiply[-1, n], Multiply[-1, 2]], 0]",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g. and c."] },
-  { rule := rubi1214r18, ruleDecl := ``rubi1214r18, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r18Old, ruleDecl := ``rubi1214r18Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; GtQ[p, 0]; LtQ[n, -1]; Not[And[IntegerQ[Add[n, p]], LeQ[Add[n, p, 2], 0]]]",
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "non-integer powers: the conditions require the exponents n and p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g., a., b. and c."] },
-  { rule := rubi1214r19, ruleDecl := ``rubi1214r19, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r19Old, ruleDecl := ``rubi1214r19Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; GtQ[p, 0]; LtQ[n, -1]; Not[And[IntegerQ[Add[n, p]], LeQ[Add[n, p, 2], 0]]]",
@@ -1759,14 +1759,14 @@ def statedEntries : List CEntry := [
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "non-integer powers: the conditions require the exponents n and p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g., a., b. and c."] },
-  { rule := rubi1214r21, ruleDecl := ``rubi1214r21, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r21Old, ruleDecl := ``rubi1214r21Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; GtQ[p, 0]; NeQ[Add[m, Multiply[-1, n], Multiply[-1, 1]], 0]; Not[IGtQ[n, 0]]; Not[And[IntegerQ[Add[n, p]], LtQ[Add[n, p, 2], 0]]]; RationalQ[n]",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "non-integer powers: the conditions require the exponents n and p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g. and c."] },
-  { rule := rubi1214r22, ruleDecl := ``rubi1214r22, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r22Old, ruleDecl := ``rubi1214r22Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; LtQ[p, -1]; GtQ[n, 0]",
@@ -1780,21 +1780,21 @@ def statedEntries : List CEntry := [
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g. and c."] },
-  { rule := rubi1214r24, ruleDecl := ``rubi1214r24, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r24Old, ruleDecl := ``rubi1214r24Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; LtQ[p, -1]; RationalQ[n]",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g., a., b. and c."] },
-  { rule := rubi1214r25, ruleDecl := ``rubi1214r25, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r25Old, ruleDecl := ``rubi1214r25Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; LtQ[p, -1]; RationalQ[n]",
       "independence: m, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., g. and c."] },
-  { rule := rubi1214r26, ruleDecl := ``rubi1214r26, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1214r26Old, ruleDecl := ``rubi1214r26Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Not[IntegerQ[p]]; EqQ[Add[m, p], 0]; GtQ[n, 0]; NeQ[Add[m, Multiply[-1, n], Multiply[-1, 1]], 0]; Or[IntegerQ[Multiply[2, p]], IntegerQ[n]]",

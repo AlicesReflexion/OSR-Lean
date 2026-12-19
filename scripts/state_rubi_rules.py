@@ -757,9 +757,13 @@ def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str]):
             r.legacy = f"rubi:{path}:{n}"
             r.description = f"RUBI {si.split_section(path)[0]} #{n}"
         if r.id in taken_ids:
+            # another section (of the other numbering) has the same number
             suf = module_suffix(path)
             r.id = r.id.replace(f"_{digits}_r", f"_{digits}_{suf}_r")
             r.decl = r.decl + suf.capitalize()
+        if r.id in taken_ids:
+            raise SystemExit(f"duplicate id {r.id} for {path}:{n}")
+        taken_ids.add(r.id)
         r.locator = f"{path}.m#{n}"
         hpath = r.home[1]
         mod = "Section" + section_digits(hpath)

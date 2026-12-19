@@ -73,8 +73,8 @@ def rubi132r13 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p:13" "1 Algebraic functions/1.3 Polynomial products/1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p.m#13"
 
 /-- RUBI 1.3.2 #4 -/
-def rubi132r4 : CRule where
-  id := "integration.rubi_1_3_2_r4"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:4"
+def rubi132r4P : CRule where
+  id := "integration.rubi_1_3_2_p_r4"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:4"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x"))) (.pow (.app2 .root (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.app2 .mul (.var "e") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))
   result := (.app2 .mul (.var "B") (.var "I1"))
@@ -89,8 +89,8 @@ def rubi132r4 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:4" "1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p.m#4"
 
 /-- RUBI 1.3.2 #5 -/
-def rubi132r5 : CRule where
-  id := "integration.rubi_1_3_2_r5"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:5"
+def rubi132r5P : CRule where
+  id := "integration.rubi_1_3_2_p_r5"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:5"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.var "a") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.pow (.app2 .mul (.var "d") (.app2 .root (.app2 .mul (.pow (.var "a") (.int 2)) (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.int (-1)) (.var "c")))) (.int 2))) (.int (-1)))) (.app1 .arctan (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.var "b")) (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.int 4) (.pow (.var "a") (.int 2))) (.pow (.var "b") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "c"))) (.var "x"))) (.app2 .mul (.app2 .mul (.var "a") (.var "b")) (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.pow (.var "a") (.int 2)) (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.int (-1)) (.var "c")))) (.int 2))) (.app2 .root (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.var "a") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1))))))
@@ -103,8 +103,8 @@ def rubi132r5 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:5" "1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p.m#5"
 
 /-- RUBI 1.3.2 #6 -/
-def rubi132r6 : CRule where
-  id := "integration.rubi_1_3_2_r6"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:6"
+def rubi132r6P : CRule where
+  id := "integration.rubi_1_3_2_p_r6"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:6"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.var "a") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")) (.pow (.app2 .mul (.var "d") (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.int (-1)) (.var "c")))) (.int 2))) (.int (-1)))) (.app1 .arctanh (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.var "b")) (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.int 4) (.pow (.var "a") (.int 2))) (.pow (.var "b") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "c"))) (.var "x"))) (.app2 .mul (.app2 .mul (.var "a") (.var "b")) (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.int (-1)) (.var "c")))) (.int 2))) (.app2 .root (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.var "a") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1))))))
@@ -146,18 +146,18 @@ def statedEntries : List CEntry := [
       "local constants: the constants of RUBI's With are substituted into the result.",
       "roots: RUBI's Rt[u, n] is read as the principal root, root(u, 2) for n = 2 and u^(1/n) otherwise; RUBI chooses among the n-th roots by the form of u.",
       optionalFinding "A., C., b., c., d. and e."] },
-  { rule := rubi132r4, ruleDecl := ``rubi132r4, proofs := [], unproved := [.real, .complex],
+  { rule := rubi132r4P, ruleDecl := ``rubi132r4P, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[B, d], Multiply[-1, 4, A, e]], 0]; EqQ[Add[Multiply[d, Add[Multiply[141, Power[d, 3]], Multiply[-1, 752, c, d, e], Multiply[-1, 400, b, Power[e, 2]]]], Multiply[16, Power[e, 2], Add[Multiply[71, Power[c, 2]], Multiply[100, a, e]]]], 0]; EqQ[Add[Multiply[144, Power[Add[Multiply[3, Power[d, 2]], Multiply[-1, 8, c, e]], 3]], Multiply[125, Power[Add[Power[d, 3], Multiply[-1, 4, c, d, e], Multiply[8, b, Power[e, 2]]], 2]]], 0]",
       optionalFinding "B., b., c., d. and e."] },
-  { rule := rubi132r5, ruleDecl := ``rubi132r5, proofs := [], unproved := [.real, .complex],
+  { rule := rubi132r5P, ruleDecl := ``rubi132r5P, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       condFinding "EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; EqQ[Add[f, g], 0]; PosQ[Multiply[Power[a, 2], Add[Multiply[2, a], Multiply[-1, c]]]]",
       "signs: RUBI's PosQ[u] and NegQ[u] are read on the values of the metavariables, as u > 0 and u < 0 (relation1#gt); RUBI also applies them to symbolic terms by their form, which the v1 conditions do not reproduce.",
       "roots: RUBI's Rt[u, n] is read as the principal root, root(u, 2) for n = 2 and u^(1/n) otherwise; RUBI chooses among the n-th roots by the form of u.",
       optionalFinding "g., e., d., b., c. and a."] },
-  { rule := rubi132r6, ruleDecl := ``rubi132r6, proofs := [], unproved := [.real, .complex],
+  { rule := rubi132r6P, ruleDecl := ``rubi132r6P, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       condFinding "EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; EqQ[Add[f, g], 0]; NegQ[Multiply[Power[a, 2], Add[Multiply[2, a], Multiply[-1, c]]]]",
       "signs: RUBI's PosQ[u] and NegQ[u] are read on the values of the metavariables, as u > 0 and u < 0 (relation1#gt); RUBI also applies them to symbolic terms by their form, which the v1 conditions do not reproduce.",

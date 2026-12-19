@@ -43,8 +43,8 @@ def rubi732r4U : CRule where
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:4" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#4"
 
 /-- RUBI 7.3.2 #11 -/
-def rubi732r11 : CRule where
-  id := "integration.rubi_7_3_2_r11"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:11"
+def rubi732r11U : CRule where
+  id := "integration.rubi_7_3_2_u_r11"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:11"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p")))
   result := (.var "I1")
@@ -56,8 +56,8 @@ def rubi732r11 : CRule where
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:11" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#11"
 
 /-- RUBI 7.3.2 #12 -/
-def rubi732r12 : CRule where
-  id := "integration.rubi_7_3_2_r12"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:12"
+def rubi732r12U : CRule where
+  id := "integration.rubi_7_3_2_u_r12"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:12"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p")))
   result := (.var "I1")
@@ -112,14 +112,14 @@ def statedEntries : List CEntry := [
       "helpers: RUBI's Unintegrable are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "a., b. and d."] },
-  { rule := rubi732r11, ruleDecl := ``rubi732r11, proofs := [], unproved := [.real, .complex],
+  { rule := rubi732r11U, ruleDecl := ``rubi732r11U, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "Not[IGtQ[p, 0]]",
       "helpers: RUBI's Unintegrable are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       "non-integer powers: the conditions require the exponent p not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "e., f., m., a., b. and d."] },
-  { rule := rubi732r12, ruleDecl := ``rubi732r12, proofs := [], unproved := [.real, .complex],
+  { rule := rubi732r12U, ruleDecl := ``rubi732r12U, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "Not[IGtQ[p, 0]]",

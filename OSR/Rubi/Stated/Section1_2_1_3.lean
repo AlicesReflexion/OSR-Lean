@@ -231,8 +231,8 @@ def rubi1213r102 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:102" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#102"
 
 /-- RUBI 1.2.1.3 #29 -/
-def rubi1213r29 : CRule where
-  id := "integration.rubi_1_2_1_3_r29"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:29"
+def rubi1213r29Old : CRule where
+  id := "integration.rubi_1_2_1_3_old_r29"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:29"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.var "I1")
@@ -376,8 +376,8 @@ def rubi1213r115 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:115" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#115"
 
 /-- RUBI 1.2.1.3 #46 -/
-def rubi1213r46 : CRule where
-  id := "integration.rubi_1_2_1_3_r46"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:46"
+def rubi1213r46Old : CRule where
+  id := "integration.rubi_1_2_1_3_old_r46"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:46"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g")))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1))))
@@ -1065,7 +1065,7 @@ def statedEntries : List CEntry := [
       "independence: m, n, p are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
       "helpers: RUBI's ExpandIntegrand are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       optionalFinding "e., m., g., n., b. and c."] },
-  { rule := rubi1213r29, ruleDecl := ``rubi1213r29, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1213r29Old, ruleDecl := ``rubi1213r29Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Multiply[b, d], Multiply[a, e]], 0]; EqQ[Add[Multiply[c, d], Multiply[b, e]], 0]; EqQ[m, p]; ILtQ[p, -1]",
@@ -1126,7 +1126,7 @@ def statedEntries : List CEntry := [
       recFinding,
       condFinding "Not[LeQ[p, -1]]",
       optionalFinding "d., e., f., g., a., b. and c."] },
-  { rule := rubi1213r46, ruleDecl := ``rubi1213r46, proofs := [], unproved := [.real, .complex],
+  { rule := rubi1213r46Old, ruleDecl := ``rubi1213r46Old, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       condFinding "EqQ[Simplify[Add[m, Multiply[2, p], 3]], 0]; EqQ[Add[Multiply[b, Add[Multiply[e, f], Multiply[d, g]]], Multiply[-1, 2, Add[Multiply[c, d, f], Multiply[a, e, g]]]], 0]",
       "helpers: RUBI's Simplify are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",

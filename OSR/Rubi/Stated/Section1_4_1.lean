@@ -156,8 +156,8 @@ def rubi91r18 : CRule where
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:18" "9 Miscellaneous/9.1 Integrand simplification rules.m#18"
 
 /-- RUBI 1.3.4 #1 -/
-def rubi134r1 : CRule where
-  id := "integration.rubi_1_3_4_r1"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:1"
+def rubi134r1Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r1"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "q"))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "q"))) (.var "p")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "p") (.var "q"))) (.int (-1)))) (.var "I1"))
@@ -170,8 +170,8 @@ def rubi134r1 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:1" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#1"
 
 /-- RUBI 1.3.4 #2 -/
-def rubi134r2 : CRule where
-  id := "integration.rubi_1_3_4_r2"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:2"
+def rubi134r2Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r2"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:2"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.var "q"))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.var "q"))) (.var "p")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.app2 .mul (.var "n") (.var "p")) (.var "q"))) (.int (-1)))) (.var "I1"))
@@ -184,8 +184,8 @@ def rubi134r2 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:2" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#2"
 
 /-- RUBI 1.3.4 #3 -/
-def rubi134r3 : CRule where
-  id := "integration.rubi_1_3_4_r3"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:3"
+def rubi134r3Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r3"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:3"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "q"))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "q"))) (.var "p")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "p") (.var "q"))) (.int (-1)))) (.var "I1"))
@@ -197,8 +197,8 @@ def rubi134r3 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:3" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#3"
 
 /-- RUBI 1.3.4 #4 -/
-def rubi134r4 : CRule where
-  id := "integration.rubi_1_3_4_r4"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:4"
+def rubi134r4Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r4"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:4"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "q"))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "q"))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "p") (.var "q"))) (.int (-1)))) (.var "I1"))
@@ -210,8 +210,8 @@ def rubi134r4 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:4" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#4"
 
 /-- RUBI 1.3.4 #10 -/
-def rubi134r10 : CRule where
-  id := "integration.rubi_1_3_4_r10"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:10"
+def rubi134r10Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r10"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:10"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "I1"))
@@ -224,8 +224,8 @@ def rubi134r10 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:10" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#10"
 
 /-- RUBI 1.3.4 #11 -/
-def rubi134r11 : CRule where
-  id := "integration.rubi_1_3_4_r11"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:11"
+def rubi134r11Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r11"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:11"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m")) (.pow (.pow (.var "x") (.var "m")) (.int (-1)))) (.var "I1"))
@@ -249,8 +249,8 @@ def rubi134r13 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:13" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#13"
 
 /-- RUBI 1.3.4 #16 -/
-def rubi134r16 : CRule where
-  id := "integration.rubi_1_3_4_r16"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:16"
+def rubi134r16Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r16"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:16"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.int (-1)))) (.var "n")))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.int (-1)))) (.var "m"))) (.var "I1"))
@@ -263,8 +263,8 @@ def rubi134r16 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:16" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#16"
 
 /-- RUBI 1.3.4 #19 -/
-def rubi134r19 : CRule where
-  id := "integration.rubi_1_3_4_r19"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:19"
+def rubi134r19Norm : CRule where
+  id := "integration.rubi_1_3_4_norm_r19"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:19"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))) (.var "n")))) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))) (.var "n2")))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))) (.var "m"))) (.var "I1"))
@@ -376,41 +376,41 @@ def statedEntries : List CEntry := [
       "independence: u, v are not in the v0.1 FreeQ list and no condition constrains them; the v1 rule declares them independent of x, so it states only the instances where they do not depend on x.",
       "non-integer powers: the conditions require the exponents m and n not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "u., a. and b."] },
-  { rule := rubi134r1, ruleDecl := ``rubi134r1, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r1Norm, ruleDecl := ``rubi134r1Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "Not[IntegerQ[q]]; Not[IntegerQ[p]]",
       "independence: u is not in the v0.1 FreeQ list and no condition constrains it; the v1 rule declares it independent of x, so it states only the instances where it does not depend on x.",
       "non-integer powers: the conditions require the exponents p and q not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "u., c., a. and b."] },
-  { rule := rubi134r2, ruleDecl := ``rubi134r2, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r2Norm, ruleDecl := ``rubi134r2Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "Not[IntegerQ[q]]; Not[IntegerQ[p]]",
       "independence: u is not in the v0.1 FreeQ list and no condition constrains it; the v1 rule declares it independent of x, so it states only the instances where it does not depend on x.",
       "non-integer powers: the conditions require the exponents p and q not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "u., c., d., a. and b."] },
-  { rule := rubi134r3, ruleDecl := ``rubi134r3, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r3Norm, ruleDecl := ``rubi134r3Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "GeQ[a, 0]",
       "independence: u is not in the v0.1 FreeQ list and no condition constrains it; the v1 rule declares it independent of x, so it states only the instances where it does not depend on x.",
       "helpers: RUBI's Simp are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       optionalFinding "u., c., a., b. and n."] },
-  { rule := rubi134r4, ruleDecl := ``rubi134r4, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r4Norm, ruleDecl := ``rubi134r4Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "Not[GeQ[a, 0]]",
       "independence: u is not in the v0.1 FreeQ list and no condition constrains it; the v1 rule declares it independent of x, so it states only the instances where it does not depend on x.",
       "helpers: RUBI's Simp are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       optionalFinding "u., c., b. and n."] },
-  { rule := rubi134r10, ruleDecl := ``rubi134r10, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r10Norm, ruleDecl := ``rubi134r10Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "IntegerQ[Simplify[Multiply[Add[m, 1], Power[n, -1]]]]",
       "helpers: RUBI's Simplify are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       optionalFinding "m., e., a., b., n. and d."] },
-  { rule := rubi134r11, ruleDecl := ``rubi134r11, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r11Norm, ruleDecl := ``rubi134r11Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "IntegerQ[Simplify[Multiply[Add[m, 1], Power[n, -1]]]]",
@@ -422,13 +422,13 @@ def statedEntries : List CEntry := [
       "independence: u is not in the v0.1 FreeQ list and no condition constrains it; the v1 rule declares it independent of x, so it states only the instances where it does not depend on x.",
       "helpers: RUBI's Simp are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).",
       optionalFinding "u., e., a., b., n., q., d. and r."] },
-  { rule := rubi134r16, ruleDecl := ``rubi134r16, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r16Norm, ruleDecl := ``rubi134r16Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "Not[IntegerQ[m]]",
       "non-integer powers: the conditions require the exponent m not to be an integer; v1 interprets arith1#power at integer exponents only, so the integrand is never defined under v1 and a v1 proof would be vacuous. Prove the rule under fractional_powers/1.",
       optionalFinding "d., a., b. and c."] },
-  { rule := rubi134r19, ruleDecl := ``rubi134r19, proofs := [], unproved := [.real, .complex],
+  { rule := rubi134r19Norm, ruleDecl := ``rubi134r19Norm, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[n2, Multiply[2, n]]; Not[IntegerQ[m]]",

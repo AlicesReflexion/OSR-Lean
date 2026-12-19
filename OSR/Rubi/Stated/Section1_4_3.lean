@@ -62,8 +62,8 @@ def rubi133r3 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:3" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#3"
 
 /-- RUBI 1.3.3 #16 -/
-def rubi133r16 : CRule where
-  id := "integration.rubi_1_3_3_r16"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:16"
+def rubi133r16Misc : CRule where
+  id := "integration.rubi_1_3_3_misc_r16"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:16"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))) (.app2 .root (.app2 .add (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.var "I1"))
@@ -80,8 +80,8 @@ def rubi133r16 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:16" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#16"
 
 /-- RUBI 1.3.3 #17 -/
-def rubi133r17 : CRule where
-  id := "integration.rubi_1_3_3_r17"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:17"
+def rubi133r17Misc : CRule where
+  id := "integration.rubi_1_3_3_misc_r17"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:17"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))) (.app2 .root (.app2 .add (.var "g") (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.var "I1"))
@@ -97,8 +97,8 @@ def rubi133r17 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:17" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#17"
 
 /-- RUBI 1.3.3 #18 -/
-def rubi133r18 : CRule where
-  id := "integration.rubi_1_3_3_r18"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:18"
+def rubi133r18Misc : CRule where
+  id := "integration.rubi_1_3_3_misc_r18"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .root (.app2 .add (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.var "I1"))
@@ -115,8 +115,8 @@ def rubi133r18 : CRule where
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:18" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#18"
 
 /-- RUBI 1.3.3 #19 -/
-def rubi133r19 : CRule where
-  id := "integration.rubi_1_3_3_r19"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:19"
+def rubi133r19Misc : CRule where
+  id := "integration.rubi_1_3_3_misc_r19"; legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:19"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "g") (.app2 .mul (.var "i") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.var "I1"))
@@ -386,25 +386,25 @@ def statedEntries : List CEntry := [
       condFinding "NeQ[Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[f, 2]]], 0]; NeQ[Add[Multiply[b, Power[e, 2]], Multiply[-1, d, Power[f, 2]]], 0]",
       "independence: u is not in the v0.1 FreeQ list and no condition constrains it; the v1 rule declares it independent of x, so it states only the instances where it does not depend on x.",
       optionalFinding "e., a., b., f., c. and d."] },
-  { rule := rubi133r16, ruleDecl := ``rubi133r16, proofs := [], unproved := [.real, .complex],
+  { rule := rubi133r16Misc, ruleDecl := ``rubi133r16Misc, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; EqQ[Add[Multiply[c, h], Multiply[-1, b, i]], 0]; IGtQ[Add[m, Multiply[1, Power[2, -1]]], 0]; Not[GtQ[Multiply[i, Power[c, -1]], 0]]",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       optionalFinding "g., h., i., m., d., e., f., a., b., c. and n."] },
-  { rule := rubi133r17, ruleDecl := ``rubi133r17, proofs := [], unproved := [.real, .complex],
+  { rule := rubi133r17Misc, ruleDecl := ``rubi133r17Misc, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; IGtQ[Add[m, Multiply[1, Power[2, -1]]], 0]; Not[GtQ[Multiply[i, Power[c, -1]], 0]]",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       optionalFinding "i., m., d., e., f., c. and n."] },
-  { rule := rubi133r18, ruleDecl := ``rubi133r18, proofs := [], unproved := [.real, .complex],
+  { rule := rubi133r18Misc, ruleDecl := ``rubi133r18Misc, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; EqQ[Add[Multiply[c, h], Multiply[-1, b, i]], 0]; ILtQ[Add[m, Multiply[-1, 1, Power[2, -1]]], 0]; Not[GtQ[Multiply[i, Power[c, -1]], 0]]",
       "independence: m is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
       optionalFinding "g., h., i., m., d., e., f., a., b., c. and n."] },
-  { rule := rubi133r19, ruleDecl := ``rubi133r19, proofs := [], unproved := [.real, .complex],
+  { rule := rubi133r19Misc, ruleDecl := ``rubi133r19Misc, proofs := [], unproved := [.real, .complex],
     findings := ["stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list; no proof or counterexample yet.",
       recFinding,
       condFinding "EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; ILtQ[Add[m, Multiply[-1, 1, Power[2, -1]]], 0]; Not[GtQ[Multiply[i, Power[c, -1]], 0]]",
