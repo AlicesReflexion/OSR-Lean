@@ -5,6 +5,7 @@ public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
 public import OSR.Rubi.Section1_2_1_3
+public import OSR.Rubi.Section7_3_4
 
 @[expose] public section
 
@@ -164,6 +165,42 @@ def catalog : List Entry := [
     proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c2_holdsF_real),
       (.complex, ``Rubi.Section1_2_1_3.r1213c2_holdsF_complex)] },
   { rule := Lp50Algebra.r1213c66, ruleDecl := ``Lp50Algebra.r1213c66,
-    proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c66_holdsF_real)] }]
+    proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c66_holdsF_real)] },
+  { rule := Lp45HyperRules.cothLowerWeight, ruleDecl := ``Lp45HyperRules.cothLowerWeight,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothLowerWeight_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothLowerWeight_holdsF_complex)] },
+  { rule := Lp45HyperRules.cothRaiseWeight, ruleDecl := ``Lp45HyperRules.cothRaiseWeight,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothRaiseWeight_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothRaiseWeight_holdsF_complex)] },
+  { rule := IntegrationRec140.rubi734r5, ruleDecl := ``IntegrationRec140.rubi734r5,
+    proofs := [(.real, ``Rubi.Section7_3_4.rubi734r5_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.rubi734r5_holdsF_complex)] },
+  { rule := Lp42HyperRules.cothPolynomialSplit, ruleDecl := ``Lp42HyperRules.cothPolynomialSplit,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothPolynomialSplit_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothPolynomialSplit_holdsF_complex)] },
+  { rule := Lp42HyperRules.cothLogSplit, ruleDecl := ``Lp42HyperRules.cothLogSplit,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothLogSplit_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothLogSplit_holdsF_complex)] },
+  { rule := Lp42HyperRules.cothLogDifference, ruleDecl := ``Lp42HyperRules.cothLogDifference,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothLogDifference_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothLogDifference_holdsF_complex)] },
+  { rule := IntegrationRec128.rubi734r132, ruleDecl := ``IntegrationRec128.rubi734r132,
+    proofs := [(.real, ``Rubi.Section7_3_4.rubi734r132_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.rubi734r132_holdsF_complex)] },
+  { rule := IntegrationRec139.rubi734r107, ruleDecl := ``IntegrationRec139.rubi734r107,
+    proofs := [(.real, ``Rubi.Section7_3_4.rubi734r107_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.rubi734r107_holdsF_complex)] },
+  { rule := IntegrationRec139.rubi734r130, ruleDecl := ``IntegrationRec139.rubi734r130,
+    proofs := [(.real, ``Rubi.Section7_3_4.rubi734r130_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.rubi734r130_holdsF_complex)] },
+  { rule := Lp46HyperRules.cothLowerTwo, ruleDecl := ``Lp46HyperRules.cothLowerTwo,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothLowerTwo_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothLowerTwo_holdsF_complex)] },
+  { rule := Lp46HyperRules.cothRaiseTwo, ruleDecl := ``Lp46HyperRules.cothRaiseTwo,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothRaiseTwo_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothRaiseTwo_holdsF_complex)] },
+  { rule := IntegrationRec141.rubi734r95, ruleDecl := ``IntegrationRec141.rubi734r95,
+    proofs := [(.real, ``Rubi.Section7_3_4.rubi734r95_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.rubi734r95_holdsF_complex)] }]
 
 end OSR.FractionalPower
