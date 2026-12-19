@@ -978,12 +978,19 @@ def render_aggregate(modules: list[str], unsupported: list, stated_legacy: list)
     lines += [f"  · exact OSR.Rubi.{m}.statedEntries_wellFormed e h" for m in modules]
     lines.append("")
     lines.append("/-- Legacy ids of the stated rules; `Integration.notMigrated` drops them. -/")
-    lines.append("def statedLegacyIds : List String := [")
-    lines.append(",\n".join(f"  {lean_str(l)}" for l in stated_legacy) + "]")
+    lines.append("def statedLegacyIds : List String := entries.filterMap (·.rule.legacyId)")
     lines.append("")
+    # A list literal of a few thousand elements exceeds the elaborator's
+    # recursion depth: write it in parts.
+    parts = [unsupported[i:i + 400] for i in range(0, len(unsupported), 400)] or [[]]
+    for i, part in enumerate(parts):
+        lines.append(f"/-- Part {i + 1} of `unsupported`. -/")
+        lines.append(f"def unsupported{i + 1} : List (String × String) := [")
+        lines.append(",\n".join(f"  ({lean_str(l)},\n    {lean_str(w)})" for l, w in part) + "]")
+        lines.append("")
     lines.append("/-- Rules that cannot be stated in OSR v1: legacy id and reason. -/")
-    lines.append("def unsupported : List (String × String) := [")
-    lines.append(",\n".join(f"  ({lean_str(l)},\n    {lean_str(w)})" for l, w in unsupported) + "]")
+    lines.append("def unsupported : List (String × String) :=")
+    lines.append("  " + " ++ ".join(f"unsupported{i + 1}" for i in range(len(parts))))
     lines.append("")
     lines.append("end OSR.Rubi.Stated")
     return "\n".join(lines) + "\n"
