@@ -214,7 +214,10 @@ def build(export: dict, report: dict, sources: dict, issue_map: dict, commit: st
     out_rows = []
     for p in paths:
         for n, row in sorted(by_section[p], key=lambda t: t[0]):
-            out_rows.append(compact(sec_index[p], n, row))
+            out = compact(sec_index[p], n, row)
+            if (p, n) in release:
+                out["also"] = 1  # a release entry has the same section and number
+            out_rows.append(out)
         for n, row in sorted(rel_by_section[p], key=lambda t: t[0]):
             out_rows.append(compact(sec_index[p], n, row))
 
@@ -359,8 +362,10 @@ def section_line(s: dict) -> str:
     if c.get("x"):
         cx.append(f"unsupported {fmt(c['x'])}")
     n = k["total"]
+    rel = s["release"]["total"]
+    extra = f"; {fmt(rel)} release entr{'y' if rel == 1 else 'ies'}" if rel else ""
     return (f"- [ ] {s['num']} ({s['title']}): {fmt(n)} rule{'s' if n != 1 else ''} — "
-            f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}")
+            f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}{extra}")
 
 
 def issue_body(data: dict, c: dict) -> str:
@@ -383,6 +388,8 @@ def issue_body(data: dict, c: dict) -> str:
         f"See [CONTRIBUTING.md]({m['contributing']}) for what to do and the bar a pull request must meet, "
         f"and the [status page]({SITE_URL}) for every rule's status and Lean theorems.",
         "",
+        "Release entries are rules of a later Rubi maintenance release, already stated in Lean; before stating "
+        "a not-started rule, check on the status page whether a release entry with the same number covers it. "
         "Rules that need non-integer powers are not open yet: their interpretation is being designed. "
         "Some section numbers appear twice (Rubi 4.17.3.0 renumbered parts of chapters 1, 7, and 9); "
         "the title tells them apart.",

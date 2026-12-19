@@ -182,7 +182,7 @@ function render(){
       html+=`<tr class="grp"><td colspan="4"><b>${esc(s.num)} ${esc(s.title)}</b> <span class="dim small">${esc(s.path.split('/').slice(0,-1).join(' / '))}</span><span class="small dim">${fmt(s.rubi.total)} rules · ${secCounts(s.rubi)}${s.release.total?` · ${fmt(s.release.total)} release entries`:''} · <a href="${esc(c.issue)}">Chapter ${c.num} tracking issue</a></span></td></tr>`;
     }
     const recs=r.recs||[];
-    const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code> · ℝ ${esc(L[x.R])} · ℂ ${esc(L[x.C])}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
+    const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code> · ℝ ${esc(L[x.R])} · ℂ ${esc(L[x.C])}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'')+(r.also?`${recs.length||r.why?'<br>':''}<span class="dim">A release entry with the same number is listed below; check whether it already covers this rule.</span>`:'');
     html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.rel?' <span class="dim">(release entry)</span>':''}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
