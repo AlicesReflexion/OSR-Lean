@@ -911,6 +911,7 @@ check:
 	lake env leanchecker OSR.Handoff.Lp66Cx1
 	lake env leanchecker OSR.Handoff.Lp66Cx2
 	lake env leanchecker OSR.Handoff.Lp66Cx3
+	lake env leanchecker OSR.IntegrationIntegerOrderFree
 	lake env leanchecker OSR.FractionalPower.Semantics
 	lake env leanchecker OSR.FractionalPower.Toolkit
 	lake env leanchecker OSR.FractionalPower.Direct
