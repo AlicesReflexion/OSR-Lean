@@ -4,6 +4,7 @@ public import OSR.FractionalPower.Direct
 public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
+public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section1_2_1_3
 
 @[expose] public section
@@ -127,6 +128,30 @@ def catalog : List Entry := [
     proofs := [(.real, ``rubi1134r28IntOrderFree_real), (.complex, ``rubi1134r28IntOrderFree_complex)] },
   { rule := Rubi.Section1_1_3_4.rubi1134r29IntOrderFree, ruleDecl := ``Rubi.Section1_1_3_4.rubi1134r29IntOrderFree,
     proofs := [(.real, ``rubi1134r29IntOrderFree_real), (.complex, ``rubi1134r29IntOrderFree_complex)] },
+  { rule := Lp47Algebra.r1111c2, ruleDecl := ``Lp47Algebra.r1111c2,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.r1111c2_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.r1111c2_holdsF_complex)] },
+  { rule := Lp47Algebra.r1111c3, ruleDecl := ``Lp47Algebra.r1111c3,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.r1111c3_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.r1111c3_holdsF_complex)] },
+  { rule := Lp47Algebra.r1111c5, ruleDecl := ``Lp47Algebra.r1111c5,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.r1111c5_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.r1111c5_holdsF_complex)] },
+  { rule := Lp47Algebra.r1111c6, ruleDecl := ``Lp47Algebra.r1111c6,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.r1111c6_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.r1111c6_holdsF_complex)] },
+  { rule := Lp49Algebra.r1111c9Nondeg, ruleDecl := ``Lp49Algebra.r1111c9Nondeg,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.r1111c9Nondeg_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.r1111c9Nondeg_holdsF_complex)] },
+  { rule := Lp39NewAlgebra.scaledPower, ruleDecl := ``Lp39NewAlgebra.scaledPower,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.scaledPower_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.scaledPower_holdsF_complex)] },
+  { rule := Lp39AlgebraRepairs.scaledAffineNondeg, ruleDecl := ``Lp39AlgebraRepairs.scaledAffineNondeg,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.scaledAffineNondeg_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.scaledAffineNondeg_holdsF_complex)] },
+  { rule := PolynomialEndpoints.scaledFlat, ruleDecl := ``PolynomialEndpoints.scaledFlat,
+    proofs := [(.real, ``Rubi.Section1_1_1_1.scaledFlat_holdsF_real),
+      (.complex, ``Rubi.Section1_1_1_1.scaledFlat_holdsF_complex)] },
   { rule := Lp44Algebra.r1213c9, ruleDecl := ``Lp44Algebra.r1213c9,
     proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c9_holdsF_real),
       (.complex, ``Rubi.Section1_2_1_3.r1213c9_holdsF_complex)] },
