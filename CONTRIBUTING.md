@@ -24,7 +24,8 @@ Each rule has one status per domain. What helps depends on the status:
 | Not started | State the rule in the OSR v1 format (a `CRule`), then prove it or refute it, over ℝ and, if you can, over ℂ. |
 | Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
 | Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
-| Not migrated | The rule needs powers with non-integer or symbolic exponents. Their interpretation is being designed now; please do not start on these without asking on the tracking issue. |
+| Non-integer powers, not yet stated | The rule needs powers with non-integer or symbolic exponents, which v1 cannot state. State it and prove it under the extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
+| Proved, but not for non-integer powers | A v1 proof covers integer exponents only. Proving the rule under `fractional_powers/1` as well covers the other exponents; the status page then marks it "also for non-integer powers". |
 
 Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
 `Coefficient`, …) that have no symbol in the registry
@@ -222,6 +223,50 @@ starting `"corrected: corrects …"`). Because the variant shares the parent's
 Put the proof in your section module, then edit the rule's existing
 `CEntry` in `OSR/Integration.lean`: move the domain from `unproved` to
 `proofs` and update the `complex:` finding. Do not change any other entry.
+
+### Rules with non-integer powers
+
+OSR v1 reads `arith1#power(u, p)` only at integer exponents. The extension
+`fractional_powers/1` gives the same rule data a second reading in which
+`u ^ p` is `Real.rpow u p` over ℝ (for `u > 0`, or `u ≠ 0` with an integer
+exponent) and the principal `Complex.cpow u p` over ℂ (for `u` off the
+branch cut, or `u ≠ 0` with an integer exponent). Every other symbol keeps
+its v1 meaning. The semantics is
+[`OSR/FractionalPower/Semantics.lean`](OSR/FractionalPower/Semantics.lean),
+and [docs/fork-changes.md](docs/fork-changes.md) explains it. A rule's
+statement under the extension is `rule.HoldsF d`: the v1 statement with the
+extension's evaluation and definedness.
+
+Release rule 1.1.1.1 #4 is a complete example
+([`OSR/FractionalPower/Binomial.lean`](OSR/FractionalPower/Binomial.lean)):
+`r1111c4_holds` proves the rule once over any field with a `PowerCalc`
+structure ([`OSR/FractionalPower/Toolkit.lean`](OSR/FractionalPower/Toolkit.lean)),
+and `r1111c4_real` and `r1111c4_complex` instantiate it:
+
+```lean
+theorem r1111c4_real : OSR.Lp47Algebra.r1111c4.HoldsF .real := …
+theorem r1111c4_complex : OSR.Lp47Algebra.r1111c4.HoldsF .complex := …
+```
+
+To prove a rule under the extension:
+
+1. State the rule as for v1 (it must be an entry of the v1 catalogue; the
+   export checks this). If the rule is listed in `Integration.notMigrated`,
+   remove it there. Leave its v1 domains unproved where v1 cannot read it:
+   a v1 proof of a rule whose conditions no integer exponent meets would be
+   vacuous.
+2. Prove it in a module named after your section,
+   `OSR/FractionalPower/Section1_1_1_2.lean`, namespace `OSR.FractionalPower`,
+   with the theorem names `<declaration>_real` and `<declaration>_complex`.
+3. Import the module in
+   [`OSR/FractionalPower/Catalog.lean`](OSR/FractionalPower/Catalog.lean)
+   and add an `Entry` naming the rule and its theorems.
+
+`just export` audits each record (the rule equals its v1 entry, each theorem
+has type `HoldsF` of that rule and uses only the standard axioms) and writes
+`integration.fractional_powers.json`. The status inventory counts a rule
+proved only under the extension as "proved under fractional_powers/1", apart
+from v1 proofs.
 
 ### Generated files
 
