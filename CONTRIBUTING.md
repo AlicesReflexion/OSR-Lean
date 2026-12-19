@@ -5,10 +5,10 @@ one in Lean 4 with Mathlib, over ℝ and over ℂ. Rubi has over 8,000 rules.
 Every rule OSR can express is now stated in Lean: the ones not stated by hand
 were generated from Rubi's rule data by `scripts/state_rubi_rules.py`, and the
 rest are marked unsupported because they use a function or a Rubi construct
-OSR has no semantics for. The open work is proving and refuting: the generated
-statements are all unproved, and many hand-stated rules still need a proof over
-ℂ, a corrected variant, or a proof for non-integer powers. Help is welcome,
-whether you prove one rule or a whole section.
+OSR has no semantics for. The open work is proving and refuting: extending
+proofs that cover integer exponents only to every exponent, proving the
+generated statements (all unproved), proving rules over ℂ, and correcting
+refuted ones. Help is welcome, whether you prove one rule or a whole section.
 
 - [Status page](https://sharom-labs.github.io/OSR-Lean/): every rule, its
   status, and its Lean theorems.
@@ -30,7 +30,7 @@ Each rule has one status per domain. What helps depends on the status:
 | Unsupported | The rule uses a function (an elliptic integral, `Erf`, a polylogarithm, …), the imaginary unit, or a Rubi construct (`IntPart`, `Coeff`, a wildcard for a function of `x`, …) that OSR has no semantics for; the status page names it. It needs a registry change first: say so on the tracking issue. Over ℂ, unsupported can also mean that one symbol of a stated rule has no complex interpretation yet. |
 | Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
 | Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
-| Proved, but not for non-integer powers | A v1 proof covers integer exponents only. Proving the rule under `fractional_powers/1` as well covers the other exponents; the status page then marks it "also for non-integer powers". |
+| Proved for integer exponents only | The most valuable open work. OSR v1 reads a power only at integer exponents, so a v1 proof of a rule with a symbolic exponent, such as (a+b x)^m, says nothing about m = 1/2 unless the rule's conditions force the exponent to be an integer. Prove the rule under the non-integer power extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)); it then counts as proved for every exponent. |
 
 Unsupported rules use Rubi helpers or functions (`IntPart`, `Coefficient`,
 `Erf`, …) that have no symbol in the registry (`OSR/Semantics.lean`). If a rule
@@ -295,9 +295,14 @@ To prove a rule under the extension:
 
 `just export` audits each record (the rule equals its v1 entry, each theorem
 has type `HoldsF` of that rule and uses only the standard axioms) and writes
-`integration.fractional_powers.json`. The status inventory counts a rule
-proved only under the extension as "proved under fractional_powers/1", apart
-from v1 proofs.
+`integration.fractional_powers.json`. The status inventory counts a rule as
+proved for every exponent once it is proved under the extension, or once its
+v1 proof has only integer exponents (constants, or variables that its
+conditions force to be integers); otherwise a v1 proof counts as proved for
+integer exponents only. Over ℝ, instances with a negative base and a
+non-integer exponent are excluded, not unproved: such a power is undefined in
+the reals. Over ℂ, bases on the branch cut (the non-positive reals) are
+excluded except for integer exponents.
 
 ### Generated files
 

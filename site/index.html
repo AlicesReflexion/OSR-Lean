@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <style>
-:root{color-scheme:dark;--bg:#0f1217;--panel:#171b22;--ink:#e8e6e1;--dim:#a3a7ae;--rule:#2a303a;--link:#7cbcf0;--pr:#5aa9e6;--pv:#2d6aa3;--rf:#e5484d;--un:#c9a227;--ux:#8a7425;--nm:#8b7fb0;--ns:#3d434d;--ex:#3fb6a8;--exv:#2a7f76}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f4f4f1;--ink:#10131a;--dim:#525865;--rule:#d9d9d4;--link:#0b5394;--pr:#0b4f8a;--pv:#6c9ccc;--rf:#c1121f;--un:#a37f00;--ux:#d4bb5c;--nm:#6b5ca5;--ns:#d0d3d8;--ex:#0f7d70;--exv:#7cc4b9}
+:root{color-scheme:dark;--bg:#0f1217;--panel:#171b22;--ink:#e8e6e1;--dim:#a3a7ae;--rule:#2a303a;--link:#7cbcf0;--pr:#5aa9e6;--pv:#2d6aa3;--rf:#e5484d;--un:#c9a227;--ux:#8a7425;--nm:#8b7fb0;--ns:#3d434d;--pi:#a9d4f5;--piv:#7aa2c8}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f4f4f1;--ink:#10131a;--dim:#525865;--rule:#d9d9d4;--link:#0b5394;--pr:#0b4f8a;--pv:#6c9ccc;--rf:#c1121f;--un:#a37f00;--ux:#d4bb5c;--nm:#6b5ca5;--ns:#d0d3d8;--pi:#b9d3ea;--piv:#d5e3f1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
@@ -27,7 +27,11 @@ h3{font-size:18px;margin:0 0 6px}
 p{max-width:72ch;margin:0 0 12px}
 .dim{color:var(--dim)}
 .small{font-size:14px}
-.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0 8px;padding:16px 0;border-block:1px solid var(--rule)}
+.figs{margin:22px 0 8px;padding:16px 0;border-block:1px solid var(--rule);display:grid;grid-template-columns:2em repeat(var(--cols,7),auto);gap:14px 28px;align-items:start}
+.figs .dom{font-style:normal;font-size:clamp(20px,2.4vw,26px);color:var(--dim);line-height:1.6}
+.fig span{display:block;max-width:12em}
+.fig small{display:block;font-size:12px}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs .dom{grid-column:1/-1;line-height:1}.figs .empty{display:none}.fig span{max-width:none}}
 .fig b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
 .fig span{font-size:14px;color:var(--dim)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:18px 0}
@@ -81,6 +85,8 @@ footer p{font-size:14px;color:var(--dim)}
 }
 .scope{max-width:60rem;margin:10px 0 14px;padding:10px 14px;border-left:3px solid currentColor;opacity:.95}
 .about{max-width:60rem;margin:8px 0}
+.about summary{cursor:pointer}
+.about p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -88,8 +94,7 @@ footer p{font-size:14px;color:var(--dim)}
 <div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#why">Why</a><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
 <h1 id="title">Rubi's integration rules in Lean</h1>
 <p id="lede">Loading the rule data…</p>
-<p class="about"><b>What is Rubi?</b> <a href="https://rulebasedintegration.org/">Rubi</a> (rule-based integration), created by Albert D. Rich, is a collection of over 8,000 rules for finding antiderivatives. Each rule recognizes integrands of one form, such as (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>, and, under stated conditions on the parameters, gives the antiderivative or rewrites the integral into simpler ones. Applied repeatedly, the rules integrate a very wide range of functions, often more compactly than general-purpose algorithms, and Rubi has been adopted by several computer algebra systems. Because every rule is a self-contained mathematical claim, each one can be proved, or shown false, on its own.</p>
-<p class="about"><b>What is Lean?</b> <a href="https://lean-lang.org/">Lean 4</a> is a proof assistant: a small kernel checks every step of every proof. <a href="https://leanprover-community.github.io/">Mathlib</a> is its library of formalized mathematics, which defines the real and complex functions the rules are stated with.</p>
+<details class="about"><summary><b>What is Rubi?</b></summary><p><a href="https://rulebasedintegration.org/">Rubi</a> (rule-based integration), created by Albert D. Rich, is a collection of over 8,000 rules for finding antiderivatives. Each rule recognizes integrands of one form, such as (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>, and, under stated conditions on the parameters, gives the antiderivative or rewrites the integral into simpler ones. Applied repeatedly, the rules integrate a very wide range of functions, often more compactly than general-purpose algorithms, and Rubi has been adopted by several computer algebra systems. Because every rule is a self-contained mathematical claim, each one can be proved, or shown false, on its own.</p></details>
 <p id="scope" class="scope"></p>
 <div class="figs" id="figs"></div>
 <div class="legend" id="legend"></div>
@@ -101,11 +106,11 @@ footer p{font-size:14px;color:var(--dim)}
 <h2>What each status means</h2>
 <p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof.</p>
 <div class="cols">
-<div><b>Proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined near every point where the integrand is, and its derivative is the integrand. The proof uses only Lean's standard axioms. <em>Mapping provisional</em> (ℂ only) means proved, but the link from one of the rule's symbols to a Mathlib complex function is still under review.</div>
+<div><b>Proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined near every point where the integrand is, and its derivative is the integrand, for every exponent: over ℝ for every real exponent, over ℂ for every complex exponent. Over ℝ a non-integer power needs a positive base: a negative base with a non-integer exponent is undefined in the reals, so those instances are excluded, not unproved. Over ℂ the principal power is used, and bases on the branch cut (the non-positive reals) are excluded except for integer exponents. The proof uses only Lean's standard axioms. <em>Mapping provisional</em> (ℂ only) means proved, but the link from one of the rule's symbols to a Mathlib complex function is still under review.</div>
 <div><b>Refuted</b>Lean proves the rule false as transcribed: there is an instance that meets the conditions where the integrand is defined and the result is undefined or has the wrong derivative. Usually a side condition is missing or a branch cut interferes. <b>To help:</b> find the missing condition and prove a corrected variant.</div>
-<div><b>Unproved</b>Stated, with no proof or refutation yet. Most of these were stated mechanically from Rubi's rule data; their findings say how each Rubi construct was read, and a <em>heuristic</em> finding names a Rubi test that has no fixed mathematical meaning and is left out of the statement. Over ℂ, a real proof does not carry over: the complex logarithm, powers, and inverse functions have branch cuts. A rule whose integrand needs non-integer powers is proved under <code>fractional_powers/1</code>, since its v1 statement says nothing. <b>To help:</b> prove it, or refute it with a counterexample.</div>
+<div><b>Unproved</b>Stated, with no proof or refutation yet. Most of these were stated mechanically from Rubi's rule data; their findings say how each Rubi construct was read, and a <em>heuristic</em> finding names a Rubi test that has no fixed mathematical meaning and is left out of the statement. Over ℂ, a real proof does not carry over: the complex logarithm, powers, and inverse functions have branch cuts. A rule whose integrand needs non-integer powers is proved under the non-integer power extension (<code>fractional_powers/1</code>), since its v1 statement says nothing. <b>To help:</b> prove it, or refute it with a counterexample.</div>
 <div><b>Unsupported</b>The rule uses a function (an elliptic integral, <code>Erf</code>, a polylogarithm, …), the imaginary unit, or a Rubi construct (<code>IntPart</code>, <code>Coeff</code>, a wildcard for a function of x, …) that OSR has no semantics for, so it cannot be stated yet; the rule's row names what is missing. Over ℂ, it can also mean that a symbol of a stated rule has no complex interpretation yet. <b>To help:</b> propose the missing semantics on the tracking issue.</div>
-<div><b>Proved under fractional_powers/1</b>Proved only under the extension <code>fractional_powers/1</code>, which reads powers with non-integer exponents: <code>Real.rpow</code> over ℝ (base &gt; 0, or nonzero with an integer exponent) and the principal <code>Complex.cpow</code> over ℂ (base off the branch cut, or nonzero with an integer exponent). OSR v1 reads a power only at integer exponents, so a v1 proof covers those instances only. A rule proved in v1 that also has an extension proof is marked <em>also for non-integer powers</em>.</div>
+<div><b>Proved for integer exponents only</b>Proved in OSR v1, which reads a power only when its exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about other values such as m = 1/2. <b>To help:</b> prove the rule for every exponent under the non-integer power extension (in the data, <code>fractional_powers/1</code>), which reads such powers with <code>Real.rpow</code> over ℝ and the principal <code>Complex.cpow</code> over ℂ; CONTRIBUTING.md shows how. This is the most valuable open work.</div>
 <div><b>Non-integer powers, not yet stated</b>The rule needs powers with non-integer or symbolic exponents, which v1 cannot state, and has no statement yet. <b>To help:</b> state it under <code>fractional_powers/1</code>; CONTRIBUTING.md shows how.</div>
 <div><b>Not started</b>In Rubi (<code>data/rubi-release-rules.tsv</code> or <code>data/rubi-rules.tsv</code>) but not yet stated in Lean, and not marked unsupported.</div>
 </div>
@@ -158,7 +163,7 @@ footer p{font-size:14px;color:var(--dim)}
 
 <script>
 {
-const COLOR={p:'var(--pr)',pv:'var(--pv)',e:'var(--ex)',ev:'var(--exv)',r:'var(--rf)',u:'var(--un)',x:'var(--ux)',nm:'var(--nm)',ns:'var(--ns)'};
+const COLOR={p:'var(--pr)',pv:'var(--pv)',i:'repeating-linear-gradient(135deg,var(--pr) 0 3px,var(--pi) 3px 6px)',iv:'repeating-linear-gradient(135deg,var(--pv) 0 3px,var(--piv) 3px 6px)',r:'var(--rf)',u:'var(--un)',x:'var(--ux)',nm:'var(--nm)',ns:'var(--ns)'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(n||0).toLocaleString('en-US');
@@ -182,12 +187,11 @@ function chartRow(name,sub,k){
   if(!k.total)return'';
   return `<div class="lbl">${esc(name)}<small>${esc(sub)}</small></div><div class="pair"><span class="dom">ℝ</span>${bar(name,'R',k.R,k.total)}<span class="dom">ℂ</span>${bar(name,'C',k.C,k.total)}</div>`;
 }
-const pR=c=>(c.p||0)+(c.e||0),pC=c=>(c.p||0)+(c.pv||0)+(c.e||0)+(c.ev||0);
-const extNote=(r,d)=>r.x&&r.x.includes(d)&&r[d]!=='e'&&r[d]!=='ev'?`<br><span class="dim small">also for non-integer powers, under ${esc(EXT)}</span>`:'';
+const pF=c=>(c.p||0)+(c.pv||0),pI=c=>(c.i||0)+(c.iv||0);
 function secCounts(k){
   const R=k.R,C=k.C,o=[];
-  o.push(`ℝ: ${fmt(pR(R))} proved`+(R.ext?` (${fmt(R.ext)} also for non-integer powers)`:'')+`, ${fmt(R.r)} refuted, ${fmt(R.u)} unproved, ${fmt(R.x)} unsupported`+(R.nm?`, ${fmt(R.nm)} with non-integer powers not yet stated`:'')+(R.ns?`, ${fmt(R.ns)} not started`:''));
-  o.push(`ℂ: ${fmt(pC(C))} proved, ${fmt(C.r)} refuted, ${fmt(C.u)} unproved, ${fmt(C.x)} unsupported`);
+  o.push(`ℝ: ${fmt(pF(R))} proved, ${fmt(pI(R))} integer exponents only, ${fmt(R.r)} refuted, ${fmt(R.u)} unproved, ${fmt(R.x)} unsupported`+(R.nm?`, ${fmt(R.nm)} with non-integer powers not yet stated`:'')+(R.ns?`, ${fmt(R.ns)} not started`:''));
+  o.push(`ℂ: ${fmt(pF(C))} proved, ${fmt(pI(C))} integer exponents only, ${fmt(C.r)} refuted, ${fmt(C.u)} unproved, ${fmt(C.x)} unsupported`);
   return o.join('; ');
 }
 function render(){
@@ -204,33 +208,37 @@ function render(){
       html+=`<tr class="grp"><td colspan="4"><b>${esc(s.num)} ${esc(s.title)}</b>${s.old?' (Rubi 4.16.1 numbering)':''} <span class="dim small">${esc(s.path.split('/').slice(0,-1).join(' / '))}</span><span class="small dim">${fmt(s.rubi.total)} rules · ${secCounts(s.rubi)} · <a href="${esc(c.issue)}">Chapter ${c.num} tracking issue</a></span></td></tr>`;
     }
     const recs=r.recs||[];
-    const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code>${x.ext?` <span class="dim">(${esc(x.ext)})</span>`:''} · ℝ ${esc(x.R?L[x.R]:'no record')} · ℂ ${esc(x.C?L[x.C]:'no record')}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
+    const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code>${x.ext?` <span class="dim">(non-integer power extension)</span>`:''} · ℝ ${esc(x.R?L[x.R]:'no record')} · ℂ ${esc(x.C?L[x.C]:'no record')}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
     const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
-    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${also}</td><td data-l="Over ℝ">${chip(r.R)}${extNote(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${extNote(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${also}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
   $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
 }
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);return r.json()}).then(d=>{
   D=d;L=d.meta.labels;K=d.meta.kinds;ORDER=d.meta.order;rows=d.rows;EXT=(d.meta.extensions||[]).join(' and ');
-  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer powers ':''}`+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
+  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer power extension ':''}${L[r.R]} ${L[r.C]} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
-  const PR=pR(R);
-  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals.`;
+  const PR=pF(R),IR=pI(R);
+  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals for every real exponent; ${fmt(IR)} more are proved for integer exponents only.`;
   const ST=N-(R.ns||0)-(R.nm||0)-(R.x||0);
   $('why-refuted').textContent=fmt(R.r);
-  $('scope').innerHTML=`<b>Every rule OSR can express is stated:</b> ${fmt(ST)} of Rubi's ${fmt(N)} rules (${pct(ST,N)}%), most of them generated from Rubi's rule data and still unproved. The other ${fmt(N-ST)} use a function or a Rubi construct that OSR has no semantics for yet (unsupported). The open work is proving and refuting the stated rules: over ℝ, over ℂ, and for non-integer powers.`;
-  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, and ${pct(N-ST,N)}% unsupported.`;
-  $('figs').innerHTML=[[PR,'proved over ℝ'+((R.e||0)?`, ${fmt(R.e)} of them only under ${EXT}`:'')],[pC(C),'proved over ℂ'+((C.e||0)+(C.ev||0)?`, ${fmt((C.e||0)+(C.ev||0))} of them only under ${EXT}`:'')],...(EXT?[[R.ext||0,`proved over ℝ also for non-integer powers, under ${EXT}`]]:[]),[R.r,'refuted over ℝ, as transcribed'],[R.u||0,'stated over ℝ, unproved'],[C.u||0,'stated over ℂ, unproved'],[R.x||0,'unsupported: no OSR semantics yet'],...((R.nm||0)?[[R.nm,'with non-integer powers, not yet stated']]:[]),...((R.ns||0)?[[R.ns,'not started']]:[])].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
+  $('scope').innerHTML=`<b>Every rule OSR can express is stated:</b> ${fmt(ST)} of Rubi's ${fmt(N)} rules (${pct(ST,N)}%), most of them generated from Rubi's rule data and still unproved. The other ${fmt(N-ST)} use a function or a Rubi construct that OSR has no semantics for yet (unsupported). The open work is proving and refuting the stated rules: extending proofs that cover integer exponents only to every exponent, proving the generated rules, proving rules over ℂ, and correcting refuted ones.`;
+  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: over ℝ, ${pct(PR,N)}% proved for every real exponent, ${pct(IR,N)}% for integer exponents only, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, and ${pct(N-ST,N)}% unsupported.`;
+  const cols=[['proved',PR,pF(C)],['integer exponents only',IR,pI(C)],['refuted',R.r,C.r],['unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['unsupported',R.x||0,C.x||0]]:[]),...((R.nm||0)||(C.nm||0)?[['not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['not started',R.ns,C.ns]]:[])];
+  const sub={R:['',''],C:[C.pv?`${fmt(C.pv)} mapping provisional`:'',C.iv?`${fmt(C.iv)} mapping provisional`:'']};
+  const cell=(n,l,s)=>n==null?'<div class="fig empty"></div>':`<div class="fig"><b>${fmt(n)}</b><span>${l}${s?`<small>${s}</small>`:''}</span></div>`;
+  $('figs').style.setProperty('--cols',cols.length);
+  $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([l,...v],j)=>cell(v[i-1],l,sub[k][j]||'')).join('')).join('');
   $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
-  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`+(c.rubi.R.ext?` · ${fmt(c.rubi.R.ext)} also for non-integer powers`:''),c.rubi)).join('');
+  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('');
   const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
   $('snap').innerHTML=`Statuses from the export of the main line at ${commit} (Lean ${esc(m.lean_toolchain.split(':').pop())}, Mathlib <code>${esc(m.mathlib_revision.slice(0,7))}</code>), ${fmt(m.records)} rule records. Proofs on the working branches appear after the next export.`;
   $('links').innerHTML=[[m.tracking,'Chapter tracking issues'],[m.contributing,'CONTRIBUTING.md'],[m.repo,'Repository']].map(([h,l])=>`<a href="${esc(h)}">${l}</a>`).join('');
   $('ch').innerHTML='<option value="">All</option>'+d.chapters.map(c=>`<option value="${c.num}">${c.num} ${esc(c.title)}</option>`).join('');
   const opts=k=>'<option value="">Any</option>'+ORDER.filter(s=>rows.some(r=>r[k]===s)).map(s=>`<option value="${s}">${esc(L[s])}</option>`).join('');
   $('fr').innerHTML=opts('R');$('fc').innerHTML=opts('C');
-  $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rules outside v1, mostly for non-integer powers)${EXT?`, the ${fmt(m.extension_records)} records of the extension ${EXT}`:''}, the rules of the Rubi 4.17.3.0 release (${fmt(m.release_rules)}), and Rubi's later rule list (${fmt(m.list_rules)}). A rule found more than once, in both lists or twice in one, is one row: rules with the same pattern, conditions, and result, up to the names of pattern variables, are the same rule. Each row sits at its section and number in the 4.17.3.0 release; a rule the release lacks keeps its 4.16.1 number, or else its number in the list, and the row shows its other locators after "also". Rules marked release only have no number in the list. Expand a row's records to see the Lean theorems and the first finding.`;
+  $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rules outside v1, mostly for non-integer powers)${EXT?`, the ${fmt(m.extension_records)} records of the non-integer power extension`:''}, the rules of the Rubi 4.17.3.0 release (${fmt(m.release_rules)}), and Rubi's later rule list (${fmt(m.list_rules)}). A rule found more than once, in both lists or twice in one, is one row: rules with the same pattern, conditions, and result, up to the names of pattern variables, are the same rule. Each row sits at its section and number in the 4.17.3.0 release; a rule the release lacks keeps its 4.16.1 number, or else its number in the list, and the row shows its other locators after "also". Rules marked release only have no number in the list. Expand a row's records to see the Lean theorems and the first finding.`;
   ['q','ch','fr','fc','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
   $('prev').addEventListener('click',()=>{page--;render();$('rules').scrollIntoView()});
   $('next').addEventListener('click',()=>{page++;render();$('rules').scrollIntoView()});

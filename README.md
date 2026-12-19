@@ -17,14 +17,14 @@ Of Rubi's 8,208 integration rules, from the export of the main line at commit `e
 
 | | ℝ | ℂ |
 |---|--:|--:|
-| Proved | 1,699 | 808 (387 with a provisional mapping) |
-| … also for non-integer powers, under fractional_powers/1 | 35 | 33 |
+| Proved for every exponent | 520 | 232 (103 with a provisional mapping) |
+| Proved for integer exponents only | 1,179 | 576 (284 with a provisional mapping) |
 | Refuted as transcribed | 722 | 495 |
 | Open | 0 | 1,118 |
 | Non-integer powers, not yet stated | 521 | 521 |
 | Not started | 5,266 | 5,266 |
 
-A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. The rules are those of the Rubi 4.17.3.0 release and of a later rule list, each counted once, at its place in the release where the release has it. A v1 proof covers integer exponents only; a proof under fractional_powers/1 also covers the others, and a rule proved only under it counts as proved and is listed apart in STATUS.md. [STATUS.md](STATUS.md) has the counts per chapter and section, and the [status page](https://sharom-labs.github.io/OSR-Lean/) lists every rule with its Lean theorems.
+A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. A proof in OSR v1 covers integer exponents only; a rule with a symbolic exponent is proved for every exponent once its conditions force the exponents to be integers or it is also proved under the non-integer power extension. The rules are those of the Rubi 4.17.3.0 release and of a later rule list, each counted once, at its place in the release where the release has it. [STATUS.md](STATUS.md) has the counts per chapter and section, and the [status page](https://sharom-labs.github.io/OSR-Lean/) lists every rule with its Lean theorems.
 <!-- status:end -->
 
 ## How to help
