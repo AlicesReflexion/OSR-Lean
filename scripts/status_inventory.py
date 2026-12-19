@@ -25,8 +25,10 @@ locators (the rule as transcribed and its strengthened, corrected, or
 generalized variants): proved > proved with a provisional mapping > proved
 under an extension (e.g. `fractional_powers/1`, from `integration.<name>.json`
 in the export directory) > unproved > unsupported > refuted. Rows without a
-record are "non-integer powers, not yet stated" if the report lists them as
-not migrated, and "not started" otherwise. Rows with an extension proof are
+record are "unsupported" if the report lists them as not migrated with a
+reason starting "unsupported" (they use a symbol or construct OSR has no
+semantics for), "non-integer powers, not yet stated" if it lists them
+otherwise, and "not started" if it does not list them. Rows with an extension proof are
 also counted as such, whatever their status.
 
 Output is deterministic for the same inputs. Standard library only.
@@ -344,7 +346,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         if node is None:
             unknown.append(f"not migrated: {x['legacy_id']}")
             continue
-        why_of[node] = " ".join(x["reason"].split())
+        if not why_of.get(node, "").startswith("unsupported"):
+            why_of[node] = " ".join(x["reason"].split())
     if unknown:
         sys.exit("legacy ids not in data/rubi-rules.tsv or data/rubi-release-rules.tsv:\n  "
                  + "\n  ".join(unknown[:20]))
@@ -375,8 +378,11 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 if any(r.get(d) in ("e", "ev") for r in row["recs"]):
                     row["x" + d] = 1
         elif whys:
-            row["R"] = row["C"] = "nm"
-            row["why"] = whys[0]
+            # A rule listed as unsupported (it uses a symbol or construct OSR has
+            # no semantics for) is "unsupported"; the others need non-integer powers.
+            unsup = [w for w in whys if w.startswith("unsupported")]
+            row["R"] = row["C"] = "x" if unsup else "nm"
+            row["why"] = (unsup or whys)[0]
         else:
             row["R"] = row["C"] = "ns"
         rows.append(row)
@@ -516,17 +522,19 @@ def ext_summary(m: dict) -> str:
 
 def table_head(m: dict, first: str) -> list[str]:
     ext = f" | Also for non-integer powers (ℝ / ℂ)" if m["extensions"] else ""
-    return [f"| {first} | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started "
-            f"| ℂ proved | ℂ refuted | ℂ unproved{ext} |",
-            "|---|--:|--:|--:|--:|--:|--:|--:|--:|" + ("--:|" if m["extensions"] else "")]
+    return [f"| {first} | Rules | ℝ proved | ℝ refuted | ℝ unproved | Unsupported (ℝ) "
+            f"| Non-integer powers, not yet stated | Not started "
+            f"| ℂ proved | ℂ refuted | ℂ unproved | ℂ unsupported{ext} |",
+            "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|" + ("--:|" if m["extensions"] else "")]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
     R, C = k["R"], k["C"]
     ext = f" | {fmt(R.get('ext', 0))} / {fmt(C.get('ext', 0))}" if m["extensions"] else ""
     return (f"| {name} | {fmt(k['total'])} | {fmt(proved_r(R))} | {fmt(R.get('r', 0))} "
+            f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))} "
             f"| {fmt(R.get('nm', 0))} | {fmt(R.get('ns', 0))} | {fmt(proved_c(C))} "
-            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))}{ext} |")
+            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))}{ext} |")
 
 
 def sec_name(s: dict) -> str:
@@ -581,7 +589,8 @@ def status_md(data: dict) -> str:
         "## By section",
         "",
         "ℝ and ℂ proved include proofs under an extension, and ℂ proved includes proofs whose symbol "
-        "mapping is provisional; ℂ unproved includes unsupported. "
+        "mapping is provisional. Unsupported rules use a function or a Rubi construct OSR has no "
+        "semantics for (the status page names it). "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -610,7 +619,6 @@ README_END = "<!-- status:end -->"
 def readme_status(data: dict) -> str:
     m = data["meta"]
     R, C = m["rubi"]["R"], m["rubi"]["C"]
-    open_c = C.get("u", 0) + C.get("x", 0)
     rows = [
         README_BEGIN,
         f"Of Rubi's {fmt(m['rubi_rules'])} integration rules, from {snapshot(m)}:",
@@ -621,9 +629,12 @@ def readme_status(data: dict) -> str:
         *([f"| … also for non-integer powers, under {ext_name(m)} | {fmt(R.get('ext', 0))} | {fmt(C.get('ext', 0))} |"]
           if m["extensions"] else []),
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
-        f"| Open | {fmt(R.get('u', 0) + R.get('x', 0))} | {fmt(open_c)} |",
-        f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |",
-        f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |",
+        f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
+        f"| Unsupported (a symbol OSR has no semantics for) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
+        *([f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |"]
+          if R.get("nm") or C.get("nm") else []),
+        *([f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |"]
+          if R.get("ns") or C.get("ns") else []),
         "",
         f"A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
         f"The rules are those of the Rubi 4.17.3.0 release and of a later rule list, each counted once, "
@@ -661,7 +672,12 @@ def section_line(s: dict) -> str:
             f"refuted {fmt(r.get('r', 0))}"]
     if r.get("nm"):
         real.append(f"non-integer powers not yet stated {fmt(r['nm'])}")
-    real.append(f"not started {fmt(r.get('ns', 0))}")
+    if r.get("u"):
+        real.append(f"unproved {fmt(r['u'])}")
+    if r.get("x"):
+        real.append(f"unsupported {fmt(r['x'])}")
+    if r.get("ns"):
+        real.append(f"not started {fmt(r['ns'])}")
     cx = [f"proved {fmt(proved_c(c))}"]
     if c.get("pv") or c.get("ev"):
         cx[0] += f" ({fmt(c.get('pv', 0) + c.get('ev', 0))} provisional)"

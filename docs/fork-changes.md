@@ -117,3 +117,106 @@ over ℝ (at `e = -1`, `n = 1/2`, `m = 1`, near `x = 1`).  They are
 derived rules of the v1 Integration catalogue, proved under v1 over ℝ and ℂ by
 the order-free lemmas, and under the extension over ℝ and ℂ for arbitrary `m`
 and `p`.  The order-free and strengthened rules stay as they are.
+
+## Mechanically stated rules
+
+The Rubi rules that had no statement are stated by
+[`scripts/state_rubi_rules.py`](../scripts/state_rubi_rules.py) from the
+vendored rule lists (`data/rubi-rules.tsv`, `data/rubi-release-rules.tsv`).
+It writes one module per Rubi section, `OSR/Rubi/Stated/Section<…>.lean`, in
+the namespace of the section (`OSR.Rubi.Section<…>`), so a hand-written
+section module can prove its rules under their declaration names, and
+`OSR/Rubi/Stated.lean`, which collects the catalogue entries and lists the
+rules that cannot be stated.  Names, ids, legacy ids, descriptions and
+provenance follow CONTRIBUTING.md; a rule of the list numbered by the
+conversion (Rubi version 4.17.3.0 in `data/rubi-rules.tsv`) has the provenance
+`migratedList` (`OSR/Rubi/Stated/Common.lean`), with the OpenSymbolicRules
+Integration commit the lists come from and Rubi revision 4.17.3.0.  Every new
+entry is unproved in both domains (ℂ is unsupported where the registry has no
+complex interpretation of a symbol), and its first finding says that it was
+transcribed mechanically.  The same export gives the same files
+(`python3 scripts/state_rubi_rules.py --check`).
+
+A rule that needs non-integer powers (a literal exponent such as `1/2`, or a
+`Not[IntegerQ]` condition on an exponent) is stated like any other and has a
+`non-integer powers:` finding: under v1 its integrand is never defined, so a
+v1 proof would be vacuous and its v1 domains stay unproved.  It is proved under
+`fractional_powers/1`.  `Integration.notMigrated` no longer lists the rules
+that are now stated.
+
+### Translation
+
+The translation is the projection of the earlier transcriptions
+(docs/integration.md, Encoding), with these additions:
+
+| Rubi | OSR |
+|---|---|
+| `Not[IntegerQ[u]]` | `Cond.nint u`: `u` is defined and not an integer (`set1#notin` with `setname1#Z`) |
+| `RationalQ[u]` | `Cond.rat u`: `u` is defined and rational (`set1#in` with `setname1#Q`) |
+| `FractionQ[u]`, `HalfIntegerQ[u]` | `rat u` and `nint u`; `int (2 u)` and `nint u` |
+| `IGeQ[n, k]`, `ILeQ[n, k]` | `int n` and `n ≥ k`, `k ≥ n` |
+| `PosQ[u]`, `NegQ[u]` | `u > 0`, `0 > u` (`relation1#gt`), read on the values of the metavariables |
+| `Asec[u]`, `Acsc[u]`, `Asech[u]`, `Acsch[u]` | `arccos(1/u)`, `arcsin(1/u)`, `arccosh(1/u)`, `arcsinh(1/u)` (Mathematica's definitions, as for `Acot`, `Acoth`) |
+| `Rt[u, n]` | the principal root: `root(u, 2)` for `n = 2`, else `u^(1/n)` |
+| `Simp`, `Simplify`, `Together`, `Cancel`, `Expand`, `ExpandToSum[u, x]`, `ExpandIntegrand[u, x]`, `SimplifyIntegrand` | their first argument |
+| `Dist[u, v, x]`, `ExpandIntegrand[u, v, x]` | `u v` |
+| `Unintegrable[u, x]`, `CannotIntegrate[u, x]` | the residual integral of `u` |
+| `Subst[u, x, g]` (not an integral) | `u` with `x` replaced by `g`; its integrals become holes evaluated at `g` |
+| `With[{q = e, …}, G]`, `Condition[G, c]` in the result | `G` with `q := e` substituted; `c` appended to the conditions |
+| a metavariable in an `EqQ[v, e]` with `e` independent of `x` | declared independent, with an `independence:` finding |
+
+The two new conditions are added to `Cond` with their meaning
+(`Cond.Holds`, `CondF`), their decision on closed rational arithmetic
+(`Cond.decide?`, with its soundness proof), substitution and export; the
+registry gains `set1#notin` and `setname1#Q`.  No existing rule uses them, so
+no existing record changes.  Each translation is recorded in a finding of the
+entry (`helpers:`, `roots:`, `local constants:`, `signs:`).
+
+`PosQ` and `NegQ` test the sign of a number; Rubi also applies them to
+symbolic terms, where they decide by the form of the term.  The v1 condition
+keeps the numeric meaning only.  Over ℂ, `relation1#gt` holds between real
+values, so these conditions restrict the parameters to real values there.
+
+### Heuristic tests
+
+Some conditions only steer Rubi's choice between equivalent rules by the form
+of terms and have no fixed mathematical meaning: `SimplerQ`, `SumSimplerQ`,
+`SimplerSqrtQ`, `NiceSqrtQ`, `SimplerIntegrandQ`, and comparisons of
+`LeafCount`.  The convention: such a test is read as satisfied wherever it
+occurs (under `Not` or `Or` too), so the rule is stated without it, and the
+entry has a `heuristic:` finding that quotes the test.  The statement is then
+at least as strong as Rubi's; a counterexample refutes the rule as Rubi
+applies it only if it also passes the recorded test.
+
+### Rules that cannot be stated
+
+A rule that uses a function OSR has no semantics for (elliptic integrals,
+polylogarithms, hypergeometric functions, `Erf`, Fresnel integrals, `Si`,
+`Ci`, `Gamma`, `ProductLog`, …), the imaginary unit, a Rubi construct with no
+fixed value (`IntPart`, `FracPart`, `Coeff`, `Expon`, `Module`, `FreeFactors`,
+…), a wildcard that stands for a function of `x` (`u_`, `Pq_` with `PolyQ`,
+`LinearQ`, …), or a condition with no v1 counterpart (`Not[RationalQ]`, a
+normal form with more than 16 clauses) is not stated.  It is listed in
+`OSR.Rubi.Stated.unsupported`, with a reason starting `unsupported` that names
+the missing symbol, and the status inventory gives it the status
+"unsupported" in both domains.
+
+### Numeric screen
+
+[`scripts/screen_rubi_rules.py`](../scripts/screen_rubi_rules.py) checks the
+mechanically stated rules numerically, to say where a proof or a
+counterexample is worth looking for first.  For each rule and each domain it
+samples values of the metavariables that satisfy the conditions (small
+rationals, the degenerate values 0, ±1 and ±2, and solutions of the `eq`
+conditions), reads powers as `fractional_powers/1` does, replaces each
+residual integral by a function with the right derivative, and compares the
+derivative of the result (central differences with Richardson extrapolation)
+with the integrand.  A rule is *likely false* if a sampled point meets the
+conditions, the integrand is defined there, and the result or a residual
+integrand is undefined or has the wrong derivative; *likely true* if ten
+points match.  These are not statuses: only a Lean proof or counterexample
+changes a rule's status.  It writes `screen.json`, `likely-false.txt` and
+`likely-true.txt` to `<export>/screen` (`python3 scripts/screen_rubi_rules.py
+generated`).  On the rules that already had a proof or a counterexample, it
+flags 2 of 96 proved rules over ℝ (both proved in v1 only, at points with
+non-integer exponents) and finds 217 of 304 refuted ones.
