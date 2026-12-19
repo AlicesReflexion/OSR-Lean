@@ -81,6 +81,8 @@ footer p{font-size:14px;color:var(--dim)}
 }
 .scope{max-width:60rem;margin:10px 0 14px;padding:10px 14px;border-left:3px solid currentColor;opacity:.95}
 .about{max-width:60rem;margin:8px 0}
+.about summary{cursor:pointer}
+.about p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -88,8 +90,7 @@ footer p{font-size:14px;color:var(--dim)}
 <div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#why">Why</a><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
 <h1 id="title">Rubi's integration rules in Lean</h1>
 <p id="lede">Loading the rule data…</p>
-<p class="about"><b>What is Rubi?</b> <a href="https://rulebasedintegration.org/">Rubi</a> (rule-based integration), created by Albert D. Rich, is a collection of over 8,000 rules for finding antiderivatives. Each rule recognizes integrands of one form, such as (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>, and, under stated conditions on the parameters, gives the antiderivative or rewrites the integral into simpler ones. Applied repeatedly, the rules integrate a very wide range of functions, often more compactly than general-purpose algorithms, and Rubi has been adopted by several computer algebra systems. Because every rule is a self-contained mathematical claim, each one can be proved, or shown false, on its own.</p>
-<p class="about"><b>What is Lean?</b> <a href="https://lean-lang.org/">Lean 4</a> is a proof assistant: a small kernel checks every step of every proof. <a href="https://leanprover-community.github.io/">Mathlib</a> is its library of formalized mathematics, which defines the real and complex functions the rules are stated with.</p>
+<details class="about"><summary><b>What is Rubi?</b></summary><p><a href="https://rulebasedintegration.org/">Rubi</a> (rule-based integration), created by Albert D. Rich, is a collection of over 8,000 rules for finding antiderivatives. Each rule recognizes integrands of one form, such as (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>, and, under stated conditions on the parameters, gives the antiderivative or rewrites the integral into simpler ones. Applied repeatedly, the rules integrate a very wide range of functions, often more compactly than general-purpose algorithms, and Rubi has been adopted by several computer algebra systems. Because every rule is a self-contained mathematical claim, each one can be proved, or shown false, on its own.</p></details>
 <p id="scope" class="scope"></p>
 <div class="figs" id="figs"></div>
 <div class="legend" id="legend"></div>
