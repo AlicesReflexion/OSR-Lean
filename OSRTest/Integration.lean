@@ -1176,7 +1176,8 @@ private def rules : List CRule :=
   "integration.rubi_7_2_4_r4_nondegenerate_corrected", "integration.rubi_7_2_4_r6_nondegenerate_corrected", "integration.rubi_7_2_4_r19_nondegenerate_corrected",
   "integration.rubi_5_1_4_r3_nondegenerate_corrected", "integration.rubi_5_1_4_r4_nondegenerate_corrected", "integration.rubi_5_1_4_r7_nondegenerate_corrected",
   "integration.rubi_5_1_4_r8_nondegenerate_corrected", "integration.rubi_5_1_4_r29_nondegenerate_corrected", "integration.rubi_5_1_4_r30_nondegenerate_corrected",
-  "integration.rubi_4_7_9_r79_nondegenerate_corrected", "integration.release4173_7_3_7_r22_corrected_sign", "integration.release4173_7_3_7_r20_corrected_log_sign"]
+  "integration.rubi_4_7_9_r79_nondegenerate_corrected", "integration.release4173_7_3_7_r22_corrected_sign", "integration.release4173_7_3_7_r20_corrected_log_sign",
+  "integration.rubi_1_1_3_4_r27_integer_order_free", "integration.rubi_1_1_3_4_r28_integer_order_free", "integration.rubi_1_1_3_4_r29_integer_order_free"]
 
 -- A conditional rule applies only when its conditions are decided: int(λt. t^m)
 -- stays (m ≠ -1 is undecided), int(λt. t^(-1)) stays (decided false),

@@ -1,8 +1,11 @@
 module
 
+public import OSR
 public import OSR.FractionalPower.Catalog
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+meta import OSR
 
 @[expose] public section
 
@@ -136,5 +139,25 @@ example (env : String → ℝ) (e : Expr) (h : Defined Interp.real env e) :
 example (env : String → ℂ) (e : Expr) (h : Defined Interp.complex env e) :
     evalF Interp.complex PowerExt.complex env e = eval Interp.complex env e :=
   evalF_eq_eval _ _ PowerExt.complex_pow_int env e h
+
+/-! ## Records -/
+
+-- Every record names a rule of the v1 Integration catalogue, once.
+#guard FractionalPower.catalog.all fun e =>
+  (OSR.Integration.catalog.find? (·.rule.id == e.rule.id)).any (·.rule == e.rule)
+#guard (FractionalPower.catalog.map (·.rule.id)).eraseDups.length == FractionalPower.catalog.length
+
+-- The integer order-free variants keep `n ∈ ℤ`, drop the order conditions, and are
+-- proved under v1 and under the extension.
+#guard ["27", "28", "29"].all fun k =>
+  match OSR.Integration.catalog.find?
+      (·.rule.id == s!"integration.rubi_1_1_3_4_r{k}_integer_order_free") with
+  | none => false
+  | some v =>
+    v.findings.any (·.startsWith "generalized:") &&
+    v.rule.conditions.contains (.int (.var "n")) &&
+    !(v.rule.symbols.contains ⟨"relation1", "gt"⟩) &&
+    v.counterexamples.isEmpty && v.unproved.isEmpty && v.proofs.length == 2 &&
+    (FractionalPower.catalog.find? (·.rule.id == v.rule.id)).any (·.proofs.length == 2)
 
 end OSRTest.FractionalPower
