@@ -176,6 +176,15 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_2_1_3.rubi1213r101_holdsF_complex)] },
   { rule := Rubi.Section1_2_1_3.rubi1213r121, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r121,
     proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r121_holdsF_real),
-      (.complex, ``Rubi.Section1_2_1_3.rubi1213r121_holdsF_complex)] }]
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r121_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r144, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r144,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r144_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r144_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r174, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r174,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r177, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r177,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] }]
 
 end OSR.FractionalPower

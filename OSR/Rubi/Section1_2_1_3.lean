@@ -10,6 +10,7 @@ public import OSR.Handoff.Lp44Algebra
 public import OSR.Handoff.ConstantFactor
 public import OSR.Handoff.Lp41AlgebraRepairs
 public import OSR.Handoff.Lp50Algebra
+public import OSR.Handoff.Lp50AlgebraProofs
 public import OSR.Handoff.Lp51Algebra
 public import OSR.IntegrationNum1.TrinomialProducts
 
@@ -853,8 +854,9 @@ theorem r1213c60_complex : r1213c60.Holds .complex := by
         field_simp [hn, hqn]
 
 open OSR.Lp50Algebra (r1213c66)
-open OSR.Lp47AlgebraWeighted (WeightedStep weightedEnv single)
+open OSR.Lp47AlgebraWeighted (WeightedStep weightedEnv single scaled)
 open OSR.Lp49AlgebraKernels (split_quadratic sumlaw)
+open OSR.Lp48AlgebraKernels (proportional)
 
 private theorem r1213c66_complex_step :
     WeightedStep Interp.complex r1213c66.conditions r1213c66.body r1213c66.integrals[0].2 (.int 1) := by
@@ -897,5 +899,169 @@ private theorem r1213c66_complex_step :
   grind
 
 theorem r1213c66_complex : r1213c66.Holds .complex := single r1213c66_complex_step
+
+-- These helper calls retain the same residual integrand in the transcribed semantics.
+omit [CharZero 𝕜] in
+private theorem rubi1213r144_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r144.conditions rubi1213r144.body
+      rubi1213r144.result rubi1213r144.integrals := by
+  intro env _ t source
+  simpa [rubi1213r144, DefinedF, evalF, recEnv] using source
+
+theorem rubi1213r144_holdsF_real : rubi1213r144.HoldsF .real :=
+  rubi1213r144_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r144_holdsF_complex : rubi1213r144.HoldsF .complex :=
+  rubi1213r144_holdsF Interp.complex PowerExt.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r174_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r174.conditions rubi1213r174.body
+      rubi1213r174.result rubi1213r174.integrals := by
+  intro env _ t source
+  simpa [rubi1213r174, DefinedF, evalF, recEnv] using source
+
+theorem rubi1213r174_holdsF_real : rubi1213r174.HoldsF .real :=
+  rubi1213r174_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r174_holdsF_complex : rubi1213r174.HoldsF .complex :=
+  rubi1213r174_holdsF Interp.complex PowerExt.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r174_holds (I : Interp 𝕜) :
+    AntiderivRecHolds I "x" rubi1213r174.conditions rubi1213r174.body
+      rubi1213r174.result rubi1213r174.integrals := by
+  intro env _ t source
+  simpa [rubi1213r174, Defined, eval, recEnv] using source
+
+theorem rubi1213r174_real : rubi1213r174.Holds .real :=
+  rubi1213r174_holds Interp.real
+
+theorem rubi1213r174_complex : rubi1213r174.Holds .complex :=
+  rubi1213r174_holds Interp.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r177_holdsF (I : Interp 𝕜) (P : PowerExt I) :
+    AntiderivRecHoldsF I P "x" rubi1213r177.conditions rubi1213r177.body
+      rubi1213r177.result rubi1213r177.integrals := by
+  intro env _ t source
+  simpa [rubi1213r177, DefinedF, evalF, recEnv] using source
+
+theorem rubi1213r177_holdsF_real : rubi1213r177.HoldsF .real :=
+  rubi1213r177_holdsF Interp.real PowerExt.real
+
+theorem rubi1213r177_holdsF_complex : rubi1213r177.HoldsF .complex :=
+  rubi1213r177_holdsF Interp.complex PowerExt.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r177_holds (I : Interp 𝕜) :
+    AntiderivRecHolds I "x" rubi1213r177.conditions rubi1213r177.body
+      rubi1213r177.result rubi1213r177.integrals := by
+  intro env _ t source
+  simpa [rubi1213r177, Defined, eval, recEnv] using source
+
+theorem rubi1213r177_real : rubi1213r177.Holds .real :=
+  rubi1213r177_holds Interp.real
+
+theorem rubi1213r177_complex : rubi1213r177.Holds .complex :=
+  rubi1213r177_holds Interp.complex
+
+omit [CharZero 𝕜] in
+private theorem rubi1213r102_step (I : Interp 𝕜) :
+    WeightedStep I rubi1213r102.conditions rubi1213r102.body rubi1213r102.integrals[0].2 (.int 1) := by
+  intro env _ z w source
+  rcases hm : I.toInt? (env "m") with _ | jm
+  · simp [rubi1213r102, weightedEnv, Defined, eval, hm] at source
+  rcases hn : I.toInt? (env "n") with _ | jn
+  · simp [rubi1213r102, weightedEnv, Defined, eval, hm, hn] at source
+  rcases hp : I.toInt? (env "p") with _ | jp
+  · simp [rubi1213r102, weightedEnv, Defined, eval, hm, hn, hp] at source
+  simp [rubi1213r102, weightedEnv, Defined, eval, hm, hn, hp] at source ⊢
+  have fac : env "b" * z + env "c" * z ^ 2 = z * (env "b" + env "c" * z) := by ring
+  rw [fac] at source ⊢
+  rw [mul_zpow]
+  refine ⟨⟨⟨⟨?_, source.1.1⟩, source.1.2⟩, ?_⟩, by ring⟩
+  · exact fun h => left_ne_zero_of_mul (source.2 h)
+  · exact fun h => right_ne_zero_of_mul (source.2 h)
+
+theorem rubi1213r102_real : rubi1213r102.Holds .real := single (rubi1213r102_step Interp.real)
+
+theorem rubi1213r102_complex : rubi1213r102.Holds .complex := single (rubi1213r102_step Interp.complex)
+
+open OSR.Handoff.Lp50AlgebraProofs.Helpers (slopeRatio)
+
+private theorem r1213c2_complex_step :
+    WeightedStep Interp.complex r1213c2.conditions r1213c2.body r1213c2.integrals[0].2 slopeRatio := by
+  intro env gs z w source
+  have im : intValue? (-1:ℂ)=some (-1:ℤ) := (intValue?_eq _ _).2 (by simp)
+  have i2 : intValue? (2:ℂ)=some (2:ℤ) := (intValue?_eq _ _).2 (by norm_num)
+  have rel := gs r1213c2.conditions[0] (by exact List.getElem_mem ..)
+  simp [r1213c2, Defined, eval, Interp.complex, Cond.Holds] at rel
+  have ratioPos := gs r1213c2.conditions[1] (by exact List.getElem_mem ..)
+  simp [r1213c2, Defined, eval, im, Interp.complex, Cond.Holds] at ratioPos
+  rcases hm : intValue? (env "m") with _|jm
+  · simp [r1213c2, weightedEnv, Defined, eval, i2, Interp.complex, hm] at source
+  rcases hn : intValue? (env "n") with _|jn
+  · simp [r1213c2, weightedEnv, Defined, eval, i2, Interp.complex, hm, hn] at source
+  rcases hp : intValue? (env "p") with _|jp
+  · simp [r1213c2, weightedEnv, Defined, eval, i2, Interp.complex, hm, hn, hp] at source
+  have vm := (intValue?_eq _ _).1 hm
+  have vj := (intValue?_eq _ _).1 hn
+  have hsum : intValue? (env "m"+env "n")=some (jm+jn) := (intValue?_eq _ _).2 (by rw [vm,vj];push_cast;ring)
+  simp [r1213c2,weightedEnv,Defined,eval,im,i2,Interp.complex,slopeRatio,hm,hn,hp,hsum] at source ⊢
+  have hg := ratioPos.1
+  have he : env "e"≠0 := by
+    intro h
+    simp [h] at ratioPos
+  have fac := proportional (env "f") (env "g") (env "d") (env "e") z hg (by linear_combination -rel)
+  have first (neg : jm<0) : env "f"+env "g"*z≠0 := by
+    have h : env "d"+env "e"*z≠0 := by grind
+    rw [fac] at h
+    exact right_ne_zero_of_mul h
+  obtain ⟨dom,val⟩ := sumlaw (env "f"+env "g"*z) jm jn first (by grind)
+  rw [fac,mul_zpow,val]
+  grind
+theorem r1213c2_complex : r1213c2.Holds .complex :=
+  scaled (C := slopeRatio) (by decide) r1213c2_complex_step
+
+open OSR.Lp51Algebra (r1213c35)
+
+private theorem cancel_positive_zpow (W Q L R : ℂ) (p : ℤ) (hp : 0 < p) (den : L ≠ 0)
+    (fac : Q = L * R) : W * Q^p * L⁻¹ = W * R * Q^(p-1) := by
+  obtain ⟨_, v⟩ := sumlaw Q (p-1) 1 (by omega) (by omega)
+  rw [sub_add_cancel, zpow_one] at v
+  calc W * Q^p * L⁻¹ = W * (Q^(p-1) * (L * R)) * L⁻¹ := by rw [← fac]; nth_rw 1 [v]
+    _ = W * R * Q^(p-1) := by field_simp
+
+private theorem r1213c35Nondeg_complex_step :
+    WeightedStep Interp.complex r1213c35Nondeg.conditions r1213c35Nondeg.body r1213c35Nondeg.integrals[0].2 (.int 1) := by
+  intro env gs z w source
+  have im : intValue? (-1:ℂ)=some (-1:ℤ) := (intValue?_eq _ _).2 (by simp)
+  have i2 : intValue? (2:ℂ)=some (2:ℤ) := (intValue?_eq _ _).2 (by norm_num)
+  have rel := gs r1213c35Nondeg.conditions[0] (by exact List.getElem_mem ..)
+  simp [r1213c35Nondeg, r1213c35, Defined, eval, i2, Interp.complex, Cond.Holds] at rel
+  have ud := gs r1213c35Nondeg.conditions[2] (by exact List.getElem_mem ..)
+  simp [r1213c35Nondeg, r1213c35, Defined, eval, Interp.complex, Cond.Holds] at ud
+  have ue := gs r1213c35Nondeg.conditions[3] (by exact List.getElem_mem ..)
+  simp [r1213c35Nondeg, r1213c35, Defined, eval, Interp.complex, Cond.Holds] at ue
+  have pos := gs r1213c35Nondeg.conditions[1] (by exact List.getElem_mem ..)
+  simp [r1213c35Nondeg, r1213c35, Defined, eval, Interp.complex, Cond.Holds] at pos
+  rcases hp : intValue? (env "p") with _|jp
+  · simp [r1213c35Nondeg,r1213c35,weightedEnv,Defined,eval,im,i2,Interp.complex,hp] at source
+  rcases hn : intValue? (env "n") with _|jn
+  · simp [r1213c35Nondeg,r1213c35,weightedEnv,Defined,eval,im,i2,Interp.complex,hp,hn] at source
+  have hprev : intValue? (env "p" + -1)=some (jp-1) := (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hp];push_cast;ring)
+  have jpPos : 0<jp := by
+    rw [(intValue?_eq _ _).1 hp] at pos
+    exact_mod_cast pos.2
+  simp [r1213c35Nondeg,r1213c35,weightedEnv,Defined,eval,im,i2,Interp.complex,hp,hn,hprev] at source ⊢
+  have fac : ((env "a")+(env "b")*z+(env "c")*z^2)=((env "d")+(env "e")*z)*((env "a")*(env "d")⁻¹+(env "c")*(env "e")⁻¹*z) := by
+    simpa only [zero_mul,add_zero] using split_quadratic (env "a") (env "b") (env "c") (env "d") (env "e") z ud ue (by linear_combination rel)
+  have val := cancel_positive_zpow ((env "f"+env "g"*z)^jn) _ _ _ jp jpPos (by grind) fac
+  have align : (env "c")*z*(env "e")⁻¹=(env "c")*(env "e")⁻¹*z := by ring
+  rw [align]
+  grind
+theorem r1213c35Nondeg_complex : r1213c35Nondeg.Holds .complex :=
+  single r1213c35Nondeg_complex_step
 
 end OSR.Rubi.Section1_2_1_3
