@@ -164,6 +164,27 @@ def catalog : List Entry := [
     proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c2_holdsF_real),
       (.complex, ``Rubi.Section1_2_1_3.r1213c2_holdsF_complex)] },
   { rule := Lp50Algebra.r1213c66, ruleDecl := ``Lp50Algebra.r1213c66,
-    proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c66_holdsF_real)] }]
+    proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c66_holdsF_real)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r91, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r91,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r91_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r91_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r96, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r96,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r96_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r96_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r101, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r101,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r101_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r101_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r121, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r121,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r121_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r121_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r144, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r144,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r144_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r144_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r174, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r174,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_complex)] },
+  { rule := Rubi.Section1_2_1_3.rubi1213r177, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r177,
+    proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_real),
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] }]
 
 end OSR.FractionalPower
