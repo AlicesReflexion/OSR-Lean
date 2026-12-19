@@ -96,7 +96,9 @@ which has no real value for `e < 0` and a non-integer `n`, while the integrand
 can be defined there.  The new rules
 `integration.rubi_1_1_3_4_r{27,28,29}_integer_order_free`
 ([`OSR/IntegrationIntegerOrderFree.lean`](../OSR/IntegrationIntegerOrderFree.lean))
-add back only `n ∈ ℤ`, which RUBI's `IGtQ[n, 0]` already implies.  They are
+add back only `n ∈ ℤ`, which RUBI's `IGtQ[n, 0]` already implies.  The test
+`r27_order_free_not_fractional` refutes the order-free #27 under the extension
+over ℝ (at `e = -1`, `n = 1/2`, `m = 1`, near `x = 1`).  They are
 derived rules of the v1 Integration catalogue, proved under v1 over ℝ and ℂ by
 the order-free lemmas, and under the extension over ℝ and ℂ for arbitrary `m`
 and `p`.  The order-free and strengthened rules stay as they are.

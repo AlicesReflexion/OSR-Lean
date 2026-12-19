@@ -140,6 +140,52 @@ example (env : String → ℂ) (e : Expr) (h : Defined Interp.complex env e) :
     evalF Interp.complex PowerExt.complex env e = eval Interp.complex env e :=
   evalF_eq_eval _ _ PowerExt.complex_pow_int env e h
 
+/-! ## The order-free rules need an integer `n` under the extension -/
+
+/-- `e = -1`, `n = 1/2`, and `1` for every other variable. -/
+noncomputable def cxEnv : String → ℝ := fun s => if s = "e" then -1 else if s = "n" then 1 / 2 else 1
+
+/-- RUBI 1.1.3.4 #27 without its order conditions is false under the extension: at
+`e = -1`, `n = 1/2`, `m = 1` its integrand is defined near `x = 1`, but its replacement
+contains `e^n`.  Its integer order-free variant keeps `n ∈ ℤ`. -/
+theorem r27_order_free_not_fractional :
+    ¬ OSR.IntegrationRec204.rubi1134r27OrderFree.HoldsF .real := by
+  intro H
+  have H' : AntiderivRecHoldsF Interp.real PowerExt.real "x"
+      OSR.IntegrationRec204.rubi1134r27OrderFree.conditions OSR.IntegrationRec204.rubi1134r27OrderFree.body
+      OSR.IntegrationRec204.rubi1134r27OrderFree.result OSR.IntegrationRec204.rubi1134r27OrderFree.integrals := H
+  have hcs : ∀ c ∈ OSR.IntegrationRec204.rubi1134r27OrderFree.conditions, CondF Interp.real PowerExt.real cxEnv c := by
+    simp [OSR.IntegrationRec204.rubi1134r27OrderFree, OSR.IntegrationRec204.rubi1134r27Denominator, CondF,
+      DefinedF, evalF, cxEnv]
+  have hF : ∀ᶠ v in 𝓝 (1 : ℝ), DefinedF Interp.real PowerExt.real (Function.update cxEnv "x" v)
+      OSR.IntegrationRec204.rubi1134r27OrderFree.body := by
+    simp [OSR.IntegrationRec204.rubi1134r27OrderFree, OSR.IntegrationNum1.rubi1134r27Nondeg, DefinedF, evalF, cxEnv,
+      Function.update]
+    have hpos : ∀ᶠ x in 𝓝 (1 : ℝ), 0 < x := lt_mem_nhds one_pos
+    refine ⟨⟨hpos.mono fun x hx => Or.inr ⟨(neg_neg_of_pos hx).ne, 1, by simp⟩,
+      hpos.mono fun x hx => Or.inl hx,
+      hpos.mono fun x hx => Or.inl (show (0 : ℝ) < 1 + x ^ (2⁻¹ : ℝ) by positivity)⟩,
+      hpos.mono fun x hx => Or.inl hx⟩
+  have hneg : ¬ PowerExt.real.powDefined (-1) 2⁻¹ := by
+    rintro (h | ⟨-, k, hk⟩)
+    · norm_num at h
+    · have h2 : (2 : ℝ) * k = 1 := by rw [← hk]; norm_num
+      have : (2 * k : ℤ) = 1 := by exact_mod_cast h2
+      omega
+  obtain ⟨-, hrest⟩ := H' cxEnv hcs 1 hF
+  have h := hrest (fun _ v => evalF Interp.real PowerExt.real (Function.update cxEnv "x" 1)
+    OSR.IntegrationNum1.rubi1134r27Nondeg.integrals.head!.2 * v) (by
+      intro i hi
+      have : i = OSR.IntegrationNum1.rubi1134r27Nondeg.integrals.head! := by
+        simpa [OSR.IntegrationRec204.rubi1134r27OrderFree, OSR.IntegrationNum1.rubi1134r27Nondeg] using hi
+      subst this
+      simpa only [mul_one] using (hasDerivAt_id' (1 : ℝ)).const_mul
+        (evalF Interp.real PowerExt.real (Function.update cxEnv "x" 1)
+          OSR.IntegrationNum1.rubi1134r27Nondeg.integrals.head!.2))
+  have hG := h.1.self_of_nhds
+  simp [OSR.IntegrationRec204.rubi1134r27OrderFree, OSR.IntegrationNum1.rubi1134r27Nondeg, DefinedF, evalF,
+    OSR.Calculus.recEnv, cxEnv, Function.update, hneg] at hG
+
 /-! ## Records -/
 
 -- Every record names a rule of the v1 Integration catalogue, once.
