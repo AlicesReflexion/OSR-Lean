@@ -11,13 +11,13 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 | refuted | 722 | 495 |
 | unproved | 0 | 1,111 |
 | unsupported | 0 | 7 |
-| not migrated | 521 | 521 |
+| non-integer powers, not yet stated | 521 | 521 |
 | not started | 5,266 | 5,266 |
 | **total** | 8,208 | 8,208 |
 
 ## By chapter
 
-| Chapter | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Chapter | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1 Algebraic functions | 3,291 | 423 | 246 | 179 | 2,443 | 338 | 201 | 130 |
 | 2 Exponentials | 141 | 12 | 13 | 63 | 53 | 12 | 6 | 7 |
@@ -31,11 +31,11 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ## By section
 
-ℂ proved includes proofs whose symbol mapping is provisional; ℂ unproved includes unsupported. Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules that the release lacks, under their 4.16.1 section.
+ℝ and ℂ proved include proofs under an extension, and ℂ proved includes proofs whose symbol mapping is provisional; ℂ unproved includes unsupported. Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules that the release lacks, under their 4.16.1 section.
 
 ### 1 Algebraic functions
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1.1.1.1 (a+b x)^m | 39 | 12 | 3 | 0 | 24 | 12 | 3 | 0 |
 | 1.1.1.2 (a+b x)^m (c+d x)^n | 69 | 10 | 2 | 8 | 49 | 6 | 2 | 4 |
@@ -116,7 +116,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 2 Exponentials
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 16 | 2 | 1 | 8 | 5 | 2 | 1 | 0 |
 | 2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p | 4 | 0 | 2 | 2 | 0 | 0 | 0 | 2 |
@@ -124,7 +124,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 3 Logarithms
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 3.1.1 (a+b log(c x^n))^p | 6 | 3 | 1 | 0 | 2 | 0 | 3 | 1 |
 | 3.1.2 (d x)^m (a+b log(c x^n))^p | 12 | 11 | 1 | 0 | 0 | 3 | 7 | 2 |
@@ -140,7 +140,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 4 Trig functions
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 4.1.0.1 (a sin)^m (b trg)^n | 27 | 7 | 3 | 2 | 15 | 1 | 1 | 8 |
 | 4.1.0.2 (a trg)^m (b tan)^n | 30 | 9 | 3 | 4 | 14 | 1 | 1 | 10 |
@@ -201,7 +201,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 5 Inverse trig functions
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 5.1.1 (a+b arcsin(c x))^n | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 14 | 9 | 1 | 0 | 4 | 0 | 0 | 10 |
@@ -221,7 +221,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 6 Hyperbolic functions
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 6.1.10 (c+d x)^m (a+b sinh)^n | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | 6.1.11 (e x)^m (a+b x^n)^p sinh | 22 | 6 | 2 | 0 | 14 | 4 | 2 | 2 |
@@ -239,7 +239,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 7 Inverse hyperbolic functions
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 7.1.1 (a+b arcsinh(c x))^n | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | 7.1.2 (d x)^m (a+b arcsinh(c x))^n | 7 | 4 | 1 | 0 | 2 | 0 | 1 | 4 |
@@ -267,7 +267,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 8 Special functions
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 8.1 Error functions | 69 | 0 | 0 | 0 | 69 | 0 | 0 | 0 |
 | 8.2 Fresnel integral functions | 55 | 0 | 0 | 0 | 55 | 0 | 0 | 0 |
@@ -282,7 +282,7 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 ### 9 Miscellaneous
 
-| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
+| Section | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 9.1 Derivative integration rules | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | 9.1 Integrand simplification rules (Rubi 4.16.1 numbering) | 5 | 1 | 0 | 0 | 4 | 1 | 0 | 0 |
