@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubi in Lean: status of every integration rule</title>
+<meta name="description" content="Which of Rubi's integration rules are proved, refuted, or not yet started in Lean 4 with Mathlib, over the real and the complex numbers, and how to help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#0f1217;--panel:#171b22;--ink:#e8e6e1;--dim:#a3a7ae;--rule:#2a303a;--link:#7cbcf0;--pr:#5aa9e6;--pv:#2d6aa3;--rf:#e5484d;--un:#c9a227;--ux:#8a7425;--nm:#8b7fb0;--ns:#3d434d}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f4f4f1;--ink:#10131a;--dim:#525865;--rule:#d9d9d4;--link:#0b5394;--pr:#0b4f8a;--pv:#6c9ccc;--rf:#c1121f;--un:#a37f00;--ux:#d4bb5c;--nm:#6b5ca5;--ns:#d0d3d8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px;flex-wrap:wrap}
+.top nav{display:flex;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4.6vw,48px);line-height:1.1;font-weight:600;margin:0 0 14px;max-width:26ch}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{max-width:72ch;margin:0 0 12px}
+.dim{color:var(--dim)}
+.small{font-size:14px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0 8px;padding:16px 0;border-block:1px solid var(--rule)}
+.fig b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.fig span{font-size:14px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:18px 0}
+.legend i,.st i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px 16px;align-items:center}
+.chart .lbl{font-size:14px}
+.chart .lbl small{display:block;color:var(--dim);font-size:13px}
+.pair{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:3px 6px;align-items:center}
+.dom{font-size:13px;color:var(--dim)}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--ns)}
+.bar span{height:100%;border-right:2px solid var(--bg)}
+.bar span:last-child{border-right:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px}
+.cols>div{border-top:2px solid var(--rule);padding-top:10px}
+.cols>div>b:first-child{display:block;margin-bottom:4px}
+ol.steps{max-width:72ch;padding-left:1.3em;margin:0 0 14px}
+ol.steps li{margin-bottom:8px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;background:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.ctl label{display:grid;font-size:13px;color:var(--dim);gap:3px}
+input,select,button{font:16px Literata,Georgia,serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:6px 10px}
+input{width:min(100%,22em)}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--dim)}
+td code{font-size:12.5px;overflow-wrap:anywhere}
+tr.grp td{background:var(--panel);padding-top:14px;border-bottom:1px solid var(--rule)}
+tr.grp b{font-size:15px}
+tr.grp .small{display:block}
+.st{white-space:nowrap;font-size:13px}
+details summary{cursor:pointer;color:var(--dim)}
+details ul{margin:6px 0 0;padding-left:18px}
+details li{margin-bottom:8px}
+.pager{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+footer p{font-size:14px;color:var(--dim)}
+@media(max-width:640px){
+ .chart{grid-template-columns:minmax(0,1fr)}
+ table{font-size:13px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em}
+ .stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--dim)}
+ .stack tr.grp td{padding-inline-start:8px}
+ .stack tr.grp td::before{content:none}
+ .stack td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
+<h1 id="title">Rubi's integration rules in Lean</h1>
+<p id="lede">Loading the rule data…</p>
+<div class="figs" id="figs"></div>
+<div class="legend" id="legend"></div>
+<div class="chart" id="chart" aria-label="Status by chapter, over the reals and the complex numbers"></div>
+<p class="small dim" id="snap" style="margin-top:18px"></p>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+<h2>What each status means</h2>
+<p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof.</p>
+<div class="cols">
+<div><b>Proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined near every point where the integrand is, and its derivative is the integrand. The proof uses only Lean's standard axioms. <em>Mapping provisional</em> (ℂ only) means proved, but the link from one of the rule's symbols to a Mathlib complex function is still under review.</div>
+<div><b>Refuted</b>Lean proves the rule false as transcribed: there is an instance that meets the conditions where the integrand is defined and the result is undefined or has the wrong derivative. Usually a side condition is missing or a branch cut interferes. <b>To help:</b> find the missing condition and prove a corrected variant.</div>
+<div><b>Unproved (ℂ)</b>Stated over ℂ, with no proof or refutation yet. A real proof does not carry over: the complex logarithm, powers, and inverse functions have branch cuts. <em>Unsupported</em> means a symbol has no complex interpretation yet. <b>To help:</b> prove or refute it over ℂ.</div>
+<div><b>Not migrated</b>Outside the current fragment: the rule needs powers with non-integer or symbolic exponents (square roots, fractional powers, F<sup>x</sup>), or the imaginary unit. The interpretation of non-integer powers is being designed; please ask before starting on these.</div>
+<div><b>Not started</b>In Rubi (<code>data/rubi-release-rules.tsv</code> or <code>data/rubi-rules.tsv</code>) but not yet stated in Lean. <b>To help:</b> state it in the OSR v1 format, then prove or refute it.</div>
+</div>
+</div></section>
+
+<section class="band" id="help"><div class="wrap">
+<h2>How to help</h2>
+<p>The unit of work is one Rubi section, such as 1.1.1.2 (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>. Sections follow the Rubi 4.17.3.0 release, and each rule appears in one section only. Each chapter has a tracking issue that lists its sections.</p>
+<ol class="steps">
+<li>Pick a section below or in a chapter's tracking issue, and comment on that issue with the section's number and title. A maintainer ticks the section and adds your handle.</li>
+<li>Open a draft pull request within 3 days. A claim lapses after 14 days without commits. Please take one section at a time until your first pull request is merged.</li>
+<li>State the section's rules, prove them or find counterexamples, and add corrected variants for refuted rules. The pull request must build without <code>sorry</code> or new axioms; CONTRIBUTING.md has the full bar and the conventions.</li>
+<li>A maintainer checks the build, the kernel replay, and the export audit locally and reports on the pull request.</li>
+</ol>
+<p class="dim">Contributions written with AI assistance are welcome if you have checked them yourself and the Lean kernel accepts them.</p>
+<div class="links" id="links"></div>
+</div></section>
+
+<section class="band alt" id="rules"><div class="wrap">
+<h2>Every rule</h2>
+<div class="ctl">
+<label for="q">Search section, rule, record, or theorem<input id="q" type="search" placeholder="e.g. 1.1.1.2, 4.5.1.2#7, or 4.16.1" autocomplete="off"></label>
+<label for="ch">Chapter<select id="ch"></select></label>
+<label for="fr">Over ℝ<select id="fr"></select></label>
+<label for="fc">Over ℂ<select id="fc"></select></label>
+<label for="src">Source<select id="src"><option value="">All</option><option value="s">In the rule list</option><option value="r">Release only</option></select></label>
+</div>
+<p class="small dim" id="count" aria-live="polite"></p>
+<div class="scroll"><table class="stack" id="list"><thead><tr><th>Rule</th><th>Over ℝ</th><th>Over ℂ</th><th>Lean records and theorems</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><button id="prev" type="button">Previous</button><span id="pg" class="small dim"></span><button id="next" type="button">Next</button></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p id="foot"></p>
+<p>OSR-Lean is a fork of OpenSymbolicRules Lean (MIT), the Lean library its author created for the Open Symbolic Rules project; the Rubi rule list comes from the same project's conversion of Rubi (MIT).</p>
+</div></footer>
+
+<script>
+{
+const COLOR={p:'var(--pr)',pv:'var(--pv)',r:'var(--rf)',u:'var(--un)',x:'var(--ux)',nm:'var(--nm)',ns:'var(--ns)'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n||0).toLocaleString('en-US');
+const pct=(n,t)=>t?Math.round(100*(n||0)/t):0;
+const PER=100;
+let D,L,K,ORDER,rows=[],view=[],page=0;
+
+const root=document.documentElement;
+function setTheme(light){if(light)root.dataset.theme='light';else delete root.dataset.theme;
+  $('theme').textContent=light?'Dark theme':'Light theme';$('theme').setAttribute('aria-pressed',light);
+  try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}}
+setTheme(root.dataset.theme==='light');
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme!=='light'));
+
+const chip=s=>`<span class="st"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`;
+function bar(name,d,c,t){
+  const parts=ORDER.filter(s=>c[s]);
+  return `<div class="bar" role="img" aria-label="${esc(name)} over ${d==='R'?'the reals':'the complex numbers'}: ${parts.map(s=>fmt(c[s])+' '+L[s]).join(', ')}">${parts.map(s=>`<span title="${esc(L[s])}: ${fmt(c[s])}" style="width:${100*c[s]/t}%;background:${COLOR[s]}"></span>`).join('')}</div>`;
+}
+function chartRow(name,sub,k){
+  if(!k.total)return'';
+  return `<div class="lbl">${esc(name)}<small>${esc(sub)}</small></div><div class="pair"><span class="dom">ℝ</span>${bar(name,'R',k.R,k.total)}<span class="dom">ℂ</span>${bar(name,'C',k.C,k.total)}</div>`;
+}
+function secCounts(k){
+  const R=k.R,C=k.C,o=[];
+  o.push(`ℝ: ${fmt(R.p)} proved, ${fmt(R.r)} refuted`+(R.nm?`, ${fmt(R.nm)} not migrated`:'')+`, ${fmt(R.ns)} not started`);
+  o.push(`ℂ: ${fmt((C.p||0)+(C.pv||0))} proved, ${fmt(C.r)} refuted, ${fmt((C.u||0)+(C.x||0))} open`);
+  return o.join('; ');
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase().replace(/\s*#\s*/g,'#'),ch=$('ch').value,fr=$('fr').value,fc=$('fc').value,sr=$('src').value;
+  view=rows.filter(r=>(!ch||String(D.sections[r.s].ch)===ch)&&(!fr||r.R===fr)&&(!fc||r.C===fc)&&(!sr||(sr==='r')===r._r)&&(!q||r._q.includes(q)));
+  const pages=Math.max(1,Math.ceil(view.length/PER));
+  page=Math.min(page,pages-1);
+  $('count').textContent=`${fmt(view.length)} of ${fmt(rows.length)} rules match.`;
+  let last=-1,html='';
+  for(const r of view.slice(page*PER,page*PER+PER)){
+    const s=D.sections[r.s];
+    if(r.s!==last){
+      last=r.s;const c=D.chapters.find(c=>c.num===s.ch);
+      html+=`<tr class="grp"><td colspan="4"><b>${esc(s.num)} ${esc(s.title)}</b>${s.old?' (Rubi 4.16.1 numbering)':''} <span class="dim small">${esc(s.path.split('/').slice(0,-1).join(' / '))}</span><span class="small dim">${fmt(s.rubi.total)} rules · ${secCounts(s.rubi)} · <a href="${esc(c.issue)}">Chapter ${c.num} tracking issue</a></span></td></tr>`;
+    }
+    const recs=r.recs||[];
+    const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code> · ℝ ${esc(L[x.R])} · ℂ ${esc(L[x.C])}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
+    const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${also}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
+  }
+  $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
+  $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+}
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);return r.json()}).then(d=>{
+  D=d;L=d.meta.labels;K=d.meta.kinds;ORDER=d.meta.order;rows=d.rows;
+  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}`+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
+  const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
+  const pC=(C.p||0)+(C.pv||0);
+  $('title').textContent=`${fmt(R.p)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals. ${fmt(R.ns)} are not started.`;
+  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi, the rule-based integrator. This page tracks every Rubi rule: ${pct(R.p,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(R.ns,N)}% waiting for someone to state them.`;
+  $('figs').innerHTML=[[R.p,'proved over ℝ'],[pC,'proved over ℂ'],[R.r,'refuted over ℝ, as transcribed'],[(C.u||0)+(C.x||0),'open over ℂ'],[R.nm,'not migrated (mostly non-integer powers)'],[R.ns,'not started']].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
+  $('legend').innerHTML=ORDER.map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
+  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('');
+  const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
+  $('snap').innerHTML=`Statuses from the export of the main line at ${commit} (Lean ${esc(m.lean_toolchain.split(':').pop())}, Mathlib <code>${esc(m.mathlib_revision.slice(0,7))}</code>), ${fmt(m.records)} rule records. Proofs on the working branches appear after the next export.`;
+  $('links').innerHTML=[[m.tracking,'Chapter tracking issues'],[m.contributing,'CONTRIBUTING.md'],[m.repo,'Repository']].map(([h,l])=>`<a href="${esc(h)}">${l}</a>`).join('');
+  $('ch').innerHTML='<option value="">All</option>'+d.chapters.map(c=>`<option value="${c.num}">${c.num} ${esc(c.title)}</option>`).join('');
+  const opts=k=>'<option value="">Any</option>'+ORDER.filter(s=>rows.some(r=>r[k]===s)).map(s=>`<option value="${s}">${esc(L[s])}</option>`).join('');
+  $('fr').innerHTML=opts('R');$('fc').innerHTML=opts('C');
+  $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rules not migrated), the rules of the Rubi 4.17.3.0 release (${fmt(m.release_rules)}), and Rubi's later rule list (${fmt(m.list_rules)}). A rule found more than once, in both lists or twice in one, is one row: rules with the same pattern, conditions, and result, up to the names of pattern variables, are the same rule. Each row sits at its section and number in the 4.17.3.0 release; a rule the release lacks keeps its 4.16.1 number, or else its number in the list, and the row shows its other locators after "also". Rules marked release only have no number in the list. Expand a row's records to see the Lean theorems and the first finding.`;
+  ['q','ch','fr','fc','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
+  $('prev').addEventListener('click',()=>{page--;render();$('rules').scrollIntoView()});
+  $('next').addEventListener('click',()=>{page++;render();$('rules').scrollIntoView()});
+  render();
+}).catch(e=>{$('lede').textContent='The rule data failed to load: '+e.message});
+}
+</script>
+</body>
+</html>
