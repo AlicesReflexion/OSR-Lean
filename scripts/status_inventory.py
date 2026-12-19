@@ -2,8 +2,8 @@
 """Status inventory of Rubi's integration rules in OSR.
 
 Reads an export directory written by `just export` (`integration.osr.json`
-and `integration.report.json`) and the vendored Rubi rule lists in `data/`,
-and writes `site/data.json` (the status page's
+and `integration.report.json`), the vendored Rubi rule lists in `data/`, and
+`data/tracking-issues.json`, and writes `site/data.json` (the status page's
 data), `STATUS.md`, and the status block of `README.md`. With `--issues DIR`
 it also writes one tracking-issue body per chapter.
 
@@ -621,15 +621,16 @@ def main(argv=None) -> int:
     ap.add_argument("--release-rules", type=pathlib.Path, default=ROOT / "data" / "rubi-release-rules.tsv",
                     help="vendored rule list of the release (default: data/rubi-release-rules.tsv)")
     ap.add_argument("--commit", default="", help="commit of this repository the export was made from")
-    ap.add_argument("--issue-map", type=pathlib.Path,
-                    help='JSON object from chapter number to tracking-issue URL, e.g. {"4": "https://…/issues/12"}')
+    ap.add_argument("--issue-map", type=pathlib.Path, default=ROOT / "data" / "tracking-issues.json",
+                    help='JSON object from chapter number to tracking-issue URL, e.g. {"4": "https://…/issues/12"} '
+                         "(default: data/tracking-issues.json, if present)")
     ap.add_argument("--out", type=pathlib.Path, default=ROOT, help="repository root to write into")
     ap.add_argument("--issues", type=pathlib.Path, help="also write chapter tracking-issue bodies here")
     a = ap.parse_args(argv)
 
     export = json.loads((a.export / "integration.osr.json").read_text(encoding="utf-8"))
     report = json.loads((a.export / "integration.report.json").read_text(encoding="utf-8"))
-    issue_map = json.loads(a.issue_map.read_text(encoding="utf-8")) if a.issue_map else {}
+    issue_map = json.loads(a.issue_map.read_text(encoding="utf-8")) if a.issue_map and a.issue_map.exists() else {}
     rules = load_rules(a.rules)
     if not rules:
         sys.exit(f"no Rubi rules found in {a.rules}")

@@ -47,6 +47,12 @@ in the release where the release has it, else at its place in
 `rubi-rules.tsv`; the row lists its other locators. A release entry in Lean
 counts for its row like any other record.
 
+## Tracking issues
+
+`tracking-issues.json` maps each chapter number to its tracking issue. The
+status inventory reads it to link each chapter and section of the status page
+to its issue.
+
 ## Provenance
 
 Rubi (<https://github.com/RuleBasedIntegration/Rubi>) is MIT-licensed; its
