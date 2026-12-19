@@ -1019,9 +1019,16 @@ unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verifi
     unless forbidden.isEmpty do
       throwError "{e.rule.id}: {thm} depends on forbidden axioms {forbidden}"
     let assurance := Registry.mappingAssurance (e.rule.symbols.filter (· != powerSymbol)) d
-    out := out ++ [{ domain := d, status := .proved, theoremName := some thm,
-      statement := some s!"OSR.Calculus.CRule.HoldsF {e.ruleDecl} {domainConst}", axioms,
-      mappingAssurance := assurance, certified := assurance.certifiable : Verification }]
+    let stmt := s!"OSR.Calculus.CRule.HoldsF {e.ruleDecl} {domainConst}"
+    let v : Verification := {
+      domain := d
+      status := .proved
+      theoremName := some thm
+      statement := some stmt
+      axioms := axioms
+      mappingAssurance := assurance
+      certified := assurance.certifiable }
+    out := out ++ [v]
   return out
 
 /-- The extension's semantics, as exported. -/
@@ -1042,7 +1049,12 @@ unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat :=
     throwError "duplicate rule identifiers in the fractional-power records"
   let mut audited := []
   for e in FractionalPower.catalog do
-    audited := audited ++ [(e, ← auditFractionalEntry e)]
+    audited := audited ++ [(e, ← withCurrHeartbeats (auditFractionalEntry e))]
+  let env ← getEnv
+  let moduleOf (env : Environment) (v : Verification) : String :=
+    match v.theoremName.bind env.getModuleIdxFor? with
+    | some i => toString (env.header.moduleNames[i.toNat]?.getD .anonymous)
+    | none => "OSR.FractionalPower"
   let count (d : Domain) (p : Verification → Bool) :=
     (audited.filter fun (_, vs) => vs.any fun v => v.domain == d && p v).length
   let dom (d : Domain) := Json.mkObj [
@@ -1063,7 +1075,7 @@ unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat :=
     ("records", Json.arr (audited.map fun (e, vs) => Json.mkObj ([
       ("id", jstr e.rule.id),
       ("verification", Json.arr (vs.map fun v =>
-        (verificationJson build "OSR.FractionalPower" v).mergeObj
+        (verificationJson build (moduleOf env v) v).mergeObj
           (Json.mkObj [("extension", jstr FractionalPower.extensionId)])).toArray)] ++
       (match e.rule.legacyId with | some l => [("legacy_id", jstr l)] | none => []))).toArray)]
   IO.FS.writeFile (outDir ++ "/integration.fractional_powers.json") (doc.pretty ++ "\n")
