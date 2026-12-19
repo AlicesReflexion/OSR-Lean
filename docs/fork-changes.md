@@ -57,6 +57,20 @@ the file's `extension` object states the semantics above.  A record is
 certified when it is proved and the mapping of every symbol of the rule other
 than `arith1#power` is certifiable in that domain, exactly as in v1.
 
+The theorems of a record may live in any module: the export records each
+theorem's own module.  New proofs under the extension go in the module of the
+rule's Rubi section (`OSR/Rubi/Section<…>.lean`), named
+`<declaration>_holdsF_real` and `<declaration>_holdsF_complex` so they do not
+clash with the v1 theorems; the section module imports
+`OSR.FractionalPower.Toolkit`, and the catalogue imports the section module
+and gains one `Entry`.  The rules above predate the section modules and keep
+their names in `OSR.FractionalPower`.
+
+A rule whose conditions no integer exponent meets (for example `0 < p < 1`)
+gets no v1 proof: its integrand is never defined under v1, so a v1 proof would
+be vacuous.  Its v1 records stay unproved, and it is proved under the
+extension only.
+
 ### Rules proved under the extension
 
 38 rules, each over ℝ and all but two over ℂ (theorem names in
