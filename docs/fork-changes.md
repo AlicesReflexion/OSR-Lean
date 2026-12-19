@@ -59,7 +59,7 @@ than `arith1#power` is certifiable in that domain, exactly as in v1.
 
 ### Rules proved under the extension
 
-34 rules, each over ℝ and all but one over ℂ (theorem names in
+37 rules, each over ℝ and all but two over ℂ (theorem names in
 `OSR.FractionalPower`, `<name>_real` and `<name>_complex`):
 
 | Rule (`integration.` omitted) | Theorem stem |
@@ -69,6 +69,7 @@ than `arith1#power` is certifiable in that domain, exactly as in v1.
 | `linear_linear_power` | `linLinPow` |
 | `rubi_1_1_3_2_r{3,6,83}_nondegenerate` | `rubi1132r3Nondeg`, `rubi1132r6Nondeg`, `rubi1132r83Nondeg` |
 | `power_log_linear_nondegenerate` (ℝ only) | `powerLogLinearNondeg` |
+| `power_log_binomial_nondegenerate` (ℝ only) | `logBinWeightedNondeg` |
 | `rubi_1_1_1_3_r{19,24,25,26,27,28,30}_nondegenerate` | `rubi1113r19Nondeg`, `rubi1113r24Nondeg`, …, `rubi1113r30Nondeg` |
 | `linear_times_two_powers_nondegenerate` | `linTwoPowNondeg` |
 | `power_binomial_times_linear_nondegenerate` | `binomPowLinNondeg` |
@@ -78,10 +79,12 @@ than `arith1#power` is certifiable in that domain, exactly as in v1.
 | `rubi_1_1_3_4_r{27,28,29}_integer_order_free` | `rubi1134r27IntOrderFree`, `rubi1134r28IntOrderFree`, `rubi1134r29IntOrderFree` |
 | `rubi_1_1_3_5_r{7,8,30,31}_nondegenerate` | `rubi1135r7Nondeg`, `rubi1135r8Nondeg`, `rubi1135r30Nondeg`, `rubi1135r31Nondeg` |
 | `linear_times_trinomial_power_nondegenerate` | `linTrinomPowNondeg` |
+| `quadratic_power_reduction` | `quadPowReduce` |
+| `rubi_1_2_1_2_r67_nondegenerate` | `rubi1212r67Nondeg` |
 | `release4173_1_1_2_8_r{43,112}_nondegenerate` | `r1128c43Nondeg`, `r1128c112Nondeg` |
 | `release4173_1_1_2_2_r4`, `release4173_1_1_2_4_r20`, `release4173_1_2_2_2_r16` | `r1122c4`, `r1124c20`, `r1222c16` |
 
-Over ℂ, `power_log_linear_nondegenerate` is not proved: the principal
+Over ℂ, the two power-logarithm rules are not proved: the principal
 logarithm is not differentiable on its cut, where `ln` is still defined.
 
 ## Integer order-free variants of RUBI 1.1.3.4 #27, #28 and #29

@@ -44,8 +44,8 @@ Every profile is proved to terminate.  See
 
 Non-integer exponents have their own semantics, the extension
 `fractional_powers/1` (`Real.rpow` at a positive base, the principal
-`Complex.cpow` off the cut).  Under it 34 integration rules are proved over ℝ
-(34 certified) and 33 over ℂ (19 certified, as in v1 the others use the
+`Complex.cpow` off the cut).  Under it 37 integration rules are proved over ℝ
+(37 certified) and 35 over ℂ (20 certified; as in v1, the others use the
 provisional complex order); these records are exported separately to
 `integration.fractional_powers.json` and leave every v1 record unchanged.  The
 catalogue also gains three integer-exponent order-free variants of RUBI 1.1.3.4
