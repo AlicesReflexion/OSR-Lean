@@ -4,8 +4,11 @@ OSR-Lean proves symbolic rewrite rules in Lean 4. Each rule is data: a
 pattern, conditions, and a result over OpenMath symbols, with a Lean proof
 against Mathlib for each domain (ℝ and ℂ). The rules are exported as JSON
 that computer algebra systems can use without Lean. The largest rule set is
-Rubi, the rule-based integrator: each of its integration rules is stated as
-an antiderivative and either proved or refuted with a counterexample.
+[Rubi](https://rulebasedintegration.org/) (rule-based integration), Albert D.
+Rich's collection of over 8,000 rules for finding antiderivatives. Each Rubi
+rule recognizes integrands of one form and, under stated conditions, gives the
+antiderivative or rewrites the integral into simpler ones. Here each rule is
+stated as an antiderivative and either proved or refuted with a counterexample.
 
 ## Status
 
@@ -26,8 +29,9 @@ A rule counts as proved if it, or a strengthened or corrected variant of it, is 
 
 ## How to help
 
-Most of Rubi's rules are not started, and many refuted rules need only a
-missing side condition. The unit of work is one Rubi section: claim it on its
+Every Rubi rule OSR can express is stated, most of them generated from Rubi's
+rule data and still unproved, and many refuted rules need only a missing side
+condition. The unit of work is one Rubi section: claim it on its
 chapter's [tracking issue](https://github.com/Sharom-Labs/OSR-Lean/issues?q=label%3Atracking),
 then follow [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [worked example](docs/worked-example.md). Pull requests target `main`.
