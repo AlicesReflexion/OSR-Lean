@@ -11,6 +11,10 @@
 !*.sh
 !*.yml
 !*.jl
+!*.py
+!*.html
+!*.tsv
+!data/LICENSE-rubi-conversion
 !justfile
 !lean-toolchain
 
