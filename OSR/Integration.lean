@@ -929,8 +929,8 @@ def powCosLog : CRule where
   description := "Antiderivative of (e x)^m cos(d (a + b log(c x^n)))"
   provenance := migrated s!"{trigLog}:12" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#12"
 
-/-- v0.1 rules of the inventory outside the fragment, with the reason. -/
-/-- The rules listed as not migrated before the mechanically stated rules (`OSR.Rubi.Stated`). -/
+/-- v0.1 rules of the inventory outside the fragment, with the reason, as listed before the
+mechanically stated rules (`OSR.Rubi.Stated`). -/
 def notMigratedListed : List (String × String) := IntegrationBounds.outside ++ [
   ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:10",
     "the integrand raises a + c x^2 to the exponent 3/2; the fragment interprets arith1#power for integer exponents only"),
