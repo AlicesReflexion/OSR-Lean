@@ -53,6 +53,18 @@ open OSR
 #guard (Cond.or (.ge (.var "a") (.int 0)) (.int (.var "b"))).vars == ["a", "b"]
 #guard ((Cond.or (.ge (.var "a") (.int 0)) (.eq (.int 0) (.int 1))).subst [("a", .int 2)]).decide? == some true
 
+-- `set1#notin` with `setname1#Z` and `set1#in` with `setname1#Q` (RUBI's
+-- Not[IntegerQ] and RationalQ).
+#guard (Cond.nint (.app2 .div (.int 1) (.int 2))).decide? == some true
+#guard (Cond.nint (.app2 .div (.int 4) (.int 2))).decide? == some false
+#guard (Cond.nint (.var "p")).decide? == none
+#guard (Cond.rat (.app2 .div (.int 1) (.int 3))).decide? == some true
+#guard (Cond.rat (.app2 .div (.int 1) (.int 0))).decide? == none
+#guard (Cond.rat (.app1 .ln (.int 2))).decide? == none
+#guard (Cond.nint (.var "p")).symbols == [⟨"set1", "notin"⟩, ⟨"setname1", "Z"⟩]
+#guard (Cond.rat (.var "p")).symbols == [⟨"set1", "in"⟩, ⟨"setname1", "Q"⟩]
+#guard ((Cond.nint (.var "p")).subst [("p", .app2 .div (.int 3) (.int 2))]).decide? == some true
+
 -- Substitution then decision, as the calculus rewriter does.
 #guard ((Cond.ne (.var "m") (.int (-1))).subst [("m", .int 3)]).decide? == some true
 
