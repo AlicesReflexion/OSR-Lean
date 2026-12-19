@@ -79,12 +79,14 @@ footer p{font-size:14px;color:var(--dim)}
  .stack tr.grp td::before{content:none}
  .stack td:empty{display:none}
 }
+.scope{max-width:60rem;margin:10px 0 14px;padding:10px 14px;border-left:3px solid currentColor;opacity:.95}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
 <div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
 <h1 id="title">Rubi's integration rules in Lean</h1>
+<p id="scope" class="scope"></p>
 <p id="lede">Loading the rule data…</p>
 <div class="figs" id="figs"></div>
 <div class="legend" id="legend"></div>
@@ -100,8 +102,8 @@ footer p{font-size:14px;color:var(--dim)}
 <div><b>Refuted</b>Lean proves the rule false as transcribed: there is an instance that meets the conditions where the integrand is defined and the result is undefined or has the wrong derivative. Usually a side condition is missing or a branch cut interferes. <b>To help:</b> find the missing condition and prove a corrected variant.</div>
 <div><b>Unproved (ℂ)</b>Stated over ℂ, with no proof or refutation yet. A real proof does not carry over: the complex logarithm, powers, and inverse functions have branch cuts. <em>Unsupported</em> means a symbol has no complex interpretation yet. <b>To help:</b> prove or refute it over ℂ.</div>
 <div><b>Proved under fractional_powers/1</b>Proved only under the extension <code>fractional_powers/1</code>, which reads powers with non-integer exponents: <code>Real.rpow</code> over ℝ (base &gt; 0, or nonzero with an integer exponent) and the principal <code>Complex.cpow</code> over ℂ (base off the branch cut, or nonzero with an integer exponent). OSR v1 reads a power only at integer exponents, so a v1 proof covers those instances only. A rule proved in v1 that also has an extension proof is marked <em>also for non-integer powers</em>.</div>
-<div><b>Non-integer powers, not yet stated</b>The rule needs powers with non-integer or symbolic exponents (square roots, fractional powers, F<sup>x</sup>), which v1 cannot state; a few need the imaginary unit instead. <b>To help:</b> state it and prove it under <code>fractional_powers/1</code>; CONTRIBUTING.md shows how.</div>
-<div><b>Not started</b>In Rubi (<code>data/rubi-release-rules.tsv</code> or <code>data/rubi-rules.tsv</code>) but not yet stated in Lean. <b>To help:</b> state it in the OSR v1 format, then prove or refute it.</div>
+<div><b>Non-integer powers, not yet stated</b>The rule needs powers with non-integer or symbolic exponents (square roots, fractional powers, F<sup>x</sup>), which v1 cannot state; a few need the imaginary unit instead. Statements for these are being generated too. <b>To help now:</b> prove rules that are already proved for integer powers under <code>fractional_powers/1</code> as well; CONTRIBUTING.md shows how.</div>
+<div><b>Not started</b>In Rubi (<code>data/rubi-release-rules.tsv</code> or <code>data/rubi-rules.tsv</code>) but not yet stated in Lean. Statements for these are being generated from Rubi's rule data; please don't write them by hand. Once a rule is stated, it can be proved or refuted like any other.</div>
 </div>
 </div></section>
 
@@ -197,8 +199,10 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer powers ':''}`+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
   const PR=pR(R);
-  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals. ${fmt(R.ns)} are not started.`;
-  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi, the rule-based integrator. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(R.ns,N)}% waiting for someone to state them.`;
+  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals.`;
+  const ST=N-R.ns-(R.nm||0);
+  $('scope').innerHTML=`<b>So far only part of Rubi is in Lean:</b> ${fmt(ST)} of its ${fmt(N)} rules (${pct(ST,N)}%) are stated, and the other ${fmt(N-ST)} are not yet. Statements for those are being generated from Rubi's rule data, so please don't write them by hand. The work open now is on the stated rules: proving them over ℂ, correcting refuted ones, and proving rules for non-integer powers.`;
+  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi, the rule-based integrator. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(N-ST,N)}% not yet stated.`;
   $('figs').innerHTML=[[PR,'proved over ℝ'+((R.e||0)?`, ${fmt(R.e)} of them only under ${EXT}`:'')],[pC(C),'proved over ℂ'+((C.e||0)+(C.ev||0)?`, ${fmt((C.e||0)+(C.ev||0))} of them only under ${EXT}`:'')],...(EXT?[[R.ext||0,`proved over ℝ also for non-integer powers, under ${EXT}`]]:[]),[R.r,'refuted over ℝ, as transcribed'],[(C.u||0)+(C.x||0),'open over ℂ'],[R.nm,'with non-integer powers, not yet stated'],[R.ns,'not started']].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
   $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
   $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`+(c.rubi.R.ext?` · ${fmt(c.rubi.R.ext)} also for non-integer powers`:''),c.rubi)).join('');
