@@ -54,8 +54,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # (`integration.<name>.json` beside the v1 files). Other v1 proofs give
 # "i"/"iv", proved for integer exponents only.
 LABELS = {
-    "p": "proved",
-    "pv": "proved, mapping provisional",
+    "p": "fully proved",
+    "pv": "fully proved, mapping provisional",
     "i": "proved for integer exponents only",
     "iv": "proved for integer exponents only, mapping provisional",
     "u": "unproved",

@@ -6,8 +6,8 @@ Status of Rubi's 8,208 distinct integration rules, per domain, from the export o
 
 | Status | ℝ | ℂ |
 |---|--:|--:|
-| proved | 520 | 129 |
-| proved, mapping provisional | 0 | 103 |
+| fully proved | 520 | 129 |
+| fully proved, mapping provisional | 0 | 103 |
 | proved for integer exponents only | 1,179 | 292 |
 | proved for integer exponents only, mapping provisional | 0 | 284 |
 | refuted | 722 | 495 |
