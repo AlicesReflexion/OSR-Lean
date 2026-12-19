@@ -52,8 +52,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LABELS = {
     "p": "proved",
     "pv": "proved, mapping provisional",
-    "e": "proved under {ext}",
-    "ev": "proved under {ext}, mapping provisional",
+    "e": "proved for non-integer powers only",
+    "ev": "proved for non-integer powers only, mapping provisional",
     "u": "unproved",
     "x": "unsupported",
     "r": "refuted",
@@ -618,7 +618,7 @@ def readme_status(data: dict) -> str:
         "| | ℝ | ℂ |",
         "|---|--:|--:|",
         f"| Proved | {fmt(proved_r(R))} | {fmt(proved_c(C))} ({fmt(C.get('pv', 0) + C.get('ev', 0))} with a provisional mapping) |",
-        *([f"| … also for non-integer powers, under {ext_name(m)} | {fmt(R.get('ext', 0))} | {fmt(C.get('ext', 0))} |"]
+        *([f"| … also for non-integer powers | {fmt(R.get('ext', 0))} | {fmt(C.get('ext', 0))} |"]
           if m["extensions"] else []),
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
         f"| Open | {fmt(R.get('u', 0) + R.get('x', 0))} | {fmt(open_c)} |",
@@ -683,7 +683,7 @@ def issue_body(data: dict, c: dict) -> str:
         "",
         f"This issue tracks chapter {c['num']} of Rubi, {c['title'].lower()}: {fmt(k['total'])} rules in "
         f"{len(secs)} sections. Over ℝ, {fmt(proved_r(k['R']))} are proved"
-        + (f" ({fmt(k['R']['ext'])} also for non-integer powers, under {ext_name(m)})" if k["R"].get("ext") else "")
+        + (f" ({fmt(k['R']['ext'])} also for non-integer powers)" if k["R"].get("ext") else "")
         + f", {fmt(k['R'].get('r', 0))} are "
         f"refuted as transcribed, {fmt(k['R'].get('nm', 0))} need non-integer powers and are not yet stated, and "
         f"{fmt(k['R'].get('ns', 0))} are not started. Over ℂ, {fmt(proved_c(k['C']))} are proved, "

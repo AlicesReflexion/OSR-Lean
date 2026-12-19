@@ -18,7 +18,7 @@ Of Rubi's 8,208 integration rules, from the export of the main line at commit `e
 | | ℝ | ℂ |
 |---|--:|--:|
 | Proved | 1,699 | 808 (387 with a provisional mapping) |
-| … also for non-integer powers, under fractional_powers/1 | 35 | 33 |
+| … also for non-integer powers | 35 | 33 |
 | Refuted as transcribed | 722 | 495 |
 | Open | 0 | 1,118 |
 | Non-integer powers, not yet stated | 521 | 521 |
