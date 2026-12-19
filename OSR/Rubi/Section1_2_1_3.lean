@@ -323,7 +323,7 @@ open OSR.Lp40Algebra (r1213c8)
 omit [CharZero 𝕜] in
 private theorem r1213c8_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (combine : ∀ d e f g m z : 𝕜, I.lt 0 d → I.lt 0 f → e * f + d * g = 0 →
-      P.powDefined (d + e * z) m → P.powDefined (f + g * z) m →
+      (¬∃ j : ℤ, m = j) → P.powDefined (d + e * z) m → P.powDefined (f + g * z) m →
       P.powDefined ((d + e * z) * (f + g * z)) m ∧
       P.pow ((d + e * z) * (f + g * z)) m = P.pow (d + e * z) m * P.pow (f + g * z) m) :
     AntiderivRecHoldsF I P "x" r1213c8.conditions r1213c8.body
@@ -347,7 +347,7 @@ private theorem r1213c8_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
       have h₀ := mul_ne_zero h₁₀ h₂₀
       exact ⟨K.int_defined _ j h₀, by rw [K.pow_int _ j, K.pow_int _ j, K.pow_int _ j, mul_zpow]⟩
     · have hi' : ¬∃ j, I.toInt? m = some j := fun ⟨j, hj⟩ => hi ⟨j, (I.toInt?_eq _ _).1 hj⟩
-      exact combine d e f g m z (hd.resolve_left hi') (hf.resolve_left hi') hrel h₁ h₂
+      exact combine d e f g m z (hd.resolve_left hi') (hf.resolve_left hi') hrel hi h₁ h₂
   refine ⟨⟨?_, hQ⟩, fun Φ h => ?_⟩
   · filter_upwards [hL, hM] with z h₁ h₂
     exact (step z h₁ h₂).1
@@ -355,13 +355,10 @@ private theorem r1213c8_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem r1213c8_holdsF_real : r1213c8.HoldsF .real := by
   apply r1213c8_holdsF Interp.real PowerExt.real PowerCalc.real
-  intro d e f g m z hd hf hrel h₁ h₂
-  rcases h₁ with h₁ | ⟨hn₁, j, rfl⟩
-  · rcases h₂ with h₂ | ⟨hn₂, j, rfl⟩
-    · exact ⟨Or.inl (mul_pos h₁ h₂), Real.mul_rpow h₁.le h₂.le⟩
-    · exact ⟨Or.inr ⟨mul_ne_zero h₁.ne' hn₂, j, rfl⟩, by simp [PowerExt.real, Real.rpow_intCast, mul_zpow]⟩
-  · exact ⟨Or.inr ⟨mul_ne_zero hn₁ (PowerCalc.real.ne_zero _ _ h₂), j, rfl⟩,
-      by simp [PowerExt.real, Real.rpow_intCast, mul_zpow]⟩
+  intro d e f g m z _ _ _ hi h₁ h₂
+  have hx := h₁.resolve_right (fun h => hi h.2)
+  have hy := h₂.resolve_right (fun h => hi h.2)
+  exact ⟨Or.inl (mul_pos hx hy), Real.mul_rpow hx.le hy.le⟩
 
 /-- Off the cut, opposite imaginary signs prevent a wrap in the sum of arguments. -/
 private theorem opposite_args (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y ∈ Complex.slitPlane)
@@ -389,18 +386,14 @@ private theorem opposite_args (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y
 
 theorem r1213c8_holdsF_complex : r1213c8.HoldsF .complex := by
   apply r1213c8_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-  intro d e f g m z hd hf hrel h₁ h₂
-  by_cases hi : ∃ j : ℤ, m = j
-  · obtain ⟨j, rfl⟩ := hi
-    refine ⟨Or.inr ⟨mul_ne_zero (PowerCalc.complex.ne_zero _ _ h₁)
-      (PowerCalc.complex.ne_zero _ _ h₂), j, rfl⟩, ?_⟩
-    simp [PowerExt.complex, Complex.cpow_intCast, mul_zpow]
+  intro d e f g m z hd hf hrel hi h₁ h₂
   have hx := h₁.resolve_right (fun h => hi h.2)
   have hy := h₂.resolve_right (fun h => hi h.2)
   change (0 : ℂ).im = 0 ∧ d.im = 0 ∧ (0 : ℂ).re < d.re at hd
   change (0 : ℂ).im = 0 ∧ f.im = 0 ∧ (0 : ℂ).re < f.re at hf
   obtain ⟨-, hdi, hdr⟩ := hd
   obtain ⟨-, hfi, hfr⟩ := hf
+  -- A positive real weighted sum forces the two imaginary parts to have opposite signs.
   have hreal : f * (d + e * z) + d * (f + g * z) = 2 * d * f := by
     linear_combination z * hrel
   have rhs : (2 * d * f).im = 0 := by simp [Complex.mul_im, Complex.mul_re, hdi, hfi]
