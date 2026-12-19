@@ -77,10 +77,11 @@ tables below. Their findings say how each Rubi construct was read
 a `heuristic:` finding quotes a Rubi test that has no fixed mathematical meaning
 and was left out of the statement, so a counterexample refutes the rule as Rubi
 applies it only if it also passes that test. To prove or refute one, put the
-theorem in a hand-written module that imports the stated one (in the same
-namespace, for example `OSR/Rubi/Section<…>Proofs.lean`), and move the domain
-of the rule's entry in the stated module from `unproved` to `proofs` or
-`counterexamples`. Don't edit the rule's declaration; when the generator is run
+theorem in your section module (`OSR/Rubi/Section<…>.lean`, the same
+namespace), which imports the stated one; move the domain of the rule's entry
+in the stated module from `unproved` to `proofs` or `counterexamples`, naming
+the theorem with a single backtick because the stated module cannot import
+yours; and import your module from `OSR.lean` so the export sees it. Don't edit the rule's declaration; when the generator is run
 again it keeps each entry's `proofs`, `unproved` and `counterexamples`.
 
 ## The unit of work: one section
@@ -315,9 +316,10 @@ To prove a rule under the extension:
    `OSR.FractionalPower.Toolkit` for `PowerCalc` and the extension's
    statement.
 3. In [`OSR/FractionalPower/Catalog.lean`](OSR/FractionalPower/Catalog.lean),
-   import your module and add one `Entry` naming the rule and its theorems.
-   Apart from the wiring every section module needs, that is the only
-   change outside your module.
+   import your module and add one `Entry` naming the rule, where it is
+   declared, and its theorems. A module with only extension proofs needs no
+   other wiring: no `entries` and no change to `OSR/Integration.lean`. Add
+   its `leanchecker` line to the `check` recipe in `justfile`.
 
 `just export` audits each record (the rule equals its v1 entry, each theorem
 has type `HoldsF` of that rule and uses only the standard axioms) and writes
