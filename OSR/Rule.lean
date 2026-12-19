@@ -43,6 +43,12 @@ inductive Cond where
   | ge (a b : Expr)
   /-- One of the two conditions holds (`logic1#or`; RUBI's `Or`). -/
   | or (c d : Cond)
+  /-- The expression is defined and not an integer (`set1#notin` with
+  `setname1#Z`; RUBI's `Not[IntegerQ[a]]`). -/
+  | nint (a : Expr)
+  /-- The expression is defined and a rational number (`set1#in` with
+  `setname1#Q`; RUBI's `RationalQ[a]` on numbers). -/
+  | rat (a : Expr)
   deriving DecidableEq, Repr, Inhabited, BEq
 
 namespace Cond
@@ -50,7 +56,7 @@ namespace Cond
 /-- Variables occurring in a condition. -/
 def vars : Cond → List String
   | .ne a b | .gt a b | .eq a b | .ge a b => (a.vars ++ b.vars).eraseDups
-  | .int a => a.vars
+  | .int a | .nint a | .rat a => a.vars
   | .or c d => (c.vars ++ d.vars).eraseDups
 
 /-- OpenMath symbols occurring in a condition (`relation1#neq` included). -/
@@ -61,6 +67,8 @@ def symbols : Cond → List OMSymbol
   | .int a => (⟨"set1", "in"⟩ :: ⟨"setname1", "Z"⟩ :: a.symbols).eraseDups
   | .ge a b => (⟨"relation1", "geq"⟩ :: a.symbols ++ b.symbols).eraseDups
   | .or c d => (⟨"logic1", "or"⟩ :: c.symbols ++ d.symbols).eraseDups
+  | .nint a => (⟨"set1", "notin"⟩ :: ⟨"setname1", "Z"⟩ :: a.symbols).eraseDups
+  | .rat a => (⟨"set1", "in"⟩ :: ⟨"setname1", "Q"⟩ :: a.symbols).eraseDups
 
 variable {α : Type} [Field α]
 
@@ -73,6 +81,8 @@ def Holds (I : Interp α) (env : String → α) : Cond → Prop
   | .ge a b => Defined I env a ∧ Defined I env b ∧
       (I.lt (eval I env b) (eval I env a) ∨ eval I env a = eval I env b)
   | .or c d => c.Holds I env ∨ d.Holds I env
+  | .nint a => Defined I env a ∧ ¬ ∃ n, I.toInt? (eval I env a) = some n
+  | .rat a => Defined I env a ∧ ∃ q : ℚ, eval I env a = (q : α)
 
 end Cond
 

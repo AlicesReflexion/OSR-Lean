@@ -127,6 +127,8 @@ def Cond.decide? : Cond → Option Bool
   | .eq a b => do return decide ((← a.ratEval?) = (← b.ratEval?))
   | .int a => do return decide ((← a.ratEval?).den = 1)
   | .ge a b => do return decide ((← b.ratEval?) ≤ (← a.ratEval?))
+  | .nint a => do return decide ((← a.ratEval?).den ≠ 1)
+  | .rat a => do let _ ← a.ratEval?; return true
   | .or c d =>
     match c.decide?, d.decide? with
     | some true, _ => some true
@@ -183,6 +185,22 @@ theorem Cond.decide?_sound {α : Type} [Field α] [CharZero α] (I : Interp α)
     rcases lt_or_eq_of_le hle with hlt' | heq
     · exact Or.inl ((hlt r q).2 hlt')
     · exact Or.inr (by rw [heq])
+  | .nint a, h => by
+    simp only [Cond.decide?, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def,
+      Option.some.injEq, decide_eq_true_eq] at h
+    obtain ⟨q, hq, hden⟩ := h
+    obtain ⟨hda, hva⟩ := Expr.ratEval?_sound I env a q hq
+    refine ⟨hda, fun ⟨n, hn⟩ => hden ?_⟩
+    have h1 : ((q : ℚ) : α) = ((n : ℚ) : α) := by
+      rw [← hva, (I.toInt?_eq _ _).1 hn]; push_cast; rfl
+    have h2 : q = (n : ℚ) := Rat.cast_injective h1
+    rw [h2]; rfl
+  | .rat a, h => by
+    simp only [Cond.decide?, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def,
+      Option.some.injEq] at h
+    obtain ⟨q, hq, -⟩ := h
+    obtain ⟨hda, hva⟩ := Expr.ratEval?_sound I env a q hq
+    exact ⟨hda, q, hva⟩
   | .or c d, h => by
     have hc := Cond.decide?_sound I hlt env c
     have hd := Cond.decide?_sound I hlt env d
@@ -207,6 +225,8 @@ def Cond.subst (σ : Subst) : Cond → Cond
   | .int a => .int (a.subst σ)
   | .ge a b => .ge (a.subst σ) (b.subst σ)
   | .or c d => .or (c.subst σ) (d.subst σ)
+  | .nint a => .nint (a.subst σ)
+  | .rat a => .rat (a.subst σ)
 
 /-- A substituted condition that holds gives the condition under the
 assignment induced by the substitution. -/
@@ -231,5 +251,11 @@ theorem Cond.holds_subst {α : Type} [Field α] (I : Interp α) (env : String �
     rcases h with h | h
     · exact Or.inl (Cond.holds_subst I env σ c h)
     · exact Or.inr (Cond.holds_subst I env σ d h)
+  | .nint a, ⟨ha, hn⟩ => by
+    refine ⟨((defined_subst I env σ a).1 ha).1, ?_⟩
+    rwa [eval_subst] at hn
+  | .rat a, ⟨ha, q, hq⟩ => by
+    refine ⟨((defined_subst I env σ a).1 ha).1, q, ?_⟩
+    rwa [eval_subst] at hq
 
 end OSR

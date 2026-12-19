@@ -58,9 +58,18 @@ for them to find the statements and proofs.
    [Adding a strengthened or corrected variant](CONTRIBUTING.md#adding-a-strengthened-or-corrected-variant).
    A rule you find false over ℂ gets a counterexample:
    [Recording a counterexample](CONTRIBUTING.md#recording-a-counterexample).
+4. **Unproved, stated mechanically → proved or refuted.** Most unproved rules
+   were stated by `scripts/state_rubi_rules.py` in
+   `OSR/Rubi/Stated/Section<digits>.lean`; their first finding says so, and
+   the others say how each Rubi construct was read
+   ([Mechanically stated rules](CONTRIBUTING.md#mechanically-stated-rules)).
+   A rule with a `non-integer powers:` finding is proved under
+   `fractional_powers/1`, never in v1. A `heuristic:` finding names a Rubi
+   test left out of the statement: a counterexample must also pass it, or say
+   in the pull request that it does not.
 
-Skip rules marked not started or "non-integer powers, not yet stated": their
-statements are being generated from Rubi's rule data.
+Skip rules marked unsupported: they use a function or a Rubi construct OSR
+has no semantics for, and need a registry change first.
 
 If a proof does not go through, leave the rule as it is and report it in the
 pull request. Never weaken a statement to make it provable.
@@ -74,7 +83,12 @@ pull request. Never weaken a statement to make it provable.
 - Proofs under the extension: one `Entry` per rule in
   `OSR/FractionalPower/Catalog.lean`.
 - A newly proved or refuted domain: the rule's existing `CEntry` in
-  `OSR/Integration.lean`, as the how-to says.
+  `OSR/Integration.lean`, as the how-to says. For a mechanically stated rule,
+  the entry is in `statedEntries` of its `OSR/Rubi/Stated/Section<digits>.lean`;
+  that module cannot import your proofs, so name the theorem with a single
+  backtick (`` (.real, `OSR.Rubi.Section7_1_1.r711r3_real) ``) and move the
+  domain out of `unproved`. The export audit checks that the name exists and
+  has the right type. Edit nothing else in a stated module.
 
 ## Hard rules
 
@@ -82,7 +96,8 @@ pull request. Never weaken a statement to make it provable.
   only on `propext`, `Classical.choice`, and `Quot.sound`.
 - Never change an existing rule's statement: pattern, result, conditions,
   id, or `legacyId`. Never edit another rule's entry, theorems, or findings.
-- Never state a rule that is not yet stated.
+- Never state a rule by hand that is not stated: rules marked unsupported
+  need a registry change and a generator change first.
 - Statuses may only move from unproved to proved or refuted, and from proved
   for integer exponents only to fully proved. New variants may be added.
 - Never edit generated files: `STATUS.md`, `site/`, the rule lists in

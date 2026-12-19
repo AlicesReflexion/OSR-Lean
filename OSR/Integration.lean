@@ -8,6 +8,7 @@ public import OSR.IntegrationRelease4173
 public import OSR.IntegrationDescendants
 public import OSR.IntegrationCorrected
 public import OSR.Rubi.Section1_1_3_4
+public import OSR.Rubi.Stated
 public import OSR.Calculus
 public import OSR.IntegrationCandidate
 public import OSR.IntegrationAcosh
@@ -928,8 +929,9 @@ def powCosLog : CRule where
   description := "Antiderivative of (e x)^m cos(d (a + b log(c x^n)))"
   provenance := migrated s!"{trigLog}:12" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#12"
 
-/-- v0.1 rules of the inventory outside the fragment, with the reason. -/
-def notMigrated : List (String × String) := IntegrationBounds.outside ++ [
+/-- v0.1 rules of the inventory outside the fragment, with the reason, as listed before the
+mechanically stated rules (`OSR.Rubi.Stated`). -/
+def notMigratedListed : List (String × String) := IntegrationBounds.outside ++ [
   ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:10",
     "the integrand raises a + c x^2 to the exponent 3/2; the fragment interprets arith1#power for integer exponents only"),
   ("rubi:2 Exponentials/2.3 Miscellaneous exponentials:8",
@@ -3123,6 +3125,11 @@ def catalogPart1 : List CEntry := [
       condFinding "LtQ[0, n, Add[m, 1]]; NeQ[p, -1]",
       optionalFinding "m., a., b., n. and p."] }
 ]
+
+/-- Rules outside the catalogue: those listed before, less the ones stated in
+`OSR.Rubi.Stated`, and the rules that cannot be stated in OSR v1. -/
+def notMigrated : List (String × String) :=
+  notMigratedListed.filter (fun p => p.1 ∉ Rubi.Stated.statedLegacyIds) ++ Rubi.Stated.unsupported
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1000000 in
@@ -27399,11 +27406,13 @@ theorem catalogMain_wellFormed : ∀ e ∈ catalogMain,
 (`OSR.IntegrationRelease4173`). -/
 def catalog : List CEntry :=
   catalogMain ++ IntegrationRelease4173.entries ++ IntegrationDescendants.entries ++
-    IntegrationCorrected.entries ++ Rubi.Section1_1_3_4.entries
+    IntegrationCorrected.entries ++ Rubi.Section1_1_3_4.entries ++ Rubi.Stated.entries
 
 theorem catalog_wellFormed : ∀ e ∈ catalog,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Stated.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Section1_1_3_4.entries_wellFormed e h
   rcases List.mem_append.mp he with h | h

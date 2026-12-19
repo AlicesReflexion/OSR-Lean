@@ -672,6 +672,18 @@ def entries : List SymbolEntry := [
         obligations := [
           { cmp := "for all z | the statements z is an integer and z is a natural number or -z is a natural number are equivalent",
             theoremName := ``setname1_Z_cmp }] } },
+  { symbol := ⟨"set1", "notin"⟩, arity := 2,
+    fragment := "conditions only, as `x ∉ setname1#Z`",
+    interpretations := [Domain.real, Domain.complex].map fun d =>
+      { domain := d, leanConst := ``Not, assurance := .reviewed,
+        definedness := "element defined",
+        justification := "Negated set membership; OSR conditions additionally require the element to be defined, so `x ∉ Z` holds of a defined value that is not an integer." } },
+  { symbol := ⟨"setname1", "Q"⟩, arity := 0,
+    fragment := "conditions only, as the set of `set1#in`",
+    interpretations := [Domain.real, Domain.complex].map fun d =>
+      { domain := d, leanConst := ``Set.range, assurance := .reviewed,
+        definedness := "constant",
+        justification := "The rational numbers of the carrier, Set.range Rat.cast (ℚ embeds in ℝ and ℂ)." } },
   { symbol := ⟨"relation1", "gt"⟩, arity := 2,
     fragment := "conditions only; over ℂ between real values only",
     interpretations := [

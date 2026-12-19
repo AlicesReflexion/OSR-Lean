@@ -105,8 +105,8 @@ private def t : Expr := .var "t"
 -- The twenty rules of the syntactic inventory (FreeQ or NeQ conditions,
 -- registered heads, no Int in the result) are migrated or reported, plus
 -- 110 rules with residual integrals and seven unmigrated ones.
-#guard Integration.catalogVerified.length + Integration.notMigrated.length == 3380
-#guard Integration.notMigrated.length == 529
+#guard Integration.catalogVerified.length + Integration.notMigratedListed.length == 3380
+#guard Integration.notMigratedListed.length == 529
 -- No finding claims that the registry lacks an interpretation the registry has.
 #guard Integration.catalog.all fun e => [Domain.real, Domain.complex].all fun d =>
   OSR.Registry.mappingAssurance e.rule.symbols d == .unsupported ||

@@ -1,12 +1,14 @@
 # Contributing to OSR-Lean
 
 OSR-Lean states Rubi's integration rules as data and proves or refutes each
-one in Lean 4 with Mathlib, over ℝ and over ℂ. Rubi has over 8,000 rules, and
-so far only part of them is stated in Lean. Statements for the rest are being
-generated from Rubi's rule data, so please don't state those yourself. The open
-work is on the stated rules: extending proofs that cover integer exponents
-only to every exponent, proving rules over ℂ, and correcting refuted ones.
-Help is welcome, whether you prove one rule or a whole section.
+one in Lean 4 with Mathlib, over ℝ and over ℂ. Rubi has over 8,000 rules.
+Every rule OSR can express is now stated in Lean: the ones not stated by hand
+were generated from Rubi's rule data by `scripts/state_rubi_rules.py`, and the
+rest are marked unsupported because they use a function or a Rubi construct
+OSR has no semantics for. The open work is proving and refuting: extending
+proofs that cover integer exponents only to every exponent, proving the
+generated statements (all unproved), proving rules over ℂ, and correcting
+refuted ones. Help is welcome, whether you prove one rule or a whole section.
 
 Contributions are expected to be written by an AI coding agent that you
 direct; nobody needs to write Lean by hand. Your agent follows
@@ -50,20 +52,36 @@ valuable first:
 | Status | What to do |
 |---|---|
 | Proved for integer exponents only | The most valuable open work. OSR v1 reads a power only at integer exponents, so a v1 proof of a rule with a symbolic exponent, such as (a+b x)^m, says nothing about m = 1/2 unless the rule's conditions force the exponent to be an integer. Prove the rule under the non-integer power extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)); it then counts as fully proved. |
+| Unproved | Stated, with no proof or refutation yet; most were stated mechanically (`OSR/Rubi/Stated/`). Prove the rule, or refute it with a counterexample, over ℝ and, if you can, over ℂ. A rule with a `non-integer powers:` finding has no meaningful v1 proof: prove it under `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
+| Unsupported | The rule uses a function (an elliptic integral, `Erf`, a polylogarithm, …), the imaginary unit, or a Rubi construct (`IntPart`, `Coeff`, a wildcard for a function of `x`, …) that OSR has no semantics for; the status page names it. It needs a registry change first: say so on the tracking issue. Over ℂ, unsupported can also mean that one symbol of a stated rule has no complex interpretation yet. |
 | Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
 | Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
-| Non-integer powers, not yet stated | The rule needs powers with non-integer or symbolic exponents, which v1 cannot state. These statements are being generated too; once stated, prove them under the extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
-| Not started | Not stated yet. Statements are being generated from Rubi's rule data; please don't state them yourself. Once stated, the rule shows as unproved and is open for proofs. |
 
-Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
-`Coefficient`, …) that have no symbol in the registry
-(`OSR/Semantics.lean`). If a rule needs a new symbol, say so on the tracking
-issue before you start; registry changes are reviewed separately.
+Unsupported rules use Rubi helpers or functions (`IntPart`, `Coefficient`,
+`Erf`, …) that have no symbol in the registry (`OSR/Semantics.lean`). If a rule
+needs a new symbol, say so on the tracking issue before you start; registry
+changes are reviewed separately. Please don't state rules by hand that the
+generator marks unsupported: extend the registry, then the generator.
 
-Some rules are already stated from the Rubi 4.17.3.0 release, under ids
-starting with `integration.release4173_`. When such a release entry states a
-rule of the list, it counts for that rule. So a rule shown as not started has
-no statement yet, under any of its locators.
+Some rules are stated from the Rubi 4.17.3.0 release, under ids starting with
+`integration.release4173_`. When such a release entry states a rule of the
+list, it counts for that rule.
+
+### Mechanically stated rules
+
+`OSR/Rubi/Stated/Section<…>.lean` holds the rules stated by
+`scripts/state_rubi_rules.py`, in the namespace of their section
+(`OSR.Rubi.Section<…>`), with the declaration names, ids and legacy ids of the
+tables below. Their findings say how each Rubi construct was read
+([docs/fork-changes.md](docs/fork-changes.md#mechanically-stated-rules));
+a `heuristic:` finding quotes a Rubi test that has no fixed mathematical meaning
+and was left out of the statement, so a counterexample refutes the rule as Rubi
+applies it only if it also passes that test. To prove or refute one, put the
+theorem in a hand-written module that imports the stated one (in the same
+namespace, for example `OSR/Rubi/Section<…>Proofs.lean`), and move the domain
+of the rule's entry in the stated module from `unproved` to `proofs` or
+`counterexamples`. Don't edit the rule's declaration; when the generator is run
+again it keeps each entry's `proofs`, `unproved` and `counterexamples`.
 
 ## The unit of work: one section
 

@@ -127,6 +127,8 @@ def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
   | .ge a b => DefinedF I P env a ∧ DefinedF I P env b ∧
       (I.lt (evalF I P env b) (evalF I P env a) ∨ evalF I P env a = evalF I P env b)
   | .or c d => CondF I P env c ∨ CondF I P env d
+  | .nint a => DefinedF I P env a ∧ ¬ ∃ n, I.toInt? (evalF I P env a) = some n
+  | .rat a => DefinedF I P env a ∧ ∃ q : ℚ, evalF I P env a = (q : α)
 
 @[simp] theorem toInt?_ofNat (I : Interp α) (n : ℕ) [n.AtLeastTwo] :
     I.toInt? (no_index (OfNat.ofNat n : α)) = some (OfNat.ofNat n) :=

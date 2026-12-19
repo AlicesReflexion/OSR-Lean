@@ -25,8 +25,10 @@ locators (the rule as transcribed and its strengthened, corrected, or
 generalized variants): proved > proved with a provisional mapping > proved
 under an extension (e.g. `fractional_powers/1`, from `integration.<name>.json`
 in the export directory) > unproved > unsupported > refuted. Rows without a
-record are "non-integer powers, not yet stated" if the report lists them as
-not migrated, and "not started" otherwise. Rows with an extension proof are
+record are "unsupported" if the report lists them as not migrated with a
+reason starting "unsupported" (they use a symbol or construct OSR has no
+semantics for), "non-integer powers, not yet stated" if it lists them
+otherwise, and "not started" if it does not list them. Rows with an extension proof are
 also counted as such, whatever their status.
 
 Output is deterministic for the same inputs. Standard library only.
@@ -532,7 +534,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         if node is None:
             unknown.append(f"not migrated: {x['legacy_id']}")
             continue
-        why_of[node] = " ".join(x["reason"].split())
+        if not why_of.get(node, "").startswith("unsupported"):
+            why_of[node] = " ".join(x["reason"].split())
     if unknown:
         sys.exit("legacy ids not in data/rubi-rules.tsv or data/rubi-release-rules.tsv:\n  "
                  + "\n  ".join(unknown[:20]))
@@ -563,8 +566,11 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 if any(r.get("ext") and r.get(d) in ("p", "pv") for r in row["recs"]):
                     row["x" + d] = 1
         elif whys:
-            row["R"] = row["C"] = "nm"
-            row["why"] = whys[0]
+            # A rule listed as unsupported (it uses a symbol or construct OSR has
+            # no semantics for) is "unsupported"; the others need non-integer powers.
+            unsup = [w for w in whys if w.startswith("unsupported")]
+            row["R"] = row["C"] = "x" if unsup else "nm"
+            row["why"] = (unsup or whys)[0]
         else:
             row["R"] = row["C"] = "ns"
         rows.append(row)
@@ -696,18 +702,26 @@ def exponent_note(m: dict) -> str:
             f"be integers, and {fmt(x['free'])} have exponents that may be non-integers.")
 
 
+def unstated(m: dict) -> list[str]:
+    """The statuses of rules with no statement that occur anywhere ("nm", "ns"), as table columns."""
+    return [k for k in ("nm", "ns") if m["rubi"]["R"].get(k)]
+
+
 def table_head(m: dict, first: str) -> list[str]:
-    return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted "
-            "| Non-integer powers, not yet stated | Not started | ℂ proved | ℂ integer exponents only "
-            "| ℂ refuted | ℂ unproved |",
-            "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+    extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
+    return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted | ℝ unproved "
+            f"| Unsupported (ℝ){extra} | ℂ proved "
+            "| ℂ integer exponents only | ℂ refuted | ℂ unproved | ℂ unsupported |",
+            "|---|" + "--:|" * (12 + len(unstated(m)))]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
     R, C = k["R"], k["C"]
+    extra = "".join(f" | {fmt(R.get(s, 0))}" for s in unstated(m))
     return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))} | {fmt(R.get('r', 0))} "
-            f"| {fmt(R.get('nm', 0))} | {fmt(R.get('ns', 0))} | {fmt(proved(C))} | {fmt(integer_only(C))} "
-            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))} |")
+            f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))}{extra} "
+            f"| {fmt(proved(C))} | {fmt(integer_only(C))} "
+            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))} |")
 
 
 def sec_name(s: dict) -> str:
@@ -761,7 +775,8 @@ def status_md(data: dict) -> str:
         "## By section",
         "",
         "Proved means proved for every exponent; ℂ counts include proofs whose symbol mapping is "
-        "provisional, and ℂ unproved includes unsupported. "
+        "provisional. Unsupported rules use a function or a Rubi construct OSR has no semantics for "
+        "(the status page names it). "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -799,9 +814,12 @@ def readme_status(data: dict) -> str:
         f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
         f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
-        f"| Open | {fmt(R.get('u', 0) + R.get('x', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))} |",
-        f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |",
-        f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |",
+        f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
+        f"| Unsupported (a symbol OSR has no semantics for) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
+        *([f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |"]
+          if R.get("nm") or C.get("nm") else []),
+        *([f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |"]
+          if R.get("ns") or C.get("ns") else []),
         "",
         "A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
         "A proof in OSR v1 covers integer exponents only; a rule with a symbolic exponent is proved for "
@@ -855,7 +873,12 @@ def section_line(s: dict) -> str:
             f"refuted {fmt(r.get('r', 0))}"]
     if r.get("nm"):
         real.append(f"non-integer powers not yet stated {fmt(r['nm'])}")
-    real.append(f"not started {fmt(r.get('ns', 0))}")
+    if r.get("u"):
+        real.append(f"unproved {fmt(r['u'])}")
+    if r.get("x"):
+        real.append(f"unsupported {fmt(r['x'])}")
+    if r.get("ns"):
+        real.append(f"not started {fmt(r['ns'])}")
     cx = [f"proved {fmt(proved(c))}", f"integer exponents only {fmt(integer_only(c))}"]
     if provisional(c):
         cx.append(f"{fmt(provisional(c))} of these provisional")
@@ -870,6 +893,24 @@ def section_line(s: dict) -> str:
             f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}{who}")
 
 
+def real_open(r: dict) -> str:
+    """The open real statuses of a chapter, as the end of a sentence."""
+    parts = [f"{fmt(r.get('u', 0))} are unproved", f"{fmt(r.get('x', 0))} are unsupported"]
+    if r.get("nm"):
+        parts.append(f"{fmt(r['nm'])} need non-integer powers and are not yet stated")
+    if r.get("ns"):
+        parts.append(f"{fmt(r['ns'])} are not started")
+    return ", ".join(parts[:-1]) + ", and " + parts[-1]
+
+
+def stated_note(m: dict) -> str:
+    if unstated(m):
+        return ("Statements for not-started rules are being generated from Rubi's rule data, so please "
+                "don't write them by hand. ")
+    return ("Every rule OSR can express is stated, most of them mechanically from Rubi's rule data, so "
+            "please don't state a rule by hand: an unsupported rule needs a registry change first. ")
+
+
 def issue_body(data: dict, c: dict) -> str:
     m = data["meta"]
     secs = [s for s in data["sections"] if s["ch"] == c["num"] and s["rubi"]["total"]]
@@ -880,8 +921,7 @@ def issue_body(data: dict, c: dict) -> str:
         f"This issue tracks chapter {c['num']} of Rubi, {c['title'].lower()}: {fmt(k['total'])} rules in "
         f"{len(secs)} sections. Over ℝ, {fmt(proved(k['R']))} are proved for every real exponent and "
         f"{fmt(integer_only(k['R']))} for integer exponents only, {fmt(k['R'].get('r', 0))} are "
-        f"refuted as transcribed, {fmt(k['R'].get('nm', 0))} need non-integer powers and are not yet stated, and "
-        f"{fmt(k['R'].get('ns', 0))} are not started. Over ℂ, {fmt(proved(k['C']))} are proved for every "
+        f"refuted as transcribed, {real_open(k['R'])}. Over ℂ, {fmt(proved(k['C']))} are proved for every "
         f"complex exponent and {fmt(integer_only(k['C']))} for integer exponents only, "
         f"{fmt(k['C'].get('r', 0))} are refuted, and {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} are open.",
         "",
@@ -893,8 +933,7 @@ def issue_body(data: dict, c: dict) -> str:
         "",
         "The most valuable open work is on rules proved for integer exponents only: a v1 proof says "
         "nothing about non-integer exponents such as m = 1/2. Prove them for every exponent under the "
-        "non-integer power extension, as CONTRIBUTING.md describes. Statements for not-started rules are "
-        "being generated from Rubi's rule data, so please don't write them by hand. "
+        f"non-integer power extension, as CONTRIBUTING.md describes. {stated_note(m)}"
         "Sections follow the Rubi 4.17.3.0 release, and each rule is listed once. A section marked "
         "Rubi 4.16.1 numbering holds rules that the release lacks; the status page shows every rule's "
         "other locators.",
