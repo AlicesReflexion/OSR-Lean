@@ -1,8 +1,8 @@
 # Contributing to OSR-Lean
 
 OSR-Lean states Rubi's integration rules as data and proves or refutes each
-one in Lean 4 with Mathlib, over ℝ and over ℂ. There are 7,839 rules, and most
-of them are not started. Help is welcome, whether you prove one rule or a
+one in Lean 4 with Mathlib, over ℝ and over ℂ. There are over 8,000 rules, and
+most of them are not started. Help is welcome, whether you prove one rule or a
 whole section.
 
 - [Status page](https://sharom-labs.github.io/OSR-Lean/): every rule, its
@@ -40,7 +40,9 @@ no statement yet, under any of its locators.
 
 You claim one Rubi section at a time, such as
 `7.1.1 (a+b arcsinh(c x))^n`. The section's rules are its rows on the status
-page. Sections follow the Rubi 4.17.3.0 release, and each rule is in exactly
+page: the rules of the Rubi 4.17.3.0 release
+([`data/rubi-release-rules.tsv`](data/rubi-release-rules.tsv)) and of the
+later rule list. Sections follow the Rubi 4.17.3.0 release, and each rule is in exactly
 one section, even when [`data/rubi-rules.tsv`](data/rubi-rules.tsv) lists it
 in two sections or under two numbers; the page shows a rule's other locators
 after "also", as in "also 4.16.1 §9.1 #3". A section marked Rubi 4.16.1
@@ -132,7 +134,9 @@ suffix (existing ids use a short word, as in `rubi_7_3_4_misc_r15`).
 A rule's names come from its locator in `data/rubi-rules.tsv`: the section
 path and number of the row's locator marked 4.16.1 or list (the row's own
 number when it carries that mark, else the first such locator after "also").
-Every row of a section has one. A release number is not a rule-list number:
+Every row has one except a row marked release only, which has no number in
+the list; ask on the tracking issue how to name such a rule before you state
+it. A release number is not a rule-list number:
 the list may number a different rule `n` in the same section. The locator can
 also be in another section than the one you claimed; the declarations still
 go in your section's module.
@@ -203,7 +207,7 @@ Put the proof in your section module, then edit the rule's existing
 ### Generated files
 
 Never edit generated files by hand: `STATUS.md`, everything in `site/`,
-`data/rubi-rules.tsv`, the counts in `README.md`, and anything under
+the two rule lists in `data/`, the counts in `README.md`, and anything under
 `generated/`. The maintainer regenerates them after merging (`just export`,
 then `just status`).
 

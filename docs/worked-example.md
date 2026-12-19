@@ -8,9 +8,11 @@ strengthened variant, and the catalogue entries. Copy the pattern from here.
 
 ## 1. The rule data
 
-Every Rubi rule is a line of [`data/rubi-rules.tsv`](../data/rubi-rules.tsv)
-(columns in [`data/README.md`](../data/README.md)). Section 7.1.1 is three
-lines; its section path is
+Every Rubi rule is a line of the Rubi 4.17.3.0 release list
+[`data/rubi-release-rules.tsv`](../data/rubi-release-rules.tsv), of the
+later rule list [`data/rubi-rules.tsv`](../data/rubi-rules.tsv), or of both
+(columns in [`data/README.md`](../data/README.md)). Section 7.1.1 is the same
+three lines in each; its section path is
 `7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.1 (a+b arcsinh(c x))^n`.
 
 | # | Pattern | Conditions | Result |
