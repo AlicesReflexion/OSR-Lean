@@ -937,7 +937,7 @@ check:
 	lake env leanchecker OSR.Handoff.Lp66Cx1
 	lake env leanchecker OSR.Handoff.Lp66Cx2
 	lake env leanchecker OSR.Handoff.Lp66Cx3
-	lake env leanchecker OSR.IntegrationIntegerOrderFree
+	lake env leanchecker OSR.Rubi.Section1_1_3_4
 	lake env leanchecker OSR.FractionalPower.Semantics
 	lake env leanchecker OSR.FractionalPower.Toolkit
 	lake env leanchecker OSR.FractionalPower.Direct
@@ -960,6 +960,12 @@ determinism:
 # Validate the generated JSON against the interchange schema.
 validate out="generated":
 	check-jsonschema --schemafile schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json
+
+# Regenerate STATUS.md and site/data.json from an export directory written by
+# `just export` (scripts/status_inventory.py; `--issues DIR` adds the chapter
+# tracking-issue bodies).
+status export="generated" commit=`git rev-parse --short HEAD`:
+	python3 scripts/status_inventory.py {{export}} --commit {{commit}}
 
 # Everything CI runs.
 ci: build test check export determinism validate

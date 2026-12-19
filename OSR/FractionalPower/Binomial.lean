@@ -409,10 +409,10 @@ theorem rubi1134r29Nondeg_complex : OSR.IntegrationNum1.rubi1134r29Nondeg.HoldsF
 
 /-- `integration.rubi_1_1_3_4_r27_integer_order_free` in the extension, for any domain satisfying `PowerCalc`. -/
 theorem rubi1134r27IntOrderFree_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree.conditions OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree.body
-      OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree.result OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree.integrals := by
+    AntiderivRecHoldsF I P "x" OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree.conditions OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree.body
+      OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree.result OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree.integrals := by
   intro env hcs t hF
-  simp [OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree, OSR.IntegrationNum1.rubi1134r27Nondeg, OSR.IntegrationRec204.rubi1134r27Denominator, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree, OSR.IntegrationNum1.rubi1134r27Nondeg, OSR.IntegrationRec204.rubi1134r27Denominator, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
     env "m" = m, env "n" = n, env "p" = p at *
   obtain ⟨⟨k, hk⟩, ⟨ha, he⟩, hm1⟩ := hcs
@@ -452,18 +452,18 @@ theorem rubi1134r27IntOrderFree_holds (I : Interp 𝕜) (P : PowerExt I) (K : Po
     (-(E * Z * (c + d * X) ^ 2) + c ^ 2 * E * Z * ((m + 1) * (a + b * X) + (p + 1) * b * n * X) * e * D1) * hi2 +
     (-(c ^ 2 * E * Z * e * D1 * (p + 1) * b * n)) * hY
 
-theorem rubi1134r27IntOrderFree_real : OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree.HoldsF .real :=
+theorem rubi1134r27IntOrderFree_real : OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree.HoldsF .real :=
   rubi1134r27IntOrderFree_holds Interp.real PowerExt.real PowerCalc.real
 
-theorem rubi1134r27IntOrderFree_complex : OSR.IntegrationIntegerOrderFree.rubi1134r27IntOrderFree.HoldsF .complex :=
+theorem rubi1134r27IntOrderFree_complex : OSR.Rubi.Section1_1_3_4.rubi1134r27IntOrderFree.HoldsF .complex :=
   rubi1134r27IntOrderFree_holds Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- `integration.rubi_1_1_3_4_r28_integer_order_free` in the extension, for any domain satisfying `PowerCalc`. -/
 theorem rubi1134r28IntOrderFree_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree.conditions OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree.body
-      OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree.result OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree.integrals := by
+    AntiderivRecHoldsF I P "x" OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree.conditions OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree.body
+      OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree.result OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree.integrals := by
   intro env hcs t hF
-  simp [OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree, OSR.IntegrationNum1.rubi1134r28Nondeg, OSR.IntegrationRec205.rubi1134r28Denominator, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree, OSR.IntegrationNum1.rubi1134r28Nondeg, OSR.IntegrationRec205.rubi1134r28Denominator, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
     env "m" = m, env "n" = n, env "p" = p at *
   obtain ⟨⟨k, hk⟩, ⟨⟨⟨ha, hb2⟩, he⟩, hn0⟩, hp1⟩ := hcs
@@ -497,18 +497,18 @@ theorem rubi1134r28IntOrderFree_holds (I : Interp 𝕜) (P : PowerExt I) (K : Po
       (b * c - a * d) ^ 2 * E * Z * ((m + 1) * (a + b * X) + (p + 1) * b * n * X) * e * D1) * hi2 +
     ((b * c - a * d) ^ 2 * E * Z * e * D1 * (p + 1) * b * n) * hY
 
-theorem rubi1134r28IntOrderFree_real : OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree.HoldsF .real :=
+theorem rubi1134r28IntOrderFree_real : OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree.HoldsF .real :=
   rubi1134r28IntOrderFree_holds Interp.real PowerExt.real PowerCalc.real
 
-theorem rubi1134r28IntOrderFree_complex : OSR.IntegrationIntegerOrderFree.rubi1134r28IntOrderFree.HoldsF .complex :=
+theorem rubi1134r28IntOrderFree_complex : OSR.Rubi.Section1_1_3_4.rubi1134r28IntOrderFree.HoldsF .complex :=
   rubi1134r28IntOrderFree_holds Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- `integration.rubi_1_1_3_4_r29_integer_order_free` in the extension, for any domain satisfying `PowerCalc`. -/
 theorem rubi1134r29IntOrderFree_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.conditions OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.body
-      OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.result OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.integrals := by
+    AntiderivRecHoldsF I P "x" OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree.conditions OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree.body
+      OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree.result OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree.integrals := by
   intro env hcs t hF
-  simp [OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree, OSR.IntegrationNum1.rubi1134r29Nondeg, OSR.IntegrationRec206.rubi1134r29Denominator, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree, OSR.IntegrationNum1.rubi1134r29Nondeg, OSR.IntegrationRec206.rubi1134r29Denominator, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
     env "m" = m, env "n" = n, env "p" = p at *
   obtain ⟨⟨k, hk⟩, -, hEd, ⟨hb, hEne⟩, hM⟩ := hcs
@@ -547,10 +547,10 @@ theorem rubi1134r29IntOrderFree_holds (I : Interp 𝕜) (P : PowerExt I) (K : Po
       E * Z * (d ^ 2 * X * ((m + n + 1) * (a + b * X) + b * n * (p + 1) * X)) * ek * e * D1) * hi2 +
     (-(d ^ 2 * E * Z * ek * e * X * D1 * (p + 1) * b * n)) * hY
 
-theorem rubi1134r29IntOrderFree_real : OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.HoldsF .real :=
+theorem rubi1134r29IntOrderFree_real : OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree.HoldsF .real :=
   rubi1134r29IntOrderFree_holds Interp.real PowerExt.real PowerCalc.real
 
-theorem rubi1134r29IntOrderFree_complex : OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.HoldsF .complex :=
+theorem rubi1134r29IntOrderFree_complex : OSR.Rubi.Section1_1_3_4.rubi1134r29IntOrderFree.HoldsF .complex :=
   rubi1134r29IntOrderFree_holds Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- `integration.power_log_binomial_nondegenerate` over ℝ in the extension. -/

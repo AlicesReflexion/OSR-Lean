@@ -96,7 +96,7 @@ an integer.  Under the extension they fail: their replacements contain `e^n`,
 which has no real value for `e < 0` and a non-integer `n`, while the integrand
 can be defined there.  The new rules
 `integration.rubi_1_1_3_4_r{27,28,29}_integer_order_free`
-([`OSR/IntegrationIntegerOrderFree.lean`](../OSR/IntegrationIntegerOrderFree.lean))
+([`OSR/Rubi/Section1_1_3_4.lean`](../OSR/Rubi/Section1_1_3_4.lean))
 add back only `n ∈ ℤ`, which RUBI's `IGtQ[n, 0]` already implies.  The test
 `r27_order_free_not_fractional` refutes the order-free #27 under the extension
 over ℝ (at `e = -1`, `n = 1/2`, `m = 1`, near `x = 1`).  They are

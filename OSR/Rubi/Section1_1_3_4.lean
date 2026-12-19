@@ -7,7 +7,7 @@ public import OSR.IntegrationRec206
 @[expose] public section
 
 /-!
-# Integration (RUBI): integer-exponent order-free variants of 1.1.3.4 #27-#29
+# RUBI 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q: integer-exponent order-free variants of #27-#29
 
 The order-free generalizations of RUBI 1.1.3.4 #27, #28 and #29 drop RUBI's
 order conditions and keep only a nonvanishing denominator.  Under the v1
@@ -23,7 +23,7 @@ the extension `fractional_powers/1` for arbitrary `m` and `p`
 (`OSR.FractionalPower`).
 -/
 
-namespace OSR.IntegrationIntegerOrderFree
+namespace OSR.Rubi.Section1_1_3_4
 
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationRec204 OSR.IntegrationRec205
   OSR.IntegrationRec206
@@ -92,4 +92,4 @@ theorem entries_wellFormed : ∀ e ∈ entries,
   simp only [entries, List.mem_cons, List.mem_nil_iff, or_false] at he
   rcases he with rfl | rfl | rfl <;> decide
 
-end OSR.IntegrationIntegerOrderFree
+end OSR.Rubi.Section1_1_3_4

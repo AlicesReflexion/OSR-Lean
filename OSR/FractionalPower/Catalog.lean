@@ -120,11 +120,11 @@ def catalog : List Entry := [
     proofs := [(.real, ``rubi1134r28Nondeg_real), (.complex, ``rubi1134r28Nondeg_complex)] },
   { rule := IntegrationNum1.rubi1134r29Nondeg, ruleDecl := ``IntegrationNum1.rubi1134r29Nondeg,
     proofs := [(.real, ``rubi1134r29Nondeg_real), (.complex, ``rubi1134r29Nondeg_complex)] },
-  { rule := IntegrationIntegerOrderFree.rubi1134r27IntOrderFree, ruleDecl := ``IntegrationIntegerOrderFree.rubi1134r27IntOrderFree,
+  { rule := Rubi.Section1_1_3_4.rubi1134r27IntOrderFree, ruleDecl := ``Rubi.Section1_1_3_4.rubi1134r27IntOrderFree,
     proofs := [(.real, ``rubi1134r27IntOrderFree_real), (.complex, ``rubi1134r27IntOrderFree_complex)] },
-  { rule := IntegrationIntegerOrderFree.rubi1134r28IntOrderFree, ruleDecl := ``IntegrationIntegerOrderFree.rubi1134r28IntOrderFree,
+  { rule := Rubi.Section1_1_3_4.rubi1134r28IntOrderFree, ruleDecl := ``Rubi.Section1_1_3_4.rubi1134r28IntOrderFree,
     proofs := [(.real, ``rubi1134r28IntOrderFree_real), (.complex, ``rubi1134r28IntOrderFree_complex)] },
-  { rule := IntegrationIntegerOrderFree.rubi1134r29IntOrderFree, ruleDecl := ``IntegrationIntegerOrderFree.rubi1134r29IntOrderFree,
+  { rule := Rubi.Section1_1_3_4.rubi1134r29IntOrderFree, ruleDecl := ``Rubi.Section1_1_3_4.rubi1134r29IntOrderFree,
     proofs := [(.real, ``rubi1134r29IntOrderFree_real), (.complex, ``rubi1134r29IntOrderFree_complex)] }]
 
 end OSR.FractionalPower

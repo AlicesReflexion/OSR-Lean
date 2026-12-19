@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Claim a section
+    url: https://github.com/Sharom-Labs/OSR-Lean/issues?q=label%3Atracking
+    about: Comment on the chapter's tracking issue with the section's number and title.
+  - name: Status page
+    url: https://sharom-labs.github.io/OSR-Lean/
+    about: Every Rubi rule, its status over ℝ and ℂ, and its Lean theorems.
