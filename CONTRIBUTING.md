@@ -189,6 +189,7 @@ maintainer sets it at review.
 | What | Name | Type |
 |---|---|---|
 | Proof over ℝ / ℂ | `rubi711r1_real`, `rubi711r1_complex` | `rubi711r1.Holds .real` |
+| Proof under `fractional_powers/1` | `rubi711r1_holdsF_real`, `rubi711r1_holdsF_complex` | `rubi711r1.HoldsF .real` |
 | Counterexample over ℝ / ℂ | `rubi711r2_counterexample_real`, `rubi711r2_counterexample_complex` | `¬ rubi711r2.Holds .real` |
 | Strengthened variant | declaration `rubi711r2Nondeg`, id `…_r2_nondegenerate` | `rubi711r2Nondeg.Holds .real` |
 | Corrected variant | id `…_corrected`, as in `OSR/IntegrationCorrected.lean` | |
@@ -241,7 +242,8 @@ Release rule 1.1.1.1 #4 is a complete example
 ([`OSR/FractionalPower/Binomial.lean`](OSR/FractionalPower/Binomial.lean)):
 `r1111c4_holds` proves the rule once over any field with a `PowerCalc`
 structure ([`OSR/FractionalPower/Toolkit.lean`](OSR/FractionalPower/Toolkit.lean)),
-and `r1111c4_real` and `r1111c4_complex` instantiate it:
+and `r1111c4_real` and `r1111c4_complex` instantiate it (that file predates
+the section modules and uses its own namespace, hence the plain names):
 
 ```lean
 theorem r1111c4_real : OSR.Lp47Algebra.r1111c4.HoldsF .real := …
@@ -255,12 +257,15 @@ To prove a rule under the extension:
    remove it there. Leave its v1 domains unproved where v1 cannot read it:
    a v1 proof of a rule whose conditions no integer exponent meets would be
    vacuous.
-2. Prove it in a module named after your section,
-   `OSR/FractionalPower/Section1_1_1_2.lean`, namespace `OSR.FractionalPower`,
-   with the theorem names `<declaration>_real` and `<declaration>_complex`.
-3. Import the module in
-   [`OSR/FractionalPower/Catalog.lean`](OSR/FractionalPower/Catalog.lean)
-   and add an `Entry` naming the rule and its theorems.
+2. Prove it in your section's module (`OSR/Rubi/Section1_1_1_2.lean`,
+   namespace `OSR.Rubi.Section1_1_1_2`), next to its v1 statement, with the
+   theorem names `<declaration>_holdsF_real` and
+   `<declaration>_holdsF_complex` (type `<declaration>.HoldsF .real` and
+   `.complex`), so they do not clash with the v1 theorems.
+3. In [`OSR/FractionalPower/Catalog.lean`](OSR/FractionalPower/Catalog.lean),
+   import your module and add one `Entry` naming the rule and its theorems.
+   Apart from the wiring every section module needs, that is the only
+   change outside your module.
 
 `just export` audits each record (the rule equals its v1 entry, each theorem
 has type `HoldsF` of that rule and uses only the standard axioms) and writes
