@@ -832,6 +832,22 @@ def issue_title(c: dict) -> str:
     return f"Chapter {c['num']}: {c['title']} ({fmt(c['rubi']['total'])} rules)"
 
 
+CLAIMS: dict = {}
+
+
+def load_claims(path: pathlib.Path) -> dict:
+    """Section claims from data/claims.tsv: section, numbering (release or 4.16.1), handle, date."""
+    claims = {}
+    if not path.exists():
+        return claims
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        num, numbering, handle, date = (line.split("\t") + ["", "", "", ""])[:4]
+        claims[(num.strip(), numbering.strip() == "4.16.1")] = (handle.strip(), date.strip())
+    return claims
+
+
 def section_line(s: dict) -> str:
     k = s["rubi"]
     r, c = k["R"], k["C"]
@@ -848,8 +864,10 @@ def section_line(s: dict) -> str:
         cx.append(f"unsupported {fmt(c['x'])}")
     n = k["total"]
     title = s["title"] + ("; Rubi 4.16.1 numbering" if s.get("old") else "")
-    return (f"- [ ] {s['num']} ({title}): {fmt(n)} rule{'s' if n != 1 else ''} — "
-            f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}")
+    claim = CLAIMS.get((s["num"], bool(s.get("old"))))
+    box, who = ("x", f" — claimed by @{claim[0]} on {claim[1]}") if claim else (" ", "")
+    return (f"- [{box}] {s['num']} ({title}): {fmt(n)} rule{'s' if n != 1 else ''} — "
+            f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}{who}")
 
 
 def issue_body(data: dict, c: dict) -> str:
@@ -909,7 +927,10 @@ def main(argv=None) -> int:
                          "(default: data/tracking-issues.json, if present)")
     ap.add_argument("--out", type=pathlib.Path, default=ROOT, help="repository root to write into")
     ap.add_argument("--issues", type=pathlib.Path, help="also write chapter tracking-issue bodies here")
+    ap.add_argument("--claims", type=pathlib.Path, default=ROOT / "data" / "claims.tsv",
+                    help="section claims to tick in the tracking issues")
     a = ap.parse_args(argv)
+    CLAIMS.update(load_claims(a.claims))
 
     export = json.loads((a.export / "integration.osr.json").read_text(encoding="utf-8"))
     report = json.loads((a.export / "integration.report.json").read_text(encoding="utf-8"))

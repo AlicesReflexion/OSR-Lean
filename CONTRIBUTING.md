@@ -78,7 +78,9 @@ after "also", as in "also 4.16.1 §9.1 #3". A section marked Rubi 4.16.1
 numbering holds rules that the release lacks.
 
 1. Comment on the chapter's tracking issue with the section's number and title.
-   A maintainer ticks the section and adds your handle.
+   A maintainer records the claim in [`data/claims.tsv`](data/claims.tsv), which
+   ticks the section in the issue and adds your handle. Maintainers claim
+   their own work the same way.
 2. Open a draft pull request within 3 days, even if it only proves one rule.
 3. A claim lapses after 14 days without commits, and the section is open again.
 4. Please take one section at a time until your first pull request is merged.
