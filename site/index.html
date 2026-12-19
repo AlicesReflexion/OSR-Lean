@@ -39,6 +39,7 @@ p{max-width:72ch;margin:0 0 12px}
 .chart{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px 16px;align-items:center}
 .chart .lbl{font-size:14px}
 .chart .lbl small{display:block;color:var(--dim);font-size:13px}
+.chart .total{grid-column:1/-1;border-top:1px solid var(--rule);margin-top:4px}
 .pair{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:3px 6px;align-items:center}
 .dom{font-size:13px;color:var(--dim)}
 .bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--ns)}
@@ -239,7 +240,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   $('figs').style.setProperty('--cols',cols.length);
   $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([s,l,...v],j)=>cell(s,v[i-1],l,sub[k][j]||'')).join('')).join('');
   $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<a class="term" href="#${DEF[s]}"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</a>`).join('');
-  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('');
+  $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('')+`<div class="total"></div>`+chartRow('All chapters',`${fmt(m.rubi.total)} rules`,m.rubi);
   const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
   $('snap').innerHTML=`Statuses from the export of the main line at ${commit} (Lean ${esc(m.lean_toolchain.split(':').pop())}, Mathlib <code>${esc(m.mathlib_revision.slice(0,7))}</code>), ${fmt(m.records)} rule records. Proofs on the working branches appear after the next export.`;
   $('links').innerHTML=[[m.tracking,'Chapter tracking issues'],[m.contributing,'CONTRIBUTING.md'],[m.repo,'Repository']].map(([h,l])=>`<a href="${esc(h)}">${l}</a>`).join('');
