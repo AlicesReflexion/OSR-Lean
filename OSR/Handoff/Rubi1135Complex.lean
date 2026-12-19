@@ -1,5 +1,7 @@
 module
 
+public import OSR.IntegrationNum1.BinomialProducts
+
 public import OSR.Handoff.TrinomialSupport
 public import OSR.Handoff.ScaleReduction
 
