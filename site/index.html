@@ -94,19 +94,6 @@ footer p{font-size:14px;color:var(--dim)}
 <p class="small dim" id="snap" style="margin-top:18px"></p>
 </div></header>
 
-<section class="band" id="why"><div class="wrap">
-<h2>Why prove the rules, instead of differentiating each answer?</h2>
-<p class="dim">Differentiating an antiderivative is a good check for a single answer, and integrators already do it. Proving the rules in Lean catches what that check misses.</p>
-<ol class="steps">
-<li><b>Parameters and special cases.</b> ∫x<sup>m</sup> dx = x<sup>m+1</sup>/(m+1) differentiates correctly for every m except −1, where it divides by zero. Differentiating with symbolic parameters only checks the general case. A proved rule states exactly which parameter values it holds for, which is how an integrator knows to split off cases such as m = −1.</li>
-<li><b>Where the answer is valid.</b> A correct derivative doesn't say on which intervals, or on which side of a branch cut, the antiderivative holds. An antiderivative with a hidden jump differentiates perfectly and still gives wrong definite integrals. A proof fixes the region where the rule holds.</li>
-<li><b>The zero test is the weak point.</b> Checking that the derivative minus the integrand is zero means deciding whether an expression is zero. That's undecidable in general, so in practice a computer algebra system's own simplifier, or a few numeric samples, decides it, and a bug there approves a wrong answer. A Lean proof doesn't depend on any computer algebra code.</li>
-<li><b>It finds wrong rules.</b> Formalizing Rubi has shown <span id="why-refuted">hundreds of</span> rules to be false over ℝ as written, usually because a side condition is missing. Each fails only on some region, so checking answers one at a time catches them only by luck. Proving a rule once, or a corrected version of it, fixes it for every integral that uses it.</li>
-<li><b>Proofs are reusable and independent.</b> A rule proved once covers every answer that uses it, and anyone can recheck the proof without trusting the integrator that produced the answer. A differentiation check has to be repeated for each answer and trusted as reported.</li>
-</ol>
-<p class="dim">Differentiation is enough for a concrete integrand and an indefinite answer that has been checked to be continuous on the interval of interest. The proofs matter for symbolic parameters, special cases, regions and branch cuts, definite integrals, and for integrators whose results should not depend on trusting their implementation.</p>
-</div></section>
-
 <section class="band alt"><div class="wrap">
 <h2>What each status means</h2>
 <p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof.</p>
@@ -145,6 +132,19 @@ footer p{font-size:14px;color:var(--dim)}
 <p class="small dim" id="count" aria-live="polite"></p>
 <div class="scroll"><table class="stack" id="list"><thead><tr><th>Rule</th><th>Over ℝ</th><th>Over ℂ</th><th>Lean records and theorems</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><button id="prev" type="button">Previous</button><span id="pg" class="small dim"></span><button id="next" type="button">Next</button></div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+<h2>Why prove the rules, instead of differentiating each answer?</h2>
+<p class="dim">Differentiating an antiderivative is a good check for a single answer, and integrators already do it. Proving the rules in Lean catches what that check misses.</p>
+<ol class="steps">
+<li><b>Parameters and special cases.</b> ∫x<sup>m</sup> dx = x<sup>m+1</sup>/(m+1) differentiates correctly for every m except −1, where it divides by zero. Differentiating with symbolic parameters only checks the general case. A proved rule states exactly which parameter values it holds for, which is how an integrator knows to split off cases such as m = −1.</li>
+<li><b>Where the answer is valid.</b> A correct derivative doesn't say on which intervals, or on which side of a branch cut, the antiderivative holds. An antiderivative with a hidden jump differentiates perfectly and still gives wrong definite integrals. A proof fixes the region where the rule holds.</li>
+<li><b>The zero test is the weak point.</b> Checking that the derivative minus the integrand is zero means deciding whether an expression is zero. That's undecidable in general, so in practice a computer algebra system's own simplifier, or a few numeric samples, decides it, and a bug there approves a wrong answer. A Lean proof doesn't depend on any computer algebra code.</li>
+<li><b>It finds wrong rules.</b> Formalizing Rubi has shown <span id="why-refuted">hundreds of</span> rules to be false over ℝ as written, usually because a side condition is missing. Each fails only on some region, so checking answers one at a time catches them only by luck. Proving a rule once, or a corrected version of it, fixes it for every integral that uses it.</li>
+<li><b>Proofs are reusable and independent.</b> A rule proved once covers every answer that uses it, and anyone can recheck the proof without trusting the integrator that produced the answer. A differentiation check has to be repeated for each answer and trusted as reported.</li>
+</ol>
+<p class="dim">Differentiation is enough for a concrete integrand and an indefinite answer that has been checked to be continuous on the interval of interest. The proofs matter for symbolic parameters, special cases, regions and branch cuts, definite integrals, and for integrators whose results should not depend on trusting their implementation.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
