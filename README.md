@@ -14,13 +14,13 @@ Of Rubi's 7,839 integration rules, from the export of the main line at commit `9
 
 | | ℝ | ℂ |
 |---|--:|--:|
-| Proved | 1,393 | 668 (340 with a provisional mapping) |
-| Refuted as transcribed | 593 | 400 |
-| Open | 0 | 918 |
-| Not migrated (mostly non-integer powers) | 532 | 532 |
-| Not started | 5,321 | 5,321 |
+| Proved | 1,739 | 773 (372 with a provisional mapping) |
+| Refuted as transcribed | 741 | 500 |
+| Open | 0 | 1,207 |
+| Not migrated (mostly non-integer powers) | 528 | 528 |
+| Not started | 4,831 | 4,831 |
 
-A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. The export also has 868 entries from a later Rubi maintenance release. [STATUS.md](STATUS.md) has the counts per chapter and section, and the [status page](https://sharom-labs.github.io/OSR-Lean/) lists every rule with its Lean theorems.
+A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. Entries from a later Rubi maintenance release that state one of these rules count with it; the 81 that differ are listed separately. [STATUS.md](STATUS.md) has the counts per chapter and section, and the [status page](https://sharom-labs.github.io/OSR-Lean/) lists every rule with its Lean theorems.
 <!-- status:end -->
 
 ## How to help

@@ -31,10 +31,11 @@ Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
 (`OSR/Semantics.lean`). If a rule needs a new symbol, say so on the tracking
 issue before you start; registry changes are reviewed separately.
 
-Rules of the later Rubi maintenance release ("release entries") are already
-stated, under ids starting with `integration.release4173_`. Before stating a
-not-started rule, check on the status page whether a release entry with the
-same section and number covers it.
+Some rules are already stated from the later Rubi maintenance release, under
+ids starting with `integration.release4173_`. When such a release entry
+states the same rule as a rule of the list, it counts for that rule, and the
+status page marks the rule "release #n". So a rule shown as not started has
+no statement yet, under either source.
 
 ## The unit of work: one section
 

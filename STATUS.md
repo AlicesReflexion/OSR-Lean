@@ -6,30 +6,30 @@ Status of the 7,839 distinct Rubi rules in `data/rubi-rules.tsv`, per domain, fr
 
 | Status | ℝ | ℂ |
 |---|--:|--:|
-| proved | 1,393 | 328 |
-| proved, mapping provisional | 0 | 340 |
-| refuted | 593 | 400 |
-| unproved | 0 | 911 |
+| proved | 1,739 | 401 |
+| proved, mapping provisional | 0 | 372 |
+| refuted | 741 | 500 |
+| unproved | 0 | 1,200 |
 | unsupported | 0 | 7 |
-| not migrated | 532 | 532 |
-| not started | 5,321 | 5,321 |
+| not migrated | 528 | 528 |
+| not started | 4,831 | 4,831 |
 | **total** | 7,839 | 7,839 |
 
-The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 proved, 486 refuted; ℂ: 128 proved, 396 refuted, 344 unproved). They are counted separately.
+Of the export's 868 entries from a later Rubi maintenance release, 787 state a rule of the list (same section, pattern, conditions, and result) and are counted with it. The other 81 differ from every rule of their section and are counted separately (ℝ: 36 proved, 45 refuted; ℂ: 23 proved, 41 refuted, 17 unproved).
 
 ## By chapter
 
 | Chapter | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 Algebraic functions | 2,943 | 284 | 126 | 179 | 2,354 | 237 | 96 | 77 |
-| 2 Exponentials | 111 | 11 | 8 | 67 | 25 | 11 | 8 | 0 |
-| 3 Logarithms | 295 | 87 | 53 | 5 | 150 | 39 | 58 | 43 |
-| 4 Trig functions | 1,991 | 527 | 198 | 203 | 1,063 | 278 | 108 | 339 |
-| 5 Inverse trig functions | 630 | 116 | 73 | 18 | 423 | 21 | 48 | 120 |
-| 6 Hyperbolic functions | 375 | 141 | 28 | 34 | 172 | 72 | 26 | 71 |
-| 7 Inverse hyperbolic functions | 1,023 | 225 | 107 | 22 | 669 | 8 | 56 | 268 |
+| 1 Algebraic functions | 2,943 | 383 | 229 | 179 | 2,152 | 300 | 184 | 128 |
+| 2 Exponentials | 111 | 12 | 12 | 63 | 24 | 12 | 5 | 7 |
+| 3 Logarithms | 295 | 91 | 55 | 5 | 144 | 42 | 59 | 45 |
+| 4 Trig functions | 1,991 | 650 | 215 | 203 | 923 | 297 | 121 | 447 |
+| 5 Inverse trig functions | 630 | 163 | 83 | 18 | 366 | 28 | 48 | 170 |
+| 6 Hyperbolic functions | 375 | 153 | 28 | 34 | 160 | 78 | 26 | 77 |
+| 7 Inverse hyperbolic functions | 1,023 | 285 | 118 | 22 | 598 | 14 | 56 | 333 |
 | 8 Special functions | 309 | 0 | 0 | 2 | 307 | 0 | 0 | 0 |
-| 9 Miscellaneous | 162 | 2 | 0 | 2 | 158 | 2 | 0 | 0 |
+| 9 Miscellaneous | 162 | 2 | 1 | 2 | 157 | 2 | 1 | 0 |
 
 ## By section
 
@@ -40,34 +40,34 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 | Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1.1.1.1 (a+b x)^m | 5 | 2 | 1 | 0 | 2 | 2 | 1 | 0 |
-| 1.1.1.2 (a+b x)^m (c+d x)^n | 34 | 7 | 0 | 8 | 19 | 4 | 0 | 3 |
+| 1.1.1.2 (a+b x)^m (c+d x)^n | 34 | 8 | 0 | 8 | 18 | 5 | 0 | 3 |
 | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 69 | 14 | 6 | 7 | 42 | 14 | 5 | 1 |
 | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 48 | 9 | 7 | 4 | 28 | 8 | 3 | 5 |
 | 1.1.1.5 P(x) (a+b x)^m (c+d x)^n | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | 1.1.1.6 P(x) (a+b x)^m (c+d x)^n (e+f x)^p | 7 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
-| 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 22 | 3 | 4 | 0 | 15 | 3 | 3 | 1 |
+| 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 22 | 3 | 5 | 0 | 14 | 3 | 3 | 2 |
 | 1.1.2.x P(x) (a+b x^2)^p | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | 1.1.2.y P(x) (c x)^m (a+b x^2)^p | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| 1.1.2.1 (a+b x^2)^p | 33 | 0 | 1 | 0 | 32 | 0 | 0 | 1 |
-| 1.1.2.2 (c x)^m (a+b x^2)^p | 40 | 0 | 0 | 0 | 40 | 0 | 0 | 0 |
-| 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 55 | 0 | 1 | 0 | 54 | 0 | 0 | 1 |
-| 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 67 | 0 | 0 | 0 | 67 | 0 | 0 | 0 |
-| 1.1.2.5 (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r | 39 | 0 | 0 | 0 | 39 | 0 | 0 | 0 |
-| 1.1.2.6 (g x)^m (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
-| 1.1.2.7 (c+d x)^n (a+b x^2)^p | 65 | 0 | 1 | 0 | 64 | 0 | 0 | 1 |
-| 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 123 | 0 | 0 | 0 | 123 | 0 | 0 | 0 |
-| 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 108 | 0 | 1 | 0 | 107 | 0 | 1 | 0 |
+| 1.1.2.1 (a+b x^2)^p | 33 | 4 | 1 | 0 | 28 | 0 | 0 | 5 |
+| 1.1.2.2 (c x)^m (a+b x^2)^p | 40 | 4 | 0 | 0 | 36 | 3 | 0 | 1 |
+| 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 55 | 6 | 2 | 0 | 47 | 5 | 1 | 2 |
+| 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 67 | 10 | 6 | 0 | 51 | 9 | 6 | 1 |
+| 1.1.2.5 (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r | 39 | 6 | 7 | 0 | 26 | 4 | 7 | 2 |
+| 1.1.2.6 (g x)^m (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r | 20 | 5 | 2 | 0 | 13 | 2 | 2 | 3 |
+| 1.1.2.7 (c+d x)^n (a+b x^2)^p | 65 | 4 | 13 | 0 | 48 | 3 | 12 | 2 |
+| 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 123 | 12 | 15 | 0 | 96 | 4 | 14 | 9 |
+| 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 108 | 5 | 26 | 0 | 77 | 3 | 21 | 7 |
 | 1.1.2.10 P(x) (a+b x^2)^p | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | 1.1.2.11 P(x) (c x)^m (a+b x^2)^p | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | 1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
 | 1.1.2.13 P(x) (e x)^m (c+d x)^n (a+b x^2)^p | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | 1.1.2.14 P(x) (c+d x)^m (e+f x)^n (a+b x^2)^p | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| 1.1.3.1 (a+b x^n)^p | 56 | 2 | 1 | 16 | 37 | 2 | 0 | 1 |
-| 1.1.3.2 (c x)^m (a+b x^n)^p | 95 | 7 | 2 | 15 | 71 | 7 | 1 | 1 |
-| 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 57 | 10 | 3 | 9 | 35 | 9 | 3 | 1 |
-| 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 75 | 12 | 1 | 5 | 57 | 12 | 1 | 0 |
-| 1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 45 | 18 | 4 | 7 | 16 | 13 | 3 | 6 |
-| 1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 36 | 8 | 3 | 0 | 25 | 3 | 3 | 5 |
+| 1.1.3.1 (a+b x^n)^p | 56 | 3 | 1 | 16 | 36 | 3 | 0 | 1 |
+| 1.1.3.2 (c x)^m (a+b x^n)^p | 95 | 8 | 2 | 15 | 70 | 8 | 1 | 1 |
+| 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 57 | 11 | 5 | 9 | 32 | 9 | 5 | 2 |
+| 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 75 | 14 | 1 | 5 | 55 | 13 | 1 | 1 |
+| 1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 45 | 19 | 4 | 7 | 15 | 13 | 3 | 7 |
+| 1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 36 | 9 | 3 | 0 | 24 | 4 | 3 | 5 |
 | 1.1.3.7 P(x) (a+b x^n)^p | 43 | 5 | 0 | 0 | 38 | 5 | 0 | 0 |
 | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 26 | 2 | 0 | 2 | 22 | 2 | 0 | 0 |
 | 1.1.4.1 (a x^j+b x^n)^p | 13 | 0 | 2 | 5 | 6 | 0 | 1 | 1 |
@@ -77,11 +77,11 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 | 1.2.1.1 (a+b x+c x^2)^p | 17 | 4 | 4 | 1 | 8 | 3 | 2 | 3 |
 | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 135 | 38 | 9 | 19 | 69 | 35 | 8 | 4 |
 | 1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p | 82 | 27 | 4 | 0 | 51 | 27 | 4 | 0 |
-| 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 113 | 0 | 1 | 0 | 112 | 0 | 1 | 0 |
-| 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 35 | 0 | 0 | 0 | 35 | 0 | 0 | 0 |
+| 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 113 | 8 | 26 | 0 | 79 | 4 | 20 | 10 |
+| 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 35 | 1 | 2 | 0 | 32 | 1 | 1 | 1 |
 | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 111 | 8 | 6 | 29 | 68 | 8 | 5 | 1 |
 | 1.2.1.5 (a+b x+c x^2)^p (d+e x+f x^2)^q | 22 | 2 | 2 | 0 | 18 | 2 | 2 | 0 |
-| 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 50 | 0 | 0 | 0 | 50 | 0 | 0 | 0 |
+| 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 50 | 2 | 2 | 0 | 46 | 2 | 2 | 0 |
 | 1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 36 | 13 | 6 | 2 | 15 | 13 | 6 | 0 |
 | 1.2.1.6 P(x) (a+b x+c x^2)^p | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | 1.2.1.7 (a+b x+c x^2)^p (d+e x+f x^2)^q (A+B x+C x^2) | 38 | 6 | 0 | 0 | 32 | 6 | 0 | 0 |
@@ -93,15 +93,15 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 | 1.2.2.1 (a+b x^2+c x^4)^p | 19 | 2 | 0 | 1 | 16 | 2 | 0 | 0 |
 | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 35 | 2 | 2 | 2 | 29 | 2 | 2 | 0 |
 | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 72 | 7 | 8 | 10 | 47 | 2 | 7 | 6 |
-| 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 85 | 16 | 2 | 8 | 59 | 14 | 2 | 2 |
+| 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 85 | 20 | 3 | 8 | 54 | 18 | 3 | 2 |
 | 1.2.2.5 P(x) (a+b x^2+c x^4)^p | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 34 | 3 | 3 | 0 | 28 | 0 | 2 | 4 |
 | 1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p | 21 | 2 | 3 | 2 | 14 | 0 | 3 | 2 |
 | 1.2.3.1 (a+b x^n+c x^(2 n))^p | 11 | 2 | 1 | 0 | 8 | 2 | 1 | 0 |
-| 1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p | 36 | 4 | 3 | 0 | 29 | 2 | 3 | 2 |
-| 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 57 | 15 | 0 | 6 | 36 | 12 | 0 | 3 |
-| 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 104 | 15 | 7 | 8 | 74 | 9 | 7 | 6 |
+| 1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p | 36 | 5 | 3 | 0 | 28 | 2 | 3 | 3 |
+| 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 57 | 18 | 0 | 6 | 33 | 13 | 0 | 5 |
+| 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 104 | 18 | 7 | 8 | 71 | 10 | 7 | 8 |
 | 1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p | 23 | 6 | 0 | 0 | 17 | 6 | 0 | 0 |
 | 1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p | 24 | 2 | 0 | 2 | 20 | 2 | 0 | 0 |
 | 1.2.4.1 (a x^q+b x^n+c x^(2 n-q))^p | 10 | 1 | 0 | 0 | 9 | 1 | 0 | 0 |
@@ -116,94 +116,94 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 | 1.3.3 P(x)^p | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
 | 1.3.4 Normalizing algebraic functions | 55 | 0 | 6 | 0 | 49 | 0 | 6 | 0 |
 | 1.3.4 P(x) Q(x)^p | 21 | 0 | 0 | 0 | 21 | 0 | 0 | 0 |
-| 1.4.1 Algebraic function simplification | 69 | 0 | 1 | 0 | 68 | 0 | 1 | 0 |
+| 1.4.1 Algebraic function simplification | 69 | 13 | 1 | 0 | 55 | 12 | 1 | 1 |
 | 1.4.2 Algebraic function normalization | 29 | 0 | 0 | 0 | 29 | 0 | 0 | 0 |
-| 1.4.3 Miscellaneous algebraic functions | 60 | 1 | 2 | 0 | 57 | 0 | 0 | 3 |
+| 1.4.3 Miscellaneous algebraic functions | 60 | 1 | 4 | 0 | 55 | 0 | 1 | 4 |
 
 ### 2 Exponentials
 
 | Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 14 | 2 | 1 | 8 | 3 | 2 | 1 | 0 |
-| 2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p | 4 | 0 | 1 | 3 | 0 | 0 | 1 | 0 |
-| 2.3 Miscellaneous exponentials | 93 | 9 | 6 | 56 | 22 | 9 | 6 | 0 |
+| 2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p | 4 | 0 | 2 | 2 | 0 | 0 | 0 | 2 |
+| 2.3 Miscellaneous exponentials | 93 | 10 | 9 | 53 | 21 | 10 | 4 | 5 |
 
 ### 3 Logarithms
 
 | Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 3.1.1 (a+b log(c x^n))^p | 6 | 3 | 1 | 0 | 2 | 0 | 3 | 1 |
-| 3.1.2 (d x)^m (a+b log(c x^n))^p | 12 | 8 | 3 | 0 | 1 | 2 | 7 | 2 |
+| 3.1.2 (d x)^m (a+b log(c x^n))^p | 12 | 9 | 3 | 0 | 0 | 2 | 8 | 2 |
 | 3.1.3 (d+e x^r)^q (a+b log(c x^n))^p | 19 | 5 | 4 | 1 | 9 | 1 | 5 | 3 |
-| 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 26 | 11 | 4 | 1 | 10 | 6 | 4 | 5 |
+| 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 26 | 12 | 4 | 1 | 9 | 7 | 4 | 5 |
 | 3.1.5 u (a+b log(c x^n))^p | 49 | 14 | 3 | 1 | 31 | 6 | 5 | 6 |
 | 3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p | 24 | 7 | 6 | 0 | 11 | 1 | 6 | 6 |
 | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 19 | 7 | 2 | 0 | 10 | 2 | 1 | 6 |
-| 3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s | 18 | 5 | 5 | 0 | 8 | 0 | 6 | 4 |
-| 3.3 u (a+b log(c (d+e x)^n))^p | 52 | 18 | 11 | 0 | 23 | 14 | 11 | 4 |
+| 3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s | 18 | 6 | 5 | 0 | 7 | 1 | 4 | 6 |
+| 3.3 u (a+b log(c (d+e x)^n))^p | 52 | 18 | 12 | 0 | 22 | 14 | 12 | 4 |
 | 3.4 u (a+b log(c (d+e x^m)^n))^p | 33 | 4 | 3 | 0 | 26 | 3 | 3 | 1 |
-| 3.5 Miscellaneous logarithms | 37 | 5 | 11 | 2 | 19 | 4 | 7 | 5 |
+| 3.5 Miscellaneous logarithms | 37 | 6 | 12 | 2 | 17 | 5 | 8 | 5 |
 
 ### 4 Trig functions
 
 | Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
-| 4.1.0.1 (a sin)^m (b trg)^n | 24 | 1 | 3 | 2 | 18 | 1 | 1 | 2 |
-| 4.1.0.2 (a trg)^m (b tan)^n | 28 | 2 | 3 | 4 | 19 | 1 | 1 | 3 |
-| 4.1.0.3 (a csc)^m (b sec)^n | 14 | 1 | 1 | 1 | 11 | 0 | 0 | 2 |
-| 4.1.1.1 (a+b sin)^n | 33 | 4 | 4 | 0 | 25 | 3 | 1 | 4 |
-| 4.1.1.2 (g cos)^p (a+b sin)^m | 39 | 4 | 7 | 2 | 26 | 2 | 5 | 4 |
-| 4.1.1.3 (g tan)^p (a+b sin)^m | 28 | 2 | 2 | 1 | 23 | 1 | 0 | 3 |
-| 4.1.2.1 (a+b sin)^m (c+d sin)^n | 99 | 27 | 13 | 13 | 46 | 20 | 3 | 17 |
-| 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 94 | 18 | 17 | 0 | 59 | 15 | 13 | 7 |
-| 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 38 | 10 | 10 | 8 | 10 | 1 | 2 | 17 |
-| 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 44 | 16 | 6 | 8 | 14 | 8 | 6 | 8 |
+| 4.1.0.1 (a sin)^m (b trg)^n | 24 | 7 | 3 | 2 | 12 | 1 | 1 | 8 |
+| 4.1.0.2 (a trg)^m (b tan)^n | 28 | 9 | 3 | 4 | 12 | 1 | 1 | 10 |
+| 4.1.0.3 (a csc)^m (b sec)^n | 14 | 6 | 1 | 1 | 6 | 0 | 0 | 7 |
+| 4.1.1.1 (a+b sin)^n | 33 | 12 | 4 | 0 | 17 | 5 | 1 | 10 |
+| 4.1.1.2 (g cos)^p (a+b sin)^m | 39 | 4 | 9 | 2 | 24 | 2 | 7 | 4 |
+| 4.1.1.3 (g tan)^p (a+b sin)^m | 28 | 10 | 2 | 1 | 15 | 3 | 0 | 9 |
+| 4.1.2.1 (a+b sin)^m (c+d sin)^n | 99 | 30 | 17 | 13 | 39 | 20 | 7 | 20 |
+| 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 94 | 29 | 18 | 0 | 47 | 15 | 14 | 18 |
+| 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 38 | 11 | 10 | 8 | 9 | 1 | 2 | 18 |
+| 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 44 | 18 | 7 | 8 | 11 | 10 | 7 | 8 |
 | 4.1.4.1 (a+b sin)^m (A+B sin+C sin^2) | 19 | 12 | 0 | 4 | 3 | 12 | 0 | 0 |
-| 4.1.4.2 (a+b sin)^m (c+d sin)^n (A+B sin+C sin^2) | 42 | 22 | 5 | 8 | 7 | 14 | 4 | 9 |
-| 4.1.5 trig^m (a cos+b sin)^n | 43 | 20 | 5 | 0 | 18 | 12 | 3 | 10 |
+| 4.1.4.2 (a+b sin)^m (c+d sin)^n (A+B sin+C sin^2) | 42 | 22 | 6 | 8 | 6 | 14 | 4 | 10 |
+| 4.1.5 trig^m (a cos+b sin)^n | 43 | 21 | 5 | 0 | 17 | 12 | 3 | 11 |
 | 4.1.6 (a+b cos+c sin)^n | 53 | 24 | 16 | 5 | 8 | 21 | 11 | 8 |
 | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 56 | 8 | 2 | 3 | 43 | 8 | 0 | 2 |
 | 4.1.8 trig^m (a+b cos^p+c sin^q)^n | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | 4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p | 41 | 6 | 0 | 10 | 25 | 6 | 0 | 0 |
-| 4.1.10 (c+d x)^m (a+b sin)^n | 33 | 10 | 0 | 0 | 23 | 4 | 0 | 6 |
+| 4.1.10 (c+d x)^m (a+b sin)^n | 33 | 11 | 1 | 0 | 21 | 5 | 1 | 6 |
 | 4.1.11 (e x)^m (a+b x^n)^p sin | 22 | 6 | 2 | 0 | 14 | 4 | 2 | 2 |
 | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 86 | 34 | 2 | 0 | 50 | 28 | 0 | 8 |
 | 4.1.13 (d+e x)^m sin(a+b x+c x^2)^n | 28 | 16 | 0 | 0 | 12 | 16 | 0 | 0 |
 | 4.3.1.1 (a+b tan)^n | 13 | 6 | 3 | 0 | 4 | 4 | 2 | 3 |
 | 4.3.1.2 (d sec)^m (a+b tan)^n | 30 | 8 | 5 | 3 | 14 | 0 | 3 | 10 |
-| 4.3.1.3 (d sin)^m (a+b tan)^n | 6 | 0 | 1 | 0 | 5 | 0 | 1 | 0 |
-| 4.3.2.1 (a+b tan)^m (c+d tan)^n | 57 | 12 | 6 | 6 | 33 | 10 | 2 | 6 |
-| 4.3.2.3 (g tan)^p (a+b tan)^m (c+d tan)^n | 8 | 0 | 0 | 5 | 3 | 0 | 0 | 0 |
-| 4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan) | 29 | 6 | 4 | 2 | 17 | 5 | 2 | 3 |
+| 4.3.1.3 (d sin)^m (a+b tan)^n | 6 | 3 | 1 | 0 | 2 | 2 | 1 | 1 |
+| 4.3.2.1 (a+b tan)^m (c+d tan)^n | 57 | 33 | 6 | 6 | 12 | 12 | 2 | 25 |
+| 4.3.2.3 (g tan)^p (a+b tan)^m (c+d tan)^n | 8 | 1 | 0 | 5 | 2 | 1 | 0 | 0 |
+| 4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan) | 29 | 10 | 4 | 2 | 13 | 8 | 2 | 4 |
 | 4.3.4.1 (a+b tan)^m (A+B tan+C tan^2) | 15 | 13 | 0 | 0 | 2 | 13 | 0 | 0 |
-| 4.3.4.2 (a+b tan)^m (c+d tan)^n (A+B tan+C tan^2) | 25 | 10 | 0 | 0 | 15 | 8 | 0 | 2 |
+| 4.3.4.2 (a+b tan)^m (c+d tan)^n (A+B tan+C tan^2) | 25 | 13 | 0 | 0 | 12 | 8 | 0 | 5 |
 | 4.3.7 (d trig)^m (a+b (c tan)^n)^p | 19 | 1 | 0 | 1 | 17 | 0 | 0 | 1 |
 | 4.3.9 trig^m (a+b tan^n+c tan^(2 n))^p | 28 | 10 | 4 | 8 | 6 | 10 | 4 | 0 |
 | 4.3.10 (c+d x)^m (a+b tan)^n | 26 | 4 | 0 | 1 | 21 | 2 | 1 | 1 |
-| 4.3.11 (e x)^m (a+b tan(c+d x^n))^p | 20 | 2 | 2 | 0 | 16 | 0 | 2 | 2 |
+| 4.3.11 (e x)^m (a+b tan(c+d x^n))^p | 20 | 4 | 2 | 0 | 14 | 0 | 2 | 4 |
 | 4.3.12 (d+e x)^m tan(a+b x+c x^2)^n | 8 | 0 | 4 | 0 | 4 | 1 | 3 | 0 |
-| 4.5.1.1 (a+b sec)^n | 20 | 4 | 1 | 2 | 13 | 0 | 0 | 5 |
-| 4.5.1.2 (d sec)^n (a+b sec)^m | 85 | 18 | 18 | 6 | 43 | 0 | 2 | 34 |
-| 4.5.1.3 (d sin)^n (a+b sec)^m | 7 | 1 | 0 | 0 | 6 | 0 | 0 | 1 |
-| 4.5.1.4 (d tan)^n (a+b sec)^m | 24 | 5 | 1 | 3 | 15 | 0 | 0 | 6 |
-| 4.5.2.1 (a+b sec)^m (c+d sec)^n | 47 | 14 | 8 | 8 | 17 | 2 | 1 | 19 |
-| 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 46 | 6 | 13 | 10 | 17 | 0 | 4 | 15 |
+| 4.5.1.1 (a+b sec)^n | 20 | 8 | 1 | 2 | 9 | 0 | 0 | 9 |
+| 4.5.1.2 (d sec)^n (a+b sec)^m | 85 | 23 | 24 | 6 | 32 | 0 | 6 | 41 |
+| 4.5.1.3 (d sin)^n (a+b sec)^m | 7 | 3 | 0 | 0 | 4 | 0 | 0 | 3 |
+| 4.5.1.4 (d tan)^n (a+b sec)^m | 24 | 8 | 1 | 3 | 12 | 0 | 0 | 9 |
+| 4.5.2.1 (a+b sec)^m (c+d sec)^n | 47 | 18 | 8 | 8 | 13 | 2 | 1 | 23 |
+| 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 46 | 6 | 14 | 10 | 16 | 0 | 4 | 16 |
 | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 45 | 23 | 3 | 3 | 16 | 1 | 0 | 25 |
-| 4.5.4.1 (a+b sec)^m (A+B sec+C sec^2) | 31 | 15 | 0 | 4 | 12 | 0 | 0 | 15 |
+| 4.5.4.1 (a+b sec)^m (A+B sec+C sec^2) | 31 | 20 | 0 | 4 | 7 | 0 | 0 | 20 |
 | 4.5.4.2 (a+b sec)^m (d sec)^n (A+B sec+C sec^2) | 48 | 28 | 0 | 4 | 16 | 0 | 0 | 28 |
-| 4.5.7 (d trig)^m (a+b (c sec)^n)^p | 25 | 1 | 0 | 1 | 23 | 0 | 0 | 1 |
+| 4.5.7 (d trig)^m (a+b (c sec)^n)^p | 25 | 3 | 0 | 1 | 21 | 0 | 0 | 3 |
 | 4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p | 22 | 6 | 0 | 4 | 12 | 0 | 0 | 6 |
 | 4.5.10 (c+d x)^m (a+b sec)^n | 16 | 5 | 0 | 1 | 10 | 1 | 0 | 4 |
-| 4.5.11 (e x)^m (a+b sec(c+d x^n))^p | 18 | 2 | 0 | 0 | 16 | 0 | 0 | 2 |
+| 4.5.11 (e x)^m (a+b sec(c+d x^n))^p | 18 | 4 | 0 | 0 | 14 | 0 | 0 | 4 |
 | 4.7.1 Sine normalization rules | 26 | 0 | 0 | 0 | 26 | 0 | 0 | 0 |
 | 4.7.2 Tangent normalization rules | 19 | 0 | 0 | 0 | 19 | 0 | 0 | 0 |
 | 4.7.3 Secant normalization rules | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
-| 4.7.4 (c trig)^m (d trig)^n | 50 | 6 | 2 | 32 | 10 | 6 | 0 | 2 |
+| 4.7.4 (c trig)^m (d trig)^n | 50 | 9 | 2 | 32 | 7 | 6 | 0 | 5 |
 | 4.7.5 Inert trig functions | 63 | 0 | 0 | 0 | 63 | 0 | 0 | 0 |
 | 4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p | 25 | 16 | 2 | 0 | 7 | 10 | 2 | 6 |
 | 4.7.7 F^(c (a+b x)) trig(d+e x)^n | 44 | 8 | 4 | 28 | 4 | 4 | 4 | 4 |
 | 4.7.8 u trig(a+b log(c x^n))^p | 48 | 12 | 10 | 0 | 26 | 2 | 17 | 3 |
-| 4.7.9 Active trig functions | 102 | 42 | 9 | 2 | 49 | 22 | 6 | 23 |
+| 4.7.9 Active trig functions | 102 | 48 | 9 | 2 | 43 | 26 | 6 | 25 |
 
 ### 5 Inverse trig functions
 
@@ -211,17 +211,17 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 5.1.1 (a+b arcsin(c x))^n | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 14 | 9 | 1 | 0 | 4 | 0 | 0 | 10 |
-| 5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n | 28 | 4 | 4 | 2 | 18 | 0 | 3 | 5 |
-| 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 56 | 15 | 17 | 0 | 24 | 0 | 15 | 17 |
-| 5.1.5 u (a+b arcsin(c x))^n | 52 | 2 | 8 | 0 | 42 | 0 | 7 | 3 |
+| 5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n | 28 | 6 | 8 | 2 | 12 | 0 | 3 | 11 |
+| 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 56 | 17 | 21 | 0 | 18 | 0 | 15 | 23 |
+| 5.1.5 u (a+b arcsin(c x))^n | 52 | 6 | 8 | 0 | 38 | 0 | 7 | 7 |
 | 5.1.6 Miscellaneous inverse sine | 43 | 4 | 14 | 5 | 20 | 4 | 4 | 10 |
-| 5.3.1 (a+b arctan(c x^n))^p | 10 | 1 | 0 | 0 | 9 | 1 | 0 | 0 |
-| 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 21 | 5 | 0 | 0 | 16 | 1 | 0 | 4 |
-| 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 20 | 2 | 5 | 0 | 13 | 0 | 4 | 3 |
-| 5.3.4 u (a+b arctan(c x))^p | 151 | 43 | 17 | 4 | 87 | 9 | 11 | 40 |
+| 5.3.1 (a+b arctan(c x^n))^p | 10 | 4 | 0 | 0 | 6 | 2 | 0 | 2 |
+| 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 21 | 8 | 0 | 0 | 13 | 1 | 0 | 7 |
+| 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 20 | 2 | 5 | 0 | 13 | 0 | 3 | 4 |
+| 5.3.4 u (a+b arctan(c x))^p | 151 | 64 | 17 | 4 | 66 | 11 | 10 | 60 |
 | 5.3.5 u (a+b arctan(c+d x))^p | 20 | 8 | 4 | 0 | 8 | 6 | 4 | 2 |
-| 5.3.6 Exponentials of inverse tangent | 76 | 3 | 0 | 1 | 72 | 0 | 0 | 3 |
-| 5.3.7 Miscellaneous inverse tangent | 77 | 14 | 3 | 4 | 56 | 0 | 0 | 17 |
+| 5.3.6 Exponentials of inverse tangent | 76 | 6 | 1 | 1 | 68 | 3 | 1 | 3 |
+| 5.3.7 Miscellaneous inverse tangent | 77 | 23 | 4 | 4 | 46 | 1 | 1 | 25 |
 | 5.5.1 u (a+b arcsec(c x))^n | 32 | 0 | 0 | 0 | 32 | 0 | 0 | 0 |
 | 5.5.2 Miscellaneous inverse secant | 24 | 0 | 0 | 2 | 22 | 0 | 0 | 0 |
 
@@ -234,14 +234,14 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 68 | 26 | 6 | 0 | 36 | 12 | 4 | 16 |
 | 6.1.13 (d+e x)^m sinh(a+b x+c x^2)^n | 24 | 14 | 0 | 0 | 10 | 14 | 0 | 0 |
 | 6.3.10 (c+d x)^m (a+b tanh)^n | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| 6.3.11 (e x)^m (a+b tanh(c+d x^n))^p | 20 | 0 | 2 | 0 | 18 | 0 | 1 | 1 |
+| 6.3.11 (e x)^m (a+b tanh(c+d x^n))^p | 20 | 2 | 2 | 0 | 16 | 0 | 1 | 3 |
 | 6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n | 6 | 1 | 1 | 0 | 4 | 0 | 1 | 1 |
 | 6.5.10 (c+d x)^m (a+b sech)^n | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| 6.5.11 (e x)^m (a+b sech(c+d x^n))^p | 18 | 0 | 2 | 0 | 16 | 0 | 1 | 1 |
+| 6.5.11 (e x)^m (a+b sech(c+d x^n))^p | 18 | 2 | 2 | 0 | 14 | 0 | 1 | 3 |
 | 6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p | 25 | 17 | 1 | 0 | 7 | 6 | 1 | 11 |
 | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 42 | 11 | 1 | 26 | 4 | 11 | 1 | 0 |
-| 6.7.8 u hyper(a+b log(c x^n))^p | 50 | 12 | 13 | 8 | 17 | 2 | 15 | 8 |
-| 6.7.9 Active hyperbolic functions | 94 | 54 | 0 | 0 | 40 | 23 | 0 | 31 |
+| 6.7.8 u hyper(a+b log(c x^n))^p | 50 | 14 | 13 | 8 | 15 | 4 | 15 | 8 |
+| 6.7.9 Active hyperbolic functions | 94 | 60 | 0 | 0 | 34 | 27 | 0 | 33 |
 
 ### 7 Inverse hyperbolic functions
 
@@ -249,27 +249,27 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | 7.1.1 (a+b arcsinh(c x))^n | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | 7.1.2 (d x)^m (a+b arcsinh(c x))^n | 7 | 4 | 1 | 0 | 2 | 0 | 1 | 4 |
-| 7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n | 14 | 2 | 2 | 1 | 9 | 0 | 2 | 2 |
-| 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 28 | 5 | 11 | 0 | 12 | 0 | 10 | 6 |
-| 7.1.5 u (a+b arcsinh(c x))^n | 26 | 3 | 2 | 0 | 21 | 0 | 2 | 3 |
+| 7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n | 14 | 3 | 4 | 1 | 6 | 0 | 2 | 5 |
+| 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 28 | 6 | 13 | 0 | 9 | 0 | 9 | 10 |
+| 7.1.5 u (a+b arcsinh(c x))^n | 26 | 4 | 2 | 0 | 20 | 0 | 2 | 4 |
 | 7.1.6 Miscellaneous inverse hyperbolic sine | 21 | 2 | 3 | 3 | 13 | 0 | 2 | 3 |
 | 7.2.1 (a+b arccosh(c x))^n | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | 7.2.2 (d x)^m (a+b arccosh(c x))^n | 7 | 5 | 0 | 0 | 2 | 0 | 0 | 5 |
 | 7.2.3 (d+e x^2)^p (a+b arccosh(c x))^n | 22 | 5 | 3 | 2 | 12 | 0 | 0 | 8 |
-| 7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n | 47 | 12 | 9 | 0 | 26 | 0 | 0 | 21 |
-| 7.2.5 u (a+b arccosh(c x))^n | 28 | 2 | 2 | 0 | 24 | 0 | 0 | 4 |
+| 7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n | 47 | 13 | 10 | 0 | 24 | 0 | 0 | 23 |
+| 7.2.5 u (a+b arccosh(c x))^n | 28 | 3 | 2 | 0 | 23 | 0 | 0 | 5 |
 | 7.2.6 Miscellaneous inverse hyperbolic cosine | 26 | 3 | 5 | 4 | 14 | 0 | 0 | 8 |
-| 7.3.1 (a+b arctanh(c x^n))^p | 10 | 1 | 0 | 0 | 9 | 0 | 0 | 1 |
+| 7.3.1 (a+b arctanh(c x^n))^p | 10 | 4 | 0 | 0 | 6 | 0 | 0 | 4 |
 | 7.3.1 u (a+b arctanh(c x^n))^p | 179 | 59 | 24 | 4 | 92 | 4 | 14 | 65 |
-| 7.3.2 (d x)^m (a+b arctanh(c x^n))^p | 21 | 5 | 2 | 0 | 14 | 0 | 1 | 6 |
+| 7.3.2 (d x)^m (a+b arctanh(c x^n))^p | 21 | 8 | 2 | 0 | 11 | 0 | 1 | 9 |
 | 7.3.2 u (a+b arctanh(c+d x))^p | 20 | 8 | 4 | 0 | 8 | 0 | 4 | 8 |
 | 7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p | 20 | 3 | 7 | 0 | 10 | 0 | 3 | 7 |
 | 7.3.3 Exponentials of inverse hyperbolic tangent | 82 | 0 | 4 | 0 | 78 | 0 | 1 | 3 |
 | 7.3.4 Miscellaneous inverse hyperbolic tangent | 68 | 16 | 1 | 2 | 49 | 0 | 0 | 17 |
-| 7.3.4 u (a+b arctanh(c x))^p | 151 | 53 | 17 | 4 | 77 | 4 | 11 | 55 |
+| 7.3.4 u (a+b arctanh(c x))^p | 151 | 77 | 17 | 4 | 53 | 6 | 8 | 80 |
 | 7.3.5 u (a+b arctanh(c+d x))^p | 20 | 8 | 4 | 0 | 8 | 0 | 4 | 8 |
-| 7.3.6 Exponentials of inverse hyperbolic tangent | 82 | 0 | 4 | 0 | 78 | 0 | 1 | 3 |
-| 7.3.7 Miscellaneous inverse hyperbolic tangent | 70 | 23 | 2 | 2 | 43 | 0 | 0 | 25 |
+| 7.3.6 Exponentials of inverse hyperbolic tangent | 82 | 12 | 9 | 0 | 61 | 3 | 4 | 14 |
+| 7.3.7 Miscellaneous inverse hyperbolic tangent | 70 | 36 | 3 | 2 | 29 | 1 | 1 | 37 |
 | 7.5.1 u (a+b arcsech(c x))^n | 32 | 0 | 0 | 0 | 32 | 0 | 0 | 0 |
 | 7.5.2 Miscellaneous inverse hyperbolic secant | 36 | 0 | 0 | 0 | 36 | 0 | 0 | 0 |
 
@@ -296,5 +296,5 @@ The export also has 868 entries from a later Rubi maintenance release (ℝ: 382 
 | 9.1 Integrand simplification rules | 27 | 2 | 0 | 0 | 25 | 2 | 0 | 0 |
 | 9.2 Derivative integration rules | 18 | 0 | 0 | 2 | 16 | 0 | 0 | 0 |
 | 9.2 Piecewise linear functions | 19 | 0 | 0 | 0 | 19 | 0 | 0 | 0 |
-| 9.3 Miscellaneous integration rules | 66 | 0 | 0 | 0 | 66 | 0 | 0 | 0 |
+| 9.3 Miscellaneous integration rules | 66 | 0 | 1 | 0 | 65 | 0 | 1 | 0 |
 | 9.4 Miscellaneous integration rules | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
