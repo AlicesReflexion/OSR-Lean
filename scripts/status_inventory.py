@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+from fractions import Fraction
 import json
 import pathlib
 import re
@@ -47,22 +48,25 @@ CONTRIBUTING_URL = REPO_URL + "/blob/main/CONTRIBUTING.md"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Status codes used in data.json, best first within a domain.
-# "e" and "ev" are proofs under a versioned extension of the v1 semantics
-# (`integration.<name>.json` beside the v1 files); their labels name it.
+# A v1 proof reads powers only at integer exponents. "p"/"pv" need a proof
+# that covers every exponent: a v1 record whose exponents are all integers
+# (`exponent_class`), or a proof under the non-integer power extension
+# (`integration.<name>.json` beside the v1 files). Other v1 proofs give
+# "i"/"iv", proved for integer exponents only.
 LABELS = {
     "p": "proved",
     "pv": "proved, mapping provisional",
-    "e": "proved for non-integer powers only",
-    "ev": "proved for non-integer powers only, mapping provisional",
+    "i": "proved for integer exponents only",
+    "iv": "proved for integer exponents only, mapping provisional",
     "u": "unproved",
     "x": "unsupported",
     "r": "refuted",
     "nm": "non-integer powers, not yet stated",
     "ns": "not started",
 }
-RANK = {"p": 7, "pv": 6, "e": 5, "ev": 4, "u": 3, "x": 2, "r": 1}
-ORDER = ["p", "pv", "e", "ev", "r", "u", "x", "nm", "ns"]
-TO_EXT = {"p": "e", "pv": "ev"}
+RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "u": 3, "x": 2, "r": 1}
+ORDER = ["p", "pv", "i", "iv", "r", "u", "x", "nm", "ns"]
+INTEGER_ONLY = {"p": "i", "pv": "iv"}
 KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
 DOMAINS = {"real": "R", "complex": "C"}
 SYMBOL = {"R": "ℝ", "C": "ℂ"}
@@ -231,6 +235,181 @@ def load_rules(tsv: pathlib.Path):
     return out
 
 
+# ------------------------------------------------------ exponent coverage
+#
+# A v1 proof reads `arith1#power` only at integer exponents. A record covers
+# every exponent only if each exponent in its pattern and replacement is an
+# integer for every instance its conditions allow, and no `arith1#root` has a
+# symbolic index.
+
+def _op(x: dict):
+    a = x.get("applicant", {})
+    return f"{a.get('cd')}#{a.get('name')}" if a.get("kind") == "OMS" else None
+
+
+def lin(e):
+    """`e` as a linear form (coefficients by variable, constant), or None."""
+    k = e.get("kind")
+    if k == "OMI":
+        return {}, Fraction(int(e["integer"]))
+    if k == "OMV":
+        return {e["name"]: Fraction(1)}, Fraction(0)
+    if k != "OMA":
+        return None
+    op = _op(e)
+    parts = [lin(a) for a in e["arguments"]]
+    if any(p is None for p in parts):
+        return None
+    if op in ("arith1#plus", "arith1#minus", "arith1#unary_minus"):
+        signs = [1] * len(parts)
+        if op == "arith1#minus":
+            signs = [1, -1]
+        elif op == "arith1#unary_minus":
+            signs = [-1]
+        co, c0 = {}, Fraction(0)
+        for sign, (c, k0) in zip(signs, parts):
+            for v, q in c.items():
+                co[v] = co.get(v, 0) + sign * q
+            c0 += sign * k0
+        return {v: q for v, q in co.items() if q}, c0
+    if op == "arith1#times":
+        scalar, linear = Fraction(1), None
+        for c, k0 in parts:
+            if c:
+                if linear is not None:
+                    return None
+                linear = (c, k0)
+            else:
+                scalar *= k0
+        if linear is None:
+            return {}, scalar
+        return {v: q * scalar for v, q in linear[0].items() if q * scalar}, linear[1] * scalar
+    if op == "arith1#power":
+        (cb, kb), (ce, ke) = parts
+        if cb or ce or ke.denominator != 1 or (kb == 0 and ke < 0):
+            return None
+        return {}, kb ** int(ke)
+    return None
+
+
+def _sub(a, b):
+    co = dict(a[0])
+    for v, q in b[0].items():
+        co[v] = co.get(v, 0) - q
+    return {v: q for v, q in co.items() if q}, a[1] - b[1]
+
+
+def _solve(form, known: set, member: bool) -> set:
+    """Variables forced to be integers by `form ∈ ℤ` (member) or `form = 0`:
+    one unknown variable `v` with coefficient `c`, where `form - c v` over `c`
+    has integer coefficients on known integers and an integer constant (and,
+    for membership, `1 / c` is an integer)."""
+    if form is None:
+        return set()
+    co, c0 = form
+    unknown = [v for v in co if v not in known]
+    if len(unknown) != 1:
+        return set()
+    c = co[unknown[0]]
+    if member and (1 / c).denominator != 1:
+        return set()
+    if (c0 / c).denominator != 1 or any((q / c).denominator != 1 for v, q in co.items() if v in known):
+        return set()
+    return set(unknown)
+
+
+def _forces(c: dict, known: set) -> set:
+    op = _op(c) if c.get("kind") == "OMA" else None
+    args = c.get("arguments", [])
+    if op == "set1#in" and args[1].get("kind") == "OMS" and args[1].get("name") == "Z":
+        return _solve(lin(args[0]), known, True)
+    if op == "relation1#eq":
+        a, b = lin(args[0]), lin(args[1])
+        return _solve(_sub(a, b) if a is not None and b is not None else None, known, False)
+    if op == "logic1#and":
+        out = set()
+        for _ in range(len(args) + 1):
+            new = set().union(*(_forces(d, known | out) for d in args)) - known
+            if new <= out:
+                break
+            out |= new
+        return out
+    if op == "logic1#or":
+        sets = [_forces(d, known) for d in args]
+        return set.intersection(*sets) if sets else set()
+    return set()
+
+
+def integer_facts(conditions: list):
+    """Variables the conditions force to be integers, and the linear forms
+    they assert to be integers."""
+    known: set = set()
+    while True:
+        new = set().union(*(_forces(c, known) for c in conditions)) - known if conditions else set()
+        if not new:
+            break
+        known |= new
+    asserted = []
+    for c in conditions:
+        if c.get("kind") == "OMA" and _op(c) == "set1#in" and c["arguments"][1].get("name") == "Z":
+            form = lin(c["arguments"][0])
+            if form is not None:
+                asserted.append(form)
+    return known, asserted
+
+
+def is_integer(e: dict, known: set, asserted: list) -> bool:
+    form = lin(e)
+    if form is not None:
+        for base in [({}, Fraction(0))] + asserted:
+            co, c0 = _sub(form, base)
+            if c0.denominator == 1 and all(v in known and q.denominator == 1 for v, q in co.items()):
+                return True
+    k = e.get("kind")
+    if k == "OMV":
+        return e["name"] in known
+    if k != "OMA":
+        return k == "OMI"
+    op, args = _op(e), e["arguments"]
+    if op in ("arith1#plus", "arith1#times", "arith1#minus", "arith1#unary_minus"):
+        return all(is_integer(a, known, asserted) for a in args)
+    if op == "arith1#power":
+        return (is_integer(args[0], known, asserted) and args[1].get("kind") == "OMI"
+                and int(args[1]["integer"]) >= 0)
+    return False
+
+
+def exponent_class(rule: dict) -> str:
+    """"literal": every exponent is a constant integer; "forced": symbolic
+    exponents that the conditions force to be integers; "free": some exponent
+    or root index may be a non-integer."""
+    known, asserted = integer_facts(rule.get("conditions") or [])
+    found = {"symbolic": False, "free": False}
+
+    def walk(x):
+        if isinstance(x, list):
+            for y in x:
+                walk(y)
+            return
+        if not isinstance(x, dict):
+            return
+        if x.get("kind") == "OMA":
+            op, args = _op(x), x["arguments"]
+            if op == "arith1#power" or op == "arith1#root":
+                ex = args[1]
+                form = lin(ex)
+                if form is None or form[0] or form[1].denominator != 1:
+                    found["symbolic"] = True
+                    if op == "arith1#root" or not is_integer(ex, known, asserted):
+                        found["free"] = True
+        for v in x.values():
+            walk(v)
+
+    walk(rule.get("pattern"))
+    walk(rule.get("replacement"))
+    return "free" if found["free"] else ("forced" if found["symbolic"] else "literal")
+
+
 def record_status(v: dict) -> str:
     s = v["status"]
     if s == "proved":
@@ -303,6 +482,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     # Records and not-migrated report entries, by node.
     recs_of = collections.defaultdict(list)
     unknown = []
+    exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -310,16 +490,24 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             unknown.append(f"{rule['id']} ({rule.get('legacy_id')})")
             continue
         st = {DOMAINS[v["domain"]]: v for v in rule["verification"]}
+        cls = exponent_class(rule)
+        status = {}
+        for d in "RC":
+            status[d] = record_status(st[d])
+            if status[d] in INTEGER_ONLY:
+                exponent_classes[d][cls] += 1
+                if cls == "free":
+                    status[d] = INTEGER_ONLY[status[d]]
         recs_of[node].append({
             "id": rule["id"].removeprefix("integration."),
-            "R": record_status(st["R"]),
-            "C": record_status(st["C"]),
+            "R": status["R"],
+            "C": status["C"],
             "tR": st["R"].get("theorem", ""),
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
         })
-    # Extension records: proofs of v1 catalogue rules under another reading of
-    # a symbol. A proof counts as "e" (or "ev"), below every v1 proof.
+    # Extension records: proofs of v1 catalogue rules under the non-integer
+    # power extension, which covers every exponent.
     ext_names = []
     for data in extensions or []:
         name = extension_name(data)
@@ -334,7 +522,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             for v in rule["verification"]:
                 d = DOMAINS[v["domain"]]
                 st = record_status(v)
-                rec[d] = TO_EXT.get(st, st)
+                rec[d] = st
                 rec["t" + d] = v.get("theorem", "")
             recs_of[node].append(rec)
     why_of = {}
@@ -372,7 +560,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         if row["recs"]:
             for d in "RC":
                 row[d] = max((r[d] for r in row["recs"] if d in r), key=RANK.__getitem__)
-                if any(r.get(d) in ("e", "ev") for r in row["recs"]):
+                if any(r.get("ext") and r.get(d) in ("p", "pv") for r in row["recs"]):
                     row["x" + d] = 1
         elif whys:
             row["R"] = row["C"] = "nm"
@@ -407,10 +595,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             c["total"] += 1
             for d in "RC":
                 c[d][r[d]] += 1
-                if r.get("x" + d):
-                    c[d]["ext"] += 1
-        return {"total": c["total"], "R": {k: c["R"][k] for k in ORDER + ["ext"] if c["R"][k]},
-                "C": {k: c["C"][k] for k in ORDER + ["ext"] if c["C"][k]}}
+        return {"total": c["total"], "R": {k: c["R"][k] for k in ORDER if c["R"][k]},
+                "C": {k: c["C"][k] for k in ORDER if c["C"][k]}}
 
     main_rows = rows
     for s in sections:
@@ -436,7 +622,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         "home_list": merge["home_l"],
         "release_only": merge["release_only"],
         "release_stated": merge["release_stated"],
-        "labels": {k: v.format(ext=" and ".join(ext_names) or "an extension") for k, v in LABELS.items()},
+        "labels": LABELS,
+        "exponent_classes": {d: {k: exponent_classes[d][k] for k in ("literal", "forced", "free")} for d in "RC"},
         "extensions": ext_names,
         "extension_records": sum(len(d["records"]) for d in extensions or []),
         "kinds": KINDS,
@@ -469,12 +656,17 @@ def compact(row: dict, sec_index: dict) -> dict:
 
 # ---------------------------------------------------------------- STATUS.md
 
-def proved_r(c: dict) -> int:
-    return c.get("p", 0) + c.get("e", 0)
+def proved(c: dict) -> int:
+    """Proved for every exponent (with or without a provisional mapping)."""
+    return c.get("p", 0) + c.get("pv", 0)
 
 
-def proved_c(c: dict) -> int:
-    return c.get("p", 0) + c.get("pv", 0) + c.get("e", 0) + c.get("ev", 0)
+def integer_only(c: dict) -> int:
+    return c.get("i", 0) + c.get("iv", 0)
+
+
+def provisional(c: dict) -> int:
+    return c.get("pv", 0) + c.get("iv", 0)
 
 
 def toolchain(m: dict) -> str:
@@ -486,47 +678,36 @@ def snapshot(m: dict) -> str:
     return f"the export of the main line{at} ({toolchain(m)})"
 
 
-EXT_NOTES = {
-    "fractional_powers/1": (
-        "It reads powers with non-integer exponents, which v1 leaves undefined: `Real.rpow` over ℝ "
-        "(base > 0, or nonzero with an integer exponent) and the principal `Complex.cpow` over ℂ (base off "
-        "the branch cut, or nonzero with an integer exponent); see `OSR/FractionalPower/Semantics.lean`."),
-}
-
-
-def ext_name(m: dict) -> str:
-    return " and ".join(m["extensions"])
-
-
-def ext_summary(m: dict) -> str:
-    """One paragraph on the extension proofs, or "" without extensions."""
-    if not m["extensions"]:
-        return ""
-    t = m["rubi"]
-    R, C = t["R"], t["C"]
-    names = ", ".join(f"`{n}`" for n in m["extensions"])
-    notes = " ".join(EXT_NOTES.get(n, "") for n in m["extensions"]).strip()
-    only_r, only_c = R.get("e", 0) + R.get("ev", 0), C.get("e", 0) + C.get("ev", 0)
-    return (f"Proofs under the extension {names} are counted apart from v1 proofs. {notes} "
-            f"{fmt(m['extension_records'])} extension records prove {fmt(R.get('ext', 0))} rules over ℝ and "
-            f"{fmt(C.get('ext', 0))} over ℂ for non-integer exponents too, where a v1 proof covers integer "
-            f"exponents only. Of these, {fmt(only_r)} over ℝ and {fmt(only_c)} over ℂ are proved only under "
-            "the extension and have their own status above; the rest are also proved in v1.")
+def exponent_note(m: dict) -> str:
+    """What "proved" and "integer exponents only" mean, with the record split."""
+    x = m["exponent_classes"]["R"]
+    ext = (f" or under the non-integer power extension (`fractional_powers/1`, "
+           f"{fmt(m['extension_records'])} records)" if m["extensions"] else "")
+    return ("OSR v1 reads a power only at integer exponents, so a v1 proof of a rule with a symbolic "
+            "exponent, such as (a+b x)^m, says nothing about m = 1/2. A rule counts as proved only if a "
+            "proof covers every exponent: a v1 proof whose exponents are all integers (constants, or "
+            f"variables the rule's conditions force to be integers){ext}. Over ℝ that means every real "
+            "exponent: a non-integer power needs a positive base (a negative base with a non-integer "
+            "exponent is undefined in the reals, so such instances are excluded, not unproved). Over ℂ it "
+            "means every complex exponent, with the principal power: bases on the branch cut (the "
+            "non-positive reals) are excluded except for integer exponents. Other v1 proofs count as proved for integer exponents only. Of the "
+            f"{fmt(sum(x.values()))} v1 records proved over ℝ, {fmt(x['literal'])} have only constant "
+            f"integer exponents, {fmt(x['forced'])} have symbolic exponents that their conditions force to "
+            f"be integers, and {fmt(x['free'])} have exponents that may be non-integers.")
 
 
 def table_head(m: dict, first: str) -> list[str]:
-    ext = f" | Also for non-integer powers (ℝ / ℂ)" if m["extensions"] else ""
-    return [f"| {first} | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started "
-            f"| ℂ proved | ℂ refuted | ℂ unproved{ext} |",
-            "|---|--:|--:|--:|--:|--:|--:|--:|--:|" + ("--:|" if m["extensions"] else "")]
+    return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted "
+            "| Non-integer powers, not yet stated | Not started | ℂ proved | ℂ integer exponents only "
+            "| ℂ refuted | ℂ unproved |",
+            "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
     R, C = k["R"], k["C"]
-    ext = f" | {fmt(R.get('ext', 0))} / {fmt(C.get('ext', 0))}" if m["extensions"] else ""
-    return (f"| {name} | {fmt(k['total'])} | {fmt(proved_r(R))} | {fmt(R.get('r', 0))} "
-            f"| {fmt(R.get('nm', 0))} | {fmt(R.get('ns', 0))} | {fmt(proved_c(C))} "
-            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))}{ext} |")
+    return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))} | {fmt(R.get('r', 0))} "
+            f"| {fmt(R.get('nm', 0))} | {fmt(R.get('ns', 0))} | {fmt(proved(C))} | {fmt(integer_only(C))} "
+            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))} |")
 
 
 def sec_name(s: dict) -> str:
@@ -565,8 +746,7 @@ def status_md(data: dict) -> str:
         if r or c:
             lines.append(f"| {m['labels'][k]} | {fmt(r)} | {fmt(c)} |")
     lines.append(f"| **total** | {fmt(t['total'])} | {fmt(t['total'])} |")
-    if m["extensions"]:
-        lines += ["", ext_summary(m)]
+    lines += ["", exponent_note(m)]
     lines += [
         "",
         "## By chapter",
@@ -580,8 +760,8 @@ def status_md(data: dict) -> str:
         "",
         "## By section",
         "",
-        "ℝ and ℂ proved include proofs under an extension, and ℂ proved includes proofs whose symbol "
-        "mapping is provisional; ℂ unproved includes unsupported. "
+        "Proved means proved for every exponent; ℂ counts include proofs whose symbol mapping is "
+        "provisional, and ℂ unproved includes unsupported. "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -610,28 +790,26 @@ README_END = "<!-- status:end -->"
 def readme_status(data: dict) -> str:
     m = data["meta"]
     R, C = m["rubi"]["R"], m["rubi"]["C"]
-    open_c = C.get("u", 0) + C.get("x", 0)
     rows = [
         README_BEGIN,
         f"Of Rubi's {fmt(m['rubi_rules'])} integration rules, from {snapshot(m)}:",
         "",
         "| | ℝ | ℂ |",
         "|---|--:|--:|",
-        f"| Proved | {fmt(proved_r(R))} | {fmt(proved_c(C))} ({fmt(C.get('pv', 0) + C.get('ev', 0))} with a provisional mapping) |",
-        *([f"| … also for non-integer powers | {fmt(R.get('ext', 0))} | {fmt(C.get('ext', 0))} |"]
-          if m["extensions"] else []),
+        f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
+        f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
-        f"| Open | {fmt(R.get('u', 0) + R.get('x', 0))} | {fmt(open_c)} |",
+        f"| Open | {fmt(R.get('u', 0) + R.get('x', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))} |",
         f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |",
         f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |",
         "",
-        f"A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
-        f"The rules are those of the Rubi 4.17.3.0 release and of a later rule list, each counted once, "
-        f"at its place in the release where the release has it. "
-        + (f"A v1 proof covers integer exponents only; a proof under {ext_name(m)} also covers the others, "
-           "and a rule proved only under it counts as proved and is listed apart in STATUS.md. "
-           if m["extensions"] else "")
-        + f"[STATUS.md](STATUS.md) has the counts per chapter and section, and the "
+        "A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
+        "A proof in OSR v1 covers integer exponents only; a rule with a symbolic exponent is proved for "
+        "every exponent once its conditions force the exponents to be integers or it is also proved under "
+        "the non-integer power extension. "
+        "The rules are those of the Rubi 4.17.3.0 release and of a later rule list, each counted once, "
+        "at its place in the release where the release has it. "
+        f"[STATUS.md](STATUS.md) has the counts per chapter and section, and the "
         f"[status page]({SITE_URL}) lists every rule with its Lean theorems.",
         README_END,
     ]
@@ -657,14 +835,14 @@ def issue_title(c: dict) -> str:
 def section_line(s: dict) -> str:
     k = s["rubi"]
     r, c = k["R"], k["C"]
-    real = [f"proved {fmt(proved_r(r))}" + (f" ({fmt(r['ext'])} also for non-integer powers)" if r.get("ext") else ""),
+    real = [f"proved {fmt(proved(r))}", f"integer exponents only {fmt(integer_only(r))}",
             f"refuted {fmt(r.get('r', 0))}"]
     if r.get("nm"):
         real.append(f"non-integer powers not yet stated {fmt(r['nm'])}")
     real.append(f"not started {fmt(r.get('ns', 0))}")
-    cx = [f"proved {fmt(proved_c(c))}"]
-    if c.get("pv") or c.get("ev"):
-        cx[0] += f" ({fmt(c.get('pv', 0) + c.get('ev', 0))} provisional)"
+    cx = [f"proved {fmt(proved(c))}", f"integer exponents only {fmt(integer_only(c))}"]
+    if provisional(c):
+        cx.append(f"{fmt(provisional(c))} of these provisional")
     cx += [f"refuted {fmt(c.get('r', 0))}", f"unproved {fmt(c.get('u', 0))}"]
     if c.get("x"):
         cx.append(f"unsupported {fmt(c['x'])}")
@@ -682,11 +860,11 @@ def issue_body(data: dict, c: dict) -> str:
         "🤖 Generated from the status inventory; maintained by the fork's maintainer.",
         "",
         f"This issue tracks chapter {c['num']} of Rubi, {c['title'].lower()}: {fmt(k['total'])} rules in "
-        f"{len(secs)} sections. Over ℝ, {fmt(proved_r(k['R']))} are proved"
-        + (f" ({fmt(k['R']['ext'])} also for non-integer powers)" if k["R"].get("ext") else "")
-        + f", {fmt(k['R'].get('r', 0))} are "
+        f"{len(secs)} sections. Over ℝ, {fmt(proved(k['R']))} are proved for every real exponent and "
+        f"{fmt(integer_only(k['R']))} for integer exponents only, {fmt(k['R'].get('r', 0))} are "
         f"refuted as transcribed, {fmt(k['R'].get('nm', 0))} need non-integer powers and are not yet stated, and "
-        f"{fmt(k['R'].get('ns', 0))} are not started. Over ℂ, {fmt(proved_c(k['C']))} are proved, "
+        f"{fmt(k['R'].get('ns', 0))} are not started. Over ℂ, {fmt(proved(k['C']))} are proved for every "
+        f"complex exponent and {fmt(integer_only(k['C']))} for integer exponents only, "
         f"{fmt(k['C'].get('r', 0))} are refuted, and {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} are open.",
         "",
         "**To claim a section**, comment here with its number and title. A maintainer ticks it and adds "
@@ -695,8 +873,10 @@ def issue_body(data: dict, c: dict) -> str:
         f"See [CONTRIBUTING.md]({m['contributing']}) for what to do and the bar a pull request must meet, "
         f"and the [status page]({SITE_URL}) for every rule's status and Lean theorems.",
         "",
-        "Rules that need non-integer powers are open: state and prove them under the extension "
-        "`fractional_powers/1`, as CONTRIBUTING.md describes. "
+        "The most valuable open work is on rules proved for integer exponents only: a v1 proof says "
+        "nothing about non-integer exponents such as m = 1/2. Prove them for every exponent under the "
+        "non-integer power extension, as CONTRIBUTING.md describes. Statements for not-started rules are "
+        "being generated from Rubi's rule data, so please don't write them by hand. "
         "Sections follow the Rubi 4.17.3.0 release, and each rule is listed once. A section marked "
         "Rubi 4.16.1 numbering holds rules that the release lacks; the status page shows every rule's "
         "other locators.",
