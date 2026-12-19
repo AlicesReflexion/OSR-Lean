@@ -80,14 +80,17 @@ footer p{font-size:14px;color:var(--dim)}
  .stack td:empty{display:none}
 }
 .scope{max-width:60rem;margin:10px 0 14px;padding:10px 14px;border-left:3px solid currentColor;opacity:.95}
+.about{max-width:60rem;margin:8px 0}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
 <div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#why">Why</a><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
 <h1 id="title">Rubi's integration rules in Lean</h1>
-<p id="scope" class="scope"></p>
 <p id="lede">Loading the rule data…</p>
+<p class="about"><b>What is Rubi?</b> <a href="https://rulebasedintegration.org/">Rubi</a> (rule-based integration), created by Albert D. Rich, is a collection of over 8,000 rules for finding antiderivatives. Each rule recognizes integrands of one form, such as (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>, and, under stated conditions on the parameters, gives the antiderivative or rewrites the integral into simpler ones. Applied repeatedly, the rules integrate a very wide range of functions, often more compactly than general-purpose algorithms, and Rubi has been adopted by several computer algebra systems. Because every rule is a self-contained mathematical claim, each one can be proved, or shown false, on its own.</p>
+<p class="about"><b>What is Lean?</b> <a href="https://lean-lang.org/">Lean 4</a> is a proof assistant: a small kernel checks every step of every proof. <a href="https://leanprover-community.github.io/">Mathlib</a> is its library of formalized mathematics, which defines the real and complex functions the rules are stated with.</p>
+<p id="scope" class="scope"></p>
 <div class="figs" id="figs"></div>
 <div class="legend" id="legend"></div>
 <div class="chart" id="chart" aria-label="Status by chapter, over the reals and the complex numbers"></div>
@@ -216,7 +219,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   const ST=N-R.ns-(R.nm||0);
   $('why-refuted').textContent=fmt(R.r);
   $('scope').innerHTML=`<b>So far only part of Rubi is in Lean:</b> ${fmt(ST)} of its ${fmt(N)} rules (${pct(ST,N)}%) are stated, and the other ${fmt(N-ST)} are not yet. Statements for those are being generated from Rubi's rule data, so please don't write them by hand. The work open now is on the stated rules: proving them over ℂ, correcting refuted ones, and proving rules for non-integer powers.`;
-  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi, the rule-based integrator. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(N-ST,N)}% not yet stated.`;
+  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(N-ST,N)}% not yet stated.`;
   $('figs').innerHTML=[[PR,'proved over ℝ'+((R.e||0)?`, ${fmt(R.e)} of them only under ${EXT}`:'')],[pC(C),'proved over ℂ'+((C.e||0)+(C.ev||0)?`, ${fmt((C.e||0)+(C.ev||0))} of them only under ${EXT}`:'')],...(EXT?[[R.ext||0,`proved over ℝ also for non-integer powers, under ${EXT}`]]:[]),[R.r,'refuted over ℝ, as transcribed'],[(C.u||0)+(C.x||0),'open over ℂ'],[R.nm,'with non-integer powers, not yet stated'],[R.ns,'not started']].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
   $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
   $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`+(c.rubi.R.ext?` · ${fmt(c.rubi.R.ext)} also for non-integer powers`:''),c.rubi)).join('');
