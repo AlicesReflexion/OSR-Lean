@@ -29,6 +29,5 @@ generated/
 .claude/
 .specify/
 CLAUDE.md
-AGENTS.md
 spec.md
 specs/
