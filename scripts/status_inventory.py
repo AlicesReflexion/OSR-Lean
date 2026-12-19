@@ -22,9 +22,12 @@ legacy ids) count for their row like any other record.
 
 A row gets one status per domain, the best over the v1 records of all its
 locators (the rule as transcribed and its strengthened, corrected, or
-generalized variants): proved > proved with a provisional mapping > unproved
-> unsupported > refuted. Rows without a record are "not migrated" if the
-report lists them and "not started" otherwise.
+generalized variants): proved > proved with a provisional mapping > proved
+under an extension (e.g. `fractional_powers/1`, from `integration.<name>.json`
+in the export directory) > unproved > unsupported > refuted. Rows without a
+record are "non-integer powers, not yet stated" if the report lists them as
+not migrated, and "not started" otherwise. Rows with an extension proof are
+also counted as such, whatever their status.
 
 Output is deterministic for the same inputs. Standard library only.
 """
@@ -44,17 +47,22 @@ CONTRIBUTING_URL = REPO_URL + "/blob/main/CONTRIBUTING.md"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Status codes used in data.json, best first within a domain.
+# "e" and "ev" are proofs under a versioned extension of the v1 semantics
+# (`integration.<name>.json` beside the v1 files); their labels name it.
 LABELS = {
     "p": "proved",
     "pv": "proved, mapping provisional",
+    "e": "proved under {ext}",
+    "ev": "proved under {ext}, mapping provisional",
     "u": "unproved",
     "x": "unsupported",
     "r": "refuted",
-    "nm": "not migrated",
+    "nm": "non-integer powers, not yet stated",
     "ns": "not started",
 }
-RANK = {"p": 5, "pv": 4, "u": 3, "x": 2, "r": 1}
-ORDER = ["p", "pv", "r", "u", "x", "nm", "ns"]
+RANK = {"p": 7, "pv": 6, "e": 5, "ev": 4, "u": 3, "x": 2, "r": 1}
+ORDER = ["p", "pv", "e", "ev", "r", "u", "x", "nm", "ns"]
+TO_EXT = {"p": "e", "pv": "ev"}
 KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
 DOMAINS = {"real": "R", "complex": "C"}
 SYMBOL = {"R": "ℝ", "C": "ℂ"}
@@ -238,7 +246,27 @@ def first_finding(rule: dict) -> str:
     return f if len(f) <= 280 else f[:277] + "…"
 
 
-def build(export: dict, report: dict, rules: list, release_rules: list, issue_map: dict, commit: str):
+def load_extensions(export_dir: pathlib.Path) -> list[dict]:
+    """Extension record files of the Integration export, e.g. integration.fractional_powers.json."""
+    out = []
+    for f in sorted(export_dir.glob("integration.*.json")):
+        if f.name in ("integration.osr.json", "integration.report.json") or ".report." in f.name:
+            continue
+        data = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and "extension" in data and "records" in data:
+            out.append(data)
+    return out
+
+
+def extension_name(data: dict) -> str:
+    names = {v.get("extension") for rec in data["records"] for v in rec["verification"]} - {None}
+    if len(names) != 1:
+        sys.exit(f"extension file with {len(names)} extension names: {sorted(map(str, names))}")
+    return names.pop()
+
+
+def build(export: dict, report: dict, rules: list, release_rules: list, issue_map: dict, commit: str,
+          extensions: list | None = None):
     # Every rule of both lists is a node addressed by a locator (kind, path, n):
     # "r" for the release, "o" for a rule of the list from Rubi 4.16.1, "l" for
     # a later rule of the list, numbered by the list.
@@ -290,6 +318,25 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
         })
+    # Extension records: proofs of v1 catalogue rules under another reading of
+    # a symbol. A proof counts as "e" (or "ev"), below every v1 proof.
+    ext_names = []
+    for data in extensions or []:
+        name = extension_name(data)
+        ext_names.append(name)
+        for rule in data["records"]:
+            parsed = parse_legacy(rule.get("legacy_id"))
+            node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
+            if node is None:
+                unknown.append(f"{name}: {rule['id']} ({rule.get('legacy_id')})")
+                continue
+            rec = {"id": rule["id"].removeprefix("integration."), "ext": name}
+            for v in rule["verification"]:
+                d = DOMAINS[v["domain"]]
+                st = record_status(v)
+                rec[d] = TO_EXT.get(st, st)
+                rec["t" + d] = v.get("theorem", "")
+            recs_of[node].append(rec)
     why_of = {}
     for x in report["not_migrated"]:
         parsed = parse_legacy(x["legacy_id"])
@@ -321,10 +368,12 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         group = sorted(group, key=loc_key)
         row = {"locs": [locs[i] for i in group], "recs": [r for i in group for r in recs_of.get(i, [])]}
         whys = [why_of[i] for i in group if i in why_of]
-        row["recs"].sort(key=lambda r: r["id"])
+        row["recs"].sort(key=lambda r: (r["id"], r.get("ext", "")))
         if row["recs"]:
             for d in "RC":
-                row[d] = max((r[d] for r in row["recs"]), key=RANK.__getitem__)
+                row[d] = max((r[d] for r in row["recs"] if d in r), key=RANK.__getitem__)
+                if any(r.get(d) in ("e", "ev") for r in row["recs"]):
+                    row["x" + d] = 1
         elif whys:
             row["R"] = row["C"] = "nm"
             row["why"] = whys[0]
@@ -356,10 +405,12 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         c = {"total": 0, "R": collections.Counter(), "C": collections.Counter()}
         for r in items:
             c["total"] += 1
-            c["R"][r["R"]] += 1
-            c["C"][r["C"]] += 1
-        return {"total": c["total"], "R": {k: c["R"][k] for k in ORDER if c["R"][k]},
-                "C": {k: c["C"][k] for k in ORDER if c["C"][k]}}
+            for d in "RC":
+                c[d][r[d]] += 1
+                if r.get("x" + d):
+                    c[d]["ext"] += 1
+        return {"total": c["total"], "R": {k: c["R"][k] for k in ORDER + ["ext"] if c["R"][k]},
+                "C": {k: c["C"][k] for k in ORDER + ["ext"] if c["C"][k]}}
 
     main_rows = rows
     for s in sections:
@@ -385,7 +436,9 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         "home_list": merge["home_l"],
         "release_only": merge["release_only"],
         "release_stated": merge["release_stated"],
-        "labels": LABELS,
+        "labels": {k: v.format(ext=" and ".join(ext_names) or "an extension") for k, v in LABELS.items()},
+        "extensions": ext_names,
+        "extension_records": sum(len(d["records"]) for d in extensions or []),
         "kinds": KINDS,
         "order": ORDER,
         "rubi": counts(main_rows),
@@ -408,13 +461,20 @@ def compact(row: dict, sec_index: dict) -> dict:
         out["why"] = row["why"]
     if row["recs"]:
         out["recs"] = row["recs"]
+    x = "".join(d for d in "RC" if row.get("x" + d))
+    if x:
+        out["x"] = x
     return out
 
 
 # ---------------------------------------------------------------- STATUS.md
 
+def proved_r(c: dict) -> int:
+    return c.get("p", 0) + c.get("e", 0)
+
+
 def proved_c(c: dict) -> int:
-    return c.get("p", 0) + c.get("pv", 0)
+    return c.get("p", 0) + c.get("pv", 0) + c.get("e", 0) + c.get("ev", 0)
 
 
 def toolchain(m: dict) -> str:
@@ -424,6 +484,49 @@ def toolchain(m: dict) -> str:
 def snapshot(m: dict) -> str:
     at = f" at commit `{m['commit']}`" if m["commit"] else ""
     return f"the export of the main line{at} ({toolchain(m)})"
+
+
+EXT_NOTES = {
+    "fractional_powers/1": (
+        "It reads powers with non-integer exponents, which v1 leaves undefined: `Real.rpow` over ℝ "
+        "(base > 0, or nonzero with an integer exponent) and the principal `Complex.cpow` over ℂ (base off "
+        "the branch cut, or nonzero with an integer exponent); see `OSR/FractionalPower/Semantics.lean`."),
+}
+
+
+def ext_name(m: dict) -> str:
+    return " and ".join(m["extensions"])
+
+
+def ext_summary(m: dict) -> str:
+    """One paragraph on the extension proofs, or "" without extensions."""
+    if not m["extensions"]:
+        return ""
+    t = m["rubi"]
+    R, C = t["R"], t["C"]
+    names = ", ".join(f"`{n}`" for n in m["extensions"])
+    notes = " ".join(EXT_NOTES.get(n, "") for n in m["extensions"]).strip()
+    only_r, only_c = R.get("e", 0) + R.get("ev", 0), C.get("e", 0) + C.get("ev", 0)
+    return (f"Proofs under the extension {names} are counted apart from v1 proofs. {notes} "
+            f"{fmt(m['extension_records'])} extension records prove {fmt(R.get('ext', 0))} rules over ℝ and "
+            f"{fmt(C.get('ext', 0))} over ℂ for non-integer exponents too, where a v1 proof covers integer "
+            f"exponents only. Of these, {fmt(only_r)} over ℝ and {fmt(only_c)} over ℂ are proved only under "
+            "the extension and have their own status above; the rest are also proved in v1.")
+
+
+def table_head(m: dict, first: str) -> list[str]:
+    ext = f" | Also for non-integer powers (ℝ / ℂ)" if m["extensions"] else ""
+    return [f"| {first} | Rules | ℝ proved | ℝ refuted | Non-integer powers, not yet stated | Not started "
+            f"| ℂ proved | ℂ refuted | ℂ unproved{ext} |",
+            "|---|--:|--:|--:|--:|--:|--:|--:|--:|" + ("--:|" if m["extensions"] else "")]
+
+
+def table_row(m: dict, name: str, k: dict) -> str:
+    R, C = k["R"], k["C"]
+    ext = f" | {fmt(R.get('ext', 0))} / {fmt(C.get('ext', 0))}" if m["extensions"] else ""
+    return (f"| {name} | {fmt(k['total'])} | {fmt(proved_r(R))} | {fmt(R.get('r', 0))} "
+            f"| {fmt(R.get('nm', 0))} | {fmt(R.get('ns', 0))} | {fmt(proved_c(C))} "
+            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0) + C.get('x', 0))}{ext} |")
 
 
 def sec_name(s: dict) -> str:
@@ -460,28 +563,25 @@ def status_md(data: dict) -> str:
     for k in ORDER:
         r, c = t["R"].get(k, 0), t["C"].get(k, 0)
         if r or c:
-            lines.append(f"| {LABELS[k]} | {fmt(r)} | {fmt(c)} |")
+            lines.append(f"| {m['labels'][k]} | {fmt(r)} | {fmt(c)} |")
     lines.append(f"| **total** | {fmt(t['total'])} | {fmt(t['total'])} |")
+    if m["extensions"]:
+        lines += ["", ext_summary(m)]
     lines += [
         "",
         "## By chapter",
         "",
-        "| Chapter | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |",
-        "|---|--:|--:|--:|--:|--:|--:|--:|--:|",
+        *table_head(m, "Chapter"),
     ]
     for c in data["chapters"]:
-        k = c["rubi"]
-        if not k["total"]:
-            continue
-        lines.append(
-            f"| {c['num']} {c['title']} | {fmt(k['total'])} | {fmt(k['R'].get('p', 0))} | {fmt(k['R'].get('r', 0))} "
-            f"| {fmt(k['R'].get('nm', 0))} | {fmt(k['R'].get('ns', 0))} | {fmt(proved_c(k['C']))} "
-            f"| {fmt(k['C'].get('r', 0))} | {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} |")
+        if c["rubi"]["total"]:
+            lines.append(table_row(m, f"{c['num']} {c['title']}", c["rubi"]))
     lines += [
         "",
         "## By section",
         "",
-        "ℂ proved includes proofs whose symbol mapping is provisional; ℂ unproved includes unsupported. "
+        "ℝ and ℂ proved include proofs under an extension, and ℂ proved includes proofs whose symbol "
+        "mapping is provisional; ℂ unproved includes unsupported. "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -493,16 +593,10 @@ def status_md(data: dict) -> str:
             "",
             f"### {c['num']} {c['title']}",
             "",
-            "| Section | Rules | ℝ proved | ℝ refuted | Not migrated | Not started | ℂ proved | ℂ refuted | ℂ unproved |",
-            "|---|--:|--:|--:|--:|--:|--:|--:|--:|",
+            *table_head(m, "Section"),
         ]
         for s in secs:
-            k = s["rubi"]
-            name = sec_name(s).replace("|", "\\|")
-            lines.append(
-                f"| {name} | {fmt(k['total'])} | {fmt(k['R'].get('p', 0))} | {fmt(k['R'].get('r', 0))} "
-                f"| {fmt(k['R'].get('nm', 0))} | {fmt(k['R'].get('ns', 0))} | {fmt(proved_c(k['C']))} "
-                f"| {fmt(k['C'].get('r', 0))} | {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} |")
+            lines.append(table_row(m, sec_name(s).replace("|", "\\|"), s["rubi"]))
     lines.append("")
     return "\n".join(lines)
 
@@ -523,16 +617,21 @@ def readme_status(data: dict) -> str:
         "",
         "| | ℝ | ℂ |",
         "|---|--:|--:|",
-        f"| Proved | {fmt(R.get('p', 0))} | {fmt(proved_c(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
+        f"| Proved | {fmt(proved_r(R))} | {fmt(proved_c(C))} ({fmt(C.get('pv', 0) + C.get('ev', 0))} with a provisional mapping) |",
+        *([f"| … also for non-integer powers, under {ext_name(m)} | {fmt(R.get('ext', 0))} | {fmt(C.get('ext', 0))} |"]
+          if m["extensions"] else []),
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
         f"| Open | {fmt(R.get('u', 0) + R.get('x', 0))} | {fmt(open_c)} |",
-        f"| Not migrated (mostly non-integer powers) | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |",
+        f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |",
         f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |",
         "",
         f"A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
         f"The rules are those of the Rubi 4.17.3.0 release and of a later rule list, each counted once, "
         f"at its place in the release where the release has it. "
-        f"[STATUS.md](STATUS.md) has the counts per chapter and section, and the "
+        + (f"A v1 proof covers integer exponents only; a proof under {ext_name(m)} also covers the others, "
+           "and a rule proved only under it counts as proved and is listed apart in STATUS.md. "
+           if m["extensions"] else "")
+        + f"[STATUS.md](STATUS.md) has the counts per chapter and section, and the "
         f"[status page]({SITE_URL}) lists every rule with its Lean theorems.",
         README_END,
     ]
@@ -558,13 +657,14 @@ def issue_title(c: dict) -> str:
 def section_line(s: dict) -> str:
     k = s["rubi"]
     r, c = k["R"], k["C"]
-    real = [f"proved {fmt(r.get('p', 0))}", f"refuted {fmt(r.get('r', 0))}"]
+    real = [f"proved {fmt(proved_r(r))}" + (f" ({fmt(r['ext'])} also for non-integer powers)" if r.get("ext") else ""),
+            f"refuted {fmt(r.get('r', 0))}"]
     if r.get("nm"):
-        real.append(f"not migrated {fmt(r['nm'])}")
+        real.append(f"non-integer powers not yet stated {fmt(r['nm'])}")
     real.append(f"not started {fmt(r.get('ns', 0))}")
     cx = [f"proved {fmt(proved_c(c))}"]
-    if c.get("pv"):
-        cx[0] += f" ({fmt(c['pv'])} provisional)"
+    if c.get("pv") or c.get("ev"):
+        cx[0] += f" ({fmt(c.get('pv', 0) + c.get('ev', 0))} provisional)"
     cx += [f"refuted {fmt(c.get('r', 0))}", f"unproved {fmt(c.get('u', 0))}"]
     if c.get("x"):
         cx.append(f"unsupported {fmt(c['x'])}")
@@ -582,8 +682,10 @@ def issue_body(data: dict, c: dict) -> str:
         "🤖 Generated from the status inventory; maintained by the fork's maintainer.",
         "",
         f"This issue tracks chapter {c['num']} of Rubi, {c['title'].lower()}: {fmt(k['total'])} rules in "
-        f"{len(secs)} sections. Over ℝ, {fmt(k['R'].get('p', 0))} are proved, {fmt(k['R'].get('r', 0))} are "
-        f"refuted as transcribed, {fmt(k['R'].get('nm', 0))} need non-integer powers or the imaginary unit, and "
+        f"{len(secs)} sections. Over ℝ, {fmt(proved_r(k['R']))} are proved"
+        + (f" ({fmt(k['R']['ext'])} also for non-integer powers, under {ext_name(m)})" if k["R"].get("ext") else "")
+        + f", {fmt(k['R'].get('r', 0))} are "
+        f"refuted as transcribed, {fmt(k['R'].get('nm', 0))} need non-integer powers and are not yet stated, and "
         f"{fmt(k['R'].get('ns', 0))} are not started. Over ℂ, {fmt(proved_c(k['C']))} are proved, "
         f"{fmt(k['C'].get('r', 0))} are refuted, and {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} are open.",
         "",
@@ -593,7 +695,8 @@ def issue_body(data: dict, c: dict) -> str:
         f"See [CONTRIBUTING.md]({m['contributing']}) for what to do and the bar a pull request must meet, "
         f"and the [status page]({SITE_URL}) for every rule's status and Lean theorems.",
         "",
-        "Rules that need non-integer powers are not open yet: their interpretation is being designed. "
+        "Rules that need non-integer powers are open: state and prove them under the extension "
+        "`fractional_powers/1`, as CONTRIBUTING.md describes. "
         "Sections follow the Rubi 4.17.3.0 release, and each rule is listed once. A section marked "
         "Rubi 4.16.1 numbering holds rules that the release lacks; the status page shows every rule's "
         "other locators.",
@@ -634,7 +737,8 @@ def main(argv=None) -> int:
     rules = load_rules(a.rules)
     if not rules:
         sys.exit(f"no Rubi rules found in {a.rules}")
-    data = build(export, report, rules, load_rules(a.release_rules), issue_map, a.commit)
+    data = build(export, report, rules, load_rules(a.release_rules), issue_map, a.commit,
+                 load_extensions(a.export))
 
     site = a.out / "site"
     site.mkdir(parents=True, exist_ok=True)
@@ -660,7 +764,8 @@ def main(argv=None) -> int:
           f"(home: {fmt(m['home_release'])} release, {fmt(m['home_416'])} 4.16.1, {fmt(m['home_list'])} list; "
           f"{fmt(m['release_only'])} release only); {fmt(m['release_stated'])} release entries stated")
     for d in "RC":
-        print(f"  {SYMBOL[d]}: " + ", ".join(f"{LABELS[k]} {fmt(v)}" for k, v in t[d].items()))
+        print(f"  {SYMBOL[d]}: " + ", ".join(f"{m['labels'].get(k, 'with an extension proof')} {fmt(v)}"
+                                           for k, v in t[d].items()))
     return 0
 
 
