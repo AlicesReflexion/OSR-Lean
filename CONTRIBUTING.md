@@ -1,9 +1,12 @@
 # Contributing to OSR-Lean
 
 OSR-Lean states Rubi's integration rules as data and proves or refutes each
-one in Lean 4 with Mathlib, over ℝ and over ℂ. There are over 8,000 rules, and
-most of them are not started. Help is welcome, whether you prove one rule or a
-whole section.
+one in Lean 4 with Mathlib, over ℝ and over ℂ. Rubi has over 8,000 rules, and
+so far only part of them is stated in Lean. Statements for the rest are being
+generated from Rubi's rule data, so please don't write those by hand. The open
+work is on the stated rules: proving them over ℂ, correcting refuted ones, and
+proving them for non-integer powers. Help is welcome, whether you prove one rule
+or a whole section.
 
 - [Status page](https://sharom-labs.github.io/OSR-Lean/): every rule, its
   status, and its Lean theorems.
@@ -21,10 +24,10 @@ Each rule has one status per domain. What helps depends on the status:
 
 | Status | What to do |
 |---|---|
-| Not started | State the rule in the OSR v1 format (a `CRule`), then prove it or refute it, over ℝ and, if you can, over ℂ. |
+| Not started | Not stated yet. Statements are being generated from Rubi's rule data; please don't write them by hand. Once stated, the rule shows as unproved and is open for proofs. |
 | Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
 | Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
-| Non-integer powers, not yet stated | The rule needs powers with non-integer or symbolic exponents, which v1 cannot state. State it and prove it under the extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
+| Non-integer powers, not yet stated | The rule needs powers with non-integer or symbolic exponents, which v1 cannot state. These statements are being generated too; once stated, prove them under the extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
 | Proved, but not for non-integer powers | A v1 proof covers integer exponents only. Proving the rule under `fractional_powers/1` as well covers the other exponents; the status page then marks it "also for non-integer powers". |
 
 Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
