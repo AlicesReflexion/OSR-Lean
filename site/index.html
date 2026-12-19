@@ -84,7 +84,7 @@ footer p{font-size:14px;color:var(--dim)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
+<div class="top"><span>OSR-Lean · Open Symbolic Rules in Lean 4</span><nav><a href="#why">Why</a><a href="#help">How to help</a><a href="#rules">Every rule</a><button id="theme" type="button" aria-pressed="false">Light theme</button></nav></div>
 <h1 id="title">Rubi's integration rules in Lean</h1>
 <p id="scope" class="scope"></p>
 <p id="lede">Loading the rule data…</p>
@@ -93,6 +93,19 @@ footer p{font-size:14px;color:var(--dim)}
 <div class="chart" id="chart" aria-label="Status by chapter, over the reals and the complex numbers"></div>
 <p class="small dim" id="snap" style="margin-top:18px"></p>
 </div></header>
+
+<section class="band" id="why"><div class="wrap">
+<h2>Why prove the rules, instead of differentiating each answer?</h2>
+<p class="dim">Differentiating an antiderivative is a good check for a single answer, and integrators already do it. Proving the rules in Lean catches what that check misses.</p>
+<ol class="steps">
+<li><b>Parameters and special cases.</b> ∫x<sup>m</sup> dx = x<sup>m+1</sup>/(m+1) differentiates correctly for every m except −1, where it divides by zero. Differentiating with symbolic parameters only checks the general case. A proved rule states exactly which parameter values it holds for, which is how an integrator knows to split off cases such as m = −1.</li>
+<li><b>Where the answer is valid.</b> A correct derivative doesn't say on which intervals, or on which side of a branch cut, the antiderivative holds. An antiderivative with a hidden jump differentiates perfectly and still gives wrong definite integrals. A proof fixes the region where the rule holds.</li>
+<li><b>The zero test is the weak point.</b> Checking that the derivative minus the integrand is zero means deciding whether an expression is zero. That's undecidable in general, so in practice a computer algebra system's own simplifier, or a few numeric samples, decides it, and a bug there approves a wrong answer. A Lean proof doesn't depend on any computer algebra code.</li>
+<li><b>It finds wrong rules.</b> Formalizing Rubi has shown <span id="why-refuted">hundreds of</span> rules to be false over ℝ as written, usually because a side condition is missing. Each fails only on some region, so checking answers one at a time catches them only by luck. Proving a rule once, or a corrected version of it, fixes it for every integral that uses it.</li>
+<li><b>Proofs are reusable and independent.</b> A rule proved once covers every answer that uses it, and anyone can recheck the proof without trusting the integrator that produced the answer. A differentiation check has to be repeated for each answer and trusted as reported.</li>
+</ol>
+<p class="dim">Differentiation is enough for a concrete integrand and an indefinite answer that has been checked to be continuous on the interval of interest. The proofs matter for symbolic parameters, special cases, regions and branch cuts, definite integrals, and for integrators whose results should not depend on trusting their implementation.</p>
+</div></section>
 
 <section class="band alt"><div class="wrap">
 <h2>What each status means</h2>
@@ -201,6 +214,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   const PR=pR(R);
   $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals.`;
   const ST=N-R.ns-(R.nm||0);
+  $('why-refuted').textContent=fmt(R.r);
   $('scope').innerHTML=`<b>So far only part of Rubi is in Lean:</b> ${fmt(ST)} of its ${fmt(N)} rules (${pct(ST,N)}%) are stated, and the other ${fmt(N-ST)} are not yet. Statements for those are being generated from Rubi's rule data, so please don't write them by hand. The work open now is on the stated rules: proving them over ℂ, correcting refuted ones, and proving rules for non-integer powers.`;
   $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi, the rule-based integrator. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(N-ST,N)}% not yet stated.`;
   $('figs').innerHTML=[[PR,'proved over ℝ'+((R.e||0)?`, ${fmt(R.e)} of them only under ${EXT}`:'')],[pC(C),'proved over ℂ'+((C.e||0)+(C.ev||0)?`, ${fmt((C.e||0)+(C.ev||0))} of them only under ${EXT}`:'')],...(EXT?[[R.ext||0,`proved over ℝ also for non-integer powers, under ${EXT}`]]:[]),[R.r,'refuted over ℝ, as transcribed'],[(C.u||0)+(C.x||0),'open over ℂ'],[R.nm,'with non-integer powers, not yet stated'],[R.ns,'not started']].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
