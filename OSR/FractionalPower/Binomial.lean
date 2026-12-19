@@ -553,4 +553,46 @@ theorem rubi1134r29IntOrderFree_real : OSR.IntegrationIntegerOrderFree.rubi1134r
 theorem rubi1134r29IntOrderFree_complex : OSR.IntegrationIntegerOrderFree.rubi1134r29IntOrderFree.HoldsF .complex :=
   rubi1134r29IntOrderFree_holds Interp.complex PowerExt.complex PowerCalc.complex
 
+/-- `integration.power_log_binomial_nondegenerate` over ℝ in the extension. -/
+theorem logBinWeightedNondeg_holds (P : PowerExt Interp.real) (K : PowerCalc Interp.real P) :
+    AntiderivRecHoldsF Interp.real P "x" OSR.IntegrationRec114.logBinWeightedNondeg.conditions OSR.IntegrationRec114.logBinWeightedNondeg.body
+      OSR.IntegrationRec114.logBinWeightedNondeg.result OSR.IntegrationRec114.logBinWeightedNondeg.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationRec114.logBinWeightedNondeg, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n, env "p" = p at *
+  simp only [Interp.real] at *
+  obtain ⟨-, ⟨hf, hm1⟩, -, -⟩ := hcs
+  obtain ⟨hE, ⟨hX, hA⟩, hL⟩ := hF
+  have hE0 := hE.self_of_nhds; have hX0 := hX.self_of_nhds; have hA0 := hA.self_of_nhds
+  have hL0 := hL.self_of_nhds
+  have hT := K.ne_zero _ _ hX0; have hAn := K.ne_zero _ _ hA0
+  refine ⟨⟨⟨hX.mono fun v hv => K.defined_add_neg_one hv, hE.mono fun v hv => K.defined_add_one hv⟩,
+    hX, hA.mono fun v hv => Or.inl (K.ne_zero _ _ hv)⟩,
+    fun Φ h1 => ⟨⟨⟨hE.mono fun v hv => K.defined_add_one hv, ⟨hX, hA⟩, hL⟩, Or.inl ⟨hf, hm1⟩⟩, ?_⟩⟩
+  have hi := K.mul_pow_neg_one (mul_ne_zero hf hm1)
+  have hP1 := K.hasDerivAt_scale1 (c := f) (K.defined_add_one hE0)
+  have hB := K.hasDerivAt_binomial1 hX0 hA0
+  have hLg := (hB.const_mul c).log hL0.ne'
+  convert (((hP1.mul ((hLg.const_mul b).const_add a)).mul_const (P.pow (f * (m + 1)) (-1))).add
+    ((h1.const_mul (b * e * n * p * P.pow (f * (m + 1)) (-1))).neg)) using 1
+  generalize P.pow (f * (m + 1)) (-1) = D at hi ⊢
+  simp only [add_sub_cancel_right]
+  generalize Real.log (c * P.pow (d + e * P.pow t n) p) = Lg
+  rw [K.pow_add_one m (K.ne_zero _ _ hE0), K.pow_eq_sub_one_mul p hAn, K.pow_neg_one,
+    show n + -1 = n - 1 by ring]
+  have hcZ : c * P.pow (d + e * P.pow t n) (p - 1) ≠ 0 := by
+    rw [K.pow_eq_sub_one_mul p hAn, ← mul_assoc] at hL0; exact left_ne_zero_of_mul hL0.ne'
+  have hc : c ≠ 0 := left_ne_zero_of_mul hcZ
+  have hZ := right_ne_zero_of_mul hcZ
+  generalize P.pow (d + e * P.pow t n) (p - 1) = Z at hZ ⊢
+  have hfrac : c * (p * Z * (e * (n * P.pow t (n - 1)))) / (c * (Z * (d + e * P.pow t n))) =
+      p * e * n * P.pow t (n - 1) * (d + e * P.pow t n)⁻¹ := by
+    field_simp
+  rw [hfrac]
+  generalize P.pow (f * t) m = U, P.pow t (n - 1) = Y, (d + e * P.pow t n) = A at *
+  linear_combination (-(U * (a + b * Lg))) * hi
+
+theorem logBinWeightedNondeg_real : OSR.IntegrationRec114.logBinWeightedNondeg.HoldsF .real :=
+  logBinWeightedNondeg_holds PowerExt.real PowerCalc.real
+
 end OSR.FractionalPower

@@ -255,4 +255,44 @@ theorem rubi1212r67Nondeg_real : OSR.IntegrationNum1.rubi1212r67Nondeg.HoldsF .r
 theorem rubi1212r67Nondeg_complex : OSR.IntegrationNum1.rubi1212r67Nondeg.HoldsF .complex :=
   rubi1212r67Nondeg_holds Interp.complex PowerExt.complex PowerCalc.complex
 
+/-- `integration.quadratic_power_reduction` in the extension, for any domain satisfying
+`PowerCalc` whose order relation is irreflexive. -/
+theorem quadPowReduce_holds (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) (hlt : ∀ x y : 𝕜, I.lt x y → x ≠ y) :
+    AntiderivRecHoldsF I P "x" OSR.IntegrationRec10.quadPowReduce.conditions OSR.IntegrationRec10.quadPowReduce.body
+      OSR.IntegrationRec10.quadPowReduce.result OSR.IntegrationRec10.quadPowReduce.integrals := by
+  intro env hcs t hF
+  simp [OSR.IntegrationRec10.quadPowReduce, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hdisc, hlt', -, -⟩ := hcs
+  have hp1 : p + 1 ≠ 0 := fun h => hlt _ _ hlt' (by linear_combination h)
+  refine ⟨hF.mono fun v hv => K.defined_add_one hv, fun Φ h1 =>
+    ⟨⟨hF.mono fun v hv => K.defined_add_one hv, Or.inl ⟨hp1, hdisc⟩⟩, ?_⟩⟩
+  have hQ0 := hF.self_of_nhds
+  have hQn := K.ne_zero _ _ hQ0
+  have hq : HasDerivAt (fun v => a + b * v + c * P.pow v 2) (b + c * (2 * t)) t := by
+    have h : (fun v => a + b * v + c * P.pow v 2) = fun v => a + b * v + c * v ^ 2 :=
+      funext fun v => by rw [K.pow_two]
+    rw [h]
+    convert (((hasDerivAt_id' t).const_mul b).const_add a).add ((hasDerivAt_pow 2 t).const_mul c) using 1
+    simp
+  have hD := K.hasDerivAt_comp (f := fun v => a + b * v + c * P.pow v 2) (K.defined_add_one hQ0) hq
+  have hL : HasDerivAt (fun v => b + 2 * c * v) (2 * c) t := by
+    simpa using ((hasDerivAt_id' t).const_mul (2 * c)).const_add b
+  have hi := K.mul_pow_neg_one (mul_ne_zero hp1 hdisc)
+  convert ((hL.mul hD).mul_const (P.pow ((p + 1) * (P.pow b 2 + -(4 * a * c))) (-1))).add
+    ((h1.const_mul (2 * c * (2 * p + 3) * P.pow ((p + 1) * (P.pow b 2 + -(4 * a * c))) (-1))).neg) using 1
+  generalize P.pow ((p + 1) * (P.pow b 2 + -(4 * a * c))) (-1) = D at hi ⊢
+  simp only [add_sub_cancel_right]
+  rw [K.pow_add_one p hQn]
+  generalize P.pow (a + b * t + c * P.pow t 2) p = X
+  simp only [K.pow_two] at hi ⊢
+  linear_combination (-X) * hi
+
+theorem quadPowReduce_real : OSR.IntegrationRec10.quadPowReduce.HoldsF .real :=
+  quadPowReduce_holds Interp.real PowerExt.real PowerCalc.real fun _ _ h => ne_of_lt h
+
+theorem quadPowReduce_complex : OSR.IntegrationRec10.quadPowReduce.HoldsF .complex :=
+  quadPowReduce_holds Interp.complex PowerExt.complex PowerCalc.complex fun _ _ h e => by
+    subst e; exact lt_irrefl _ h.2.2
+
 end OSR.FractionalPower
