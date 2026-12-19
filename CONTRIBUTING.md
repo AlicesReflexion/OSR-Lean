@@ -1,0 +1,238 @@
+# Contributing to OSR-Lean
+
+OSR-Lean states Rubi's integration rules as data and proves or refutes each
+one in Lean 4 with Mathlib, over ℝ and over ℂ. There are 7,839 rules, and most
+of them are not started. Help is welcome, whether you prove one rule or a
+whole section.
+
+- [Status page](https://sharom-labs.github.io/OSR-Lean/): every rule, its
+  status, and its Lean theorems.
+- [STATUS.md](STATUS.md): the same counts per chapter and section.
+- [Tracking issues](https://github.com/Sharom-Labs/OSR-Lean/issues?q=label%3Atracking):
+  one per chapter, with a checklist of its sections.
+- [Worked example](docs/worked-example.md): section 7.1.1 from the rule data
+  to the catalogue entries. Read it before your first pull request.
+
+Pull requests target the `main` branch.
+
+## What to work on
+
+Each rule has one status per domain. What helps depends on the status:
+
+| Status | What to do |
+|---|---|
+| Not started | State the rule in the OSR v1 format (a `CRule`), then prove it or refute it, over ℝ and, if you can, over ℂ. |
+| Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
+| Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
+| Not migrated | The rule needs powers with non-integer or symbolic exponents. Their interpretation is being designed now; please do not start on these without asking on the tracking issue. |
+
+Some not-started rules use Rubi helpers (`Simp`, `Rt`, `ExpandIntegrand`,
+`Coefficient`, …) that have no symbol in the registry
+(`OSR/Semantics.lean`). If a rule needs a new symbol, say so on the tracking
+issue before you start; registry changes are reviewed separately.
+
+Rules of the later Rubi maintenance release ("release entries") are already
+stated, under ids starting with `integration.release4173_`. Before stating a
+not-started rule, check on the status page whether a release entry with the
+same section and number covers it.
+
+## The unit of work: one section
+
+You claim one Rubi section at a time, such as
+`7.1.1 (a+b arcsinh(c x))^n`. The section's rules are the lines of
+[`data/rubi-rules.tsv`](data/rubi-rules.tsv) with that section path.
+
+1. Comment on the chapter's tracking issue with the section's number and title.
+   A maintainer ticks the section and adds your handle.
+2. Open a draft pull request within 3 days, even if it only states the rules.
+3. A claim lapses after 14 days without commits, and the section is open again.
+4. Please take one section at a time until your first pull request is merged.
+
+You need not finish a section in one pull request. Say in the pull request
+which rules it covers; the section stays claimed while you continue.
+
+## Setup
+
+1. Install [elan](https://github.com/leanprover/elan), the Lean toolchain
+   manager, and [just](https://github.com/casey/just). elan reads
+   `lean-toolchain` and installs Lean v4.36.0 on first use.
+2. Clone the repository and fetch Mathlib (pinned to `fc4f59e` in
+   `lake-manifest.json`) with its prebuilt cache:
+
+   ```bash
+   git clone https://github.com/Sharom-Labs/OSR-Lean.git
+   cd OSR-Lean
+   lake exe cache get      # or: just setup
+   ```
+
+   Do not build Mathlib from source; if `lake` starts compiling Mathlib files,
+   the cache did not apply. Run `lake exe cache get` again.
+3. Build one module and what it imports:
+
+   ```bash
+   lake build OSR.IntegrationRec152
+   ```
+
+   The first build of the OSR modules a module depends on takes a while. Each
+   Lean process that imports Mathlib needs a few GB of memory.
+
+## Conventions
+
+The [worked example](docs/worked-example.md) shows each of these in real files.
+The statement of an integration rule, and of rules with residual integrals,
+is explained in [docs/integration.md](docs/integration.md#statement).
+
+### Where files go
+
+Put the new declarations and proofs for a section in one module named after
+it: `OSR/Rubi/Section7_1_1.lean`, namespace `OSR.Rubi.Section7_1_1`. Start it
+like the existing modules (`OSR/IntegrationRec239.lean` is a good template):
+
+```lean
+module
+
+public import OSR.IntegrationFindings
+public import OSR.IntegrationNum1.Provenance
+
+@[expose] public section
+
+/-! # RUBI 7.1.1 (a+b arcsinh(c x))^n
+
+What is proved, refuted, and left open, rule by rule. -/
+
+namespace OSR.Rubi.Section7_1_1
+open OSR OSR.Calculus OSR.IntegrationFindings Filter Topology
+open OSR.IntegrationNum1.Helpers (migrated)
+```
+
+Some rules of your section may already be stated in older modules (search
+for the `legacyId`, below). Import that module and reuse its declaration;
+never declare the same rule twice.
+
+To wire the module in:
+
+1. define `entries : List CEntry` and `entries_wellFormed` at the end of your
+   module, as `OSR/IntegrationCorrected.lean` does;
+2. in `OSR/Integration.lean`, add `public import OSR.Rubi.Section7_1_1`, append
+   `Rubi.Section7_1_1.entries` to `catalog`, and extend `catalog_wellFormed`
+   by one case;
+3. add `lake env leanchecker OSR.Rubi.Section7_1_1` to the `check` recipe in
+   `justfile`.
+
+If a section number appears twice in `data/rubi-rules.tsv` (Rubi 4.17.3.0
+renumbered parts of chapters 1, 7, and 9), ask on the tracking issue for the
+module name and the id suffix (existing ids use a short word, as in
+`rubi_7_3_4_misc_r15`).
+
+### Rules
+
+For rule `#n` of section `7.1.1`:
+
+| Item | Convention | Example |
+|---|---|---|
+| Declaration | `rubi` + section digits + `r` + `n` | `rubi711r1` |
+| `id` | `integration.rubi_` + section with `_` + `_r` + `n` | `integration.rubi_7_1_1_r1` |
+| `legacyId` | `rubi:` + the TSV's section path + `:` + `n` | `rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.1 (a+b arcsinh(c x))^n:1` |
+| `description` | `RUBI` + section + `#n` | `RUBI 7.1.1 #1` |
+| `provenance` | `migrated legacyId rubiLocator` (`OSR/IntegrationNum1/Provenance.lean`); the locator is the section path + `.m#` + `n` | `migrated "rubi:7 …:1" "7 …/7.1.1 (a+b arcsinh(c x))^n.m#1"` |
+
+The status inventory finds a rule by its `legacyId`, so copy the section path
+from the TSV exactly. `migrated` records Rubi 4.16.1; for a rule whose
+`rubi_version` in the TSV is 4.17.3.0, ask on the tracking issue. To check whether a rule is already stated:
+`grep -rn 'legacyId := some "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.1 (a+b arcsinh(c x))^n:1"' OSR`.
+
+Transcribe the rule as Rubi states it, following
+[docs/integration.md](docs/integration.md#encoding): no simplification,
+left-nested binary `.add` and `.mul`, `FreeQ` as `independent`, conditions as
+`Cond` values. `priority` orders rules in the exported profile and is not
+part of any proof; copy the value from a neighboring rule, and the
+maintainer sets it at review.
+
+### Theorems
+
+| What | Name | Type |
+|---|---|---|
+| Proof over ℝ / ℂ | `rubi711r1_real`, `rubi711r1_complex` | `rubi711r1.Holds .real` |
+| Counterexample over ℝ / ℂ | `rubi711r2_counterexample_real`, `rubi711r2_counterexample_complex` | `¬ rubi711r2.Holds .real` |
+| Strengthened variant | declaration `rubi711r2Nondeg`, id `…_r2_nondegenerate` | `rubi711r2Nondeg.Holds .real` |
+| Corrected variant | id `…_corrected`, as in `OSR/IntegrationCorrected.lean` | |
+
+### Recording a counterexample
+
+Never change a transcribed rule to make it true. If it is false, keep it and:
+
+1. prove `¬ rule.Holds d` with an explicit witness, using
+   `not_antiderivHoldsUnder`, `not_antiderivRecHolds_result`,
+   `not_antiderivRecHolds_integrand`, or their `Subst` forms
+   (`OSR/Calculus.lean`);
+2. list the theorem under `counterexamples` in the rule's `CEntry`;
+3. add a finding that names the witness and the missing condition, in the
+   form of the existing ones: `"counterexample: at a = 1, n = -3 and the other
+   metavariables 0 the conditions hold and the integrand is defined
+   everywhere, but the result is not defined at x = 1 (Lean theorem
+   rubi711r2_counterexample_real). …"`.
+
+### Adding a strengthened or corrected variant
+
+A strengthened variant copies the refuted rule, keeps its `legacyId`, appends
+the missing condition, and takes the id suffix `_nondegenerate`. Its entry has
+a finding starting `"strengthened: the condition … is appended to the
+converted v0.1 conditions. …"` that names the parent, which stays refuted. A
+corrected variant changes the result instead (suffix `_corrected`, finding
+starting `"corrected: corrects …"`). Because the variant shares the parent's
+`legacyId`, the inventory counts the Rubi rule as proved once the variant is.
+
+### Proving an existing unproved rule
+
+Put the proof in your section module, then edit the rule's existing
+`CEntry` in `OSR/Integration.lean`: move the domain from `unproved` to
+`proofs` and update the `complex:` finding. Do not change any other entry.
+
+### Generated files
+
+Never edit generated files by hand: `STATUS.md`, everything in `site/`,
+`data/rubi-rules.tsv`, the counts in `README.md`, and anything under
+`generated/`. The maintainer regenerates them after merging (`just export`,
+then `just status`).
+
+## The bar for merging
+
+A pull request is merged when:
+
+- it has no `sorry`, `admit`, or new `axiom`, and every theorem depends only
+  on `propext`, `Classical.choice`, and `Quot.sound` (so no `native_decide`);
+- every existing status stays the same, except that unproved becomes proved
+  (or refuted, with a counterexample) and new variants are added;
+- your module and `OSR.Integration` build, and `just test` passes;
+- the kernel replay (`just check`) and the export audit (`just export`) pass;
+- the pull request description lists each rule with its status before and
+  after, per domain.
+
+## How verification works
+
+There is no hosted CI yet. When a pull request is ready for review, a
+maintainer runs `just ci` locally (build, tests, kernel replay with
+`leanchecker`, export with its type and axiom audit, determinism, and schema
+validation), then `just status` to compare the statuses with the ones your
+pull request claims, and reports the result on the pull request. Before
+asking for review, please build your module and `OSR.Integration`.
+
+## AI-assisted contributions
+
+Proofs written with AI assistance are welcome if you have read and checked
+them yourself and the Lean kernel accepts them. You are responsible for the
+statement being the rule as Rubi states it; a proof of the wrong statement is
+worse than none.
+
+## Questions and problems
+
+Ask on the chapter's tracking issue, or open a
+[question](https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=question.yml).
+If you find a rule that is transcribed wrongly, a finding that is wrong, or a
+statement that does not say what it should, open a
+[rule problem](https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=rule-problem.yml).
+
+## License
+
+OSR-Lean is MIT-licensed ([LICENSE.md](LICENSE.md)); by contributing you agree
+that your contribution is licensed the same way.
