@@ -55,7 +55,8 @@ OpenMath CDs ──► semantic registry ──► Lean rules + proofs ──►
                      OpenSymbolicRules.jl, other CAS ◄── OSR v1 JSON (audited export)
 ```
 
-Status: **pilot** (`1.0.0-alpha.1` format).  Five rule sets are migrated:
+Status: **pilot** (`1.0.0-alpha.1` format).  Five rule sets are migrated: the
+integration rules, counted under [Status](#status) above, and these four:
 
 | Rule set | Rules | ℝ proved / certified | ℂ proved / certified | Not migrated |
 |---|---|---|---|---|
@@ -63,7 +64,6 @@ Status: **pilot** (`1.0.0-alpha.1` format).  Five rule sets are migrated:
 | Algebra (20 migrated, 4 authored) | 24 | 24 / 24 | 18 / 18 | 0 |
 | Logic (domain 𝔹) | 39 | 39 / 39 in 𝔹 | — | 0 |
 | Calculus | 30 | 29 / 29 (+1 counterexample) | 17 / 17 | 3 |
-| Integration (RUBI: 2355 v0.1 rules considered and 1017 release-addressed entries, 1224 strengthened and 14 corrected variants; four order-free generalizations) | 4096 | 1800 / 1800 (+2296 counterexamples, 0 unproved) | 800 / 419 (+1821 counterexamples, 1468 unproved, 7 unsupported) | 532 |
 
 `tan(arctan z) = z` over ℂ is proved but not certified, because the mapping of
 `transc1#arctan` to `Complex.arctan` is provisional.  `ln(ab) = ln a + ln b`
