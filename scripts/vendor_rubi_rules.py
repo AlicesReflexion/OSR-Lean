@@ -4,8 +4,10 @@
 Reads a rules directory of the OSR draft conversion of Rubi (MIT): `rules/`
 of OpenSymbolicRules/Integration for `data/rubi-rules.tsv`, or
 `editions/rubi-4.17.3.0/rules/` for `data/rubi-release-rules.tsv`. Writes one
-tab-separated line per converted rule: section path, rule number, Rubi
-version, and the pattern, conditions, and result in Mathematica FullForm.
+tab-separated line per converted rule: section path, rule number (the
+conversion's rule id within the section, which legacy ids use; in the release
+edition it is Rubi's own rule number), Rubi version, and the pattern,
+conditions, and result in Mathematica FullForm.
 Run it only to refresh the vendored copy; the status inventory reads the
 TSV, not the conversion. Standard library only; deterministic.
 
@@ -54,9 +56,9 @@ def main(argv=None) -> int:
             for src in rule["provenance"]["sources"]:
                 if src.get("name") != "Rubi":
                     continue
-                path, _, n = src["locator"].rpartition("#")
+                path = src["locator"].rpartition("#")[0]
                 path = path[:-2] if path.endswith(".m") else path
-                lines.append((path, int(n), src.get("version", ""),
+                lines.append((path, int(rule["id"]), src.get("version", ""),
                               full_form(rule.get("pattern")),
                               "{" + ", ".join(full_form(c) for c in rule.get("constraints") or []) + "}",
                               full_form(rule.get("result"))))
@@ -66,7 +68,7 @@ def main(argv=None) -> int:
         out.write("\t".join(HEADER) + "\n")
         for row in lines:
             out.write("\t".join(str(v) for v in row) + "\n")
-    print(f"{len(lines):,} rules, {len({(p, n) for p, n, *_ in lines}):,} distinct locators -> {a.out}")
+    print(f"{len(lines):,} rules, {len({(p, n) for p, n, *_ in lines}):,} distinct addresses -> {a.out}")
     return 0
 
 
