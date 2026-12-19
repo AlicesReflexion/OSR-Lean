@@ -10,27 +10,52 @@ proofs that cover integer exponents only to every exponent, proving the
 generated statements (all unproved), proving rules over ℂ, and correcting
 refuted ones. Help is welcome, whether you prove one rule or a whole section.
 
+Contributions are expected to be written by an AI coding agent that you
+direct; nobody needs to write Lean by hand. Your agent follows
+[AGENTS.md](AGENTS.md), and the rest of this file is the reference it links
+to.
+
 - [Status page](https://sharom-labs.github.io/OSR-Lean/): every rule, its
   status, and its Lean theorems.
 - [STATUS.md](STATUS.md): the same counts per chapter and section.
 - [Tracking issues](https://github.com/Sharom-Labs/OSR-Lean/issues?q=label%3Atracking):
   one per chapter, with a checklist of its sections.
 - [Worked example](docs/worked-example.md): section 7.1.1 from the rule data
-  to the catalogue entries. Read it before your first pull request.
+  to the catalogue entries.
 
 Pull requests target the `main` branch.
 
+## Working with an agent
+
+What you do yourself:
+
+1. Pick a section with open work on the [status page](https://sharom-labs.github.io/OSR-Lean/),
+   preferably one with rules proved for integer exponents only, and claim it
+   on the chapter's tracking issue ([below](#the-unit-of-work-one-section)).
+2. Point your agent at [AGENTS.md](AGENTS.md) with the section number, for
+   example: "Follow AGENTS.md for section 7.1.1."
+3. Read the status table the agent writes: each rule's status before and
+   after, per domain. Check in the diff that no existing rule's statement or
+   conditions changed and that no generated file was edited.
+4. Open the draft pull request with the agent's description.
+
+You need not check the proofs yourself: the Lean kernel does, and the
+maintainer replays them before merging. You are responsible for the
+statements. A pull request must not weaken or alter an existing rule; a proof
+of the wrong statement is worse than none.
+
 ## What to work on
 
-Each rule has one status per domain. What helps depends on the status:
+Each rule has one status per domain. What helps depends on the status, most
+valuable first:
 
 | Status | What to do |
 |---|---|
+| Proved for integer exponents only | The most valuable open work. OSR v1 reads a power only at integer exponents, so a v1 proof of a rule with a symbolic exponent, such as (a+b x)^m, says nothing about m = 1/2 unless the rule's conditions force the exponent to be an integer. Prove the rule under the non-integer power extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)); it then counts as fully proved. |
 | Unproved | Stated, with no proof or refutation yet; most were stated mechanically (`OSR/Rubi/Stated/`). Prove the rule, or refute it with a counterexample, over ℝ and, if you can, over ℂ. A rule with a `non-integer powers:` finding has no meaningful v1 proof: prove it under `fractional_powers/1` ([below](#rules-with-non-integer-powers)). |
 | Unsupported | The rule uses a function (an elliptic integral, `Erf`, a polylogarithm, …), the imaginary unit, or a Rubi construct (`IntPart`, `Coeff`, a wildcard for a function of `x`, …) that OSR has no semantics for; the status page names it. It needs a registry change first: say so on the tracking issue. Over ℂ, unsupported can also mean that one symbol of a stated rule has no complex interpretation yet. |
-| Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
 | Unproved (ℂ) | Prove or refute the rule, or its variant, over ℂ. Mind the branch cuts of `log`, powers, and the inverse functions. |
-| Proved for integer exponents only | The most valuable open work. OSR v1 reads a power only at integer exponents, so a v1 proof of a rule with a symbolic exponent, such as (a+b x)^m, says nothing about m = 1/2 unless the rule's conditions force the exponent to be an integer. Prove the rule under the non-integer power extension `fractional_powers/1` ([below](#rules-with-non-integer-powers)); it then counts as proved for every exponent. |
+| Refuted | The rule as transcribed is false. Keep it, and add a strengthened variant with the missing side condition (or a corrected variant if the result itself must change), and prove the variant. |
 
 Unsupported rules use Rubi helpers or functions (`IntPart`, `Coefficient`,
 `Erf`, …) that have no symbol in the registry (`OSR/Semantics.lean`). If a rule
@@ -55,8 +80,8 @@ applies it only if it also passes that test. To prove or refute one, put the
 theorem in a hand-written module that imports the stated one (in the same
 namespace, for example `OSR/Rubi/Section<…>Proofs.lean`), and move the domain
 of the rule's entry in the stated module from `unproved` to `proofs` or
-`counterexamples`. Don't edit the rule's declaration; the generator leaves
-rules that already have a record alone when it is run again.
+`counterexamples`. Don't edit the rule's declaration; when the generator is run
+again it keeps each entry's `proofs`, `unproved` and `counterexamples`.
 
 ## The unit of work: one section
 
@@ -72,7 +97,7 @@ numbering holds rules that the release lacks.
 
 1. Comment on the chapter's tracking issue with the section's number and title.
    A maintainer ticks the section and adds your handle.
-2. Open a draft pull request within 3 days, even if it only states the rules.
+2. Open a draft pull request within 3 days, even if it only proves one rule.
 3. A claim lapses after 14 days without commits, and the section is open again.
 4. Please take one section at a time until your first pull request is merged.
 
@@ -275,12 +300,11 @@ theorem r1111c4_complex : OSR.Lp47Algebra.r1111c4.HoldsF .complex := …
 
 To prove a rule under the extension:
 
-1. State the rule as for v1 (it must be an entry of the v1 catalogue; the
-   export checks this). If the rule is listed in `Integration.notMigrated`,
-   remove it there. A rule whose conditions no integer exponent meets (for
-   example `0 < p < 1`) gets no v1 proof: its integrand is never defined
-   under v1, so a v1 proof would be vacuous. Its v1 domains stay unproved,
-   and it is proved under the extension only.
+1. The rule must already be an entry of the v1 catalogue (the export checks
+   this); leave its statement as it is. A rule whose conditions no integer
+   exponent meets (for example `0 < p < 1`) has no v1 proof: its integrand is
+   never defined under v1, so a v1 proof would be vacuous. It is proved under
+   the extension only.
 2. Prove it in your section's module (`OSR/Rubi/Section1_1_1_2.lean`,
    namespace `OSR.Rubi.Section1_1_1_2`), next to its v1 statement, with the
    theorem names `<declaration>_holdsF_real` and
@@ -296,7 +320,7 @@ To prove a rule under the extension:
 `just export` audits each record (the rule equals its v1 entry, each theorem
 has type `HoldsF` of that rule and uses only the standard axioms) and writes
 `integration.fractional_powers.json`. The status inventory counts a rule as
-proved for every exponent once it is proved under the extension, or once its
+fully proved once it is proved under the extension, or once its
 v1 proof has only integer exponents (constants, or variables that its
 conditions force to be integers); otherwise a v1 proof counts as proved for
 integer exponents only. Over ℝ, instances with a negative base and a
@@ -331,14 +355,7 @@ maintainer runs `just ci` locally (build, tests, kernel replay with
 `leanchecker`, export with its type and axiom audit, determinism, and schema
 validation), then `just status` to compare the statuses with the ones your
 pull request claims, and reports the result on the pull request. Before
-asking for review, please build your module and `OSR.Integration`.
-
-## AI-assisted contributions
-
-Proofs written with AI assistance are welcome if you have read and checked
-them yourself and the Lean kernel accepts them. You are responsible for the
-statement being the rule as Rubi states it; a proof of the wrong statement is
-worse than none.
+asking for review, run the checks that [AGENTS.md](AGENTS.md#verify-before-the-pull-request) lists.
 
 ## Questions and problems
 

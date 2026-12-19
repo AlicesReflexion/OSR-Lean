@@ -47,6 +47,10 @@ p{max-width:72ch;margin:0 0 12px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px}
 .cols>div{border-top:2px solid var(--rule);padding-top:10px}
 .cols>div>b:first-child{display:block;margin-bottom:4px}
+.cols>div{scroll-margin-top:24px;border-radius:6px;transition:background .4s}
+.cols>div:target{background:color-mix(in srgb,var(--pr) 14%,transparent);border-top-color:var(--pr);padding:10px 12px;margin:0 -12px}
+a.term{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--dim)}
+a.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 ol.steps{max-width:72ch;padding-left:1.3em;margin:0 0 14px}
 ol.steps li{margin-bottom:8px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
@@ -106,26 +110,27 @@ footer p{font-size:14px;color:var(--dim)}
 <h2>What each status means</h2>
 <p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof.</p>
 <div class="cols">
-<div><b>Proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined near every point where the integrand is, and its derivative is the integrand, for every exponent: over ℝ for every real exponent, over ℂ for every complex exponent. Over ℝ a non-integer power needs a positive base: a negative base with a non-integer exponent is undefined in the reals, so those instances are excluded, not unproved. Over ℂ the principal power is used, and bases on the branch cut (the non-positive reals) are excluded except for integer exponents. The proof uses only Lean's standard axioms. <em>Mapping provisional</em> (ℂ only) means proved, but the link from one of the rule's symbols to a Mathlib complex function is still under review.</div>
-<div><b>Refuted</b>Lean proves the rule false as transcribed: there is an instance that meets the conditions where the integrand is defined and the result is undefined or has the wrong derivative. Usually a side condition is missing or a branch cut interferes. <b>To help:</b> find the missing condition and prove a corrected variant.</div>
-<div><b>Unproved</b>Stated, with no proof or refutation yet. Most of these were stated mechanically from Rubi's rule data; their findings say how each Rubi construct was read, and a <em>heuristic</em> finding names a Rubi test that has no fixed mathematical meaning and is left out of the statement. Over ℂ, a real proof does not carry over: the complex logarithm, powers, and inverse functions have branch cuts. A rule whose integrand needs non-integer powers is proved under the non-integer power extension (<code>fractional_powers/1</code>), since its v1 statement says nothing. <b>To help:</b> prove it, or refute it with a counterexample.</div>
-<div><b>Unsupported</b>The rule uses a function (an elliptic integral, <code>Erf</code>, a polylogarithm, …), the imaginary unit, or a Rubi construct (<code>IntPart</code>, <code>Coeff</code>, a wildcard for a function of x, …) that OSR has no semantics for, so it cannot be stated yet; the rule's row names what is missing. Over ℂ, it can also mean that a symbol of a stated rule has no complex interpretation yet. <b>To help:</b> propose the missing semantics on the tracking issue.</div>
-<div><b>Proved for integer exponents only</b>Proved in OSR v1, which reads a power only when its exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about other values such as m = 1/2. <b>To help:</b> prove the rule for every exponent under the non-integer power extension (in the data, <code>fractional_powers/1</code>), which reads such powers with <code>Real.rpow</code> over ℝ and the principal <code>Complex.cpow</code> over ℂ; CONTRIBUTING.md shows how. This is the most valuable open work.</div>
-<div><b>Non-integer powers, not yet stated</b>The rule needs powers with non-integer or symbolic exponents, which v1 cannot state, and has no statement yet. <b>To help:</b> state it under <code>fractional_powers/1</code>; CONTRIBUTING.md shows how.</div>
-<div><b>Not started</b>In Rubi (<code>data/rubi-release-rules.tsv</code> or <code>data/rubi-rules.tsv</code>) but not yet stated in Lean, and not marked unsupported.</div>
+<div id="def-p"><b>Fully proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined wherever the integrand is and its derivative is the integrand, for every exponent: over ℝ every real exponent, over ℂ every complex exponent. The proof uses only Lean's standard axioms.</div>
+<div id="def-i"><b>Proved for integer exponents only</b>The proof covers only instances where every exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about values such as m = 1/2. <b>To help:</b> prove it for every exponent under the non-integer power extension. This is the most valuable open work.</div>
+<div id="def-pv"><b>Mapping provisional (ℂ only)</b>Proved, but the meaning given to one of the rule's symbols over ℂ is still under review: either a condition such as a &gt; 0, which ℂ has no order for, or an inverse function or square root whose Mathlib definition may differ from the standard one on its branch cut.</div>
+<div id="def-r"><b>Refuted</b>Lean proves the rule false as transcribed: an instance that meets the conditions has a defined integrand but a result that is undefined or has the wrong derivative. Usually a side condition is missing or a branch cut interferes. <b>To help:</b> find the missing condition and prove a corrected variant.</div>
+<div id="def-u"><b>Unproved</b>Stated, with no proof or refutation yet. Most were stated mechanically from Rubi's rule data; their findings say how each Rubi construct was read, and a <em>heuristic</em> finding names a Rubi test that has no fixed mathematical meaning and is left out of the statement. A rule whose integrand needs non-integer powers is proved under the non-integer power extension, since its v1 statement says nothing. A proof over ℝ does not carry over to ℂ: the complex logarithm, powers, and inverse functions have branch cuts. <b>To help:</b> prove or refute it.</div>
+<div id="def-x"><b>Unsupported</b>The rule uses something OSR has no definition for yet, so it can't be stated: a function (an elliptic integral, <code>Erf</code>, a polylogarithm, …), the imaginary unit, or a Rubi construct (<code>IntPart</code>, <code>Coeff</code>, a wildcard standing for a function of x, …); the rule's row names it. Over ℂ it also covers rules with arccosh or abs, whose complex meaning hasn’t been chosen yet. <b>To help:</b> propose the missing definition on the tracking issue.</div>
+<div id="def-nm"><b>Not started, non-integer powers</b>The rule needs powers with non-integer or symbolic exponents to be stated at all and has no statement yet.</div>
+<div id="def-ns"><b>Not started</b>In Rubi but not yet stated in Lean, and not marked unsupported.</div>
+<p class="dim" style="grid-column:1/-1;margin:0">Excluded, not unproved: over ℝ a non-integer power needs a positive base, since a negative base has no real value there; over ℂ the principal power is used, and bases on the branch cut (the non-positive reals) are excluded except for integer exponents.</p>
 </div>
 </div></section>
 
 <section class="band" id="help"><div class="wrap">
 <h2>How to help</h2>
-<p>The unit of work is one Rubi section, such as 1.1.1.2 (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>. Sections follow the Rubi 4.17.3.0 release, and each rule appears in one section only. Each chapter has a tracking issue that lists its sections.</p>
+<p>Contributions are written by AI coding agents: you direct an agent, it writes the Lean, and the Lean kernel checks every proof. You don't need to write Lean yourself. The unit of work is one Rubi section, such as 1.1.1.2 (a+b x)<sup>m</sup> (c+d x)<sup>n</sup>, and each chapter has a tracking issue that lists its sections.</p>
 <ol class="steps">
-<li>Pick a section below or in a chapter's tracking issue, and comment on that issue with the section's number and title. A maintainer ticks the section and adds your handle.</li>
-<li>Open a draft pull request within 3 days. A claim lapses after 14 days without commits. Please take one section at a time until your first pull request is merged.</li>
-<li>State the section's rules, prove them or find counterexamples, and add corrected variants for refuted rules. The pull request must build without <code>sorry</code> or new axioms; CONTRIBUTING.md has the full bar and the conventions.</li>
-<li>A maintainer checks the build, the kernel replay, and the export audit locally and reports on the pull request.</li>
+<li><b>Claim a section.</b> Comment on its chapter's tracking issue with the section's number and title. Take one section at a time until your first pull request is merged.</li>
+<li><b>Point your agent at <code>AGENTS.md</code></b> with the section number, for example: “Following AGENTS.md, prove the rules of section 1.1.1.2 that are proved for integer exponents only for every exponent.” AGENTS.md tells it how to set up, what to prove, the checks to run, and the rules it must not break.</li>
+<li><b>Read what it hands back.</b> The agent reports each rule's status before and after, per domain. Check that no rule's statement or conditions changed: the kernel confirms a proof, not that it proves the right statement.</li>
+<li><b>Open a draft pull request</b> within 3 days of claiming, with the agent's report as the description. A claim lapses after 14 days without commits. A maintainer reruns the build, the kernel replay, and the export audit, and reports on the pull request.</li>
 </ol>
-<p class="dim">Contributions written with AI assistance are welcome if you have checked them yourself and the Lean kernel accepts them.</p>
 <div class="links" id="links"></div>
 </div></section>
 
@@ -178,7 +183,8 @@ function setTheme(light){if(light)root.dataset.theme='light';else delete root.da
 setTheme(root.dataset.theme==='light');
 $('theme').addEventListener('click',()=>setTheme(root.dataset.theme!=='light'));
 
-const chip=s=>`<span class="st"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`;
+const DEF={p:'def-p',pv:'def-pv',i:'def-i',iv:'def-pv',r:'def-r',u:'def-u',x:'def-x',nm:'def-nm',ns:'def-ns'};
+const chip=s=>`<a class="st term" href="#${DEF[s]}"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</a>`;
 function bar(name,d,c,t){
   const parts=ORDER.filter(s=>c[s]);
   return `<div class="bar" role="img" aria-label="${esc(name)} over ${d==='R'?'the reals':'the complex numbers'}: ${parts.map(s=>fmt(c[s])+' '+L[s]).join(', ')}">${parts.map(s=>`<span title="${esc(L[s])}: ${fmt(c[s])}" style="width:${100*c[s]/t}%;background:${COLOR[s]}"></span>`).join('')}</div>`;
@@ -220,17 +226,18 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer power extension ':''}${L[r.R]} ${L[r.C]} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
   const PR=pF(R),IR=pI(R);
-  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals for every real exponent; ${fmt(IR)} more are proved for integer exponents only.`;
+  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals.`;
   const ST=N-(R.ns||0)-(R.nm||0)-(R.x||0);
   $('why-refuted').textContent=fmt(R.r);
   $('scope').innerHTML=`<b>Every rule OSR can express is stated:</b> ${fmt(ST)} of Rubi's ${fmt(N)} rules (${pct(ST,N)}%), most of them generated from Rubi's rule data and still unproved. The other ${fmt(N-ST)} use a function or a Rubi construct that OSR has no semantics for yet (unsupported). The open work is proving and refuting the stated rules: extending proofs that cover integer exponents only to every exponent, proving the generated rules, proving rules over ℂ, and correcting refuted ones.`;
   $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: over ℝ, ${pct(PR,N)}% proved for every real exponent, ${pct(IR,N)}% for integer exponents only, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, and ${pct(N-ST,N)}% unsupported.`;
-  const cols=[['proved',PR,pF(C)],['integer exponents only',IR,pI(C)],['refuted',R.r,C.r],['unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['unsupported',R.x||0,C.x||0]]:[]),...((R.nm||0)||(C.nm||0)?[['not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['not started',R.ns,C.ns]]:[])];
-  const sub={R:['',''],C:[C.pv?`${fmt(C.pv)} mapping provisional`:'',C.iv?`${fmt(C.iv)} mapping provisional`:'']};
-  const cell=(n,l,s)=>n==null?'<div class="fig empty"></div>':`<div class="fig"><b>${fmt(n)}</b><span>${l}${s?`<small>${s}</small>`:''}</span></div>`;
+  const cols=[['p','fully proved',PR,pF(C)],['i','integer exponents only',IR,pI(C)],['r','refuted',R.r,C.r],['u','unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['x','unsupported',R.x||0,C.x||0]]:[]),...((R.nm||0)||(C.nm||0)?[['nm','not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['ns','not started',R.ns,C.ns]]:[])];
+  const prov=n=>n?`<a class="term" href="#def-pv">${fmt(n)} mapping provisional</a>`:'';
+  const sub={R:['',''],C:[prov(C.pv),prov(C.iv)]};
+  const cell=(k,n,l,s)=>`<div class="fig"><b>${fmt(n)}</b><span><a class="term" href="#${DEF[k]}">${l}</a>${s?`<small>${s}</small>`:''}</span></div>`;
   $('figs').style.setProperty('--cols',cols.length);
-  $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([l,...v],j)=>cell(v[i-1],l,sub[k][j]||'')).join('')).join('');
-  $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
+  $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([s,l,...v],j)=>cell(s,v[i-1],l,sub[k][j]||'')).join('')).join('');
+  $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<a class="term" href="#${DEF[s]}"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</a>`).join('');
   $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('');
   const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
   $('snap').innerHTML=`Statuses from the export of the main line at ${commit} (Lean ${esc(m.lean_toolchain.split(':').pop())}, Mathlib <code>${esc(m.mathlib_revision.slice(0,7))}</code>), ${fmt(m.records)} rule records. Proofs on the working branches appear after the next export.`;
