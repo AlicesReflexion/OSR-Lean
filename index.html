@@ -27,7 +27,11 @@ h3{font-size:18px;margin:0 0 6px}
 p{max-width:72ch;margin:0 0 12px}
 .dim{color:var(--dim)}
 .small{font-size:14px}
-.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0 8px;padding:16px 0;border-block:1px solid var(--rule)}
+.figs{margin:22px 0 8px;padding:16px 0;border-block:1px solid var(--rule);display:grid;grid-template-columns:2em repeat(var(--cols,7),auto);gap:14px 28px;align-items:start}
+.figs .dom{font-style:normal;font-size:clamp(20px,2.4vw,26px);color:var(--dim);line-height:1.6}
+.fig span{display:block;max-width:12em}
+.fig small{display:block;font-size:12px}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs .dom{grid-column:1/-1;line-height:1}.figs .empty{display:none}.fig span{max-width:none}}
 .fig b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
 .fig span{font-size:14px;color:var(--dim)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:18px 0}
@@ -221,7 +225,12 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   $('why-refuted').textContent=fmt(R.r);
   $('scope').innerHTML=`<b>So far only part of Rubi is in Lean:</b> ${fmt(ST)} of its ${fmt(N)} rules (${pct(ST,N)}%) are stated, and the other ${fmt(N-ST)} are not yet. Statements for those are being generated from Rubi's rule data, so please don't write them by hand. The work open now is on the stated rules: proving them over ℂ, correcting refuted ones, and proving rules for non-integer powers.`;
   $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: ${pct(PR,N)}% proved over ℝ, ${pct(R.r,N)}% refuted as transcribed, and ${pct(N-ST,N)}% not yet stated.`;
-  $('figs').innerHTML=[[PR,'proved over ℝ'+((R.e||0)?`, ${fmt(R.e)} of them for non-integer powers only`:'')],[pC(C),'proved over ℂ'+((C.e||0)+(C.ev||0)?`, ${fmt((C.e||0)+(C.ev||0))} of them for non-integer powers only`:'')],...(EXT?[[R.ext||0,'also for non-integer powers (ℝ)']]:[]),[R.r,'refuted over ℝ'],[(C.u||0)+(C.x||0),'open over ℂ'],[R.nm,'not started, non-integer powers'],[R.ns,'not started']].map(([n,l])=>`<div class="fig"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
+  const ex=EXT?1:0;
+  const cols=[['proved',PR,pC(C)],...(EXT?[['also for non-integer powers',R.ext||0,C.ext||0]]:[]),['refuted',R.r,C.r],['unproved',null,C.u||0],...((C.x||0)?[['unsupported',null,C.x]]:[]),['not started, non-integer powers',R.nm,C.nm],['not started',R.ns,C.ns]];
+  const sub={R:(R.e||0)?`${fmt(R.e)} for non-integer powers only`:'',C:[(C.pv||0)+(C.ev||0)?`${fmt((C.pv||0)+(C.ev||0))} mapping provisional`:'',(C.e||0)+(C.ev||0)?`${fmt((C.e||0)+(C.ev||0))} for non-integer powers only`:''].filter(Boolean).join(', ')};
+  const cell=(n,l,s)=>n==null?'<div class="fig empty"></div>':`<div class="fig"><b>${fmt(n)}</b><span>${l}${s?`<small>${s}</small>`:''}</span></div>`;
+  $('figs').style.setProperty('--cols',cols.length);
+  $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([l,...v],j)=>cell(v[i-1],l,j===0?sub[k]:'')).join('')).join('');
   $('legend').innerHTML=ORDER.filter(s=>R[s]||C[s]).map(s=>`<span><i style="background:${COLOR[s]}"></i>${esc(L[s])}</span>`).join('');
   $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`+(c.rubi.R.ext?` · ${fmt(c.rubi.R.ext)} also for non-integer powers`:''),c.rubi)).join('');
   const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
