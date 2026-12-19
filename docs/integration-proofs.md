@@ -221,8 +221,11 @@ result directly. Over ℝ and ℂ: 4.1.1.1 #2, #6 and #11, 4.1.2.1 #1, 4.1.4.1 #
 rules 5.3.4 #15 and #16 and 5.3.6 #13 and #55 (Mathlib has no derivative of
 `Complex.arctan` at this revision), and 4.5.1.1 #4 and the inverse hyperbolic
 tangent rules 7.3.1 #35 and #36 and 7.3.4 #15 and #16, whose cosecant or
-inverse hyperbolic tangent has no complex interpretation in the fragment (the
-complex statement is vacuous and is not recorded as proved). The 7.3.4 rules
+inverse hyperbolic tangent had no complex interpretation when they were proved
+(the complex statement was then vacuous and was not recorded as proved). Both
+symbols are now interpreted over ℂ ([symbolic derivative and generated
+proofs](integration-symbolic.md)); the complex domain of these rules is open
+unless a later proof or counterexample is recorded. The 7.3.4 rules
 have the same statement as their 7.3.1 twins and reuse their proofs. These
 variants leave `OSR.IntegrationNum1`'s unproved set through
 `Integration.promotedVariants` and are catalogued with the verified rules,
@@ -234,8 +237,10 @@ parts against powers of `d + e x` or `d + e x²`: 7.3.1 #17, #18, #29, #47,
 #69, #73, #79, #123 and #124, each with its 7.3.3 or 7.3.4 twin of the same
 statement (7.3.3 #9 and #10, 7.3.4 #9, #27, #49, #53, #59, #103 and #104).
 `OSR.IntegrationRec215.hasDerivAt_artanh_mul` and `hasDerivAt_artanh_inv` give
-both arguments the derivative `c / (1 - c² x²)`. The complex statements are
-vacuous (no complex interpretation of `transc1#arctanh`) and stay unproved.
+both arguments the derivative `c / (1 - c² x²)`. When these proofs were
+written, `transc1#arctanh` had no complex interpretation; it now has a
+provisional one (the principal value off its branch cuts), and the complex
+statements stay open unless a later proof or counterexample is recorded.
 `OSR/IntegrationRec216.lean` proves the `artanh(1/(c x))` companions 7.3.1
 #70, #74 and #80 (with 7.3.4 #50, #54 and #60) on `|c x| > 1`.
 `OSR/IntegrationRec217.lean` proves 7.3.1 #65–#68 (with 7.3.4 #45–#48), whose
@@ -375,7 +380,7 @@ mechanically from the rule expressions. `OSR/IntegrationRec275.lean` and
 `K [tan] (a + b tan)^E`, and with `tan' = (1 + tan²) f` the integrand is a rational identity in
 `tan`. `OSR/IntegrationRec277.lean`, `OSR/IntegrationRec278.lean` and `OSR/IntegrationRec279.lean`
 prove 4.5.1.2 #50, 4.5.3.1 #2, #8, #14, #15, 4.5.4.1 #6, #14, #15 and 4.5.4.2 #5, #6, #9–#12,
-#19–#22 over ℝ (`csc` has no complex interpretation): the explicit term `K cot (a + b csc)^E` is
+#19–#22 over ℝ (`csc` had no complex interpretation when they were proved): the explicit term `K cot (a + b csc)^E` is
 differentiated term by term from the rule expression, and the integrand follows from
 `sin² + cos² = 1` and the stated relations, with `m = 0` treated separately because
 `(a + b csc)^(m - 1)` may be undefined there. `OSR/IntegrationRec280.lean` to
@@ -417,7 +422,7 @@ and the result is `(1 · d⁻¹) · I1(c + d x)`, `antiderivSubst_affine` derive
 `defined_subst`), the inverse map `x = (u − c)/d` carries the definedness of the integrand near
 `t` to that of the residual integrand near `c + d t`, and the chain rule gives the derivative.
 Its instances are 3.3 #1, 3.4 #28 and 5.3.5 #1, #2 over ℝ and ℂ, and 5.1.6 #1, #2 over ℝ
-(`arcsin` and `arccos` have no complex interpretation in the fragment).
+(`arcsin` and `arccos` had no complex interpretation in the fragment at the time).
 `OSR/IntegrationRec301.lean` relaxes the syntactic condition: `antiderivSubst_affine_of` only
 asks that the integrand and the substituted residual integrand be `K[y := A]` and `K[y := B]` for a
 common skeleton `K`, where each pair of subterms `A`, `B` has the same value and `B` is defined
@@ -676,7 +681,7 @@ combination of residual integrals with constant coefficients and whose
 integrand is the same combination of their integrands, an identity of the
 polynomial ring once each function application is an atom (5.3.4 #41, #132,
 #138, #140 over ℝ and ℂ; 7.3.4 #41, #132, #138, #140 and 7.3.1 #61, #152,
-#158, #160 over ℝ only, arctanh having no complex interpretation).
+#158, #160 over ℝ only, arctanh having no complex interpretation at the time).
 `OSR/IntegrationRec129.lean` proves 5.3.4 #107 and 6.7.7 #33 over ℝ, using
 the real definitions of the reciprocal functions.
 

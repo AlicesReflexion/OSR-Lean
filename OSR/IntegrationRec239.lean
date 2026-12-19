@@ -17,8 +17,8 @@ so that only the integer powers constrain the domain:
 * 7.1.3 #7 and 7.1.4 #1 substitute `u = arsinh(c x)` when `e = c^2 d`, using
   `sech(arsinh y) = 1 / sqrt(1 + y^2)` and `tanh(arsinh y) = y / sqrt(1 + y^2)`.
 
-The complex statements are vacuous (no complex interpretation of `transc1#arcsinh`) and stay
-unproved. -/
+`transc1#arcsinh` is interpreted over ℂ as its principal value off its branch cuts (provisional
+mapping); these rules are not proved over ℂ here, and their complex statements stay unproved. -/
 
 namespace OSR.IntegrationRec239
 
