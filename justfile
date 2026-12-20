@@ -938,15 +938,52 @@ check:
 	lake env leanchecker OSR.Handoff.Lp66Cx2
 	lake env leanchecker OSR.Handoff.Lp66Cx3
 	lake env leanchecker OSR.Rubi.Section1_1_3_4
+	lake env leanchecker OSR.Rubi.Section1_1_3_4_Full
 	lake env leanchecker OSR.Rubi.Section1_1_1_1
 	lake env leanchecker OSR.Rubi.Section7
+	lake env leanchecker OSR.Rubi.Section1_2_1_2
+	lake env leanchecker OSR.Rubi.Section1_1_1_3
+	lake env leanchecker OSR.Rubi.Section1_1_3_5
+	lake env leanchecker OSR.Rubi.Section1_1_3_3
+	lake env leanchecker OSR.Rubi.Section1_1_3_6
+	lake env leanchecker OSR.Rubi.Section1_1_2_8
+	lake env leanchecker OSR.Rubi.Section1_1_2_4
+	lake env leanchecker OSR.Rubi.Section1_1_3_2
+	lake env leanchecker OSR.Rubi.Section1_4_1
+	lake env leanchecker OSR.Rubi.Section1_2_2_1
+	lake env leanchecker OSR.Rubi.Section1_1_1_2
+	lake env leanchecker OSR.Rubi.Section1_1_2_Even
+	lake env leanchecker OSR.Rubi.Section1_1_2_Linear
+	lake env leanchecker OSR.Rubi.Section1_1_1_4
+	lake env leanchecker OSR.Rubi.Section1_2_3_2
+	lake env leanchecker OSR.Rubi.Section2_3
+	lake env leanchecker OSR.Rubi.Section1_1_3_1
+	lake env leanchecker OSR.Rubi.Section4_1_1
+	lake env leanchecker OSR.Rubi.Section4_1_2
+	lake env leanchecker OSR.Rubi.Section4_1_3
+	lake env leanchecker OSR.Rubi.Section4_3
+	lake env leanchecker OSR.Rubi.Section4_5_1
+	lake env leanchecker OSR.Rubi.Section4_5_3
+	lake env leanchecker OSR.Rubi.Section4_1_5
+	lake env leanchecker OSR.Rubi.Section4_7
+	lake env leanchecker OSR.Rubi.Section6
+	lake env leanchecker OSR.Rubi.Section3
+	lake env leanchecker OSR.Rubi.Section5
 	lake env leanchecker OSR.Rubi.Section1_2_1_3
+	lake env leanchecker OSR.Rubi.Section1_2_1_3List
+	lake env leanchecker OSR.Rubi.Section1_2_2_4
+	lake env leanchecker OSR.Rubi.Section1_2_3_3
+	lake env leanchecker OSR.Rubi.Section1_2_3_4
+	lake env leanchecker OSR.Rubi.Section1_2_1_5
 	lake env leanchecker OSR.FractionalPower.Semantics
 	lake env leanchecker OSR.FractionalPower.Toolkit
+	lake env leanchecker OSR.FractionalPower.QuadraticToolkit
 	lake env leanchecker OSR.FractionalPower.Direct
 	lake env leanchecker OSR.FractionalPower.Linear
 	lake env leanchecker OSR.FractionalPower.Binomial
 	lake env leanchecker OSR.FractionalPower.Quadratic
+	lake env leanchecker OSR.FractionalPower.TrinomialToolkit
+	lake env leanchecker OSR.FractionalPower.Counterexamples
 	lake env leanchecker OSR.FractionalPower.Functions
 	lake env leanchecker OSR.FractionalPower.InverseFunctions
 	lake env leanchecker OSR.FractionalPower.Catalog

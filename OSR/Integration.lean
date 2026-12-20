@@ -7,7 +7,9 @@ public import OSR.IntegrationLp37
 public import OSR.IntegrationRelease4173
 public import OSR.IntegrationDescendants
 public import OSR.IntegrationCorrected
+public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section1_1_3_4
+public import OSR.Rubi.Section1_2_1_2
 public import OSR.Rubi.Stated
 public import OSR.Calculus
 public import OSR.IntegrationCandidate
@@ -27406,13 +27408,19 @@ theorem catalogMain_wellFormed : ∀ e ∈ catalogMain,
 (`OSR.IntegrationRelease4173`). -/
 def catalog : List CEntry :=
   catalogMain ++ IntegrationRelease4173.entries ++ IntegrationDescendants.entries ++
-    IntegrationCorrected.entries ++ Rubi.Section1_1_3_4.entries ++ Rubi.Stated.entries
+    IntegrationCorrected.entries ++ Rubi.Section1_1_3_4.entries ++ Rubi.Section1_1_1_1.entries ++
+    Rubi.Section1_2_1_2.entries ++
+    Rubi.Stated.entries
 
 theorem catalog_wellFormed : ∀ e ∈ catalog,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Stated.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1_2_1_2.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1_1_1_1.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Section1_1_3_4.entries_wellFormed e h
   rcases List.mem_append.mp he with h | h
