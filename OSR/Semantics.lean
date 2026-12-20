@@ -2,6 +2,7 @@ module
 
 public import OSR.Rule
 public import OSR.LogicOps
+public import OSR.ComplexArctan
 
 @[expose] public section
 
@@ -278,16 +279,17 @@ def entries : List SymbolEntry := [
         justification := "Inverse of tan restricted to (-π/2, π/2), as in CMP 2.",
         obligations := [
           { cmp := "x in (-(pi/2),(pi/2)) implies arctan(tan x) = x", theoremName := ``Real.arctan_tan },
-          { cmp := "(real/complex agreement)", theoremName := ``Complex.ofReal_arctan,
+          { cmp := "(real/complex agreement)", theoremName := ``OSR.ofReal_arctan_fnArctan,
             note := "not a CMP; relates the real and complex interpretations" }] },
-      { domain := .complex, leanConst := ``Complex.arctan, assurance := .provisional,
-        definedness := "z ≠ i and z ≠ -i (Lean assigns values at ±i)",
-        justification := "Principal inverse tangent; agrees with the CMP 1 logarithmic formula off the branch cuts.",
-        obligations := [],
+      { domain := .complex, leanConst := ``OSR.FnC.arctan, assurance := .reviewed,
+        definedness := "z ≠ i and z ≠ -i",
+        justification := "Mathematica's principal ArcTan, (i/2) (log (1 - i z) - log (1 + i z)) (functions.wolfram.com 01.14.02.0001), the semantics of the Rubi rules; Mathematica's ArcCot is ArcTan of 1/z (01.16.02.0001), as Rubi's Acot is transcribed. It agrees with Mathlib's Complex.arctan except on the lower cut z = i y, y < -1, where Mathlib's value is larger by π.",
+        obligations := [
+          { cmp := "(principal branch)", theoremName := ``OSR.tan_fnArctan,
+            note := "not a CMP; tan (arctan z) = z for z ≠ ±i" }],
         unresolved := [
-          "Mathlib defines arctan z = -i/2 · log((1 + z i)/(1 - z i)); CMP 1 is (i/2) ln((1 - i z)/(1 + i z)). Equality off the branch cuts is not proved here.",
-          "Values on the branch cuts (z = i y, |y| > 1) depend on the logarithm's cut convention; agreement with OpenMath there is unverified.",
-          "Complex.arctan_tan requires -(π/2) < re z ≤ π/2 and z ≠ π/2, not the open real interval of CMP 2."] }] },
+          "CMP 1, (i/2) ln((1 - i z)/(1 + i z)), differs from Mathematica's ArcTan on the upper cut z = i y, y > 1, by π; OSR follows Mathematica there.",
+          "CMP 2 (arctan (tan x) = x on (-π/2, π/2)) is not proved for the complex interpretation."] }] },
   { symbol := ⟨"transc1", "exp"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.exp, assurance := .formallyRelated,
@@ -578,9 +580,9 @@ def entries : List SymbolEntry := [
         justification := "Mathlib's real arcsine, the inverse of sin on [-π/2, π/2].",
         obligations := [
           { cmp := "x in [-(pi/2),(pi/2)] implies arcsin(sin x) = x", theoremName := ``Real.arcsin_sin }] },
-      { domain := .complex, leanConst := ``OSR.FnC.arcsin, assurance := .provisional,
+      { domain := .complex, leanConst := ``OSR.FnC.arcsin, assurance := .reviewed,
         definedness := "1 - z² off the negative reals (z off the cuts (-∞, -1] and [1, ∞))",
-        justification := "The principal arcsine -i log (i z + sqrt (1 - z²)), which agrees with the real one on (-1, 1); the fragment leaves it undefined on its branch cuts.",
+        justification := "The principal arcsine -i log (i z + sqrt (1 - z²)), which agrees with the real one on (-1, 1); the fragment leaves it undefined on its branch cuts. This is Mathematica's ArcSin (functions.wolfram.com 01.12.02.0001) on the whole plane, and CMP 1; Mathematica's ArcCsc is ArcSin of 1/z (01.17.02.0001).",
         obligations := [{ cmp := "(principal branch)", theoremName := ``complex_arcsin_def, note := "not a CMP; the defining formula" }] }] },
   { symbol := ⟨"transc1", "arccos"⟩, arity := 1,
     interpretations := [
@@ -589,9 +591,9 @@ def entries : List SymbolEntry := [
         justification := "Mathlib's real arccosine, the inverse of cos on [0, π].",
         obligations := [
           { cmp := "x in [0,pi] implies arccos(cos x) = x", theoremName := ``Real.arccos_cos }] },
-      { domain := .complex, leanConst := ``OSR.FnC.arccos, assurance := .provisional,
+      { domain := .complex, leanConst := ``OSR.FnC.arccos, assurance := .reviewed,
         definedness := "1 - z² off the negative reals (the cuts of arcsin)",
-        justification := "The principal arccosine π/2 - arcsin z, with the cuts of the principal arcsine.",
+        justification := "The principal arccosine π/2 - arcsin z, with the cuts of the principal arcsine. This is Mathematica's ArcCos, π/2 + i log (i z + sqrt (1 - z²)) (functions.wolfram.com 01.13.02.0001), on the whole plane; Mathematica's ArcSec is ArcCos of 1/z (01.18.02.0001).",
         obligations := [{ cmp := "(principal branch)", theoremName := ``complex_arccos_def, note := "not a CMP; arccos z = π/2 - arcsin z" }] }] },
   { symbol := ⟨"transc1", "arcsinh"⟩, arity := 1,
     interpretations := [
@@ -600,9 +602,9 @@ def entries : List SymbolEntry := [
         justification := "Mathlib's real inverse hyperbolic sine.",
         obligations := [
           { cmp := "arcsinh z = ln(z + sqrt(1+z^2))", theoremName := ``real_arcsinh_cmp }] },
-      { domain := .complex, leanConst := ``OSR.FnC.arcsinh, assurance := .provisional,
+      { domain := .complex, leanConst := ``OSR.FnC.arcsinh, assurance := .reviewed,
         definedness := "z² + 1 off the negative reals (z off the cuts of the imaginary axis beyond ±i)",
-        justification := "The principal inverse hyperbolic sine log (z + sqrt (z² + 1)) of the CMP, with the principal logarithm and square root; the fragment leaves it undefined on its branch cuts.",
+        justification := "The principal inverse hyperbolic sine log (z + sqrt (z² + 1)) of the CMP, with the principal logarithm and square root; the fragment leaves it undefined on its branch cuts. This is Mathematica's ArcSinh (functions.wolfram.com 01.25.02.0001); Mathematica's ArcCsch is ArcSinh of 1/z (01.29.02.0001).",
         obligations := [{ cmp := "arcsinh z = ln(z + sqrt(1+z^2))", theoremName := ``complex_arcsinh_cmp }] }] },
   { symbol := ⟨"transc1", "arccosh"⟩, arity := 1,
     interpretations := [
@@ -614,9 +616,9 @@ def entries : List SymbolEntry := [
       { domain := .real, leanConst := ``Real.artanh, assurance := .reviewed,
         definedness := "-1 < x < 1",
         justification := "Mathlib's real inverse hyperbolic tangent on (-1, 1)." },
-      { domain := .complex, leanConst := ``OSR.FnC.arctanh, assurance := .provisional,
+      { domain := .complex, leanConst := ``OSR.FnC.arctanh, assurance := .reviewed,
         definedness := "1 + z and 1 - z off the negative reals (z off the cuts (-∞, -1] and [1, ∞))",
-        justification := "The principal inverse hyperbolic tangent (log (1 + z) - log (1 - z)) / 2, which agrees with the real one on (-1, 1). The fragment leaves it undefined on its branch cuts, where the principal value exists, as for the square root.",
+        justification := "The principal inverse hyperbolic tangent (log (1 + z) - log (1 - z)) / 2, which agrees with the real one on (-1, 1). The fragment leaves it undefined on its branch cuts, where the principal value exists, as for the square root. This is Mathematica's ArcTanh (functions.wolfram.com 01.27.02.0001); Mathematica's ArcCoth is ArcTanh of 1/z (01.28.02.0001).",
         obligations := [
           { cmp := "(principal branch)", theoremName := ``complex_arctanh_def,
             note := "not a CMP; the defining formula" }] }] },
@@ -628,9 +630,9 @@ def entries : List SymbolEntry := [
         justification := "root(x, 2) is the nonnegative square root.",
         obligations := [
           { cmp := "for all a,n | power(root(a,n),n) = a (if the root exists!)", theoremName := ``real_root_cmp, note := "for n = 2 and a ≥ 0" }] },
-      { domain := .complex, leanConst := ``OSR.FnC.sqrt, assurance := .provisional,
+      { domain := .complex, leanConst := ``OSR.FnC.sqrt, assurance := .reviewed,
         definedness := "second argument 2 and first argument off the negative reals (z ∉ (-∞, 0))",
-        justification := "root(z, 2) is the principal square root exp(log z / 2), which agrees with the real square root for z ≥ 0. The fragment leaves it undefined on its branch cut, the negative reals (the CD defines root(-1, 2) = i there), so statements say nothing at points where a radicand is a negative real; transc1#ln, by contrast, is defined on its cut.",
+        justification := "root(z, 2) is the principal square root exp(log z / 2), which agrees with the real square root for z ≥ 0. The fragment leaves it undefined on its branch cut, the negative reals (the CD defines root(-1, 2) = i there), so statements say nothing at points where a radicand is a negative real; transc1#ln, by contrast, is defined on its cut. It is Mathematica's Sqrt, z^(1/2) with the principal logarithm (functions.wolfram.com 01.01.02.0001).",
         obligations := [
           { cmp := "for all a,n | power(root(a,n),n) = a (if the root exists!)", theoremName := ``complex_root_cmp, note := "for n = 2" },
           { cmp := "(principal branch)", theoremName := ``complex_root_arg,
@@ -691,9 +693,9 @@ def entries : List SymbolEntry := [
         definedness := "both operands defined",
         justification := "The order of the reals; OSR conditions additionally require both operands to be defined.",
         obligations := [{ cmp := "a>b and b>c implies a>c", theoremName := ``real_gt_cmp }] },
-      { domain := .complex, leanConst := ``complexGt, assurance := .provisional,
+      { domain := .complex, leanConst := ``complexGt, assurance := .reviewed,
         definedness := "both operands defined",
-        justification := "ℂ is not ordered; the fragment reads a > b over ℂ as: both operands are real numbers and a > b (Interp.complex.lt). A condition such as a > 0 therefore restricts a parameter to the positive reals.",
+        justification := "ℂ is not ordered; the fragment reads a > b over ℂ as: both operands are real numbers and a > b (Interp.complex.lt). A condition such as a > 0 therefore restricts a parameter to the positive reals. This is Rubi's GtQ, which holds only when both operands are numerically real and ordered (IntegrationUtilityFunctions.m).",
         obligations := [{ cmp := "a>b and b>c implies a>c", theoremName := ``complex_gt_cmp },
           { cmp := "(interpretation)", theoremName := ``complex_gt_interp, note := "not a CMP; the order used by Cond.Holds" }] }] },
   { symbol := ⟨"relation1", "geq"⟩, arity := 2,
@@ -703,9 +705,9 @@ def entries : List SymbolEntry := [
         definedness := "both operands defined",
         justification := "The order of the reals; OSR conditions additionally require both operands to be defined.",
         obligations := [{ cmp := "a>=b and b>=c implies a>=c", theoremName := ``real_geq_cmp }] },
-      { domain := .complex, leanConst := ``complexGeq, assurance := .provisional,
+      { domain := .complex, leanConst := ``complexGeq, assurance := .reviewed,
         definedness := "both operands defined",
-        justification := "ℂ is not ordered; the fragment reads a ≥ b over ℂ as: a > b between real values, or a = b.",
+        justification := "ℂ is not ordered; the fragment reads a ≥ b over ℂ as: a > b between real values, or a = b. Rubi's GeQ holds only between real values; the fragment also accepts equal non-real values, so a proof covers every case Rubi applies the rule in.",
         obligations := [{ cmp := "a>=b and b>=c implies a>=c", theoremName := ``complex_geq_cmp }] }] }
 ]
 

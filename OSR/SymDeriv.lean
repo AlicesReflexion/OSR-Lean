@@ -554,7 +554,7 @@ noncomputable def Calc.complex : Calc Interp.complex where
   tan z hz := by simpa [Interp.complex] using Complex.hasStrictDerivAt_tan hz
   tanOpen z hz := Complex.continuous_cos.continuousAt.eventually_ne hz
   arctan z hz := by
-    simpa [Interp.complex] using OSR.hasStrictDerivAt_complexArctan hz
+    simpa [Interp.complex] using OSR.hasStrictDerivAt_fnArctan_of_off_cuts hz
   arctanOpen z hz := by
     have hS : IsOpen ({w : ℂ | w.re ≠ 0} ∪ ({w : ℂ | -1 < w.im} ∩ {w : ℂ | w.im < 1})) :=
       (isOpen_ne_fun Complex.continuous_re continuous_const).union

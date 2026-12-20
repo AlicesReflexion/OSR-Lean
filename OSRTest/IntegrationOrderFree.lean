@@ -67,7 +67,8 @@ open OSR.IntegrationRec204
 #guard rubi1134r28OrderFree.conditions.length == 1
 #guard !(rubi1134r28OrderFree.symbols.contains ⟨"relation1", "gt"⟩)
 #guard (OSR.Registry.mappingAssurance rubi1134r28OrderFree.symbols .complex).certifiable
-#guard !(OSR.Registry.mappingAssurance OSR.IntegrationNum1.rubi1134r28Nondeg.symbols .complex).certifiable
+-- The complex order (relation1 gt) is reviewed, so the parent is certifiable over ℂ as well.
+#guard (OSR.Registry.mappingAssurance OSR.IntegrationNum1.rubi1134r28Nondeg.symbols .complex).certifiable
 
 open OSR.IntegrationRec206
 

@@ -76,6 +76,11 @@ noncomputable def coth (z : ℂ) : ℂ := Complex.cosh z / Complex.sinh z
 /-- `transc1#arctanh` over ℂ: the principal value `(log (1 + z) - log (1 - z)) / 2`; the fragment
 uses it off its branch cuts, the real half-lines `(-∞, -1]` and `[1, ∞)`. -/
 noncomputable def arctanh (z : ℂ) : ℂ := (Complex.log (1 + z) - Complex.log (1 - z)) / 2
+/-- `transc1#arctan` over ℂ: Mathematica's `ArcTan`, `(i/2) (log (1 - i z) - log (1 + i z))`
+(functions.wolfram.com 01.14.02.0001).  It is Mathlib's `Complex.arctan` except on the lower
+branch cut `z = i y`, `y < -1`, where Mathlib's value is larger by `π`. -/
+noncomputable def arctan (z : ℂ) : ℂ :=
+  Complex.I / 2 * (Complex.log (1 - Complex.I * z) - Complex.log (1 + Complex.I * z))
 /-- `transc1#arcsin` over ℂ: the principal value `-i log (i z + sqrt (1 - z²))`, used off its branch
 cuts `(-∞, -1]` and `[1, ∞)` (where `1 - z²` is off the negative reals). -/
 noncomputable def arcsin (z : ℂ) : ℂ := -Complex.I * Complex.log (Complex.I * z + sqrt (1 - z ^ 2))
@@ -162,7 +167,7 @@ noncomputable def Interp.complex : Interp ℂ where
   sin := Complex.sin
   cos := Complex.cos
   tan := Complex.tan
-  arctan := Complex.arctan
+  arctan := FnC.arctan
   exp := Complex.exp
   ln := Complex.log
   pi := (Real.pi : ℂ)

@@ -1073,7 +1073,7 @@ def Helpers.lnComplexFinding : String :=
   "complex: not proved; ln is defined for z ≠ 0 but the principal logarithm is not differentiable on the negative real axis (its branch cut), so the statement fails there."
 
 def Helpers.arctanComplexFinding : String :=
-  "complex: not proved; the mapping of transc1#arctan to Complex.arctan is provisional."
+  "complex: not proved; arctan is defined on its branch cuts (the imaginary axis beyond ±i) but not differentiable there, so the statement fails there."
 
 /-- The Calculus catalogue (limits, then derivatives, in v0.1 load order). -/
 def catalog : List CEntry := [

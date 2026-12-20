@@ -55,9 +55,9 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
   (e.interpretation? .real).isSome || (e.interpretation? .boolean).isSome
 -- Symbols without a complex interpretation are not certified over ℂ; the reciprocal
 -- functions sec, csc, sech and csch are interpreted over ℂ as in the CMP, and
--- arith1#root (index 2) as the principal square root off its branch cut (provisional);
+-- arith1#root (index 2) as the principal square root off its branch cut (reviewed);
 -- arith1#abs stays real-only.
-#guard Registry.mappingAssurance [⟨"arith1", "root"⟩] .complex == .provisional
+#guard Registry.mappingAssurance [⟨"arith1", "root"⟩] .complex == .reviewed
 #guard Registry.mappingAssurance [⟨"arith1", "abs"⟩] .complex == .unsupported
 #guard [⟨"transc1", "sec"⟩, ⟨"transc1", "csc"⟩, ⟨"transc1", "sech"⟩, ⟨"transc1", "csch"⟩].all fun s =>
   Registry.mappingAssurance [s] .complex == .formallyRelated
@@ -69,16 +69,22 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
 #guard [Domain.boolean, .real, .complex].all fun d =>
   Registry.mappingAssurance [⟨"logic1", "or"⟩] d == .formallyRelated
 -- transc1#coth is interpreted over ℂ as in the CMP; transc1#arctanh as the principal
--- inverse hyperbolic tangent off its branch cuts (provisional).
+-- inverse hyperbolic tangent off its branch cuts (reviewed against Mathematica).
 #guard Registry.mappingAssurance [⟨"transc1", "coth"⟩] .complex == .formallyRelated
-#guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .provisional
--- arcsin, arccos and arcsinh: principal values off their branch cuts (provisional).
-#guard [⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩].all fun s =>
-  Registry.mappingAssurance [s] .complex == .provisional
--- relation1#gt and relation1#geq hold over ℂ between real values only (provisional).
-#guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .provisional
+#guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .reviewed
+-- arctan, arcsin, arccos and arcsinh: Mathematica's principal values (reviewed).
+#guard [⟨"transc1", "arctan"⟩, ⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩].all fun s =>
+  Registry.mappingAssurance [s] .complex == .reviewed
+-- relation1#gt and relation1#geq hold over ℂ between real values (as Rubi's GtQ and GeQ).
+-- Rubi's negated order tests (Not[LtQ[m, -1]], …) also hold for non-real values, and the
+-- transcription states them as the real order (m ≥ -1). For every proved complex record
+-- with such a condition the tested variable is an exponent (m, n or p), and a power is
+-- defined only at an integer exponent, so wherever the integrand is defined the variable is
+-- an integer and Not[LtQ[m, -1]] is exactly m ≥ -1: those statements cover the integer-exponent
+-- cases Rubi applies the rule to, no fewer.
+#guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .reviewed
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .real == .formallyRelated
-#guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .provisional
+#guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .reviewed
 -- A domain without proof or counterexample is unproved when the entry says so or when
 -- the registry interprets every symbol there, unsupported otherwise.
 #guard Export.openStatus true .unsupported == .unproved
