@@ -1240,6 +1240,13 @@ private def rules : List CRule :=
   "integration.rubi_4_1_1_2_r22_primitive",
   "integration.rubi_1_1_3_4_r27_integer_order_free", "integration.rubi_1_1_3_4_r28_integer_order_free", "integration.rubi_1_1_3_4_r29_integer_order_free",
   "integration.release4173_1_1_1_1_r14_nonzero_constant",
+  "integration.release4173_1_2_1_2_r11",
+  "integration.release4173_1_2_1_2_r44",
+  "integration.release4173_1_2_1_2_r47",
+  "integration.rubi_1_2_1_2_r6",
+  "integration.rubi_1_2_1_2_r56",
+  "integration.rubi_1_2_1_2_r70",
+  "integration.rubi_1_2_1_2_r71",
   "integration.rubi_1_2_1_3_r91", "integration.rubi_1_2_1_3_r96", "integration.rubi_1_2_1_3_r102",
   "integration.rubi_1_2_1_3_r121", "integration.rubi_1_2_1_3_r174", "integration.rubi_1_2_1_3_r177"]
 
