@@ -18,6 +18,10 @@ writes itself, so running it again on a newer export gives the same files.
 `--check` regenerates in memory and fails if a file differs; `--report`
 prints the counts per category.
 
+A section claimed for hand work (`data/claims.tsv`) belongs to its claimant:
+its module is neither rewritten nor checked, so its proofs and hand edits stay
+as committed, and the collecting module keeps listing it as it is.
+
 The translation follows the conventions of the existing transcriptions
 (docs/integration.md, Encoding; the `v1_faithfulness.py` projection of
 OpenSymbolicRules/Integration) and the additions documented in
@@ -880,10 +884,15 @@ def claimed_sections() -> set:
     return set(si.load_claims(ROOT / "data" / "claims.tsv"))
 
 
+def is_claimed(r, claimed: set) -> bool:
+    """Whether the rule's section is claimed for hand work (`data/claims.tsv`)."""
+    return (si.split_section(r.home[1])[0], r.home_old) in claimed
+
+
 def proves_self_residual(r, d, claimed: set) -> bool:
     """A self-residual rule is proved here unless its section is claimed: the
     claimant's work on the section is not changed by a new run."""
-    return self_residual(d) and (si.split_section(r.home[1])[0], r.home_old) not in claimed
+    return self_residual(d) and not is_claimed(r, claimed)
 
 
 def residual_theorems(r, d) -> tuple[list[str], str, list[str]]:
@@ -1159,10 +1168,18 @@ def render_all(stated, unsupported) -> dict:
                                               for t in re.findall(r"\d+|\D+", m)])
     files = {STATED_DIR / "Common.lean": COMMON.format(gen=GENERATOR, rel=RELEASE)}
     claimed = claimed_sections()
+    owned = set()
     for m in modules:
         path = STATED_DIR / f"{m}.lean"
-        files[path] = render_module(m, titles[m], by_module[m], kept_statuses(path), claimed)
-    ext_modules = [m for m in modules if any(proves_self_residual(r, d, claimed) for r, d in by_module[m])]
+        if path.exists() and any(is_claimed(r, claimed) for r, _ in by_module[m]):
+            # A claimed section's module belongs to the claimant: kept as committed.
+            owned.add(m)
+            files[path] = path.read_text(encoding="utf-8")
+        else:
+            files[path] = render_module(m, titles[m], by_module[m], kept_statuses(path), claimed)
+    ext_modules = [m for m in modules
+                   if ("def extensionEntries" in files[STATED_DIR / f"{m}.lean"] if m in owned
+                       else any(proves_self_residual(r, d, claimed) for r, d in by_module[m]))]
     unsup = [(r.legacy, unsupported_reason(u)) for r, u in unsupported]
     stated_legacy = [r.legacy for r, _ in stated]
     files[AGGREGATE] = render_aggregate(modules, unsup, stated_legacy, ext_modules)
