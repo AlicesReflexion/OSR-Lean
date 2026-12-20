@@ -24,7 +24,10 @@ A row gets one status per domain, the best over the v1 records of all its
 locators (the rule as transcribed and its strengthened, corrected, or
 generalized variants): proved > proved with a provisional mapping > proved
 under an extension (e.g. `fractional_powers/1`, from `integration.<name>.json`
-in the export directory) > unproved > unsupported > refuted. Rows without a
+in the export directory) > unproved > unsupported > refuted, except that a
+counterexample under an extension makes a row refuted where its best v1 status
+is unproved (the v1 statement says nothing at non-integer exponents). Rows
+refuted under an extension are also counted as such. Rows without a
 record are "unsupported" if the report lists them as not migrated with a
 reason starting "unsupported" (they use a symbol or construct OSR has no
 semantics for), "non-integer powers, not yet stated" if it lists them
@@ -565,6 +568,10 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 row[d] = max((r[d] for r in row["recs"] if d in r), key=RANK.__getitem__)
                 if any(r.get("ext") and r.get(d) in ("p", "pv") for r in row["recs"]):
                     row["x" + d] = 1
+                if any(r.get("ext") and r.get(d) == "r" for r in row["recs"]):
+                    row["xr" + d] = 1
+                    if row[d] == "u":
+                        row[d] = "r"
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -632,6 +639,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         "exponent_classes": {d: {k: exponent_classes[d][k] for k in ("literal", "forced", "free")} for d in "RC"},
         "extensions": ext_names,
         "extension_records": sum(len(d["records"]) for d in extensions or []),
+        "extension_refuted": {d: sum(1 for r in main_rows if r.get("xr" + d)) for d in "RC"},
         "kinds": KINDS,
         "order": ORDER,
         "rubi": counts(main_rows),
@@ -657,6 +665,9 @@ def compact(row: dict, sec_index: dict) -> dict:
     x = "".join(d for d in "RC" if row.get("x" + d))
     if x:
         out["x"] = x
+    xr = "".join(d for d in "RC" if row.get("xr" + d))
+    if xr:
+        out["xr"] = xr
     return out
 
 
@@ -699,7 +710,19 @@ def exponent_note(m: dict) -> str:
             "non-positive reals) are excluded except for integer exponents. Other v1 proofs count as proved for integer exponents only. Of the "
             f"{fmt(sum(x.values()))} v1 records proved over ℝ, {fmt(x['literal'])} have only constant "
             f"integer exponents, {fmt(x['forced'])} have symbolic exponents that their conditions force to "
-            f"be integers, and {fmt(x['free'])} have exponents that may be non-integers.")
+            f"be integers, and {fmt(x['free'])} have exponents that may be non-integers."
+            + refuted_note(m))
+
+
+def refuted_note(m: dict) -> str:
+    """Rows with a counterexample under the extension; empty if there are none."""
+    r = m.get("extension_refuted", {})
+    if not any(r.values()):
+        return ""
+    return (f" Under the extension, {fmt(r.get('R', 0))} rules are refuted over ℝ and "
+            f"{fmt(r.get('C', 0))} over ℂ: a counterexample at a non-integer exponent. Such a rule "
+            "counts as refuted unless another of its records is proved (a v1 proof for integer exponents, "
+            "or a proved variant), whose status it keeps.")
 
 
 def unstated(m: dict) -> list[str]:
