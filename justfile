@@ -940,6 +940,11 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_1_3_4
 	lake env leanchecker OSR.Rubi.Section1_1_3_4_Full
 	lake env leanchecker OSR.Rubi.Section1_1_1_1
+	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesA
+	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesB
+	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesC
+	lake env leanchecker OSR.Rubi.Section4StatedCounterexamples
+	lake env leanchecker OSR.Rubi.Section2_3_6StatedCounterexamples
 	lake env leanchecker OSR.Rubi.Section1_2_1_2
 	lake env leanchecker OSR.Rubi.Section1_1_1_3
 	lake env leanchecker OSR.Rubi.Section1_1_3_5
@@ -985,6 +990,7 @@ check:
 	lake env leanchecker OSR.FractionalPower.Counterexamples
 	lake env leanchecker OSR.FractionalPower.Functions
 	lake env leanchecker OSR.FractionalPower.InverseFunctions
+	lake env leanchecker OSR.FractionalPower.RealCounterexample
 	lake env leanchecker OSR.FractionalPower.Catalog
 
 # Audit proofs and export the interchange JSON to `out`.
