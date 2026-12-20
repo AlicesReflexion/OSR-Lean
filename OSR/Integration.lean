@@ -10,6 +10,11 @@ public import OSR.IntegrationCorrected
 public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section1_1_3_4
 public import OSR.Rubi.Section1_2_1_2
+public import OSR.Rubi.Section1StatedVariantsA
+public import OSR.Rubi.Section1StatedVariantsB
+public import OSR.Rubi.Section1StatedVariantsC
+public import OSR.Rubi.Section4StatedVariants
+public import OSR.Rubi.Section2_3_6StatedVariants
 public import OSR.Rubi.Stated
 public import OSR.Calculus
 public import OSR.IntegrationCandidate
@@ -27410,6 +27415,11 @@ def catalog : List CEntry :=
   catalogMain ++ IntegrationRelease4173.entries ++ IntegrationDescendants.entries ++
     IntegrationCorrected.entries ++ Rubi.Section1_1_3_4.entries ++ Rubi.Section1_1_1_1.entries ++
     Rubi.Section1_2_1_2.entries ++
+    Rubi.Section1StatedVariantsA.entries ++
+    Rubi.Section1StatedVariantsB.entries ++
+    Rubi.Section1StatedVariantsC.entries ++
+    Rubi.Section4StatedVariants.entries ++
+    Rubi.Section2_3_6StatedVariants.entries ++
     Rubi.Stated.entries
 
 theorem catalog_wellFormed : ∀ e ∈ catalog,
@@ -27417,6 +27427,16 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
   intro e he
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Stated.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section2_3_6StatedVariants.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section4StatedVariants.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1StatedVariantsC.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1StatedVariantsB.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1StatedVariantsA.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Section1_2_1_2.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h

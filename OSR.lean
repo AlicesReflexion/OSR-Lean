@@ -224,6 +224,16 @@ public import OSR.Rubi.Section4Stated
 public import OSR.Rubi.Section5Stated
 public import OSR.Rubi.Section6Stated
 public import OSR.Rubi.Section7Stated
+public import OSR.Rubi.Section1StatedVariantProofsA
+public import OSR.Rubi.Section1StatedVariantProofsB
+public import OSR.Rubi.Section1StatedVariantProofsC
+public import OSR.Rubi.Section4StatedVariantProofs
+public import OSR.Rubi.Section2_3_6StatedVariantProofs
+public import OSR.Rubi.Section1StatedVariantsA
+public import OSR.Rubi.Section1StatedVariantsB
+public import OSR.Rubi.Section1StatedVariantsC
+public import OSR.Rubi.Section4StatedVariants
+public import OSR.Rubi.Section2_3_6StatedVariants
 public import OSR.Rubi.Section1StatedCounterexamplesA
 public import OSR.Rubi.Section1StatedCounterexamplesB
 public import OSR.Rubi.Section1StatedCounterexamplesC
