@@ -940,6 +940,8 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_1_3_4
 	lake env leanchecker OSR.Rubi.Section1_1_3_4_Full
 	lake env leanchecker OSR.Rubi.Section1_1_1_1
+	lake env leanchecker OSR.Rubi.Section4_7_4Stated
+	lake env leanchecker OSR.Rubi.Section4StatedPowers
 	lake env leanchecker OSR.Rubi.Section7
 	lake env leanchecker OSR.Rubi.Section2_3Stated
 	lake env leanchecker OSR.Rubi.Section4Stated

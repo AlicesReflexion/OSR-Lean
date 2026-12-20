@@ -218,6 +218,8 @@ public import OSR.Integration
 public import OSR.Export
 public import OSR.FractionalPower.Catalog
 public import OSR.Rubi.Section1_1_1_1
+public import OSR.Rubi.Section4_7_4Stated
+public import OSR.Rubi.Section4StatedPowers
 public import OSR.Rubi.Section7
 public import OSR.Rubi.Section2_3Stated
 public import OSR.Rubi.Section4Stated
