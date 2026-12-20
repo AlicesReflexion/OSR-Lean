@@ -183,7 +183,8 @@ def main(argv: list[str]) -> int:
 
     step("validate")
     paths = [f"{out}/{name}.osr.json" for name in SCHEMA_FILES]
-    if run(["check-jsonschema", "--schemafile", "schemas/ruleset.schema.json", *paths]).returncode:
+    if run(["uv", "run", "-q", "--script", "scripts/validate.py", "schemas/ruleset.schema.json",
+            *paths]).returncode:
         print("FAILED: validate")
         return 1
     step("passed")

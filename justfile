@@ -48,9 +48,10 @@ determinism:
 	just export /tmp/osr-b
 	diff -r /tmp/osr-a /tmp/osr-b
 
-# Validate the generated JSON against the interchange schema.
+# Validate the generated JSON against the interchange schema (jsonschema-rs,
+# through uv: scripts/validate.py declares its dependency inline).
 validate out="generated":
-	check-jsonschema --schemafile schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json
+	uv run -q --script scripts/validate.py schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json
 
 # Regenerate STATUS.md and site/data.json from an export directory written by
 # `just export` (scripts/status_inventory.py; `--issues DIR` adds the chapter

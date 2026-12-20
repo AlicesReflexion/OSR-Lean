@@ -132,7 +132,7 @@ Its runs are exported as conformance cases that other engines must reproduce.
 ## Usage
 
 Requires [elan](https://github.com/leanprover/elan) and
-[just](https://github.com/casey/just); `check-jsonschema` for `just validate`.
+[just](https://github.com/casey/just); [uv](https://docs.astral.sh/uv/) for `just validate`.
 
 ```bash
 just setup        # fetch Mathlib (pinned) and its build cache
