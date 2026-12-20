@@ -226,7 +226,7 @@ function render(){
 }
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);return r.json()}).then(d=>{
   D=d;L=d.meta.labels;K=d.meta.kinds;ORDER=d.meta.order;rows=d.rows;EXT=(d.meta.extensions||[]).join(' and ');
-  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer power extension ':''}${r.t?'trivial ':''}${L[r.R]} ${L[r.C]} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
+  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer power extension ':''}${r.xr?'refuted under the '+EXT+' non-integer power extension ':''}${r.t?'trivial ':''}${L[r.R]} ${L[r.C]} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
   const PR=pF(R),IR=pI(R),TV=t.trivial||{R:0,C:0},TR=TV.R;
   $('title').textContent=`${fmt(PR-TR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals`+(TR?`, plus ${fmt(TR)} trivial fallbacks.`:'.');

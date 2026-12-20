@@ -57,6 +57,10 @@ the file's `extension` object states the semantics above.  A record is
 certified when it is proved and the mapping of every symbol of the rule other
 than `arith1#power` is certifiable in that domain, exactly as in v1.
 
+A record can also refute its rule in a domain: `counterexamples` lists, per
+domain, a theorem of type exactly `¬ OSR.Calculus.CRule.HoldsF <rule> <domain>`
+(see [Integration proofs](integration-proofs.md#counterexamples-under-fractional_powers1)).
+
 The theorems of a record may live in any module: the export records each
 theorem's own module.  New proofs under the extension go in the module of the
 rule's Rubi section (`OSR/Rubi/Section<…>.lean`), named

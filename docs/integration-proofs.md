@@ -1033,3 +1033,28 @@ A development triage adds `D ≠ 0` for every coefficient-only denominator
 condition, and a numerical truth check finds 206 of these variants true (35
 without residual integrals), 39 still refuted, 41 never defined in the samples
 and 5 mixed. They are the backlog of strengthened variants.
+
+## Counterexamples under `fractional_powers/1`
+
+A rule can hold at integer exponents and fail at a non-integer one. Its v1
+records say nothing about the non-integer case, so the refutation belongs to
+the extension's record of the rule in `OSR/FractionalPower/Catalog.lean`:
+
+```lean
+{ rule := r, ruleDecl := ``r, proofs := [(.complex, ``r_holdsF_complex)],
+  counterexamples := [(.real, ``r_counterexample_holdsF_real)] }
+```
+
+`counterexamples` mirrors the field of the v1 `CEntry`: each theorem has type
+exactly `¬ OSR.Calculus.CRule.HoldsF <rule> <domain>`, uses only the standard
+axioms, and is exported as a verification with status `counterexample` and the
+extension's name; a counterexample is never certified. A domain has a proof or
+a counterexample, not both (`Entry.domainsDistinct`, checked by the exporter and
+by `OSRTest/FractionalPower.lean`). The field defaults to `[]`, so records
+without counterexamples are written as before.
+
+In the status inventory a counterexample under the extension makes its row
+refuted in that domain when the row is otherwise only unproved. A row with a
+proved record, such as a v1 proof for integer exponents or a proved variant,
+keeps that status; it is flagged as refuted under the extension (`xr` in
+`site/data.json`), and STATUS.md counts these rows.
