@@ -242,5 +242,6 @@ public import OSR.Rubi.Section1_1_1_4
 public import OSR.Rubi.Section1_2_3_2
 public import OSR.Rubi.Section2_3
 public import OSR.Rubi.Section1_1_3_1
+public import OSR.Rubi.Section4_1_1
 
 @[expose] public section
