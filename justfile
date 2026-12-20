@@ -943,6 +943,7 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_2_1_3
 	lake env leanchecker OSR.Rubi.Section1_2_1_3List
 	lake env leanchecker OSR.Rubi.Section1_2_2_4
+	lake env leanchecker OSR.Rubi.Section1_2_3_4
 	lake env leanchecker OSR.FractionalPower.Semantics
 	lake env leanchecker OSR.FractionalPower.Toolkit
 	lake env leanchecker OSR.FractionalPower.QuadraticToolkit

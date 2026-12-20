@@ -358,12 +358,19 @@ private theorem r1213c8_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
     exact (step z h₁ h₂).1
   rwa [(step t hL.self_of_nhds hM.self_of_nhds).2] at h
 
-theorem r1213c8_holdsF_real : r1213c8.HoldsF .real := by
-  apply r1213c8_holdsF Interp.real PowerExt.real PowerCalc.real
-  intro d e f g m z _ _ _ hi h₁ h₂
+/-- Powers of two factors with positive intercepts and opposite slopes multiply. -/
+theorem real_conjugate (d e f g m z : ℝ) (_hd : Interp.real.lt 0 d)
+    (_hf : Interp.real.lt 0 f) (_hrel : e * f + d * g = 0) (hi : ¬∃ j : ℤ, m = j)
+    (h₁ : PowerExt.real.powDefined (d + e * z) m) (h₂ : PowerExt.real.powDefined (f + g * z) m) :
+    PowerExt.real.powDefined ((d + e * z) * (f + g * z)) m ∧
+    PowerExt.real.pow ((d + e * z) * (f + g * z)) m =
+      PowerExt.real.pow (d + e * z) m * PowerExt.real.pow (f + g * z) m := by
   have hx := h₁.resolve_right (fun h => hi h.2)
   have hy := h₂.resolve_right (fun h => hi h.2)
   exact ⟨Or.inl (mul_pos hx hy), Real.mul_rpow hx.le hy.le⟩
+
+theorem r1213c8_holdsF_real : r1213c8.HoldsF .real :=
+  r1213c8_holdsF Interp.real PowerExt.real PowerCalc.real real_conjugate
 
 /-- Off the cut, opposite imaginary signs prevent a wrap in the sum of arguments. -/
 private theorem opposite_args (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y ∈ Complex.slitPlane)
@@ -389,9 +396,14 @@ private theorem opposite_args (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y
     · have hz := sign x hx h.le
       exact ⟨by linarith [Complex.arg_nonneg_iff.mpr h.ge], by linarith⟩
 
-theorem r1213c8_holdsF_complex : r1213c8.HoldsF .complex := by
-  apply r1213c8_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-  intro d e f g m z hd hf hrel hi h₁ h₂
+/-- Powers of two factors with positive intercepts and opposite slopes multiply: their
+arguments have opposite signs. -/
+theorem complex_conjugate (d e f g m z : ℂ) (hd : Interp.complex.lt 0 d)
+    (hf : Interp.complex.lt 0 f) (hrel : e * f + d * g = 0) (hi : ¬∃ j : ℤ, m = j)
+    (h₁ : PowerExt.complex.powDefined (d + e * z) m) (h₂ : PowerExt.complex.powDefined (f + g * z) m) :
+    PowerExt.complex.powDefined ((d + e * z) * (f + g * z)) m ∧
+    PowerExt.complex.pow ((d + e * z) * (f + g * z)) m =
+      PowerExt.complex.pow (d + e * z) m * PowerExt.complex.pow (f + g * z) m := by
   have hx := h₁.resolve_right (fun h => hi h.2)
   have hy := h₂.resolve_right (fun h => hi h.2)
   change (0 : ℂ).im = 0 ∧ d.im = 0 ∧ (0 : ℂ).re < d.re at hd
@@ -422,6 +434,9 @@ theorem r1213c8_holdsF_complex : r1213c8.HoldsF .complex := by
   rw [(Complex.arg_mul_eq_add_arg_iff (Complex.mem_slitPlane_iff_arg.mp hx).2
     (Complex.mem_slitPlane_iff_arg.mp hy).2).2 harg']
   exact harg.2.ne
+
+theorem r1213c8_holdsF_complex : r1213c8.HoldsF .complex :=
+  r1213c8_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_conjugate
 
 open OSR.Lp50Algebra (r1213c2 r1213c66)
 
