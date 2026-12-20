@@ -73,6 +73,24 @@ KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
 DOMAINS = {"real": "R", "complex": "C"}
 SYMBOL = {"R": "ℝ", "C": "ℂ"}
 
+TRIVIAL = "trivial (Rubi's unevaluated fallback)"
+
+
+def is_trivial(rule: dict) -> bool:
+    """The result is the antiderivative of the integrand itself: Rubi's
+    Unintegrable fallback, ∫F = ∫F, which holds whatever F is."""
+    try:
+        body = rule["pattern"]["arguments"][0]
+        x = body["variables"][0]["name"]
+        obj = rule["replacement"]["object"]
+        app = obj["applicant"]
+        return (obj["kind"] == "OMA" and obj["arguments"] == [{"name": x, "kind": "OMV"}]
+                and app["kind"] == "OMA" and app["applicant"].get("name") == "int"
+                and app["applicant"].get("cd") == "calculus1" and app["arguments"] == [body])
+    except (KeyError, IndexError, TypeError):
+        return False
+
+
 LEGACY = re.compile(r"rubi(@[0-9a-f]+)?:(.*?)(?:\.m)?:(\d+)$")
 
 
@@ -485,6 +503,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     recs_of = collections.defaultdict(list)
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
+    trivial_ids = set()
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -500,14 +519,24 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 exponent_classes[d][cls] += 1
                 if cls == "free":
                     status[d] = INTEGER_ONLY[status[d]]
-        recs_of[node].append({
+        rec = {
             "id": rule["id"].removeprefix("integration."),
             "R": status["R"],
             "C": status["C"],
             "tR": st["R"].get("theorem", ""),
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
-        })
+        }
+        # A strengthened variant only adds proofs: a domain it does not prove is
+        # left to the rule it strengthens, so it cannot lift a refuted row.
+        if rec["f"].startswith("strengthened:"):
+            for d in "RC":
+                if status[d] not in RANK or RANK[status[d]] < RANK["iv"]:
+                    del rec[d], rec["t" + d]
+        if is_trivial(rule):
+            rec["t"] = 1
+            trivial_ids.add(rule["id"])
+        recs_of[node].append(rec)
     # Extension records: proofs of v1 catalogue rules under the non-integer
     # power extension, which covers every exponent.
     ext_names = []
@@ -521,6 +550,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 unknown.append(f"{name}: {rule['id']} ({rule.get('legacy_id')})")
                 continue
             rec = {"id": rule["id"].removeprefix("integration."), "ext": name}
+            if rule["id"] in trivial_ids:
+                rec["t"] = 1
             for v in rule["verification"]:
                 d = DOMAINS[v["domain"]]
                 st = record_status(v)
@@ -565,6 +596,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 row[d] = max((r[d] for r in row["recs"] if d in r), key=RANK.__getitem__)
                 if any(r.get("ext") and r.get(d) in ("p", "pv") for r in row["recs"]):
                     row["x" + d] = 1
+                if row[d] in ("p", "pv") and all(r.get("t") for r in row["recs"] if r.get(d) in ("p", "pv")):
+                    row["t" + d] = 1
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -597,12 +630,17 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
 
     def counts(items):
         c = {"total": 0, "R": collections.Counter(), "C": collections.Counter()}
+        triv = collections.Counter()
         for r in items:
             c["total"] += 1
             for d in "RC":
                 c[d][r[d]] += 1
-        return {"total": c["total"], "R": {k: c["R"][k] for k in ORDER if c["R"][k]},
-                "C": {k: c["C"][k] for k in ORDER if c["C"][k]}}
+                triv[d] += bool(r.get("t" + d))
+        out = {"total": c["total"], "R": {k: c["R"][k] for k in ORDER if c["R"][k]},
+               "C": {k: c["C"][k] for k in ORDER if c["C"][k]}}
+        if triv["R"] or triv["C"]:
+            out["trivial"] = {d: triv[d] for d in "RC"}
+        return out
 
     main_rows = rows
     for s in sections:
@@ -657,6 +695,9 @@ def compact(row: dict, sec_index: dict) -> dict:
     x = "".join(d for d in "RC" if row.get("x" + d))
     if x:
         out["x"] = x
+    t = "".join(d for d in "RC" if row.get("t" + d))
+    if t:
+        out["t"] = t
     return out
 
 
@@ -700,6 +741,12 @@ def exponent_note(m: dict) -> str:
             f"{fmt(sum(x.values()))} v1 records proved over ℝ, {fmt(x['literal'])} have only constant "
             f"integer exponents, {fmt(x['forced'])} have symbolic exponents that their conditions force to "
             f"be integers, and {fmt(x['free'])} have exponents that may be non-integers.")
+
+
+def trivial_note() -> str:
+    return ("A trivial rule is Rubi's fallback for an integrand it can't integrate: its result is the "
+            "unevaluated integral itself (∫F = ∫F), which holds whatever F is. Trivial rules are counted "
+            "among the fully proved rules above but say nothing about integration.")
 
 
 def unstated(m: dict) -> list[str]:
@@ -755,11 +802,17 @@ def status_md(data: dict) -> str:
         "| Status | ℝ | ℂ |",
         "|---|--:|--:|",
     ]
+    tv = t.get("trivial", {})
     for k in ORDER:
         r, c = t["R"].get(k, 0), t["C"].get(k, 0)
         if r or c:
             lines.append(f"| {m['labels'][k]} | {fmt(r)} | {fmt(c)} |")
+        last_proved = "pv" if t["R"].get("pv") or t["C"].get("pv") else "p"
+        if k == last_proved and tv:
+            lines.append(f"| of these fully proved, {TRIVIAL} | {fmt(tv['R'])} | {fmt(tv['C'])} |")
     lines.append(f"| **total** | {fmt(t['total'])} | {fmt(t['total'])} |")
+    if tv:
+        lines += ["", trivial_note()]
     lines += ["", exponent_note(m)]
     lines += [
         "",
@@ -812,6 +865,8 @@ def readme_status(data: dict) -> str:
         "| | ℝ | ℂ |",
         "|---|--:|--:|",
         f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
+        *([f"| of these, {TRIVIAL} | {fmt(m['rubi']['trivial']['R'])} | {fmt(m['rubi']['trivial']['C'])} |"]
+          if m["rubi"].get("trivial") else []),
         f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
         f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
@@ -822,6 +877,8 @@ def readme_status(data: dict) -> str:
           if R.get("ns") or C.get("ns") else []),
         "",
         "A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
+        + ("A trivial rule's result is the unevaluated integral itself (∫F = ∫F), so its proof says "
+           "nothing about integration. " if m["rubi"].get("trivial") else "") +
         "A proof in OSR v1 covers integer exponents only; a rule with a symbolic exponent is proved for "
         "every exponent once its conditions force the exponents to be integers or it is also proved under "
         "the non-integer power extension. "
@@ -1005,7 +1062,8 @@ def main(argv=None) -> int:
           f"{fmt(m['release_only'])} release only); {fmt(m['release_stated'])} release entries stated")
     for d in "RC":
         print(f"  {SYMBOL[d]}: " + ", ".join(f"{m['labels'].get(k, 'with an extension proof')} {fmt(v)}"
-                                           for k, v in t[d].items()))
+                                           for k, v in t[d].items())
+              + (f" (of the fully proved, {fmt(t['trivial'][d])} trivial)" if t.get("trivial") else ""))
     return 0
 
 

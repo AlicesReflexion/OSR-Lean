@@ -81,8 +81,21 @@ theorem in your section module (`OSR/Rubi/Section<…>.lean`, the same
 namespace), which imports the stated one; move the domain of the rule's entry
 in the stated module from `unproved` to `proofs` or `counterexamples`, naming
 the theorem with a single backtick because the stated module cannot import
-yours; and import your module from `OSR.lean` so the export sees it. Don't edit the rule's declaration; when the generator is run
-again it keeps each entry's `proofs`, `unproved` and `counterexamples`.
+yours; and import your module from `OSR.lean` so the export sees it (it looks
+the name up among the declarations `OSR` imports and checks that its type is
+exactly `<rule>.Holds <domain>`, or its negation for a counterexample). Don't
+edit the rule's declaration; when the generator is run again it keeps each
+entry's `proofs`, `unproved` and `counterexamples`.
+
+The generator proves one kind of rule itself: a rule whose result is the
+residual integral of its own integrand (Rubi's `Int[u, x] → Unintegrable[u, x]`),
+which holds in every interpretation. `OSR/Rubi/Residual.lean` proves this once;
+the stated module gets the theorems (`<declaration>_real`, `_complex`,
+`_holdsF_real`, `_holdsF_complex`), the entry lists the v1 ones, and the
+extension records reach `OSR/FractionalPower/Catalog.lean` through
+`OSR.Rubi.Stated.extensionEntries`. A rule with a `non-integer powers:` finding
+gets the extension theorems only. Sections claimed in `data/claims.tsv` are
+left to their claimant.
 
 ## The unit of work: one section
 

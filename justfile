@@ -946,6 +946,7 @@ check:
 	lake env leanchecker OSR.FractionalPower.Binomial
 	lake env leanchecker OSR.FractionalPower.Quadratic
 	lake env leanchecker OSR.FractionalPower.Catalog
+	lake env leanchecker OSR.Rubi.Residual
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":

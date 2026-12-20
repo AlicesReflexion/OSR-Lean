@@ -69,10 +69,12 @@ catalogue entry (`integration.<id>`); grep `OSR` for it.
    powers only at integer exponents. Prove the record under the non-integer
    power extension `fractional_powers/1`, over ℝ and over ℂ:
    [Rules with non-integer powers](CONTRIBUTING.md#rules-with-non-integer-powers).
-2. **Unproved → proved or refuted**, over ℝ or ℂ. Most unproved rules (2,655
-   over ℝ) were stated by `scripts/state_rubi_rules.py` in
-   `OSR/Rubi/Stated/`; see
-   [Mechanically stated rules](CONTRIBUTING.md#mechanically-stated-rules). A
+2. **Unproved → proved or refuted**, over ℝ or ℂ. Most unproved rules were
+   stated by `scripts/state_rubi_rules.py` in `OSR/Rubi/Stated/`; see
+   [Mechanically stated rules](CONTRIBUTING.md#mechanically-stated-rules).
+   The generator already proves a rule whose result is the residual integral
+   of its own integrand (Rubi's `Unintegrable` fallback): its entry lists the
+   theorems, so skip it. A
    rule with a `non-integer powers:` finding is proved under
    `fractional_powers/1`, never in v1. A `heuristic:` finding names a Rubi
    test left out of the statement: a counterexample must also pass it, or the
@@ -120,7 +122,15 @@ declare the rules you prove. Wiring depends on what it contains:
   `counterexamples`, naming your theorem with a single backtick
   (`` (.real, `OSR.Rubi.Section1_2_1_3.rubi1213r88_real) ``), since the
   stated module cannot import yours. Add `public import` of your module to
-  `OSR.lean` so the export sees it. Edit nothing else in a stated module.
+  `OSR.lean`: the export looks each name up among the declarations `OSR`
+  imports (a missing import fails as "proof … does not exist") and requires
+  the type to be exactly `<rule>.Holds .real` or `.complex` (a counterexample:
+  `¬ <rule>.Holds .real`) with the standard axioms. Edit nothing else in a
+  stated module: a new run of the generator keeps each entry's `proofs`,
+  `unproved`, and `counterexamples` and rewrites the rest. For an extension
+  proof of a stated rule, the `Entry` in `OSR/FractionalPower/Catalog.lean`
+  names the rule as `Rubi.Section<digits>.<declaration>` (it is declared in
+  the stated module, in your namespace).
 - **New variants, or proofs for entries in `OSR/Integration.lean`.** Wire the
   module into the v1 catalogue as
   [Where files go](CONTRIBUTING.md#where-files-go) and

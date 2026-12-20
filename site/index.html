@@ -112,6 +112,7 @@ footer p{font-size:14px;color:var(--dim)}
 <p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof.</p>
 <div class="cols">
 <div id="def-p"><b>Fully proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined wherever the integrand is and its derivative is the integrand, for every exponent: over ℝ every real exponent, over ℂ every complex exponent. The proof uses only Lean's standard axioms.</div>
+<div id="def-t"><b>Trivial</b>Rubi's fallback for an integrand it can't integrate: the result is the unevaluated integral itself (∫F = ∫F), true whatever F is, so it counts as fully proved but says nothing about integration.</div>
 <div id="def-i"><b>Proved for integer exponents only</b>The proof covers only instances where every exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about values such as m = 1/2. <b>To help:</b> prove it for every exponent under the non-integer power extension. This is the most valuable open work.</div>
 <div id="def-pv"><b>Mapping provisional (ℂ only)</b>Proved, but the meaning given to one of the rule's symbols over ℂ is still under review: either a condition such as a &gt; 0, which ℂ has no order for, or an inverse function or square root whose Mathlib definition may differ from the standard one on its branch cut.</div>
 <div id="def-r"><b>Refuted</b>Lean proves the rule false as stated on its own. This is rarely an error in Rubi: about 9 in 10 fail only when a coefficient is zero, a case Rubi never passes to the rule, and most others only because Rubi's logarithms are complex. <b>To help:</b> add a variant with the missing condition, or a corrected result, and prove it.</div>
@@ -184,7 +185,7 @@ function setTheme(light){if(light)root.dataset.theme='light';else delete root.da
 setTheme(root.dataset.theme==='light');
 $('theme').addEventListener('click',()=>setTheme(root.dataset.theme!=='light'));
 
-const DEF={p:'def-p',pv:'def-pv',i:'def-i',iv:'def-pv',r:'def-r',u:'def-u',x:'def-x',nm:'def-nm',ns:'def-ns'};
+const DEF={t:'def-t',p:'def-p',pv:'def-pv',i:'def-i',iv:'def-pv',r:'def-r',u:'def-u',x:'def-x',nm:'def-nm',ns:'def-ns'};
 const chip=s=>`<a class="st term" href="#${DEF[s]}"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</a>`;
 function bar(name,d,c,t){
   const parts=ORDER.filter(s=>c[s]);
@@ -194,6 +195,7 @@ function chartRow(name,sub,k){
   if(!k.total)return'';
   return `<div class="lbl">${esc(name)}<small>${esc(sub)}</small></div><div class="pair"><span class="dom">ℝ</span>${bar(name,'R',k.R,k.total)}<span class="dom">ℂ</span>${bar(name,'C',k.C,k.total)}</div>`;
 }
+const tv=(r,d)=>(r.t||'').includes(d)?' <a class="term small dim" href="#def-t">trivial</a>':'';
 const pF=c=>(c.p||0)+(c.pv||0),pI=c=>(c.i||0)+(c.iv||0);
 function secCounts(k){
   const R=k.R,C=k.C,o=[];
@@ -217,25 +219,27 @@ function render(){
     const recs=r.recs||[];
     const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code>${x.ext?` <span class="dim">(non-integer power extension)</span>`:''} · ℝ ${esc(x.R?L[x.R]:'no record')} · ℂ ${esc(x.C?L[x.C]:'no record')}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
     const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
-    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${also}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${also}</td><td data-l="Over ℝ">${chip(r.R)}${tv(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${tv(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
   $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
 }
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);return r.json()}).then(d=>{
   D=d;L=d.meta.labels;K=d.meta.kinds;ORDER=d.meta.order;rows=d.rows;EXT=(d.meta.extensions||[]).join(' and ');
-  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer power extension ':''}${L[r.R]} ${L[r.C]} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
+  rows.forEach(r=>{const s=d.sections[r.s];r._r=!r.k&&!(r.a||[]).some(x=>x[0]!=='r');r._q=(`${s.num}#${r.n} ${s.num} ${s.title} ${s.path} ${K[r.k||'r']} ${r._r?'release only ':''}${r.x?EXT+' non-integer power extension ':''}${r.t?'trivial ':''}${L[r.R]} ${L[r.C]} `+(r.a||[]).map(([k,i,n])=>`${K[k]} ${d.sections[i].num}#${n} ${d.sections[i].title}`).join(' ')+' '+(r.recs||[]).map(x=>x.id+' '+x.tR+' '+x.tC).join(' ')).toLowerCase()});
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
-  const PR=pF(R),IR=pI(R);
-  $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals.`;
+  const PR=pF(R),IR=pI(R),TV=t.trivial||{R:0,C:0},TR=TV.R;
+  $('title').textContent=`${fmt(PR-TR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals`+(TR?`, plus ${fmt(TR)} trivial fallbacks.`:'.');
   const ST=N-(R.ns||0)-(R.nm||0)-(R.x||0);
   $('why-refuted').textContent=fmt(R.r);
   for(const s of ['nm','ns'])$(DEF[s]).hidden=!(R[s]||C[s]);
+  $('def-t').hidden=!(TV.R||TV.C);
   $('scope').innerHTML=`<b>Every rule OSR can express is stated:</b> ${fmt(ST)} of Rubi's ${fmt(N)} rules (${pct(ST,N)}%). Over ℝ, ${fmt(R.u||0)} of them are still <a class="term" href="#def-u">unproved</a>; most of those were stated mechanically from Rubi's rule data. The other ${fmt(N-ST)} use a function or a Rubi construct that OSR has no semantics for yet (<a class="term" href="#def-x">unsupported</a>). The open work is proving and refuting the stated rules: extending proofs that cover integer exponents only to every exponent, proving the mechanically stated rules, proving rules over ℂ, and correcting refuted ones.`;
-  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: over ℝ, ${pct(PR,N)}% proved for every real exponent, ${pct(IR,N)}% for integer exponents only, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, and ${pct(N-ST,N)}% unsupported.`;
+  $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: over ℝ, ${pct(PR-TR,N)}% proved for every real exponent${TR?` (and ${pct(TR,N)}% trivially)`:''}, ${pct(IR,N)}% for integer exponents only, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, and ${pct(N-ST,N)}% unsupported.`;
   const cols=[['p','fully proved',PR,pF(C)],['i','integer exponents only',IR,pI(C)],['r','refuted',R.r,C.r],['u','unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['x','unsupported',R.x||0,C.x||0]]:[]),...((R.nm||0)||(C.nm||0)?[['nm','not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['ns','not started',R.ns,C.ns]]:[])];
   const prov=n=>n?`<a class="term" href="#def-pv">${fmt(n)} mapping provisional</a>`:'';
-  const sub={R:['',''],C:[prov(C.pv),prov(C.iv)]};
+  const triv=n=>n?`of which <a class="term" href="#def-t">${fmt(n)} trivial</a>`:'';
+  const sub={R:[triv(TV.R),''],C:[[triv(TV.C),prov(C.pv)].filter(x=>x).join(', '),prov(C.iv)]};
   const cell=(k,n,l,s)=>`<div class="fig"><b>${fmt(n)}</b><span><a class="term" href="#${DEF[k]}">${l}</a>${s?`<small>${s}</small>`:''}</span></div>`;
   $('figs').style.setProperty('--cols',cols.length);
   $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([s,l,...v],j)=>cell(s,v[i-1],l,sub[k][j]||'')).join('')).join('');

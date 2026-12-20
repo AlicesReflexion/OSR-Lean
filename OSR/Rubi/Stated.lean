@@ -517,6 +517,107 @@ theorem entries_wellFormed : ∀ e ∈ entries,
   · exact OSR.Rubi.Section9_1List.statedEntries_wellFormed e h
   · exact OSR.Rubi.Section9_3.statedEntries_wellFormed e h
 
+/-- The stated rules proved under `fractional_powers/1`, with their theorems. -/
+def extensionEntries : List (CRule × Lean.Name × List (Domain × Lean.Name)) :=
+  OSR.Rubi.Section1_1_1_2.extensionEntries ++
+  OSR.Rubi.Section1_1_1_3.extensionEntries ++
+  OSR.Rubi.Section1_1_1_4.extensionEntries ++
+  OSR.Rubi.Section1_1_2_1.extensionEntries ++
+  OSR.Rubi.Section1_1_2_2.extensionEntries ++
+  OSR.Rubi.Section1_1_2_3.extensionEntries ++
+  OSR.Rubi.Section1_1_2_4.extensionEntries ++
+  OSR.Rubi.Section1_1_2_5.extensionEntries ++
+  OSR.Rubi.Section1_1_2_6.extensionEntries ++
+  OSR.Rubi.Section1_1_2_7.extensionEntries ++
+  OSR.Rubi.Section1_1_2_8.extensionEntries ++
+  OSR.Rubi.Section1_1_2_9.extensionEntries ++
+  OSR.Rubi.Section1_1_3_1.extensionEntries ++
+  OSR.Rubi.Section1_1_3_2.extensionEntries ++
+  OSR.Rubi.Section1_1_3_3.extensionEntries ++
+  OSR.Rubi.Section1_1_3_4.extensionEntries ++
+  OSR.Rubi.Section1_1_3_5.extensionEntries ++
+  OSR.Rubi.Section1_1_3_6.extensionEntries ++
+  OSR.Rubi.Section1_2_1_1.extensionEntries ++
+  OSR.Rubi.Section1_2_1_2.extensionEntries ++
+  OSR.Rubi.Section1_2_1_3List.extensionEntries ++
+  OSR.Rubi.Section1_2_1_4.extensionEntries ++
+  OSR.Rubi.Section1_2_1_4List.extensionEntries ++
+  OSR.Rubi.Section1_2_1_5.extensionEntries ++
+  OSR.Rubi.Section1_2_2_1.extensionEntries ++
+  OSR.Rubi.Section1_2_2_2.extensionEntries ++
+  OSR.Rubi.Section1_2_2_3.extensionEntries ++
+  OSR.Rubi.Section1_2_2_4.extensionEntries ++
+  OSR.Rubi.Section1_3_1.extensionEntries ++
+  OSR.Rubi.Section2_1.extensionEntries ++
+  OSR.Rubi.Section2_2.extensionEntries ++
+  OSR.Rubi.Section2_3.extensionEntries ++
+  OSR.Rubi.Section3_1_3.extensionEntries ++
+  OSR.Rubi.Section3_1_4.extensionEntries ++
+  OSR.Rubi.Section3_1_5.extensionEntries ++
+  OSR.Rubi.Section3_2_1.extensionEntries ++
+  OSR.Rubi.Section3_2_2.extensionEntries ++
+  OSR.Rubi.Section3_2_3.extensionEntries ++
+  OSR.Rubi.Section3_3.extensionEntries ++
+  OSR.Rubi.Section3_4.extensionEntries ++
+  OSR.Rubi.Section4_1_1_3.extensionEntries ++
+  OSR.Rubi.Section4_1_2_1.extensionEntries ++
+  OSR.Rubi.Section4_1_2_2.extensionEntries ++
+  OSR.Rubi.Section4_1_2_3.extensionEntries ++
+  OSR.Rubi.Section4_1_3_1.extensionEntries ++
+  OSR.Rubi.Section4_1_4_2.extensionEntries ++
+  OSR.Rubi.Section4_1_7.extensionEntries ++
+  OSR.Rubi.Section4_1_10.extensionEntries ++
+  OSR.Rubi.Section4_1_11.extensionEntries ++
+  OSR.Rubi.Section4_1_12.extensionEntries ++
+  OSR.Rubi.Section4_1_13.extensionEntries ++
+  OSR.Rubi.Section4_3_1_3.extensionEntries ++
+  OSR.Rubi.Section4_3_2_3.extensionEntries ++
+  OSR.Rubi.Section4_3_7.extensionEntries ++
+  OSR.Rubi.Section4_3_10.extensionEntries ++
+  OSR.Rubi.Section4_3_11.extensionEntries ++
+  OSR.Rubi.Section4_3_12.extensionEntries ++
+  OSR.Rubi.Section4_5_1_1.extensionEntries ++
+  OSR.Rubi.Section4_5_1_2.extensionEntries ++
+  OSR.Rubi.Section4_5_1_3.extensionEntries ++
+  OSR.Rubi.Section4_5_1_4.extensionEntries ++
+  OSR.Rubi.Section4_5_2_1.extensionEntries ++
+  OSR.Rubi.Section4_5_2_2.extensionEntries ++
+  OSR.Rubi.Section4_5_3_1.extensionEntries ++
+  OSR.Rubi.Section4_5_4_2.extensionEntries ++
+  OSR.Rubi.Section4_5_7.extensionEntries ++
+  OSR.Rubi.Section4_5_10.extensionEntries ++
+  OSR.Rubi.Section4_5_11.extensionEntries ++
+  OSR.Rubi.Section5_1_2.extensionEntries ++
+  OSR.Rubi.Section5_1_3.extensionEntries ++
+  OSR.Rubi.Section5_1_4.extensionEntries ++
+  OSR.Rubi.Section5_1_5.extensionEntries ++
+  OSR.Rubi.Section5_3_1.extensionEntries ++
+  OSR.Rubi.Section5_3_2.extensionEntries ++
+  OSR.Rubi.Section5_3_3.extensionEntries ++
+  OSR.Rubi.Section5_3_4.extensionEntries ++
+  OSR.Rubi.Section5_3_5.extensionEntries ++
+  OSR.Rubi.Section5_5_1.extensionEntries ++
+  OSR.Rubi.Section5_5_2.extensionEntries ++
+  OSR.Rubi.Section6_1_11.extensionEntries ++
+  OSR.Rubi.Section6_1_13.extensionEntries ++
+  OSR.Rubi.Section6_5_11.extensionEntries ++
+  OSR.Rubi.Section7_1_2.extensionEntries ++
+  OSR.Rubi.Section7_1_3.extensionEntries ++
+  OSR.Rubi.Section7_1_4.extensionEntries ++
+  OSR.Rubi.Section7_1_5.extensionEntries ++
+  OSR.Rubi.Section7_2_2.extensionEntries ++
+  OSR.Rubi.Section7_2_3.extensionEntries ++
+  OSR.Rubi.Section7_2_4.extensionEntries ++
+  OSR.Rubi.Section7_2_5.extensionEntries ++
+  OSR.Rubi.Section7_3_1.extensionEntries ++
+  OSR.Rubi.Section7_3_2.extensionEntries ++
+  OSR.Rubi.Section7_3_3.extensionEntries ++
+  OSR.Rubi.Section7_3_4.extensionEntries ++
+  OSR.Rubi.Section7_3_5.extensionEntries ++
+  OSR.Rubi.Section7_5_1.extensionEntries ++
+  OSR.Rubi.Section7_5_2.extensionEntries ++
+  OSR.Rubi.Section9_3.extensionEntries
+
 /-- Legacy ids of the stated rules; `Integration.notMigrated` drops them. -/
 def statedLegacyIds : List String := entries.filterMap (·.rule.legacyId)
 

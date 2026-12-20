@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.Stated
 public import OSR.FractionalPower.Direct
 public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
@@ -49,7 +50,9 @@ structure Entry where
 
 /-- The records of `fractional_powers/1`, in the order of the v1 catalogue's
 source files. -/
-def catalog : List Entry := [
+def catalog : List Entry :=
+  -- the mechanically stated rules with generated proofs (`OSR/Rubi/Stated`), then the others
+  (Rubi.Stated.extensionEntries.map fun (r, n, ps) => { rule := r, ruleDecl := n, proofs := ps }) ++ [
   { rule := Integration.power, ruleDecl := ``Integration.power,
     proofs := [(.real, ``power_real), (.complex, ``power_complex)] },
   { rule := IntegrationRec37.linearPowerNondeg, ruleDecl := ``IntegrationRec37.linearPowerNondeg,
