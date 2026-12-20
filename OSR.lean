@@ -229,6 +229,9 @@ public import OSR.Rubi.Section1StatedCounterexamplesB
 public import OSR.Rubi.Section1StatedCounterexamplesC
 public import OSR.Rubi.Section4StatedCounterexamples
 public import OSR.Rubi.Section2_3_6StatedCounterexamples
+public import OSR.Rubi.Section1StatedLinear
+public import OSR.Rubi.Section1StatedQuadratic
+public import OSR.Rubi.Section4_5StatedMore
 public import OSR.Rubi.Section1_2_1_2
 public import OSR.Rubi.Section1_2_1_3
 public import OSR.Rubi.Section1_2_1_3List
