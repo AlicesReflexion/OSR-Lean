@@ -963,6 +963,7 @@ check:
 	lake env leanchecker OSR.Rubi.Section4_3
 	lake env leanchecker OSR.Rubi.Section4_5_1
 	lake env leanchecker OSR.Rubi.Section4_5_3
+	lake env leanchecker OSR.Rubi.Section4_1_5
 	lake env leanchecker OSR.Rubi.Section1_2_1_3
 	lake env leanchecker OSR.Rubi.Section1_2_1_3List
 	lake env leanchecker OSR.Rubi.Section1_2_2_4
@@ -978,6 +979,7 @@ check:
 	lake env leanchecker OSR.FractionalPower.Quadratic
 	lake env leanchecker OSR.FractionalPower.TrinomialToolkit
 	lake env leanchecker OSR.FractionalPower.Counterexamples
+	lake env leanchecker OSR.FractionalPower.Functions
 	lake env leanchecker OSR.FractionalPower.Catalog
 
 # Audit proofs and export the interchange JSON to `out`.
