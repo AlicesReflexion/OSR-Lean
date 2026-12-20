@@ -289,6 +289,12 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section7_3_4.rubi734r103Nondeg_holdsF_complex)] },
   { rule := IntegrationNum1.rubi734r104Nondeg, ruleDecl := ``IntegrationNum1.rubi734r104Nondeg,
     proofs := [(.real, ``Rubi.Section7_3_4.rubi734r104Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section7_3_4.rubi734r104Nondeg_holdsF_complex)] }]
+      (.complex, ``Rubi.Section7_3_4.rubi734r104Nondeg_holdsF_complex)] },
+  { rule := IntegrationRec136.rubi734r89, ruleDecl := ``IntegrationRec136.rubi734r89,
+    proofs := [(.real, ``Rubi.Section7_3_4.rubi734r89_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.rubi734r89_holdsF_complex)] },
+  { rule := Lp48HyperRules.cothRootInverse, ruleDecl := ``Lp48HyperRules.cothRootInverse,
+    proofs := [(.real, ``Rubi.Section7_3_4.cothRootInverse_holdsF_real),
+      (.complex, ``Rubi.Section7_3_4.cothRootInverse_holdsF_complex)] }]
 
 end OSR.FractionalPower

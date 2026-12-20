@@ -4,6 +4,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Handoff.Lp47HyperRules
 public import OSR.IntegrationNum1.InverseHyperbolic
 public import OSR.IntegrationRec131
+public import OSR.IntegrationRec136
+public import OSR.Handoff.Lp48HyperRules
 public import OSR.SymDeriv
 public import OSR.Handoff.Lp42HyperRules
 public import OSR.Handoff.Lp45HyperRules
@@ -1098,5 +1100,193 @@ theorem rubi734r48Nondeg_holdsF_real : rubi734r48Nondeg.HoldsF .real :=
 
 theorem rubi734r48Nondeg_holdsF_complex : rubi734r48Nondeg.HoldsF .complex :=
   quadDenRaise PowerCalc.complex (anglePower (atanh inverseCx)) _ (List.getElem_mem (l := rubi734r48Nondeg.conditions) (n := 2) (by decide))
+
+/-- The weighted primitive shared by release cells 97 and 98. The caller
+supplies the square-root derivative on the original real or complex domain. -/
+private theorem rootInverseWeightSlope {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {r : 𝕜 → 𝕜} {d e t : 𝕜} (ht : t ≠ 0) (hd : d ≠ 0) (hr : r t ≠ 0)
+    (sq : r t ^ 2 = d + e * t ^ 2) (slope : HasDerivAt r (e * t / r t) t) :
+    HasDerivAt (fun z => -(r z / (d * z))) (t ^ 2 * r t)⁻¹ t := by
+  have line : HasDerivAt (fun z => d * z) d t := by
+    simpa using (hasDerivAt_id t).const_mul d
+  refine ((slope.div line (mul_ne_zero hd ht)).neg).congr_deriv ?_
+  field_simp [hd, ht, hr]
+  linear_combination sq
+
+/-- The product derivative for both the direct and reciprocal affine angles.
+The angle-power derivative is taken only where the power extension is defined. -/
+private theorem rootInverseAngleSlope {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    {r A : 𝕜 → 𝕜} {b c d e p t : 𝕜} (ht : t ≠ 0) (hd : d ≠ 0) (hr : r t ≠ 0)
+    (hD : 1 - (c*t)^2 ≠ 0) (he : e = -(c^2*d))
+    (sq : r t ^ 2 = d + e * t ^ 2) (slope : HasDerivAt r (e * t / r t) t)
+    (hA : HasDerivAt A (b*c / (1 - (c*t)^2)) t) (hP : P.powDefined (A t) p) :
+    HasDerivAt (fun z => -(r z / (d*z)) * P.pow (A z) p)
+      (P.pow (A t) p / (t^2*r t) - b*c*p * (P.pow (A t) (p-1) / (t*r t))) t := by
+  have hW := rootInverseWeightSlope ht hd hr sq slope
+  have hG := K.hasDerivAt_comp hP hA
+  have sq' : r t ^ 2 = d * (1 - (c*t)^2) := by
+    rw [he] at sq
+    linear_combination sq
+  have cancel : -(r t / (d*t)) * (b*c / (1 - (c*t)^2)) = -(b*c / (t*r t)) := by
+    generalize 1 - (c*t)^2 = δ at hD sq' ⊢
+    field_simp [hd, ht, hr, hD]
+    linear_combination -(b*c) * sq'
+  refine (hW.mul hG).congr_deriv ?_
+  simp only [div_eq_mul_inv] at cancel ⊢
+  linear_combination (p * P.pow (A t) (p-1)) * cancel
+
+/-- Only the nonzero, differentiable portion of the interpreter's square-root domain. -/
+private structure RootTwoCalc (I : Interp 𝕜) : Prop where
+  square : ∀ u, I.rootDefined u 2 → (I.root u 2)^2 = u
+  slope : ∀ u, I.rootDefined u 2 → I.root u 2 ≠ 0 →
+    HasDerivAt (fun v => I.root v 2) (2 * I.root u 2)⁻¹ u
+
+private theorem realRootTwoCalc : RootTwoCalc Interp.real where
+  square _ h := Real.sq_sqrt h.2
+  slope u h hn := by
+    have hu : u ≠ 0 := by
+      intro eq
+      apply hn
+      simp [Interp.real, eq]
+    simpa [Interp.real, one_div] using Real.hasDerivAt_sqrt hu
+
+private theorem complexRootTwoCalc : RootTwoCalc Interp.complex where
+  square u _ := Complex.cpow_ofNat_inv_pow u 2
+  slope u h hn := by
+    have hs : u ∈ Complex.slitPlane := by
+      rcases h.2 with hs | rfl
+      · exact hs
+      · exfalso
+        apply hn
+        exact Complex.zero_cpow (by norm_num)
+    have deriv : HasDerivAt (fun v : ℂ => v ^ (2⁻¹ : ℂ))
+        ((2⁻¹ : ℂ) * u ^ ((2⁻¹ : ℂ) - 1)) u := (Complex.hasStrictDerivAt_cpow_const hs).hasDerivAt
+    apply deriv.congr_deriv
+    rw [show (2⁻¹ : ℂ) - 1 = -(2⁻¹ : ℂ) by norm_num, Complex.cpow_neg]
+    change (2⁻¹ : ℂ) * (u ^ (2⁻¹ : ℂ))⁻¹ = (2 * (u ^ (2⁻¹ : ℂ)))⁻¹
+    rw [mul_inv_rev, mul_comm]
+
+private abbrev rootQuad := Expr.app2 .root quadraticBase (.int 2)
+private abbrev anglePowerPrev (U : Expr) := pow (affine U) (add (.var "p") (mul (.int (-1)) (.int 1)))
+private abbrev rootInverseSource (U : Expr) :=
+  mul (anglePower U) (pow (mul (pow (.var "x") (.int 2)) rootQuad) (.int (-1)))
+private abbrev rootInverseResidual (U : Expr) :=
+  mul (anglePowerPrev U) (pow (mul (.var "x") rootQuad) (.int (-1)))
+private abbrev rootInverseResult (U : Expr) :=
+  add (mul (mul (mul (.int (-1)) rootQuad) (anglePower U))
+      (pow (mul (.var "d") (.var "x")) (.int (-1))))
+    (mul (mul (mul (.var "b") (.var "c")) (.var "p")) (.var "I1"))
+
+private theorem rootInverse_holdsF (K : PowerCalc I P) (R : RootTwoCalc I) (U : Expr) (cs : List Cond)
+    (relMem : quadraticRelation ∈ cs)
+    (angle : ∀ (env : String → 𝕜) (t : 𝕜), DefinedF I P (Function.update env "x" t) U →
+      1 - (env "c" * t)^2 ≠ 0 →
+      HasDerivAt (fun z => env "a" + env "b" * evalF I P (Function.update env "x" z) U)
+        (env "b" * env "c" / (1 - (env "c" * t)^2)) t)
+    (angleEval : ∀ (env : String → 𝕜) (Φ : String → 𝕜 → 𝕜) (z : 𝕜),
+      evalF I P (recEnv env ["I1"] Φ "x" z) U = evalF I P (Function.update env "x" z) U)
+    (angleDef : ∀ (env : String → 𝕜) (Φ : String → 𝕜 → 𝕜) (z : 𝕜),
+      DefinedF I P (Function.update env "x" z) U → DefinedF I P (recEnv env ["I1"] Φ "x" z) U) :
+    AntiderivRecHoldsF I P "x" cs (rootInverseSource U) (rootInverseResult U)
+      [("I1", rootInverseResidual U)] := by
+  intro env guards t source
+  let Q (z : 𝕜) := env "d" + env "e" * z^2
+  let s (z : 𝕜) := I.root (Q z) 2
+  let A (z : 𝕜) := env "a" + env "b" * evalF I P (Function.update env "x" z) U
+  have rel := (guards _ relMem).2.2
+  norm_num [quadraticRelation, add, mul, pow, evalF, K.pow_two] at rel
+  have he : env "e" = -(env "c"^2 * env "d") := by linear_combination rel
+  have unpack (z : 𝕜) (h : DefinedF I P (Function.update env "x" z) (rootInverseSource U)) :
+      (DefinedF I P (Function.update env "x" z) U ∧ P.powDefined (A z) (env "p")) ∧
+      I.rootDefined (Q z) 2 ∧ z^2 * s z ≠ 0 := by
+    rcases h with ⟨ha, hi⟩
+    have hi := (definedInv K _ _).mp hi
+    simpa [rootQuad, quadraticBase, anglePower, affine, Q, s, A, add, mul, pow,
+      evalF, DefinedF, K.pow_two] using And.intro ha hi
+  have point := unpack t source.self_of_nhds
+  have sq := R.square _ point.2.1
+  have hs := right_ne_zero_of_mul point.2.2
+  have ht : t ≠ 0 := fun h => point.2.2 (by simp [h])
+  have hq : Q t ≠ 0 := by rw [← sq]; exact pow_ne_zero _ hs
+  have parts : env "d" * (1 - (env "c"*t)^2) ≠ 0 := (quadFactor rel) ▸ hq
+  have hd := left_ne_zero_of_mul parts
+  have hD := right_ne_zero_of_mul parts
+  refine ⟨?_, fun Φ slopes => ⟨?_, ?_⟩⟩
+  · intro j hj
+    simp only [List.mem_singleton] at hj
+    subst j
+    filter_upwards [source] with z hz
+    have h := unpack z hz
+    have hp := K.defined_add_neg_one h.1.2
+    have hz0 : z ≠ 0 := fun eq => h.2.2 (by simp [eq])
+    refine ⟨?_, (definedInv K _ _).mpr ⟨?_, ?_⟩⟩
+    · simpa [anglePowerPrev, affine, add, mul, pow, evalF, DefinedF, A] using And.intro h.1.1 hp
+    · simpa [rootQuad, quadraticBase, add, mul, pow, evalF, DefinedF, K.pow_two, Q] using h.2.1
+    · simpa [rootQuad, quadraticBase, add, mul, pow, evalF, K.pow_two, s, Q] using
+        mul_ne_zero hz0 (right_ne_zero_of_mul h.2.2)
+  · filter_upwards [source] with z hz
+    have h := unpack z hz
+    have ha := angleDef env Φ z h.1.1
+    have hz0 : z ≠ 0 := fun eq => h.2.2 (by simp [eq])
+    have ep := angleEval env Φ z
+    simp only [recEnv, List.mem_singleton] at ha ep
+    simp [rootInverseResult, rootQuad, quadraticBase, anglePower, affine, add, mul, pow,
+      evalF, DefinedF, recEnv, K.pow_two, toIntNegOne, negOneDomain K, ha, ep,
+      show P.powDefined (env "a" + env "b" * evalF I P (Function.update env "x" z) U) (env "p") from h.1.2,
+      show I.rootDefined (env "d" + env "e" * z^2) 2 from h.2.1, hd, hz0]
+  · have residual := slopes _ (List.mem_singleton_self _)
+    norm_num [rootInverseResidual, rootQuad, quadraticBase, anglePowerPrev, affine, add, mul, pow,
+      evalF, K.pow_two, K.pow_neg_one, ← sub_eq_add_neg] at residual
+    have quad : HasDerivAt Q (env "e" * (2*t)) t := by
+      simpa [Q] using (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
+    have slope : HasDerivAt s (env "e" * t / s t) t := by
+      refine ((R.slope _ point.2.1 hs).comp t quad).congr_deriv ?_
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      ring
+    have H := rootInverseAngleSlope K ht hd hs hD he sq slope (angle env t point.1.1 hD) point.1.2
+    have result := H.add (residual.const_mul (env "b"*env "c"*env "p"))
+    simp only [rootInverseSource, rootInverseResult, rootQuad, quadraticBase, anglePower, affine, add, mul,
+      pow, evalF, K.pow_two, K.pow_neg_one, List.map_cons, List.map_nil, angleEval env Φ]
+    convert result using 1
+    · funext z
+      have ep := angleEval env Φ z
+      simp only [recEnv, List.mem_singleton] at ep
+      simp [recEnv, A, s, Q, div_eq_mul_inv, ep, K.pow_two, K.pow_neg_one]
+      ring
+    · simp [A, s, Q, div_eq_mul_inv, K.pow_two, K.pow_neg_one, sub_eq_add_neg]
+
+private theorem directRootInverse_holdsF (K : PowerCalc I P) (R : RootTwoCalc I) (C : AtanhCalc I) :
+    AntiderivRecHoldsF I P "x" IntegrationRec136.rubi734r89.conditions IntegrationRec136.rubi734r89.body
+      IntegrationRec136.rubi734r89.result IntegrationRec136.rubi734r89.integrals := by
+  exact rootInverse_holdsF K R (atanh cx) _ (List.getElem_mem (l := IntegrationRec136.rubi734r89.conditions) (n := 0) (by decide))
+    (fun _ _ h _ => angleSlope C h.2) (fun _ _ _ => rfl) (fun _ _ _ h => h)
+
+private theorem reciprocalRootInverse_holdsF (K : PowerCalc I P) (R : RootTwoCalc I) (C : AtanhCalc I) :
+    AntiderivRecHoldsF I P "x" Lp48HyperRules.cothRootInverse.conditions Lp48HyperRules.cothRootInverse.body
+      Lp48HyperRules.cothRootInverse.result Lp48HyperRules.cothRootInverse.integrals := by
+  refine rootInverse_holdsF K R (atanh inverseCx) _
+    (List.getElem_mem (l := Lp48HyperRules.cothRootInverse.conditions) (n := 0) (by decide)) ?_ ?_ ?_
+  · intro env t h hd
+    have hn : env "c" * t ≠ 0 := ((definedInv K _ cx).mp h.1).2
+    have ha : I.fnDefined .arctanh ((env "c" * t)⁻¹) := by
+      simpa [inverseCx, cx, atanh, mul, pow, evalF, K.pow_neg_one] using h.2
+    simpa [inverseCx, cx, atanh, mul, pow, evalF, K.pow_neg_one] using reciprocalAngleSlope C (a := env "a") hn hd ha
+  · intro env Φ z
+    simp [inverseCx, cx, atanh, mul, pow, evalF, recEnv]
+  · intro env Φ z h
+    simpa [inverseCx, cx, atanh, mul, pow, DefinedF, evalF, recEnv] using h
+
+theorem rubi734r89_holdsF_real : IntegrationRec136.rubi734r89.HoldsF .real :=
+  directRootInverse_holdsF PowerCalc.real realRootTwoCalc realAtanhCalc
+
+theorem rubi734r89_holdsF_complex : IntegrationRec136.rubi734r89.HoldsF .complex :=
+  directRootInverse_holdsF PowerCalc.complex complexRootTwoCalc complexAtanhCalc
+
+theorem cothRootInverse_holdsF_real : Lp48HyperRules.cothRootInverse.HoldsF .real :=
+  reciprocalRootInverse_holdsF PowerCalc.real realRootTwoCalc realAtanhCalc
+
+theorem cothRootInverse_holdsF_complex : Lp48HyperRules.cothRootInverse.HoldsF .complex :=
+  reciprocalRootInverse_holdsF PowerCalc.complex complexRootTwoCalc complexAtanhCalc
 
 end OSR.Rubi.Section7_3_4
