@@ -13,8 +13,8 @@ public import OSR.Rubi.Section1_2_1_3
 # Fractional powers: verification records
 
 Each entry names an Integration rule, exactly as the v1 catalogue states it,
-and the theorems of `CRule.HoldsF` that prove it under the extension
-`fractional_powers/1`.  The exporter checks the rule against the v1
+and the theorems that prove it (`CRule.HoldsF`) or refute it (`¬ CRule.HoldsF`)
+under the extension `fractional_powers/1`.  The exporter checks the rule against the v1
 catalogue, the type of each theorem and its axioms, and writes these records
 to their own file; the v1 records are untouched.
 
@@ -41,12 +41,21 @@ theorem complex_pow_cmp1 {u : ℂ} (hu : u ≠ 0) (p : ℂ) :
   change u ^ p = _
   rw [Complex.cpow_def_of_ne_zero hu, mul_comm]
 
-/-- A verification record of the extension. -/
+/-- A verification record of the extension: theorems proving `CRule.HoldsF rule d`
+(`proofs`) or refuting it, `¬ CRule.HoldsF rule d` (`counterexamples`), per domain, as
+`OSR.Calculus.CEntry` records them for v1.  A domain has at most one of the two. -/
 structure Entry where
   rule : CRule
   ruleDecl : Lean.Name
   proofs : List (Domain × Lean.Name)
+  counterexamples : List (Domain × Lean.Name) := []
   deriving Repr, Inhabited
+
+/-- Whether the record lists each domain at most once, so no domain is both proved and
+refuted. -/
+def Entry.domainsDistinct (e : Entry) : Bool :=
+  let ds := (e.proofs ++ e.counterexamples).map (·.1)
+  ds.eraseDups.length == ds.length
 
 /-- The records of `fractional_powers/1`, in the order of the v1 catalogue's
 source files. -/
