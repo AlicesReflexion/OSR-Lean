@@ -36,15 +36,16 @@ check: gen
 verify-changed base="sharom/main" *options:
 	python3 scripts/verify_changed.py {{base}} {{options}}
 
-# Audit proofs and export the interchange JSON to `out`.
-export out="generated":
-	python3 scripts/aggregate.py --check || (echo "generated module lists are out of date: run just build" && exit 1)
-	OSR_OUT_DIR={{out}} OSR_SOURCE_DIGEST=$(scripts/source-digest.sh) lake env lean scripts/Export.lean
+# Audit proofs and export the interchange JSON: `just export [OUT] [--full]`, OUT
+# defaulting to `generated`.  Sections unchanged since the last export come from
+# the cache in .lake/export-cache; `--full` audits and exports everything anew.
+export *args:
+	python3 scripts/export.py {{args}}
 
-# Export twice and require byte-identical output.
+# Export in full and incrementally, and require byte-identical output.
 determinism:
 	rm -rf /tmp/osr-a /tmp/osr-b
-	just export /tmp/osr-a
+	just export /tmp/osr-a --full
 	just export /tmp/osr-b
 	diff -r /tmp/osr-a /tmp/osr-b
 

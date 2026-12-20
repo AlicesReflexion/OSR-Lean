@@ -252,6 +252,8 @@ OSR/Integration.lean   RUBI antiderivative rules (13) and the Integration catalo
 OSR/Export.lean        pure JSON rendering
 scripts/Export.lean    audit (types, axioms, registry, termination proofs),
                        generation of rule set, reports and conformance cases
+scripts/export.py      `just export`: runs Export.lean, reusing the audit of
+                       catalogue sections whose inputs did not change
 schemas/               JSON Schema of the generated rule set
 OSRTest/               `#guard` tests and examples
 ```
