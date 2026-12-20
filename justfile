@@ -29,6 +29,11 @@ doc:
 check: gen
 	python3 scripts/aggregate.py modules | xargs -P "${OSR_CHECK_JOBS:-1}" -I{} sh -c 'lake env leanchecker {} || exit 255'
 
+# Verify a change against `base`: build, leanchecker replay of only the modules
+# changed since `base` (OSR_CHECK_JOBS in parallel), export, and validate.
+verify-changed base="sharom/main":
+	python3 scripts/verify_changed.py {{base}}
+
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":
 	python3 scripts/aggregate.py --check || (echo "generated module lists are out of date: run just build" && exit 1)
