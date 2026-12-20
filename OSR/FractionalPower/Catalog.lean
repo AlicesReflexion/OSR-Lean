@@ -4,6 +4,7 @@ public import OSR.FractionalPower.Direct
 public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
+public import OSR.FractionalPower.Counterexamples
 public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section1_2_1_3
 
@@ -219,6 +220,24 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_complex)] },
   { rule := Rubi.Section1_2_1_3.rubi1213r177, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r177,
     proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_real),
-      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] }]
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] },
+  { rule := Rubi.Section1_1_1_1.r1111c26, ruleDecl := ``Rubi.Section1_1_1_1.r1111c26, proofs := [],
+    counterexamples := [(.real, ``Counterexamples.r1111c26_counterexample_holdsF_real),
+      (.complex, ``Counterexamples.r1111c26_counterexample_holdsF_complex)] },
+  { rule := Rubi.Section1_1_1_1.r1111c37, ruleDecl := ``Rubi.Section1_1_1_1.r1111c37, proofs := [],
+    counterexamples := [(.real, ``Counterexamples.r1111c37_counterexample_holdsF_real),
+      (.complex, ``Counterexamples.r1111c37_counterexample_holdsF_complex)] },
+  { rule := Lp50Algebra.r1212c1Nondeg, ruleDecl := ``Lp50Algebra.r1212c1Nondeg, proofs := [],
+    counterexamples := [(.real, ``Counterexamples.r1212c1Nondeg_counterexample_holdsF_real),
+      (.complex, ``Counterexamples.r1212c1Nondeg_counterexample_holdsF_complex)] },
+  { rule := Lp52Algebra.r1212c79, ruleDecl := ``Lp52Algebra.r1212c79, proofs := [],
+    counterexamples := [(.real, ``Counterexamples.r1212c79_counterexample_holdsF_real),
+      (.complex, ``Counterexamples.r1212c79_counterexample_holdsF_complex)] },
+  { rule := TrinomialWeight.split35, ruleDecl := ``TrinomialWeight.split35, proofs := [],
+    counterexamples := [(.real, ``Counterexamples.split35_counterexample_holdsF_real),
+      (.complex, ``Counterexamples.split35_counterexample_holdsF_complex)] },
+  { rule := TrinomialWeight.split39, ruleDecl := ``TrinomialWeight.split39, proofs := [],
+    counterexamples := [(.real, ``Counterexamples.split39_counterexample_holdsF_real),
+      (.complex, ``Counterexamples.split39_counterexample_holdsF_complex)] }]
 
 end OSR.FractionalPower
