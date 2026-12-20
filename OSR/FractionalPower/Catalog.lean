@@ -5,6 +5,8 @@ public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
 public import OSR.Rubi.Section1_1_1_1
+public import OSR.Rubi.Section7_3StatedExpArctanh
+public import OSR.Rubi.Section5_7StatedInverse
 public import OSR.Rubi.Section1_2_1_3
 public import OSR.Rubi.Section1_2_1_2
 public import OSR.Rubi.Section1_2_1_3List
@@ -6309,6 +6311,104 @@ def catalogPart22 : List Entry := [
   { rule := Rubi.Section5_3_4.rubi534r30, ruleDecl := ``Rubi.Section5_3_4.rubi534r30,
     proofs := [(.real, ``Rubi.Section4_5StatedMore.rubi534r30_holdsF_real)] }]
 
+def catalogPart23 : List Entry := [
+  { rule := Rubi.Section7_3_3List.rubi733r4Expo, ruleDecl := ``Rubi.Section7_3_3List.rubi733r4Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r4Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.r736c4, ruleDecl := ``Rubi.Section7_3_6.r736c4,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.r736c4_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r3Expo, ruleDecl := ``Rubi.Section7_3_6.rubi733r3Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r3Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r8, ruleDecl := ``Rubi.Section7_3_6.rubi733r8,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r8_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r11, ruleDecl := ``Rubi.Section7_3_6.rubi733r11,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r11_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r16Expo, ruleDecl := ``Rubi.Section7_3_6.rubi733r16Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r16Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r17Expo, ruleDecl := ``Rubi.Section7_3_6.rubi733r17Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r17Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r26, ruleDecl := ``Rubi.Section7_3_6.rubi733r26,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r26_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r27, ruleDecl := ``Rubi.Section7_3_6.rubi733r27,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r27_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r19Expo, ruleDecl := ``Rubi.Section7_3_6.rubi733r19Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r19Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r20Expo, ruleDecl := ``Rubi.Section7_3_6.rubi733r20Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r20Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r29, ruleDecl := ``Rubi.Section7_3_6.rubi733r29,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r29_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r30, ruleDecl := ``Rubi.Section7_3_6.rubi733r30,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r30_holdsF_real)] },
+  { rule := Rubi.Section7_3_3List.rubi733r52, ruleDecl := ``Rubi.Section7_3_3List.rubi733r52,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r52_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.r736c56, ruleDecl := ``Rubi.Section7_3_6.r736c56,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.r736c56_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r61, ruleDecl := ``Rubi.Section7_3_6.rubi733r61,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r61_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r62, ruleDecl := ``Rubi.Section7_3_6.rubi733r62,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r62_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r64, ruleDecl := ``Rubi.Section7_3_6.rubi733r64,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r64_holdsF_real)] },
+  { rule := Rubi.Section7_3_3List.rubi733r2Expo, ruleDecl := ``Rubi.Section7_3_3List.rubi733r2Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r2Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r10Expo, ruleDecl := ``Rubi.Section7_3_6.rubi733r10Expo,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r10Expo_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r36, ruleDecl := ``Rubi.Section7_3_6.rubi733r36,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r36_holdsF_real)] },
+  { rule := Rubi.Section7_3_3List.rubi733r53, ruleDecl := ``Rubi.Section7_3_3List.rubi733r53,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r53_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r69, ruleDecl := ``Rubi.Section7_3_6.rubi733r69,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r69_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r71, ruleDecl := ``Rubi.Section7_3_6.rubi733r71,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r71_holdsF_real)] },
+  { rule := Rubi.Section7_3_6.rubi733r66, ruleDecl := ``Rubi.Section7_3_6.rubi733r66,
+    proofs := [(.real, ``Rubi.Section7_3StatedExpArctanh.rubi733r66_holdsF_real)] }]
+
+def catalogPart24 : List Entry := [
+  { rule := Rubi.Section7_5_2.rubi752r15, ruleDecl := ``Rubi.Section7_5_2.rubi752r15,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r15_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r16, ruleDecl := ``Rubi.Section7_5_2.rubi752r16,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r16_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r19, ruleDecl := ``Rubi.Section7_5_2.rubi752r19,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r19_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r24, ruleDecl := ``Rubi.Section7_5_2.rubi752r24,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r24_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r20, ruleDecl := ``Rubi.Section7_5_2.rubi752r20,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r20_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r21, ruleDecl := ``Rubi.Section7_5_2.rubi752r21,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r21_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r25, ruleDecl := ``Rubi.Section7_5_2.rubi752r25,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r25_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r26, ruleDecl := ``Rubi.Section7_5_2.rubi752r26,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r26_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r28, ruleDecl := ``Rubi.Section7_5_2.rubi752r28,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r28_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r30, ruleDecl := ``Rubi.Section7_5_2.rubi752r30,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r30_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r27, ruleDecl := ``Rubi.Section7_5_2.rubi752r27,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r27_holdsF_real)] },
+  { rule := Rubi.Section7_5_2.rubi752r29, ruleDecl := ``Rubi.Section7_5_2.rubi752r29,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi752r29_holdsF_real)] },
+  { rule := Rubi.Section5_5_2.rubi552r15, ruleDecl := ``Rubi.Section5_5_2.rubi552r15,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi552r15_holdsF_real)] },
+  { rule := Rubi.Section5_5_2.rubi552r16, ruleDecl := ``Rubi.Section5_5_2.rubi552r16,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi552r16_holdsF_real)] },
+  { rule := Rubi.Section5_5_1.rubi551r1, ruleDecl := ``Rubi.Section5_5_1.rubi551r1,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi551r1_holdsF_real)] },
+  { rule := Rubi.Section5_5_1.rubi551r2, ruleDecl := ``Rubi.Section5_5_1.rubi551r2,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi551r2_holdsF_real)] },
+  { rule := Rubi.Section5_5_1.rubi551r7, ruleDecl := ``Rubi.Section5_5_1.rubi551r7,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi551r7_holdsF_real)] },
+  { rule := Rubi.Section5_5_1.rubi551r8, ruleDecl := ``Rubi.Section5_5_1.rubi551r8,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi551r8_holdsF_real)] },
+  { rule := Rubi.Section7_3_5.rubi732r13U, ruleDecl := ``Rubi.Section7_3_5.rubi732r13U,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi732r13U_holdsF_real)] },
+  { rule := Rubi.Section7_3_5.rubi732r14, ruleDecl := ``Rubi.Section7_3_5.rubi732r14,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi732r14_holdsF_real)] },
+  { rule := Rubi.Section7_3_2.rubi732r11, ruleDecl := ``Rubi.Section7_3_2.rubi732r11,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi732r11_holdsF_real)] },
+  { rule := Rubi.Section7_3_2.rubi732r12, ruleDecl := ``Rubi.Section7_3_2.rubi732r12,
+    proofs := [(.real, ``Rubi.Section5_7StatedInverse.rubi732r12_holdsF_real)] }]
+
 /-- The records of `fractional_powers/1`, in the order of the v1 catalogue's
 source files. -/
 def catalog : List Entry :=
@@ -6333,6 +6433,8 @@ def catalog : List Entry :=
   catalogPart19 ++
   catalogPart20 ++
   catalogPart21 ++
-  catalogPart22
+  catalogPart22 ++
+  catalogPart23 ++
+  catalogPart24
 
 end OSR.FractionalPower
