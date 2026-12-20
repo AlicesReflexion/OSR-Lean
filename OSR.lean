@@ -219,6 +219,11 @@ public import OSR.Export
 public import OSR.FractionalPower.Catalog
 public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section7
+public import OSR.Rubi.Section2_3Stated
+public import OSR.Rubi.Section4Stated
+public import OSR.Rubi.Section5Stated
+public import OSR.Rubi.Section6Stated
+public import OSR.Rubi.Section7Stated
 public import OSR.Rubi.Section1_2_1_2
 public import OSR.Rubi.Section1_2_1_3
 public import OSR.Rubi.Section1_2_1_3List
