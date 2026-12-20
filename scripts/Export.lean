@@ -1,4 +1,4 @@
-import OSR
+import OSR.Generated.All
 
 /-!
 # Export and audit
@@ -755,8 +755,8 @@ def calcSeeds : List (String × Calculus.CTerm) :=
 /-- Inputs of the Integration set: every rule pattern, the patterns with
 another bound variable, and inputs no rule matches. -/
 def intSeeds : List (String × Calculus.CTerm) :=
-  (Integration.catalog.map fun e => (s!"pattern.{e.rule.id}", .integral e.rule.x e.rule.body)) ++
-  (Integration.catalog.map fun e =>
+  (Catalogue.integration.map fun e => (s!"pattern.{e.rule.id}", .integral e.rule.x e.rule.body)) ++
+  (Catalogue.integration.map fun e =>
     (s!"renamed.{e.rule.id}", .integral "t" (e.rule.body.subst [(e.rule.x, .var "t")]))) ++
   [("independent.body_mentions_bound", .integral "t" tvar),
    ("independent.constant_of_other_variable", .integral "t" (.app1 .sin (.var "u"))),
@@ -805,7 +805,7 @@ lambda or a value, so normalization takes at most one step
 def integrationSet : CalcSet where
   name := "integration"
   title := "Integration"
-  catalog := Integration.catalog
+  catalog := Catalogue.integration
   notMigrated := Integration.notMigrated ++ IntegrationRelease4173.notMigrated
   seeds := intSeeds
   statement := "An antiderivative rule `int(λx. F) ⟶ λx. G` (`calculus1#int`) states that
@@ -998,7 +998,7 @@ unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verifi
   let r ← evalCRule e.ruleDecl
   unless r == e.rule do
     throwError "{e.rule.id}: extension record differs from declaration {e.ruleDecl}"
-  let some v1 := Integration.catalog.find? (·.rule.id == e.rule.id)
+  let some v1 := Catalogue.integration.find? (·.rule.id == e.rule.id)
     | throwError "{e.rule.id}: not in the v1 Integration catalogue"
   unless v1.rule == e.rule && v1.ruleDecl == e.ruleDecl do
     throwError "{e.rule.id}: extension record differs from the v1 catalogue entry"
@@ -1074,11 +1074,11 @@ def fractionalSemantics : Json := Json.mkObj [
   ("reference", jstr "OSR.FractionalPower in OpenSymbolicRules/Lean (OSR/FractionalPower/Semantics.lean)")]
 
 unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat := do
-  let ids := FractionalPower.catalog.map (·.rule.id)
+  let ids := Catalogue.fractional.map (·.rule.id)
   unless ids.eraseDups.length == ids.length do
     throwError "duplicate rule identifiers in the fractional-power records"
   let mut audited := []
-  for e in FractionalPower.catalog do
+  for e in Catalogue.fractional do
     audited := audited ++ [(e, ← withCurrHeartbeats (auditFractionalEntry e))]
   let env ← getEnv
   let moduleOf (env : Environment) (v : Verification) : String :=

@@ -22,6 +22,9 @@
 # Build outputs and local state
 .lake/
 generated/
+# Module lists written by scripts/aggregate.py
+OSR/Generated/
+OSRTest/Generated/
 .git/
 .DS_Store
 
