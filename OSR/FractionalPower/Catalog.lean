@@ -5,6 +5,7 @@ public import OSR.FractionalPower.Linear
 public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
 public import OSR.Rubi.Section1_1_1_1
+public import OSR.Rubi.Section1_1_2_4
 public import OSR.Rubi.Section1_2_1_3
 
 @[expose] public section
@@ -219,6 +220,33 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_complex)] },
   { rule := Rubi.Section1_2_1_3.rubi1213r177, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r177,
     proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_real),
-      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] }]
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] },
+  { rule := Lp40Algebra.r1124c1, ruleDecl := ``Lp40Algebra.r1124c1,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c1_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c1_holdsF_complex)] },
+  { rule := Lp41AlgebraRepairs.r1124c2Nondeg, ruleDecl := ``Lp41AlgebraRepairs.r1124c2Nondeg,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c2Nondeg_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c2Nondeg_holdsF_complex)] },
+  { rule := Lp41AlgebraRepairs.r1124c3Nondeg, ruleDecl := ``Lp41AlgebraRepairs.r1124c3Nondeg,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c3Nondeg_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c3Nondeg_holdsF_complex)] },
+  { rule := Lp41AlgebraRepairs.r1124c22Nondeg, ruleDecl := ``Lp41AlgebraRepairs.r1124c22Nondeg,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c22Nondeg_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c22Nondeg_holdsF_complex)] },
+  { rule := Lp42Algebra.r1124c19, ruleDecl := ``Lp42Algebra.r1124c19,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c19_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c19_holdsF_complex)] },
+  { rule := Lp42AlgebraScale.r1124c11Nondeg, ruleDecl := ``Lp42AlgebraScale.r1124c11Nondeg,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c11Nondeg_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c11Nondeg_holdsF_complex)] },
+  { rule := Lp45Algebra.r1124c49, ruleDecl := ``Lp45Algebra.r1124c49,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c49_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c49_holdsF_complex)] },
+  { rule := Lp43Algebra.r1124c50, ruleDecl := ``Lp43Algebra.r1124c50,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c50_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c50_holdsF_complex)] },
+  { rule := Lp45Algebra.r1124c62, ruleDecl := ``Lp45Algebra.r1124c62,
+    proofs := [(.real, ``Rubi.Section1_1_2_4.r1124c62_holdsF_real),
+      (.complex, ``Rubi.Section1_1_2_4.r1124c62_holdsF_complex)] }]
 
 end OSR.FractionalPower
