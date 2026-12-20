@@ -238,5 +238,6 @@ public import OSR.Rubi.Section1_2_2_1
 public import OSR.Rubi.Section1_1_1_2
 public import OSR.Rubi.Section1_1_2_Even
 public import OSR.Rubi.Section1_1_2_Linear
+public import OSR.Rubi.Section1_1_1_4
 
 @[expose] public section
