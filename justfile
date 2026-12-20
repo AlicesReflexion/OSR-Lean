@@ -954,6 +954,7 @@ check:
 	lake env leanchecker OSR.FractionalPower.Binomial
 	lake env leanchecker OSR.FractionalPower.Quadratic
 	lake env leanchecker OSR.FractionalPower.TrinomialToolkit
+	lake env leanchecker OSR.FractionalPower.Counterexamples
 	lake env leanchecker OSR.FractionalPower.Catalog
 
 # Audit proofs and export the interchange JSON to `out`.
