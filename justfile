@@ -984,7 +984,6 @@ check:
 	lake env leanchecker OSR.FractionalPower.TrinomialToolkit
 	lake env leanchecker OSR.FractionalPower.Counterexamples
 	lake env leanchecker OSR.FractionalPower.Functions
-	lake env leanchecker OSR.FractionalPower.Functions
 	lake env leanchecker OSR.FractionalPower.InverseFunctions
 	lake env leanchecker OSR.FractionalPower.Catalog
 
