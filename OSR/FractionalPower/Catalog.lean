@@ -6,6 +6,36 @@ public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
 public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section1_2_1_3
+public import OSR.Rubi.Section1_2_1_2
+public import OSR.Rubi.Section1_2_1_3List
+public import OSR.Rubi.Section1_2_2_4
+public import OSR.Rubi.Section1_2_3_4
+public import OSR.Rubi.Section1_2_3_3
+public import OSR.Rubi.Section1_1_1_3
+public import OSR.FractionalPower.Counterexamples
+public import OSR.Rubi.Section1_1_3_5
+public import OSR.Rubi.Section1_1_3_4_Full
+public import OSR.Rubi.Section1_1_3_3
+public import OSR.Rubi.Section1_1_3_6
+public import OSR.Rubi.Section1_1_2_8
+public import OSR.Rubi.Section1_2_1_5
+public import OSR.Rubi.Section1_1_2_4
+public import OSR.Rubi.Section1_1_3_2
+public import OSR.Rubi.Section1_4_1
+public import OSR.Rubi.Section1_2_2_1
+public import OSR.Rubi.Section1_1_1_2
+public import OSR.Rubi.Section1_1_2_Even
+public import OSR.Rubi.Section1_1_2_Linear
+public import OSR.Rubi.Section1_1_1_4
+public import OSR.Rubi.Section1_2_3_2
+public import OSR.Rubi.Section2_3
+public import OSR.Rubi.Section1_1_3_1
+public import OSR.Rubi.Section4_1_1
+public import OSR.Rubi.Section4_1_2
+public import OSR.Rubi.Section4_1_3
+public import OSR.Rubi.Section4_3
+public import OSR.Rubi.Section4_5_1
+public import OSR.Rubi.Section4_5_3
 
 @[expose] public section
 
