@@ -15,6 +15,9 @@ public import OSR.Rubi.Section1StatedVariantsB
 public import OSR.Rubi.Section1StatedVariantsC
 public import OSR.Rubi.Section4StatedVariants
 public import OSR.Rubi.Section2_3_6StatedVariants
+public import OSR.Rubi.Section1StatedVariantsG
+public import OSR.Rubi.Section1StatedVariantsH
+public import OSR.Rubi.Section3_4StatedVariantsG
 public import OSR.Rubi.Stated
 public import OSR.Calculus
 public import OSR.IntegrationCandidate
@@ -27420,6 +27423,9 @@ def catalog : List CEntry :=
     Rubi.Section1StatedVariantsC.entries ++
     Rubi.Section4StatedVariants.entries ++
     Rubi.Section2_3_6StatedVariants.entries ++
+    Rubi.Section1StatedVariantsG.entries ++
+    Rubi.Section1StatedVariantsH.entries ++
+    Rubi.Section3_4StatedVariantsG.entries ++
     Rubi.Stated.entries
 
 theorem catalog_wellFormed : ∀ e ∈ catalog,
@@ -27427,6 +27433,12 @@ theorem catalog_wellFormed : ∀ e ∈ catalog,
   intro e he
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Stated.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section3_4StatedVariantsG.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1StatedVariantsH.entries_wellFormed e h
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Section1StatedVariantsG.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Section2_3_6StatedVariants.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h
