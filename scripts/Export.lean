@@ -987,11 +987,13 @@ conformance cases.
 /-! ## Fractional powers (extension `fractional_powers/1`) -/
 
 /-- Audit one record of the extension: the rule is the v1 catalogue's rule,
-and each proof is a theorem of type exactly
-`OSR.Calculus.CRule.HoldsF <decl> <domain>` with the standard axioms.  The
-mapping assurance is that of the rule's symbols other than `arith1#power`,
-whose extension reading is related to CMP 1 by `real_pow_cmp1` and
-`complex_pow_cmp1`. -/
+each proof is a theorem of type exactly
+`OSR.Calculus.CRule.HoldsF <decl> <domain>` and each counterexample one of type
+exactly `¬ OSR.Calculus.CRule.HoldsF <decl> <domain>`, with the standard axioms,
+and no domain is listed twice.  The mapping assurance is that of the rule's
+symbols other than `arith1#power`, whose extension reading is related to CMP 1
+by `real_pow_cmp1` and `complex_pow_cmp1`; a counterexample is never
+certified, as in v1. -/
 unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verification) := do
   let r ← evalCRule e.ruleDecl
   unless r == e.rule do
@@ -1029,6 +1031,34 @@ unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verifi
       mappingAssurance := assurance
       certified := assurance.certifiable }
     out := out ++ [v]
+  unless e.domainsDistinct do
+    throwError "{e.rule.id}: a domain is listed twice (a proof and a counterexample, or two of either)"
+  for (d, thm) in e.counterexamples do
+    let some info := (← getEnv).find? thm
+      | throwError "{e.rule.id}: counterexample {thm} does not exist"
+    unless info matches .thmInfo _ do
+      throwError "{e.rule.id}: {thm} is not a theorem"
+    let domainConst := match d with
+      | .real => ``OSR.Domain.real
+      | .complex => ``OSR.Domain.complex
+      | .boolean => ``OSR.Domain.boolean
+    let expected := mkApp (mkConst ``Not) (mkApp2 (mkConst ``OSR.Calculus.CRule.HoldsF)
+      (mkConst e.ruleDecl) (mkConst domainConst))
+    unless info.type == expected do
+      throwError "{e.rule.id}: {thm} has type{indentExpr info.type}\nexpected{indentExpr expected}"
+    let axioms := (← collectAxioms thm).toList.mergeSort (·.toString ≤ ·.toString)
+    let forbidden := axioms.filter (· ∉ standardAxioms)
+    unless forbidden.isEmpty do
+      throwError "{e.rule.id}: {thm} depends on forbidden axioms {forbidden}"
+    let v : Verification := {
+      domain := d
+      status := .counterexample
+      theoremName := some thm
+      statement := some s!"¬ OSR.Calculus.CRule.HoldsF {e.ruleDecl} {domainConst}"
+      axioms := axioms
+      mappingAssurance := Registry.mappingAssurance (e.rule.symbols.filter (· != powerSymbol)) d
+      certified := false }
+    out := out ++ [v]
   return out
 
 /-- The extension's semantics, as exported. -/
@@ -1059,6 +1089,7 @@ unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat :=
     (audited.filter fun (_, vs) => vs.any fun v => v.domain == d && p v).length
   let dom (d : Domain) := Json.mkObj [
     ("proved", toJson (count d (·.status == .proved))),
+    ("counterexample", toJson (count d (·.status == .counterexample))),
     ("certified", toJson (count d (·.certified)))]
   let doc := Json.mkObj [
     ("osr_format", jstr formatVersion),
@@ -1082,7 +1113,9 @@ unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat :=
   let cell (vs : List Verification) (d : Domain) : String :=
     match vs.find? (·.domain == d) with
     | some v => s!"`{(v.theoremName.map toString).getD "—"}`" ++
-        (if v.certified then " (certified)" else s!" (not certified: {v.mappingAssurance.key} mapping)")
+        (if v.status == .counterexample then " (counterexample)"
+         else if v.certified then " (certified)"
+         else s!" (not certified: {v.mappingAssurance.key} mapping)")
     | none => "—"
   let rows := audited.map fun (e, vs) => s!"| `{e.rule.id}` | {cell vs .real} | {cell vs .complex} |"
   let md := s!"# Integration under `{FractionalPower.extensionId}`
@@ -1104,6 +1137,7 @@ records in `integration.osr.json` are unchanged.
 |---|---|---|
 | Records | {audited.length} | {audited.length} |
 | Proved | {count .real (·.status == .proved)} | {count .complex (·.status == .proved)} |
+| Counterexamples | {count .real (·.status == .counterexample)} | {count .complex (·.status == .counterexample)} |
 | Certified | {count .real (·.certified)} | {count .complex (·.certified)} |
 
 | Rule | ℝ | ℂ |

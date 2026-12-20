@@ -193,6 +193,12 @@ theorem r27_order_free_not_fractional :
   (OSR.Integration.catalog.find? (·.rule.id == e.rule.id)).any (·.rule == e.rule)
 #guard (FractionalPower.catalog.map (·.rule.id)).eraseDups.length == FractionalPower.catalog.length
 
+-- A record lists each domain at most once: no domain is both proved and refuted
+-- under the extension, and none has two proofs or two counterexamples.
+#guard FractionalPower.catalog.all (·.domainsDistinct)
+#guard !(FractionalPower.Entry.mk default `r [(.real, `p)] [(.real, `c)]).domainsDistinct
+#guard (FractionalPower.Entry.mk default `r [(.complex, `p)] [(.real, `c)]).domainsDistinct
+
 -- The integer order-free variants keep `n ∈ ℤ`, drop the order conditions, and are
 -- proved under v1 and under the extension.
 #guard ["27", "28", "29"].all fun k =>
