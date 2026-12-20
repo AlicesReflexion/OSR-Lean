@@ -12,7 +12,8 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
 2. write the generated module lists (`scripts/aggregate.py`) and build `OSR` and `OSRTest`
    (the tests run at elaboration); Lake rebuilds only modules whose inputs changed;
 3. replay the changed OSR modules with `leanchecker`, `OSR_CHECK_JOBS` at a time (default 1;
-   each replay needs about 3 GB), plus the generated catalogue when a catalogue changed;
+   each replay needs about 3 GB), plus the generated catalogue when a catalogue changed
+   (`--replay-since REV` replays only what changed since REV instead);
    the export (4) runs beside the replays;
 4. export to DIR (default `generated`), which audits every record of the catalogues;
 5. validate the export against the interchange schema.
@@ -25,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -98,14 +100,21 @@ def strip_comments(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
     return out
 
 
+START = time.monotonic()
+
+
 def step(title: str) -> None:
-    print(f"== {title}", flush=True)
+    elapsed = int(time.monotonic() - START)
+    print(f"== [{elapsed // 60}m{elapsed % 60:02d}s] {title}", flush=True)
 
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("base", nargs="?")
     ap.add_argument("--out", default="generated")
+    ap.add_argument("--replay-since", metavar="REV",
+                    help="replay only modules changed since REV (default: BASE), e.g. a commit "
+                         "whose modules were already replayed")
     a = ap.parse_args(argv)
     out = a.out
     base = resolve_base(a.base or "sharom/main", explicit=a.base is not None)
@@ -131,8 +140,10 @@ def main(argv: list[str]) -> int:
         print("FAILED: build")
         return 1
 
-    mods = sorted({".".join(Path(f).with_suffix("").parts) for f in lean if f.startswith("OSR/")})
-    if any(CATALOGUE_INPUTS.match(f) for f in lean) or "scripts/aggregate.py" in files:
+    replay_files = changed_files(resolve_base(a.replay_since, True)) if a.replay_since else files
+    replay = [f for f in replay_files if f in lean]
+    mods = sorted({".".join(Path(f).with_suffix("").parts) for f in replay if f.startswith("OSR/")})
+    if any(CATALOGUE_INPUTS.match(f) for f in replay) or "scripts/aggregate.py" in replay_files:
         mods.append("OSR.Generated.Catalogue")
     jobs = max(1, int(os.environ.get("OSR_CHECK_JOBS", "1")))
     step(f"leanchecker on {len(mods)} changed modules ({jobs} at a time), export beside it")
@@ -169,7 +180,7 @@ def main(argv: list[str]) -> int:
     if run(["check-jsonschema", "--schemafile", "schemas/ruleset.schema.json", *paths]).returncode:
         print("FAILED: validate")
         return 1
-    print("verify-changed: passed")
+    step("passed")
     return 0
 
 

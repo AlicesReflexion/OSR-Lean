@@ -31,8 +31,9 @@ check: gen
 
 # Verify a change against `base`: build, leanchecker replay of only the modules
 # changed since `base` (OSR_CHECK_JOBS in parallel), export, and validate.
-verify-changed base="sharom/main":
-	python3 scripts/verify_changed.py {{base}}
+# Options after the base: --out DIR, --replay-since REV (see the script).
+verify-changed base="sharom/main" *options:
+	python3 scripts/verify_changed.py {{base}} {{options}}
 
 # Audit proofs and export the interchange JSON to `out`.
 export out="generated":
