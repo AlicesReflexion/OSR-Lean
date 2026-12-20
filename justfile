@@ -956,6 +956,11 @@ check:
 	lake env leanchecker OSR.Rubi.Section1StatedVariantsC
 	lake env leanchecker OSR.Rubi.Section4StatedVariants
 	lake env leanchecker OSR.Rubi.Section2_3_6StatedVariants
+	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesD
+	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesE
+	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesF
+	lake env leanchecker OSR.Rubi.Section3_4StatedCounterexamples
+	lake env leanchecker OSR.Rubi.Section2_7StatedCounterexamplesMore
 	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesA
 	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesB
 	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesC
