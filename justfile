@@ -940,6 +940,11 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_1_3_4
 	lake env leanchecker OSR.Rubi.Section1_1_3_4_Full
 	lake env leanchecker OSR.Rubi.Section1_1_1_1
+	lake env leanchecker OSR.Rubi.Section2_3Stated
+	lake env leanchecker OSR.Rubi.Section4Stated
+	lake env leanchecker OSR.Rubi.Section5Stated
+	lake env leanchecker OSR.Rubi.Section6Stated
+	lake env leanchecker OSR.Rubi.Section7Stated
 	lake env leanchecker OSR.Rubi.Section1_2_1_2
 	lake env leanchecker OSR.Rubi.Section1_1_1_3
 	lake env leanchecker OSR.Rubi.Section1_1_3_5
@@ -976,6 +981,8 @@ check:
 	lake env leanchecker OSR.FractionalPower.Linear
 	lake env leanchecker OSR.FractionalPower.Binomial
 	lake env leanchecker OSR.FractionalPower.Quadratic
+	lake env leanchecker OSR.FractionalPower.Functions
+	lake env leanchecker OSR.FractionalPower.InverseFunctions
 	lake env leanchecker OSR.FractionalPower.TrinomialToolkit
 	lake env leanchecker OSR.FractionalPower.Counterexamples
 	lake env leanchecker OSR.FractionalPower.Catalog
