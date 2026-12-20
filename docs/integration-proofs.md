@@ -1058,3 +1058,31 @@ refuted in that domain when the row is otherwise only unproved. A row with a
 proved record, such as a v1 proof for integer exponents or a proved variant,
 keeps that status; it is flagged as refuted under the extension (`xr` in
 `site/data.json`), and STATUS.md counts these rows.
+
+
+## Corrected forms of stated Rubi rules
+
+`OSR/Rubi/Corrected.lean` holds corrected variants (V1-R-005g) of mechanically stated
+rules whose replacement or conditions are wrong as Rubi writes them. Each variant keeps
+the parent's pattern and legacy identifier, appends `_corrected` to its identifier, and
+names the parent and the change in a `corrected:` finding. The parent stays stated. The
+proofs are in v1 or under `fractional_powers/1`; the extension records come from
+`Rubi.Corrected.extensionEntries`.
+
+| Parent | Change | Proved |
+|---|---|---|
+| 4.1.0.2 #16 | factor `b^n` in the result (Rubi's is right only at `b = 1`); `a ≠ 0`, `f ≠ 0` | ℝ, ℂ (v1) |
+| 1.2.4.2 #7 | `q = n - 1`, which the replacement assumes; `c ≠ 0` | ℝ, ℂ (extension) |
+| 7.3.3 #43 | residual `artanh(a + b x)` in place of `artanh(a x)`; `b ≠ 0` | ℂ (extension) |
+| 7.3.3 #81 | residual `arccoth(a + b x)` in place of `arccoth(a x)`; factor `(a + b x)² - 1` in place of `1 - (a + b x)²`; `b ≠ 0` | ℝ, ℂ (extension) |
+| 5.3.6 #39 | residual `arctan(a + b x)` in place of `arctan(a x)`; factor `-(1 + (a + b x)²)` in place of `1 + (a + b x)²`; `b ≠ 0` | ℂ (extension) |
+
+The three exponential rules pull `(c + d x + e x²)^p` out of the integral as
+`(c + d x + e x²)^p / R^p`. Their conditions make `c + d x + e x²` a constant multiple
+`κ R` of the quadratic `R`, so the coefficient is locally constant
+(`hasDerivAt_ratio_mul`) wherever both powers are defined. For #81 and #39 the sign of
+`R` is chosen so that `κ > 0`. Then `R^p` is defined wherever `(c + d x + e x²)^p` is:
+a positive multiple keeps a real base positive and a complex base off the cut. With
+Rubi's sign, `R^p` is undefined on the whole real domain of `arccoth` (#81) and
+wherever `1 + (a + b x)²` is a negative real (#39). Over ℝ, the conditions of #43 and
+#39 leave the integrand undefined, so only ℂ is recorded (no vacuous proofs).

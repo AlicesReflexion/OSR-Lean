@@ -102,6 +102,20 @@ open OSR OSR.Calculus OSR.Integration
 
 -- Nonzero variants: each appends conditions to a catalogued or stated rule with the same
 -- pattern, result, residual integrals, and legacy identifier, and is proved in some domain.
+-- Corrected forms: each names a stated, unproved parent in the catalogue with the same
+-- pattern and legacy identifier, changes its result, integrals or conditions, and is proved
+-- in v1 or under `fractional_powers/1`.
+#guard Rubi.Corrected.entries.length == 5
+#guard Rubi.Corrected.entries.all fun v =>
+  match Integration.catalog.find? (fun o => v.rule.id == o.rule.id ++ "_corrected" &&
+      v.findings.any (·.startsWith ("corrected: corrects " ++ o.rule.id ++ ","))) with
+  | none => false
+  | some o => o.rule.legacyId == v.rule.legacyId && o.rule.body == v.rule.body &&
+    (o.rule.result != v.rule.result || o.rule.integrals != v.rule.integrals ||
+      o.rule.conditions != v.rule.conditions) &&
+    o.proofs.isEmpty && v.rule.provenance.method == .derived &&
+    (!v.proofs.isEmpty || Rubi.Corrected.extensionEntries.any (·.1.id == v.rule.id))
+
 #guard Rubi.Nonzero.entries.all fun v =>
   match Integration.catalog.find? (fun o => v.rule.id.startsWith (o.rule.id ++ "_") &&
       o.rule.legacyId == v.rule.legacyId && o.rule.body == v.rule.body) with

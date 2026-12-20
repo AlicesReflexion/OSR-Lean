@@ -10,6 +10,7 @@ public import OSR.IntegrationCorrected
 public import OSR.Rubi.Section1_1_3_4
 public import OSR.Rubi.Stated
 public import OSR.Rubi.Nonzero
+public import OSR.Rubi.Corrected
 public import OSR.Calculus
 public import OSR.IntegrationCandidate
 public import OSR.IntegrationAcosh
@@ -27404,15 +27405,18 @@ theorem catalogMain_wellFormed : ∀ e ∈ catalogMain,
     · exact List.mem_append_right _ h1
 
 /-- The Integration catalogue: the v0.1 corpus, then the rules of the RUBI 4.17.3.0 release
-(`OSR.IntegrationRelease4173`). -/
+(`OSR.IntegrationRelease4173`), and the corrected forms of stated Rubi rules
+(`OSR.Rubi.Corrected`). -/
 def catalog : List CEntry :=
   catalogMain ++ IntegrationRelease4173.entries ++ IntegrationDescendants.entries ++
     IntegrationCorrected.entries ++ Rubi.Section1_1_3_4.entries ++ Rubi.Stated.entries ++
-    Rubi.Nonzero.entries
+    Rubi.Nonzero.entries ++ Rubi.Corrected.entries
 
 theorem catalog_wellFormed : ∀ e ∈ catalog,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
   intro e he
+  rcases List.mem_append.mp he with he | h
+  case inr => exact Rubi.Corrected.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h
   case inr => exact Rubi.Nonzero.entries_wellFormed e h
   rcases List.mem_append.mp he with he | h

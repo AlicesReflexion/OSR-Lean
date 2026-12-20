@@ -7,6 +7,7 @@ public import OSR.FractionalPower.Binomial
 public import OSR.FractionalPower.Quadratic
 public import OSR.Rubi.Section1_1_1_1
 public import OSR.Rubi.Section1_2_1_3
+public import OSR.Rubi.Corrected
 
 @[expose] public section
 
@@ -222,6 +223,7 @@ def catalog : List Entry :=
       (.complex, ``Rubi.Section1_2_1_3.rubi1213r174_holdsF_complex)] },
   { rule := Rubi.Section1_2_1_3.rubi1213r177, ruleDecl := ``Rubi.Section1_2_1_3.rubi1213r177,
     proofs := [(.real, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_real),
-      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] }]
+      (.complex, ``Rubi.Section1_2_1_3.rubi1213r177_holdsF_complex)] }] ++
+  Rubi.Corrected.extensionEntries.map fun (r, n, ps) => { rule := r, ruleDecl := n, proofs := ps }
 
 end OSR.FractionalPower
