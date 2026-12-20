@@ -1,8 +1,8 @@
 module
 
-public import OSR
+public import OSR.Algebra
 
-meta import OSR
+meta import OSR.Algebra
 
 @[expose] public section
 

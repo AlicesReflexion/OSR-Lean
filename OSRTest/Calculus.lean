@@ -1,8 +1,8 @@
 module
 
-public import OSR
+public import OSR.Calculus
 
-meta import OSR
+meta import OSR.Calculus
 
 @[expose] public section
 

@@ -251,7 +251,7 @@ there. All omitted metavariables are zero:
 | 4.1.12 #45, #46 | `a = n = 1`, `m = p = 2` |
 
 No condition is strengthened. The type and axiom audit checks the ten
-refutation theorems, and `OSRTest/Integration.lean` checks that all five
+refutation theorems, and `OSRTest/Integration/Variants.lean` checks that all five
 catalogue entries remain refuted in both domains. The toolchain is Lean
 4.35.0 with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 

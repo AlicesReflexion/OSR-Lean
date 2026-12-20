@@ -1,8 +1,8 @@
 module
 
-public import OSR
+public import OSR.Decide
 
-meta import OSR
+meta import OSR.Decide
 
 @[expose] public section
 

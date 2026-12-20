@@ -1,8 +1,8 @@
 module
 
-public import OSR
+public import OSR.Export
 
-meta import OSR
+meta import OSR.Export
 
 @[expose] public section
 

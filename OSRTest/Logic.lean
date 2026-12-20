@@ -1,8 +1,8 @@
 module
 
-public import OSR
+public import OSR.Logic
 
-meta import OSR
+meta import OSR.Logic
 
 @[expose] public section
 

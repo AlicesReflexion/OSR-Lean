@@ -1,8 +1,10 @@
 module
 
-public import OSR
+public import OSR.Rewrite
+public import OSR.Trigonometry
 
-meta import OSR
+meta import OSR.Rewrite
+meta import OSR.Trigonometry
 
 @[expose] public section
 

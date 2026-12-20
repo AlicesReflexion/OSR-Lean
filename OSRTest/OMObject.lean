@@ -1,8 +1,10 @@
 module
 
-public import OSR
+public import OSR.OMObject
+public import OSR.Trigonometry
 
-meta import OSR
+meta import OSR.OMObject
+meta import OSR.Trigonometry
 
 @[expose] public section
 

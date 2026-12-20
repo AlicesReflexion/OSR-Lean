@@ -1,8 +1,8 @@
 module
 
-public import OSR
+public import OSR.Integration
 
-meta import OSR
+meta import OSR.Integration
 
 @[expose] public section
 

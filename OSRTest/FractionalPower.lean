@@ -1,11 +1,10 @@
 module
 
-public import OSR
 public import OSR.FractionalPower.Catalog
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
-meta import OSR
+meta import OSR.FractionalPower.Catalog
 
 @[expose] public section
 
