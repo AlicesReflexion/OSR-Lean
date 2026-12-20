@@ -29,9 +29,10 @@ doc:
 check: gen
 	python3 scripts/aggregate.py modules | xargs -P "${OSR_CHECK_JOBS:-1}" -I{} sh -c 'lake env leanchecker {} || exit 255'
 
-# Verify a change against `base`: build, leanchecker replay of only the modules
-# changed since `base` (OSR_CHECK_JOBS in parallel), export, and validate.
-# Options after the base: --out DIR, --replay-since REV (see the script).
+# Verify a change against `base`: build and test (only what changed is
+# rebuilt), export, and validate.  Options after the base: --out DIR, --replay
+# (leanchecker replay of the modules changed since `base`, OSR_CHECK_JOBS in
+# parallel), --replay-since REV (see the script).
 verify-changed base="sharom/main" *options:
 	python3 scripts/verify_changed.py {{base}} {{options}}
 

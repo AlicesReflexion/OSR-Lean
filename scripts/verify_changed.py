@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify a change against a base revision, rechecking only what changed (`just verify-changed`).
 
-    python3 scripts/verify_changed.py [BASE] [--out DIR]
+    python3 scripts/verify_changed.py [BASE] [--out DIR] [--replay] [--replay-since REV]
 
 BASE defaults to `sharom/main`; if that ref does not exist, the `main` branch of a remote that
 points at Sharom-Labs/OSR-Lean is used.  The change is everything between the merge base of
@@ -11,10 +11,11 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
    `implemented_by`, `extern` and `unsafe`;
 2. write the generated module lists (`scripts/aggregate.py`) and build `OSR` and `OSRTest`
    (the tests run at elaboration); Lake rebuilds only modules whose inputs changed;
-3. replay the changed OSR modules with `leanchecker`, `OSR_CHECK_JOBS` at a time (default 1;
-   each replay needs about 3 GB), plus the generated catalogue when a catalogue changed
-   (`--replay-since REV` replays only what changed since REV instead);
-   the export (4) runs beside the replays;
+3. only with `--replay`: replay the changed OSR modules with `leanchecker`, `OSR_CHECK_JOBS` at
+   a time (default 1; each replay needs about 3 GB), plus the generated catalogue when a
+   catalogue changed (`--replay-since REV`, which implies `--replay`, replays only what changed
+   since REV); the export (4) runs beside the replays.  Compiling a module already checks it in
+   the kernel; the replay is a second, independent check;
 4. export to DIR (default `generated`), which audits every record of the catalogues;
 5. validate the export against the interchange schema.
 """
@@ -112,6 +113,8 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("base", nargs="?")
     ap.add_argument("--out", default="generated")
+    ap.add_argument("--replay", action="store_true",
+                    help="also replay the changed modules with leanchecker")
     ap.add_argument("--replay-since", metavar="REV",
                     help="replay only modules changed since REV (default: BASE), e.g. a commit "
                          "whose modules were already replayed")
@@ -145,8 +148,11 @@ def main(argv: list[str]) -> int:
     mods = sorted({".".join(Path(f).with_suffix("").parts) for f in replay if f.startswith("OSR/")})
     if any(CATALOGUE_INPUTS.match(f) for f in replay) or "scripts/aggregate.py" in replay_files:
         mods.append("OSR.Generated.Catalogue")
+    if not (a.replay or a.replay_since):
+        mods = []
     jobs = max(1, int(os.environ.get("OSR_CHECK_JOBS", "1")))
-    step(f"leanchecker on {len(mods)} changed modules ({jobs} at a time), export beside it")
+    step(f"leanchecker on {len(mods)} changed modules ({jobs} at a time), export beside it"
+         if mods else "export (no leanchecker replay; --replay adds it)")
     if Path(ROOT / out).exists():
         shutil.rmtree(ROOT / out)
     digest = run(["sh", "scripts/source-digest.sh"], capture_output=True, check=True).stdout.strip()

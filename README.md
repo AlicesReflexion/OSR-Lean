@@ -142,8 +142,8 @@ just test         # #guard tests and examples
 just doc          # HTML documentation and LLM text exports in docs/build/
 just check        # replay modules with leanchecker (OSR_CHECK_JOBS=N runs N
                   #   replays in parallel, about 3 GB of memory each)
-just verify-changed [base]  # build, replay only the modules changed since
-                  #   base (default sharom/main), export, validate
+just verify-changed [base]  # build what changed since base (default
+                  #   sharom/main), export, validate; --replay adds leanchecker
 just export       # audit rule and termination proofs, write generated/
                   #   <set>.osr.json, <set>.report.{json,md}, registry.json,
                   #   conformance/<set>.cases.json for set in trigonometry,

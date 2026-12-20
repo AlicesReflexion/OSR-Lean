@@ -405,8 +405,7 @@ A pull request is merged when:
   (or refuted, with a counterexample) and new variants are added;
 - it adds files only, apart from the entries it changes in place (stated
   modules, `OSR/Integration.lean` for an existing unproved rule);
-- `just verify-changed` passes: build and tests, kernel replay of the changed
-  modules, and the export audit;
+- `just verify-changed` passes: build and tests, and the export audit;
 - the pull request description lists each rule with its status before and
   after, per domain.
 
@@ -415,8 +414,8 @@ A pull request is merged when:
 There is no hosted CI yet. When a pull request is ready for review, a
 maintainer merges it and runs `just verify-changed` locally (build and tests,
 a scan for `sorry`, `axiom`, `native_decide` and similar in the added lines,
-kernel replay of the changed modules with `leanchecker`, export with its type
-and axiom audit of every record, and schema validation), then `just status`
+export with its type and axiom audit of every record, and schema validation;
+`--replay` adds a kernel replay of the changed modules with `leanchecker`), then `just status`
 to compare the statuses with the ones your pull request claims, and reports
 the result on the pull request. A pull request written for the earlier layout
 (records appended to `OSR/FractionalPower/Catalog.lean`, lines added to

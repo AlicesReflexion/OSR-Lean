@@ -164,16 +164,17 @@ module and what it imports.
 fork's `main`: it builds (Lake rebuilds only what your change touches, plus the
 small generated catalogue and your records module's generated test), scans
 the added lines for `sorry`, `admit`, `axiom`, `native_decide`,
-`implemented_by`, `extern` and `unsafe`, replays only your changed modules
-with `leanchecker` (`OSR_CHECK_JOBS=N` runs N at once, about 3 GB each),
-exports with the type and axiom audit of every record, and validates the
-export. It stops at the first failure. Reuse a prebuilt `.lake/build` where
+`implemented_by`, `extern` and `unsafe`, exports with the type and axiom
+audit of every record, and validates the export. With `--replay` it also
+replays your changed modules with `leanchecker` (`OSR_CHECK_JOBS=N` runs N at
+once, about 3 GB each). It stops at the first failure. Reuse a prebuilt `.lake/build` where
 you have one; from a cold start the build compiles the whole library.
 
 | Command | Checks |
 |---|---|
 | `just verify-changed` | all of the above, against `sharom/main` (or the `main` of the remote that points at Sharom-Labs/OSR-Lean) |
 | `just verify-changed <base>` | the same against another revision |
+| `just verify-changed sharom/main --replay` | the same, plus the kernel replay of your changed modules |
 | `just check` | kernel replay of every module: over 1,300 replays of about 3 GB each; run it only if the person asks |
 
 The maintainer runs the full `just ci` before merging. Say in the pull
