@@ -21,20 +21,18 @@ shows them in real files; this file is the order of work and the rules.
    into a shared package directory.
 2. If the person gives you a prebuilt `.lake/build` for the commit you start
    from, use it: Lake rebuilds only what changed.
-3. Build only your section's module and what it imports. The full catalogue
-   belongs to the final checks.
+3. Do not re-prove what is already proved. While iterating, check only the
+   file you edited; save the full build for hand-in. Batch changes to shared
+   or foundational definitions because they can invalidate many importers.
 
-**Machine load.** Lake has no jobs option. `LEAN_NUM_THREADS=N` caps both the
-threads of each Lean process and the number of modules Lake builds at once,
-and each process that imports Mathlib needs about 3 GB of memory. On a shared
-machine, run one Lean command at a time and prefix each one:
-
-```bash
-LEAN_NUM_THREADS=1 nice -n 10 lake build OSR.Rubi.Section1_2_1_3
-```
-
-Running Lake commands one after another only keeps them from overlapping;
-without `LEAN_NUM_THREADS`, each one still uses every core.
+**Machine load.** Run every Lean command through `~/ws/tools/bin/one-lean` on
+this shared machine. It holds the machine-wide Lean lock and enables Lake's
+shared artifact cache. Keep edits in proof bodies where possible, but do not
+assume that this always avoids recompiling importers: in a Lake 4.36 probe,
+changing a public theorem's proof rebuilt its importer, as did changing the
+statement. Changing an unused private definition rebuilt its own module and
+left the importer's build reusable (the provider's public `.olean` was
+identical; its `.olean.private` changed).
 
 ## Find the work
 
@@ -114,8 +112,9 @@ declare the rules you prove. Wiring depends on what it contains:
   ```
 
 - **v1 proofs or counterexamples of mechanically stated rules.** Import the
-  stated module (`OSR.Rubi.Stated.Section1_2_1_3`, same namespace; a section
-  with Rubi 4.16.1 numbering has the suffix `List`). In the stated module,
+  section import (`OSR.Rubi.Stated.Section1_2_1_3`, same namespace; a section
+  with Rubi 4.16.1 numbering has the suffix `List`). In the generated
+  implementation (`Batch*.lean` when indicated by the section import),
   move the domain of the rule's entry from `unproved` to `proofs` or
   `counterexamples`, naming your theorem with a single backtick
   (`` (.real, `OSR.Rubi.Section1_2_1_3.rubi1213r88_real) ``), since the
@@ -146,29 +145,21 @@ In every case, add `lake env leanchecker OSR.Rubi.Section<digits>` to the
 
 ## Verify before the pull request
 
-**Fast, while you work.** Run these after every change; they touch only your
-module and what it imports.
+**While you work:** run one of these for the edited file or module:
 
-| Command | Checks |
-|---|---|
-| `lake build OSR.Rubi.Section1_2_1_3` | your module |
-| `lake env leanchecker OSR.Rubi.Section1_2_1_3` | kernel replay of your module (about 3 GB) |
-| `lake env lean Axioms.lean` | the axioms of each new theorem, from a scratch file outside the repository that imports your module and has one `#print axioms <theorem>` per theorem |
+```bash
+~/ws/tools/bin/one-lean lake env lean OSR/Rubi/Section1_2_1_3.lean
+~/ws/tools/bin/one-lean lake build OSR.Rubi.Section1_2_1_3
+```
 
-**Aggregate, once at the end.** From a cold start these build nearly the
-whole library: about 1,100 OSR modules, some of which take minutes each.
-Reuse a prebuilt `.lake/build` where you have one.
-
-| Command | Checks |
-|---|---|
-| `lake build OSR.FractionalPower.Catalog` | the extension catalogue with your entries |
-| `lake build OSR.Integration` | the v1 catalogue, with any entries you changed |
-| `just test` | the test library (`OSRTest`) |
-| `lake build OSR`, then `just export /tmp/osr-export` | the export audit: each record's rule, theorem types, and axioms. `just export` does not build anything; it stops if `OSR.olean` is missing |
-| `just check` | kernel replay of every module: over 900 replays of about 3 GB each; run it only if the person asks |
-
-The maintainer runs the full `just ci` before merging. Say in the pull
-request which commands you did not run.
+**At hand-in:** run one `~/ws/tools/bin/one-lean lake build`, then run
+`~/ws/tools/bin/one-lean lake env leanchecker <Module>` on changed modules
+only. Check the axioms of new or changed theorems with `#print axioms` in a
+scratch file, and run the export audit with
+`~/ws/tools/bin/one-lean just export /tmp/osr-export` when the export is part
+of what you changed. Do not replay or rebuild all unchanged proofs just to
+verify your patch. The maintainer runs the full `just ci` before merging;
+say in the pull request which checks you ran.
 
 ## The pull request description
 

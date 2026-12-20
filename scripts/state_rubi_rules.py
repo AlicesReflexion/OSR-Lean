@@ -3,9 +3,9 @@
 
 Reads the vendored rule lists (`data/rubi-rules.tsv`, `data/rubi-release-rules.tsv`)
 and an export directory written by `just export` (to know which rules already
-have a record), and writes one Lean module per Rubi section,
-`OSR/Rubi/Stated/Section<…>.lean` (namespace `OSR.Rubi.Section<…>`), with the
-rule declarations and their catalogue entries, all unproved, and
+have a record). Rules keep their `OSR.Rubi.Section<…>` namespaces and their
+`OSR/Rubi/Stated/Section<…>.lean` imports. Related sections share a generated
+implementation module to amortize Lean’s import cost. It also writes
 `OSR/Rubi/Stated.lean`, which collects the entries and lists the rules that
 cannot be stated (status "unsupported", with the reason and the missing
 symbols). It also removes the rules it states from `Integration.notMigrated`.
@@ -806,6 +806,10 @@ def plan(export_dir: pathlib.Path):
     own = {r["id"] for r in export["rules"] if any(own_marker in f for f in r.get("findings", []))}
     if own:
         export = dict(export, rules=[r for r in export["rules"] if r["id"] not in own])
+        # Fractional-power verifications of our own rules also must not hide
+        # their declarations on regeneration. Keep evidence for other rules.
+        extensions = [dict(d, records=[r for r in d["records"] if r["id"] not in own])
+                      for d in extensions]
         data, rows = build_rows(export, report, rules, release_rules, extensions)
     # Not-migrated entries for rules this script states or marks unsupported are
     # dropped as well, so the same rows are chosen on every run.
@@ -829,24 +833,35 @@ HEADER_NOTE = (
     "section module; when one is added, the entry's status here is edited by hand.")
 
 
-ENTRY_STATUS = re.compile(r"\{ rule := (\w+), ruleDecl := ``\1, (.*?),\n    findings := \[", re.S)
-NEW_STATUS = "proofs := [], unproved := [{}]"
+ENTRY_STATUS = re.compile(r"\{ rule := (\w+), ruleDecl := ``\1,(\s*.*?),\n    findings := \[", re.S)
+NEW_STATUS = " proofs := [], unproved := [{}]"
 
 
-def kept_statuses(path: Path) -> dict:
-    """The status fields of the entries of an existing module, by declaration.
-
-    A rule's proofs, counterexamples and unproved domains are edited by hand
-    once it is proved or refuted; a new run keeps them."""
-    if not path.exists():
-        return {}
-    return {m.group(1): m.group(2) for m in ENTRY_STATUS.finditer(path.read_text(encoding="utf-8"))}
+SECTION_BODY = re.compile(r"^namespace OSR\.Rubi\.(Section\w+)\n(.*?)^end OSR\.Rubi\.\1$", re.M | re.S)
 
 
-def render_module(module: str, title: str, items: list, kept: dict | None = None) -> str:
-    kept = kept or {}
-    lines = ["module", "", "public import OSR.Rubi.Stated.Common", "", "@[expose] public section", "",
-             f"/-! # RUBI {title}: mechanically stated rules", "",
+def kept_statuses(paths) -> dict:
+    """Keep manually edited statuses, keyed by section and declaration.
+
+    Read either the original section file or its new batch implementation.
+    Import-only facades have no section body or entry to preserve.
+    """
+    out = {}
+    for path in sorted(paths):
+        for section in SECTION_BODY.finditer(path.read_text(encoding="utf-8")):
+            statuses = out.setdefault(section[1], {})
+            for entry in ENTRY_STATUS.finditer(section[2]):
+                if entry[1] in statuses:
+                    raise ValueError(f"duplicate generated entry for {section[1]}.{entry[1]}")
+                statuses[entry[1]] = entry[2]
+    return out
+
+
+MODULE_HEADER = "module\n\npublic import OSR.Rubi.Stated.Common\n\n@[expose] public section\n\n"
+
+
+def render_section(module: str, title: str, items: list, kept: dict) -> str:
+    lines = [f"/-! # RUBI {title}: mechanically stated rules", "",
              HEADER_NOTE.format(gen=GENERATOR), "-/", "",
              f"namespace OSR.Rubi.{module}", "",
              "open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common", ""]
@@ -884,29 +899,16 @@ def render_module(module: str, title: str, items: list, kept: dict | None = None
         unproved = ".real" if d["complex_unsupported"] else ".real, .complex"
         fs = ",\n      ".join(lean_finding(f) for f in findings(d))
         status = kept.get(r.decl, NEW_STATUS.format(unproved))
-        ents.append(f"  {{ rule := {r.decl}, ruleDecl := ``{r.decl}, {status},\n"
+        ents.append(f"  {{ rule := {r.decl}, ruleDecl := ``{r.decl},{status},\n"
                     f"    findings := [{fs}] }}")
     lines.append(",\n".join(ents) + "]")
     lines.append("")
     lines.append("theorem statedEntries_wellFormed : ∀ e ∈ statedEntries,")
     lines.append("    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk "
                  "else e.rule.wellFormed) = true := by")
-    lines.append("  intro e he")
-    lines.append("  simp only [statedEntries, List.mem_cons, List.mem_nil_iff, or_false] at he")
-    alts = " | ".join(["rfl"] * len(items))
-    wrapped = []
-    cur = "  rcases he with "
-    for tok in alts.split(" "):
-        if len(cur) + len(tok) + 1 > 100:
-            wrapped.append(cur.rstrip())
-            cur = "    "
-        cur += tok + " "
-    wrapped.append(cur.rstrip() + (" <;> decide" if len(items) > 1 else ""))
-    if len(items) == 1:
-        lines.append("  subst he")
-        lines.append("  decide")
-    else:
-        lines.extend(wrapped)
+    lines.append("  exact List.all_eq_true.mp (p := fun e =>")
+    lines.append("    if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk")
+    lines.append("    else e.rule.wellFormed) (by decide +kernel)")
     lines.append("")
     lines.append(f"end OSR.Rubi.{module}")
     return "\n".join(lines) + "\n"
@@ -921,7 +923,7 @@ public import OSR.IntegrationNum1.Provenance
 
 /-! # Shared definitions of the mechanically stated RUBI rules
 
-Provenance helpers for `OSR/Rubi/Stated/Section*.lean`, written by
+Provenance helpers for the generated stated modules, written by
 `{gen}`. -/
 
 namespace OSR.Rubi.Stated.Common
@@ -951,9 +953,9 @@ end OSR.Rubi.Stated.Common
 """
 
 
-def render_aggregate(modules: list[str], unsupported: list, stated_legacy: list) -> str:
+def render_aggregate(modules: list[str], imports: list[str], unsupported: list) -> str:
     lines = ["module", ""]
-    lines += [f"public import OSR.Rubi.Stated.{m}" for m in modules]
+    lines += [f"public import OSR.Rubi.Stated.{m}" for m in imports]
     lines += ["", "@[expose] public section", "",
               "/-! # Mechanically stated RUBI rules", "",
               f"Generated by `{GENERATOR}`: the catalogue entries of `OSR/Rubi/Stated/`, and the",
@@ -1062,13 +1064,29 @@ def render_all(stated, unsupported) -> dict:
         titles[r.module] = r.home[1].rsplit("/", 1)[-1]
     modules = sorted(by_module, key=lambda m: [int(t) if t.isdigit() else t
                                               for t in re.findall(r"\d+|\D+", m)])
+    statuses = kept_statuses(STATED_DIR.glob("*.lean"))
     files = {STATED_DIR / "Common.lean": COMMON.format(gen=GENERATOR, rel=RELEASE)}
-    for m in modules:
-        path = STATED_DIR / f"{m}.lean"
-        files[path] = render_module(m, titles[m], by_module[m], kept_statuses(path))
+    by_batch = collections.defaultdict(list)
+    for module in modules:
+        # Stable natural boundaries: use a deeper division in the large
+        # algebraic chapter. A new section does not reshuffle other batches.
+        digits = re.match(r"Section([0-9_]+)", module)[1].split("_")
+        depth = 3 if digits[0] == "1" else 2
+        by_batch["Batch" + "_".join(digits[:depth])].append(module)
+    imports = []
+    for batch, members in by_batch.items():
+        implementation = members[0] if len(members) == 1 else batch
+        imports.append(implementation)
+        files[STATED_DIR / f"{implementation}.lean"] = MODULE_HEADER + "\n".join(
+            render_section(m, titles[m], by_module[m], statuses.get(m, {})) for m in members)
+        if implementation == batch:
+            for m in members:
+                files[STATED_DIR / f"{m}.lean"] = (
+                    f"module\n\npublic import OSR.Rubi.Stated.{batch}\n\n"
+                    f"/-! Import for `OSR.Rubi.{m}`. Its generated declarations and\n"
+                    f"catalogue entries live in `{batch}.lean`. -/\n")
     unsup = [(r.legacy, unsupported_reason(u)) for r, u in unsupported]
-    stated_legacy = [r.legacy for r, _ in stated]
-    files[AGGREGATE] = render_aggregate(modules, unsup, stated_legacy)
+    files[AGGREGATE] = render_aggregate(modules, imports, unsup)
     return files
 
 

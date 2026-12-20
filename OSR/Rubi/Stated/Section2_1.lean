@@ -60,8 +60,8 @@ def statedEntries : List CEntry := [
 
 theorem statedEntries_wellFormed : ∀ e ∈ statedEntries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
-  intro e he
-  simp only [statedEntries, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl <;> decide
+  exact List.all_eq_true.mp (p := fun e =>
+    if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk
+    else e.rule.wellFormed) (by decide +kernel)
 
 end OSR.Rubi.Section2_1

@@ -7,7 +7,7 @@ public import OSR.IntegrationNum1.Provenance
 
 /-! # Shared definitions of the mechanically stated RUBI rules
 
-Provenance helpers for `OSR/Rubi/Stated/Section*.lean`, written by
+Provenance helpers for the generated stated modules, written by
 `scripts/state_rubi_rules.py`. -/
 
 namespace OSR.Rubi.Stated.Common

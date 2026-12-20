@@ -69,7 +69,7 @@ list, it counts for that rule.
 
 ### Mechanically stated rules
 
-`OSR/Rubi/Stated/Section<…>.lean` holds the rules stated by
+`OSR/Rubi/Stated/Section<…>.lean` imports the rules stated by
 `scripts/state_rubi_rules.py`, in the namespace of their section
 (`OSR.Rubi.Section<…>`), with the declaration names, ids and legacy ids of the
 tables below. Their findings say how each Rubi construct was read
@@ -79,7 +79,9 @@ and was left out of the statement, so a counterexample refutes the rule as Rubi
 applies it only if it also passes that test. To prove or refute one, put the
 theorem in your section module (`OSR/Rubi/Section<…>.lean`, the same
 namespace), which imports the stated one; move the domain of the rule's entry
-in the stated module from `unproved` to `proofs` or `counterexamples`, naming
+in the generated implementation (`Batch*.lean` when indicated by the section
+import, otherwise the section file itself) from `unproved` to `proofs` or
+`counterexamples`, naming
 the theorem with a single backtick because the stated module cannot import
 yours; and import your module from `OSR.lean` so the export sees it. Don't edit the rule's declaration; when the generator is run
 again it keeps each entry's `proofs`, `unproved` and `counterexamples`.

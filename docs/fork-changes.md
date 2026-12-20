@@ -127,11 +127,11 @@ and `p`.  The order-free and strengthened rules stay as they are.
 The Rubi rules that had no statement are stated by
 [`scripts/state_rubi_rules.py`](../scripts/state_rubi_rules.py) from the
 vendored rule lists (`data/rubi-rules.tsv`, `data/rubi-release-rules.tsv`).
-It writes one module per Rubi section, `OSR/Rubi/Stated/Section<…>.lean`, in
-the namespace of the section (`OSR.Rubi.Section<…>`), so a hand-written
-section module can prove its rules under their declaration names, and
-`OSR/Rubi/Stated.lean`, which collects the catalogue entries and lists the
-rules that cannot be stated.  Names, ids, legacy ids, descriptions and
+It keeps one import per Rubi section, `OSR/Rubi/Stated/Section<…>.lean`,
+with the rules in their section namespace (`OSR.Rubi.Section<…>`). Related
+sections share a generated `Batch*.lean` implementation so Lean loads their
+common imports only once. `OSR/Rubi/Stated.lean` collects the catalogue
+entries and lists the rules that cannot be stated.  Names, ids, legacy ids, descriptions and
 provenance follow CONTRIBUTING.md; a rule of the list numbered by the
 conversion (Rubi version 4.17.3.0 in `data/rubi-rules.tsv`) has the provenance
 `migratedList` (`OSR/Rubi/Stated/Common.lean`), with the OpenSymbolicRules
