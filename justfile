@@ -952,6 +952,7 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_2_2_1
 	lake env leanchecker OSR.Rubi.Section1_1_1_2
 	lake env leanchecker OSR.Rubi.Section1_1_2_Even
+	lake env leanchecker OSR.Rubi.Section1_1_2_Linear
 	lake env leanchecker OSR.Rubi.Section1_2_1_3
 	lake env leanchecker OSR.Rubi.Section1_2_1_3List
 	lake env leanchecker OSR.Rubi.Section1_2_2_4
