@@ -81,7 +81,8 @@ theorem in your section module (`OSR/Rubi/Section<…>.lean`, the same
 namespace), which imports the stated one; move the domain of the rule's entry
 in the stated module from `unproved` to `proofs` or `counterexamples`, naming
 the theorem with a single backtick because the stated module cannot import
-yours; and import your module from `OSR.lean` so the export sees it. Don't edit the rule's declaration; when the generator is run
+yours. The export imports every module (`OSR.Generated.All`, generated), so
+your module needs no import line elsewhere. Don't edit the rule's declaration; when the generator is run
 again it keeps each entry's `proofs`, `unproved` and `counterexamples`.
 
 ## The unit of work: one section
@@ -165,16 +166,72 @@ Some rules of your section may already be stated in older modules (search
 for the `legacyId`, below). Import that module and reuse its declaration;
 never declare the same rule twice.
 
-To wire the module in, as the first section module,
-[`OSR/Rubi/Section1_1_3_4.lean`](OSR/Rubi/Section1_1_3_4.lean), is wired:
+What the section adds to the catalogues goes in its records module (next
+section). If it adds v1 entries (new variants), define `entries : List CEntry`
+and `entries_wellFormed` at the end of the section module, as
+[`OSR/Rubi/Section1_1_3_4.lean`](OSR/Rubi/Section1_1_3_4.lean) does, and list
+them in the records module.
 
-1. define `entries : List CEntry` and `entries_wellFormed` at the end of your
-   module;
-2. in `OSR/Integration.lean`, add `public import OSR.Rubi.Section7_1_1`, append
-   `Rubi.Section7_1_1.entries` to `catalog`, and extend `catalog_wellFormed`
-   by one case;
-3. add `lake env leanchecker OSR.Rubi.Section7_1_1` to the `check` recipe in
-   `justfile`.
+### Records modules
+
+A pull request that adds a section adds only new files. Its records go in
+`OSR/Records/Section7_1_1.lean`, namespace `OSR.Records.Section7_1_1`, which
+defines either or both of:
+
+- `fractionalRecords : List Entry`, the section's records under
+  `fractional_powers/1` (see [Rules with non-integer powers](#rules-with-non-integer-powers)
+  below);
+- `integrationEntries : List CEntry`, the section's new v1 entries, with
+  `integrationEntries_wellFormed`.
+
+```lean
+module
+
+public import OSR.FractionalPower.Entry
+public import OSR.Rubi.Section7_1_1
+
+@[expose] public section
+
+/-! # Records of RUBI 7.1.1 (a+b arcsinh(c x))^n -/
+
+namespace OSR.Records.Section7_1_1
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+def integrationEntries : List CEntry := Rubi.Section7_1_1.entries
+
+theorem integrationEntries_wellFormed : ∀ e ∈ integrationEntries,
+    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk
+      else e.rule.wellFormed) = true :=
+  Rubi.Section7_1_1.entries_wellFormed
+
+def fractionalRecords : List Entry := [
+  { rule := Rubi.Section7_1_1.rubi711r1, ruleDecl := ``Rubi.Section7_1_1.rubi711r1,
+    proofs := [(.real, ``Rubi.Section7_1_1.rubi711r1_holdsF_real)] }]
+
+end OSR.Records.Section7_1_1
+```
+
+A list literal of more than about 100 records exceeds Lean's recursion depth:
+split a longer list into parts and join them with `++`.
+
+Don't edit `OSR.lean`, `justfile`, `OSR/FractionalPower/Catalog.lean`, or the
+catalogue of `OSR/Integration.lean`: `scripts/aggregate.py` (run by `just gen`
+and by every `just` recipe that builds) writes, from the files on disk and
+ignored by git,
+
+- `OSR/Generated/Catalogue.lean`: `OSR.Catalogue.integration` and
+  `OSR.Catalogue.fractional`, the lists of `OSR/Integration.lean` and
+  `OSR/FractionalPower/Catalog.lean` followed by those of every records
+  module in name order; the export reads these;
+- `OSR/Generated/All.lean`, which imports every module, for the export;
+- `OSRTest/Generated/Records/Section7_1_1.lean`, the checks of
+  [`OSRTest/RecordChecks.lean`](OSRTest/RecordChecks.lean) on your lists.
+
+Lake builds every module under `OSR/` without a list (`globs` in
+`lakefile.toml`). Adding a section therefore recompiles only its own modules,
+its records module and generated test, and the small generated catalogue;
+two pull requests that add different sections never conflict.
 
 For a section marked Rubi 4.16.1 numbering, whose number is also a section
 of the release, ask on the tracking issue for the module name and the id
@@ -315,11 +372,10 @@ To prove a rule under the extension:
    `.complex`), so they do not clash with the v1 theorems. The module imports
    `OSR.FractionalPower.Toolkit` for `PowerCalc` and the extension's
    statement.
-3. In [`OSR/FractionalPower/Catalog.lean`](OSR/FractionalPower/Catalog.lean),
-   import your module and add one `Entry` naming the rule, where it is
-   declared, and its theorems. A module with only extension proofs needs no
-   other wiring: no `entries` and no change to `OSR/Integration.lean`. Add
-   its `leanchecker` line to the `check` recipe in `justfile`.
+3. In your [records module](#records-modules), add one `Entry` to
+   `fractionalRecords` naming the rule, where it is declared, and its
+   theorems. A module with only extension proofs needs no other wiring: no
+   `entries` and no `integrationEntries`.
 
 `just export` audits each record (the rule equals its v1 entry, each theorem
 has type `HoldsF` of that rule and uses only the standard axioms) and writes
@@ -347,18 +403,25 @@ A pull request is merged when:
   on `propext`, `Classical.choice`, and `Quot.sound` (so no `native_decide`);
 - every existing status stays the same, except that unproved becomes proved
   (or refuted, with a counterexample) and new variants are added;
-- your module and `OSR.Integration` build, and `just test` passes;
-- the kernel replay (`just check`) and the export audit (`just export`) pass;
+- it adds files only, apart from the entries it changes in place (stated
+  modules, `OSR/Integration.lean` for an existing unproved rule);
+- `just verify-changed` passes: build and tests, kernel replay of the changed
+  modules, and the export audit;
 - the pull request description lists each rule with its status before and
   after, per domain.
 
 ## How verification works
 
 There is no hosted CI yet. When a pull request is ready for review, a
-maintainer runs `just ci` locally (build, tests, kernel replay with
-`leanchecker`, export with its type and axiom audit, determinism, and schema
-validation), then `just status` to compare the statuses with the ones your
-pull request claims, and reports the result on the pull request. Before
+maintainer merges it and runs `just verify-changed` locally (build and tests,
+a scan for `sorry`, `axiom`, `native_decide` and similar in the added lines,
+kernel replay of the changed modules with `leanchecker`, export with its type
+and axiom audit of every record, and schema validation), then `just status`
+to compare the statuses with the ones your pull request claims, and reports
+the result on the pull request. A pull request written for the earlier layout
+(records appended to `OSR/FractionalPower/Catalog.lean`, lines added to
+`OSR.lean` and `justfile`) still merges: the maintainer converts it with
+`scripts/convert_old_pr.py`, which moves its records into a records module. Before
 asking for review, run the checks that [AGENTS.md](AGENTS.md#verify-before-the-pull-request) lists.
 
 ## Questions and problems

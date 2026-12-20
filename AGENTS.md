@@ -99,18 +99,25 @@ the pull request. Never weaken a statement to make it provable.
 Your theorems go in one module, `OSR/Rubi/Section<digits>.lean`, namespace
 `OSR.Rubi.Section<digits>` (for 1.2.1.3, `OSR/Rubi/Section1_2_1_3.lean`;
 [theorem names](CONTRIBUTING.md#theorems)). It imports the modules that
-declare the rules you prove. Wiring depends on what it contains:
+declare the rules you prove. What your section adds to the catalogues goes in
+a second new module, its **records module** `OSR/Records/Section<digits>.lean`,
+namespace `OSR.Records.Section<digits>`
+([Records modules](CONTRIBUTING.md#records-modules)). Add only new files:
+never edit `OSR.lean`, `justfile`, `OSR/FractionalPower/Catalog.lean`, or the
+catalogue of `OSR/Integration.lean`. Module lists are generated
+(`scripts/aggregate.py`, run by every `just` recipe that builds), and Lake
+builds every module under `OSR/`. Wiring depends on what your section contains:
 
 - **Proofs under the extension only** (task 1, the usual case). Import
-  `OSR.FractionalPower.Toolkit`. Don't define `entries` or touch
-  `OSR/Integration.lean`. In `OSR/FractionalPower/Catalog.lean`, add
-  `public import OSR.Rubi.Section1_2_1_3` and one `Entry` per record, naming
-  the rule where it is declared:
+  `OSR.FractionalPower.Toolkit` in the section module. Don't define `entries`.
+  In the records module, define `fractionalRecords` with one `Entry` per
+  record, naming the rule where it is declared:
 
   ```lean
-  { rule := Lp44Algebra.r1213c9, ruleDecl := ``Lp44Algebra.r1213c9,
-    proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c9_holdsF_real),
-      (.complex, ``Rubi.Section1_2_1_3.r1213c9_holdsF_complex)] },
+  def fractionalRecords : List Entry := [
+    { rule := Lp44Algebra.r1213c9, ruleDecl := ``Lp44Algebra.r1213c9,
+      proofs := [(.real, ``Rubi.Section1_2_1_3.r1213c9_holdsF_real),
+        (.complex, ``Rubi.Section1_2_1_3.r1213c9_holdsF_complex)] }]
   ```
 
 - **v1 proofs or counterexamples of mechanically stated rules.** Import the
@@ -119,16 +126,13 @@ declare the rules you prove. Wiring depends on what it contains:
   move the domain of the rule's entry from `unproved` to `proofs` or
   `counterexamples`, naming your theorem with a single backtick
   (`` (.real, `OSR.Rubi.Section1_2_1_3.rubi1213r88_real) ``), since the
-  stated module cannot import yours. Add `public import` of your module to
-  `OSR.lean` so the export sees it. Edit nothing else in a stated module.
-- **New variants, or proofs for entries in `OSR/Integration.lean`.** Wire the
-  module into the v1 catalogue as
-  [Where files go](CONTRIBUTING.md#where-files-go) and
-  [Proving an existing unproved rule](CONTRIBUTING.md#proving-an-existing-unproved-rule)
-  describe.
-
-In every case, add `lake env leanchecker OSR.Rubi.Section<digits>` to the
-`check` recipe in `justfile`, after the line for `OSR.Rubi.Section1_1_3_4`.
+  stated module cannot import yours. The export sees your module through
+  the generated `OSR.Generated.All`. Edit nothing else in a stated module.
+  This edit rebuilds the v1 catalogue and everything that imports it.
+- **New variants.** Define `entries` and `entries_wellFormed` at the end of
+  the section module, and in the records module `integrationEntries` and
+  `integrationEntries_wellFormed` from them
+  ([Records modules](CONTRIBUTING.md#records-modules)).
 
 ## Hard rules
 
@@ -153,19 +157,24 @@ module and what it imports.
 |---|---|
 | `lake build OSR.Rubi.Section1_2_1_3` | your module |
 | `lake env leanchecker OSR.Rubi.Section1_2_1_3` | kernel replay of your module (about 3 GB) |
+| `lake build OSR.Records.Section1_2_1_3` | your records module |
 | `lake env lean Axioms.lean` | the axioms of each new theorem, from a scratch file outside the repository that imports your module and has one `#print axioms <theorem>` per theorem |
 
-**Aggregate, once at the end.** From a cold start these build nearly the
-whole library: about 1,100 OSR modules, some of which take minutes each.
-Reuse a prebuilt `.lake/build` where you have one.
+**Once at the end.** `just verify-changed` checks your change against the
+fork's `main`: it builds (Lake rebuilds only what your change touches, plus the
+small generated catalogue and your records module's generated test), scans
+the added lines for `sorry`, `admit`, `axiom`, `native_decide`,
+`implemented_by`, `extern` and `unsafe`, replays only your changed modules
+with `leanchecker` (`OSR_CHECK_JOBS=N` runs N at once, about 3 GB each),
+exports with the type and axiom audit of every record, and validates the
+export. It stops at the first failure. Reuse a prebuilt `.lake/build` where
+you have one; from a cold start the build compiles the whole library.
 
 | Command | Checks |
 |---|---|
-| `lake build OSR.FractionalPower.Catalog` | the extension catalogue with your entries |
-| `lake build OSR.Integration` | the v1 catalogue, with any entries you changed |
-| `just test` | the test library (`OSRTest`) |
-| `lake build OSR`, then `just export /tmp/osr-export` | the export audit: each record's rule, theorem types, and axioms. `just export` does not build anything; it stops if `OSR.olean` is missing |
-| `just check` | kernel replay of every module: over 900 replays of about 3 GB each; run it only if the person asks |
+| `just verify-changed` | all of the above, against `sharom/main` (or the `main` of the remote that points at Sharom-Labs/OSR-Lean) |
+| `just verify-changed <base>` | the same against another revision |
+| `just check` | kernel replay of every module: over 1,300 replays of about 3 GB each; run it only if the person asks |
 
 The maintainer runs the full `just ci` before merging. Say in the pull
 request which commands you did not run.

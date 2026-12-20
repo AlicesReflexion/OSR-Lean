@@ -46,9 +46,10 @@ and the principal square root has no complex derivative on the cut.
 
 ### Records and export
 
-[`OSR/FractionalPower/Catalog.lean`](../OSR/FractionalPower/Catalog.lean) lists
-the extension's records: a rule of the v1 Integration catalogue and the
-theorems that prove it under the extension.  `just export` audits every record
+[`OSR/FractionalPower/Catalog.lean`](../OSR/FractionalPower/Catalog.lean) and
+the records modules of `OSR/Records/` list the extension's records (collected in
+the generated `OSR.Catalogue.fractional`): a rule of the v1 Integration
+catalogue and the theorems that prove it under the extension.  `just export` audits every record
 (the rule equals the v1 catalogue entry; each theorem has type exactly
 `OSR.Calculus.CRule.HoldsF <rule> <domain>` and uses only the standard axioms)
 and writes `integration.fractional_powers.json` and its report beside the v1
