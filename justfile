@@ -940,6 +940,7 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_1_3_4
 	lake env leanchecker OSR.Rubi.Section1_1_1_1
 	lake env leanchecker OSR.Rubi.Section1_2_1_3
+	lake env leanchecker OSR.Rubi.Section1_2_1_5
 	lake env leanchecker OSR.FractionalPower.Semantics
 	lake env leanchecker OSR.FractionalPower.Toolkit
 	lake env leanchecker OSR.FractionalPower.Direct
