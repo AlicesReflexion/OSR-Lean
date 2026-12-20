@@ -218,6 +218,12 @@ public import OSR.Integration
 public import OSR.Export
 public import OSR.FractionalPower.Catalog
 public import OSR.Rubi.Section1_1_1_1
+public import OSR.Rubi.Section1StatedVariantProofsG
+public import OSR.Rubi.Section1StatedVariantProofsH
+public import OSR.Rubi.Section3_4StatedVariantProofsG
+public import OSR.Rubi.Section1StatedVariantsG
+public import OSR.Rubi.Section1StatedVariantsH
+public import OSR.Rubi.Section3_4StatedVariantsG
 public import OSR.Rubi.Section1StatedCounterexamplesD
 public import OSR.Rubi.Section1StatedCounterexamplesE
 public import OSR.Rubi.Section1StatedCounterexamplesF

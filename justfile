@@ -940,6 +940,12 @@ check:
 	lake env leanchecker OSR.Rubi.Section1_1_3_4
 	lake env leanchecker OSR.Rubi.Section1_1_3_4_Full
 	lake env leanchecker OSR.Rubi.Section1_1_1_1
+	lake env leanchecker OSR.Rubi.Section1StatedVariantProofsG
+	lake env leanchecker OSR.Rubi.Section1StatedVariantProofsH
+	lake env leanchecker OSR.Rubi.Section3_4StatedVariantProofsG
+	lake env leanchecker OSR.Rubi.Section1StatedVariantsG
+	lake env leanchecker OSR.Rubi.Section1StatedVariantsH
+	lake env leanchecker OSR.Rubi.Section3_4StatedVariantsG
 	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesD
 	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesE
 	lake env leanchecker OSR.Rubi.Section1StatedCounterexamplesF
