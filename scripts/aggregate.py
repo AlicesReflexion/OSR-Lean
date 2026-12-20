@@ -16,7 +16,8 @@ It writes:
 * `OSR/Generated/Catalogue.lean`: `OSR.Catalogue.integration` (the v1 catalogue) and
   `OSR.Catalogue.fractional` (the records of `fractional_powers/1`): the lists of
   `OSR/Integration.lean` and `OSR/FractionalPower/Catalog.lean`, then the lists of every module
-  of `OSR/Records/`, in module-name order;
+  of `OSR/Records/`, in module-name order; and the same lists by section
+  (`integrationSections`, `fractionalSections`) for the incremental export;
 * `OSRTest/Generated/Records/<Name>.lean`: the checks of `OSRTest/RecordChecks.lean` on the
   lists of `OSR/Records/<Name>.lean`, one test module per records module.
 
@@ -93,14 +94,24 @@ def all_lean(mods: list[str]) -> str:
 """
 
 
+def sections(recs: list[RecordsModule] | None = None) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """The sections of the two catalogues, in order: (list constant, its module) pairs."""
+    recs = records_modules() if recs is None else recs
+    integration = [("OSR.Integration.catalog", "OSR.Integration")] + [
+        (f"{r.module}.integrationEntries", r.module) for r in recs if r.integration]
+    fractional = [("OSR.FractionalPower.catalog", "OSR.FractionalPower.Catalog")] + [
+        (f"{r.module}.fractionalRecords", r.module) for r in recs if r.fractional]
+    return integration, fractional
+
+
 def catalogue_lean(recs: list[RecordsModule]) -> str:
     imports = "".join(f"public import {r.module}\n" for r in recs)
+    integration_sections, fractional_sections = sections(recs)
     integration = [r for r in recs if r.integration]
-    fractional = [r for r in recs if r.fractional]
-    integration_def = " ++\n  ".join(
-        ["OSR.Integration.catalog"] + [f"{r.module}.integrationEntries" for r in integration])
-    fractional_def = " ++\n  ".join(
-        ["OSR.FractionalPower.catalog"] + [f"{r.module}.fractionalRecords" for r in fractional])
+    integration_def = " ++\n  ".join(c for c, _ in integration_sections)
+    fractional_def = " ++\n  ".join(c for c, _ in fractional_sections)
+    integration_parts = ",\n   ".join(f"(``{c}, {c})" for c, _ in integration_sections)
+    fractional_parts = ",\n   ".join(f"(``{c}, {c})" for c, _ in fractional_sections)
     cases = "".join(
         f"  rcases List.mem_append.mp he with he | h\n"
         f"  case inr => exact {r.module}.integrationEntries_wellFormed e h\n"
@@ -139,6 +150,15 @@ theorem integration_wellFormed : ∀ e ∈ integration,
 `fractionalRecords` of each records module. -/
 def fractional : List FractionalPower.Entry :=
   {fractional_def}
+
+/-- `integration` by section: each list above with the name of its constant (the incremental
+export caches the audit of each section). -/
+def integrationSections : List (Lean.Name × List CEntry) :=
+  [{integration_parts}]
+
+/-- `fractional` by section, as `integrationSections`. -/
+def fractionalSections : List (Lean.Name × List FractionalPower.Entry) :=
+  [{fractional_parts}]
 
 end OSR.Catalogue
 """

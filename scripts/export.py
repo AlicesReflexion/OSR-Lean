@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Audit the proofs and export the interchange JSON (`just export`).
+
+    python3 scripts/export.py [OUT] [--full]
+
+OUT defaults to `generated`.  `--full` exports everything from scratch (the nightly status
+refresh does).  Without it the Integration set and the fractional-power records are exported
+section by section (the core lists, then each module of `OSR/Records/`), and a section whose
+inputs did not change since an earlier export is taken from the cache in `.lake/export-cache/`
+instead of being audited again; the output is byte-identical to `--full` (`just determinism`
+compares the two).
+
+A section's cache key is a SHA-256 over `scripts/Export.lean`, this script, the toolchain, the
+Lake manifest and configuration, the digest's length, and the compiled files (`.olean`,
+`.olean.private`, `.olean.server`, `.ir`) of every OSR module that the section's module imports,
+directly or not, or that the exporter's cached code uses (`ENGINE` and what it imports).  The
+exporter checks these module sets against the Lean environment before it uses the cache (see
+the section "Incremental export" of `scripts/Export.lean`).  File hashes are remembered by
+path, size, modification and change time, and inode, so an unchanged file is not read again.
+`OSR_SOURCE_DIGEST`, if set, replaces the digest of `scripts/source-digest.sh`.
+
+While Lean starts, a few threads read the compiled files of every package into the file cache:
+the exporter imports nearly all of them, and right after a build, with little free memory,
+Lean's own page-by-page reads of them took twice as long.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import aggregate  # noqa: E402
+
+BUILD = ROOT / ".lake" / "build" / "lib" / "lean"
+CACHE = ROOT / ".lake" / "export-cache"
+ARTIFACTS = (".olean", ".olean.private", ".olean.server", ".ir")
+FORMAT = "osr-export-cache 1"
+
+# The modules whose code the cached part of the exporter runs (with everything they import).
+# The exporter fails, naming the module, if its cached code uses an OSR module outside them.
+ENGINE = ["OSR.Export", "OSR.Calculus", "OSR.Registry", "OSR.FractionalPower.Entry",
+          "OSR.FractionalPower.Semantics"]
+
+IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.+?)\s*$")
+
+
+def source_modules() -> dict[str, Path]:
+    mods = {"OSR": ROOT / "OSR.lean"}
+    for p in (ROOT / "OSR").rglob("*.lean"):
+        mods[aggregate.module_name(p)] = p
+    return mods
+
+
+def imports_of(path: Path) -> list[str]:
+    """The modules a source file imports (its header: everything before the first command)."""
+    out, comment = [], 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if comment:
+            comment += s.count("/-") - s.count("-/")
+            continue
+        if s.startswith("/-"):
+            comment = s.count("/-") - s.count("-/")
+            continue
+        if not s or s.startswith("--") or s in ("module", "prelude"):
+            continue
+        m = IMPORT.match(s)
+        if not m:
+            break
+        out += m.group(1).split()
+    return out
+
+
+def is_osr(m: str) -> bool:
+    return m == "OSR" or m.startswith("OSR.")
+
+
+def closure(graph: dict[str, list[str]], roots: list[str]) -> set[str]:
+    seen, stack = set(), list(roots)
+    while stack:
+        m = stack.pop()
+        if m not in seen:
+            seen.add(m)
+            stack += graph.get(m, [])
+    return seen
+
+
+class Hasher:
+    """SHA-256 of files, remembered by path, size, mtime, ctime and inode."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        try:
+            self.memo = json.loads(path.read_text())
+        except (OSError, ValueError):
+            self.memo = {}
+        self.used: dict[str, list] = {}
+
+    def file(self, p: Path) -> str:
+        st = p.stat()
+        stamp = [st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_ino]
+        old = self.memo.get(str(p))
+        if old and old[:4] == stamp:
+            digest = old[4]
+        else:
+            h = hashlib.sha256()
+            with open(p, "rb") as f:
+                while chunk := f.read(1 << 22):
+                    h.update(chunk)
+            digest = h.hexdigest()
+        self.used[str(p)] = stamp + [digest]
+        return digest
+
+    def module(self, m: str) -> str:
+        base = BUILD / Path(*m.split("."))
+        files = [base.with_name(base.name + ext) for ext in ARTIFACTS]
+        found = [f for f in files if f.exists()]
+        if not found:
+            raise SystemExit(f"export: {m} is not built (no {base}.olean); run just build")
+        return hashlib.sha256("".join(f"{f.name} {self.file(f)}\n" for f in found).encode()).hexdigest()
+
+    def save(self) -> None:
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.used))
+        tmp.replace(self.path)
+
+
+def prefetch(dirs: list[Path]) -> None:
+    """Read the compiled files under `dirs` once, so that Lean finds them in the file cache
+    (daemon threads: an export that ends first does not wait for them)."""
+    files = iter([p for d in dirs for p in d.rglob("*") if p.suffix in (".olean", ".private", ".ir")])
+    lock = threading.Lock()
+
+    def reader() -> None:
+        while True:
+            with lock:
+                p = next(files, None)
+            if p is None:
+                return
+            try:
+                with open(p, "rb", buffering=0) as f:
+                    while f.read(1 << 23):
+                        pass
+            except OSError:
+                pass
+
+    for _ in range(4):
+        threading.Thread(target=reader, daemon=True).start()
+
+
+def package_dirs() -> list[Path]:
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text())
+    return [ROOT / ".lake" / "packages" / p["name"] / ".lake" / "build" / "lib" / "lean"
+            for p in manifest["packages"]] + [BUILD]
+
+
+def lean_path() -> str | None:
+    """LEAN_PATH as `lake env` sets it (calling lean directly saves Lake's startup)."""
+    dirs = package_dirs()
+    return os.pathsep.join(map(str, dirs)) if all(d.is_dir() for d in dirs) else None
+
+
+def request(digest: str) -> tuple[dict, set[str]]:
+    """The cache request for the exporter, and the cache files it may use."""
+    sources = source_modules()
+    graph = {m: sorted({i for i in imports_of(p) if is_osr(i)}) for m, p in sources.items()}
+    hasher = Hasher(CACHE / "hashes.json")
+    common = hashlib.sha256()
+    common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
+    for f in ("scripts/Export.lean", "scripts/export.py", "lean-toolchain", "lake-manifest.json",
+              "lakefile.toml"):
+        common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
+    engine = closure(graph, ENGINE)
+    integration, fractional = aggregate.sections()
+    sections, keys = [], {}
+    for const, module in integration + fractional:
+        mods = sorted(closure(graph, [module]) | engine)
+        h = common.copy()
+        for m in mods:
+            h.update(f"{m} {hasher.module(m)}\n".encode())
+        keys[const] = h.hexdigest()
+        sections.append({"const": const, "module": module, "key": keys[const]})
+    hasher.save()
+    ints = [keys[c] for c, _ in integration]
+    files = ({f"int-{k}" for k in ints} | {f"frac-{keys[c]}" for c, _ in fractional}
+             | {f"pair-{a}-{b}" for a in ints for b in ints})
+    req = {"dir": str(CACHE), "sections": sections, "engine": sorted(engine),
+           "graph": [{"module": m, "imports": g} for m, g in sorted(graph.items())]}
+    return req, files
+
+
+def main(argv: list[str]) -> int:
+    full = "--full" in argv
+    rest = [a for a in argv if a != "--full"]
+    if len(rest) > 1 or any(a.startswith("-") for a in rest):
+        print(__doc__, file=sys.stderr)
+        return 2
+    out = rest[0] if rest else "generated"
+    if aggregate.main(["--check"]):
+        print("generated module lists are out of date: run just build", file=sys.stderr)
+        return 1
+    digest = os.environ.get("OSR_SOURCE_DIGEST") or subprocess.run(
+        ["bash", str(ROOT / "scripts" / "source-digest.sh")], check=True, capture_output=True,
+        text=True).stdout.strip()
+    env = {**os.environ, "OSR_OUT_DIR": out, "OSR_SOURCE_DIGEST": digest}
+    env.pop("OSR_EXPORT_CACHE", None)
+    command = ["lake", "env", "lean", "scripts/Export.lean"]
+    files: set[str] = set()
+    if not full:
+        start = time.monotonic()
+        CACHE.mkdir(parents=True, exist_ok=True)
+        req, files = request(digest)
+        (CACHE / "request.json").write_text(json.dumps(req))
+        env["OSR_EXPORT_CACHE"] = str(CACHE / "request.json")
+        print(f"export: cache keys in {time.monotonic() - start:.1f} s", flush=True)
+        if path := lean_path():
+            env["LEAN_PATH"] = path
+            command = ["lean", "scripts/Export.lean"]
+    threading.Thread(target=prefetch, args=([d for d in package_dirs() if d.is_dir()],),
+                     daemon=True).start()
+    rc = subprocess.run(command, cwd=ROOT, env=env).returncode
+    if rc == 0 and not full:
+        # Keep only what this export used, so the cache holds one state.
+        for p in CACHE.iterdir():
+            if p.name not in files and p.name not in ("hashes.json", "request.json"):
+                p.unlink()
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

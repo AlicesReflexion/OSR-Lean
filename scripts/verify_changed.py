@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify a change against a base revision, rechecking only what changed (`just verify-changed`).
 
-    python3 scripts/verify_changed.py [BASE] [--out DIR] [--replay] [--replay-since REV]
+    python3 scripts/verify_changed.py [BASE] [--out DIR] [--full-export] [--replay] [--replay-since REV]
 
 BASE defaults to `sharom/main`; if that ref does not exist, the `main` branch of a remote that
 points at Sharom-Labs/OSR-Lean is used.  The change is everything between the merge base of
@@ -16,7 +16,9 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
    catalogue changed (`--replay-since REV`, which implies `--replay`, replays only what changed
    since REV); the export (4) runs beside the replays.  Compiling a module already checks it in
    the kernel; the replay is a second, independent check;
-4. export to DIR (default `generated`), which audits every record of the catalogues;
+4. export to DIR (default `generated`) with `scripts/export.py`, which audits the records of the
+   catalogues; records sections unchanged since the last export come from its cache
+   (`--full-export` audits everything);
 5. validate the export against the interchange schema.
 """
 from __future__ import annotations
@@ -113,6 +115,8 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("base", nargs="?")
     ap.add_argument("--out", default="generated")
+    ap.add_argument("--full-export", action="store_true",
+                    help="export everything anew instead of reusing unchanged sections")
     ap.add_argument("--replay", action="store_true",
                     help="also replay the changed modules with leanchecker")
     ap.add_argument("--replay-since", metavar="REV",
@@ -155,10 +159,9 @@ def main(argv: list[str]) -> int:
          if mods else "export (no leanchecker replay; --replay adds it)")
     if Path(ROOT / out).exists():
         shutil.rmtree(ROOT / out)
-    digest = run(["sh", "scripts/source-digest.sh"], capture_output=True, check=True).stdout.strip()
-    export = subprocess.Popen(["lake", "env", "lean", "scripts/Export.lean"], cwd=ROOT,
-                              env={**os.environ, "OSR_OUT_DIR": out, "OSR_SOURCE_DIGEST": digest},
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    export = subprocess.Popen(
+        [sys.executable, "scripts/export.py", out] + (["--full"] if a.full_export else []),
+        cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
     def replay(m: str) -> tuple[str, int, str]:
         r = run(["lake", "env", "leanchecker", m], capture_output=True)
@@ -173,7 +176,10 @@ def main(argv: list[str]) -> int:
                 print(log[-2000:])
     export_log, _ = export.communicate()
     step("export")
-    print("\n".join(export_log.strip().splitlines()[-8:]))
+    lines = export_log.strip().splitlines()
+    print("\n".join(lines[-40:] if export.returncode else
+                    [l for l in lines if l.startswith(("exported", "export:", "integration:",
+                                                       "fractional powers:"))]))
     if failed:
         print(f"FAILED: leanchecker on {' '.join(failed)}")
         return 1
