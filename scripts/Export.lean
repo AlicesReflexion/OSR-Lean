@@ -752,12 +752,16 @@ def calcSeeds : List (String × Calculus.CTerm) :=
    ("nomatch.square", .diff "t" (.pow tvar (.int 2))),
    ("normal.lambda", .lam "t" (.app1 .cos tvar))]
 
-/-- Inputs of the Integration set: every rule pattern, the patterns with
-another bound variable, and inputs no rule matches. -/
-def intSeeds : List (String × Calculus.CTerm) :=
-  (Catalogue.integration.map fun e => (s!"pattern.{e.rule.id}", .integral e.rule.x e.rule.body)) ++
-  (Catalogue.integration.map fun e =>
-    (s!"renamed.{e.rule.id}", .integral "t" (e.rule.body.subst [(e.rule.x, .var "t")]))) ++
+/-- The seed of an Integration rule's pattern. -/
+def patternSeed (e : Calculus.CEntry) : String × Calculus.CTerm :=
+  (s!"pattern.{e.rule.id}", .integral e.rule.x e.rule.body)
+
+/-- The seed of an Integration rule's pattern with the bound variable renamed to `t`. -/
+def renamedSeed (e : Calculus.CEntry) : String × Calculus.CTerm :=
+  (s!"renamed.{e.rule.id}", .integral "t" (e.rule.body.subst [(e.rule.x, .var "t")]))
+
+/-- The seeds of the Integration set beyond the rule patterns. -/
+def intExtraSeeds : List (String × Calculus.CTerm) :=
   [("independent.body_mentions_bound", .integral "t" tvar),
    ("independent.constant_of_other_variable", .integral "t" (.app1 .sin (.var "u"))),
    ("nomatch.derivative", .diff "t" (.var "u")),
@@ -769,6 +773,11 @@ def intSeeds : List (String × Calculus.CTerm) :=
      (.app2 .add (.int 0) (.app2 .mul (.int 1) (.app1 .ln (.app2 .mul (.int 1)
        (.pow tvar (.int 1))))))))),
    ("undecided.power_symbolic", .integral "t" (.pow tvar (.var "m")))]
+
+/-- Inputs of the Integration set: every rule pattern, the patterns with
+another bound variable, and inputs no rule matches. -/
+def intSeeds : List (String × Calculus.CTerm) :=
+  Catalogue.integration.map patternSeed ++ Catalogue.integration.map renamedSeed ++ intExtraSeeds
 
 /-- A rule set of calculus rules (`OSR.Calculus.CRule`). -/
 structure CalcSet where
@@ -850,15 +859,41 @@ def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification) 
       [("independent", Json.arr (r.independent.map fun c =>
         Json.mkObj [("variable", jstr c), ("of", jstr r.x)]).toArray)]))
 
-unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : MetaM Nat := do
-  let ids := cs.catalog.map (·.rule.id)
-  unless ids.eraseDups.length == ids.length do
-    throwError "duplicate rule identifiers in the {cs.title} catalogue"
-  let mut audited := []
-  for e in cs.catalog do
-    audited := audited ++ [(e, ← auditCalcEntry e)]
-  let syms := ((audited.map (·.1.rule.symbols)).flatten.eraseDups).filterMap Registry.lookup
-  let doc := Json.mkObj [
+/-- The counts of a calculus report, ℝ then ℂ: proved, certified, unproved, counterexample,
+unsupported, and proved but blocked by mapping assurance.  An entry counts once per domain and
+kind. -/
+def calcCountsOf (vss : List (List Verification)) : Array Nat := Id.run do
+  let kinds : List (Verification → Bool) := [(·.status == .proved), (·.certified),
+    (·.status == .unproved), (·.status == .counterexample), (·.status == .unsupported),
+    fun v => v.status == .proved && !v.certified]
+  let mut out := #[]
+  for d in [Domain.real, Domain.complex] do
+    for p in kinds do
+      out := out.push (vss.filter fun vs => vs.any fun v => v.domain == d && p v).length
+  return out
+
+/-- Elementwise sum of two count arrays. -/
+def addCounts (a b : Array Nat) : Array Nat :=
+  if a.isEmpty then b else (a.zip b).map fun (x, y) => x + y
+
+/-- A rule's row in the report's table. -/
+def calcRow (e : Calculus.CEntry) (vs : List Verification) : String :=
+  let cell (d : Domain) : String :=
+    match vs.find? (·.domain == d) with
+    | some v => if v.status == .proved then
+        (if v.certified then "proved, certified" else s!"proved, not certified ({v.mappingAssurance.key} mapping)")
+      else v.status.key
+    | none => "—"
+  s!"| `{e.rule.id}` | `{e.rule.legacyId.getD "—"}` | {cell .real} | {cell .complex} |"
+
+/-- A rule's findings in the report (for a rule with findings). -/
+def calcFinding (e : Calculus.CEntry) : String :=
+  s!"### `{e.rule.id}`\n\n" ++ String.intercalate "\n" (e.findings.map ("- " ++ ·))
+
+/-- The rule set file of a calculus set, with `rules` as its rules. -/
+def calcDocJson (cs : CalcSet) (build : BuildInfo) (ids : List String) (syms : List SymbolEntry)
+    (rules : Array Json) : Json :=
+  Json.mkObj [
     ("osr_format", jstr formatVersion),
     ("ruleset", jstr cs.name),
     ("expression_encoding", Json.mkObj [
@@ -871,30 +906,31 @@ unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : 
       ("source_digest", jstr s!"sha256:{build.sourceDigest}")]),
     ("symbols", Json.arr (syms.map symbolJson).toArray),
     ("profiles", Json.mkObj [("default", Json.mkObj [("rules", jstrs ids)])]),
-    ("rules", Json.arr (audited.map fun (e, vs) => calcRuleJson build e vs).toArray)]
-  IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json") (doc.pretty ++ "\n")
-  let count (d : Domain) (p : Verification → Bool) :=
-    (audited.filter fun (_, vs) => vs.any fun v => v.domain == d && p v).length
-  let dom (d : Domain) := Json.mkObj [
-    ("proved", toJson (count d (·.status == .proved))),
-    ("certified", toJson (count d (·.certified))),
-    ("unproved", toJson (count d (·.status == .unproved))),
-    ("counterexample", toJson (count d (·.status == .counterexample))),
-    ("unsupported", toJson (count d (·.status == .unsupported))),
-    ("blocked_by_mapping_assurance", toJson (count d fun v => v.status == .proved && !v.certified))]
-  let runs := cs.seeds.map fun (name, t) => (name, t, Calculus.rewrite cs.rules t)
-  let report := Json.mkObj [
+    ("rules", Json.arr rules)]
+
+/-- The JSON report of a calculus set of `n` rules (`withFindings` of them with findings),
+with the counts of `calcCountsOf` and `seeds` conformance cases. -/
+def calcReportJson (cs : CalcSet) (build : BuildInfo) (n withFindings : Nat) (c : Array Nat)
+    (seeds : Nat) : Json :=
+  let dom (o : Nat) := Json.mkObj [
+    ("proved", toJson (c.getD (o) 0)),
+    ("certified", toJson (c.getD (o + 1) 0)),
+    ("unproved", toJson (c.getD (o + 2) 0)),
+    ("counterexample", toJson (c.getD (o + 3) 0)),
+    ("unsupported", toJson (c.getD (o + 4) 0)),
+    ("blocked_by_mapping_assurance", toJson (c.getD (o + 5) 0))]
+  Json.mkObj [
     ("osr_format", jstr formatVersion),
     ("ruleset", jstr cs.name),
     ("build", Json.mkObj [("lean_toolchain", jstr build.leanToolchain),
       ("mathlib_revision", jstr build.mathlibRevision),
       ("source_digest", jstr s!"sha256:{build.sourceDigest}")]),
     ("metrics", Json.mkObj [
-      ("rules_migrated", toJson audited.length),
-      ("rules_exported", toJson audited.length),
+      ("rules_migrated", toJson n),
+      ("rules_exported", toJson n),
       ("rules_not_migrated", toJson cs.notMigrated.length),
-      ("rules_with_findings", toJson (audited.filter (!·.1.findings.isEmpty)).length),
-      ("real", dom .real), ("complex", dom .complex),
+      ("rules_with_findings", toJson withFindings),
+      ("real", dom 0), ("complex", dom 6),
       ("julia_execution", jstr "not measured by the exporter; see OpenSymbolicRules.jl test/test_osr_v1.jl")]),
     ("not_migrated", Json.arr (cs.notMigrated.map fun (id, why) =>
       Json.mkObj [("legacy_id", jstr id), ("reason", jstr why)]).toArray),
@@ -903,20 +939,14 @@ unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : 
       ("termination", Json.mkObj [("status", jstr "proved"),
         ("theorem", jstr "OSR.Calculus.rewrite_result"),
         ("statement", jstr "no rule applies to the result of a rule: normalization takes at most one step")]),
-      ("seeds", toJson cs.seeds.length)])]
-  IO.FS.writeFile (outDir ++ s!"/{cs.name}.report.json") (report.pretty ++ "\n")
-  let cell (vs : List Verification) (d : Domain) : String :=
-    match vs.find? (·.domain == d) with
-    | some v => if v.status == .proved then
-        (if v.certified then "proved, certified" else s!"proved, not certified ({v.mappingAssurance.key} mapping)")
-      else v.status.key
-    | none => "—"
-  let rows := audited.map fun (e, vs) =>
-    s!"| `{e.rule.id}` | `{e.rule.legacyId.getD "—"}` | {cell vs .real} | {cell vs .complex} |"
+      ("seeds", toJson seeds)])]
+
+/-- The Markdown report of a calculus set (`rows` from `calcRow`, `findings` from
+`calcFinding`). -/
+def calcReportMd (cs : CalcSet) (build : BuildInfo) (n : Nat) (c : Array Nat)
+    (rows findings : List String) (seeds : Nat) : String :=
   let nm := String.intercalate "\n" (cs.notMigrated.map fun (id, why) => s!"| `{id}` | {why} |")
-  let findings := audited.filter (!·.1.findings.isEmpty) |>.map fun (e, _) =>
-    s!"### `{e.rule.id}`\n\n" ++ String.intercalate "\n" (e.findings.map ("- " ++ ·))
-  let md := s!"# {cs.title} verification report
+  s!"# {cs.title} verification report
 
 Generated by `scripts/Export.lean`. Do not edit by hand.
 
@@ -931,11 +961,11 @@ Generated by `scripts/Export.lean`. Do not edit by hand.
 
 | Metric | ℝ | ℂ |
 |---|---|---|
-| Rules migrated | {audited.length} | {audited.length} |
-| Proved | {count .real (·.status == .proved)} | {count .complex (·.status == .proved)} |
-| Certified | {count .real (·.certified)} | {count .complex (·.certified)} |
-| Unproved | {count .real (·.status == .unproved)} | {count .complex (·.status == .unproved)} |
-| Counterexamples | {count .real (·.status == .counterexample)} | {count .complex (·.status == .counterexample)} |
+| Rules migrated | {n} | {n} |
+| Proved | {c.getD 0 0} | {c.getD 6 0} |
+| Certified | {c.getD 1 0} | {c.getD 7 0} |
+| Unproved | {c.getD 2 0} | {c.getD 8 0} |
+| Counterexamples | {c.getD 3 0} | {c.getD 9 0} |
 | Rules not migrated | {cs.notMigrated.length} | {cs.notMigrated.length} |
 
 ## Rules
@@ -956,11 +986,24 @@ Generated by `scripts/Export.lean`. Do not edit by hand.
 
 ## Strategy
 
-{cs.strategy} The {cs.seeds.length} seeds below are the
+{cs.strategy} The {seeds} seeds below are the
 conformance cases.
 "
-  IO.FS.writeFile (outDir ++ s!"/{cs.name}.report.md") md
-  let cases := Json.mkObj [
+
+/-- A conformance case: the seed `t` and the result of the reference rewriter on it. -/
+def calcCaseJson (name : String) (t : Calculus.CTerm) (res : Option (String × Calculus.CTerm)) :
+    Json :=
+  Json.mkObj [
+    ("id", jstr s!"default/{name}"),
+    ("profile", jstr "default"),
+    ("input", t.toOM.toJson),
+    ("expected", ((res.map (·.2)).getD t).toOM.toJson),
+    ("trace", Json.arr ((res.map fun (id, _) => #[jstr id]).getD #[])),
+    ("normal", toJson true)]
+
+/-- The conformance file of a calculus set, with `cases` as its cases. -/
+def calcCasesJson (cs : CalcSet) (build : BuildInfo) (cases : Array Json) : Json :=
+  Json.mkObj [
     ("osr_format", jstr formatVersion),
     ("suite", jstr s!"{cs.name}.rewrite"),
     ("ruleset", jstr s!"{cs.name}.osr.json"),
@@ -973,35 +1016,55 @@ conformance cases.
       ("conditions", jstr "a conditional rule applies only when each of its conditions, with the match substituted, is closed (integers, +, -, *, /, unary minus, integer powers) and decided true by exact rational arithmetic; otherwise it is left alone"),
       ("fuel", toJson fuel),
       ("reference", jstr "OSR.Calculus.rewrite in OpenSymbolicRules/Lean (OSR/Calculus.lean)")]),
-    ("cases", Json.arr (runs.map fun (name, t, res) =>
-      Json.mkObj [
-        ("id", jstr s!"default/{name}"),
-        ("profile", jstr "default"),
-        ("input", t.toOM.toJson),
-        ("expected", ((res.map (·.2)).getD t).toOM.toJson),
-        ("trace", Json.arr ((res.map fun (id, _) => #[jstr id]).getD #[])),
-        ("normal", toJson true)]).toArray)]
-  IO.FS.writeFile (outDir ++ s!"/conformance/{cs.name}.cases.json") (cases.pretty ++ "\n")
-  return audited.length
+    ("cases", Json.arr cases)]
+
+/-- Audit a calculus set and write its rule set, reports and conformance cases. -/
+unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : MetaM Nat := do
+  let ids := cs.catalog.map (·.rule.id)
+  unless ids.eraseDups.length == ids.length do
+    throwError "duplicate rule identifiers in the {cs.title} catalogue"
+  let mut audited : Array (Calculus.CEntry × List Verification) := #[]
+  for e in cs.catalog do
+    audited := audited.push (e, ← withCurrHeartbeats (auditCalcEntry e))
+  let syms := ((audited.toList.map (·.1.rule.symbols)).flatten.eraseDups).filterMap Registry.lookup
+  let doc := calcDocJson cs build ids syms (audited.map fun (e, vs) => calcRuleJson build e vs)
+  IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json") (doc.pretty ++ "\n")
+  let c := calcCountsOf (audited.toList.map (·.2))
+  let withFindings := (audited.filter (!·.1.findings.isEmpty)).size
+  let report := calcReportJson cs build audited.size withFindings c cs.seeds.length
+  IO.FS.writeFile (outDir ++ s!"/{cs.name}.report.json") (report.pretty ++ "\n")
+  let rows := audited.toList.map fun (e, vs) => calcRow e vs
+  let findings := (audited.toList.filter (!·.1.findings.isEmpty)).map (calcFinding ·.1)
+  IO.FS.writeFile (outDir ++ s!"/{cs.name}.report.md")
+    (calcReportMd cs build audited.size c rows findings cs.seeds.length)
+  let rules := cs.rules
+  let cases := cs.seeds.toArray.map fun (name, t) => calcCaseJson name t (Calculus.rewrite rules t)
+  IO.FS.writeFile (outDir ++ s!"/conformance/{cs.name}.cases.json")
+    ((calcCasesJson cs build cases).pretty ++ "\n")
+  return audited.size
 
 /-! ## Fractional powers (extension `fractional_powers/1`) -/
 
-/-- Audit one record of the extension: the rule is the v1 catalogue's rule,
-each proof is a theorem of type exactly
-`OSR.Calculus.CRule.HoldsF <decl> <domain>` and each counterexample one of type
-exactly `¬ OSR.Calculus.CRule.HoldsF <decl> <domain>`, with the standard axioms,
-and no domain is listed twice.  The mapping assurance is that of the rule's
-symbols other than `arith1#power`, whose extension reading is related to CMP 1
-by `real_pow_cmp1` and `complex_pow_cmp1`; a counterexample is never
-certified, as in v1. -/
-unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verification) := do
+/-- The v1 entries by identifier (the first of each identifier). -/
+def v1Index (entries : List Calculus.CEntry) : Std.HashMap String Calculus.CEntry :=
+  entries.foldl (fun m e => if m.contains e.rule.id then m else m.insert e.rule.id e) {}
+
+/-- A record's rule is its declaration's value. -/
+unsafe def checkFractionalDecl (e : FractionalPower.Entry) : MetaM Unit := do
   let r ← evalCRule e.ruleDecl
   unless r == e.rule do
     throwError "{e.rule.id}: extension record differs from declaration {e.ruleDecl}"
-  let some v1 := Catalogue.integration.find? (·.rule.id == e.rule.id)
+
+/-- A record's rule is the v1 catalogue's rule of the same identifier. -/
+def checkFractionalV1 (v1 : Std.HashMap String Calculus.CEntry) (e : FractionalPower.Entry) :
+    MetaM Unit := do
+  let some v1e := v1.get? e.rule.id
     | throwError "{e.rule.id}: not in the v1 Integration catalogue"
-  unless v1.rule == e.rule && v1.ruleDecl == e.ruleDecl do
+  unless v1e.rule == e.rule && v1e.ruleDecl == e.ruleDecl do
     throwError "{e.rule.id}: extension record differs from the v1 catalogue entry"
+
+/-- The proofs and counterexamples of a record (see `auditFractionalEntry`). -/
+unsafe def auditFractionalProofs (e : FractionalPower.Entry) : MetaM (List Verification) := do
   let mut out := []
   for (d, thm) in e.proofs do
     let some info := (← getEnv).find? thm
@@ -1061,6 +1124,26 @@ unsafe def auditFractionalEntry (e : FractionalPower.Entry) : MetaM (List Verifi
     out := out ++ [v]
   return out
 
+/-- The checks of `auditFractionalEntry` that depend only on the record's module. -/
+unsafe def auditFractionalOwn (e : FractionalPower.Entry) : MetaM (List Verification) := do
+  checkFractionalDecl e
+  auditFractionalProofs e
+
+/-- Audit one record of the extension: the rule is the v1 catalogue's rule,
+each proof is a theorem of type exactly
+`OSR.Calculus.CRule.HoldsF <decl> <domain>` and each counterexample one of type
+exactly `¬ OSR.Calculus.CRule.HoldsF <decl> <domain>`, with the standard axioms,
+and no domain is listed twice.  The mapping assurance is that of the rule's
+symbols other than `arith1#power`, whose extension reading is related to CMP 1
+by `real_pow_cmp1` and `complex_pow_cmp1`; a counterexample is never
+certified, as in v1.  The check against the v1 catalogue is `checkFractionalV1`; the other
+checks are `auditFractionalOwn`, which depends only on the record's module. -/
+unsafe def auditFractionalEntry (v1 : Std.HashMap String Calculus.CEntry)
+    (e : FractionalPower.Entry) : MetaM (List Verification) := do
+  checkFractionalDecl e
+  checkFractionalV1 v1 e
+  auditFractionalProofs e
+
 /-- The extension's semantics, as exported. -/
 def fractionalSemantics : Json := Json.mkObj [
   ("id", jstr FractionalPower.extensionId),
@@ -1073,25 +1156,50 @@ def fractionalSemantics : Json := Json.mkObj [
   ("v1_records", jstr "unchanged; a record here is separate evidence for the same rule under the extension"),
   ("reference", jstr "OSR.FractionalPower in OpenSymbolicRules/Lean (OSR/FractionalPower/Semantics.lean)")]
 
-unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat := do
-  let ids := Catalogue.fractional.map (·.rule.id)
-  unless ids.eraseDups.length == ids.length do
-    throwError "duplicate rule identifiers in the fractional-power records"
-  let mut audited := []
-  for e in Catalogue.fractional do
-    audited := audited ++ [(e, ← withCurrHeartbeats (auditFractionalEntry e))]
-  let env ← getEnv
-  let moduleOf (env : Environment) (v : Verification) : String :=
+/-- The counts of the extension's report, ℝ then ℂ: proved, counterexample, certified. -/
+def fracCountsOf (vss : List (List Verification)) : Array Nat := Id.run do
+  let kinds : List (Verification → Bool) :=
+    [(·.status == .proved), (·.status == .counterexample), (·.certified)]
+  let mut out := #[]
+  for d in [Domain.real, Domain.complex] do
+    for p in kinds do
+      out := out.push (vss.filter fun vs => vs.any fun v => v.domain == d && p v).length
+  return out
+
+/-- A record as JSON; a verification's module is that of its theorem. -/
+def fractionalRecordJson (build : BuildInfo) (env : Environment) (e : FractionalPower.Entry)
+    (vs : List Verification) : Json :=
+  let moduleOf (v : Verification) : String :=
     match v.theoremName.bind env.getModuleIdxFor? with
     | some i => toString (env.header.moduleNames[i.toNat]?.getD .anonymous)
     | none => "OSR.FractionalPower"
-  let count (d : Domain) (p : Verification → Bool) :=
-    (audited.filter fun (_, vs) => vs.any fun v => v.domain == d && p v).length
-  let dom (d : Domain) := Json.mkObj [
-    ("proved", toJson (count d (·.status == .proved))),
-    ("counterexample", toJson (count d (·.status == .counterexample))),
-    ("certified", toJson (count d (·.certified)))]
-  let doc := Json.mkObj [
+  Json.mkObj ([
+    ("id", jstr e.rule.id),
+    ("verification", Json.arr (vs.map fun v =>
+      (verificationJson build (moduleOf v) v).mergeObj
+        (Json.mkObj [("extension", jstr FractionalPower.extensionId)])).toArray)] ++
+    (match e.rule.legacyId with | some l => [("legacy_id", jstr l)] | none => []))
+
+/-- A record's row in the extension's report. -/
+def fractionalRow (e : FractionalPower.Entry) (vs : List Verification) : String :=
+  let cell (d : Domain) : String :=
+    match vs.find? (·.domain == d) with
+    | some v => s!"`{(v.theoremName.map toString).getD "—"}`" ++
+        (if v.status == .counterexample then " (counterexample)"
+         else if v.certified then " (certified)"
+         else s!" (not certified: {v.mappingAssurance.key} mapping)")
+    | none => "—"
+  s!"| `{e.rule.id}` | {cell .real} | {cell .complex} |"
+
+/-- The extension's file of `n` records, with the counts of `fracCountsOf` and `records` as its
+records. -/
+def fractionalDocJson (build : BuildInfo) (n : Nat) (c : Array Nat) (records : Array Json) :
+    Json :=
+  let dom (o : Nat) := Json.mkObj [
+    ("proved", toJson (c.getD (o) 0)),
+    ("counterexample", toJson (c.getD (o + 1) 0)),
+    ("certified", toJson (c.getD (o + 2) 0))]
+  Json.mkObj [
     ("osr_format", jstr formatVersion),
     ("extension", fractionalSemantics),
     ("ruleset", jstr "integration"),
@@ -1101,24 +1209,13 @@ unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat :=
       ("lean_toolchain", jstr build.leanToolchain),
       ("mathlib_revision", jstr build.mathlibRevision),
       ("source_digest", jstr s!"sha256:{build.sourceDigest}")]),
-    ("metrics", Json.mkObj [("records", toJson audited.length),
-      ("real", dom .real), ("complex", dom .complex)]),
-    ("records", Json.arr (audited.map fun (e, vs) => Json.mkObj ([
-      ("id", jstr e.rule.id),
-      ("verification", Json.arr (vs.map fun v =>
-        (verificationJson build (moduleOf env v) v).mergeObj
-          (Json.mkObj [("extension", jstr FractionalPower.extensionId)])).toArray)] ++
-      (match e.rule.legacyId with | some l => [("legacy_id", jstr l)] | none => []))).toArray)]
-  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.json") (doc.pretty ++ "\n")
-  let cell (vs : List Verification) (d : Domain) : String :=
-    match vs.find? (·.domain == d) with
-    | some v => s!"`{(v.theoremName.map toString).getD "—"}`" ++
-        (if v.status == .counterexample then " (counterexample)"
-         else if v.certified then " (certified)"
-         else s!" (not certified: {v.mappingAssurance.key} mapping)")
-    | none => "—"
-  let rows := audited.map fun (e, vs) => s!"| `{e.rule.id}` | {cell vs .real} | {cell vs .complex} |"
-  let md := s!"# Integration under `{FractionalPower.extensionId}`
+    ("metrics", Json.mkObj [("records", toJson n),
+      ("real", dom 0), ("complex", dom 3)]),
+    ("records", Json.arr records)]
+
+/-- The extension's Markdown report (`rows` from `fractionalRow`). -/
+def fractionalMd (build : BuildInfo) (n : Nat) (c : Array Nat) (rows : List String) : String :=
+  s!"# Integration under `{FractionalPower.extensionId}`
 
 Generated by `scripts/Export.lean`. Do not edit by hand.
 
@@ -1135,16 +1232,32 @@ records in `integration.osr.json` are unchanged.
 
 | Metric | ℝ | ℂ |
 |---|---|---|
-| Records | {audited.length} | {audited.length} |
-| Proved | {count .real (·.status == .proved)} | {count .complex (·.status == .proved)} |
-| Counterexamples | {count .real (·.status == .counterexample)} | {count .complex (·.status == .counterexample)} |
-| Certified | {count .real (·.certified)} | {count .complex (·.certified)} |
+| Records | {n} | {n} |
+| Proved | {c.getD 0 0} | {c.getD 3 0} |
+| Counterexamples | {c.getD 1 0} | {c.getD 4 0} |
+| Certified | {c.getD 2 0} | {c.getD 5 0} |
 
 | Rule | ℝ | ℂ |
 |---|---|---|
 " ++ String.intercalate "\n" rows ++ "\n"
-  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.report.md") md
-  return audited.length
+
+/-- Audit every record of the extension and write its file and report. -/
+unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat := do
+  let ids := Catalogue.fractional.map (·.rule.id)
+  unless ids.eraseDups.length == ids.length do
+    throwError "duplicate rule identifiers in the fractional-power records"
+  let v1 := v1Index Catalogue.integration
+  let mut audited : Array (FractionalPower.Entry × List Verification) := #[]
+  for e in Catalogue.fractional do
+    audited := audited.push (e, ← withCurrHeartbeats (auditFractionalEntry v1 e))
+  let env ← getEnv
+  let c := fracCountsOf (audited.toList.map (·.2))
+  let doc := fractionalDocJson build audited.size c
+    (audited.map fun (e, vs) => fractionalRecordJson build env e vs)
+  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.json") (doc.pretty ++ "\n")
+  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.report.md")
+    (fractionalMd build audited.size c (audited.toList.map fun (e, vs) => fractionalRow e vs))
+  return audited.size
 
 unsafe def runExport : MetaM Unit := do
   let some outDir ← IO.getEnv "OSR_OUT_DIR" | throwError "OSR_OUT_DIR is not set"
