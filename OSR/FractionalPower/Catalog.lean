@@ -87,9 +87,8 @@ def Entry.domainsDistinct (e : Entry) : Bool :=
   let ds := (e.proofs ++ e.counterexamples).map (·.1)
   ds.eraseDups.length == ds.length
 
-/-- The records of `fractional_powers/1`, in the order of the v1 catalogue's
-source files. -/
-def catalog : List Entry := [
+/-- Records 1-100 of `catalog`. -/
+def catalogPart1 : List Entry := [
   { rule := Integration.power, ruleDecl := ``Integration.power,
     proofs := [(.real, ``power_real), (.complex, ``power_complex)] },
   { rule := IntegrationRec37.linearPowerNondeg, ruleDecl := ``IntegrationRec37.linearPowerNondeg,
@@ -351,7 +350,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_2_1_2.fixed_holdsF_complex)] },
   { rule := Rubi.Section1_2_1_2.r1212c11, ruleDecl := ``Rubi.Section1_2_1_2.r1212c11,
     proofs := [(.real, ``Rubi.Section1_2_1_2.r1212c11_holdsF_real),
-      (.complex, ``Rubi.Section1_2_1_2.r1212c11_holdsF_complex)] },
+      (.complex, ``Rubi.Section1_2_1_2.r1212c11_holdsF_complex)] }]
+
+/-- Records 101-200 of `catalog`. -/
+def catalogPart2 : List Entry := [
   { rule := Rubi.Section1_2_1_2.r1212c44, ruleDecl := ``Rubi.Section1_2_1_2.r1212c44,
     proofs := [(.real, ``Rubi.Section1_2_1_2.r1212c44_holdsF_real),
       (.complex, ``Rubi.Section1_2_1_2.r1212c44_holdsF_complex)] },
@@ -651,7 +653,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_2_3_4.rubi1234r64Nondeg_holdsF_complex)] },
   { rule := IntegrationNum1.rubi1234r18Nondeg, ruleDecl := ``IntegrationNum1.rubi1234r18Nondeg,
     proofs := [(.real, ``Rubi.Section1_2_3_4.rubi1234r18Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section1_2_3_4.rubi1234r18Nondeg_holdsF_complex)] },
+      (.complex, ``Rubi.Section1_2_3_4.rubi1234r18Nondeg_holdsF_complex)] }]
+
+/-- Records 201-300 of `catalog`. -/
+def catalogPart3 : List Entry := [
   { rule := IntegrationRec118.rubi1234r92, ruleDecl := ``IntegrationRec118.rubi1234r92,
     proofs := [(.real, ``Rubi.Section1_2_3_4.rubi1234r92_holdsF_real),
       (.complex, ``Rubi.Section1_2_3_4.rubi1234r92_holdsF_complex)] },
@@ -953,7 +958,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_1_2_8.constantSlope_holdsF_complex)] },
   { rule := Lp51Algebra.r1128c72Nondeg, ruleDecl := ``Lp51Algebra.r1128c72Nondeg,
     proofs := [(.real, ``Rubi.Section1_1_2_8.r1128c72Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section1_1_2_8.r1128c72Nondeg_holdsF_complex)] },
+      (.complex, ``Rubi.Section1_1_2_8.r1128c72Nondeg_holdsF_complex)] }]
+
+/-- Records 301-400 of `catalog`. -/
+def catalogPart4 : List Entry := [
   { rule := EvenBinomial.extractScale, ruleDecl := ``EvenBinomial.extractScale,
     proofs := [],
     counterexamples := [(.real, ``Rubi.Section1_1_2_8.extractScale_counterexample_holdsF_real),
@@ -1265,7 +1273,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section1_2_3_2.rubi1232r13Nondeg_holdsF_complex)] },
   { rule := IntegrationNum1.rubi1232r16Nondeg, ruleDecl := ``IntegrationNum1.rubi1232r16Nondeg,
     proofs := [(.real, ``Rubi.Section1_2_3_2.rubi1232r16Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section1_2_3_2.rubi1232r16Nondeg_holdsF_complex)] },
+      (.complex, ``Rubi.Section1_2_3_2.rubi1232r16Nondeg_holdsF_complex)] }]
+
+/-- Records 401-500 of `catalog`. -/
+def catalogPart5 : List Entry := [
   { rule := IntegrationRec104.rubi1232r18Nondeg, ruleDecl := ``IntegrationRec104.rubi1232r18Nondeg,
     proofs := [(.real, ``Rubi.Section1_2_3_2.rubi1232r18Nondeg_holdsF_real),
       (.complex, ``Rubi.Section1_2_3_2.rubi1232r18Nondeg_holdsF_complex)] },
@@ -1568,7 +1579,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section4_1_2.rubi4122r45Nondeg_holdsF_complex)] },
   { rule := IntegrationNum1.rubi4122r46Nondeg, ruleDecl := ``IntegrationNum1.rubi4122r46Nondeg,
     proofs := [(.real, ``Rubi.Section4_1_2.rubi4122r46Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section4_1_2.rubi4122r46Nondeg_holdsF_complex)] },
+      (.complex, ``Rubi.Section4_1_2.rubi4122r46Nondeg_holdsF_complex)] }]
+
+/-- Records 501-600 of `catalog`. -/
+def catalogPart6 : List Entry := [
   { rule := IntegrationNum1.rubi4122r47Nondeg, ruleDecl := ``IntegrationNum1.rubi4122r47Nondeg,
     proofs := [(.real, ``Rubi.Section4_1_2.rubi4122r47Nondeg_holdsF_real),
       (.complex, ``Rubi.Section4_1_2.rubi4122r47Nondeg_holdsF_complex)] },
@@ -1868,7 +1882,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section4_3.rubi4331r18Nondeg_holdsF_complex)] },
   { rule := Lp50Elementary.r4331c18Nondeg, ruleDecl := ``Lp50Elementary.r4331c18Nondeg,
     proofs := [(.real, ``Rubi.Section4_3.r4331c18Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section4_3.r4331c18Nondeg_holdsF_complex)] },
+      (.complex, ``Rubi.Section4_3.r4331c18Nondeg_holdsF_complex)] }]
+
+/-- Records 601-700 of `catalog`. -/
+def catalogPart7 : List Entry := [
   { rule := Lp40Elementary.r4331c27, ruleDecl := ``Lp40Elementary.r4331c27,
     proofs := [(.real, ``Rubi.Section4_3.r4331c27_holdsF_real),
       (.complex, ``Rubi.Section4_3.r4331c27_holdsF_complex)] },
@@ -2169,7 +2186,10 @@ def catalog : List Entry := [
       (.complex, ``Rubi.Section4_5_3.rubi4541r5Nondeg_holdsF_complex)] },
   { rule := IntegrationNum1.rubi4541r6Nondeg, ruleDecl := ``IntegrationNum1.rubi4541r6Nondeg,
     proofs := [(.real, ``Rubi.Section4_5_3.rubi4541r6Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section4_5_3.rubi4541r6Nondeg_holdsF_complex)] },
+      (.complex, ``Rubi.Section4_5_3.rubi4541r6Nondeg_holdsF_complex)] }]
+
+/-- Records 701-742 of `catalog`. -/
+def catalogPart8 : List Entry := [
   { rule := IntegrationNum1.rubi4541r7Nondeg, ruleDecl := ``IntegrationNum1.rubi4541r7Nondeg,
     proofs := [(.real, ``Rubi.Section4_5_3.rubi4541r7Nondeg_holdsF_real),
       (.complex, ``Rubi.Section4_5_3.rubi4541r7Nondeg_holdsF_complex)] },
@@ -2296,5 +2316,17 @@ def catalog : List Entry := [
   { rule := IntegrationNum1.rubi459r6Nondeg, ruleDecl := ``IntegrationNum1.rubi459r6Nondeg,
     proofs := [(.real, ``Rubi.Section4_5_3.rubi459r6Nondeg_holdsF_real),
       (.complex, ``Rubi.Section4_5_3.rubi459r6Nondeg_holdsF_complex)] }]
+
+/-- The records of `fractional_powers/1`, in the order of the v1 catalogue's
+source files. -/
+def catalog : List Entry :=
+  catalogPart1 ++
+  catalogPart2 ++
+  catalogPart3 ++
+  catalogPart4 ++
+  catalogPart5 ++
+  catalogPart6 ++
+  catalogPart7 ++
+  catalogPart8
 
 end OSR.FractionalPower
