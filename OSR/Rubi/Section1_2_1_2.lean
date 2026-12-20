@@ -2681,7 +2681,7 @@ private theorem order_complex : ∀ m p : ℂ, Interp.complex.lt 0 p →
   · simp at h'
     linarith
 
-/-- `r1212c12` with the conditions `d ≠ 0`, `e ≠ 0`. -/
+/-- `r1212c12` with the conditions `d ≠ 0` and `e ≠ 0`. -/
 def r1212c12Nondeg : CRule :=
   { r1212c12 with
     id := r1212c12.id ++ "_nondegenerate"
@@ -2733,7 +2733,7 @@ theorem r1212c12Nondeg_holdsF_complex : r1212c12Nondeg.HoldsF .complex :=
   r1212c12Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `rubi1212r57` with the conditions `d ≠ 0`, `e ≠ 0`. -/
+/-- `rubi1212r57` with the conditions `d ≠ 0` and `e ≠ 0`. -/
 def rubi1212r57Nondeg : CRule :=
   { rubi1212r57 with
     id := rubi1212r57.id ++ "_nondegenerate"
@@ -2785,7 +2785,7 @@ theorem rubi1212r57Nondeg_holdsF_complex : rubi1212r57Nondeg.HoldsF .complex :=
   rubi1212r57Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `r1212c13` with the conditions `b ≠ 0`, `e ≠ 0`. -/
+/-- `r1212c13` with the conditions `b ≠ 0` and `e ≠ 0`. -/
 def r1212c13Nondeg : CRule :=
   { r1212c13 with
     id := r1212c13.id ++ "_nondegenerate"
@@ -2837,7 +2837,7 @@ theorem r1212c13Nondeg_holdsF_real : r1212c13Nondeg.HoldsF .real :=
 theorem r1212c13Nondeg_holdsF_complex : r1212c13Nondeg.HoldsF .complex :=
   r1212c13Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex order_complex
 
-/-- `rubi1212r58` with the conditions `b ≠ 0`, `e ≠ 0`. -/
+/-- `rubi1212r58` with the conditions `b ≠ 0` and `e ≠ 0`. -/
 def rubi1212r58Nondeg : CRule :=
   { rubi1212r58 with
     id := rubi1212r58.id ++ "_nondegenerate"
@@ -2938,7 +2938,7 @@ theorem r1212c14Nondeg_holdsF_complex : r1212c14Nondeg.HoldsF .complex :=
   r1212c14Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `r1212c15` with the conditions `e ≠ 0`, `disc ≠ 0`. -/
+/-- `r1212c15` with the conditions `e ≠ 0` and `b^2 - 4 a c ≠ 0`. -/
 def r1212c15Nondeg : CRule :=
   { r1212c15 with
     id := r1212c15.id ++ "_nondegenerate"
@@ -3040,7 +3040,7 @@ theorem rubi1212r60Nondeg_holdsF_complex : rubi1212r60Nondeg.HoldsF .complex :=
   rubi1212r60Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `r1212c21` with the conditions `d ≠ 0`, `disc ≠ 0`. -/
+/-- `r1212c21` with the conditions `d ≠ 0` and `b^2 - 4 a c ≠ 0`. -/
 def r1212c21Nondeg : CRule :=
   { r1212c21 with
     id := r1212c21.id ++ "_nondegenerate"
@@ -3146,7 +3146,7 @@ theorem rubi1212r66Nondeg_holdsF_complex : rubi1212r66Nondeg.HoldsF .complex :=
   rubi1212r66Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `r1212c32` with the conditions `c ≠ 0`, `m+2p+1 ≠ 0`. -/
+/-- `r1212c32` with the conditions `c ≠ 0` and `m + 2 p + 1 ≠ 0`. -/
 def r1212c32Nondeg : CRule :=
   { r1212c32 with
     id := r1212c32.id ++ "_nondegenerate"
@@ -3289,7 +3289,7 @@ theorem rubi1212r30Nondeg_holdsF_real : rubi1212r30Nondeg.HoldsF .real :=
 theorem rubi1212r30Nondeg_holdsF_complex : rubi1212r30Nondeg.HoldsF .complex :=
   rubi1212r30Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `r1212c33` with the conditions `m+p+1 ≠ 0`, `L ≠ 0`. -/
+/-- `r1212c33` with the conditions `m + p + 1 ≠ 0` and `2 c d - b e ≠ 0`. -/
 def r1212c33Nondeg : CRule :=
   { r1212c33 with
     id := r1212c33.id ++ "_nondegenerate"
@@ -3337,7 +3337,7 @@ theorem r1212c33Nondeg_holdsF_real : r1212c33Nondeg.HoldsF .real :=
 theorem r1212c33Nondeg_holdsF_complex : r1212c33Nondeg.HoldsF .complex :=
   r1212c33Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `rubi1212r31` with the condition `L ≠ 0`. -/
+/-- `rubi1212r31` with the condition `2 c d - b e ≠ 0`. -/
 def rubi1212r31Nondeg : CRule :=
   { rubi1212r31 with
     id := rubi1212r31.id ++ "_nondegenerate"
@@ -3389,7 +3389,7 @@ theorem rubi1212r31Nondeg_holdsF_real : rubi1212r31Nondeg.HoldsF .real :=
 theorem rubi1212r31Nondeg_holdsF_complex : rubi1212r31Nondeg.HoldsF .complex :=
   rubi1212r31Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `rubi1212r32` with the conditions `c ≠ 0`, `d ≠ 0`. -/
+/-- `rubi1212r32` with the conditions `c ≠ 0` and `d ≠ 0`. -/
 def rubi1212r32Nondeg : CRule :=
   { rubi1212r32 with
     id := rubi1212r32.id ++ "_nondegenerate"
@@ -3495,7 +3495,7 @@ theorem r1212c34Nondeg_holdsF_real : r1212c34Nondeg.HoldsF .real :=
 theorem r1212c34Nondeg_holdsF_complex : r1212c34Nondeg.HoldsF .complex :=
   r1212c34Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `r1212c36` with the conditions `e ≠ 0`, `disc ≠ 0`. -/
+/-- `r1212c36` with the conditions `e ≠ 0` and `b^2 - 4 a c ≠ 0`. -/
 def r1212c36Nondeg : CRule :=
   { r1212c36 with
     id := r1212c36.id ++ "_nondegenerate"
@@ -3721,7 +3721,7 @@ theorem r1212c37Nondeg_holdsF_complex : r1212c37Nondeg.HoldsF .complex :=
   r1212c37Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `r1212c60` with the condition `DL ≠ 0`. -/
+/-- `r1212c60` with the condition `c d^2 - b d e + a e^2 ≠ 0`. -/
 def r1212c60Nondeg : CRule :=
   { r1212c60 with
     id := r1212c60.id ++ "_nondegenerate"
@@ -3779,7 +3779,7 @@ theorem r1212c60Nondeg_holdsF_complex : r1212c60Nondeg.HoldsF .complex :=
   r1212c60Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `r1212c65` with the conditions `m+1 ≠ 0`, `DL ≠ 0`. -/
+/-- `r1212c65` with the conditions `m + 1 ≠ 0` and `c d^2 - b d e + a e^2 ≠ 0`. -/
 def r1212c65Nondeg : CRule :=
   { r1212c65 with
     id := r1212c65.id ++ "_nondegenerate"
@@ -3922,7 +3922,7 @@ theorem rubi1212r22Nondeg_holdsF_real : rubi1212r22Nondeg.HoldsF .real :=
 theorem rubi1212r22Nondeg_holdsF_complex : rubi1212r22Nondeg.HoldsF .complex :=
   rubi1212r22Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `rubi1212r23` with the condition `L ≠ 0`. -/
+/-- `rubi1212r23` with the condition `2 c d - b e ≠ 0`. -/
 def rubi1212r23Nondeg : CRule :=
   { rubi1212r23 with
     id := rubi1212r23.id ++ "_nondegenerate"
@@ -3970,7 +3970,7 @@ theorem rubi1212r23Nondeg_holdsF_real : rubi1212r23Nondeg.HoldsF .real :=
 theorem rubi1212r23Nondeg_holdsF_complex : rubi1212r23Nondeg.HoldsF .complex :=
   rubi1212r23Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `rubi1212r24` with the conditions `c ≠ 0`, `d ≠ 0`. -/
+/-- `rubi1212r24` with the conditions `c ≠ 0` and `d ≠ 0`. -/
 def rubi1212r24Nondeg : CRule :=
   { rubi1212r24 with
     id := rubi1212r24.id ++ "_nondegenerate"
@@ -4036,39 +4036,39 @@ def entries : List CEntry := [
   { rule := rubi1212r48Nondeg, ruleDecl := ``rubi1212r48Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition e ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r48 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c12Nondeg, ruleDecl := ``r1212c12Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions d ≠ 0, e ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r12 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions d ≠ 0 and e ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r12 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r57Nondeg, ruleDecl := ``rubi1212r57Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions d ≠ 0, e ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r57 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions d ≠ 0 and e ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r57 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c13Nondeg, ruleDecl := ``r1212c13Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions b ≠ 0, e ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r13 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions b ≠ 0 and e ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r13 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r58Nondeg, ruleDecl := ``rubi1212r58Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions b ≠ 0, e ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r58 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions b ≠ 0 and e ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r58 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c14Nondeg, ruleDecl := ``r1212c14Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition b ≠ 0 is appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r14 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c15Nondeg, ruleDecl := ``r1212c15Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions e ≠ 0, disc ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r15 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions e ≠ 0 and b^2 - 4 a c ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r15 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r60Nondeg, ruleDecl := ``rubi1212r60Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition e ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r60 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c21Nondeg, ruleDecl := ``r1212c21Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions d ≠ 0, disc ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r21 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions d ≠ 0 and b^2 - 4 a c ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r21 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r66Nondeg, ruleDecl := ``rubi1212r66Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition d ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r66 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c32Nondeg, ruleDecl := ``r1212c32Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions c ≠ 0, m+2p+1 ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r32 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions c ≠ 0 and m + 2 p + 1 ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r32 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r29Nondeg, ruleDecl := ``rubi1212r29Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition c ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r29 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r30Nondeg, ruleDecl := ``rubi1212r30Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition c ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r30 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c33Nondeg, ruleDecl := ``r1212c33Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions m+p+1 ≠ 0, L ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r33 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions m + p + 1 ≠ 0 and 2 c d - b e ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r33 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r31Nondeg, ruleDecl := ``rubi1212r31Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the condition L ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r31 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the condition 2 c d - b e ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r31 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r32Nondeg, ruleDecl := ``rubi1212r32Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions c ≠ 0, d ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r32 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions c ≠ 0 and d ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r32 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c34Nondeg, ruleDecl := ``r1212c34Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition e ≠ 0 is appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r34 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c36Nondeg, ruleDecl := ``r1212c36Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions e ≠ 0, disc ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r36 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions e ≠ 0 and b^2 - 4 a c ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r36 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r39Nondeg, ruleDecl := ``rubi1212r39Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition e ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r39 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r37Nondeg, ruleDecl := ``rubi1212r37Nondeg, proofs := [], unproved := [.real, .complex],
@@ -4076,17 +4076,17 @@ def entries : List CEntry := [
   { rule := r1212c37Nondeg, ruleDecl := ``r1212c37Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition c ≠ 0 is appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r37 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c60Nondeg, ruleDecl := ``r1212c60Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the condition DL ≠ 0 is appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r60 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the condition c d^2 - b d e + a e^2 ≠ 0 is appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r60 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := r1212c65Nondeg, ruleDecl := ``r1212c65Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions m+1 ≠ 0, DL ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r65 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the conditions m + 1 ≠ 0 and c d^2 - b d e + a e^2 ≠ 0 are appended to the converted v0.1 conditions. integration.release4173_1_2_1_2_r65 remains in the catalogue as refuted; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r21Nondeg, ruleDecl := ``rubi1212r21Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition c ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r21 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r22Nondeg, ruleDecl := ``rubi1212r22Nondeg, proofs := [], unproved := [.real, .complex],
     findings := ["strengthened: the condition c ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r22 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r23Nondeg, ruleDecl := ``rubi1212r23Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the condition L ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r23 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
+    findings := ["strengthened: the condition 2 c d - b e ≠ 0 is appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r23 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] },
   { rule := rubi1212r24Nondeg, ruleDecl := ``rubi1212r24Nondeg, proofs := [], unproved := [.real, .complex],
-    findings := ["strengthened: the conditions c ≠ 0, d ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r24 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] }]
+    findings := ["strengthened: the conditions c ≠ 0 and d ≠ 0 are appended to the converted v0.1 conditions. integration.rubi_1_2_1_2_r24 remains in the catalogue unchanged; it also allows the excluded values, at which its result is not an antiderivative of the integrand or is not defined. This variant is proved under the extension fractional_powers/1; it has no v1 proof yet."] }]
 
 theorem entries_wellFormed : ∀ e ∈ entries,
     (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk else e.rule.wellFormed) = true := by
