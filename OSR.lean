@@ -218,6 +218,7 @@ public import OSR.Integration
 public import OSR.Export
 public import OSR.FractionalPower.Catalog
 public import OSR.Rubi.Section1_2_1_3
+public import OSR.Rubi.Section1_2_3_3
 public import OSR.Rubi.Section1_2_3_4
 
 @[expose] public section
