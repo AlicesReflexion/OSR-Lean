@@ -133,6 +133,39 @@ which rules it covers; the section stays claimed while you continue.
    The first build of the OSR modules a module depends on takes a while. Each
    Lean process that imports Mathlib needs a few GB of memory.
 
+### Checking one file
+
+`just check-file FILE` elaborates one file with `lean` directly, after
+building its stale imports. Most of its time is loading Mathlib and the OSR
+modules the file imports, every run.
+
+`just check-file FILE --resident` keeps those imports loaded between runs:
+the first run for a header imports them (several seconds), and later runs of
+any file with the same imports take about half a second. It is also
+stricter than `lean`: it re-checks every declaration the file adds in the
+kernel, and fails if one uses `sorry`, `native_decide` or a new axiom. Add
+`--lenient` to fail only where `lean` would, with the rest as warnings. A
+background process holds the imports (about 3 GB) until 15 minutes pass
+without a check (`OSR_RESIDENT_IDLE` seconds), or until
+`just check-file --stop`. Changing the imports, or rebuilding an imported
+module, loads them anew; the server's log is `.lake/resident-check.log`.
+
+`--resident` is optional and needs `angreal-check` from
+[Angreal](https://github.com/Sharom-Labs/Angreal), which OSR does not depend
+on otherwise. Build it at the Lean version of this repository (it needs Lean
+alone, not Mathlib):
+
+```bash
+git clone https://github.com/Sharom-Labs/Angreal.git
+cd Angreal && just build-checker     # or: lake -d checker build
+```
+
+Then put Angreal's `checker/.lake/build/bin` on `PATH`, or set
+`ANGREAL_CHECK` to the executable. Without it, `--resident` says so and
+stops; plain `check-file` needs nothing more. To make the checker wait for
+memory before it starts, set `OSR_LEAN_LAUNCHER` to a command prefix that
+does (`one-lean` is used when it is on `PATH`).
+
 ## Conventions
 
 The [worked example](docs/worked-example.md) shows each of these in real files.

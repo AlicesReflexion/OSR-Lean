@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Elaborate one Lean file directly, as Lake would (`just check-file FILE`).
 
-    python3 scripts/check_file.py FILE
+    python3 scripts/check_file.py FILE [--resident [--lenient]]
+    python3 scripts/check_file.py --stop
 
 Before it builds anything, Lake replays the traces of every job the target depends on, about
 15 s for any OSR module even when nothing changed.  This script runs `lean FILE` directly, with
@@ -16,6 +17,10 @@ remembers the size and modification time of such sources).  If one has neither, 
 file's imports with Lake first.  It does not check what Lake checks beyond that, such as an
 import compiled against an older version of its own imports.  The file itself is only
 elaborated: nothing is written.
+
+`--resident` checks the file through Angreal's resident checker instead (`resident_check.py`):
+the imports stay loaded between runs, and the file must also be free of `sorry`,
+`native_decide` and new axioms.  `--stop` stops the resident checker.
 """
 from __future__ import annotations
 
@@ -83,14 +88,8 @@ def options() -> list[str]:
     return out
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 1 or argv[0].startswith("-"):
-        print(__doc__, file=sys.stderr)
-        return 2
-    file = Path(argv[0]).resolve()
-    if not file.is_file():
-        print(f"check-file: no such file: {argv[0]}", file=sys.stderr)
-        return 2
+def prepare(file: Path) -> tuple[int, str | None]:
+    """Build the file's imports if they are stale; the exit code and the LEAN_PATH."""
     mods = sources()
     deps = closure(file, mods)
     try:
@@ -106,10 +105,34 @@ def main(argv: list[str]) -> int:
         rc = subprocess.run(["lake", "build", *[i for i in imports_of(file) if i in mods]],
                             cwd=ROOT).returncode
         if rc != 0:
-            return rc
+            return rc, None
         known.update({str(mods[m]): stamp(mods[m]) for m in deps})
         STAMPS.write_text(json.dumps(known))
         path = lean_path()
+    return 0, path
+
+
+def main(argv: list[str]) -> int:
+    flags = {a for a in argv if a.startswith("-")}
+    files = [a for a in argv if not a.startswith("-")]
+    if flags == {"--stop"} and not files:
+        import resident_check  # noqa: PLC0415
+        return resident_check.stop(ROOT)
+    if len(files) != 1 or not flags <= {"--resident", "--lenient"} or \
+            ("--lenient" in flags and "--resident" not in flags):
+        print(__doc__, file=sys.stderr)
+        return 2
+    file = Path(files[0]).resolve()
+    if not file.is_file():
+        print(f"check-file: no such file: {files[0]}", file=sys.stderr)
+        return 2
+    rc, path = prepare(file)
+    if rc != 0:
+        return rc
+    if "--resident" in flags:
+        import resident_check  # noqa: PLC0415
+        return resident_check.check(ROOT, file, path or "", options(),
+                                    lenient="--lenient" in flags)
     env = {**os.environ, "LEAN_PATH": path or ""}
     return subprocess.run(["lean", *options(), str(file)], cwd=ROOT, env=env).returncode
 

@@ -31,9 +31,12 @@ check: gen
 
 # Elaborate one file with lean directly, without Lake's replay of every trace
 # (about 15 s): `just check-file OSR/Rubi/Section2_1.lean`.  Builds the file's
-# imports with Lake first if one of them is older than its source.
-check-file file: gen
-	python3 scripts/check_file.py {{file}}
+# imports with Lake first if one of them is older than its source.  --resident
+# keeps the imports loaded between runs and also rejects sorry, native_decide and
+# new axioms (--lenient: exit like lean); `just check-file --stop` frees it.  It
+# needs Angreal's angreal-check (CONTRIBUTING.md, "Checking one file").
+check-file file *options: gen
+	python3 scripts/check_file.py {{file}} {{options}}
 
 # Verify a change against `base`: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay

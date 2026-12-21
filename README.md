@@ -143,7 +143,8 @@ just doc          # HTML documentation and LLM text exports in docs/build/
 just check        # replay modules with leanchecker (OSR_CHECK_JOBS=N runs N
                   #   replays in parallel, about 3 GB of memory each)
 just check-file FILE  # elaborate one file with lean directly, skipping
-                  #   Lake's replay of every job (about 15 s)
+                  #   Lake's replay of every job (about 15 s); --resident
+                  #   keeps imports loaded between runs (CONTRIBUTING.md)
 just verify-changed [base]  # build what changed since base (default
                   #   sharom/main), export, validate; --replay adds leanchecker
 just export       # audit rule and termination proofs, write generated/
