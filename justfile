@@ -29,6 +29,12 @@ doc:
 check: gen
 	python3 scripts/aggregate.py modules | xargs -P "${OSR_CHECK_JOBS:-1}" -I{} sh -c 'lake env leanchecker {} || exit 255'
 
+# Elaborate one file with lean directly, without Lake's replay of every trace
+# (about 15 s): `just check-file OSR/Rubi/Section2_1.lean`.  Builds the file's
+# imports with Lake first if one of them is older than its source.
+check-file file: gen
+	python3 scripts/check_file.py {{file}}
+
 # Verify a change against `base`: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay
 # (leanchecker replay of the modules changed since `base`, OSR_CHECK_JOBS in

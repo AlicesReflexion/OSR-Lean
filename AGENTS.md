@@ -167,6 +167,7 @@ module and what it imports.
 | Command | Checks |
 |---|---|
 | `lake build OSR.Rubi.Section1_2_1_3` | your module |
+| `just check-file OSR/Rubi/Section1_2_1_3.lean` | your module, elaborated by `lean` alone: no Lake replay (about 15 s), nothing written, so `lake build` it before the modules that import it (check-file builds an import first when its source is newer than its compiled file) |
 | `lake env leanchecker OSR.Rubi.Section1_2_1_3` | kernel replay of your module (about 3 GB) |
 | `lake build OSR.Records.Section1_2_1_3` | your records module |
 | `lake env lean Axioms.lean` | the axioms of each new theorem, from a scratch file outside the repository that imports your module and has one `#print axioms <theorem>` per theorem |
