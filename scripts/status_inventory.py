@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import collections
 from fractions import Fraction
+import hashlib
 import json
 import pathlib
 import re
@@ -227,8 +228,35 @@ def canonical_rule(pattern: str, conditions: str, result: str):
     return tuple(tuple(_key(_normalize(t, r)) for t in (P, C, R)) for r in (same, renamed))
 
 
+# Canonical forms of each vendored rule list, with the SHA-256 of the list and of this script
+# they were computed from: computing them takes about ten seconds, and the lists rarely change.
+RULE_CACHE = ROOT / ".lake" / "status-rules"
+
+
 def load_rules(tsv: pathlib.Path):
     """Rules of a vendored list: (section path, rule number, Rubi version, canonical forms)."""
+    h = hashlib.sha256(tsv.read_bytes())
+    h.update(pathlib.Path(__file__).read_bytes())
+    cache = RULE_CACHE / f"{tsv.stem}.json"
+    try:
+        stored = json.loads(cache.read_text(encoding="utf-8"))
+        if stored["key"] == h.hexdigest():
+            return [(p, n, v, tuple(tuple(f) for f in forms)) for p, n, v, forms in stored["rules"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    out = compute_rules(tsv)
+    try:
+        RULE_CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = cache.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"key": h.hexdigest(), "rules": out}), encoding="utf-8")
+        tmp.replace(cache)
+    except OSError:
+        pass
+    return out
+
+
+def compute_rules(tsv: pathlib.Path):
+    """`load_rules` without the cache."""
     out = []
     with tsv.open(encoding="utf-8") as f:
         header = f.readline().rstrip("\n").split("\t")
@@ -394,7 +422,8 @@ def exponent_class(rule: dict) -> str:
     def walk(x):
         if isinstance(x, list):
             for y in x:
-                walk(y)
+                if isinstance(y, (list, dict)):
+                    walk(y)
             return
         if not isinstance(x, dict):
             return
@@ -408,7 +437,8 @@ def exponent_class(rule: dict) -> str:
                     if op == "arith1#root" or not is_integer(ex, known, asserted):
                         found["free"] = True
         for v in x.values():
-            walk(v)
+            if isinstance(v, (list, dict)):
+                walk(v)
 
     walk(rule.get("pattern"))
     walk(rule.get("replacement"))
