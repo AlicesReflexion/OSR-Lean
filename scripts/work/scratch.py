@@ -21,6 +21,7 @@ to prove; no `sorry` is ever written.
 
 from __future__ import annotations
 
+import functools
 import json
 import re
 import sys
@@ -32,6 +33,7 @@ import layout as layout_mod  # noqa: E402
 ROOT = layout_mod.ROOT
 OUT = ROOT / ".scratch"
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)", re.M)
+HEADS = re.compile(r"^noncomputable def (\w+)\.heads :", re.M)
 STATEMENT = {
     "v1": "{decl}.Holds .{domain}",
     "fractional": "{decl}.HoldsF .{domain}",
@@ -51,11 +53,16 @@ def no_instance() -> dict[tuple[str, str], str]:
     return {(i, d): why for i, d, why in (l.split("\t") for l in lines[1:])}
 
 
+@functools.cache
+def head_rules(module: str) -> frozenset[str]:
+    """The rules of a statement module that have a head list (`<rule>.heads`)."""
+    path = ROOT / (module.replace(".", "/") + ".lean")
+    return frozenset(HEADS.findall(path.read_text())) if path.exists() else frozenset()
+
+
 def has_heads(p) -> bool:
     """Whether the rule is not v1: its statement module declares `<rule>.heads`."""
-    path = ROOT / (p.stated_module.replace(".", "/") + ".lean")
-    short = p.rule_declaration.rsplit(".", 1)[-1]
-    return path.exists() and f"def {short}.heads :" in path.read_text()
+    return p.rule_declaration.rsplit(".", 1)[-1] in head_rules(p.stated_module)
 
 
 def find(placements: dict, key: str):

@@ -99,7 +99,7 @@ def similarity(a: collections.Counter, b: collections.Counter) -> float:
     return inter / union if union else 0.0
 
 
-def exponent_signal(rule: Rule, heads: bool) -> str:
+def exponent_signal(rule: Rule, heads: bool = False) -> str:
     plain, full = ("a `_v2_` proof", "with a `_v2fractional_` proof") if heads \
         else ("a v1 proof", "under fractional_powers/1")
     pattern, conds, _ = rule.tree
