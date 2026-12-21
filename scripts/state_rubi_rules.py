@@ -6,10 +6,12 @@ and an export directory written by `just export` (to know which rules already
 have a record). A rule it can state is added, unproved, to its section:
 
 * its declaration, `rule<n>` (`listRule<n>` for a rule only the converted list
-  has), at the end of `OSR/Rubi/C<chapter>/S<section>/Stated.lean` (namespace
+  has), in a new module `OSR/Rubi/C<chapter>/S<section>/Stated.lean`, or
+  `Stated2.lean` and so on where the section has one already (namespace
   `OSR.Rubi.S<section>`; `S<section>List` for a list section whose number the
   release uses for another section); a rule with core v2 constructs is followed
   by `<rule>.heads`;
+* a new, empty proofs module for every 25 of the section's new rules;
 * a row in `data/layout-v2.tsv`, which is how the exporter finds it, and
 * its findings in `data/rule-notes.tsv`.
 
@@ -176,18 +178,11 @@ INTEGRABILITY = {"IntBinomialQ", "IntQuadraticQ", "IntLinearQ"}
 # read as that value and recorded in an `expansion:` finding (docs/core-v2.md, section 5).
 EXPANSIONS = {"ExpandTrig", "ExpandTrigReduce", "ExpandTrigToExp", "TrigExpand", "ActivateTrig",
               "DeactivateTrig", "Factor", "NormalizePowerOfLinear", "ExpandLinearProduct"}
-# Rules whose conditions leave no real instance with a defined integrand (found by a numeric search,
-# then checked by hand): c <= 0 makes c (1 + a^2 x^2) negative under a non-integer power, and so on.
-REAL_EMPTY = {"integration.rubi_1_1_1_2_r28",
-              "integration.rubi_1_1_1_2_r29",
-              "integration.rubi_5_3_6_r18",
-              "integration.rubi_5_3_6_r27",
-              "integration.rubi_7_2_5_r18",
-              "integration.rubi_7_3_3_expo_r21",
-              "integration.rubi_7_3_3_r31",
-              "integration.rubi_7_3_3_r33",
-              "integration.rubi_7_3_3_r34",
-              "integration.rubi_7_3_3_r75"}
+# Rules with no instance over ℝ and the argument (the exporter makes the domain unsupported).
+REAL_EMPTY = {row[0]: row[2] for row in (
+    line.split("\t") for line in
+    (ROOT / "data" / "no-instance.tsv").read_text(encoding="utf-8").splitlines()
+    if line and not line.startswith("#")) if row[1] == "real"}
 MARKER = "\u0001"
 
 
@@ -1656,9 +1651,8 @@ def findings_v2(rule: dict) -> list[str]:
             "it is stated as osr1#identity (both sides defined at every x, and equal).")
     if rule.get("real_empty"):
         out.append(
-            "conditions: over ℝ no instance has a defined integrand under fractional_powers/1 (the "
-            "conditions make the base of a non-integer power negative), so a real proof would be "
-            "vacuous. Prove the rule over ℂ.")
+            "conditions: over ℝ the rule has no instance (data/no-instance.tsv), so a proof there "
+            f"would be vacuous; prove it over ℂ. {rule['real_empty']}")
     if rule["syntactic"]:
         tests = [ff(h) for h in rule["syntactic"]]
         out.append(
@@ -1936,7 +1930,7 @@ def generate(export_dir: pathlib.Path):
                     # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
                     raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
                                       "form; read on values they contradict each other")
-                d["real_empty"] = r.id in REAL_EMPTY
+                d["real_empty"] = REAL_EMPTY.get(r.id)
                 stated.append((r, d))
             except Unsupported as u:
                 unsupported.append((r, u))

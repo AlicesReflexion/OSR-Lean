@@ -26,7 +26,8 @@ listed there must be one of them).  For each candidate that exists:
 3. it depends only on `propext`, `Classical.choice` and `Quot.sound`;
 4. a counterexample has a non-empty docstring, which is its finding;
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
-   counterexample: those statements are vacuous (or meaningless) under the v1 interpretation.
+   counterexample: those statements are vacuous (or meaningless) under the v1 interpretation;
+6. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`).
 
 A candidate that does not exist is unproved.  The rule declaration must evaluate to a `CRule`
 whose `id` is the row's `id`.
@@ -59,6 +60,9 @@ structure Row where
   theorems : List Name
   /-- The rule's notes (`data/rule-notes.tsv`), not a column of the layout. -/
   notes : List String := []
+  /-- The domains where the rule has no instance (`data/no-instance.tsv`), not a column of the
+  layout. -/
+  noInstance : List Domain := []
   deriving Inhabited, Repr, BEq
 
 /-- Parse the layout file: `#` lines are comments, the first other line is the header. -/
@@ -115,6 +119,28 @@ def attachNotes (rows : Array Row) (notes : Std.HashMap String (List String)) :
   for (id, _) in notes do
     unless ids.contains id do throw s!"notes: rule {id} is not in the layout"
   return rows.map fun r => { r with notes := notes.getD r.id [] }
+
+/-- Parse `data/no-instance.tsv` (id, domain, reason): the domains where a rule has no instance, so
+that a proof there would be vacuous. -/
+def parseNoInstance (text : String) : Except String (Std.HashMap String (List Domain)) := do
+  let lines := (text.splitOn "\n").filter fun (l : String) => !l.isEmpty && !l.startsWith "#"
+  let mut out : Std.HashMap String (List Domain) := {}
+  for l in lines.drop 1 do
+    let [id, dom, why] := l.splitOn "\t" | throw s!"no-instance: expected three columns: {l}"
+    if why.isEmpty then throw s!"no-instance: {id} has no reason"
+    let some d := [Domain.real, .complex].find? (·.key == dom)
+      | throw s!"no-instance: unknown domain {dom}"
+    out := out.insert id (d :: out.getD id [])
+  return out
+
+/-- The layout's rows with the domains where they have no instance; a rule the layout does not have
+is an error. -/
+def attachNoInstance (rows : Array Row) (none : Std.HashMap String (List Domain)) :
+    Except String (Array Row) := do
+  let ids := rows.foldl (fun (s : Std.HashSet String) r => s.insert r.id) {}
+  for (id, _) in none do
+    unless ids.contains id do throw s!"no-instance: rule {id} is not in the layout"
+  return rows.map fun r => { r with noInstance := none.getD r.id [] }
 
 /-! ## Candidate names -/
 
@@ -306,6 +332,8 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
     if f.claim.refuted then
       if let some p := found.find? (·.claim == { f.claim with refuted := false }) then
         throwError "{row.id}: both {p.thm} and its negation {f.thm}"
+    if row.noInstance.contains f.claim.domain then
+      throwError "{row.id}: {f.thm} is vacuous: the rule has no instance over that domain (data/no-instance.tsv)"
   return { row, rule, found }
 
 /-- Discover and audit the proofs of one row (see the module docstring). -/

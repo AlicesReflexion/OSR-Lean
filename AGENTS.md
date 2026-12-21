@@ -111,7 +111,7 @@ contributors' open work:
 
 | File | Why not |
 |---|---|
-| `OSR/Rubi/C*/S*/Stated.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
+| `OSR/Rubi/C*/S*/Stated.lean`, `Stated2.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
 | `OSR/Rubi/C*/S*/Lemmas.lean` | every proofs module of the section imports it, and other units' holders work against it |
 | core: `OSR/Expr.lean`, `OSR/Interp.lean`, `OSR/Rule.lean`, `OSR/Calculus.lean`, `OSR/Registry.lean`, `OSR/Semantics.lean`, … | the whole library (about 600 modules) rebuilds: hours |
 | `OSR/Heads/*.lean`, existing `OSR/Toolkit/*.lean` | every rule using that head or toolkit rebuilds; head meanings are reviewed separately |
@@ -142,9 +142,10 @@ Where helpers go instead:
 
 1. Look the rule up in the work list: what to prove, and the closest proved
    rule.
-2. Read the rule's declaration in `Stated.lean` and the closest proved
+2. Read the rule's declaration in the unit's statement module (`Stated.lean` or
+   `Stated2.lean`; the unit imports it, and may have no proofs yet) and the closest proved
    rule's proof.
-3. Run `just scratch <id> <real|complex> <v1|fractional|v2>`.
+3. Run `just scratch <id> <real|complex> <v1|fractional|v2|v2fractional>`.
 4. Check, edit, and check again with `--resident` until it passes.
 5. If the rule looks false, try a witness. A counterexample is
    `<rule>_counterexample_real` with a docstring naming the witness

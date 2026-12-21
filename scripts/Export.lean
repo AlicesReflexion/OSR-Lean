@@ -1103,7 +1103,7 @@ def foundVerification (d : Discovery.Discovered) (f : Discovery.Found) (assuranc
 
 open OSRExport in
 /-- The Integration records of a discovered rule, per domain: the `Holds` and `HoldsX` proofs,
-else their counterexamples, else an open status. -/
+else their counterexamples, else an open status (`unsupported` where the rule has no instance). -/
 def intVerifications (d : Discovery.Discovered) : List Verification :=
   [Domain.real, .complex].flatMap fun dom =>
     let assurance := Registry.mappingAssurance d.rule.symbols dom
@@ -1112,7 +1112,8 @@ def intVerifications (d : Discovery.Discovered) : List Verification :=
     let proofs := mine.filter (!·.claim.refuted)
     let chosen := if proofs.isEmpty then mine else proofs
     if chosen.isEmpty then
-      [{ domain := dom, status := openStatus false assurance, theoremName := none,
+      [{ domain := dom, theoremName := none,
+         status := if d.row.noInstance.contains dom then .unsupported else openStatus false assurance,
          statement := none, axioms := [], mappingAssurance := assurance, certified := false }]
     else chosen.map fun f => foundVerification d f assurance
 
@@ -1372,6 +1373,7 @@ def sectionKey (req : CacheRequest) (stated : Name) (rows : Array OSRExport.Disc
   for r in rows do
     lines := lines.push s!"row {r.id} {r.sec} {r.statedModule} {r.proofsModule} {r.ruleDecl} {r.theorems}"
     lines := lines ++ (r.notes.map ("note " ++ ·)).toArray
+    lines := lines ++ (r.noInstance.map ("no instance " ++ ·.key)).toArray
   let mods := ((rows.toList.map (·.proofsModule)).eraseDups.toArray.qsort
     (·.toString < ·.toString))
   for m in #[stated] ++ mods do
@@ -1394,9 +1396,21 @@ inductive Trail where
 def padA : String := "".pushn 'A' 96
 def padB : String := "".pushn 'B' 96
 
+/-- A head without arguments (`nums1#i`) in the standard encoding of a constant: the symbol itself,
+not an application to no arguments. -/
+partial def constantHeads : Json → Json
+  | .arr a => .arr (a.map constantHeads)
+  | j@(.obj o) =>
+    let applicant := j.getObjValD "applicant"
+    if j.getObjValD "kind" == Json.str "OMA" && applicant.getObjValD "kind" == Json.str "OMS" &&
+        (j.getObjValD "arguments").getArr?.toOption == some #[] then applicant
+    else Json.mkObj (o.toList.map fun (k, v) => (k, constantHeads v))
+  | j => j
+
 /-- `j` as `Json.pretty` lays it out as an element of the array of a top-level key, followed by
 `t`.  (Elements of such an array start at column 2.) -/
 def renderElement (j : Json) (t : Trail) : Except String String :=
+  let j := constantHeads j
   let (w, pre, suf) := match t with
     | .comma => (Json.mkObj [("k", Json.arr #[j, Json.str padA])],
         "{\"k\":\n [", ",\n  \"" ++ padA ++ "\"]}")
@@ -1658,8 +1672,12 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
   let path := (← IO.getEnv "OSR_LAYOUT").getD "data/layout-v2.tsv"
   let notes ← IO.ofExcept <| (OSRExport.Discovery.parseNotes
     (← IO.FS.readFile "data/rule-notes.tsv")).mapError IO.userError
-  let secs := layoutSections (← IO.ofExcept <| (OSRExport.Discovery.attachNotes
-    (← OSRExport.Discovery.readLayout path) notes).mapError IO.userError)
+  let noInstance ← IO.ofExcept <| (OSRExport.Discovery.parseNoInstance
+    (← IO.FS.readFile "data/no-instance.tsv")).mapError IO.userError
+  let rows ← IO.ofExcept <| (OSRExport.Discovery.attachNotes
+    (← OSRExport.Discovery.readLayout path) notes).mapError IO.userError
+  let secs := layoutSections (← IO.ofExcept <|
+    (OSRExport.Discovery.attachNoInstance rows noInstance).mapError IO.userError)
   -- The cheap checks, on every row (see above); they give the entries.
   let mut located : Array (Array Calculus.CEntry) := #[]
   for (_, rows) in secs do

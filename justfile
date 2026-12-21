@@ -40,7 +40,7 @@ check-file file *options: gen
 
 # Write a one-theorem scratch file for a rule, with its unit's imports, under
 # .scratch/ (ignored): `just scratch integration.rubi_1_1_1_2_r5 [real|complex]
-# [v1|fractional|v2]`.  Check it with `just check-file .scratch/<file> --resident`.
+# [v1|fractional|v2|v2fractional]`.  Check it with `just check-file .scratch/<file> --resident`.
 scratch rule *args:
 	python3 scripts/work/scratch.py {{rule}} {{args}}
 

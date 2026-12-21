@@ -54,6 +54,7 @@ unsafe def tests : MetaM Unit := do
   mustFail (row "test.no_doc" `noDoc) "has no docstring"
   mustFail (row "test.empty_doc" `emptyDoc) "has no docstring"
   mustFail (row "test.vacuous" `vacuous) "not v1"
+  mustFail { row "test.good" `good with noInstance := [.real] } "no instance"
   mustFail (row "test.other_id" `good) "has the identifier test.good"
   mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_v3_real] }
     "not a proof name"
@@ -68,5 +69,14 @@ def notesOf (text : String) : Except String (List String) :=
 #guard (notesOf "r\t=1\n").toOption.isNone
 #guard (notesOf "r\ta\nr\tb\n").toOption.isNone
 #guard ((parseNotes "r\ta\n").bind (attachNotes #[])).toOption.isNone
+
+/-- The no-instance file, and its errors. -/
+def noInstanceOf (text : String) : Except String (List Domain) :=
+  (parseNoInstance text).map (·.getD "r" [])
+
+#guard (noInstanceOf "# c\nid\tdomain\treason\nr\treal\twhy\n").toOption == some [.real]
+#guard (noInstanceOf "id\tdomain\treason\nr\treal\t\n").toOption.isNone
+#guard (noInstanceOf "id\tdomain\treason\nr\tsurreal\twhy\n").toOption.isNone
+#guard ((parseNoInstance "h\nr\treal\twhy\n").bind (attachNoInstance #[])).toOption.isNone
 
 end OSRTest.Discovery

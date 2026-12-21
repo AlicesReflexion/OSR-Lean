@@ -1,0 +1,15 @@
+# Rules with no instance in a domain: the conditions contradict the integrand being defined, so
+# any proof there would be vacuous.  One row per rule and domain, with the argument.  The exporter
+# gives the domain the status "unsupported" and rejects a proof in it.  Under fractional_powers/1 a
+# real power with a non-integer exponent is defined only for a positive base.
+id	domain	reason
+integration.rubi_1_1_1_2_r28	real	m and n are not integers, so the integrand needs b*x > 0 and c + d*x > 0. The conditions say c <= 0 and -d/(b*c) <= 0 (so c is not 0); then d/b <= 0, d*x = (d/b)*(b*x) <= 0, and c + d*x < 0.
+integration.rubi_1_1_1_2_r29	real	m and n are not integers, so the integrand needs b*x > 0 and c + d*x > 0. The conditions say c <= 0 and -d/(b*c) <= 0 (so c is not 0); then d/b <= 0, d*x = (d/b)*(b*x) <= 0, and c + d*x < 0.
+integration.rubi_5_3_6_r18	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = a^2*c this is c*(1 + a^2*x^2), and the conditions say c <= 0.
+integration.rubi_5_3_6_r27	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = a^2*c this is c*(1 + a^2*x^2), and the conditions say c <= 0.
+integration.rubi_7_2_5_r18	real	p is a half-integer, so the integrand needs d1 + e1*x = d1*(1 + c*x) > 0 and d2 + e2*x = d2*(1 - c*x) > 0; arccosh(c*x) needs c*x >= 1. Then d1 > 0 and d2 < 0, which the conditions exclude.
+integration.rubi_7_3_3_expo_r21	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r31	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r33	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r34	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r75	real	p is not an integer, so the integrand needs c + d/x^2 > 0. With c = -a^2*d this is c*(1 - 1/(a^2*x^2)); arctanh(1/(a*x)) needs a^2*x^2 > 1, and the conditions say c <= 0.

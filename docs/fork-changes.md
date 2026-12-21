@@ -135,8 +135,24 @@ the lists come from and Rubi revision 4.17.3.0.  A new rule is unproved in both
 domains (ℂ is unsupported where the registry has no complex interpretation of a
 symbol), and its first note says that it was transcribed mechanically.
 `python3 scripts/state_rubi_rules.py --check` fails if there is a rule left to
-state.  At the move to the core v2 layout there were 1,610: rules that the core
-v2 constructs (docs/core-v2.md) can state and v1 could not.
+state.
+
+The core v2 constructs (docs/core-v2.md) state 1,535 rules that v1 could not.
+New rules never go into a file that proofs import: a section that already has
+rules gets a new statement module (`Stated2.lean`), and new rules get new
+`Proofs<k>` modules of at most 25 rules.  How the constructs are read:
+
+- `IntPart[u]` and `FracPart[u]` depend on how `u` is written.  They are stated
+  as `k(u)` and `u - k(u)` with `k(u)` an integer, `k` a function metavariable,
+  so the statement holds for every integer in place of RUBI's.
+- `Coeff`, `Expon`, `PolynomialQuotient` and `PolynomialRemainder` are read on
+  terms that the conditions make polynomials; a rule that applies them to a
+  negative power is not stated.
+- `Numerator` and `Denominator` are read on rational numbers; a rule whose
+  conditions do not make the argument rational is not stated.
+- `EqQ` between functions of `x` is read at every `x`; a rule that compares
+  functions with poles is not stated, because the reading would exclude the
+  instances RUBI applies it to.
 
 A rule that needs non-integer powers (a literal exponent such as `1/2`, or a
 `Not[IntegerQ]` condition on an exponent) is stated like any other and has a

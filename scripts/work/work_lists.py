@@ -40,18 +40,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claims as claims_mod  # noqa: E402
 import fullform as ff  # noqa: E402
 import layout as layout_mod  # noqa: E402
+import scratch as scratch_mod  # noqa: E402
 
 ROOT = layout_mod.ROOT
 REPO = "https://github.com/Sharom-Labs/OSR-Lean"
 GUIDE = f"{REPO}/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn"
-OPEN = {"u", "x", "i", "iv"}
+# "x" is not open: a rule without a statement has no unit, and a stated rule is unsupported only
+# in a domain where a proof is impossible or would be vacuous.
+OPEN = {"u", "i", "iv"}
 PROVED = {"p", "pv"}
 SPECIAL = {"Erf", "Erfc", "Erfi", "PolyLog", "ProductLog", "Gamma", "LogGamma", "EllipticE",
            "EllipticF", "EllipticPi", "FresnelS", "FresnelC", "Hypergeometric2F1", "AppellF1",
            "CosIntegral", "SinIntegral", "CoshIntegral", "SinhIntegral", "ExpIntegralE",
            "ExpIntegralEi", "LogIntegral", "Zeta", "PolyGamma", "Beta", "HypergeometricPFQ"}
-BLOCKED_WHY = tuple(SPECIAL) + ("SubstFor", "FunctionOfQ", "ReplaceAll", "DerivativeDivides",
-                               "Part[")
 # A result that only says Rubi gives up: the rule is true by reflexivity or not
 # an integration rule at all, so it teaches nothing to a newcomer.
 PLACEHOLDERS = {"Unintegrable", "CannotIntegrate"}
@@ -59,7 +60,6 @@ TASKS = {
     "i": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
     "iv": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
     "u": "prove or refute",
-    "x": "prove or refute (stated by core v2; pending until its layout lists the rule)",
 }
 LABELS = {"p": "proved", "pv": "proved", "i": "integer exponents only", "iv": "integer exponents only",
           "r": "refuted", "u": "unproved", "x": "unsupported", "ns": "not started",
@@ -99,17 +99,19 @@ def similarity(a: collections.Counter, b: collections.Counter) -> float:
     return inter / union if union else 0.0
 
 
-def exponent_signal(rule: Rule) -> str:
+def exponent_signal(rule: Rule, heads: bool) -> str:
+    plain, full = ("a `_v2_` proof", "with a `_v2fractional_` proof") if heads \
+        else ("a v1 proof", "under fractional_powers/1")
     pattern, conds, _ = rule.tree
     syms, fractional = ff.exponent_symbols(pattern)
     if fractional:
         return "non-integer exponent: needs fractional_powers/1"
     free = syms - ff.integer_forced(conds)
     if not syms:
-        return "no symbolic exponent: a v1 proof is complete"
+        return f"no symbolic exponent: {plain} is complete"
     if not free:
-        return "integer exponents only: a v1 proof is complete"
-    return f"symbolic exponent ({', '.join(sorted(free))}): fully proved only under fractional_powers/1"
+        return f"integer exponents only: {plain} is complete"
+    return f"symbolic exponent ({', '.join(sorted(free))}): fully proved only {full}"
 
 
 def difficulty(rule: Rule, best: float, same_section: bool, task: str, finding: str) -> tuple[str, float]:
@@ -158,8 +160,6 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
             continue
         sec = secs[row["s"]]
         why = row.get("why", "")
-        if row["R"] == "x" and row["C"] == "x" and any(b in why for b in BLOCKED_WHY):
-            continue  # needs a head meaning or a construct core v2 leaves out
         ids = layout_mod.row_ids(row, sec)
         place = next((placements[i] for i in ids if i in placements), None)
         if place is None:
@@ -171,6 +171,7 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
             if s > best:
                 best, best_row, best_sec = s, prow, psec
         best = min(best, 1.0)
+        heads = scratch_mod.has_heads(place)
         open_domains = [d for d in "RC" if row[d] in OPEN]
         status_code = row["R"] if row["R"] in OPEN else row["C"]
         task = TASKS[status_code]
@@ -191,14 +192,14 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
             "id": place.id,
             "declaration": place.rule_declaration,
             "theorems": [t for t in place.theorems
-                         if any(t.endswith(sfx) for sfx in ("_real", "_complex"))],
+                         if any(t.endswith({"R": "_real", "C": "_complex"}[d]) for d in open_domains)],
             "status": {"R": LABELS.get(row["R"], row["R"]), "C": LABELS.get(row["C"], row["C"])},
             "open": open_domains,
             "task": task,
             "pattern": rule.pattern,
             "conditions": rule.conditions,
             "result": rule.result,
-            "exponents": exponent_signal(rule) if rule.tree else "",
+            "exponents": exponent_signal(rule, heads) if rule.tree else "",
             "residual_integrals": ff.count_head(rule.tree[2], "Int") if rule.tree else 0,
             "placeholder_result": any(h in ff.heads(rule.tree[2]) for h in PLACEHOLDERS) if rule.tree else False,
             "special_functions": sorted(SPECIAL & set(ff.heads(rule.tree[2]))) if rule.tree else [],

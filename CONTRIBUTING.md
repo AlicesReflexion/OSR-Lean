@@ -80,12 +80,17 @@ merged; claim the unit again to continue.
 
 ```
 OSR/Rubi/C<chapter>/S<section>/Stated.lean        generated: the rules, as data      (never edit)
+OSR/Rubi/C<chapter>/S<section>/Stated2.lean       generated: rules stated later      (never edit)
 OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean     proofs of the unit's rules          (the holder edits)
 OSR/Rubi/C<chapter>/S<section>/Lemmas.lean        helpers shared by the section       (maintainers)
 OSR/Rubi/C<chapter>/S<section>/Lemmas/<Name>.lean new shared helpers                  (anyone adds)
 OSR/Toolkit/<Concept>.lean                        general toolkits                    (anyone adds new ones)
 OSR/Heads/<Name>.lean                             meanings of functions and helpers   (reviewed separately)
 ```
+
+A unit's module imports the statement module of its rules, `Stated` or
+`Stated2`. A new unit starts as a module with these imports and no proofs: add
+yours to it.
 
 A section whose number Rubi 4.16.1 uses for other rules than the release has a
 second directory with the suffix `List` (`S7_3_3List`).
@@ -98,7 +103,7 @@ Helpers that only your proofs use stay in your `Proofs<k>.lean`, as
 `private` theorems. A helper that other units would use goes in a **new**
 file `OSR/Rubi/C<n>/S<section>/Lemmas/<Name>.lean` (or
 `OSR/Toolkit/<Name>.lean` if it is not about one section); adding a file never
-conflicts with anyone. Never edit `Stated.lean`, `Lemmas.lean`, an existing
+conflicts with anyone. Never edit `Stated.lean`, `Stated2.lean`, `Lemmas.lean`, an existing
 toolkit, `OSR/Heads/`, or the core modules: everything that imports them
 rebuilds (for the core, the whole library of about 600 modules), and
 other contributors' open work would conflict.
@@ -238,7 +243,7 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
   `propext`, `Classical.choice`, and `Quot.sound`. The resident checker and the
   export audit enforce it.
 - Never change a rule's statement: pattern, result, conditions, id, or
-  `legacyId`, in `Stated.lean` or anywhere. If a rule is false, refute it and
+  `legacyId`, in `Stated.lean`, `Stated2.lean`, or anywhere. If a rule is false, refute it and
   add a variant. If the transcription is wrong, open a
   [rule problem](https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=rule-problem.yml).
 - No vacuous proofs. A proof that works because the hypotheses can never hold
