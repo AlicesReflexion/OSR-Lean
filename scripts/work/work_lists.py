@@ -192,7 +192,8 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
             "id": place.id,
             "declaration": place.rule_declaration,
             "theorems": [t for t in place.theorems
-                         if any(t.endswith({"R": "_real", "C": "_complex"}[d]) for d in open_domains)],
+                         if any(t.endswith({"R": "_real", "C": "_complex"}[d]) for d in open_domains)
+                         and (not heads or "_v2" in t)],
             "status": {"R": LABELS.get(row["R"], row["R"]), "C": LABELS.get(row["C"], row["C"])},
             "open": open_domains,
             "task": task,
@@ -250,8 +251,10 @@ def md_rule(i: dict) -> str:
     lines = [f"### {i['rule']} `{i['declaration'].rsplit('.', 1)[-1]}` ({i['difficulty']})", ""]
     lines.append(f"- Open: {', '.join({'R': 'ℝ', 'C': 'ℂ'}[d] for d in i['open'])}; "
                  f"ℝ {i['status']['R']}, ℂ {i['status']['C']}. Task: {i['task']}.")
+    v2 = any("_v2" in t for t in i["theorems"][:2])
     lines.append(f"- Theorems to add: {', '.join('`' + t.rsplit('.', 1)[-1] + '`' for t in i['theorems'][:2])}"
-                 " (or `_fractional_`, `_v2_`, `_counterexample_` forms; CONTRIBUTING.md, Names).")
+                 f" (or {'`_v2fractional_`' if v2 else '`_fractional_`'}, `_counterexample_` forms; "
+                 "CONTRIBUTING.md, Names).")
     if i["exponents"]:
         lines.append(f"- Exponents: {i['exponents']}.")
     extra = []

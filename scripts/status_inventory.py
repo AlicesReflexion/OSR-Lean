@@ -830,7 +830,7 @@ def status_md(data: dict) -> str:
         "",
         "Proved means proved for every exponent; ℂ counts include proofs whose symbol mapping is "
         "provisional. Unsupported rules use a function or a Rubi construct OSR has no semantics for "
-        "(the status page names it). "
+        "(the status page names it), or have no instance in that domain. "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -869,7 +869,7 @@ def readme_status(data: dict) -> str:
         f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
         f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
-        f"| Unsupported (a symbol OSR has no semantics for) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
+        f"| Unsupported (a symbol OSR has no semantics for, or no instance) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
         *([f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |"]
           if R.get("nm") or C.get("nm") else []),
         *([f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |"]
