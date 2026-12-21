@@ -134,6 +134,17 @@ builds every module under `OSR/`. Wiring depends on what your section contains:
   `integrationEntries_wellFormed` from them
   ([Records modules](CONTRIBUTING.md#records-modules)).
 
+Never add to the core modules: `OSR/Registry.lean`, `OSR/Expr.lean`,
+`OSR/Interp.lean`, `OSR/Rule.lean`, `OSR/LogicOps.lean`, `OSR/Semantics.lean`,
+`OSR/Rewrite.lean`, `OSR/Catalog.lean`, `OSR/OMObject.lean`, `OSR/Decide.lean`,
+or `OSR/Calculus.lean`. Anything public added there (a lemma, a definition, a
+changed statement, or a changed body of an exposed definition) rebuilds about
+1,500 modules. Put new shared lemmas and definitions in a new leaf module
+imported only by their users; proofs and private helpers inside a core module
+don't cascade. Expose a definition only when proofs in other modules must
+unfold it ([New shared code goes in a new module, never in the
+core](CONTRIBUTING.md#new-shared-code-goes-in-a-new-module-never-in-the-core)).
+
 ## Hard rules
 
 - No `sorry`, `admit`, new `axiom`, or `native_decide`. Every theorem depends

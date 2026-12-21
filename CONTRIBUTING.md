@@ -139,6 +139,26 @@ The [worked example](docs/worked-example.md) shows each of these in real files.
 The statement of an integration rule, and of rules with residual integrals,
 is explained in [docs/integration.md](docs/integration.md#statement).
 
+### New shared code goes in a new module, never in the core
+
+Eleven core modules are imported, directly or not, by almost every module of
+the library: `OSR/Registry.lean`, `OSR/Expr.lean`, `OSR/Interp.lean`, `OSR/Rule.lean`,
+`OSR/LogicOps.lean`, `OSR/Semantics.lean`, `OSR/Rewrite.lean`, `OSR/Catalog.lean`,
+`OSR/OMObject.lean`, `OSR/Decide.lean`, and `OSR/Calculus.lean`.
+
+- New shared lemmas and definitions go in a new leaf module, imported only by
+  the modules that use them (Lake builds every module under `OSR/`, so it
+  needs no import line elsewhere). Never add them to a core module.
+- Anything public added to a core module rebuilds about 1,500 modules: a new
+  lemma or definition, a changed statement, or a changed body of an exposed
+  definition.
+- Proofs and private helpers inside a core module don't cascade: changing
+  them leaves the modules that import it up to date.
+- Expose a definition only when proofs in other modules must unfold it. The
+  core modules start with `@[expose] public section`; mark a definition that
+  no proof elsewhere unfolds `@[no_expose]`, so that editing its body rebuilds
+  only its own module.
+
 ### Where files go
 
 Put the new declarations and proofs for a section in one module named after
