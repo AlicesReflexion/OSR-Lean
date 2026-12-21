@@ -3137,9 +3137,11 @@ def catalogPart1 : List CEntry := [
 ]
 
 /-- Rules outside the catalogue: those listed before, less the ones stated in
-`OSR.Rubi.Stated`, and the rules that cannot be stated in OSR v1. -/
-def notMigrated : List (String × String) :=
-  notMigratedListed.filter (fun p => p.1 ∉ Rubi.Stated.statedLegacyIds) ++ Rubi.Stated.unsupported
+`OSR.Rubi.Stated`, and the rules that cannot be stated in OSR v1.  (A hash set: a membership
+test in the list of stated ids took the exporter six seconds.) -/
+@[no_expose] def notMigrated : List (String × String) :=
+  let stated : Std.HashSet String := .ofList Rubi.Stated.statedLegacyIds
+  notMigratedListed.filter (fun p => !stated.contains p.1) ++ Rubi.Stated.unsupported
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1000000 in
