@@ -50,6 +50,7 @@ import sys
 
 REPO_URL = "https://github.com/Sharom-Labs/OSR-Lean"
 SITE_URL = "https://sharom-labs.github.io/OSR-Lean/"
+CLAIM_URL = "https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=claim-unit.yml"
 CONTRIBUTING_URL = REPO_URL + "/blob/main/CONTRIBUTING.md"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -903,22 +904,6 @@ def issue_title(c: dict) -> str:
     return f"Chapter {c['num']}: {c['title']} ({fmt(c['rubi']['total'])} rules)"
 
 
-CLAIMS: dict = {}
-
-
-def load_claims(path: pathlib.Path) -> dict:
-    """Section claims from data/claims.tsv: section, numbering (release or 4.16.1), handle, date."""
-    claims = {}
-    if not path.exists():
-        return claims
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        num, numbering, handle, date = (line.split("\t") + ["", "", "", ""])[:4]
-        claims[(num.strip(), numbering.strip() == "4.16.1")] = (handle.strip(), date.strip())
-    return claims
-
-
 def section_line(s: dict) -> str:
     k = s["rubi"]
     r, c = k["R"], k["C"]
@@ -940,10 +925,8 @@ def section_line(s: dict) -> str:
         cx.append(f"unsupported {fmt(c['x'])}")
     n = k["total"]
     title = s["title"] + ("; Rubi 4.16.1 numbering" if s.get("old") else "")
-    claim = CLAIMS.get((s["num"], bool(s.get("old"))))
-    box, who = ("x", f" — claimed by @{claim[0]} on {claim[1]}") if claim else (" ", "")
-    return (f"- [{box}] {s['num']} ({title}): {fmt(n)} rule{'s' if n != 1 else ''} — "
-            f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}{who}")
+    return (f"- {s['num']} ({title}): {fmt(n)} rule{'s' if n != 1 else ''} — "
+            f"ℝ {', '.join(real)}; ℂ {', '.join(cx)}")
 
 
 def real_open(r: dict) -> str:
@@ -978,9 +961,10 @@ def issue_body(data: dict, c: dict) -> str:
         f"complex exponent and {fmt(integer_only(k['C']))} for integer exponents only, "
         f"{fmt(k['C'].get('r', 0))} are refuted, and {fmt(k['C'].get('u', 0) + k['C'].get('x', 0))} are open.",
         "",
-        "**To claim a section**, comment here with its number and title. A maintainer ticks it and adds "
-        "your handle. Open a draft pull request within 3 days; a claim lapses after 14 days without commits. "
-        "Please take one section at a time until your first pull request is merged. "
+        f"**To take part**, pick a unit (one file of about 25 rules) on the [work board]({SITE_URL}work/) and "
+        f"open a [claim issue]({CLAIM_URL}) that names it. Open a draft pull request within 3 days; a claim "
+        "lapses after 14 days without activity. Hold one unit until your first pull request is merged, and up "
+        "to three after that. "
         f"See [CONTRIBUTING.md]({m['contributing']}) for what to do and the bar a pull request must meet, "
         f"and the [status page]({SITE_URL}) for every rule's status and Lean theorems.",
         "",
@@ -1019,10 +1003,7 @@ def main(argv=None) -> int:
                          "(default: data/tracking-issues.json, if present)")
     ap.add_argument("--out", type=pathlib.Path, default=ROOT, help="repository root to write into")
     ap.add_argument("--issues", type=pathlib.Path, help="also write chapter tracking-issue bodies here")
-    ap.add_argument("--claims", type=pathlib.Path, default=ROOT / "data" / "claims.tsv",
-                    help="section claims to tick in the tracking issues")
     a = ap.parse_args(argv)
-    CLAIMS.update(load_claims(a.claims))
 
     export = json.loads((a.export / "integration.osr.json").read_text(encoding="utf-8"))
     report = json.loads((a.export / "integration.report.json").read_text(encoding="utf-8"))
