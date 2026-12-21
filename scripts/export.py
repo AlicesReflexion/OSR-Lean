@@ -166,9 +166,14 @@ def package_dirs() -> list[Path]:
 
 
 def lean_path() -> str | None:
-    """LEAN_PATH as `lake env` sets it (calling lean directly saves Lake's startup)."""
+    """LEAN_PATH as `lake env` sets it (calling lean directly saves Lake's startup, about 4 s),
+    or None if OSR or Mathlib is not built.  A package with no compiled modules (`Cli`, which
+    only Mathlib's executables use) is left out: nothing the library imports is in it."""
     dirs = package_dirs()
-    return os.pathsep.join(map(str, dirs)) if all(d.is_dir() for d in dirs) else None
+    mathlib = ROOT / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean"
+    if not (BUILD.is_dir() and mathlib.is_dir()):
+        return None
+    return os.pathsep.join(str(d) for d in dirs if d.is_dir())
 
 
 def request(digest: str) -> dict:
