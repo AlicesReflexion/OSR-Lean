@@ -145,7 +145,7 @@ any file with the same imports take about half a second. It is also
 stricter than `lean`: it re-checks every declaration the file adds in the
 kernel, and fails if one uses `sorry`, `native_decide` or a new axiom. Add
 `--lenient` to fail only where `lean` would, with the rest as warnings. A
-background process holds the imports (about 3 GB) until 15 minutes pass
+background process holds the imports (about 3 GB) until two hours pass
 without a check (`OSR_RESIDENT_IDLE` seconds), or until
 `just check-file --stop`. Changing the imports, or rebuilding an imported
 module, loads them anew; the server's log is `.lake/resident-check.log`.
@@ -164,7 +164,7 @@ Then put Angreal's `checker/.lake/build/bin` on `PATH`, or set
 `ANGREAL_CHECK` to the executable. Without it, `--resident` says so and
 stops; plain `check-file` needs nothing more. To make the checker wait for
 memory before it starts, set `OSR_LEAN_LAUNCHER` to a command prefix that
-does (`one-lean` is used when it is on `PATH`).
+does (`one-lean --admit-only` is used when `one-lean` is on `PATH`).
 
 ## Conventions
 

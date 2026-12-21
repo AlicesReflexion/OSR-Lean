@@ -6,7 +6,7 @@ checkout keeps one `angreal-check` process, which imports a header's modules onc
 checks file after file against them.  The first check of a header pays the import (several
 seconds); later ones pay only the file's own elaboration.  A different header, or a rebuilt
 imported module, starts a fresh import.  The server stops after OSR_RESIDENT_IDLE seconds
-without a request (default 900), releasing its memory (about 3 GB), or on `--stop`.
+without a request (default 7200, two hours), releasing its memory (about 3 GB), or on `--stop`.
 
 A file passes only if Lean reports no error, the kernel accepts every declaration it adds
 again, and none of them uses `sorry`, `native_decide` or a new axiom.  With `--lenient` the
@@ -15,7 +15,9 @@ findings are warnings.
 
 The checker is ANGREAL_CHECK, or `angreal-check` on PATH.  The server starts it through
 OSR_LEAN_LAUNCHER (a command prefix, such as a wrapper that waits until the machine has memory
-for another Lean process), or through `one-lean` when that is on PATH.
+for another Lean process), or through `one-lean --admit-only` when `one-lean` is on PATH: that
+waits for memory and an idle core once, then runs the checker without holding one of its build
+slots, which an idle checker would otherwise keep for hours.
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ import tempfile
 import time
 from pathlib import Path
 
-IDLE = float(os.environ.get("OSR_RESIDENT_IDLE", "900"))
+IDLE = float(os.environ.get("OSR_RESIDENT_IDLE", "7200"))
 MISSING = """\
 check-file: --resident needs Angreal's angreal-check, which was not found.
 Build it from an Angreal checkout at the Lean version of this repository:
@@ -54,7 +56,7 @@ def checker_command() -> list[str] | None:
         return None
     launcher = os.environ.get("OSR_LEAN_LAUNCHER")
     prefix = shlex.split(launcher) if launcher is not None else \
-        ([found] if (found := shutil.which("one-lean")) else [])
+        ([found, "--admit-only"] if (found := shutil.which("one-lean")) else [])
     return [*prefix, checker]
 
 
