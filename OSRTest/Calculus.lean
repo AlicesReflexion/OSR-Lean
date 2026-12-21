@@ -1,8 +1,10 @@
 module
 
 public import OSR.Calculus
+public import OSR.Calculus.Catalog
 
 meta import OSR.Calculus
+meta import OSR.Calculus.Catalog
 
 @[expose] public section
 

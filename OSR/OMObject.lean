@@ -49,7 +49,7 @@ namespace OMObj
 
 open Lean (Json) in
 /-- The OpenMath 2.0 JSON encoding of an object. -/
-def toJson : OMObj → Json
+@[no_expose] def toJson : OMObj → Json
   | .omv n => Json.mkObj [("kind", Json.str "OMV"), ("name", Json.str n)]
   | .omi z => Expr.omiJson z
   | .oms s => Expr.omsJson s
@@ -62,7 +62,7 @@ def toJson : OMObj → Json
       ("arguments", Json.arr (args.attach.map fun ⟨a, _⟩ => a.toJson).toArray)]
 
 /-- Symbols occurring in an object (heads and constants). -/
-def symbolsWithArity : OMObj → List (OMSymbol × Nat)
+@[no_expose] def symbolsWithArity : OMObj → List (OMSymbol × Nat)
   | .omv _ | .omi _ => []
   | .oms s => [(s, 0)]
   | .oma h args => (h, args.length) :: (args.attach.flatMap fun ⟨a, _⟩ => a.symbolsWithArity)
@@ -74,7 +74,7 @@ end OMObj
 namespace Expr
 
 /-- The OpenMath object of an expression. -/
-def toOM : Expr → OMObj
+@[no_expose] def toOM : Expr → OMObj
   | .var n => .omv n
   | .int z => .omi z
   | .const c => .oms c.symbol
@@ -84,7 +84,7 @@ def toOM : Expr → OMObj
 
 /-- The OpenMath object of an expression in which some variables are holes
 filled with objects (the residual integrals of a recursive rule). -/
-def toOMWith (hole : String → Option OMObj) : Expr → OMObj
+@[no_expose] def toOMWith (hole : String → Option OMObj) : Expr → OMObj
   | .var n => (hole n).getD (.omv n)
   | .int z => .omi z
   | .const c => .oms c.symbol
@@ -111,11 +111,11 @@ end Expr
 /-! ## Decoding by symbol identity -/
 
 /-- The constant named by an OpenMath symbol. -/
-def decodeConst (s : OMSymbol) : Option Const :=
+@[no_expose] def decodeConst (s : OMSymbol) : Option Const :=
   if s = ⟨"nums1", "pi"⟩ then some .pi else none
 
 /-- The unary operation named by an OpenMath symbol. -/
-def decodeOp1 (s : OMSymbol) : Option Op1 :=
+@[no_expose] def decodeOp1 (s : OMSymbol) : Option Op1 :=
   if s = ⟨"arith1", "unary_minus"⟩ then some .neg
   else if s = ⟨"transc1", "sin"⟩ then some .sin
   else if s = ⟨"transc1", "cos"⟩ then some .cos
@@ -141,7 +141,7 @@ def decodeOp1 (s : OMSymbol) : Option Op1 :=
   else none
 
 /-- The binary operation named by an OpenMath symbol. -/
-def decodeOp2 (s : OMSymbol) : Option Op2 :=
+@[no_expose] def decodeOp2 (s : OMSymbol) : Option Op2 :=
   if s = ⟨"arith1", "plus"⟩ then some .add
   else if s = ⟨"arith1", "minus"⟩ then some .sub
   else if s = ⟨"arith1", "times"⟩ then some .mul
@@ -163,7 +163,7 @@ theorem decodeOp2_power : decodeOp2 powerSymbol = none := by decide
 
 /-- Read an object as an expression, using only symbol identities and arities.
 Objects outside the fragment decode to `none`. -/
-def decode : OMObj → Option Expr
+@[no_expose] def decode : OMObj → Option Expr
   | .omv n => some (.var n)
   | .omi z => some (.int z)
   | .oms s => (decodeConst s).map .const
@@ -192,7 +192,7 @@ theorem decode_toOM : ∀ e : Expr, decode e.toOM = some e
   | .pow a b => by simp [Expr.toOM, decode, decode_toOM a, decode_toOM b]
 
 /-- The value of an OpenMath object read through its symbols. -/
-def evalOM {α : Type} [Field α] (I : Interp α) (env : String → α) (o : OMObj) : Option α :=
+@[no_expose] def evalOM {α : Type} [Field α] (I : Interp α) (env : String → α) (o : OMObj) : Option α :=
   (decode o).map (eval I env)
 
 /-- The exported object denotes the value the rule theorems are about. -/
@@ -206,15 +206,10 @@ theorem toOM_injective {e f : Expr} (h : e.toOM = f.toOM) : e = f := by
   rw [h, decode_toOM f] at this
   exact (Option.some.inj this).symm
 
-/-! ## Registry coverage -/
+/-! ## Registry coverage
 
-/-- Symbols with the arity the fragment uses them at. -/
-def fragmentSymbols : List (OMSymbol × Nat) :=
-  [Op1.neg, .sin, .cos, .tan, .arctan, .exp, .ln, .sinh, .cosh, .tanh, .coth, .sech, .csch,
-      .cot, .sec, .csc, .arcsin, .arccos, .arcsinh, .arccosh, .arctanh, .abs].map
-    (fun o => (o.symbol, 1)) ++
-  [Op2.add, .sub, .mul, .div, .root].map (fun o => (o.symbol, 2)) ++
-  [Const.pi].map (fun c => (c.symbol, 0)) ++ [(powerSymbol, 2)]
+`fragmentSymbols` and `registry_covers_fragment` are in `OSR.Semantics`, next to the registry
+entries their proof unfolds. -/
 
 theorem symbolsWithArity_toOM_mem :
     ∀ (e : Expr), ∀ p ∈ e.toOM.symbolsWithArity, p ∈ fragmentSymbols
@@ -249,11 +244,6 @@ theorem symbolsWithArity_toOM_mem :
       rcases hp with hp | hp
       · exact symbolsWithArity_toOM_mem a p hp
       · exact symbolsWithArity_toOM_mem b p hp
-
-/-- Every symbol of the fragment has a registry entry with the same arity. -/
-theorem registry_covers_fragment :
-    ∀ p ∈ fragmentSymbols, (Registry.lookup p.1).map (·.arity) = some p.2 := by
-  decide
 
 /-- **Registry coverage.**  Every symbol of an exported object has a registry
 entry with the arity it is applied at. -/

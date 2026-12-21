@@ -95,7 +95,7 @@ inductive ProvenanceMethod where
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- Stable key of a provenance method. -/
-def ProvenanceMethod.key : ProvenanceMethod → String
+@[no_expose] def ProvenanceMethod.key : ProvenanceMethod → String
   | .authored => "authored"
   | .transcribed => "transcribed"
   | .converted => "converted"

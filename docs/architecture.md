@@ -76,7 +76,8 @@ OSR/LogicCore.lean     quantified Boolean formulas, rewriter, soundness, termina
 OSR/Logic.lean         Logic rules (all 39), profiles and their weights
 OSR/Decide.lean        exact decision of closed conditions (rational arithmetic), soundness
 OSR/Calculus.lean      derivative, limit and antiderivative statements, the
-                       Calculus rules (29), their proofs and rewriter
+                       catalogue entry type and the rewriter
+OSR/Calculus/Catalog.lean the Calculus rules (29), their proofs and catalogue
 OSR/IntegrationRec.lean RUBI rules with residual integrals (34), proofs, counterexamples
 OSR/IntegrationRec2.lean fourth batch (26), transcribed by a tool, checked against v0.1
 OSR/IntegrationRec3.lean refutations proposed by a numerical search (50), per domain
@@ -336,7 +337,8 @@ which `#guard` tests check for the catalogue.
 `OMI`, `OMS`, `OMA` with a symbol head) and proves that `Expr.toOMJson` is
 their JSON serialization, that decoding by symbol identity and arity recovers
 the expression (`decode_toOM`, hence `evalOM_toOM`), and that the registry
-covers every emitted symbol at its arity (`registry_covers_toOM`).  See
+covers every emitted symbol at its arity (`registry_covers_toOM`, from
+`registry_covers_fragment` in `OSR/Semantics.lean`, next to the entries it unfolds).  See
 `docs/trust-model.md` for what remains trusted.
 
 ## Rule sets

@@ -157,7 +157,7 @@ enough and the result itself must change; see
 ## 6. The catalogue entries
 
 Nothing is exported unless it is in `OSR.Integration.catalog`. Each rule gets
-one `CEntry` (`OSR/Calculus.lean`, line 1062) that names its declaration, its
+one `CEntry` (`OSR/Calculus.lean`, line 394) that names its declaration, its
 proofs and counterexamples per domain, and its findings. The entry for rule 2
 in [`OSR/Integration.lean`](../OSR/Integration.lean) (line 8445):
 

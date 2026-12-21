@@ -12,7 +12,7 @@ even when the composite has a derivative.
 Let `h(x) = sqrt(x^2) = |x|`. This uses `arith1#root` and `arith1#power`
 from the existing real fragment, with no new OpenMath symbol. It is defined
 everywhere but is not differentiable at zero. The following theorems in
-`OSR/Calculus.lean` prove `HasDerivAt` with derivative zero for each composite,
+`OSR/Calculus/Catalog.lean` prove `HasDerivAt` with derivative zero for each composite,
 and prove that its operands are not differentiable at zero:
 
 | v0.1 rule | Operands | Composite | Lean theorem |

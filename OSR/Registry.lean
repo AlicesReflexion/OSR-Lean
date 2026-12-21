@@ -31,10 +31,10 @@ structure OMSymbol where
   deriving DecidableEq, Repr, Inhabited, BEq, Hashable
 
 /-- Official OpenMath content dictionary base. -/
-def OMSymbol.cdbase : String := "http://www.openmath.org/cd"
+@[no_expose] def OMSymbol.cdbase : String := "http://www.openmath.org/cd"
 
 /-- The full URI of an OpenMath symbol. -/
-def OMSymbol.uri (s : OMSymbol) : String := s!"{OMSymbol.cdbase}/{s.cd}#{s.name}"
+@[no_expose] def OMSymbol.uri (s : OMSymbol) : String := s!"{OMSymbol.cdbase}/{s.cd}#{s.name}"
 
 /-- Mathematical domains in which a rule may be certified. -/
 inductive Domain where
@@ -45,13 +45,13 @@ inductive Domain where
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- Stable key of a domain in exported artifacts. -/
-def Domain.key : Domain → String
+@[no_expose] def Domain.key : Domain → String
   | .real => "real"
   | .complex => "complex"
   | .boolean => "boolean"
 
 /-- The OpenMath symbol naming the carrier set of a domain (`setname1`). -/
-def Domain.carrier : Domain → OMSymbol
+@[no_expose] def Domain.carrier : Domain → OMSymbol
   | .real => ⟨"setname1", "R"⟩
   | .complex => ⟨"setname1", "C"⟩
   | .boolean => ⟨"setname2", "Boolean"⟩
@@ -70,14 +70,14 @@ inductive Assurance where
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- Stable key of an assurance level in exported artifacts. -/
-def Assurance.key : Assurance → String
+@[no_expose] def Assurance.key : Assurance → String
   | .reviewed => "reviewed"
   | .formallyRelated => "formally_related"
   | .provisional => "provisional"
   | .unsupported => "unsupported"
 
 /-- Whether an assurance level is acceptable for certification. -/
-def Assurance.certifiable : Assurance → Bool
+@[no_expose] def Assurance.certifiable : Assurance → Bool
   | .reviewed | .formallyRelated => true
   | .provisional | .unsupported => false
 
@@ -133,7 +133,7 @@ structure SymbolEntry where
   deriving Repr, Inhabited
 
 /-- The interpretation of an entry in a domain, if any. -/
-def SymbolEntry.interpretation? (e : SymbolEntry) (d : Domain) : Option Interpretation :=
+@[no_expose] def SymbolEntry.interpretation? (e : SymbolEntry) (d : Domain) : Option Interpretation :=
   e.interpretations.find? (·.domain == d)
 
 end OSR

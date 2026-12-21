@@ -128,7 +128,7 @@ def symbols : Expr → List OMSymbol
   | .pow a e => (powerSymbol :: a.symbols ++ e.symbols).eraseDups
 
 /-- Every OpenMath symbol the fragment can emit. -/
-def allSymbols : List OMSymbol :=
+@[no_expose] def allSymbols : List OMSymbol :=
   [Op1.neg, .sin, .cos, .tan, .arctan, .exp, .ln, .sinh, .cosh, .tanh, .coth, .sech, .csch,
       .cot, .sec, .csc, .arcsin, .arccos, .arcsinh, .arccosh, .arctanh, .abs].map Op1.symbol ++
   [Op2.add, .sub, .mul, .div, .root].map Op2.symbol ++

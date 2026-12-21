@@ -22,7 +22,7 @@ namespace OSR.Registry
 open OSR
 
 /-- Pinned content dictionaries used by the registry. -/
-def cds : List CDRef := [
+@[no_expose] def cds : List CDRef := [
   { cd := "arith1", version := 3, revision := 1, date := "2004-03-30",
     sha256 := "8dab1c657db03b87da8ed3a139c2490df0e86076ab634c3804b757c5594f6d8a" },
   { cd := "transc1", version := 3, revision := 1, date := "2004-03-30",
@@ -186,7 +186,7 @@ theorem real_abs_cmp (a : ℝ) : 0 ≤ |a| := abs_nonneg a
 
 /-! ## Entries -/
 
-def _root_.OSR.Semantics.Helpers.arithInterp (d : Domain) (c : Lean.Name) (obl : List Obligation)
+@[no_expose] def _root_.OSR.Semantics.Helpers.arithInterp (d : Domain) (c : Lean.Name) (obl : List Obligation)
     (defn : String := "everywhere") : Interpretation :=
   { domain := d, leanConst := c, assurance := .formallyRelated, definedness := defn,
     justification := "Field operation of the carrier; the CMPs listed hold in any field.",
@@ -195,7 +195,7 @@ def _root_.OSR.Semantics.Helpers.arithInterp (d : Domain) (c : Lean.Name) (obl :
 open OSR.Semantics.Helpers
 
 /-- The registry. -/
-def entries : List SymbolEntry := [
+@[no_expose] def entries : List SymbolEntry := [
   { symbol := ⟨"arith1", "plus"⟩, arity := 2,
     fragment := "binary only; the CD symbol is n-ary (an n-ary sum is a left-nested chain)",
     interpretations := [Domain.real, Domain.complex].map fun d =>
@@ -711,12 +711,12 @@ def entries : List SymbolEntry := [
 
 /-- Look up the entry of an OpenMath symbol.  Unknown symbols return `none`
 and must be rejected by callers. -/
-def lookup (s : OMSymbol) : Option SymbolEntry :=
+@[no_expose] def lookup (s : OMSymbol) : Option SymbolEntry :=
   entries.find? (·.symbol == s)
 
 /-- The weakest assurance among the symbols used, in a domain.  A missing
 entry or interpretation counts as `unsupported`. -/
-def mappingAssurance (syms : List OMSymbol) (d : Domain) : Assurance :=
+@[no_expose] def mappingAssurance (syms : List OMSymbol) (d : Domain) : Assurance :=
   let levels := syms.map fun s =>
     match lookup s >>= (·.interpretation? d) with
     | some i => i.assurance
@@ -726,3 +726,26 @@ def mappingAssurance (syms : List OMSymbol) (d : Domain) : Assurance :=
   levels.foldl (fun acc a => if rank a > rank acc then a else acc) .formallyRelated
 
 end OSR.Registry
+
+namespace OSR
+
+/-! ## Registry coverage of the expression fragment
+
+Here rather than in `OSR.OMObject` because the proof unfolds the registry entries, which other
+modules cannot: their bodies are not exposed, so that editing them does not rebuild every module
+that imports the registry. -/
+
+/-- Symbols with the arity the fragment uses them at. -/
+def fragmentSymbols : List (OMSymbol × Nat) :=
+  [Op1.neg, .sin, .cos, .tan, .arctan, .exp, .ln, .sinh, .cosh, .tanh, .coth, .sech, .csch,
+      .cot, .sec, .csc, .arcsin, .arccos, .arcsinh, .arccosh, .arctanh, .abs].map
+    (fun o => (o.symbol, 1)) ++
+  [Op2.add, .sub, .mul, .div, .root].map (fun o => (o.symbol, 2)) ++
+  [Const.pi].map (fun c => (c.symbol, 0)) ++ [(powerSymbol, 2)]
+
+/-- Every symbol of the fragment has a registry entry with the same arity. -/
+theorem registry_covers_fragment :
+    ∀ p ∈ fragmentSymbols, (Registry.lookup p.1).map (·.arity) = some p.2 := by
+  decide
+
+end OSR

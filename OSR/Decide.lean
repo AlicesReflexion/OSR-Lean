@@ -24,7 +24,7 @@ real and complex interpretations of the registry are such interpretations
 namespace OSR
 
 /-- The rational value of a closed arithmetic expression, if it is defined. -/
-def Expr.ratEval? : Expr → Option ℚ
+@[no_expose] def Expr.ratEval? : Expr → Option ℚ
   | .int z => some z
   | .app1 .neg a => (fun q => -q) <$> a.ratEval?
   | .app2 .add a b => do return (← a.ratEval?) + (← b.ratEval?)
@@ -121,7 +121,7 @@ end Sound
 
 /-- The decision of a closed condition: `some b` if both sides have rational
 values, `none` otherwise. -/
-def Cond.decide? : Cond → Option Bool
+@[no_expose] def Cond.decide? : Cond → Option Bool
   | .ne a b => do return decide ((← a.ratEval?) ≠ (← b.ratEval?))
   | .gt a b => do return decide ((← b.ratEval?) < (← a.ratEval?))
   | .eq a b => do return decide ((← a.ratEval?) = (← b.ratEval?))
