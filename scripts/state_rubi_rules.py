@@ -1652,7 +1652,7 @@ def findings_v2(rule: dict) -> list[str]:
     if rule.get("real_empty"):
         out.append(
             "conditions: over ℝ the rule has no instance (data/no-instance.tsv), so a proof there "
-            f"would be vacuous; prove it over ℂ. {rule['real_empty']}")
+            f"would be vacuous. {rule['real_empty']}")
     if rule["syntactic"]:
         tests = [ff(h) for h in rule["syntactic"]]
         out.append(

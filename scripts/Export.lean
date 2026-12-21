@@ -1106,7 +1106,7 @@ open OSRExport in
 else their counterexamples, else an open status (`unsupported` where the rule has no instance). -/
 def intVerifications (d : Discovery.Discovered) : List Verification :=
   [Domain.real, .complex].flatMap fun dom =>
-    let assurance := Registry.mappingAssurance d.rule.symbols dom
+    let assurance := d.assurance d.rule.symbols dom
     let mine := d.found.toList.filter fun f =>
       f.claim.domain == dom && (f.claim.kind == .holds || f.claim.kind == .holdsX)
     let proofs := mine.filter (!·.claim.refuted)
@@ -1131,7 +1131,7 @@ def fracOf (d : Discovery.Discovered) : Option (FractionalPower.Entry × List Ve
   let vs := [Domain.real, .complex].flatMap fun dom =>
     (mine.filter (·.claim.domain == dom)).map fun f =>
       foundVerification d f
-        (Registry.mappingAssurance (d.rule.symbols.filter (· != powerSymbol)) dom)
+        (d.assurance (d.rule.symbols.filter (· != powerSymbol)) dom)
   some ({ rule := d.rule, ruleDecl := d.row.ruleDecl, proofs := pick false,
           counterexamples := pick true }, vs)
 

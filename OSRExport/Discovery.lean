@@ -27,7 +27,8 @@ listed there must be one of them).  For each candidate that exists:
 4. a counterexample has a non-empty docstring, which is its finding;
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
    counterexample: those statements are vacuous (or meaningless) under the v1 interpretation;
-6. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`).
+6. the head list `<decl>.heads` names exactly the rule's head symbols;
+7. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`).
 
 A candidate that does not exist is unproved.  The rule declaration must evaluate to a `CRule`
 whose `id` is the row's `id`.
@@ -242,7 +243,19 @@ structure Discovered where
   row : Row
   rule : Calculus.CRule
   found : Array Found
+  /-- The domains where one of the rule's heads has no meaning. -/
+  headless : List Domain := []
   deriving Inhabited
+
+/-- The mapping assurance of a rule, `syms` being its symbols that count.  Head symbols have their
+meaning in `OSR/Heads/`, not in the registry: `unsupported` where a head has none, else at best
+`provisional` (the meanings are reviewed, but not recorded as such). -/
+def Discovered.assurance (d : Discovered) (syms : List OMSymbol) (dom : Domain) : Assurance :=
+  let heads := d.rule.headSymbols
+  let reg := Registry.mappingAssurance (syms.filter (!heads.contains ·)) dom
+  if heads.isEmpty then reg
+  else if d.headless.contains dom || reg == .unsupported then .unsupported
+  else .provisional
 
 def Discovered.find? (d : Discovered) (kind : Kind) (refuted : Bool) (dom : Domain) :
     Option Found :=
@@ -304,6 +317,33 @@ def checkFound (row : Row) (f : Found) : MetaM Found := do
     throwError "{row.id}: {f.thm} depends on forbidden axioms {forbidden}"
   return { f with axioms }
 
+/-- The domains where one of the rule's heads (`<decl>.heads`) has no meaning.  The list must name
+exactly the rule's head symbols. -/
+def headlessDomains (row : Row) (rule : Calculus.CRule) : MetaM (List Domain) := do
+  let syms := rule.headSymbols
+  if syms.isEmpty then return []
+  let decl := row.ruleDecl ++ `heads
+  unless (← getEnv).contains decl do throwError "{row.id}: {decl} does not exist"
+  let mut heads := #[]
+  let mut l ← whnf (mkConst decl)
+  while l.isAppOfArity ``List.cons 3 do
+    heads := heads.push (l.getArg! 1)
+    l ← whnf (l.getArg! 2)
+  unless l.isAppOf ``List.nil && heads.size == syms.length do
+    throwError "{row.id}: {decl} does not list the {syms.length} head symbols of the rule"
+  for s in syms do
+    let e := mkApp2 (mkConst ``OMSymbol.mk) (mkStrLit s.cd) (mkStrLit s.name)
+    unless ← heads.anyM fun h => isDefEq (mkApp (mkConst ``HeadSem.sym) h) e do
+      throwError "{row.id}: {decl} does not list {s.uri}"
+  let mut out := []
+  for (dom, field) in [(Domain.complex, ``HeadSem.complex), (.real, ``HeadSem.real)] do
+    for h in heads do
+      let m ← whnf (mkApp (mkConst field) h)
+      if m.isAppOf ``Option.none then out := dom :: out.erase dom
+      else unless m.isAppOf ``Option.some do
+        throwError "{row.id}: cannot tell whether {h} has a meaning over {dom.key}"
+  return out
+
 /-- The cheap part of discovery (see `locateCandidate`): the rule's value and identifier, the
 layout's names, and the located theorems (without axioms). -/
 unsafe def locateRow (row : Row) : MetaM Discovered := do
@@ -334,7 +374,7 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
         throwError "{row.id}: both {p.thm} and its negation {f.thm}"
     if row.noInstance.contains f.claim.domain then
       throwError "{row.id}: {f.thm} is vacuous: the rule has no instance over that domain (data/no-instance.tsv)"
-  return { row, rule, found }
+  return { row, rule, found, headless := ← headlessDomains row rule }
 
 /-- Discover and audit the proofs of one row (see the module docstring). -/
 unsafe def discoverRow (row : Row) : MetaM Discovered := do
