@@ -198,15 +198,48 @@ entry has a `heuristic:` finding that quotes the test.  The statement is then
 at least as strong as Rubi's; a counterexample refutes the rule as Rubi
 applies it only if it also passes the recorded test.
 
+### Second batch
+
+`python3 scripts/state_rubi_rules.py <export> --extend --write` states the
+rules the export lists as unsupported that a second batch of readings covers.
+It writes `OSR/Rubi/Stated2/Section<…>.lean` (same namespace, entries in
+`stated2Entries`) and the aggregate `OSR/Rubi/Stated.lean`, and leaves
+`OSR/Rubi/Stated/` as it is, so its entries and the statuses edited there do
+not move.  The first finding of each entry says it was stated with the second
+batch.
+
+| Rubi | OSR |
+|---|---|
+| `LinearQ[v, x]` on a wildcard `v_` | `v` is read as `v0 + v1 x` with new metavariables `v0`, `v1` independent of `x` and the condition `v1 ≠ 0` (Rubi: `PolyQ[v, x, 1]`, degree 1 with a nonzero coefficient of `x`); `linear:` finding |
+| `QuadraticQ[v, x]` on a wildcard `v_` | `v0 + v1 x + v2 x^2` with `v2 ≠ 0` and `v0 ≠ 0 ∨ v1 ≠ 0` (Rubi excludes monomials `c x^2`); `quadratic:` finding |
+| `Coefficient[v, x, k]` of such a `v` | `vk`, or `0` above the degree |
+| `D[u, x]` | the derivative of `u`, for `u` a polynomial in `x` over the `FreeQ` metavariables and the variables above; else unsupported |
+| `EqQ[u, w]`, `NeQ[u, w]` with `u` or `w` depending on `x` through such a `v` | compared coefficient by coefficient as polynomials in `x` (every coefficient equal; some coefficient different); `identity:` finding |
+| `LinearMatchQ`, `QuadraticMatchQ` | form tests (is the term already written as `a + b x`?), read as satisfied like the heuristic tests; `form tests:` finding |
+| `TrueQ[$UseGamma]` | a user setting that only picks between equivalent result forms, read as satisfied under `Not` too; `option:` finding |
+
+`LinearQ` and `QuadraticQ` are read on values: the integrand and the result
+depend on `v` only through its value, and every `v` they accept has such a
+value, so the statement covers every instance Rubi applies the rule to.  A
+`LinearQ` on anything but a plain wildcard (a compound term, a wildcard with a
+default or head, one also in `FreeQ`) stays unsupported.
+
 ### Rules that cannot be stated
 
 A rule that uses a function OSR has no semantics for (elliptic integrals,
 polylogarithms, hypergeometric functions, `Erf`, Fresnel integrals, `Si`,
 `Ci`, `Gamma`, `ProductLog`, …), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `Coeff`, `Expon`, `Module`, `FreeFactors`,
-…), a wildcard that stands for a function of `x` (`u_`, `Pq_` with `PolyQ`,
-`LinearQ`, …), or a condition with no v1 counterpart (`Not[RationalQ]`, a
-normal form with more than 16 clauses) is not stated.  It is listed in
+…), a wildcard that stands for a function of `x` other than the second batch's
+(`u_`, `Pq_` with `PolyQ` or `PolynomialQ`, …), or a condition with no v1
+counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
+clauses) is not stated.  For the special functions: Mathlib has the complete
+Gamma function and the hypergeometric series inside its disc of convergence,
+but not the incomplete Gamma function, `Erf`, `Erfi`, `ExpIntegralEi`, or the
+analytic continuation of `Hypergeometric2F1`, and adding a v1 symbol changes
+the core expression type; `Not[RationalQ]` needs a new core condition.  An
+antiderivative bound by `With` (`IntHide`) and used more than once would need
+a residual integral inside another one.  It is listed in
 `OSR.Rubi.Stated.unsupported`, with a reason starting `unsupported` that names
 the missing symbol, and the status inventory gives it the status
 "unsupported" in both domains.

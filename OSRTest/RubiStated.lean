@@ -15,8 +15,8 @@ namespace OSRTest.RubiStated
 open OSR OSR.Calculus
 
 -- Counts written by scripts/state_rubi_rules.py for the export it read.
-#guard Rubi.Stated.entries.length == 2655
-#guard Rubi.Stated.unsupported.length == 3132
+#guard Rubi.Stated.entries.length == 2772
+#guard Rubi.Stated.unsupported.length == 3015
 
 -- Every stated rule says how it was stated.
 #guard Rubi.Stated.entries.all fun e =>
