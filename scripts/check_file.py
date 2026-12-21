@@ -80,12 +80,21 @@ def stale(deps: list[str], mods: dict[str, Path], known: dict[str, list[int]]) -
     return out
 
 
+def flat_options(table: dict, prefix: str = "") -> list[tuple[str, object]]:
+    """A TOML table as dotted option names: TOML reads `pp.unicode.fun = true` as nested tables."""
+    out = []
+    for k, v in table.items():
+        if isinstance(v, dict):
+            out += flat_options(v, f"{prefix}{k}.")
+        else:
+            out.append((prefix + k, v))
+    return out
+
+
 def options() -> list[str]:
     config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
-    out = []
-    for k, v in config.get("leanOptions", {}).items():
-        out.append(f"-Dweak.{k}={str(v).lower() if isinstance(v, bool) else v}")
-    return out
+    return [f"-Dweak.{k}={str(v).lower() if isinstance(v, bool) else v}"
+            for k, v in flat_options(config.get("leanOptions", {}))]
 
 
 def prepare(file: Path) -> tuple[int, str | None]:
