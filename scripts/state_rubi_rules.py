@@ -135,6 +135,8 @@ UNSUPPORTED_WHY = {
     "Erf": "uses Erf, which Mathlib does not define and v1 has no symbol for",
     "Erfc": "uses Erfc, which Mathlib does not define and v1 has no symbol for",
     "Erfi": "uses Erfi, which Mathlib does not define and v1 has no symbol for",
+    "PiecewiseLinearQ": "PiecewiseLinearQ[u, x] says that the derivative of u is constant between "
+                        "jumps, which the rule needs and OSR has no condition for",
     "Hypergeometric2F1": "uses Hypergeometric2F1; Mathlib has its power series (convergent for "
                          "|z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it",
 }
@@ -154,20 +156,16 @@ HEADS = {
     "nums1#i": ("OSR.Heads.imaginaryUnit", "OSR.Heads.ImaginaryUnit", ("complex",)),
     "hypergeo0#gamma": ("OSR.Heads.gamma", "OSR.Heads.Gamma", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
-    "rubi1#IntPart": ("OSR.Heads.integerPart", "OSR.Heads.IntegerPart", ("real",)),
-    "rubi1#FracPart": ("OSR.Heads.fractionalPart", "OSR.Heads.IntegerPart", ("real",)),
 }
 # Rubi helpers on one value, read as point heads.
-POINT_HEADS = {"IntPart": "rubi1#IntPart", "FracPart": "rubi1#FracPart",
-               "Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
+POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
                "Gamma": "hypergeo0#gamma"}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
 GUARDS = {"MatchQ", "SumQ", "NonsumQ", "InverseFunctionFreeQ", "FalseQ", "KnownSineIntegrandQ",
           "KnownSecantIntegrandQ", "KnownTangentIntegrandQ", "KnownCotangentIntegrandQ",
-          "InertTrigFreeQ", "ComplexFreeQ", "CalculusFreeQ", "IntegralFreeQ", "PiecewiseLinearQ",
-          "AlgebraicFunctionQ"}
+          "InertTrigFreeQ", "ComplexFreeQ", "CalculusFreeQ", "IntegralFreeQ", "AlgebraicFunctionQ"}
 # Rubi's integrability tests (IntBinomialQ[a, b, c, n, m, p, x]: "(c x)^m (a + b x^n)^p is
 # integrable in terms of non-hypergeometric functions"): they keep RUBI's recursion from ending in
 # special functions and imply nothing about whether the rule's identity holds; read as satisfied
@@ -178,6 +176,18 @@ INTEGRABILITY = {"IntBinomialQ", "IntQuadraticQ", "IntLinearQ"}
 # read as that value and recorded in an `expansion:` finding (docs/core-v2.md, section 5).
 EXPANSIONS = {"ExpandTrig", "ExpandTrigReduce", "ExpandTrigToExp", "TrigExpand", "ActivateTrig",
               "DeactivateTrig", "Factor", "NormalizePowerOfLinear", "ExpandLinearProduct"}
+# Rules whose conditions leave no real instance with a defined integrand (found by a numeric search,
+# then checked by hand): c <= 0 makes c (1 + a^2 x^2) negative under a non-integer power, and so on.
+REAL_EMPTY = {"integration.rubi_1_1_1_2_r28",
+              "integration.rubi_1_1_1_2_r29",
+              "integration.rubi_5_3_6_r18",
+              "integration.rubi_5_3_6_r27",
+              "integration.rubi_7_2_5_r18",
+              "integration.rubi_7_3_3_expo_r21",
+              "integration.rubi_7_3_3_r31",
+              "integration.rubi_7_3_3_r33",
+              "integration.rubi_7_3_3_r34",
+              "integration.rubi_7_3_3_r75"}
 MARKER = "\u0001"
 
 
@@ -228,6 +238,8 @@ class Ctx:
         self.funcs: set[str] = set()  # wildcards read as function metavariables
         self.expansions: set[str] = set()
         self.markers: dict[str, str] = {}  # local bound to a residual integral -> its hole
+        self.used: set[str] = set()  # every name of the rule, for fresh ones
+        self.integer_parts: dict[str, tuple] = {}  # argument of IntPart/FracPart -> its integer k
 
     def sub(self) -> "Ctx":
         """A context for a residual integrand: its own holes, the same reading of variables."""
@@ -239,7 +251,18 @@ class Ctx:
         inner.funcs = self.funcs
         inner.expansions = self.expansions
         inner.markers = self.markers
+        inner.used = self.used
+        inner.integer_parts = self.integer_parts
         return inner
+
+    def integer_part(self, arg: tuple) -> tuple:
+        """The integer standing for IntPart of `arg`: a function metavariable `k` applied to it."""
+        key = repr(arg)
+        if key not in self.integer_parts:
+            name = next(n for n in ["k"] + [f"k{i}" for i in range(1, 99)] if n not in self.used)
+            self.used.add(name)
+            self.integer_parts[key] = (name, arg)
+        return ("fn", self.integer_parts[key][0], [arg])
 
     def hole(self, integrand: tuple, point=None) -> tuple:
         name = f"I{len(self.holes) + 1}"
@@ -475,6 +498,15 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         return ("fn", vname(head), [c(a) for a in args])
     if head == "Complex" and len(args) == 2:
         return chain("add", [c(args[0]), ("app2", "mul", c(args[1]), ("head", "nums1#i", []))])
+    if head in ("IntPart", "FracPart") and len(args) == 1:
+        # IntPart[u] is an integer k and FracPart[u] = u - k, where k depends on how u is
+        # written; stated for every integer k (docs/core-v2.md, section 1)
+        arg = c(args[0])
+        if fn_at(arg, ctx.x):
+            raise Unsupported(head, f"{head} of a wildcard that may depend on x (RUBI's rule has no "
+                              "FreeQ test for it)")
+        k = ctx.integer_part(arg)
+        return k if head == "IntPart" else _add(arg, _mul(("int", -1), k))
     if head in POINT_HEADS and len(args) == 1:
         return ("head", POINT_HEADS[head], [c(args[0])])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
@@ -541,12 +573,16 @@ X_BINDERS = {"Expon", "Exponent", "Coeff", "Coefficient", "PolynomialQuotient",
              "PolynomialRemainder", "D"}
 
 
-def strip_binders(t):
+NUMBER_BINDERS = X_BINDERS - {"PolynomialQuotient", "PolynomialRemainder", "D"}  # their values: numbers
+
+
+def strip_binders(t, binders=X_BINDERS):
     if isinstance(t, list) and t:
-        if isinstance(t[0], str) and t[0] in X_BINDERS:
+        if isinstance(t[0], str) and t[0] in binders:
             # only Coeff's index k is a value
-            return ["List"] + ([strip_binders(t[3])] if t[0] in ("Coeff", "Coefficient") and len(t) > 3 else [])
-        return [strip_binders(a) for a in t]
+            return ["List"] + ([strip_binders(t[3], binders)]
+                               if t[0] in ("Coeff", "Coefficient") and len(t) > 3 else [])
+        return [strip_binders(a, binders) for a in t]
     return t
 
 
@@ -563,27 +599,20 @@ def find_funcs(P, constraints, ctx: Ctx) -> set:
                 heads(z)
     heads(P)
     cand = names - ctx.freeq - set(ctx.linear) - {ctx.x}
-    numeric = set()
-
-    def walk(c):
-        if not isinstance(c, list) or not c:
-            return
-        h = ALIASES.get(c[0], c[0])
-        if h in ("And", "Or", "Not"):
-            for z in c[1:]:
-                walk(z)
-            return
-        if h == "PolyQ" and len(c) == 4:
-            numeric.update(atoms(c[3], set()))  # the degree
-            return
-        if h in ("FreeQ", "PolyQ", "PolynomialQ") or h in GUARDS or h in INTEGRABILITY or h in FORM_TESTS or is_heuristic(c):
-            return
-        if h in ("EqQ", "NeQ") and ctx.x in atoms(c[1:], set()):
-            return
-        numeric.update(atoms(strip_binders(c[1:]), set()))
-    for c in constraints:
-        walk(c)
-    return cand - numeric
+    numeric, moving = set(), set()  # moving: under FreeQ of a compound term, so of x on its own
+    # The clauses as stated: one with a test that is read as satisfied (EqQ[u, 1] || MatchQ[u, …])
+    # is dropped and constrains nothing.
+    st = CondState()
+    st.v2 = True
+    for clause in cnf(constraints, st):
+        for h, *a in clause:
+            if h in ("PolyQ", "ConstQ"):
+                moving |= atoms(a, set())
+                continue
+            if h in ("EqQ", "NeQ") and ctx.x in atoms(strip_binders(a, NUMBER_BINDERS), set()):
+                continue  # a comparison of functions of x
+            numeric.update(atoms(strip_binders(a), set()))
+    return (cand - numeric) | (cand & moving)
 
 
 # -------------------------------------------------------------- conditions
@@ -792,6 +821,107 @@ def identity_conds(h: str, l: tuple, r: tuple, ctx: Ctx) -> list:
     if not pairs:
         raise Unsupported("condition", "a comparison of identical polynomials")
     return [("eq" if h == "EqQ" else "ne", p, q) for p, q in pairs]
+
+
+def total(e: tuple, x: str, naturals: set) -> bool:
+    """Whether e is defined at every x (given that its parameters are): sums, products, natural
+    powers (`naturals`: the exponents known to be natural numbers) and entire functions.  A
+    function metavariable counts as total; a condition on it then also says that it is defined
+    everywhere."""
+    if e[0] == "bind" and e[1] in ("rubi1#PolynomialQuotient", "rubi1#PolynomialRemainder"):
+        return True
+    if e[0] == "bind" and e[1] == "calculus1#diff":
+        return all(total(b, x, naturals) for b in e[3])
+    if x not in expr_vars(e) or e[0] in ("var", "fn"):
+        return True
+    if e[0] == "app1":
+        return e[1] in ("exp", "sin", "cos", "sinh", "cosh", "neg") and total(e[2], x, naturals)
+    if e[0] == "app2":
+        return e[1] in ("add", "sub", "mul") and total(e[2], x, naturals) and total(e[3], x, naturals)
+    if e[0] == "pow":
+        if x in expr_vars(e[2]):
+            return x not in expr_vars(e[1]) and total(e[2], x, naturals)
+        n = closed_value(e[2])
+        return total(e[1], x, naturals) and (e[2] in [("var", v) for v in naturals]
+                                             or n is not None and n.denominator == 1 and n >= 0)
+    return False
+
+
+def _inverse(e: tuple) -> tuple:
+    return e[1] if e[0] == "pow" and e[2] == ("int", -1) else ("pow", e, ("int", -1))
+
+
+def natural_test(conds: list):
+    """The test whether the conditions make an exponent a natural number."""
+    whole = [c[1] for c in conds if c[0] == "int"]
+    known = [e for e in whole if any(
+        c[0] in ("gt", "ge") and c[1] == e and closed_value(c[2]) is not None
+        and closed_value(c[2]) >= (-1 if c[0] == "gt" else 0) for c in conds)]
+    # m / 2 a natural number makes m one
+    known += [e[2] for e in known if e[0] == "app2" and e[1] == "mul"
+              and (n := closed_value(_inverse(e[3]))) is not None and n > 0 and n.denominator == 1]
+
+    def natural(e) -> bool:
+        n = closed_value(e)
+        if n is not None:
+            return n.denominator == 1 and n >= 0
+        if e in known or (e[0] == "bind" and e[1] == "rubi1#Expon"):
+            return True
+        if e[0] == "app2" and e[1] in ("add", "mul"):
+            return natural(e[2]) and natural(e[3])
+        return False
+    return natural
+
+
+def polynomial(e, x: str, natural, polys: set) -> bool:
+    """Whether e is written as a polynomial in x (`polys`: the functions with a PolyQ condition)."""
+    if x not in expr_vars(e) or e == ("var", x):
+        return True
+    if e[0] == "fn":
+        return e[1] in polys and e[2] == [("var", x)]
+    if e[0] == "app2":
+        return e[1] in ("add", "sub", "mul") and all(polynomial(z, x, natural, polys) for z in e[2:4])
+    if e[0] == "pow":
+        return natural(e[2]) and polynomial(e[1], x, natural, polys)
+    if e[0] == "bind":
+        return e[1] in ("rubi1#PolynomialQuotient", "rubi1#PolynomialRemainder", "calculus1#diff") \
+            and e[4] == [("var", x)] and all(polynomial(z, x, natural, polys) for z in e[3])
+    return False
+
+
+def check_polynomials(conds: list, terms: list, x: str) -> None:
+    """RUBI's Coeff, Expon, PolynomialQuotient and PolynomialRemainder are read on polynomials; a
+    rule that applies them to another function (a negative power of d + e x) would have a result
+    that OSR never defines."""
+    natural = natural_test(conds)
+    polys = {c[3][0][1] for c in conds if c[0] == "pred" and c[1] == "rubi1#PolyQ" and c[3][0][0] == "fn"}
+    for e in terms + [z for c in conds for z in cond_exprs(c)]:
+        for t in subterms(e):
+            if t[0] == "bind" and t[1].startswith("rubi1#") and t[1] != "rubi1#PolyQ" and not all(
+                    polynomial(z, t[2], natural, polys) for z in t[3]):
+                raise Unsupported(t[1].split("#")[1], t[1].split("#")[1] + " of a term the conditions "
+                                  "do not make a polynomial")
+
+
+def check_total(conds: list, x: str) -> None:
+    """Refuse a comparison of functions of x (osr1#identity, osr1#constant: at every x) that would
+    exclude the instances RUBI applies the rule to, because a side is undefined somewhere."""
+    natural = natural_test(conds)
+    naturals = {c[1][1] for c in conds if c[0] == "int" and c[1][0] == "var" and natural(c[1])}
+    for c in conds:
+        if c[0] == "or":
+            for z in c[1:]:
+                check_total([z], x)
+        elif c[0] == "pred" and c[1] in ("osr1#identity", "osr1#constant"):
+            # Constant by a sum only: v (a + b x) constant at every x would force v = 0.
+            if not all(total(e, x, naturals) for e in c[3]) or (
+                    c[1] == "osr1#constant" and any(
+                        t[0] == "app2" and t[1] == "mul" and x in expr_vars(t[2])
+                        and x in expr_vars(t[3]) for e in c[3] for t in subterms(e))):
+                raise Unsupported("EqQ" if c[1] == "osr1#identity" else "FreeQ",
+                                  "a condition on functions of x that are not defined at every x; "
+                                  "OSR reads it at every x, which would exclude instances RUBI "
+                                  "applies the rule to")
 
 
 def literal(lit, ctx: Ctx) -> tuple:
@@ -1080,6 +1210,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
     x = vname(P[2])
     ctx = Ctx(x)
     ctx.v2 = v2
+    ctx.used = atoms([P, C, R], set())
     st = CondState()
     st.v2 = v2
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
@@ -1127,6 +1258,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
         ctx.features.add("form test")
     conds = [cond for cl in clauses for cond in clause_conds(cl, ctx)]
     res = conv(R, ctx, True)
+    conds += [("int", ("fn", name, [arg])) for name, arg in ctx.integer_parts.values()]
     # independence
     indep = set(st.independent) - {x}
     declared_by_freeq = set(indep)
@@ -1168,6 +1300,14 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
         if ctx.substs:
             raise Unsupported("Subst", "a substitution together with shared residual integrals")
         shape = "antiderivShared"
+    if v2:
+        check_total(conds, x)
+        check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
+        for h, _ in ctx.substs:
+            if fn_at(dict(ctx.holes)[h], x):
+                raise Unsupported("Subst", "a wildcard that may depend on x inside a substituted "
+                                  "integral (RUBI's rule has no FreeQ test for it)")
+        check_rational(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs])
     # optional wildcards, in pattern order
     optional = []
 
@@ -1217,8 +1357,78 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
         "uses_nint": any(lit[0] == "NotIntegerQ" for cl in clauses for lit in cl),
         "uses_rat": any(lit[0] == "RationalQ" for cl in clauses for lit in cl),
         "v2": v2, "heads": heads_used, "domains": domains, "funcs": funcs_used,
+        "integer_parts": list(ctx.integer_parts.values()),
         "syntactic": st.syntactic, "integrability": st.integrability, "inlined": st.inlined, "expansions": sorted(ctx.expansions), "shared": shared,
     }
+
+
+def subterms(e):
+    """e and the terms inside it."""
+    yield e
+    for z in children(e) + ([e[2]] if e[0] == "app1" else [e[2], e[3]] if e[0] == "app2"
+                            else [e[1], e[2]] if e[0] == "pow" else []):
+        yield from subterms(z)
+
+
+def fn_at(e, x: str) -> bool:
+    """Whether e applies a function metavariable to a term with x free in it."""
+    if e[0] == "fn" and x in expr_vars(e):
+        return True
+    if e[0] == "bind":
+        return any(fn_at(z, x) for z in e[4]) or (e[2] != x and any(fn_at(z, x) for z in e[3]))
+    return any(fn_at(z, x) for z in children(e) + (
+        [e[2]] if e[0] == "app1" else [e[2], e[3]] if e[0] == "app2"
+        else [e[1], e[2]] if e[0] == "pow" else []))
+
+
+def check_rational(conds: list, terms: list) -> None:
+    """Numerator[u] and Denominator[u] have a meaning only where u is rational, so a rule whose
+    result names one must have conditions that make u rational; otherwise its result would be
+    undefined on instances RUBI applies it to."""
+    fraction = ("rubi1#Denominator", "rubi1#Numerator")
+    exact, single = [], set()
+    for c in conds:
+        if c[0] in ("rat", "int"):
+            exact.append(c[1])
+        if c[0] != "or":  # a condition on Denominator[u] holds only where that is defined
+            exact += [t[2][0] for e in cond_exprs(c) for t in subterms(e)
+                      if t[0] == "head" and t[1] in fraction]
+
+    def invertible(e, v) -> bool:
+        """e, with rational constants, determines v rationally (v occurs once)."""
+        if e == ("var", v):
+            return True
+        if e[0] == "app2" and e[1] in ("add", "mul"):
+            for a, b in ((e[2], e[3]), (e[3], e[2])):
+                if v in expr_vars(a) and v not in expr_vars(b):
+                    k = closed_value(b)
+                    return (k is not None and (e[1] == "add" or k != 0)
+                            or e[1] == "add" and rational(b)) and invertible(a, v)
+        return e[0] == "pow" and closed_value(e[2]) == -1 and invertible(e[1], v)
+
+    def rational(e) -> bool:
+        if e in exact or closed_value(e) is not None:
+            return True
+        if e[0] == "var":
+            return e[1] in single
+        if e[0] == "app2" and e[1] in ("add", "mul"):
+            return rational(e[2]) and rational(e[3])
+        return e[0] == "pow" and closed_value(e[2]) == -1 and rational(e[1])
+
+    grown = True
+    while grown:
+        known = [e for e in exact] + [
+            _add(a, _mul(("int", -1), b)) for c in conds if c[0] == "eq" for a, b in [c[1:]]
+            if not ({v for v in expr_vars(a)} & {v for v in expr_vars(b)})]
+        new = {v for e in known for v in expr_vars(e) if v not in single and invertible(e, v)}
+        grown = bool(new)
+        single |= new
+    for e in terms:
+        for t in subterms(e):
+            if t[0] == "head" and t[1] in fraction and not rational(t[2][0]):
+                name = t[1].split("#")[1]
+                raise Unsupported(name, f"the result has {name}[u], which OSR reads on rational "
+                                  "values only, and no condition makes u rational")
 
 
 def _uses_fn(e, f: str) -> bool:
@@ -1432,6 +1642,23 @@ def findings_v2(rule: dict) -> list[str]:
             f"{'it is' if len(fs) == 1 else 'they are'} stated as function metavariables "
             f"(Expr.fn) applied to {'its' if len(fs) == 1 else 'their'} arguments, so the "
             "statement covers every function, with every domain.")
+    for name, arg in rule["integer_parts"]:
+        out.append(
+            f"integer parts: RUBI's IntPart[u] and FracPart[u] = u - IntPart[u] (of {expr_text(arg)}) "
+            "depend on how u is written (IntPart is 0 for a symbol); they are stated as "
+            f"{name}(u) and u - {name}(u) with the condition that {name}(u) is an integer, "
+            f"{name} being a function metavariable. So the statement holds for every integer in "
+            "place of IntPart[u], RUBI's choice included. A counterexample refutes the rule as "
+            "RUBI applies it only if its integer is RUBI's.")
+    if any(c[0] == "pred" and c[1] == "osr1#identity" for c in rule["conditions"]):
+        out.append(
+            "identity: RUBI's EqQ between terms that depend on x compares them as functions of x; "
+            "it is stated as osr1#identity (both sides defined at every x, and equal).")
+    if rule.get("real_empty"):
+        out.append(
+            "conditions: over ℝ no instance has a defined integrand under fractional_powers/1 (the "
+            "conditions make the base of a non-integer power negative), so a real proof would be "
+            "vacuous. Prove the rule over ℂ.")
     if rule["syntactic"]:
         tests = [ff(h) for h in rule["syntactic"]]
         out.append(
@@ -1472,6 +1699,17 @@ def findings_v2(rule: dict) -> list[str]:
     return out
 
 
+def expr_text(e) -> str:
+    """A short text of a term, for findings."""
+    if e[0] in ("var", "int"):
+        return str(e[1])
+    if e[0] == "app2" and e[1] in ("add", "mul"):
+        return f"({expr_text(e[2])} {'+' if e[1] == 'add' else '*'} {expr_text(e[3])})"
+    if e[0] == "pow":
+        return f"{expr_text(e[1])}^{expr_text(e[2])}"
+    return "a term"
+
+
 def section_digits(path: str) -> str:
     return si.split_section(path)[0].replace(".", "_")
 
@@ -1499,7 +1737,7 @@ class Row:
 
 
 def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str], layout: list[list[str]]):
-    decls = {c[4] for c in layout}
+    stated, decls = {c[0] for c in layout}, {c[4] for c in layout}
     for r in rows:
         kind, path, n = r.name_loc
         digits = section_digits(path)
@@ -1523,7 +1761,7 @@ def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str], layo
         r.ns = "S" + section_digits(hpath) + ("List" if r.home_old and r.section in dup_numbers else "")
         r.module = f"OSR.Rubi.C{r.section.split('.')[0]}.{r.ns}"
         r.decl = ("rule" if hkind == "r" else "listRule") + str(hn)
-        if f"OSR.Rubi.{r.ns}.{r.decl}" in decls:
+        if r.id not in stated and f"OSR.Rubi.{r.ns}.{r.decl}" in decls:
             raise SystemExit(f"{r.id}: OSR.Rubi.{r.ns}.{r.decl} is already in {LAYOUT.name}")
 
 
@@ -1588,6 +1826,25 @@ namespace OSR.Rubi.{ns}
 end OSR.Rubi.{ns}
 """
 
+PROOFS_HEADER = """module
+
+public import OSR.Calculus
+public import OSR.Expr
+public import OSR.Registry
+public import {stated}
+public import OSR.Toolkit.MathlibImports
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section {section}: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi.{ns}
+
+end OSR.Rubi.{ns}
+"""
+UNIT = 25  # rules per proofs module, the unit of work
+
 NOT_MIGRATED_HEADER = ("# Rubi rules with no OSR statement, and why (read by scripts/Export.lean and "
                        "scripts/state_rubi_rules.py).\nlegacy_id\treason\n")
 
@@ -1631,31 +1888,33 @@ def render_rule(r: Row, d: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def add_rules(text: str, ns: str, items: list) -> str:
-    """A stated module with rules added: missing imports, and one section at the end."""
-    lines = text.split("\n")
-    have = {l.split()[-1] for l in lines if l.startswith("public import ")}
-    new = sorted({m for _, d in items for m in rule_imports(d)} - have)
-    at = max((i for i, l in enumerate(lines) if l.startswith("public import ")), default=None)
-    block = [f"public import {m}" for m in new]
-    if at is None:
-        lines[1:1] = [""] + block
-    else:
-        lines[at + 1:at + 1] = block
-    text = "\n".join(lines)
+def stated_text(title: str, ns: str, items: list) -> str:
+    """A new stated module."""
+    text = STATED_HEADER.format(ns=ns, title=title)
+    imports = "".join(f"public import {m}\n" for m in sorted({m for _, d in items for m in rule_imports(d)}))
+    text = text.replace("module\n\n", f"module\n\n{imports}\n", 1)
     end = f"\nend OSR.Rubi.{ns}\n"
-    if text.count(end) != 1 or not text.endswith(end):
-        raise SystemExit(f"OSR.Rubi.{ns}: the stated module does not end with its namespace")
     body = "\n".join(render_rule(r, d) for r, d in items)
     return (text[:-len(end)] + "\nsection\n\nopen OSR OSR.Calculus OSR.Rubi.Stated.Common\n\n"
             + body + "\nend\n" + end)
 
 
-def layout_row(r: Row, proofs: str) -> list[str]:
+def new_units(module: str, rows: list[list[str]], n: int) -> list[str]:
+    """Names of new proofs modules for n rules, after the section's existing ones (which other
+    work is using, and which new rules must not make Lean rebuild)."""
+    have = {c[3].rsplit(".", 1)[1] for c in rows if c[3].startswith(module + ".")}
+    count = -(-n // UNIT)
+    if not have and count == 1:
+        return [f"{module}.Proofs"]
+    top = max((int(m.group(1) or 1) for u in have if (m := re.match(r"Proofs(\d*)", u))), default=0)
+    return [f"{module}.Proofs{top + 1 + i}" for i in range(count)]
+
+
+def layout_row(r: Row, stated: str, proofs: str) -> list[str]:
     decl = f"OSR.Rubi.{r.ns}.{r.decl}"
     names = [f"{decl}_{k}{c}{dom}" for c in ("", "counterexample_") for k in STATEMENTS
              for dom in ("real", "complex")]
-    return [r.id, r.section, f"{r.module}.Stated", proofs, decl, " ".join(names)]
+    return [r.id, r.section, stated, proofs, decl, " ".join(names)]
 
 
 def generate(export_dir: pathlib.Path):
@@ -1677,6 +1936,7 @@ def generate(export_dir: pathlib.Path):
                     # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
                     raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
                                       "form; read on values they contradict each other")
+                d["real_empty"] = r.id in REAL_EMPTY
                 stated.append((r, d))
             except Unsupported as u:
                 unsupported.append((r, u))
@@ -1731,15 +1991,19 @@ def render_all(stated, unsupported, layout: list[list[str]]) -> dict:
     rows = list(layout)
     for module, items in by_module.items():
         r0 = items[0][0]
-        path = ROOT / (module.replace(".", "/") + "/Stated.lean")
-        text = (path.read_text(encoding="utf-8") if path.exists() else
-                STATED_HEADER.format(ns=r0.ns, title=r0.home[1].rsplit("/", 1)[-1]))
-        files[path] = add_rules(text, r0.ns, items)
-        # A new rule goes after the section's rows, to the section's last proofs module.
-        mine = [i for i, c in enumerate(rows) if c[2] == f"{module}.Stated"]
+        base = module.replace(".", "/")
+        # A new stated module: adding rules to an existing one would rebuild the section's proofs.
+        name = next(f"Stated{k}" for k in ["", *range(2, 100)] if not (ROOT / base / f"Stated{k}.lean").exists())
+        files[ROOT / base / f"{name}.lean"] = stated_text(r0.home[1].rsplit("/", 1)[-1], r0.ns, items)
+        mine = [i for i, c in enumerate(rows) if c[3].startswith(f"{module}.")]
+        units = new_units(module, rows, len(items))
+        for u in units:
+            files[ROOT / (u.replace(".", "/") + ".lean")] = PROOFS_HEADER.format(
+                stated=f"{module}.{name}", section=r0.section, ns=r0.ns)
+        # A new rule goes after the section's rows.
         at = mine[-1] + 1 if mine else len(rows)
-        proofs = rows[mine[-1]][3] if mine else f"{module}.Proofs"
-        rows[at:at] = [layout_row(r, proofs) for r, _ in items]
+        rows[at:at] = [layout_row(r, f"{module}.{name}", units[i // UNIT])
+                       for i, (r, _) in enumerate(items)]
     if stated:
         head = LAYOUT.read_text(encoding="utf-8").splitlines()[:2]
         files[LAYOUT] = "\n".join(head + ["\t".join(c) for c in rows]) + "\n"
