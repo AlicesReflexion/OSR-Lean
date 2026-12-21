@@ -225,6 +225,20 @@ def request(digest: str) -> dict:
                         for m in sorted(sources)]}
 
 
+def restore() -> bool:
+    """Put the compiled files the exporter reads under `.lake/build`.  With a Lake artifact cache
+    (`LAKE_ARTIFACT_CACHE`), a module taken from the cache has no files there: Lake copies them
+    when asked to.  Without the cache, this builds the modules that are missing."""
+    missing = [m for m in source_modules()
+               if m.startswith("OSR.") and not (BUILD / Path(*m.split("."))).with_suffix(".olean").exists()]
+    if not missing:
+        return True
+    print(f"export: {len(missing)} modules have no compiled files in .lake/build "
+          f"({missing[0]}, ...): restoring or building them", flush=True)
+    return subprocess.run(["lake", "-q", "build", "OSR"], cwd=ROOT,
+                          env={**os.environ, "LAKE_RESTORE_ARTIFACTS": "true"}).returncode == 0
+
+
 def main(argv: list[str]) -> int:
     full = "--full" in argv
     rest = [a for a in argv if a != "--full"]
@@ -240,6 +254,9 @@ def main(argv: list[str]) -> int:
         text=True).stdout.strip()
     if subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT).returncode != 0:
         print("could not build the OSRExport library", file=sys.stderr)
+        return 1
+    if not restore():
+        print("could not build the OSR library", file=sys.stderr)
         return 1
     env = {**os.environ, "OSR_OUT_DIR": out, "OSR_SOURCE_DIGEST": digest}
     env.pop("OSR_EXPORT_CACHE", None)
