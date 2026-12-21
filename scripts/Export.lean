@@ -1269,22 +1269,38 @@ unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat :=
 file; `just export --full` runs it without, and then everything is exported as above.
 
 With a request, the Integration set and the fractional-power records are exported section by
-section (`OSR.Catalogue.integrationSections`, `fractionalSections`: the core list, then each
-records module), and each section's audit and rendered JSON is cached under a key that
-`scripts/export.py` computes: a SHA-256 over this script, the toolchain, the dependency
-manifest, the digest's length, and the compiled files of every OSR module that the section's
-module imports (directly or not) or that the cached code below uses.  A section whose key is
-in the cache is not audited again.  Conformance cases are cached per pair of sections (the rules
-of one, the seeds of another): `OSR.Calculus.rewrite` takes the first rule that applies, so a
-seed's result is that of the first section with a matching rule.  Everything that spans
-sections (identifiers, the v1 check of the records, symbols, counts) is recomputed every time.
+section, and each section's audit and rendered JSON is cached.  The sections are the leaves of
+the catalogue's definition: `OSR.Catalogue.integration` is an append (`++`) of list constants,
+some of which are appends of list constants in turn, and so on; a constant whose value is not
+such an append is a section (the core list of `OSR/Integration.lean`, each part of
+`OSR/IntegrationRelease4173.lean`, the list of each stated module and of each records module,
+...).  Likewise for `OSR.Catalogue.fractional`.
 
-The key is only as good as the module sets behind it, so before using the cache this script
-checks them against the environment: the import graph `scripts/export.py` read from the sources
-must be the environment's; every OSR constant the cached code uses must lie in a module of the
-request's engine set; a section's constant must be in the module the request names; and every
-declaration a section's records name must lie in that module's imports, otherwise the section
-is exported without the cache.
+A section's key is what its cached result depends on:
+
+* the common part from `scripts/export.py`: a SHA-256 over this script, `scripts/export.py`,
+  the toolchain, the dependency manifest, the digest's length, and the modules of the code
+  whose results are cached (its engine set, with everything they import);
+* for every OSR module whose definitions the section's list unfolds to (its constant, the
+  constants its value uses, and so on, through the values of definitions), the hash of that
+  module's compiled files: the list's value depends on nothing else;
+* for every OSR module holding a declaration the section's entries name (rule declarations,
+  proofs, counterexamples), the key of that module and everything it imports: the audit
+  evaluates these declarations and follows their proofs to the axioms.  A named declaration
+  need not be imported by the section's module (stated modules name their proofs with a
+  single backtick); its own module is what counts.
+
+`scripts/export.py` computes the per-module hashes and keys from the compiled files and the
+import graph it reads from the sources; this script computes the module sets, which only the
+environment knows, and keeps the key's text in the cache file, which it compares exactly.
+Before using the cache it checks the import graph against the environment's, and that every
+OSR constant the cached code uses lies in a module of the request's engine set.
+
+Conformance cases are cached per pair of sections (the rules of one, the seeds of another), in
+one file with the key of every section: `OSR.Calculus.rewrite` takes the first rule that
+applies, so a seed's result is that of the first section with a matching rule, and a pair's
+result is reused while both sections keep their keys.  Everything that spans sections
+(identifiers, the v1 check of the records, symbols, counts) is recomputed every time.
 
 A cached text is the exact text `Json.pretty` writes for the element in the full file: an
 element of an array that is the value of a top-level key starts at the same column, and
@@ -1293,13 +1309,21 @@ element of an array that is the value of a top-level key starts at the same colu
 length as the real one, replaced when the files are assembled. `just determinism` compares the
 two exports. -/
 
+/-- A compiled OSR module, as `scripts/export.py` hashed it. -/
+structure ModuleHashes where
+  /-- SHA-256 of the module's compiled files (empty if it is not built). -/
+  own : String
+  /-- SHA-256 of the module's name, `own`, and the keys of its OSR imports. -/
+  key : String
+  /-- Its OSR imports, sorted. -/
+  imports : Array String
+
 /-- A cache request from `scripts/export.py`. -/
 structure CacheRequest where
   dir : System.FilePath
-  /-- Section constant ↦ (its module, its key). -/
-  sections : Std.HashMap Name (Name × String)
-  /-- OSR module ↦ its OSR imports, sorted. -/
-  graph : Std.HashMap Name (Array String)
+  /-- The part of every key that does not depend on the section. -/
+  common : String
+  modules : Std.HashMap Name ModuleHashes
   /-- The OSR modules the cached code may use. -/
   engine : NameSet
 
@@ -1308,34 +1332,24 @@ def isOSRModule (m : Name) : Bool := m == `OSR || (`OSR).isPrefixOf m
 def CacheRequest.read (path : String) : IO CacheRequest := do
   let j ← IO.ofExcept <| Json.parse (← IO.FS.readFile path)
   let get {α} [FromJson α] (j : Json) (k : String) : IO α := IO.ofExcept (j.getObjValAs? α k)
-  let mut sections := {}
-  for s in (← get (α := Array Json) j "sections") do
-    sections := sections.insert (← get (α := String) s "const").toName
-      ((← get (α := String) s "module").toName, ← get (α := String) s "key")
-  let mut graph := {}
-  for g in (← get (α := Array Json) j "graph") do
-    graph := graph.insert (← get (α := String) g "module").toName (← get (α := Array String) g "imports")
+  let mut modules := {}
+  for m in (← get (α := Array Json) j "modules") do
+    modules := modules.insert (← get (α := String) m "module").toName
+      { own := ← get m "own", key := ← get m "key", imports := ← get m "imports" }
   let engine := (← get (α := Array String) j "engine").foldl (fun s m => s.insert m.toName) {}
-  return { dir := ← get (α := String) j "dir", sections, graph, engine }
-
-/-- The OSR imports of every OSR module of the environment. -/
-def osrImports (env : Environment) : Std.HashMap Name (Array Name) := Id.run do
-  let mut out := {}
-  for h : i in [0:env.header.moduleNames.size] do
-    let m := env.header.moduleNames[i]
-    if isOSRModule m then
-      let imps := (env.header.moduleData[i]!.imports.toList.map (·.module)).filter isOSRModule
-      out := out.insert m imps.toArray
-  return out
+  return { dir := ← get (α := String) j "dir", common := ← get j "common", modules, engine }
 
 /-- The request's import graph must be the environment's. -/
 def checkGraph (env : Environment) (req : CacheRequest) : IO Unit := do
-  for (m, imps) in osrImports env do
-    let mine := (imps.toList.map toString).eraseDups.toArray.qsort (· < ·)
-    let some theirs := req.graph.get? m
+  for h : i in [0:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]
+    unless isOSRModule m do continue
+    let imps := (env.header.moduleData[i]!.imports.toList.map (·.module)).filter isOSRModule
+    let mine := (imps.map toString).eraseDups.toArray.qsort (· < ·)
+    let some theirs := req.modules.get? m
       | throw <| IO.userError s!"incremental export: {m} is not in the import graph of scripts/export.py"
-    unless mine == theirs do
-      throw <| IO.userError s!"incremental export: the imports of {m} differ from those scripts/export.py read ({mine} ≠ {theirs})"
+    unless mine == theirs.imports do
+      throw <| IO.userError s!"incremental export: the imports of {m} differ from those scripts/export.py read ({mine} ≠ {theirs.imports})"
 
 /-- The OSR modules of every constant that the constants `roots` use, through the values of
 definitions (not proofs), skipping into nothing outside OSR. -/
@@ -1363,39 +1377,49 @@ partial def codeModules (env : Environment) (roots : List Name) : NameSet := Id.
         stack := e.getUsedConstants.toList ++ stack
   return mods
 
-/-- The OSR modules `m` imports, directly or not, and `m`. -/
-partial def osrClosure (imports : Std.HashMap Name (Array Name)) (m : Name) : NameSet := Id.run do
-  let mut seen : NameSet := {}
-  let mut stack := [m]
-  repeat
-    match stack with
-    | [] => break
-    | x :: rest =>
-      stack := rest
-      if seen.contains x then continue
-      seen := seen.insert x
-      stack := (imports.getD x #[]).toList ++ stack
-  return seen
+/-- The sections of the list constant `c`: `c` itself, or, if its value is an append of list
+constants, their sections in order. -/
+partial def listSections (env : Environment) (c : Name) : Array Name :=
+  let rec parts (e : Lean.Expr) : Option (Array Name) :=
+    let e := e.consumeMData
+    if e.isAppOfArity ``HAppend.hAppend 6 then
+      return (← parts (e.getArg! 4)) ++ (← parts (e.getArg! 5))
+    else if e.isAppOfArity ``List.append 3 then
+      return (← parts (e.getArg! 1)) ++ (← parts (e.getArg! 2))
+    else match e with
+      | .const n _ => some #[n]
+      | _ => none
+  match env.find? c with
+  | some (.defnInfo d) =>
+    match parts d.value with
+    | some ps => if ps == #[c] then #[c] else ps.flatMap (listSections env)
+    | none => #[c]
+  | _ => #[c]
 
-/-- The section's cache key, or `none` (with the reason logged) if the section cannot use the
-cache: its constant is not in the module the request names, or a declaration it names lies
-outside that module's imports. -/
-def sectionKey (env : Environment) (req : CacheRequest) (imports : Std.HashMap Name (Array Name))
-    (c : Name) (names : List Name) : MetaM (Option String) := do
-  let some (m, key) := req.sections.get? c
-    | throwError "incremental export: no key for {c}"
-  unless (env.getModuleIdxFor? c).map (env.header.moduleNames[·.toNat]!) == some m do
-    throwError "incremental export: {c} is not in {m}"
-  let closure := osrClosure imports m
-  let outside := names.filter fun n =>
+/-- The cache key of the section `c` whose entries name the declarations `names` (see above). -/
+def sectionKey (env : Environment) (req : CacheRequest) (c : Name) (names : List Name) :
+    MetaM String := do
+  let hashes (m : Name) : MetaM ModuleHashes := do
+    let some h := req.modules.get? m | throwError "incremental export: {m} is not in the request"
+    if h.own.isEmpty then throwError "incremental export: {m} is not built"
+    return h
+  let mut lines := #[req.common, s!"section {c}"]
+  let value := (codeModules env [c]).toList.map toString |>.toArray.qsort (· < ·)
+  for m in value do
+    lines := lines.push s!"value {m} {(← hashes m.toName).own}"
+  let mut named : NameSet := {}
+  let mut missing : Array String := #[]
+  for n in names do
     match env.getModuleIdxFor? n with
-    | some i => let nm := env.header.moduleNames[i.toNat]!; isOSRModule nm && !closure.contains nm
-    | none => true
-  match outside with
-  | [] => return some key
-  | n :: _ =>
-    logInfo m!"incremental export: {c} names {n}, outside the imports of {m}: not cached"
-    return none
+    | some i =>
+      let m := env.header.moduleNames[i.toNat]!
+      if isOSRModule m then named := named.insert m
+    | none => missing := missing.push n.toString
+  for m in named.toList.map toString |>.toArray.qsort (· < ·) do
+    lines := lines.push s!"named {m} {(← hashes m.toName).key}"
+  for n in missing.qsort (· < ·) do
+    lines := lines.push s!"missing {n}"
+  return "\n".intercalate lines.toList
 
 /-- The names a v1 entry or a record refers to. -/
 def CEntryNames (e : Calculus.CEntry) : List Name :=
@@ -1573,27 +1597,74 @@ structure CacheStats where
   hits : Nat := 0
   misses : Nat := 0
 
-/-- Load the fields at `key` (prefixed `pre`), or compute them and store them; `key = none`
-computes without the cache. -/
-def cached {α} (req : CacheRequest) (pre : String) (key : Option String) (stats : CacheStats)
+/-- The cache file of the section `c` (prefixed `pre`). -/
+def cacheFile (req : CacheRequest) (pre : String) (c : Name) : System.FilePath :=
+  req.dir / (pre ++ "-" ++
+    c.toString.map fun ch => if ch.isAlphanum || ch == '.' || ch == '_' then ch else '-')
+
+/-- Load the fields of the section `c` from its cache file (prefixed `pre`) if the file holds
+`key`, or compute them and store them with `key`. -/
+def cached {α} (req : CacheRequest) (pre : String) (c : Name) (key : String) (stats : CacheStats)
     (ofFields : Array String → Option α) (toFields : α → Array String) (compute : MetaM α) :
     MetaM (α × CacheStats) := do
-  let some k := key | return (← compute, { stats with misses := stats.misses + 1 })
-  let path := req.dir / s!"{pre}-{k}"
+  let path := cacheFile req pre c
   if let some fs ← readFields path then
-    if let some a := ofFields fs then
-      return (a, { stats with hits := stats.hits + 1 })
+    if fs.size > 1 && fs[0]! == key then
+      if let some a := ofFields (fs.extract 1 fs.size) then
+        return (a, { stats with hits := stats.hits + 1 })
   let a ← compute
-  writeFields path (toFields a)
+  writeFields path (#[key] ++ toFields a)
   return (a, { stats with misses := stats.misses + 1 })
 
+/-- Remove the cache files prefixed `pre` other than those of `used`. -/
+def pruneCache (req : CacheRequest) (pre : String) (used : Array Name) : IO Unit := do
+  let keep := used.foldl (fun (s : Std.HashSet String) c =>
+    s.insert ((cacheFile req pre c).fileName.getD "")) {}
+  for e in ← req.dir.readDir do
+    if e.fileName.startsWith (pre ++ "-") && !keep.contains e.fileName then
+      IO.FS.removeFile e.path
+
+/-- The cached conformance cases of pairs of sections (`pairs` in the cache directory): the key
+of each section when they were computed, and for each pair (the section of the rules, the
+section of the seeds) the seeds, by index, to which one of the rules applies, with their
+rendered cases.  A pair of sections with both keys that is not in `hits` has no such seed. -/
+structure PairCache where
+  keys : Std.HashMap String String := {}
+  hits : Std.HashMap (String × String) (Array (Nat × String)) := {}
+
+def PairCache.read (path : System.FilePath) : IO PairCache := do
+  let some fs ← readFields path | return {}
+  let parsed : Option PairCache := do
+    let hdr ← (Json.parse fs[0]!).toOption
+    let secs ← (hdr.getObjValAs? (Array (Array String)) "sections").toOption
+    let hits ← (hdr.getObjValAs? (Array (Array Nat)) "hits").toOption
+    guard (fs.size == hits.size + 1 && secs.all (·.size == 2) && hits.all (·.size == 3))
+    let mut out : PairCache := { keys := secs.foldl (fun m s => m.insert s[0]! s[1]!) {} }
+    for h : j in [0:hits.size] do
+      let key := ((← secs[hits[j][0]!]?)[0]!, (← secs[hits[j][1]!]?)[0]!)
+      out := { out with hits := out.hits.insert key ((out.hits.getD key #[]).push (hits[j][2]!, fs[j + 1]!)) }
+    return out
+  return parsed.getD {}
+
+/-- Write the pair cache: the sections with their keys, and the hits (section of the rules,
+section of the seeds, seed index, rendered case). -/
+def PairCache.write (path : System.FilePath) (secs : Array (String × String))
+    (hits : Array (Nat × Nat × Nat × String)) : IO Unit :=
+  let hdr := Json.mkObj [("sections", toJson (secs.map fun (n, k) => #[n, k])),
+    ("hits", toJson (hits.map fun (r, s, i, _) => #[r, s, i]))]
+  writeFields path (#[hdr.compress] ++ hits.map (·.2.2.2))
+
+/-- The sections of the list constant `c` with their lists. -/
+unsafe def evalSections (α) (c : Name) : MetaM (Array (Name × α)) := do
+  (listSections (← getEnv) c).mapM fun s => return (s, ← evalConst α s)
+
 /-- `exportCalcSet integrationSet`, section by section with the cache. -/
-unsafe def exportIntegrationIncremental (outDir : String) (build : BuildInfo) (req : CacheRequest)
-    (imports : Std.HashMap Name (Array Name)) : MetaM Nat := do
+unsafe def exportIntegrationIncremental (outDir : String) (build : BuildInfo) (req : CacheRequest) :
+    MetaM Nat := do
   let cs := integrationSet
   let env ← getEnv
-  let sections := Catalogue.integrationSections
-  let all := (sections.map (·.2)).flatten
+  let secs ← evalSections (List Calculus.CEntry) ``Catalogue.integration
+  let all := (secs.toList.map (·.2)).flatten
   unless all.map (·.rule.id) == Catalogue.integration.map (·.rule.id) do
     throwError "incremental export: the sections are not the Integration catalogue"
   let ids := all.map (·.rule.id)
@@ -1602,46 +1673,48 @@ unsafe def exportIntegrationIncremental (outDir : String) (build : BuildInfo) (r
   let pbuild := { build with sourceDigest := digestPlaceholder build.sourceDigest }
   let mut stats : CacheStats := {}
   let mut frags : Array IntFrag := #[]
-  let mut keys : Array (Option String) := #[]
-  for (c, entries) in sections do
-    let key ← sectionKey env req imports c (entries.flatMap CEntryNames)
-    let (f, s) ← cached req "int" key stats IntFrag.ofFields IntFrag.toFields
+  let mut keys : Array String := #[]
+  for (c, entries) in secs do
+    let key ← sectionKey env req c (entries.flatMap CEntryNames)
+    let (f, s) ← cached req "int" c key stats IntFrag.ofFields IntFrag.toFields
       (computeIntFrag pbuild entries)
     frags := frags.push f; keys := keys.push key; stats := s
+  pruneCache req "int" (secs.map (·.1))
   -- Conformance cases: for each pair (rules of section `si`, seeds of section `ti`), the seeds
   -- some rule of `si` applies to.
-  let secs := sections.toArray
-  let mut pairs : Array (Array (Std.HashMap Nat String)) := #[]
+  let names := secs.map (·.1.toString)
+  let old ← PairCache.read (req.dir / "pairs")
+  let valid := (names.zip keys).map fun (n, k) => old.keys.get? n == some k
+  -- For each section of seeds, the case of each seed some rule applies to (the first section
+  -- of rules with a matching rule wins).
+  let mut matched : Array (Std.HashMap Nat String) := #[]
+  let mut hits : Array (Nat × Nat × Nat × String) := #[]
   let mut pstats : CacheStats := {}
   for ht : ti in [0:secs.size] do
     let seeds := sectionSeeds secs[ti].2
-    let mut row := #[]
+    let mut first : Std.HashMap Nat String := {}
     for hs : si in [0:secs.size] do
       let rules := sectionRules secs[si].2
-      if rules.isEmpty || seeds.isEmpty then
-        row := row.push {}
-        continue
-      let key := match keys[si]!, keys[ti]! with
-        | some a, some b => some s!"{a}-{b}"
-        | _, _ => none
-      let (m, s) ← cached req "pair" key pstats
-        (fun fs => do
-          let idx ← (Json.parse fs[0]!).toOption >>= fun j => (fromJson? (α := Array Nat) j).toOption
-          guard (fs.size == idx.size + 1)
-          return (idx.zip (fs.extract 1 fs.size)))
-        (fun m => #[(toJson (m.map (·.1))).compress] ++ m.map (·.2))
-        (computePairCases rules seeds)
-      pstats := s
-      row := row.push (m.foldl (fun h (i, t) => h.insert i t) {})
-    pairs := pairs.push row
+      if rules.isEmpty || seeds.isEmpty then continue
+      let mut m := #[]
+      if valid[si]! && valid[ti]! then
+        pstats := { pstats with hits := pstats.hits + 1 }
+        m := old.hits.getD (names[si]!, names[ti]!) #[]
+      else
+        pstats := { pstats with misses := pstats.misses + 1 }
+        m ← computePairCases rules seeds
+      hits := hits ++ m.map fun (i, t) => (si, ti, i, t)
+      first := m.foldl (fun h (i, t) => if h.contains i then h else h.insert i t) first
+    matched := matched.push first
+  if pstats.misses > 0 || old.keys.size != secs.size then
+    PairCache.write (req.dir / "pairs") (names.zip keys) hits
   let mut cases : Array String := #[]
   for phase in [0, 1] do
     for ht : ti in [0:secs.size] do
       let n := secs[ti].2.length
       for i in [phase * n:phase * n + n] do
-        let hit := (pairs[ti]!.toList.findSome? (·.get? i))
-        cases := cases.push (hit.getD frags[ti]!.cases[i]!)
-  let allRules := (sections.map fun s => sectionRules s.2).flatten
+        cases := cases.push ((matched[ti]!.get? i).getD frags[ti]!.cases[i]!)
+  let allRules := (secs.toList.map fun s => sectionRules s.2).flatten
   for h : j in [0:intExtraSeeds.length] do
     let (name, t) := intExtraSeeds[j]
     let trail := if j + 1 == intExtraSeeds.length then Trail.closeEnd else .comma
@@ -1672,27 +1745,28 @@ unsafe def exportIntegrationIncremental (outDir : String) (build : BuildInfo) (r
   return all.length
 
 /-- `exportFractional`, section by section with the cache. -/
-unsafe def exportFractionalIncremental (outDir : String) (build : BuildInfo) (req : CacheRequest)
-    (imports : Std.HashMap Name (Array Name)) : MetaM Nat := do
+unsafe def exportFractionalIncremental (outDir : String) (build : BuildInfo) (req : CacheRequest) :
+    MetaM Nat := do
   let env ← getEnv
-  let sections := Catalogue.fractionalSections
-  let all := (sections.map (·.2)).flatten
+  let secs ← evalSections (List FractionalPower.Entry) ``Catalogue.fractional
+  let all := (secs.toList.map (·.2)).flatten
   unless all.map (·.rule.id) == Catalogue.fractional.map (·.rule.id) do
     throwError "incremental export: the sections are not the fractional-power records"
   let ids := all.map (·.rule.id)
   unless (ids.foldl (fun (s : Std.HashSet String) i => s.insert i) {}).size == ids.length do
     throwError "duplicate rule identifiers in the fractional-power records"
-  let v1 := v1Index ((Catalogue.integrationSections.map (·.2)).flatten)
+  let v1 := v1Index Catalogue.integration
   for e in all do
     checkFractionalV1 v1 e
   let pbuild := { build with sourceDigest := digestPlaceholder build.sourceDigest }
   let mut stats : CacheStats := {}
   let mut frags : Array FracFrag := #[]
-  for (c, entries) in sections do
-    let key ← sectionKey env req imports c (entries.flatMap FEntryNames)
-    let (f, s) ← cached req "frac" key stats FracFrag.ofFields FracFrag.toFields
+  for (c, entries) in secs do
+    let key ← sectionKey env req c (entries.flatMap FEntryNames)
+    let (f, s) ← cached req "frac" c key stats FracFrag.ofFields FracFrag.toFields
       (computeFracFrag pbuild entries)
     frags := frags.push f; stats := s
+  pruneCache req "frac" (secs.map (·.1))
   let lastIdx := frags.toList.zipIdx.reverse.find? (fun (f, _) => !f.records.isEmpty) |>.map (·.2)
   let mut texts : Array String := #[]
   for h : k in [0:frags.size] do
@@ -1742,10 +1816,9 @@ unsafe def runExport : MetaM Unit := do
     let outside := (codeModules env cachedCode).toList.filter (!req.engine.contains ·)
     unless outside.isEmpty do
       throwError "incremental export: the cached code uses {outside}, outside the engine modules of scripts/export.py (ENGINE)"
-    let imports := osrImports env
-    let n ← exportIntegrationIncremental outDir build req imports
+    let n ← exportIntegrationIncremental outDir build req
     logInfo m!"exported {n} integration rules to {outDir}"
-    let n ← exportFractionalIncremental outDir build req imports
+    let n ← exportFractionalIncremental outDir build req
     logInfo m!"exported {n} fractional-power records to {outDir}"
 
 #eval runExport

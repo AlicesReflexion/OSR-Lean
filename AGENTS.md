@@ -176,9 +176,9 @@ fork's `main`: it builds (Lake rebuilds only what your change touches, plus the
 small generated catalogue and your records module's generated test), scans
 the added lines for `sorry`, `admit`, `axiom`, `native_decide`,
 `implemented_by`, `extern` and `unsafe`, exports with the type and axiom
-audit of every record (records sections unchanged since the last export come
-from the export cache, `.lake/export-cache`; `--full-export` audits them all
-again), and validates the export. With `--replay` it also
+audit of every record (catalogue sections unchanged since the last export,
+such as every stated or records module you did not touch, come from the export
+cache, `.lake/export-cache`; `--full-export` audits them all again), and validates the export. With `--replay` it also
 replays your changed modules with `leanchecker` (`OSR_CHECK_JOBS=N` runs N at
 once, about 3 GB each). It stops at the first failure. Reuse a prebuilt `.lake/build` where
 you have one; from a cold start the build compiles the whole library.

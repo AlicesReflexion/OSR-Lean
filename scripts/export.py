@@ -5,18 +5,19 @@
 
 OUT defaults to `generated`.  `--full` exports everything from scratch (the nightly status
 refresh does).  Without it the Integration set and the fractional-power records are exported
-section by section (the core lists, then each module of `OSR/Records/`), and a section whose
-inputs did not change since an earlier export is taken from the cache in `.lake/export-cache/`
-instead of being audited again; the output is byte-identical to `--full` (`just determinism`
-compares the two).
+section by section (the lists their catalogues are appended from: the core lists, each stated
+module, each records module, ...), and a section whose inputs did not change since an earlier
+export is taken from the cache in `.lake/export-cache/` instead of being audited again; the
+output is byte-identical to `--full` (`just determinism` compares the two).
 
-A section's cache key is a SHA-256 over `scripts/Export.lean`, this script, the toolchain, the
-Lake manifest and configuration, the digest's length, and the compiled files (`.olean`,
-`.olean.private`, `.olean.server`, `.ir`) of every OSR module that the section's module imports,
-directly or not, or that the exporter's cached code uses (`ENGINE` and what it imports).  The
-exporter checks these module sets against the Lean environment before it uses the cache (see
-the section "Incremental export" of `scripts/Export.lean`).  File hashes are remembered by
-path, size, modification and change time, and inode, so an unchanged file is not read again.
+This script hands the exporter the parts of the cache keys that need no Lean: a SHA-256 over
+`scripts/Export.lean`, this script, the toolchain, the Lake manifest and configuration, the
+digest's length, and the modules of the exporter's cached code (`ENGINE` and what they import);
+and for every OSR module, the SHA-256 of its compiled files (`.olean`, `.olean.private`,
+`.olean.server`, `.ir`) and a key over its name, that hash and the keys of its imports.  The
+exporter finds the modules each section depends on and builds its key from these (see the
+section "Incremental export" of `scripts/Export.lean`).  File hashes are remembered by path,
+size, modification and change time, and inode, so an unchanged file is not read again.
 `OSR_SOURCE_DIGEST`, if set, replaces the digest of `scripts/source-digest.sh`.
 
 While Lean starts, a few threads read the compiled files of every package into the file cache:
@@ -42,7 +43,8 @@ import aggregate  # noqa: E402
 BUILD = ROOT / ".lake" / "build" / "lib" / "lean"
 CACHE = ROOT / ".lake" / "export-cache"
 ARTIFACTS = (".olean", ".olean.private", ".olean.server", ".ir")
-FORMAT = "osr-export-cache 1"
+FORMAT = "osr-export-cache 2"
+KEEP = ("hashes.json", "request.json", "pairs")
 
 # The modules whose code the cached part of the exporter runs (with everything they import).
 # The exporter fails, naming the module, if its cached code uses an OSR module outside them.
@@ -119,12 +121,13 @@ class Hasher:
         self.used[str(p)] = stamp + [digest]
         return digest
 
-    def module(self, m: str) -> str:
+    def module(self, m: str) -> str | None:
+        """The hash of a module's compiled files, or None if it is not built."""
         base = BUILD / Path(*m.split("."))
         files = [base.with_name(base.name + ext) for ext in ARTIFACTS]
         found = [f for f in files if f.exists()]
         if not found:
-            raise SystemExit(f"export: {m} is not built (no {base}.olean); run just build")
+            return None
         return hashlib.sha256("".join(f"{f.name} {self.file(f)}\n" for f in found).encode()).hexdigest()
 
     def save(self) -> None:
@@ -168,33 +171,46 @@ def lean_path() -> str | None:
     return os.pathsep.join(map(str, dirs)) if all(d.is_dir() for d in dirs) else None
 
 
-def request(digest: str) -> tuple[dict, set[str]]:
-    """The cache request for the exporter, and the cache files it may use."""
+def request(digest: str) -> dict:
+    """The cache request for the exporter: the common part of every key, and the hashes and
+    import-closure keys of every OSR module (the exporter picks the modules of each section)."""
     sources = source_modules()
     graph = {m: sorted({i for i in imports_of(p) if is_osr(i)}) for m, p in sources.items()}
     hasher = Hasher(CACHE / "hashes.json")
+    own = {m: hasher.module(m) for m in sources}
+    keys: dict[str, str] = {}
+
+    def key(m: str) -> str:
+        # Iteratively, imports first: the graph is deep.
+        stack = [m]
+        while stack:
+            x = stack[-1]
+            if x in keys:
+                stack.pop()
+                continue
+            todo = [i for i in graph.get(x, []) if i not in keys]
+            if todo:
+                stack += todo
+                continue
+            h = hashlib.sha256(f"{x} {own.get(x) or ''}\n".encode())
+            for i in graph.get(x, []):
+                h.update(f"{i} {keys[i]}\n".encode())
+            keys[x] = h.hexdigest()
+            stack.pop()
+        return keys[m]
+
     common = hashlib.sha256()
     common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
     for f in ("scripts/Export.lean", "scripts/export.py", "lean-toolchain", "lake-manifest.json",
               "lakefile.toml"):
         common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
-    engine = closure(graph, ENGINE)
-    integration, fractional = aggregate.sections()
-    sections, keys = [], {}
-    for const, module in integration + fractional:
-        mods = sorted(closure(graph, [module]) | engine)
-        h = common.copy()
-        for m in mods:
-            h.update(f"{m} {hasher.module(m)}\n".encode())
-        keys[const] = h.hexdigest()
-        sections.append({"const": const, "module": module, "key": keys[const]})
+    for m in ENGINE:
+        common.update(f"engine {m} {key(m)}\n".encode())
     hasher.save()
-    ints = [keys[c] for c, _ in integration]
-    files = ({f"int-{k}" for k in ints} | {f"frac-{keys[c]}" for c, _ in fractional}
-             | {f"pair-{a}-{b}" for a in ints for b in ints})
-    req = {"dir": str(CACHE), "sections": sections, "engine": sorted(engine),
-           "graph": [{"module": m, "imports": g} for m, g in sorted(graph.items())]}
-    return req, files
+    return {"dir": str(CACHE), "common": common.hexdigest(),
+            "engine": sorted(closure(graph, ENGINE)),
+            "modules": [{"module": m, "own": own[m] or "", "key": key(m), "imports": graph[m]}
+                        for m in sorted(sources)]}
 
 
 def main(argv: list[str]) -> int:
@@ -213,11 +229,10 @@ def main(argv: list[str]) -> int:
     env = {**os.environ, "OSR_OUT_DIR": out, "OSR_SOURCE_DIGEST": digest}
     env.pop("OSR_EXPORT_CACHE", None)
     command = ["lake", "env", "lean", "scripts/Export.lean"]
-    files: set[str] = set()
     if not full:
         start = time.monotonic()
         CACHE.mkdir(parents=True, exist_ok=True)
-        req, files = request(digest)
+        req = request(digest)
         (CACHE / "request.json").write_text(json.dumps(req))
         env["OSR_EXPORT_CACHE"] = str(CACHE / "request.json")
         print(f"export: cache keys in {time.monotonic() - start:.1f} s", flush=True)
@@ -228,9 +243,9 @@ def main(argv: list[str]) -> int:
                      daemon=True).start()
     rc = subprocess.run(command, cwd=ROOT, env=env).returncode
     if rc == 0 and not full:
-        # Keep only what this export used, so the cache holds one state.
+        # The exporter removes the section files it did not use; remove anything else.
         for p in CACHE.iterdir():
-            if p.name not in files and p.name not in ("hashes.json", "request.json"):
+            if not (p.name in KEEP or p.name.startswith(("int-", "frac-"))):
                 p.unlink()
     return rc
 

@@ -53,9 +53,10 @@ catalogue and the theorems that prove it under the extension.  `just export` aud
 (the rule equals the v1 catalogue entry; each theorem has type exactly
 `OSR.Calculus.CRule.HoldsF <rule> <domain>` and uses only the standard axioms)
 and writes `integration.fractional_powers.json` and its report beside the v1
-files.  `just export` audits only the sections (the core list, each records
-module) whose inputs changed since the last export and takes the others from
-a cache keyed on the compiled modules each section depends on; `just export
+files.  `just export` audits only the sections (the core lists, each stated
+module, each records module) whose inputs changed since the last export and
+takes the others from a cache keyed on the compiled modules each section
+depends on; `just export
 --full` audits everything, and `just determinism` requires both to write the
 same bytes (see the section "Incremental export" of `scripts/Export.lean`).
 Each verification carries `"extension": "fractional_powers/1"`, and the file's
