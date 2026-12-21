@@ -18,6 +18,9 @@ def fractionalRecords : List Entry := [
       (.complex, ``Rubi.Section2_1.rubi21r9Nondeg_holdsF_complex)] },
   { rule := IntegrationNum1.rubi21r10Nondeg, ruleDecl := ``IntegrationNum1.rubi21r10Nondeg,
     proofs := [(.real, ``Rubi.Section2_1.rubi21r10Nondeg_holdsF_real),
-      (.complex, ``Rubi.Section2_1.rubi21r10Nondeg_holdsF_complex)] }]
+      (.complex, ``Rubi.Section2_1.rubi21r10Nondeg_holdsF_complex)] },
+  { rule := Rubi.Section2_1.r21c14, ruleDecl := ``Rubi.Section2_1.r21c14,
+    proofs := [(.real, ``Rubi.Section2_1.r21c14_holdsF_real),
+      (.complex, ``Rubi.Section2_1.r21c14_holdsF_complex)] }]
 
 end OSR.Records.Section2_1
