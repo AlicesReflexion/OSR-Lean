@@ -1,6 +1,8 @@
 module
 
 public import OSR.Catalog
+public import Mathlib.LinearAlgebra.Complex.Orientation
+public import Lean.Data.Json.FromToJson.Basic
 
 @[expose] public section
 
@@ -91,6 +93,9 @@ def condJson : Cond → Json
   | .or c d => Expr.omaJson ⟨"logic1", "or"⟩ [condJson c, condJson d]
   | .nint a => Expr.omaJson ⟨"set1", "notin"⟩ [a.toOMJson, Expr.omsJson ⟨"setname1", "Z"⟩]
   | .rat a => Expr.omaJson ⟨"set1", "in"⟩ [a.toOMJson, Expr.omsJson ⟨"setname1", "Q"⟩]
+  | .nrat a => Expr.omaJson ⟨"set1", "notin"⟩ [a.toOMJson, Expr.omsJson ⟨"setname1", "Q"⟩]
+  -- a predicate head is encoded like a binder head (`Expr.bind`)
+  | .pred s x bs as => (Expr.bind s x bs as).toOMJson
 
 /-- Provenance as JSON. -/
 def provenanceJson (p : Provenance) : Json :=

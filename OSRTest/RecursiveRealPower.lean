@@ -28,6 +28,7 @@ noncomputable def evalCandidate (env : String → ℝ) : Expr → ℝ
   | .app2 .div a b => evalCandidate env a / evalCandidate env b
   | .app2 .root a b => Interp.real.root (evalCandidate env a) (evalCandidate env b)
   | .pow a e => Real.rpow (evalCandidate env a) (evalCandidate env e)
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => 0
 
 noncomputable def definedCandidate (env : String → ℝ) : Expr → Prop
   | .var _ => True
@@ -49,6 +50,7 @@ noncomputable def definedCandidate (env : String → ℝ) : Expr → Prop
   | .app2 .mul a b => definedCandidate env a ∧ definedCandidate env b
   | .pow a e => definedCandidate env a ∧ definedCandidate env e ∧
       candidatePowerDefined (evalCandidate env a) (evalCandidate env e)
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => False
 
 /-- Existing defined expressions keep their definedness and value. -/
 theorem old_recursive_compatibility (env : String → ℝ) (e : Expr) :
@@ -62,6 +64,9 @@ theorem old_recursive_compatibility (env : String → ℝ) (e : Expr) :
       cases op <;> simp only [Defined, definedCandidate, evalCandidate, eval] at * <;> aesop
   | app2 op a b iha ihb =>
       cases op <;> simp only [Defined, definedCandidate, evalCandidate, eval] at * <;> aesop
+  -- `Interp.real` interprets none of the open constructs
+  | nil | cons _ _ | head _ _ | fn _ _ | bind _ _ _ _ =>
+      intro h; simp [Defined, Interp.real, Ext.none] at h
   | pow a e iha ihe =>
       intro h
       obtain ⟨ha, he, n, hn, hne⟩ := h

@@ -1,4 +1,5 @@
 import OSR.Generated.All
+import OSRExport.Discovery
 
 /-!
 # Export and audit
@@ -33,9 +34,7 @@ modules with `leanchecker`.
 -/
 
 open Lean Meta OSR OSR.Export
-
-/-- Axioms accepted in certified proofs (the standard Mathlib foundations). -/
-def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+open OSRExport.Discovery (standardAxioms)
 
 /-- Read the pinned Mathlib revision from `lake-manifest.json`. -/
 def mathlibRevision : IO String := do
@@ -664,7 +663,8 @@ unsafe def auditCalcEntry (e : Calculus.CEntry) : MetaM (List Verification) := d
   let r ← evalCRule e.ruleDecl
   unless r == e.rule do
     throwError "{e.rule.id}: catalogue rule differs from declaration {e.ruleDecl}"
-  unless e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst || e.rule.wellFormed do
+  unless e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst ||
+      e.rule.shape == .antiderivShared || e.rule.wellFormed do
     throwError "{e.rule.id}: ill-formed calculus rule"
   unless e.rule.recOk do
     throwError "{e.rule.id}: ill-formed residual integrals"
@@ -738,14 +738,16 @@ def calcSeeds : List (String × Calculus.CTerm) :=
     (s!"pattern.{r.id}", match r.shape with
       | .deriv => Calculus.CTerm.diff r.x r.body
       | .limit => Calculus.CTerm.limit r.point r.x r.body
-      | .antideriv | .antiderivRec | .antiderivSubst => Calculus.CTerm.integral r.x r.body)) ++
+      | .antideriv | .antiderivRec | .antiderivSubst | .antiderivShared =>
+        Calculus.CTerm.integral r.x r.body)) ++
   (Calculus.catalog.map fun e =>
     let r := e.rule
     let σ : Subst := [(r.x, .var "t")]
     (s!"renamed.{r.id}", match r.shape with
       | .deriv => Calculus.CTerm.diff "t" (r.body.subst σ)
       | .limit => Calculus.CTerm.limit r.point "t" (r.body.subst σ)
-      | .antideriv | .antiderivRec | .antiderivSubst => Calculus.CTerm.integral "t" (r.body.subst σ))) ++
+      | .antideriv | .antiderivRec | .antiderivSubst | .antiderivShared =>
+        Calculus.CTerm.integral "t" (r.body.subst σ))) ++
   [("independent.constant_body", .diff "t" (.app1 .sin (.var "u"))),
    ("independent.limit_of_constant", .limit (.int 1) "t" (.app1 .sin (.var "u"))),
    ("independent.body_mentions_bound", .diff "t" (.app2 .mul tvar (.var "u"))),
@@ -775,11 +777,6 @@ def intExtraSeeds : List (String × Calculus.CTerm) :=
      (.app2 .add (.int 0) (.app2 .mul (.int 1) (.app1 .ln (.app2 .mul (.int 1)
        (.pow tvar (.int 1))))))))),
    ("undecided.power_symbolic", .integral "t" (.pow tvar (.var "m")))]
-
-/-- Inputs of the Integration set: every rule pattern, the patterns with
-another bound variable, and inputs no rule matches. -/
-def intSeeds : List (String × Calculus.CTerm) :=
-  Catalogue.integration.map patternSeed ++ Catalogue.integration.map renamedSeed ++ intExtraSeeds
 
 /-- A rule set of calculus rules (`OSR.Calculus.CRule`). -/
 structure CalcSet where
@@ -816,9 +813,11 @@ lambda or a value, so normalization takes at most one step
 def integrationSet : CalcSet where
   name := "integration"
   title := "Integration"
-  catalog := Catalogue.integration
-  notMigrated := Integration.notMigrated ++ IntegrationRelease4173.notMigrated
-  seeds := intSeeds
+  -- discovered from `data/layout-v2.tsv` by `exportIntegration`
+  catalog := []
+  -- read from `data/not-migrated.tsv` by `exportIntegration`
+  notMigrated := []
+  seeds := []
   statement := "An antiderivative rule `int(λx. F) ⟶ λx. G` (`calculus1#int`) states that
 wherever `F` is defined near `t`, `G` is defined near `t` and `v ↦ G[x := v]`
 has derivative `F[x := t]` at `t` (`HasDerivAt`), for every assignment of the
@@ -836,7 +835,8 @@ recursive rules."
 to which no calculus rule applies); the result of a rule is a lambda, so
 normalization takes at most one step (`OSR.Calculus.rewrite_result`)."
 
-def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification) : Json :=
+def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
+    (vjson : Verification → Json := verificationJson b "OSR.Calculus") : Json :=
   let r := e.rule
   Json.mkObj ([
     ("id", jstr r.id),
@@ -854,7 +854,7 @@ def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification) 
     ("priority", toJson r.priority),
     ("symbols", jstrs (r.symbols.map OMSymbol.uri)),
     ("provenance", provenanceJson r.provenance),
-    ("verification", Json.arr (vs.map (verificationJson b "OSR.Calculus")).toArray),
+    ("verification", Json.arr (vs.map vjson).toArray),
     ("findings", jstrs e.findings)] ++
     (match r.legacyId with | some l => [("legacy_id", jstr l)] | none => []) ++
     (if r.independent.isEmpty then [] else
@@ -1048,104 +1048,106 @@ unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : 
 
 /-! ## Fractional powers (extension `fractional_powers/1`) -/
 
-/-- The v1 entries by identifier (the first of each identifier). -/
-def v1Index (entries : List Calculus.CEntry) : Std.HashMap String Calculus.CEntry :=
-  entries.foldl (fun m e => if m.contains e.rule.id then m else m.insert e.rule.id e) {}
+/-! ### From discovered proofs to entries and verification records
 
-/-- A record's rule is its declaration's value. -/
-unsafe def checkFractionalDecl (e : FractionalPower.Entry) : MetaM Unit := do
-  let r ← evalCRule e.ruleDecl
-  unless r == e.rule do
-    throwError "{e.rule.id}: extension record differs from declaration {e.ruleDecl}"
+The Integration rules and their `fractional_powers/1` records come from `data/layout-v2.tsv`
+and the theorems found by name (`OSRExport.Discovery`). -/
 
-/-- A record's rule is the v1 catalogue's rule of the same identifier. -/
-def checkFractionalV1 (v1 : Std.HashMap String Calculus.CEntry) (e : FractionalPower.Entry) :
-    MetaM Unit := do
-  let some v1e := v1.get? e.rule.id
-    | throwError "{e.rule.id}: not in the v1 Integration catalogue"
-  unless v1e.rule == e.rule && v1e.ruleDecl == e.ruleDecl do
-    throwError "{e.rule.id}: extension record differs from the v1 catalogue entry"
+open OSRExport in
+/-- The tag of a counterexample's finding: none for the v1 statement. -/
+def findingTag : Discovery.Kind → String
+  | .holds => ""
+  | .holdsF => "fractional_powers/1: "
+  | .holdsX => "core v2: "
+  | .holdsFX => "core v2, fractional_powers/1: "
 
-/-- The proofs and counterexamples of a record (see `auditFractionalEntry`). -/
-unsafe def auditFractionalProofs (e : FractionalPower.Entry) : MetaM (List Verification) := do
-  let mut out := []
-  for (d, thm) in e.proofs do
-    let some info := (← getEnv).find? thm
-      | throwError "{e.rule.id}: proof {thm} does not exist"
-    unless info matches .thmInfo _ do
-      throwError "{e.rule.id}: {thm} is not a theorem"
-    let domainConst := match d with
-      | .real => ``OSR.Domain.real
-      | .complex => ``OSR.Domain.complex
-      | .boolean => ``OSR.Domain.boolean
-    let expected := mkApp2 (mkConst ``OSR.Calculus.CRule.HoldsF) (mkConst e.ruleDecl)
-      (mkConst domainConst)
-    unless info.type == expected do
-      throwError "{e.rule.id}: {thm} has type{indentExpr info.type}\nexpected{indentExpr expected}"
-    let axioms := (← collectAxioms thm).toList.mergeSort (·.toString ≤ ·.toString)
-    let forbidden := axioms.filter (· ∉ standardAxioms)
-    unless forbidden.isEmpty do
-      throwError "{e.rule.id}: {thm} depends on forbidden axioms {forbidden}"
-    let assurance := Registry.mappingAssurance (e.rule.symbols.filter (· != powerSymbol)) d
-    let stmt := s!"OSR.Calculus.CRule.HoldsF {e.ruleDecl} {domainConst}"
-    let v : Verification := {
-      domain := d
-      status := .proved
-      theoremName := some thm
-      statement := some stmt
-      axioms := axioms
-      mappingAssurance := assurance
-      certified := assurance.certifiable }
-    out := out ++ [v]
-  unless e.domainsDistinct do
-    throwError "{e.rule.id}: a domain is listed twice (a proof and a counterexample, or two of either)"
-  for (d, thm) in e.counterexamples do
-    let some info := (← getEnv).find? thm
-      | throwError "{e.rule.id}: counterexample {thm} does not exist"
-    unless info matches .thmInfo _ do
-      throwError "{e.rule.id}: {thm} is not a theorem"
-    let domainConst := match d with
-      | .real => ``OSR.Domain.real
-      | .complex => ``OSR.Domain.complex
-      | .boolean => ``OSR.Domain.boolean
-    let expected := mkApp (mkConst ``Not) (mkApp2 (mkConst ``OSR.Calculus.CRule.HoldsF)
-      (mkConst e.ruleDecl) (mkConst domainConst))
-    unless info.type == expected do
-      throwError "{e.rule.id}: {thm} has type{indentExpr info.type}\nexpected{indentExpr expected}"
-    let axioms := (← collectAxioms thm).toList.mergeSort (·.toString ≤ ·.toString)
-    let forbidden := axioms.filter (· ∉ standardAxioms)
-    unless forbidden.isEmpty do
-      throwError "{e.rule.id}: {thm} depends on forbidden axioms {forbidden}"
-    let v : Verification := {
-      domain := d
-      status := .counterexample
-      theoremName := some thm
-      statement := some s!"¬ OSR.Calculus.CRule.HoldsF {e.ruleDecl} {domainConst}"
-      axioms := axioms
-      mappingAssurance := Registry.mappingAssurance (e.rule.symbols.filter (· != powerSymbol)) d
-      certified := false }
-    out := out ++ [v]
-  return out
+open OSRExport in
+/-- The v1 entry of a discovered rule: its `Holds` proofs and counterexamples, and as findings
+its notes (`data/rule-notes.tsv`) and the docstrings of all its counterexamples (tagged with their statement when not v1). -/
+def entryOf (d : Discovery.Discovered) : Calculus.CEntry :=
+  let pick (refuted : Bool) := d.found.toList.filterMap fun f =>
+    if f.claim.kind == .holds && f.claim.refuted == refuted then some (f.claim.domain, f.thm)
+    else none
+  { rule := d.rule, ruleDecl := d.row.ruleDecl, proofs := pick false,
+    counterexamples := pick true,
+    findings := (d.row.notes ++ d.found.toList.filterMap fun f =>
+      f.finding.map (findingTag f.claim.kind ++ ·)).eraseDups }
 
-/-- The checks of `auditFractionalEntry` that depend only on the record's module. -/
-unsafe def auditFractionalOwn (e : FractionalPower.Entry) : MetaM (List Verification) := do
-  checkFractionalDecl e
-  auditFractionalProofs e
+/-- The symbols of a rule that must be in the registry: all but its head symbols (core v2 heads
+have their meaning in `OSR/Heads/`, not in the registry). -/
+def registrySymbols (r : Calculus.CRule) : List OMSymbol :=
+  let heads := r.headSymbols
+  r.symbols.filter (!heads.contains ·)
 
-/-- Audit one record of the extension: the rule is the v1 catalogue's rule,
-each proof is a theorem of type exactly
-`OSR.Calculus.CRule.HoldsF <decl> <domain>` and each counterexample one of type
-exactly `¬ OSR.Calculus.CRule.HoldsF <decl> <domain>`, with the standard axioms,
-and no domain is listed twice.  The mapping assurance is that of the rule's
-symbols other than `arith1#power`, whose extension reading is related to CMP 1
-by `real_pow_cmp1` and `complex_pow_cmp1`; a counterexample is never
-certified, as in v1.  The check against the v1 catalogue is `checkFractionalV1`; the other
-checks are `auditFractionalOwn`, which depends only on the record's module. -/
-unsafe def auditFractionalEntry (v1 : Std.HashMap String Calculus.CEntry)
-    (e : FractionalPower.Entry) : MetaM (List Verification) := do
-  checkFractionalDecl e
-  checkFractionalV1 v1 e
-  auditFractionalProofs e
+/-- The checks of a rule's value (as `auditCalcEntry` does for the calculus set). -/
+def checkIntRule (r : Calculus.CRule) : MetaM Unit := do
+  unless r.shape == .antiderivRec || r.shape == .antiderivSubst ||
+      r.shape == .antiderivShared || r.wellFormed do
+    throwError "{r.id}: ill-formed calculus rule"
+  unless r.recOk do
+    throwError "{r.id}: ill-formed residual integrals"
+  unless r.conditionsOk do
+    throwError "{r.id}: conditions mention the bound variable or a non-antiderivative rule has conditions"
+  for s in registrySymbols r do
+    if (Registry.lookup s).isNone then
+      throwError "{r.id}: OpenMath symbol {s.uri} is not in the registry"
+
+open OSRExport in
+/-- The record of one found theorem. -/
+def foundVerification (d : Discovery.Discovered) (f : Discovery.Found) (assurance : Assurance) :
+    Verification :=
+  { domain := f.claim.domain, status := if f.claim.refuted then .counterexample else .proved,
+    theoremName := some f.thm, statement := some (Discovery.statementText d.row.ruleDecl f.claim),
+    axioms := f.axioms, mappingAssurance := assurance,
+    certified := !f.claim.refuted && assurance.certifiable }
+
+open OSRExport in
+/-- The Integration records of a discovered rule, per domain: the `Holds` and `HoldsX` proofs,
+else their counterexamples, else an open status. -/
+def intVerifications (d : Discovery.Discovered) : List Verification :=
+  [Domain.real, .complex].flatMap fun dom =>
+    let assurance := Registry.mappingAssurance d.rule.symbols dom
+    let mine := d.found.toList.filter fun f =>
+      f.claim.domain == dom && (f.claim.kind == .holds || f.claim.kind == .holdsX)
+    let proofs := mine.filter (!·.claim.refuted)
+    let chosen := if proofs.isEmpty then mine else proofs
+    if chosen.isEmpty then
+      [{ domain := dom, status := openStatus false assurance, theoremName := none,
+         statement := none, axioms := [], mappingAssurance := assurance, certified := false }]
+    else chosen.map fun f => foundVerification d f assurance
+
+open OSRExport in
+/-- The `fractional_powers/1` record of a discovered rule (its `HoldsF` and `HoldsFX` proofs and
+counterexamples), if it has any.  The mapping assurance is that of the rule's symbols other than
+`arith1#power`, whose extension reading is related to CMP 1 by `real_pow_cmp1` and
+`complex_pow_cmp1`. -/
+def fracOf (d : Discovery.Discovered) : Option (FractionalPower.Entry × List Verification) :=
+  let mine := d.found.toList.filter (·.claim.kind.fractional)
+  if mine.isEmpty then none else
+  let pick (refuted : Bool) := mine.filterMap fun f =>
+    if f.claim.kind == .holdsF && f.claim.refuted == refuted then some (f.claim.domain, f.thm)
+    else none
+  let vs := [Domain.real, .complex].flatMap fun dom =>
+    (mine.filter (·.claim.domain == dom)).map fun f =>
+      foundVerification d f
+        (Registry.mappingAssurance (d.rule.symbols.filter (· != powerSymbol)) dom)
+  some ({ rule := d.rule, ruleDecl := d.row.ruleDecl, proofs := pick false,
+          counterexamples := pick true }, vs)
+
+/-- A verification of a core v2 statement (`HoldsX`, `HoldsFX`). -/
+def isCoreV2 (v : Verification) : Bool :=
+  match v.statement with
+  | some s => (s.splitOn "CRule.HoldsX ").length > 1 || (s.splitOn "CRule.HoldsFX ").length > 1
+  | none => false
+
+/-- A verification record of a discovered theorem: its module is the theorem's, and a core v2
+statement is marked `"semantics": "core_v2"`. -/
+def discoveredVerificationJson (build : BuildInfo) (env : Environment) (v : Verification) : Json :=
+  let module := match v.theoremName.bind (OSRExport.Discovery.moduleOf env) with
+    | some m => toString m
+    | none => "OSR.Calculus"
+  let j := verificationJson build module v
+  if isCoreV2 v then j.mergeObj (Json.mkObj [("semantics", jstr "core_v2")]) else j
 
 /-- The extension's semantics, as exported. -/
 def fractionalSemantics : Json := Json.mkObj [
@@ -1179,7 +1181,8 @@ def fractionalRecordJson (build : BuildInfo) (env : Environment) (e : Fractional
   Json.mkObj ([
     ("id", jstr e.rule.id),
     ("verification", Json.arr (vs.map fun v =>
-      (verificationJson build (moduleOf v) v).mergeObj
+      (let j := verificationJson build (moduleOf v) v
+       if isCoreV2 v then j.mergeObj (Json.mkObj [("semantics", jstr "core_v2")]) else j).mergeObj
         (Json.mkObj [("extension", jstr FractionalPower.extensionId)])).toArray)] ++
     (match e.rule.legacyId with | some l => [("legacy_id", jstr l)] | none => []))
 
@@ -1244,63 +1247,47 @@ records in `integration.osr.json` are unchanged.
 |---|---|---|
 " ++ String.intercalate "\n" rows ++ "\n"
 
-/-- Audit every record of the extension and write its file and report (all at once; the
-incremental export is `exportFractionalIncremental`). -/
-unsafe def exportFractional (outDir : String) (build : BuildInfo) : MetaM Nat := do
-  let ids := Catalogue.fractional.map (·.rule.id)
-  unless ids.eraseDups.length == ids.length do
-    throwError "duplicate rule identifiers in the fractional-power records"
-  let v1 := v1Index Catalogue.integration
-  let mut audited : Array (FractionalPower.Entry × List Verification) := #[]
-  for e in Catalogue.fractional do
-    audited := audited.push (e, ← withCurrHeartbeats (auditFractionalEntry v1 e))
-  let env ← getEnv
-  let c := fracCountsOf (audited.toList.map (·.2))
-  let doc := fractionalDocJson build audited.size c
-    (audited.map fun (e, vs) => fractionalRecordJson build env e vs)
-  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.json") (doc.pretty ++ "\n")
-  IO.FS.writeFile (outDir ++ "/integration.fractional_powers.report.md")
-    (fractionalMd build audited.size c (audited.toList.map fun (e, vs) => fractionalRow e vs))
-  return audited.size
+/-! ## Integration: discovery and the incremental export
 
-/-! ## Incremental export
+The Integration set and the `fractional_powers/1` records are read from `data/layout-v2.tsv`
+(`OSR_LAYOUT` overrides the path): one row per rule, with the module stating it
+(`OSR.Rubi.C<ch>.S<sec>.Stated`), the only module its proofs may live in
+(`OSR.Rubi.C<ch>.S<sec>.Proofs<k>`), and its declaration.  Proofs are found by name
+(`OSRExport/Discovery.lean`); nothing lists them.  Rules are exported in the file's order.
 
-`just export` (`scripts/export.py`) runs this script with `OSR_EXPORT_CACHE` naming a request
-file; `just export --full` runs it without, and then everything is exported as above.
-
-With a request, the Integration set and the fractional-power records are exported section by
-section, and each section's audit and rendered JSON is cached.  The sections are the leaves of
-the catalogue's definition: `OSR.Catalogue.integration` is an append (`++`) of list constants,
-some of which are appends of list constants in turn, and so on; a constant whose value is not
-such an append is a section (the core list of `OSR/Integration.lean`, each part of
-`OSR/IntegrationRelease4173.lean`, the list of each stated module and of each records module,
-...).  Likewise for `OSR.Catalogue.fractional`.
+A *section* is the set of rows with the same stated module.  `just export` (`scripts/export.py`)
+runs this script with `OSR_EXPORT_CACHE` naming a request file; each section's audit and
+rendered JSON is then cached.  `just export --full` runs it without, and every section is
+audited anew (same code, same output).
 
 A section's key is what its cached result depends on:
 
-* the common part from `scripts/export.py`: a SHA-256 over this script, `scripts/export.py`,
-  the toolchain, the dependency manifest, the digest's length, and the modules of the code
-  whose results are cached (its engine set, with everything they import);
-* for every OSR module whose definitions the section's list unfolds to (its constant, the
-  constants its value uses, and so on, through the values of definitions), the hash of that
-  module's compiled files: the list's value depends on nothing else;
-* for every OSR module holding a declaration the section's entries name (rule declarations,
-  proofs, counterexamples), the key of that module and everything it imports: the audit
-  evaluates these declarations and follows their proofs to the axioms.  A named declaration
-  need not be imported by the section's module (stated modules name their proofs with a
-  single backtick); its own module is what counts.
+* the common part from `scripts/export.py`: a SHA-256 over this script,
+  `OSRExport/Discovery.lean`, `scripts/export.py`, the toolchain, the dependency manifest, the
+  digest's length, and the modules of the code whose results are cached (its engine set, with
+  everything they import);
+* the section's rows and their notes, as text;
+* the key of its stated module and of each of its proofs modules (that module and everything it
+  imports): the audit evaluates the rule declarations and follows their proofs to the axioms.
+  A proofs module that does not exist yet is recorded as absent.
+
+The checks that a cached result would miss are cheap and run on every row every time
+(`OSRExport.Discovery.locateRow`): the rule's value and identifier, which candidate names exist,
+that each is a theorem in the row's proofs module (a correctly named theorem anywhere else is an
+error even if no key changed), the v1 restriction, and the counterexamples' docstrings.  They also
+give the seeds, the rules of the reference rewriter, and the findings.
 
 `scripts/export.py` computes the per-module hashes and keys from the compiled files and the
-import graph it reads from the sources; this script computes the module sets, which only the
-environment knows, and keeps the key's text in the cache file, which it compares exactly.
-Before using the cache it checks the import graph against the environment's, and that every
-OSR constant the cached code uses lies in a module of the request's engine set.
+import graph it reads from the sources; this script keeps the key's text in the cache file, which
+it compares exactly.  Before using the cache it checks the import graph against the
+environment's, and that every OSR constant the cached code uses lies in a module of the
+request's engine set.
 
 Conformance cases are cached per pair of sections (the rules of one, the seeds of another), in
 one file with the key of every section: `OSR.Calculus.rewrite` takes the first rule that
 applies, so a seed's result is that of the first section with a matching rule, and a pair's
 result is reused while both sections keep their keys.  Everything that spans sections
-(identifiers, the v1 check of the records, symbols, counts) is recomputed every time.
+(identifiers, symbols, counts) is recomputed every time.
 
 A cached text is the exact text `Json.pretty` writes for the element in the full file: an
 element of an array that is the value of a top-level key starts at the same column, and
@@ -1352,7 +1339,7 @@ def checkGraph (env : Environment) (req : CacheRequest) : IO Unit := do
       throw <| IO.userError s!"incremental export: the imports of {m} differ from those scripts/export.py read ({mine} ≠ {theirs.imports})"
 
 /-- The OSR modules of every constant that the constants `roots` use, through the values of
-definitions (not proofs), skipping into nothing outside OSR. -/
+definitions (not proofs), skipping into nothing outside OSR and `OSRExport`. -/
 partial def codeModules (env : Environment) (roots : List Name) : NameSet := Id.run do
   let mut seen : NameSet := {}
   let mut mods : NameSet := {}
@@ -1367,8 +1354,9 @@ partial def codeModules (env : Environment) (roots : List Name) : NameSet := Id.
       let some info := env.find? c | continue
       if let some i := env.getModuleIdxFor? c then
         let m := env.header.moduleNames[i.toNat]!
-        unless isOSRModule m do continue
-        mods := mods.insert m
+        -- the exporter's own library is followed (its source is in the common key), not recorded
+        unless isOSRModule m || (`OSRExport).isPrefixOf m do continue
+        if isOSRModule m then mods := mods.insert m
       let vals := match info with
         | .defnInfo d => [d.value]
         | .opaqueInfo o => [o.value]
@@ -1377,56 +1365,22 @@ partial def codeModules (env : Environment) (roots : List Name) : NameSet := Id.
         stack := e.getUsedConstants.toList ++ stack
   return mods
 
-/-- The sections of the list constant `c`: `c` itself, or, if its value is an append of list
-constants, their sections in order. -/
-partial def listSections (env : Environment) (c : Name) : Array Name :=
-  let rec parts (e : Lean.Expr) : Option (Array Name) :=
-    let e := e.consumeMData
-    if e.isAppOfArity ``HAppend.hAppend 6 then
-      return (← parts (e.getArg! 4)) ++ (← parts (e.getArg! 5))
-    else if e.isAppOfArity ``List.append 3 then
-      return (← parts (e.getArg! 1)) ++ (← parts (e.getArg! 2))
-    else match e with
-      | .const n _ => some #[n]
-      | _ => none
-  match env.find? c with
-  | some (.defnInfo d) =>
-    match parts d.value with
-    | some ps => if ps == #[c] then #[c] else ps.flatMap (listSections env)
-    | none => #[c]
-  | _ => #[c]
-
-/-- The cache key of the section `c` whose entries name the declarations `names` (see above). -/
-def sectionKey (env : Environment) (req : CacheRequest) (c : Name) (names : List Name) :
+/-- The cache key of a section (see above). -/
+def sectionKey (req : CacheRequest) (stated : Name) (rows : Array OSRExport.Discovery.Row) :
     MetaM String := do
-  let hashes (m : Name) : MetaM ModuleHashes := do
-    let some h := req.modules.get? m | throwError "incremental export: {m} is not in the request"
-    if h.own.isEmpty then throwError "incremental export: {m} is not built"
-    return h
-  let mut lines := #[req.common, s!"section {c}"]
-  let value := (codeModules env [c]).toList.map toString |>.toArray.qsort (· < ·)
-  for m in value do
-    lines := lines.push s!"value {m} {(← hashes m.toName).own}"
-  let mut named : NameSet := {}
-  let mut missing : Array String := #[]
-  for n in names do
-    match env.getModuleIdxFor? n with
-    | some i =>
-      let m := env.header.moduleNames[i.toNat]!
-      if isOSRModule m then named := named.insert m
-    | none => missing := missing.push n.toString
-  for m in named.toList.map toString |>.toArray.qsort (· < ·) do
-    lines := lines.push s!"named {m} {(← hashes m.toName).key}"
-  for n in missing.qsort (· < ·) do
-    lines := lines.push s!"missing {n}"
+  let mut lines := #[req.common, s!"section {stated}"]
+  for r in rows do
+    lines := lines.push s!"row {r.id} {r.sec} {r.statedModule} {r.proofsModule} {r.ruleDecl} {r.theorems}"
+    lines := lines ++ (r.notes.map ("note " ++ ·)).toArray
+  let mods := ((rows.toList.map (·.proofsModule)).eraseDups.toArray.qsort
+    (·.toString < ·.toString))
+  for m in #[stated] ++ mods do
+    match req.modules.get? m with
+    | some h =>
+      if h.own.isEmpty then throwError "incremental export: {m} is not built"
+      lines := lines.push s!"module {m} {h.key}"
+    | none => lines := lines.push s!"absent {m}"
   return "\n".intercalate lines.toList
-
-/-- The names a v1 entry or a record refers to. -/
-def CEntryNames (e : Calculus.CEntry) : List Name :=
-  e.ruleDecl :: (e.proofs.map (·.2) ++ e.counterexamples.map (·.2))
-
-def FEntryNames (e : FractionalPower.Entry) : List Name :=
-  e.ruleDecl :: (e.proofs.map (·.2) ++ e.counterexamples.map (·.2))
 
 /-! ### Rendering one element exactly as `Json.pretty` does in the full file -/
 
@@ -1528,16 +1482,14 @@ def sectionRules (entries : List Calculus.CEntry) : List Calculus.CRule :=
   (entries.filter fun e => (e.proofs.lookup .real).isSome).map (·.rule)
 
 /-- Audit and render one section of the Integration set. -/
-unsafe def computeIntFrag (build : BuildInfo) (entries : List Calculus.CEntry) : MetaM IntFrag := do
-  let mut audited : Array (Calculus.CEntry × List Verification) := #[]
-  for e in entries do
-    audited := audited.push (e, ← withCurrHeartbeats (auditCalcEntry e))
-  let js := audited.map fun (e, vs) => calcRuleJson build e vs
+unsafe def computeIntFrag (build : BuildInfo) (env : Environment)
+    (audited : Array (Calculus.CEntry × List Verification)) : MetaM IntFrag := do
+  let js := audited.map fun (e, vs) => calcRuleJson build e vs (discoveredVerificationJson build env)
   let rules ← js.mapM fun j => liftRender (renderElement j .comma)
   let lastRule ← match js.back? with
     | some j => liftRender (renderElement j .closeComma)
     | none => pure ""
-  let cases ← (sectionSeeds entries).mapM fun (name, t) =>
+  let cases ← (sectionSeeds (audited.toList.map (·.1))).mapM fun (name, t) =>
     liftRender (renderElement (calcCaseJson name t none) .comma)
   return { counts := calcCountsOf (audited.toList.map (·.2)),
            symbols := (audited.toList.map (·.1.rule.symbols)).flatten.eraseDups,
@@ -1573,12 +1525,8 @@ def FracFrag.ofFields (fs : Array String) : Option FracFrag := do
   return { counts, records := fs.extract 1 (1 + n), lastRecord := fs[1 + n]!,
            rows := fs.extract (2 + n) (2 + 2 * n) }
 
-unsafe def computeFracFrag (build : BuildInfo) (entries : List FractionalPower.Entry) :
-    MetaM FracFrag := do
-  let mut audited : Array (FractionalPower.Entry × List Verification) := #[]
-  for e in entries do
-    audited := audited.push (e, ← withCurrHeartbeats (auditFractionalOwn e))
-  let env ← getEnv
+unsafe def computeFracFrag (build : BuildInfo) (env : Environment)
+    (audited : Array (FractionalPower.Entry × List Verification)) : MetaM FracFrag := do
   let js := audited.map fun (e, vs) => fractionalRecordJson build env e vs
   let records ← js.mapM fun j => liftRender (renderElement j .comma)
   let lastRecord ← match js.back? with
@@ -1587,10 +1535,39 @@ unsafe def computeFracFrag (build : BuildInfo) (entries : List FractionalPower.E
   return { counts := fracCountsOf (audited.toList.map (·.2)), records, lastRecord,
            rows := audited.map fun (e, vs) => fractionalRow e vs }
 
+/-- A section, audited and rendered: its Integration rules and its fractional-power records. -/
+structure SecFrag where
+  int : IntFrag
+  frac : FracFrag
+  deriving Inhabited
+
+def SecFrag.toFields (f : SecFrag) : Array String :=
+  let i := f.int.toFields
+  #[toString i.size] ++ i ++ f.frac.toFields
+
+def SecFrag.ofFields (fs : Array String) : Option SecFrag := do
+  let n ← fs[0]!.toNat?
+  guard (fs.size ≥ n + 2)
+  return { int := ← IntFrag.ofFields (fs.extract 1 (1 + n)),
+           frac := ← FracFrag.ofFields (fs.extract (1 + n) fs.size) }
+
+/-- Discover, audit and render one section. -/
+unsafe def computeSection (build : BuildInfo) (rows : Array OSRExport.Discovery.Row) :
+    MetaM SecFrag := do
+  let mut ints := #[]
+  let mut fracs := #[]
+  for row in rows do
+    let d ← withCurrHeartbeats (OSRExport.Discovery.discoverRow row)
+    checkIntRule d.rule
+    ints := ints.push (entryOf d, intVerifications d)
+    if let some f := fracOf d then fracs := fracs.push f
+  let env ← getEnv
+  return { int := ← computeIntFrag build env ints, frac := ← computeFracFrag build env fracs }
+
 /-- The functions whose results are cached: every OSR module they use must be in the engine set. -/
 def cachedCode : List Name :=
-  [``computeIntFrag, ``computePairCases, ``computeFracFrag, ``renderElement, ``IntFrag.toFields,
-   ``IntFrag.ofFields, ``FracFrag.toFields, ``FracFrag.ofFields, ``sectionSeeds, ``sectionRules]
+  [``computeSection, ``computePairCases, ``renderElement, ``SecFrag.toFields,
+   ``SecFrag.ofFields, ``sectionSeeds, ``sectionRules]
 
 /-- Counts of cache use, for the log. -/
 structure CacheStats where
@@ -1654,47 +1631,74 @@ def PairCache.write (path : System.FilePath) (secs : Array (String × String))
     ("hits", toJson (hits.map fun (r, s, i, _) => #[r, s, i]))]
   writeFields path (#[hdr.compress] ++ hits.map (·.2.2.2))
 
-/-- The sections of the list constant `c` with their lists. -/
-unsafe def evalSections (α) (c : Name) : MetaM (Array (Name × α)) := do
-  (listSections (← getEnv) c).mapM fun s => return (s, ← evalConst α s)
+/-- The rows of the layout grouped by stated module, in the order of first appearance. -/
+def layoutSections (rows : Array OSRExport.Discovery.Row) :
+    Array (Name × Array OSRExport.Discovery.Row) := Id.run do
+  let mut order : Array Name := #[]
+  let mut groups : Std.HashMap Name (Array OSRExport.Discovery.Row) := {}
+  for r in rows do
+    unless groups.contains r.statedModule do order := order.push r.statedModule
+    groups := groups.insert r.statedModule ((groups.getD r.statedModule #[]).push r)
+  return order.map fun m => (m, groups.getD m #[])
 
-/-- `exportCalcSet integrationSet`, section by section with the cache. -/
-unsafe def exportIntegrationIncremental (outDir : String) (build : BuildInfo) (req : CacheRequest) :
-    MetaM Nat := do
-  let cs := integrationSet
-  let env ← getEnv
-  let secs ← evalSections (List Calculus.CEntry) ``Catalogue.integration
-  let all := (secs.toList.map (·.2)).flatten
-  unless all.map (·.rule.id) == Catalogue.integration.map (·.rule.id) do
-    throwError "incremental export: the sections are not the Integration catalogue"
+/-- `data/not-migrated.tsv`: the rules with no statement (legacy id, reason).  `#` lines are
+comments and the first other line is the header. -/
+def readNotMigrated (path : System.FilePath) : IO (List (String × String)) := do
+  let lines := ((← IO.FS.readFile path).splitOn "\n").filter fun (l : String) =>
+    !l.isEmpty && !l.startsWith "#"
+  lines.drop 1 |>.mapM fun l => match l.splitOn "\t" with
+    | [id, why] => pure (id, why)
+    | _ => throw <| IO.userError s!"{path}: expected two columns: {l}"
+
+/-- The Integration set and the fractional-power records, discovered from the layout and audited
+section by section, with the cache if `req?` is given (see above). -/
+unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Option CacheRequest) :
+    MetaM (Nat × Nat) := do
+  let cs := { integrationSet with notMigrated := ← readNotMigrated "data/not-migrated.tsv" }
+  let path := (← IO.getEnv "OSR_LAYOUT").getD "data/layout-v2.tsv"
+  let notes ← IO.ofExcept <| (OSRExport.Discovery.parseNotes
+    (← IO.FS.readFile "data/rule-notes.tsv")).mapError IO.userError
+  let secs := layoutSections (← IO.ofExcept <| (OSRExport.Discovery.attachNotes
+    (← OSRExport.Discovery.readLayout path) notes).mapError IO.userError)
+  -- The cheap checks, on every row (see above); they give the entries.
+  let mut located : Array (Array Calculus.CEntry) := #[]
+  for (_, rows) in secs do
+    located := located.push (← rows.mapM fun r => return entryOf (← OSRExport.Discovery.locateRow r))
+  let all := (located.toList.map (·.toList)).flatten
   let ids := all.map (·.rule.id)
   unless (ids.foldl (fun (s : Std.HashSet String) i => s.insert i) {}).size == ids.length do
     throwError "duplicate rule identifiers in the {cs.title} catalogue"
   let pbuild := { build with sourceDigest := digestPlaceholder build.sourceDigest }
   let mut stats : CacheStats := {}
-  let mut frags : Array IntFrag := #[]
+  let mut frags : Array SecFrag := #[]
   let mut keys : Array String := #[]
-  for (c, entries) in secs do
-    let key ← sectionKey env req c (entries.flatMap CEntryNames)
-    let (f, s) ← cached req "int" c key stats IntFrag.ofFields IntFrag.toFields
-      (computeIntFrag pbuild entries)
-    frags := frags.push f; keys := keys.push key; stats := s
-  pruneCache req "int" (secs.map (·.1))
+  for (stated, rows) in secs do
+    match req? with
+    | some req =>
+      let key ← sectionKey req stated rows
+      let (f, s) ← cached req "sec" stated key stats SecFrag.ofFields SecFrag.toFields
+        (computeSection pbuild rows)
+      frags := frags.push f; keys := keys.push key; stats := s
+    | none =>
+      frags := frags.push (← computeSection pbuild rows); keys := keys.push ""
+  if let some req := req? then pruneCache req "sec" (secs.map (·.1))
   -- Conformance cases: for each pair (rules of section `si`, seeds of section `ti`), the seeds
   -- some rule of `si` applies to.
   let names := secs.map (·.1.toString)
-  let old ← PairCache.read (req.dir / "pairs")
-  let valid := (names.zip keys).map fun (n, k) => old.keys.get? n == some k
+  let old ← match req? with
+    | some req => PairCache.read (req.dir / "pairs")
+    | none => pure {}
+  let valid := (names.zip keys).map fun (n, k) => req?.isSome && old.keys.get? n == some k
   -- For each section of seeds, the case of each seed some rule applies to (the first section
   -- of rules with a matching rule wins).
   let mut matched : Array (Std.HashMap Nat String) := #[]
   let mut hits : Array (Nat × Nat × Nat × String) := #[]
   let mut pstats : CacheStats := {}
-  for ht : ti in [0:secs.size] do
-    let seeds := sectionSeeds secs[ti].2
+  for ht : ti in [0:located.size] do
+    let seeds := sectionSeeds located[ti].toList
     let mut first : Std.HashMap Nat String := {}
-    for hs : si in [0:secs.size] do
-      let rules := sectionRules secs[si].2
+    for hs : si in [0:located.size] do
+      let rules := sectionRules located[si].toList
       if rules.isEmpty || seeds.isEmpty then continue
       let mut m := #[]
       if valid[si]! && valid[ti]! then
@@ -1706,82 +1710,61 @@ unsafe def exportIntegrationIncremental (outDir : String) (build : BuildInfo) (r
       hits := hits ++ m.map fun (i, t) => (si, ti, i, t)
       first := m.foldl (fun h (i, t) => if h.contains i then h else h.insert i t) first
     matched := matched.push first
-  if pstats.misses > 0 || old.keys.size != secs.size then
-    PairCache.write (req.dir / "pairs") (names.zip keys) hits
+  if let some req := req? then
+    if pstats.misses > 0 || old.keys.size != secs.size then
+      PairCache.write (req.dir / "pairs") (names.zip keys) hits
   let mut cases : Array String := #[]
   for phase in [0, 1] do
-    for ht : ti in [0:secs.size] do
-      let n := secs[ti].2.length
+    for ht : ti in [0:located.size] do
+      let n := located[ti].size
       for i in [phase * n:phase * n + n] do
-        cases := cases.push ((matched[ti]!.get? i).getD frags[ti]!.cases[i]!)
-  let allRules := (secs.toList.map fun s => sectionRules s.2).flatten
+        cases := cases.push ((matched[ti]!.get? i).getD frags[ti]!.int.cases[i]!)
+  let allRules := (located.toList.map fun s => sectionRules s.toList).flatten
   for h : j in [0:intExtraSeeds.length] do
     let (name, t) := intExtraSeeds[j]
     let trail := if j + 1 == intExtraSeeds.length then Trail.closeEnd else .comma
     cases := cases.push (← liftRender (renderElement (calcCaseJson name t (Calculus.rewrite allRules t)) trail))
-  -- Assemble.
-  let lastIdx := frags.toList.zipIdx.reverse.find? (fun (f, _) => !f.rules.isEmpty) |>.map (·.2)
+  -- Assemble the Integration files.
+  let token (d : String) := s!"\"sha256:{d}\""
+  let ints := frags.map (·.int)
+  let lastIdx := ints.toList.zipIdx.reverse.find? (fun (f, _) => !f.rules.isEmpty) |>.map (·.2)
   let mut ruleTexts : Array String := #[]
-  for h : k in [0:frags.size] do
-    let f := frags[k]
+  for h : k in [0:ints.size] do
+    let f := ints[k]
     if lastIdx == some k then ruleTexts := ruleTexts ++ f.rules.pop.push f.lastRule
     else ruleTexts := ruleTexts ++ f.rules
-  let syms := ((frags.toList.map (·.symbols)).flatten.eraseDups).filterMap Registry.lookup
-  let token (d : String) := s!"\"sha256:{d}\""
+  let syms := ((ints.toList.map (·.symbols)).flatten.eraseDups).filterMap Registry.lookup
   let docText ← spliceArray (calcDocJson cs build ids syms placeholderArray).pretty ruleTexts
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json")
     (replaceAll docText (token pbuild.sourceDigest) (token build.sourceDigest) ++ "\n")
-  let c := frags.foldl (fun a f => addCounts a f.counts) #[]
+  let c := ints.foldl (fun a f => addCounts a f.counts) #[]
   let withFindings := (all.filter (!·.findings.isEmpty)).length
   let nSeeds := 2 * all.length + intExtraSeeds.length
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.report.json")
     ((calcReportJson cs build all.length withFindings c nSeeds).pretty ++ "\n")
   let findings := (all.filter (!·.findings.isEmpty)).map calcFinding
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.report.md")
-    (calcReportMd cs build all.length c (frags.toList.flatMap (·.rows.toList)) findings nSeeds)
+    (calcReportMd cs build all.length c (ints.toList.flatMap (·.rows.toList)) findings nSeeds)
   let casesText ← spliceArray (calcCasesJson cs build placeholderArray).pretty cases
   IO.FS.writeFile (outDir ++ s!"/conformance/{cs.name}.cases.json") (casesText ++ "\n")
-  logInfo m!"integration: {stats.hits} of {stats.hits + stats.misses} sections and {pstats.hits} of {pstats.hits + pstats.misses} section pairs from the cache"
-  return all.length
-
-/-- `exportFractional`, section by section with the cache. -/
-unsafe def exportFractionalIncremental (outDir : String) (build : BuildInfo) (req : CacheRequest) :
-    MetaM Nat := do
-  let env ← getEnv
-  let secs ← evalSections (List FractionalPower.Entry) ``Catalogue.fractional
-  let all := (secs.toList.map (·.2)).flatten
-  unless all.map (·.rule.id) == Catalogue.fractional.map (·.rule.id) do
-    throwError "incremental export: the sections are not the fractional-power records"
-  let ids := all.map (·.rule.id)
-  unless (ids.foldl (fun (s : Std.HashSet String) i => s.insert i) {}).size == ids.length do
-    throwError "duplicate rule identifiers in the fractional-power records"
-  let v1 := v1Index Catalogue.integration
-  for e in all do
-    checkFractionalV1 v1 e
-  let pbuild := { build with sourceDigest := digestPlaceholder build.sourceDigest }
-  let mut stats : CacheStats := {}
-  let mut frags : Array FracFrag := #[]
-  for (c, entries) in secs do
-    let key ← sectionKey env req c (entries.flatMap FEntryNames)
-    let (f, s) ← cached req "frac" c key stats FracFrag.ofFields FracFrag.toFields
-      (computeFracFrag pbuild entries)
-    frags := frags.push f; stats := s
-  pruneCache req "frac" (secs.map (·.1))
-  let lastIdx := frags.toList.zipIdx.reverse.find? (fun (f, _) => !f.records.isEmpty) |>.map (·.2)
+  -- Assemble the fractional-power records.
+  let fracs := frags.map (·.frac)
+  let nf := fracs.foldl (· + ·.records.size) 0
+  let lastF := fracs.toList.zipIdx.reverse.find? (fun (f, _) => !f.records.isEmpty) |>.map (·.2)
   let mut texts : Array String := #[]
-  for h : k in [0:frags.size] do
-    let f := frags[k]
-    if lastIdx == some k then texts := texts ++ f.records.pop.push f.lastRecord
+  for h : k in [0:fracs.size] do
+    let f := fracs[k]
+    if lastF == some k then texts := texts ++ f.records.pop.push f.lastRecord
     else texts := texts ++ f.records
-  let c := frags.foldl (fun a f => addCounts a f.counts) #[]
-  let token (d : String) := s!"\"sha256:{d}\""
-  let docText ← spliceArray (fractionalDocJson build all.length c placeholderArray).pretty texts
+  let fc := fracs.foldl (fun a f => addCounts a f.counts) #[]
+  let fdoc ← spliceArray (fractionalDocJson build nf fc placeholderArray).pretty texts
   IO.FS.writeFile (outDir ++ "/integration.fractional_powers.json")
-    (replaceAll docText (token pbuild.sourceDigest) (token build.sourceDigest) ++ "\n")
+    (replaceAll fdoc (token pbuild.sourceDigest) (token build.sourceDigest) ++ "\n")
   IO.FS.writeFile (outDir ++ "/integration.fractional_powers.report.md")
-    (fractionalMd build all.length c (frags.toList.flatMap (·.rows.toList)))
-  logInfo m!"fractional powers: {stats.hits} of {stats.hits + stats.misses} sections from the cache"
-  return all.length
+    (fractionalMd build nf fc (fracs.toList.flatMap (·.rows.toList)))
+  if req?.isSome then
+    logInfo m!"integration: {stats.hits} of {stats.hits + stats.misses} sections and {pstats.hits} of {pstats.hits + pstats.misses} section pairs from the cache"
+  return (all.length, nf)
 
 unsafe def runExport : MetaM Unit := do
   let some outDir ← IO.getEnv "OSR_OUT_DIR" | throwError "OSR_OUT_DIR is not set"
@@ -1803,22 +1786,17 @@ unsafe def runExport : MetaM Unit := do
   logInfo m!"exported {n} logic rules to {outDir}"
   let n ← exportCalcSet outDir build calculusSet
   logInfo m!"exported {n} calculus rules to {outDir}"
-  match ← IO.getEnv "OSR_EXPORT_CACHE" with
-  | none =>
-    let n ← exportCalcSet outDir build integrationSet
-    logInfo m!"exported {n} integration rules to {outDir}"
-    let n ← exportFractional outDir build
-    logInfo m!"exported {n} fractional-power records to {outDir}"
-  | some path =>
-    let req ← CacheRequest.read path
-    let env ← getEnv
-    checkGraph env req
-    let outside := (codeModules env cachedCode).toList.filter (!req.engine.contains ·)
-    unless outside.isEmpty do
-      throwError "incremental export: the cached code uses {outside}, outside the engine modules of scripts/export.py (ENGINE)"
-    let n ← exportIntegrationIncremental outDir build req
-    logInfo m!"exported {n} integration rules to {outDir}"
-    let n ← exportFractionalIncremental outDir build req
-    logInfo m!"exported {n} fractional-power records to {outDir}"
+  let req? ← match ← IO.getEnv "OSR_EXPORT_CACHE" with
+    | none => pure none
+    | some path =>
+      let req ← CacheRequest.read path
+      let env ← getEnv
+      checkGraph env req
+      let outside := (codeModules env cachedCode).toList.filter (!req.engine.contains ·)
+      unless outside.isEmpty do
+        throwError "incremental export: the cached code uses {outside}, outside the engine modules of scripts/export.py (ENGINE)"
+      pure (some req)
+  let (n, nf) ← exportIntegration outDir build req?
+  logInfo m!"exported {n} integration rules and {nf} fractional-power records to {outDir}"
 
 #eval runExport

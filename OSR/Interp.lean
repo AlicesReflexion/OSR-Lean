@@ -87,6 +87,37 @@ noncomputable def arcsinh (z : ℂ) : ℂ := Complex.log (z + sqrt (z ^ 2 + 1))
 
 end FnC
 
+/-- A partial function: its value and where it is defined (core v2: the
+functions a `bind` head or a predicate head receives). -/
+structure PFun (α : Type) where
+  val : α → α
+  dom : α → Prop
+
+/-- The open part of an interpretation (core v2): the meaning of head symbols
+(`Expr.head`, `Expr.bind`, `Cond.pred`) and of function metavariables
+(`Expr.fn`).  A rule's statement quantifies over every `Ext` that gives the
+heads it uses their registered meaning (`Ext.Admits`). -/
+structure Ext (α : Type) where
+  head : OMSymbol → List α → α
+  headDefined : OMSymbol → List α → Prop
+  /-- The value of a binder head: it sees the values of its functions; where
+  they are defined only matters to `bindDefined`. -/
+  bind : OMSymbol → List (α → α) → List α → α
+  bindDefined : OMSymbol → List (PFun α) → List α → Prop
+  pred : OMSymbol → List (PFun α) → List α → Prop
+  fn : String → List α → α
+  fnDefined : String → List α → Prop
+
+/-- Nothing interpreted: every open construct is undefined. -/
+def Ext.none {α : Type} [Zero α] : Ext α where
+  head _ _ := 0
+  headDefined _ _ := False
+  bind _ _ _ := 0
+  bindDefined _ _ _ := False
+  pred _ _ _ := False
+  fn _ _ := 0
+  fnDefined _ _ := False
+
 /-- The domain-specific part of an interpretation.  Arithmetic comes from the
 `Field` structure; transcendental symbols and their definedness conditions are
 given here. -/
@@ -122,6 +153,8 @@ structure Interp (α : Type) [Field α] where
   /-- Where `arith1#root` is defined (index 2: the square root of a nonnegative
   real, or of a complex number off the negative reals). -/
   rootDefined : α → α → Prop
+  /-- The open part (core v2); by default nothing is interpreted. -/
+  ext : Ext α := Ext.none
 
 /-- Real interpretation, using Mathlib's `Real` functions. -/
 noncomputable def Interp.real : Interp ℝ where
@@ -201,6 +234,8 @@ noncomputable def Interp.complex : Interp ℂ where
 
 variable {α : Type} [Field α]
 
+mutual
+
 /-- The value of an expression under an interpretation and a variable
 assignment. -/
 def eval (I : Interp α) (env : String → α) : Expr → α
@@ -224,9 +259,31 @@ def eval (I : Interp α) (env : String → α) : Expr → α
     match I.toInt? (eval I env e) with
     | some n => eval I env a ^ n
     | none => 0
+  | .nil => 0
+  | .cons _ _ => 0
+  | .head s as => I.ext.head s (evalArgs I env as)
+  | .fn f as => I.ext.fn f (evalArgs I env as)
+  | .bind s x bs as => I.ext.bind s (evalBodies I env x bs) (evalArgs I env as)
+
+/-- The values of an argument list. -/
+def evalArgs (I : Interp α) (env : String → α) : Expr → List α
+  | .cons a as => eval I env a :: evalArgs I env as
+  | _ => []
+
+/-- The functions of `x` a list of bodies denotes. -/
+def evalBodies (I : Interp α) (env : String → α) (x : String) : Expr → List (α → α)
+  | .cons b bs => (fun v => eval I (Function.update env x v) b) :: evalBodies I env x bs
+  | _ => []
+
+/-- The functions of `x` a list of bodies denotes, with their domains. -/
+def evalFns (I : Interp α) (env : String → α) (x : String) : Expr → List (PFun α)
+  | .cons b bs => ⟨fun v => eval I (Function.update env x v) b,
+      fun v => Defined I (Function.update env x v) b⟩ :: evalFns I env x bs
+  | _ => []
 
 /-- Whether every operation in the expression is applied inside its domain of
-definition, following the OpenMath operation rather than Lean's totalization. -/
+definition, following the OpenMath operation rather than Lean's totalization.
+Argument list cells (`nil`, `cons`) are not values and are never defined. -/
 def Defined (I : Interp α) (env : String → α) : Expr → Prop
   | .var _ => True
   | .int _ => True
@@ -247,6 +304,29 @@ def Defined (I : Interp α) (env : String → α) : Expr → Prop
   | .app2 .mul a b => Defined I env a ∧ Defined I env b
   | .pow a e => Defined I env a ∧ Defined I env e ∧
       ∃ n, I.toInt? (eval I env e) = some n ∧ (n < 0 → eval I env a ≠ 0)
+  | .nil => False
+  | .cons _ _ => False
+  | .head s as => DefinedArgs I env as ∧ I.ext.headDefined s (evalArgs I env as)
+  | .fn f as => DefinedArgs I env as ∧ I.ext.fnDefined f (evalArgs I env as)
+  | .bind s x bs as => DefinedArgs I env as ∧ DefinedSomewhere I env x bs ∧
+      I.ext.bindDefined s (evalFns I env x bs) (evalArgs I env as)
+
+/-- Every element of an argument list is defined (and it is a list). -/
+def DefinedArgs (I : Interp α) (env : String → α) : Expr → Prop
+  | .nil => True
+  | .cons a as => Defined I env a ∧ DefinedArgs I env as
+  | _ => False
+
+/-- Every body of a binder head is defined at some value of the bound
+variable (and the bodies form a list).  A binder application whose body is
+nowhere defined is not defined: an undefined parameter inside a body makes the
+whole application undefined, as it does for every other operation. -/
+def DefinedSomewhere (I : Interp α) (env : String → α) (x : String) : Expr → Prop
+  | .nil => True
+  | .cons b bs => (∃ v, Defined I (Function.update env x v) b) ∧ DefinedSomewhere I env x bs
+  | _ => False
+
+end
 
 theorem Interp.toInt?_cast (I : Interp α) (n : ℤ) : I.toInt? (n : α) = some n :=
   (I.toInt?_eq _ _).2 rfl

@@ -30,13 +30,29 @@ check: gen
 	python3 scripts/aggregate.py modules | xargs -P "${OSR_CHECK_JOBS:-1}" -I{} sh -c 'lake env leanchecker {} || exit 255'
 
 # Elaborate one file with lean directly, without Lake's replay of every trace
-# (about 15 s): `just check-file OSR/Rubi/Section2_1.lean`.  Builds the file's
+# (about 15 s): `just check-file OSR/Rubi/C2/S2_1/Proofs.lean`.  Builds the file's
 # imports with Lake first if one of them is older than its source.  --resident
 # keeps the imports loaded between runs and also rejects sorry, native_decide and
 # new axioms (--lenient: exit like lean); `just check-file --stop` frees it.  It
 # needs Angreal's angreal-check (CONTRIBUTING.md, "Checking one file").
 check-file file *options: gen
 	python3 scripts/check_file.py {{file}} {{options}}
+
+# Write a one-theorem scratch file for a rule, with its unit's imports, under
+# .scratch/ (ignored): `just scratch integration.rubi_1_1_1_2_r5 [real|complex]
+# [v1|fractional|v2]`.  Check it with `just check-file .scratch/<file> --resident`.
+scratch rule *args:
+	python3 scripts/work/scratch.py {{rule}} {{args}}
+
+# Write the work lists (index, one page per unit, good first proofs, work.json)
+# under generated/work from site/data.json, data/layout-v2.tsv and data/claims.tsv.
+work out="generated/work":
+	python3 scripts/work/work_lists.py --out {{out}}
+
+# Check that a change touches only units its author has claimed:
+# `just scope HANDLE [BASE]` on the branch to check.
+scope handle base="sharom/main":
+	git diff --name-status {{base}}...HEAD | python3 scripts/work/claims.py scope {{handle}} - --base {{base}}
 
 # Verify a change against `base`: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay

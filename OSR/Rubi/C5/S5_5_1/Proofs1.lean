@@ -1,0 +1,285 @@
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import OSR.Calculus
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.RealCounterexample
+public import OSR.FractionalPower.Semantics
+public import OSR.FractionalPower.Toolkit
+public import OSR.Interp
+public import OSR.Registry
+public import OSR.Rubi.C5.S5_5.Lemmas
+public import OSR.Rubi.C5.S5_5_1.Stated
+public import OSR.Rubi.Stated.Common
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Section5_7StatedCounterexamples
+public import OSR.Toolkit.Section5_7StatedInverse
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 5.5.1: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi.S5_5_1
+
+section
+open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
+/-- 5.5.1 #13 fails over `ℝ` at `e = 0`, with `c = 2`, with `1` for every other parameter: the
+  integrand is
+defined near `x = 1`, and the result divides by zero. -/
+theorem rule13_fractional_counterexample_real : ¬rule13.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined rule13 h
+    (by simp [rule13, List.lookup])
+    (fun s => if s = "e" then 0 else if s = "c" then 2 else 1)
+    (by real_defined [rule13, Toolkit.int_one])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule13, h0, h0.ne', pow_pos h0 2, Toolkit.arccosh_one,
+        Toolkit.arcsinh_one, Toolkit.arc_one, Toolkit.arc_def h1, Toolkit.arcsinh_def])
+  real_defined [rule13] at hΦ
+
+/-- 5.5.1 #14 fails over `ℝ` at `e = 0`, with `c = 2`, with `1` for every other parameter: the
+  integrand is
+defined near `x = 1`, and the result divides by zero. -/
+theorem rule14_fractional_counterexample_real : ¬rule14.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined rule14 h
+    (by simp [rule14, List.lookup])
+    (fun s => if s = "e" then 0 else if s = "c" then 2 else 1)
+    (by real_defined [rule14, Toolkit.int_one])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule14, h0, h0.ne', pow_pos h0 2, Toolkit.arccosh_one,
+        Toolkit.arcsinh_one, Toolkit.arc_one, Toolkit.arc_def h1, Toolkit.arcsinh_def])
+  real_defined [rule14] at hΦ
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
+/-- If `(c x)⁻¹` stays in `[-1, 1]` near `t`, then it is inside `(-1, 1)` there. -/
+theorem inv_strict {c t : ℝ} (hw : ∀ᶠ x in 𝓝 t, c * x ≠ 0)
+    (h : ∀ᶠ x in 𝓝 t, -1 ≤ (c * x)⁻¹ ∧ (c * x)⁻¹ ≤ 1) :
+    ∀ᶠ x in 𝓝 t, 1 < (c * x) ^ 2 := by
+  have h1 : ∀ᶠ x in 𝓝 t, 1 ≤ (c * x) ^ 2 := by
+    filter_upwards [hw, h] with x h0 h
+    have h2 : (c * x)⁻¹ ^ 2 ≤ 1 := by nlinarith [h.1, h.2]
+    have h3 : 0 < (c * x) ^ 2 := by positivity
+    have h4 : (c * x)⁻¹ ^ 2 * (c * x) ^ 2 = 1 := by
+      rw [← mul_pow, inv_mul_cancel₀ h0, one_pow]
+    nlinarith
+  have hc : c ≠ 0 := left_ne_zero_of_mul hw.self_of_nhds
+  filter_upwards [h1.eventually_nhds, hw] with y hy h0
+  refine lt_of_le_of_ne hy.self_of_nhds fun he => ?_
+  have hm : IsLocalMin (fun x => (c * x) ^ 2) y := by
+    filter_upwards [hy] with x hx
+    rw [← he]
+    exact hx
+  have hd : HasDerivAt (fun x => (c * x) ^ 2) (2 * (c * y) * c) y := by
+    simpa using ((hasDerivAt_id' y).const_mul c).fun_pow 2
+  exact mul_ne_zero (mul_ne_zero two_ne_zero h0) hc (hm.hasDerivAt_eq_zero hd)
+
+theorem arc_inv_d {c t : ℝ} (h0 : c * t ≠ 0) (h : 1 < (c * t) ^ 2) :
+    HasDerivAt (fun v => Real.arcsin (c * v)⁻¹)
+      (-((c * t ^ 2)⁻¹ * (√(1 + -(c ^ 2 * t ^ 2)⁻¹))⁻¹)) t ∧
+    HasDerivAt (fun v => Real.arccos (c * v)⁻¹)
+      ((c * t ^ 2)⁻¹ * (√(1 + -(c ^ 2 * t ^ 2)⁻¹))⁻¹) t := by
+  have hi : HasDerivAt (fun v => (c * v)⁻¹) (-c / (c * t) ^ 2) t := by
+    simpa using ((hasDerivAt_id' t).const_mul c).fun_inv h0
+  have h3 : (c * t)⁻¹ ^ 2 < 1 := by
+    rw [inv_pow]
+    exact inv_lt_one_of_one_lt₀ h
+  have n1 : (c * t)⁻¹ ≠ -1 := fun e => by norm_num [e] at h3
+  have n2 : (c * t)⁻¹ ≠ 1 := fun e => by norm_num [e] at h3
+  have e : 1 - (c * t)⁻¹ ^ 2 = 1 + -(c ^ 2 * t ^ 2)⁻¹ := by
+    rw [inv_pow, mul_pow]
+    ring
+  have c0 : c ≠ 0 := left_ne_zero_of_mul h0
+  have t0 : t ≠ 0 := right_ne_zero_of_mul h0
+  have a1 := (Real.hasDerivAt_arcsin n1 n2).comp t hi
+  have a2 := (Real.hasDerivAt_arccos n1 n2).comp t hi
+  rw [e] at a1 a2
+  constructor
+  · refine a1.congr_deriv ?_
+    generalize √(1 + -(c ^ 2 * t ^ 2)⁻¹) = R
+    field_simp
+  · refine a2.congr_deriv ?_
+    generalize √(1 + -(c ^ 2 * t ^ 2)⁻¹) = R
+    field_simp
+
+/-- 5.5.1 #1: integration by parts for `arccos (1/(c x))`. -/
+theorem rule1_fractional_real : rule1.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule1.conditions
+    rule1.body rule1.result
+      rule1.integrals
+  intro env hcs t hF
+  simp [rule1, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "c" = c at *
+  simp only [K.pow_neg_one, K.pow_two] at *
+  simp only [Toolkit.section5_7StatedInverse_def_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r, S5_5.acos_r, S5_5.acosD_r] at *
+  obtain ⟨h1, h2⟩ := hF
+  have hw : ∀ᶠ x in 𝓝 t, c * x ≠ 0 :=
+    h1.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+  have c0 : c ≠ 0 := left_ne_zero_of_mul hw.self_of_nhds
+  have hx : ∀ᶠ x in 𝓝 t, x ≠ 0 := hw.mono fun x h => right_ne_zero_of_mul h
+  have hs := inv_strict hw h2
+  have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + -(c ^ 2 * x ^ 2)⁻¹ := by
+    filter_upwards [hs] with x h
+    rw [← mul_pow]
+    linarith [inv_lt_one_of_one_lt₀ h]
+  have hcx : ∀ᶠ x in 𝓝 t, ¬c ^ 2 = 0 ∧ ¬x ^ 2 = 0 ∨ (0 < c ^ 2 * x ^ 2 ∨
+      c ^ 2 * x ^ 2 ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k) :=
+    hx.mono fun x h => Or.inl ⟨pow_ne_zero 2 c0, pow_ne_zero 2 h⟩
+  have t0 := hx.self_of_nhds
+  have r0 := (Real.sqrt_pos.2 hq.self_of_nhds).ne'
+  have dA := arc_inv_d hw.self_of_nhds hs.self_of_nhds
+  refine ⟨⟨⟨hcx, hq.mono fun x h => h.le⟩, ?_⟩, fun Φ i => ⟨⟨⟨h1, h2⟩, Or.inl c0⟩, ?_⟩⟩
+  · filter_upwards [hx, hq] with x h h'
+    exact Or.inl ⟨h, (Real.sqrt_pos.2 h').ne'⟩
+  refine (((hasDerivAt_id' t).fun_mul dA.2).fun_add ((i.const_mul c⁻¹).fun_neg)).congr_deriv ?_
+  generalize √(1 + -(c ^ 2 * t ^ 2)⁻¹) = R at *
+  field_simp
+  ring
+
+/-- 5.5.1 #2: integration by parts for `arcsin (1/(c x))`. -/
+theorem rule2_fractional_real : rule2.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule2.conditions
+    rule2.body rule2.result
+      rule2.integrals
+  intro env hcs t hF
+  simp [rule2, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "c" = c at *
+  simp only [K.pow_neg_one, K.pow_two] at *
+  simp only [Toolkit.section5_7StatedInverse_def_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r, S5_5.asin_r, S5_5.asinD_r] at *
+  obtain ⟨h1, h2⟩ := hF
+  have hw : ∀ᶠ x in 𝓝 t, c * x ≠ 0 :=
+    h1.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+  have c0 : c ≠ 0 := left_ne_zero_of_mul hw.self_of_nhds
+  have hx : ∀ᶠ x in 𝓝 t, x ≠ 0 := hw.mono fun x h => right_ne_zero_of_mul h
+  have hs := inv_strict hw h2
+  have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + -(c ^ 2 * x ^ 2)⁻¹ := by
+    filter_upwards [hs] with x h
+    rw [← mul_pow]
+    linarith [inv_lt_one_of_one_lt₀ h]
+  have hcx : ∀ᶠ x in 𝓝 t, ¬c ^ 2 = 0 ∧ ¬x ^ 2 = 0 ∨ (0 < c ^ 2 * x ^ 2 ∨
+      c ^ 2 * x ^ 2 ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k) :=
+    hx.mono fun x h => Or.inl ⟨pow_ne_zero 2 c0, pow_ne_zero 2 h⟩
+  have t0 := hx.self_of_nhds
+  have r0 := (Real.sqrt_pos.2 hq.self_of_nhds).ne'
+  have dA := arc_inv_d hw.self_of_nhds hs.self_of_nhds
+  refine ⟨⟨⟨hcx, hq.mono fun x h => h.le⟩, ?_⟩, fun Φ i => ⟨⟨⟨h1, h2⟩, Or.inl c0⟩, ?_⟩⟩
+  · filter_upwards [hx, hq] with x h h'
+    exact Or.inl ⟨h, (Real.sqrt_pos.2 h').ne'⟩
+  refine (((hasDerivAt_id' t).fun_mul dA.1).fun_add ((i.const_mul c⁻¹))).congr_deriv ?_
+  generalize √(1 + -(c ^ 2 * t ^ 2)⁻¹) = R at *
+  field_simp
+  ring
+
+/-- 5.5.1 #7: integration by parts for `(d x)^m (a + b arccos (1/(c x)))`. -/
+theorem rule7_fractional_real : rule7.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule7.conditions
+    rule7.body rule7.result
+      rule7.integrals
+  intro env hcs t hF
+  simp [rule7, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m at *
+  simp only [K.pow_neg_one, K.pow_two] at *
+  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r, S5_5.acos_r, S5_5.acosD_r] at *
+  obtain ⟨h0, h1, h2⟩ := hF
+  have hw : ∀ᶠ x in 𝓝 t, c * x ≠ 0 :=
+    h1.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+  have c0 : c ≠ 0 := left_ne_zero_of_mul hw.self_of_nhds
+  have hx : ∀ᶠ x in 𝓝 t, x ≠ 0 := hw.mono fun x h => right_ne_zero_of_mul h
+  have hs := inv_strict hw h2
+  have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + -(c ^ 2 * x ^ 2)⁻¹ := by
+    filter_upwards [hs] with x h
+    rw [← mul_pow]
+    linarith [inv_lt_one_of_one_lt₀ h]
+  have hcx : ∀ᶠ x in 𝓝 t, ¬c ^ 2 = 0 ∧ ¬x ^ 2 = 0 ∨ (0 < c ^ 2 * x ^ 2 ∨
+      c ^ 2 * x ^ 2 ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k) :=
+    hx.mono fun x h => Or.inl ⟨pow_ne_zero 2 c0, pow_ne_zero 2 h⟩
+  have t0 := hx.self_of_nhds
+  have r0 := (Real.sqrt_pos.2 hq.self_of_nhds).ne'
+  have dA := arc_inv_d hw.self_of_nhds hs.self_of_nhds
+  have hd : ∀ᶠ x in 𝓝 t, d * x ≠ 0 := h0.mono fun x h => K.ne_zero _ _ h
+  have dt := hd.self_of_nhds
+  have d0 : d ≠ 0 := left_ne_zero_of_mul dt
+  have m1 : m + 1 ≠ 0 := fun h => hcs (by linarith)
+  have h0' : ∀ᶠ x in 𝓝 t, PowerExt.real.powDefined (d * x) (m + 1) :=
+    h0.mono fun x h => K.defined_add_one h
+  refine ⟨⟨h0.mono fun x h => K.defined_add_neg_one h, ⟨hcx, hq.mono fun x h => h.le⟩,
+    hq.mono fun x h => Or.inl (Real.sqrt_pos.2 h).ne'⟩,
+    fun Φ i => ⟨⟨⟨⟨h0', h1, h2⟩, Or.inl ⟨d0, m1⟩⟩, Or.inl ⟨c0, m1⟩⟩, ?_⟩⟩
+  have e1 := K.hasDerivAt_comp' (f := fun v => d * v) h0'.self_of_nhds
+    ((hasDerivAt_id' t).const_mul d)
+  have e2 := K.pow_add_one m dt
+  have e3 := K.pow_add_neg_one m dt
+  simp only [Toolkit.pow_r] at e1 e2 e3
+  refine (((e1.fun_mul ((dA.2.const_mul b).const_add a)).mul_const _).fun_add
+    ((i.const_mul _).fun_neg)).congr_deriv ?_
+  rw [e2, e3]
+  generalize (d * t) ^ m = W
+  generalize √(1 + -(c ^ 2 * t ^ 2)⁻¹) = R at *
+  generalize Real.arccos (c * t)⁻¹ = X
+  field_simp
+  ring
+
+/-- 5.5.1 #8: integration by parts for `(d x)^m (a + b arcsin (1/(c x)))`. -/
+theorem rule8_fractional_real : rule8.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule8.conditions
+    rule8.body rule8.result
+      rule8.integrals
+  intro env hcs t hF
+  simp [rule8, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m at *
+  simp only [K.pow_neg_one, K.pow_two] at *
+  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r, S5_5.asin_r, S5_5.asinD_r] at *
+  obtain ⟨h0, h1, h2⟩ := hF
+  have hw : ∀ᶠ x in 𝓝 t, c * x ≠ 0 :=
+    h1.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+  have c0 : c ≠ 0 := left_ne_zero_of_mul hw.self_of_nhds
+  have hx : ∀ᶠ x in 𝓝 t, x ≠ 0 := hw.mono fun x h => right_ne_zero_of_mul h
+  have hs := inv_strict hw h2
+  have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + -(c ^ 2 * x ^ 2)⁻¹ := by
+    filter_upwards [hs] with x h
+    rw [← mul_pow]
+    linarith [inv_lt_one_of_one_lt₀ h]
+  have hcx : ∀ᶠ x in 𝓝 t, ¬c ^ 2 = 0 ∧ ¬x ^ 2 = 0 ∨ (0 < c ^ 2 * x ^ 2 ∨
+      c ^ 2 * x ^ 2 ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k) :=
+    hx.mono fun x h => Or.inl ⟨pow_ne_zero 2 c0, pow_ne_zero 2 h⟩
+  have t0 := hx.self_of_nhds
+  have r0 := (Real.sqrt_pos.2 hq.self_of_nhds).ne'
+  have dA := arc_inv_d hw.self_of_nhds hs.self_of_nhds
+  have hd : ∀ᶠ x in 𝓝 t, d * x ≠ 0 := h0.mono fun x h => K.ne_zero _ _ h
+  have dt := hd.self_of_nhds
+  have d0 : d ≠ 0 := left_ne_zero_of_mul dt
+  have m1 : m + 1 ≠ 0 := fun h => hcs (by linarith)
+  have h0' : ∀ᶠ x in 𝓝 t, PowerExt.real.powDefined (d * x) (m + 1) :=
+    h0.mono fun x h => K.defined_add_one h
+  refine ⟨⟨h0.mono fun x h => K.defined_add_neg_one h, ⟨hcx, hq.mono fun x h => h.le⟩,
+    hq.mono fun x h => Or.inl (Real.sqrt_pos.2 h).ne'⟩,
+    fun Φ i => ⟨⟨⟨⟨h0', h1, h2⟩, Or.inl ⟨d0, m1⟩⟩, Or.inl ⟨c0, m1⟩⟩, ?_⟩⟩
+  have e1 := K.hasDerivAt_comp' (f := fun v => d * v) h0'.self_of_nhds
+    ((hasDerivAt_id' t).const_mul d)
+  have e2 := K.pow_add_one m dt
+  have e3 := K.pow_add_neg_one m dt
+  simp only [Toolkit.pow_r] at e1 e2 e3
+  refine (((e1.fun_mul ((dA.1.const_mul b).const_add a)).mul_const _).fun_add
+    ((i.const_mul _))).congr_deriv ?_
+  rw [e2, e3]
+  generalize (d * t) ^ m = W
+  generalize √(1 + -(c ^ 2 * t ^ 2)⁻¹) = R at *
+  generalize Real.arcsin (c * t)⁻¹ = X
+  field_simp
+  ring
+
+end
+
+end OSR.Rubi.S5_5_1

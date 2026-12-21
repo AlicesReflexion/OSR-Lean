@@ -28,12 +28,12 @@ A rule counts as proved if it, or a strengthened or corrected variant of it, is 
 
 ## How to help
 
-Every Rubi rule OSR can express is stated, most of them generated from Rubi's
-rule data and still unproved, and many refuted rules need only a missing side
-condition. The unit of work is one Rubi section: claim it on its
-chapter's [tracking issue](https://github.com/Sharom-Labs/OSR-Lean/issues?q=label%3Atracking),
-then follow [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[worked example](docs/worked-example.md). Pull requests target `main`.
+Thousands of rules are stated and still unproved, and many refuted rules need
+only a missing side condition. The unit of work is one proofs module of up to
+25 rules: pick one on the [work board](https://sharom-labs.github.io/OSR-Lean/work/),
+claim it with the "Claim a unit" issue form, then follow
+[CONTRIBUTING.md](CONTRIBUTING.md) (with a coding agent, [AGENTS.md](AGENTS.md)).
+Pull requests target `main`.
 
 ## Origin
 
@@ -150,8 +150,8 @@ just verify-changed [base]  # build what changed since base (default
 just export       # audit rule and termination proofs, write generated/
                   #   <set>.osr.json, <set>.report.{json,md}, registry.json,
                   #   conformance/<set>.cases.json for set in trigonometry,
-                  #   algebra, logic, calculus, integration; catalogue
-                  #   sections (each stated or records module) unchanged
+                  #   algebra, logic, calculus, integration; Rubi sections
+                  #   unchanged
                   #   since the last export come from a cache
                   #   (.lake/export-cache); --full exports everything anew
 just determinism  # export in full and from the cache, require identical bytes
@@ -161,7 +161,7 @@ just validate     # validate against schemas/ruleset.schema.json
 ## Documentation
 
 - [Worked example](docs/worked-example.md): one Rubi section from the rule
-  data to the catalogue entries, the pattern for new contributions
+  data to the export, the pattern for new contributions
 - [Architecture](docs/architecture.md): decisions, registry, breaking changes
   from v0.1
 - [Trust model](docs/trust-model.md): what certification means and how to

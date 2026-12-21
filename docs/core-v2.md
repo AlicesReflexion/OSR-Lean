@@ -1,0 +1,474 @@
+# OSR core v2: design (phase 1, for approval)
+
+Status: design and prototype only. Nothing in `OSR/` changes until the
+design is approved. Prototype: `CoreV2Proto/` (a separate Lake library,
+built on the current core, no library rebuild). Branch `core-language-v2`,
+from fork main cd398a4.
+
+Core v2 is one coordinated change to OSR's core. It costs one full library
+rebuild, for us and for every contributor. It contains:
+
+- the language additions that make about 2,800 of the 3,015 unsupported
+  rules statable (sections 1 to 6);
+- the narrowed Mathlib import (section 7);
+- the move to section-based modules and mechanical names (section 8).
+
+## 0. Summary of the mechanism
+
+Every new construct uses **one general mechanism**: open symbols whose
+meaning is written in a separate module, and a statement that holds for
+every interpretation giving those symbols their registered meaning.
+
+| Addition | Where | What it is |
+|---|---|---|
+| `Expr.head s args` | core | a head (function symbol) applied to values; its meaning comes from a head module |
+| `Expr.fn f args` | core | a **function metavariable**: Rubi `F_[…]`, or a wildcard `u_` that depends on `x` (`fn "u" [x]`) |
+| `Expr.bind s x bodies args` | core | a head applied to functions of the bound variable (`PolynomialQuotient[P, Q, x]`, `Coeff[P, x, k]`, `D[u, x]`, `Sum`) |
+| `Cond.pred s x bodies args` | core | a predicate head (`PolyQ[P, x]`, functional `EqQ`, compound `FreeQ`) |
+| `Cond.nrat a` | core | `Not[RationalQ[a]]`, read on values like the existing `nint` |
+| `Interp.ext : Ext α` | core | the open part of an interpretation (one field, default "nothing interpreted") |
+| `HeadSem`, `Meaning` | core | the type of a head's meaning (value and domain per domain, or a predicate) |
+| `OSR/Heads/<Name>.lean` | one per head | the meaning of one head, importing only the Mathlib it needs |
+| `CRule.HoldsX`, `CRule.HoldsFX` | core | the v2 statement: `Supported hs ∧ ∀ E, E.Admits hs → <the v1 shape statement under Interp.withExt E>` (and the same with `fractional_powers/1`) |
+| `Shape.antiderivShared` | core | residual integrals that can be used several times and can appear inside later residual integrands (Rubi's `With[{u = IntHide[…]}, …]`) |
+| witness metavariables (`CRule.witnesses`) | core | Rubi helpers with no value semantics (`IntPart`, `FracPart`, `FreeFactors`) become universally quantified metavariables that satisfy a **contract** |
+
+Why this shape:
+
+- **Existing statements and proofs keep their meaning.** v1 constructors,
+  `eval`, `Defined`, `Interp.real` and `CRule.Holds` / `HoldsF` are
+  unchanged. A rule that uses no new construct is proved exactly as today.
+  The three new `Expr` constructors add cases to `eval`, `Defined`, `evalF`,
+  `DefinedF`, the export, `vars` and `symbols`, and to the engine lemmas
+  (`eval_congr`, `defined_congr`, `eval_rename`, OM faithfulness). No
+  rule proof does case analysis on `Expr`, so no rule proof changes.
+- **Not vacuous.** `Supported hs` requires that the listed symbols are
+  distinct and that each has a meaning in the domain. `admits_nonempty`
+  (proved in the prototype) shows that some extension admits them, so
+  `∀ E, E.Admits hs → …` can never hold vacuously.
+- **Not exploitable.** For a rule whose expressions contain a new
+  constructor, the exporter refuses `Holds`/`HoldsF` proofs and
+  counterexamples. Under the v1 `Interp.real`, every open construct is
+  undefined, so such a proof would be vacuous, or a counterexample
+  meaningless. The exporter also checks that every head symbol of the rule
+  is listed in `hs`, and that each listed `HeadSem` is the constant
+  registered for its symbol (the `@[osr_head]` attribute: one per symbol).
+- **Function metavariables are free.** `E` is quantified, and nothing
+  constrains `E.fn`, so a theorem about `fn "u" [x]` holds for every
+  function `u` with every domain. A counterexample may choose `u`, because
+  the rule claims all of them.
+
+## 1. Syntactic predicates
+
+Rubi's predicates inspect how a term is written. OSR states rules about
+values. Each predicate gets a **meaning on values** in one of four ways. In
+every case, the statement covers every instance Rubi applies the rule to:
+Rubi's test implies the meaning (soundness obligation, reviewed per head
+like a registry mapping).
+
+| Reading | Meaning | Predicates |
+|---|---|---|
+| **Shape** | the predicate fixes the form of a wildcard; the generator replaces it by that form with new metavariables (as `LinearQ`/`QuadraticQ` already are) | `BinomialQ[u, x]` → `a + b x^n`; `TrinomialQ` → `a + b x^n + c x^(2n)`; `PowerQ`, `MonomialQ`, `LinearPairQ`, `QuotientOfLinearsQ`, `PowerOfLinearQ` |
+| **Predicate head** (`Cond.pred`) | a property of the function of `x` the wildcard denotes | `PolyQ[u, x]`, `PolynomialQ[u, x]`: a polynomial function; `PolyQ[u, x, n]`: polynomial of degree `n`; `RationalFunctionQ[u, x]`: quotient of polynomial functions, defined off the zeros of the denominator; compound `FreeQ[e, x]`: `e` is constant in `x` on its domain; `EqQ`/`NeQ` between terms in `x`: equal (not equal) as functions (`osr1#identity`) |
+| **Value condition** (`Cond`, or a head in a `Cond`) | a property of the value | `Not[RationalQ[m]]` → `Cond.nrat`; `Denominator[m]`, `Numerator[m]`: heads defined where the value is rational (the prototype has `Denominator`); `IntegerPart`, `FractionalPart`, `Floor`, `Mod`, `GCD`, `Sign`, `OddQ`, `Divides`, `PerfectSquareQ`: heads on values |
+| **Inlined definition** | Rubi defines the predicate as a Boolean combination of numeric tests; the generator expands Rubi's definition into ordinary conditions | `IntBinomialQ`, `IntQuadraticQ`, `IntLinearQ`, `BinomialDegree`, `GeneralizedBinomialQ`/`TrinomialQ`. This needs Rubi's `IntegrationUtilityFunctions.m` at the pinned commit to be vendored (MIT, like the rules) |
+| **Guard, read as satisfied** | the test only steers Rubi between rules and implies nothing about values; dropping it states a **stronger** rule (as `heuristic:` findings do today) | `Not[MatchQ[…]]`, `Not[SumQ]`, `NonsumQ`, `InverseFunctionFreeQ`, `FalseQ[…]` (a helper failing), `Known*IntegrandQ`, `InertTrigFreeQ`, `ComplexFreeQ`, `CalculusFreeQ`, `IntegralFreeQ`, `PiecewiseLinearQ`, `AlgebraicFunctionQ` |
+
+A guard read as satisfied is recorded in a new finding, `syntactic:`, with
+the Rubi text. A refutation of such a rule refutes Rubi's rule only if the
+counterexample also passes the guard, as for `heuristic:` today.
+
+**Not[RationalQ]: a decision for you.** Reading it on values (`Cond.nrat`)
+is consistent with how v1 already reads `Not[IntegerQ]` (`nint`). But a
+symbolic `m` passes Rubi's test whatever value it later takes. One rule
+(9.1 #7: `Not[RationalQ[p]]` and `RationalQ[Simplify[p]]`) has conditions
+that are unsatisfiable on values. Recommendation: read on values; the
+generator detects unsatisfiable conditions (below) and reads the test as a
+guard in those cases.
+
+**Witness metavariables** cover helpers whose value depends on how a term
+is written. `IntPart[p]` and `FracPart[p]` become a new metavariable `k`
+with the contract `int k`, and `FracPart[p]` is `p - k`. The rule is
+stated for **every** integer `k`. Rubi's choice is one instance, so the
+proof covers it whatever the syntax was. Similarly, for
+`FreeFactors[u, x]`/`NonfreeFactors[u, x]` there are witnesses `c` and
+`w(x)` with `c` constant in `x` and `u(x) = c·w(x)` (an `identity`
+predicate). `CRule.witnesses` lists them. Well-formedness lets them occur
+outside the pattern. The engine computes them when it applies a rule (Rubi's
+own definition), and each contract has a **totality theorem** proved once:
+for every input some witness exists (`k = 0`; `c = 1, w = u`). Without it,
+a statement could be vacuous for some inputs.
+
+**`F_` and wildcards that depend on `x`** are function metavariables.
+Today the generator restricts such a wildcard to constants (an `eq_extra`
+finding). In v2 the generator states it as `fn "u" [x]`, which gives a
+stronger and more faithful statement. Existing stated rules keep their
+restricted statements. The newly expressible rules use the function form.
+`D[u, x]` of a function metavariable is the binder head `calculus1#diff`,
+defined where `u` is differentiable.
+
+**Non-vacuity of conditions, new tooling.** For each stated rule, the
+generator searches for an assignment that satisfies the conditions
+(numerically, as the existing screen does). If it finds none, it adds the
+finding `conditions: none found` to the rule. CI lists such rules.
+
+**How proofs use them.** `hE : E.Admits hs` gives, per head, the equation
+of its meaning (`E.Gives`). A proof rewrites with it: `simp only [hP] at
+hpoly` turns `E.pred polyQ …` into `IsPoly …`. A thin tactic,
+`osr_heads`, will do this automatically from `hE`.
+
+## 2. Polynomial schemas
+
+A polynomial wildcard `Px_` with `PolyQ[Px, x]` becomes `fn "Px" [x]` with
+the condition `Cond.pred rubi1#PolyQ "x" [fn "Px" [x]] []`, meaning "a
+polynomial function, defined everywhere". The statement quantifies over all
+`E`, and so over all polynomials of every degree: **one theorem covers every
+degree**. The polynomial helpers are binder heads in `OSR/Heads/Polynomial`,
+built on Mathlib's `Polynomial` (unique over an infinite field, by
+`Polynomial.funext`):
+
+| Rubi | v2 | Meaning |
+|---|---|---|
+| `PolynomialQuotient[P, Q, x]` | `bind rubi1#PolynomialQuotient x [P, Q] [x]` | `(p / q).eval x`; defined when both are polynomials and `q ≠ 0` |
+| `PolynomialRemainder[P, Q, x]` | `bind …PolynomialRemainder …` | `(p % q).eval x`; same domain |
+| `Coeff[P, x, k]` | `bind …Coeff x [P] [k]` | `p.coeff k`; defined for a natural `k` |
+| `Expon[P, x]` | `bind …Expon x [P] []` | `p.natDegree` |
+| `Sum[t, {k, a, b}]` | `bind arith1#sum k [t] [a, b]` | the finite sum over the integers `a..b`; defined when `a`, `b` are integers and every term is defined |
+| `EqQ[R, 0]` with `R` in `x` | `pred osr1#identity x [R, 0] []` | equal as functions |
+
+Proved in the prototype: Rubi 1.1.1.5 #3 (below) for every polynomial
+`Px`, as Rubi states it. The degenerate divisor `a = b = 0` needs no added
+condition: the remainder is undefined there, so the condition
+`EqQ[PolynomialRemainder[…], 0]` fails.
+
+## 3. Sharing and local constants
+
+- `With[{u = IntHide[f, x]}, … u … Int[… u …, x]]` (integration by parts,
+  270 rules): **one** residual integral `I1` is used several times and
+  inside a later residual integrand. The new shape
+  `Shape.antiderivShared` has the statement `AntiderivSharedHolds`. It is
+  v1's `AntiderivRecHolds` with residual integrands that may mention
+  earlier holes: for every choice of `Φ` with `Φ_i' = H_i(t)` (where `H_i`
+  reads earlier holes through `Φ`) at `t`, the result has derivative `F(t)`.
+  Definedness of each `H_i` near `t` moves inside the `∀ Φ`, because it may
+  depend on earlier holes. The statement is pointwise, as in v1, so it is
+  never vacuous: affine `Φ_i` chosen one after another always satisfy the
+  hypotheses. `IntHide` is read as `Int` (eager versus lazy evaluation has
+  no meaning on values).
+- `Module[{q = e}, …]` and `With` below the top of the result (132 rules):
+  the generator substitutes, as it already does for a top-level `With`.
+  This needs no core change. A local that binds an antiderivative goes
+  through `antiderivShared`. Locals followed by `Condition[…, FreeQ[c, x]]`
+  give a compound-`FreeQ` predicate on the substituted term.
+  `CompoundExpression` and uninitialized locals stay unsupported (about 20
+  rules).
+
+## 4. The imaginary unit
+
+`ImaginaryI` is the head `nums1#i` with no arguments
+(`OSR/Heads/ImaginaryUnit`). It means `Complex.I` over ℂ and has **no real
+meaning**, so a rule that uses it is supported over ℂ only. `Complex[a, b]`
+becomes `a + b·i`. This states 228 rules, provable over ℂ.
+
+Option, for a later decision: many of these rules are real identities
+written through complex intermediates, such as `ArcTan` as a difference of
+logarithms. A versioned extension `real_line/1`, like `fractional_powers/1`,
+would state them over ℝ for a real variable and real parameters, with
+complex values: `HasDerivAt (fun v : ℝ => evalC G v) (evalC F t) t`. This
+needs no core change, and would make these rules provable "over ℝ". It is
+not part of core v2.
+
+## 5. Rubi's expansion helpers
+
+`ExpandTrig[u, x]`, `ExpandTrig[u, v, x]`, `ExpandTrigReduce[…]`,
+`ExpandTrigToExp`, `TrigExpand`, `ActivateTrig`, `DeactivateTrig`,
+`ExpandLinearProduct`, `Factor` and `NormalizePowerOfLinear` all **preserve
+value**. Each is read as the value it computes (`u`, or `u·v`), like
+`ExpandIntegrand` today, with an `expansion:` finding. A rule
+`Int[F] → Int[ExpandTrig[F]]` then states `∫F = ∫F`. It is true and proved
+by one generic lemma (`antiderivRec_self`). Its mathematical content is in
+Rubi's expansion, which is a rewrite system, not an integration rule.
+Certifying the expansions is separate work for the Trigonometry or Algebra
+rule sets, and is not part of v2. Rubi's `Simp`/`Dist` precedent covers
+this reading.
+
+## 6. Modular semantics
+
+- `Interp` gets one field, `ext : Ext α`, which defaults to "nothing
+  interpreted". The v1 heads (`Op1`, `Op2`, `Const`) stay in the core: moving
+  them would change every existing statement.
+- A **new head** is a `HeadSem` value in `OSR/Heads/<Name>.lean`, tagged
+  `@[osr_head]`. It imports only the core and the Mathlib files its meaning
+  needs (the prototype `Heads/Gamma.lean` imports
+  `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` only). Adding it changes no
+  core module and rebuilds nothing else.
+- **Dispatch** goes through the interpretation, not a monolith:
+  `eval (.head s args) = I.ext.head s (args.map eval)`. A rule's statement
+  `HoldsX hs r d` names the head meanings it uses (`hs`), and
+  `E.Admits hs` pins them. A certificate for a rule therefore loads the
+  core, the rule's section module and the head modules in `hs`, and nothing
+  else.
+- **Registry and assurance:** each `@[osr_head]` declaration carries the
+  data of today's `Interpretation` (OpenMath symbol, assurance, definedness
+  prose, obligations). The exporter collects the attribute instead of the
+  hand list in `Semantics.lean`. Uniqueness per symbol is checked.
+- **Special functions** (about 585 rules: PolyLog, ProductLog, Elliptic,
+  Fresnel, Erf/Erfi/Erfc, Gamma, CosIntegral, Hypergeometric2F1, …) are
+  unblocked by the mechanism, one module per head. Their definitions
+  (often as integrals, where Mathlib lacks them) are separate later work and
+  are not part of v2. Gamma and LogGamma exist in Mathlib and could come
+  first.
+
+`Expr` is a nested inductive (`List Expr`), so `deriving DecidableEq` fails.
+The prototype writes `DecidableEq` by mutual structural recursion (about 50
+lines) and checks it with `decide`.
+
+## 7. Narrowing `import Mathlib`
+
+`OSR/Registry.lean` imports about 12 Mathlib modules instead of all of
+Mathlib (`~/ws/osr-certbench/CertBench/narrow/registry_narrow.txt`). That
+halves the per-process cost (6.6 → 2.9 s CPU, 3.0 → 1.3 GB, measured).
+The floor stays at about 2,600 Mathlib modules for v1 rules, because
+`Interp.complex` needs complex arctan and the other v1 heads. Rules that use
+only new heads in later work could go lower.
+
+Migration, from the blast report (`blast_report.txt`, 173 modules):
+
+| Cause | Modules | Fix |
+|---|---|---|
+| `Real.pi_gt_three`/`pi_lt_d2` (`Mathlib.Analysis.Real.Pi.Bounds`) | 145 (mostly `Handoff/Lp53Ref*`, `Lp60Cx*`, `Lp61Cx*`, generated outside this repository by the upstream author's transport tool) | add the import to the few root modules (`Lp53RefR*`) that the others import; with section-based modules (section 8) it goes into the section's proofs module, written by the rename script |
+| `Trigonometric.InverseDeriv` | 5 + `Calculus.Catalog` | explicit import |
+| `Topology.Order.LowerUpperTopology`, `Real.Sign`, `Gamma.Basic`, `DiophantineApproximation`, `UniqueFactorizationDomain.Finsupp`, `Real.OfDigits`, `Normed.Lp.lpSpace` | about 15 | explicit import of the one module each needs |
+| `OSR.Export` (`LinearAlgebra.Complex.Orientation`) | 1 | explicit import |
+
+The rename script (section 8) computes each new module's imports from the
+constants it uses, so the import fix and the rename are one mechanical
+step. **Stopgap list** (modules allowed `import Mathlib`): none expected. If
+a module fails, it goes on a list in this document, with the reason.
+
+## 8. Module layout and names
+
+Today a module is named after the batch that produced it
+(`IntegrationRec296`, `Lp62Cx32`, `Handoff/NextInvMisc315R1`), and one
+section's theorems are spread over a median of 16 namespaces (up to 80 for
+7.3.4). One namespace mixes a median of 2 sections (up to 52).
+
+### Layout (the rule's file follows from its Rubi id)
+
+```
+OSR/Rubi/C<chapter>/S<section>/Stated.lean     generated: rule data and catalogue entries
+OSR/Rubi/C<chapter>/S<section>/Proofs.lean     proofs and counterexamples, ℝ and ℂ, v1 and fractional
+OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean  instead, for a section with more than 50 rules: rules 50(k-1)+1 … 50k
+OSR/Rubi/C<chapter>/S<section>/Lemmas.lean     helper lemmas used by this section only
+OSR/Rubi/C<chapter>/S<ancestor>/Lemmas.lean    helper lemmas shared by several sections: the lowest common section
+OSR/Heads/<Name>.lean                          head meanings (section 6)
+OSR/Toolkit/<Concept>.lean                     general toolkits, kept by concept (FractionalPower toolkits, SymDeriv, ComplexArctan, …)
+```
+
+For example, Rubi 1.1.1.2 #57 is in `OSR/Rubi/C1/S1_1_1_2/Proofs2.lean`
+if the section has more than 50 rules, and in `Proofs.lean` otherwise. The
+section sizes are fixed by the vendored rule lists, so the layout is
+stable.
+
+Rules per module, from the current export: today there are 761 proof
+namespaces, with a median of 4 rules each (maximum 185). A section's rules
+are spread over a median of 16.5 of them. After the rename: 171 sections
+have rules (median 30 rules, maximum 244), which gives 242 proof modules
+(46 sections split at 50 rules) and 171 `Stated` modules. **Each rule is in
+exactly one proofs module.** There are about 24,000 theorem declarations,
+about 10,000 of them helpers. Each helper moves by where it is used: to its
+section's `Lemmas`, or to the lowest common ancestor section's `Lemmas`.
+Helpers keep their names unless two clash in the new namespace; then the
+old module's short name is prefixed. Non-Rubi modules (Trigonometry,
+Algebra, Logic, Calculus, the core) keep their names.
+
+### Names (derived from the Rubi id, stable)
+
+| Kind | Convention | Example |
+|---|---|---|
+| section namespace | `OSR.Rubi.S<section, dots as _>` | `OSR.Rubi.S1_1_1_2` |
+| rule (Rubi 4.17.3.0 release numbering) | `rule<n>` | `rule5` |
+| rule (later rule list numbering, `data/rubi-rules.tsv`) | `listRule<n>` | `listRule169` |
+| qualifier (variant) | `_<qualifier>` in lowerCamelCase, from the rule id's suffix, full words | `rule20_nondegenerate`, `listRule12_nondegenerateCorrected` |
+| qualifier from a source sub-list (`misc`, `old`, `expo`, …) | spelled out in the reviewed qualifier table | `listRule21_miscellaneous` |
+| proof, v1 statement | `<rule>_real` / `<rule>_complex` | `rule5_real` |
+| proof, `fractional_powers/1` | `<rule>_fractional_real` / `_complex` | `rule5_fractional_real` |
+| counterexample | `<rule>[_fractional]_counterexample_real` / `_complex` | `listRule23_counterexample_real` |
+| v2 statement (open heads) | `<rule>_v2_real` / `_complex` (`HoldsX`); `_v2fractional_…` for `HoldsFX` | `listRule12_v2_complex` |
+
+The rule ids in the exported JSON (`integration.rubi_1_1_1_2_r5`, …) are
+the interchange identity used by engines and the status page. **I propose
+keeping them unchanged.** The 349 hand-named ids (such as
+`integration.sin_x_log_times_log_nondegenerate`) could be renamed to the
+mechanical form at the same time, but that breaks outside consumers: a
+decision for you.
+
+Sample, 20 of 11,761 (old theorem → new theorem; the module follows the
+layout):
+
+| Old | New |
+|---|---|
+| `OSR.Rubi.Section1_1_1_2.r1112c5_holdsF_real` | `OSR.Rubi.S1_1_1_2.rule5_fractional_real` |
+| `OSR.Rubi.Section1_1_1_3.r1113c1_holdsF_complex` | `OSR.Rubi.S1_1_1_3.rule1_fractional_complex` |
+| `OSR.Rubi.Section7.atanhPowerParts_holdsF_real` | `OSR.Rubi.S7_3_1.rule1_fractional_real` |
+| `OSR.Rubi.Section4_5_3.rubi4541r2Nondeg_holdsF_complex` | `OSR.Rubi.S4_5_4_1.listRule2_nondegenerate_fractional_complex` |
+| `OSR.Rubi.Section7Stated.rubi731r169_holdsF_real` | `OSR.Rubi.S7_3_1.listRule169_fractional_real` |
+| `OSR.IntegrationRec191.rubi4542r23_counterexample_real` | `OSR.Rubi.S4_5_4_2.listRule23_counterexample_real` |
+| `OSR.Rubi.Section4_1_1.r4102c20Nondeg_holdsF_complex` | `OSR.Rubi.S4_1_0_2.rule20_nondegenerate_fractional_complex` |
+| `OSR.Rubi.Section1StatedQuadratic.rubi1215r9_holdsF_real` | `OSR.Rubi.S1_2_1_5.listRule9_fractional_real` |
+| `OSR.Rubi.Section2_3_6StatedCounterexamples.rubi23r15_counterexample_holdsF_real` | `OSR.Rubi.S2_3.listRule15_fractional_counterexample_real` |
+| `OSR.Lp62Cx28.rubi4142r11_counterexample_complex` | `OSR.Rubi.S4_1_4_2.listRule11_counterexample_complex` |
+| `OSR.IntegrationRec126.rubi734mr21_counterexample_real` | `OSR.Rubi.S7_3_4.listRule21_miscellaneous_counterexample_real` |
+| `OSR.Lp37SourceCuts.rubi_4_3_10_r11_refuted_complex` | `OSR.Rubi.S4_3_10.listRule11_source_counterexample_complex` |
+| `OSR.IntegrationRec125.rubi731r31_counterexample_real` | `OSR.Rubi.S7_3_1.listRule31_counterexample_real` |
+| `OSR.Rubi.Section3.rubi33r1Nondeg_holdsF_real` | `OSR.Rubi.S3_3.listRule1_nondegenerate_fractional_real` |
+| `OSR.Rubi.Section4StatedPowers.rubi4121r97_holdsF_real` | `OSR.Rubi.S4_1_2_1.listRule97_fractional_real` |
+| `OSR.IntegrationRec29.rubi1236r3_counterexample_real` | `OSR.Rubi.S1_2_3_6.listRule3_counterexample_real` |
+| `OSR.Rubi.Section1StatedCounterexamplesB.rubi1128r96_counterexample_holdsF_real` | `OSR.Rubi.S1_1_2_8.listRule96_fractional_counterexample_real` |
+| `OSR.Lp53RefR7.r71_counterexample_real` | `OSR.Rubi.S6_7_9.rule33_counterexample_real` |
+| `OSR.IntegrationRec246.rubi479r48Nondeg_complex` | `OSR.Rubi.S4_7_9.listRule48_nondegenerate_complex` |
+| `OSR.IntegrationRec95.sinXLogNondeg_real` (`integration.sin_x_log_times_log_nondegenerate`) | `OSR.Rubi.S4_7_8.listRule45_nondegenerate_real` |
+
+The rule declarations rename the same way (`r1112c5` → `OSR.Rubi.S1_1_1_2.rule5`).
+
+### Tools (phase 2)
+
+- `scripts/rename_v2/plan.py` writes `data/rename-v2.tsv` (old name, new
+  name, old module, new module) for every declaration. It fails on any
+  collision; a first dry run found 80 collisions, all from id qualifiers not
+  yet in the table.
+- `scripts/rename_v2/references.lean` elaborates each module and emits every
+  resolved constant reference with its position, from the info trees.
+  Renaming works on **resolved references**, not text, so short names under
+  `open`/`namespace`, and the ``` ``name ``` and `` `name `` literals in
+  catalogue entries, are all found.
+- `scripts/rename_v2/apply.py` moves each declaration by its
+  `DeclarationRanges`, rewrites references, computes each new module's
+  imports from the constants it uses (this is also the import narrowing),
+  and deletes the old files. **No aliases** are kept.
+- `scripts/rename_v2/port_branch.py BRANCH` ports an open contributor
+  branch, such as dtj2000's PRs. It takes the branch's diff against
+  cd398a4, elaborates the changed files against the old names, applies the
+  same map, puts each new theorem into its section's proofs module by its
+  rule, and commits the result on top of core v2. Anything it cannot place
+  (a new helper used across sections) it lists for a person to place.
+- Generators and exporters use the new names and paths:
+  `state_rubi_rules.py` (layout, `rule<n>`, the v2 constructs),
+  `status_inventory.py`, `aggregate.py`, `export.py`/`Export.lean` (the
+  `HoldsX` statements, the `@[osr_head]` registry), `check_file.py`,
+  `verify_changed.py`, the site's theorem links, `CONTRIBUTING.md`,
+  `AGENTS.md`, `docs/worked-example.md`.
+
+## 9. Migration
+
+- **Existing proved rules:** statements unchanged, proofs unchanged except
+  for the mechanical rename and move (section 8) and the import fix
+  (section 7).
+- **Contributors:** a rule that uses no new construct is written as today.
+  A newly statable rule is proved against `CRule.HoldsX hs r d`: `intro E hE`,
+  then `osr_heads` (or `simp only [hX] at …` with the head equations), then
+  the usual v1 proof. Open PRs, including dtj2000's, are ported by
+  `port_branch.py`. We run it for them and push the result to a branch they
+  can take; we post nothing without your go-ahead.
+- `UPGRADE-NOTES.md` gets a "core v2" section; `CONTRIBUTING.md` gets the
+  new names and layout.
+
+## 10. Unlock counts and order
+
+Counts are from a multi-blocker scan of the Rubi source of all 3,015
+unsupported rules (`generated/*.report.json` records only the first
+blocker). A rule counts as unlocked when none of its constructs remains
+unsupported. These are upper estimates: the generator can still refuse a
+rule for reasons the scan does not see, such as a condition on `x`.
+
+| Item | Rules blocked only by this item | Rules touched | Cumulative, in this order |
+|---|---|---|---|
+| 1. syntactic predicates, witnesses, function metavariables | 897 | 1,404 | 897 |
+| 2. polynomial schemas | 367 | 597 | 1,333 |
+| 3. sharing and local constants | 212 | 404 | 1,709 |
+| 4. imaginary unit (ℂ only) | 215 | 259 | 1,926 |
+| 5. expansion helpers (identity reading) | 142 | 291 | 2,191 |
+| 6. special-function heads (mechanism only; meanings later) | 520 | 591 | (2,776 once the heads have meanings) |
+| still blocked | | | 239 (`SubstFor` 80, `FunctionOfQ` 78, `ReplaceAll` 47, `DerivativeDivides` 28, `Part` 22, …) |
+
+Order of implementation: core constructs and statements (6), then 1, 2, 3,
+5 and 4 in the generator, then the narrowed imports and the rename (7, 8)
+as the last step before the single rebuild.
+
+## 11. Prototype evidence
+
+`CoreV2Proto/` builds with no `sorry`, `admit` or `native_decide`. It needs
+only `lake env lean` per file.
+
+- `Core.lean`: the v2 `Expr` (with hand-written `DecidableEq`), `Ext`,
+  `Interp2`, mutual `eval`/`evalList`/`evalFns`/`Defined`, `Cond` with
+  `pred`/`nrat`, `Meaning`, `HeadSem`, `Ext.Gives`/`Admits`, `Supported`,
+  **`admits_nonempty` (non-vacuity, proved)**, and the statement
+  `RuleV2.HoldsReal`.
+- `Heads/Polynomial.lean`, `Heads/Gamma.lean`, `Heads/Denominator.lean`:
+  head meanings in their own modules. The core never mentions them.
+- `Examples.lean`:
+  - Rubi 9.1 #12, `Int[a u] → a Int[u]` with `u` a function metavariable:
+    **proved** for every function (`r91n12_holds`).
+  - The false variant `Int[a u] → a² Int[u]`: **refuted**
+    (`r91n12Wrong_refuted`). A function metavariable does not make a
+    statement vacuous or trivially provable.
+  - Rubi 1.1.1.5 #3, `Int[Px (a+bx)^m (c+dx)^n] → Int[PolynomialQuotient[Px,
+    a+bx, x] (a+bx)^(m+1) (c+dx)^n]` with `PolyQ` and remainder zero:
+    **proved for every polynomial `Px` of every degree** (`r11153_holds`),
+    using `Polynomial.funext` and `EuclideanDomain.div_add_mod`.
+
+## 12. Rebuild cost
+
+Changing `Expr`/`Interp` invalidates every module (about 1,500 today,
+about 600 after the restructure). From Lake's per-module times in local
+logs (median 6 s, mean 12 s, `Integration.lean` 336 s), the full rebuild
+is about 5–8 CPU-hours, or 2–3 hours of wall time at the machine's 3 Lean
+slots. The narrowed import takes about 3 s and 1.7 GB off every module.
+Contributors pay the same once; there is no published olean cache. After
+v2, adding a head or a section rebuilds only its own modules.
+
+**Measured (12-21).** The full v2 rebuild took 2,058 s wall time and 8,552 s
+user time with 8 Lake jobs at one thread each. That is about 4.5 busy cores
+out of 8 (4 performance cores and 4 efficiency cores).
+`C1.S1_1_1_3.Proofs5` (850 s) ran alone for the last 200 s, so it and
+`C6.S6_7_6.Proofs1` are split into five modules each (`SPLIT_UNITS` in
+`scripts/rename_v2/plan.py`).
+
+**Profiles in every build.** The library builds with Lean's profiler on
+(`weakLeanArgs` in `lakefile.toml`). Its cost is not measurable. Every
+build log therefore lists, per module, the cumulative time per category
+(`simp`, `omega`, typeclass inference, and so on).
+
+Per-declaration times need `-Dtrace.profiler=true` as well. That costs
+26%, so it is added only for a profiling build.
+
+`python3 scripts/build_profile.py LOG` lists the slowest modules,
+declarations and categories.
+
+## New names for approval
+
+Core: `Expr.head`, `Expr.fn`, `Expr.bind`, `Cond.pred`, `Cond.nrat`,
+`Interp.ext`, `Ext` (fields `head`, `headDefined`, `bind`, `bindDefined`,
+`pred`, `fn`, `fnDefined`), `Ext.none`, `PFun` (`val`, `dom`), `Meaning`
+(`point`, `binder`, `predicate`), `HeadSem` (`sym`, `real`, `complex`),
+`Ext.Gives`, `Ext.Admits`, `Supported`, `admits_nonempty`,
+`Interp.withExt`, `CRule.HoldsX`, `CRule.HoldsFX`, `Shape.antiderivShared`,
+`AntiderivSharedHolds`, `CRule.witnesses`, attribute `@[osr_head]`, tactic
+`osr_heads`, findings `syntactic:` and `expansion:`.
+
+Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
+`rubi1#PolynomialQuotient`, `rubi1#PolynomialRemainder`, `rubi1#Coeff`,
+`rubi1#Expon`), `osr1#identity`, `osr1#constant` (compound `FreeQ`),
+`OSR/Heads/Denominator` (`rubi1#Denominator`, `rubi1#Numerator`),
+`OSR/Heads/ImaginaryUnit` (`nums1#i`), `OSR/Heads/Derivative`
+(`calculus1#diff` as a binder), `OSR/Heads/Sum` (`arith1#sum`),
+`OSR/Heads/Gamma` (`hypergeo0#gamma`). The `rubi1` and `osr1` names are
+new content dictionaries for Rubi's helpers and OSR's predicates; OpenMath
+has no standard symbol for them.
+
+Layout and names: `OSR/Rubi/C<n>/S<section>/{Stated,Proofs,Proofs<k>,Lemmas}.lean`,
+`OSR/Heads/`, `OSR/Toolkit/`, namespace `OSR.Rubi.S<section>`, `rule<n>`,
+`listRule<n>`, `_<qualifier>`, `_real`/`_complex`, `_fractional_`,
+`_counterexample_`, `_v2_`, `_v2fractional_`, `data/rename-v2.tsv`,
+`scripts/rename_v2/`.

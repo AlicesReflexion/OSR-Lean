@@ -1,12 +1,18 @@
-name: Problem in a rule
+name: A rule looks wrong
 description: A rule is transcribed wrongly, a statement or finding is wrong, or a status looks wrong.
+title: "Rule <section> #<n>: "
 labels: ["rule problem"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you: a wrong statement is the most expensive kind of bug here, because a proof of it is worthless. Don't fix a statement in a proof pull request; report it here, and keep working on other rules.
   - type: input
     id: rule
     attributes:
       label: Rule
-      description: Section and number, and the OSR id if the rule is stated, for example `7.1.1 #2` / `integration.rubi_7_1_1_r2`.
+      description: Section and number, and the OSR id or declaration if you know it.
+      placeholder: "7.1.1 #2 / integration.rubi_7_1_1_r2 / OSR.Rubi.S7_1_1.rule2"
     validations:
       required: true
   - type: dropdown
@@ -15,10 +21,12 @@ body:
       label: Kind of problem
       options:
         - The Lean statement does not match Rubi's rule (pattern, conditions, or result)
-        - The rule in data/rubi-rules.tsv does not match Rubi
+        - The rule in data/rubi-rules.tsv or data/rubi-release-rules.tsv does not match Rubi
+        - A condition was read too strongly or too weakly (a syntactic or heuristic test)
         - A finding is wrong or misleading
         - The status on the status page or in STATUS.md looks wrong
-        - A symbol is interpreted wrongly (registry or mapping)
+        - A symbol or head is interpreted wrongly (OSR/Heads, the registry)
+        - The rule looks vacuous (its conditions can never hold)
         - Something else
     validations:
       required: true
@@ -35,3 +43,11 @@ body:
       label: Evidence
       description: A witness (values of the metavariables and a point), a Lean snippet, or a reference to Rubi's source.
       render: lean
+  - type: dropdown
+    id: blocking
+    attributes:
+      label: Does it block a unit you hold?
+      options:
+        - "No"
+        - "Yes: I skipped the rule and went on"
+        - "Yes: I am stuck"

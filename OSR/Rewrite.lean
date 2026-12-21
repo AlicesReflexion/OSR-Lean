@@ -52,11 +52,48 @@ theorem Extends.refl (σ : Subst) : σ.Extends σ := fun _ _ h => h
 theorem Extends.trans {σ τ υ : Subst} (h₁ : σ.Extends τ) (h₂ : τ.Extends υ) :
     σ.Extends υ := fun n e h => h₂ n e (h₁ n e h)
 
+/-- A name not in `avoid`: a run of `v` longer than every name in it. -/
+def fresh (avoid : List String) : String :=
+  String.ofList (List.replicate (avoid.foldr (fun s m => max s.length m) 0 + 1) 'v')
+
+theorem length_le_foldr : ∀ (avoid : List String), ∀ s ∈ avoid,
+    s.length ≤ avoid.foldr (fun s m => max s.length m) 0
+  | [], _, h => by simp at h
+  | t :: ts, s, h => by
+    simp only [List.foldr_cons]
+    rcases List.mem_cons.1 h with rfl | h
+    · exact le_max_left _ _
+    · exact le_trans (length_le_foldr ts s h) (le_max_right _ _)
+
+theorem fresh_not_mem (avoid : List String) : fresh avoid ∉ avoid := by
+  intro h
+  have := length_le_foldr avoid _ h
+  simp [fresh, String.length_ofList, List.length_replicate] at this
+
 end Subst
 
 namespace Expr
 
-/-- Simultaneous substitution of variables. -/
+/-- Variable occurrences, with repetitions, left to right.  The bound variable
+of a binder head is not free in its bodies. -/
+def varList : Expr → List String
+  | .var n => [n]
+  | .int _ | .const _ | .nil => []
+  | .app1 _ a => a.varList
+  | .app2 _ a b => a.varList ++ b.varList
+  | .pow a e => a.varList ++ e.varList
+  | .cons a r => a.varList ++ r.varList
+  | .head _ a | .fn _ a => a.varList
+  | .bind _ x b a => (b.varList.filter (· != x)) ++ a.varList
+
+/-- The names a renamed bound variable of `bind _ x b _` must avoid under `σ`:
+the variables of the images of the bodies' free variables. -/
+def bindAvoid (σ : Subst) (x : String) (b : Expr) : List String :=
+  (b.varList.filter (· != x)).flatMap fun n => (σ.apply n).varList
+
+mutual
+/-- Simultaneous substitution of variables.  Under a binder head the bound
+variable is renamed to a fresh one (`Subst.fresh`), so no image is captured. -/
 def subst (σ : Subst) : Expr → Expr
   | .var n => σ.apply n
   | .int z => .int z
@@ -64,14 +101,21 @@ def subst (σ : Subst) : Expr → Expr
   | .app1 o a => .app1 o (a.subst σ)
   | .app2 o a b => .app2 o (a.subst σ) (b.subst σ)
   | .pow a e => .pow (a.subst σ) (e.subst σ)
+  | .nil => .nil
+  | .cons a r => .cons (a.subst σ) (r.substArgs σ)
+  | .head s a => .head s (a.substArgs σ)
+  | .fn f a => .fn f (a.substArgs σ)
+  | .bind s x b a =>
+    .bind s (Subst.fresh (bindAvoid σ x b))
+      (b.substArgs ((x, .var (Subst.fresh (bindAvoid σ x b))) :: σ)) (a.substArgs σ)
 
-/-- Variable occurrences, with repetitions, left to right. -/
-def varList : Expr → List String
-  | .var n => [n]
-  | .int _ | .const _ => []
-  | .app1 _ a => a.varList
-  | .app2 _ a b => a.varList ++ b.varList
-  | .pow a e => a.varList ++ e.varList
+/-- Substitution in the elements of an argument list.  A tail that is not a
+list is left as it is: it is not a list of arguments, and has no value. -/
+def substArgs (σ : Subst) : Expr → Expr
+  | .nil => .nil
+  | .cons a r => .cons (a.subst σ) (r.substArgs σ)
+  | e => e
+end
 
 end Expr
 
@@ -172,6 +216,8 @@ theorem matchAux_spec : ∀ (p e : Expr) (σ σ' : Subst), matchAux p e σ = som
       refine ⟨hext₁.trans hext₂, fun τ hτ => ?_⟩
       simp [Expr.subst, hsub₁ τ (hext₂.trans hτ), hsub₂ τ hτ]
     · cases h
+  | .nil, _, _, _, h | .cons _ _, _, _, _, h | .head _ _, _, _, _, h | .fn _ _, _, _, _, h
+  | .bind _ _ _ _, _, _, _, h => by simp [matchAux] at h
 
 theorem matchExpr_subst {p e : Expr} {σ : Subst} (h : matchExpr p e = some σ) :
     p.subst σ = e :=
@@ -185,6 +231,236 @@ variable {α : Type} [Field α]
 def Subst.env (I : Interp α) (env : String → α) (σ : Subst) : String → α :=
   fun n => eval I env (σ.apply n)
 
+theorem update_eq_of {ρ ρ' : String → α} {x n : String} (v : α)
+    (h : n ≠ x → ρ n = ρ' n) : Function.update ρ x v n = Function.update ρ' x v n := by
+  by_cases hnx : n = x
+  · subst hnx; simp
+  · simp [Function.update_of_ne hnx, h hnx]
+
+theorem mem_varList_bind {s : OMSymbol} {x n : String} {b a : Expr} :
+    n ∈ (Expr.bind s x b a).varList ↔ (n ∈ b.varList ∧ n ≠ x) ∨ n ∈ a.varList := by
+  simp [Expr.varList, List.mem_filter, bne_iff_ne]
+
+namespace Calculus
+
+mutual
+
+/-- The value of an expression only depends on its free variables. -/
+theorem eval_congr (I : Interp α) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) → eval I ρ e = eval I ρ' e
+  | .var n, _, _, h => by simpa [eval, Expr.varList] using h n (by simp [Expr.varList])
+  | .int _, _, _, _ => by simp [eval]
+  | .const c, _, _, _ => by cases c; simp [eval]
+  | .app1 o a, ρ, ρ', h => by
+    have := eval_congr I a (ρ := ρ) (ρ' := ρ') (by simpa [Expr.varList] using h)
+    cases o <;> simp [eval, this]
+  | .app2 o a b, ρ, ρ', h => by
+    have ha := eval_congr I a (ρ := ρ) (ρ' := ρ')
+      (fun n hn => h n (by simp [Expr.varList, hn]))
+    have hb := eval_congr I b (ρ := ρ) (ρ' := ρ')
+      (fun n hn => h n (by simp [Expr.varList, hn]))
+    cases o <;> simp [eval, ha, hb]
+  | .pow a b, ρ, ρ', h => by
+    have ha := eval_congr I a (ρ := ρ) (ρ' := ρ')
+      (fun n hn => h n (by simp [Expr.varList, hn]))
+    have hb := eval_congr I b (ρ := ρ) (ρ' := ρ')
+      (fun n hn => h n (by simp [Expr.varList, hn]))
+    simp [eval, ha, hb]
+  | .nil, _, _, _ => by simp [eval]
+  | .cons _ _, _, _, _ => by simp [eval]
+  | .head s a, ρ, ρ', h => by
+    simp only [eval]
+    rw [evalArgs_congr I a (by simpa [Expr.varList] using h)]
+  | .fn f a, ρ, ρ', h => by
+    simp only [eval]
+    rw [evalArgs_congr I a (by simpa [Expr.varList] using h)]
+  | .bind s x b a, ρ, ρ', h => by
+    simp only [eval]
+    rw [evalBodies_congr I x b (fun n hn hnx => h n (mem_varList_bind.2 (Or.inl ⟨hn, hnx⟩))),
+      evalArgs_congr I a (fun n hn => h n (mem_varList_bind.2 (Or.inr hn)))]
+
+theorem evalArgs_congr (I : Interp α) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
+      evalArgs I ρ e = evalArgs I ρ' e
+  | .cons a r, ρ, ρ', h => by
+    simp only [evalArgs]
+    rw [eval_congr I a (fun n hn => h n (by simp [Expr.varList, hn])),
+      evalArgs_congr I r (fun n hn => h n (by simp [Expr.varList, hn]))]
+  | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
+  | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalArgs]
+
+theorem evalBodies_congr (I : Interp α) (x : String) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, n ≠ x → ρ n = ρ' n) →
+      evalBodies I ρ x e = evalBodies I ρ' x e
+  | .cons c r, ρ, ρ', h => by
+    simp only [evalBodies]
+    rw [evalBodies_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
+    congr 1
+    funext v
+    exact eval_congr I c (fun n hn =>
+      update_eq_of v (fun hnx => h n (by simp [Expr.varList, hn]) hnx))
+  | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
+  | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalBodies]
+
+theorem evalFns_congr (I : Interp α) (x : String) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, n ≠ x → ρ n = ρ' n) →
+      evalFns I ρ x e = evalFns I ρ' x e
+  | .cons c r, ρ, ρ', h => by
+    simp only [evalFns]
+    rw [evalFns_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
+    have hc : ∀ v, ∀ n ∈ c.varList, Function.update ρ x v n = Function.update ρ' x v n :=
+      fun v n hn => update_eq_of v (fun hnx => h n (by simp [Expr.varList, hn]) hnx)
+    congr 2
+    · funext v; exact eval_congr I c (hc v)
+    · funext v; exact propext (defined_congr I c (hc v))
+  | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
+  | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalFns]
+
+/-- Definedness only depends on the free variables. -/
+theorem defined_congr (I : Interp α) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
+      (Defined I ρ e ↔ Defined I ρ' e)
+  | .var _, _, _, _ => by simp [Defined]
+  | .int _, _, _, _ => by simp [Defined]
+  | .const _, _, _, _ => by simp [Defined]
+  | .app1 o a, ρ, ρ', h => by
+    have h' : ∀ n ∈ a.varList, ρ n = ρ' n := by simpa [Expr.varList] using h
+    have hd := defined_congr I a h'
+    have he := eval_congr I a h'
+    cases o <;> simp [Defined, hd, he]
+  | .app2 o a b, ρ, ρ', h => by
+    have ha' : ∀ n ∈ a.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
+    have hb' : ∀ n ∈ b.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
+    have hda := defined_congr I a ha'
+    have hdb := defined_congr I b hb'
+    have hea := eval_congr I a ha'
+    have heb := eval_congr I b hb'
+    cases o <;> simp [Defined, hda, hdb, hea, heb]
+  | .pow a b, ρ, ρ', h => by
+    have ha' : ∀ n ∈ a.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
+    have hb' : ∀ n ∈ b.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
+    simp [Defined, defined_congr I a ha', defined_congr I b hb', eval_congr I a ha',
+      eval_congr I b hb']
+  | .nil, _, _, _ => by simp [Defined]
+  | .cons _ _, _, _, _ => by simp [Defined]
+  | .head s a, ρ, ρ', h => by
+    have h' : ∀ n ∈ a.varList, ρ n = ρ' n := by simpa [Expr.varList] using h
+    simp only [Defined]
+    rw [definedArgs_congr I a h', evalArgs_congr I a h']
+  | .fn f a, ρ, ρ', h => by
+    have h' : ∀ n ∈ a.varList, ρ n = ρ' n := by simpa [Expr.varList] using h
+    simp only [Defined]
+    rw [definedArgs_congr I a h', evalArgs_congr I a h']
+  | .bind s x b a, ρ, ρ', h => by
+    have ha : ∀ n ∈ a.varList, ρ n = ρ' n := fun n hn => h n (mem_varList_bind.2 (Or.inr hn))
+    have hb : ∀ n ∈ b.varList, n ≠ x → ρ n = ρ' n :=
+      fun n hn hnx => h n (mem_varList_bind.2 (Or.inl ⟨hn, hnx⟩))
+    simp only [Defined]
+    rw [definedArgs_congr I a ha, evalArgs_congr I a ha, somewhere_congr I x b hb,
+      evalFns_congr I x b hb]
+
+theorem definedArgs_congr (I : Interp α) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
+      (DefinedArgs I ρ e ↔ DefinedArgs I ρ' e)
+  | .cons a r, ρ, ρ', h => by
+    simp only [DefinedArgs]
+    rw [defined_congr I a (fun n hn => h n (by simp [Expr.varList, hn])),
+      definedArgs_congr I r (fun n hn => h n (by simp [Expr.varList, hn]))]
+  | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
+  | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [DefinedArgs]
+
+theorem somewhere_congr (I : Interp α) (x : String) :
+    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, n ≠ x → ρ n = ρ' n) →
+      (DefinedSomewhere I ρ x e ↔ DefinedSomewhere I ρ' x e)
+  | .cons c r, ρ, ρ', h => by
+    simp only [DefinedSomewhere]
+    have hc : ∀ v, ∀ n ∈ c.varList, Function.update ρ x v n = Function.update ρ' x v n :=
+      fun v n hn => update_eq_of v (fun hnx => h n (by simp [Expr.varList, hn]) hnx)
+    rw [somewhere_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
+    simp only [defined_congr I c (hc _)]
+  | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
+  | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [DefinedSomewhere]
+
+end
+
+end Calculus
+
+open Calculus in
+/-- Renaming the bound variable `x` to `y` and substituting `σ` elsewhere: the
+assignment it induces at `update env y v` is `σ`'s, updated at `x`. -/
+theorem shift_env (I : Interp α) (env : String → α) (σ : Subst) {x y n : String} (v : α)
+    (hn : n = x ∨ y ∉ (σ.apply n).varList) :
+    Subst.env I (Function.update env y v) ((x, .var y) :: σ) n =
+      Function.update (Subst.env I env σ) x v n := by
+  by_cases h : n = x
+  · subst h; simp [Subst.env, Subst.apply, Subst.find?, eval]
+  · have hy := hn.resolve_left h
+    have hxn : ¬ (x = n) := fun e => h e.symm
+    have ha : Subst.apply ((x, .var y) :: σ) n = σ.apply n := by
+      simp [Subst.apply, Subst.find?, hxn]
+    rw [Function.update_of_ne h]
+    unfold Subst.env
+    rw [ha]
+    exact eval_congr I _ (fun m hm => Function.update_of_ne (fun e => hy (by rw [← e]; exact hm)) _ _)
+
+open Calculus in
+theorem shift_defined (I : Interp α) (env : String → α) (σ : Subst) {x y n : String} (v : α)
+    (hnx : n ≠ x) (hy : y ∉ (σ.apply n).varList) :
+    Defined I (Function.update env y v) (Subst.apply ((x, .var y) :: σ) n) ↔
+      Defined I env (σ.apply n) := by
+  have hxn : ¬ (x = n) := fun e => hnx e.symm
+  have ha : Subst.apply ((x, .var y) :: σ) n = σ.apply n := by
+    simp [Subst.apply, Subst.find?, hxn]
+  rw [ha]
+  exact defined_congr I _ (fun m hm => Function.update_of_ne (fun e => hy (by rw [← e]; exact hm)) _ _)
+
+theorem fresh_spec (σ : Subst) (x : String) (b : Expr) :
+    ∀ n ∈ b.varList, n ≠ x → Subst.fresh (Expr.bindAvoid σ x b) ∉ (σ.apply n).varList := by
+  intro n hn hnx hm
+  apply Subst.fresh_not_mem (Expr.bindAvoid σ x b)
+  simp only [Expr.bindAvoid, List.mem_flatMap, List.mem_filter, bne_iff_ne]
+  exact ⟨n, ⟨hn, hnx⟩, hm⟩
+
+theorem shift_or {σ : Subst} {x y : String} {b : Expr}
+    (hf : ∀ n ∈ b.varList, n ≠ x → y ∉ (σ.apply n).varList) :
+    ∀ n ∈ b.varList, n = x ∨ y ∉ (σ.apply n).varList := by
+  intro n hn
+  by_cases hnx : n = x
+  · exact Or.inl hnx
+  · exact Or.inr (hf n hn hnx)
+
+open Calculus in
+/-- The body `c` after renaming and substitution is defined at `v` exactly
+when the original body is defined at `v` and the images of its other free
+variables are defined. -/
+theorem defined_body_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String)
+    (c : Expr) (ih : ∀ (env : String → α) (σ : Subst), Defined I env (c.subst σ) ↔
+      Defined I (σ.env I env) c ∧ ∀ n ∈ c.varList, Defined I env (σ.apply n))
+    (hf : ∀ n ∈ c.varList, n ≠ x → y ∉ (σ.apply n).varList) (v : α) :
+    Defined I (Function.update env y v) (c.subst ((x, .var y) :: σ)) ↔
+      Defined I (Function.update (σ.env I env) x v) c ∧
+        ∀ n ∈ c.varList, n ≠ x → Defined I env (σ.apply n) := by
+  rw [ih,
+    defined_congr I c (fun n hn => shift_env I env σ v (shift_or hf n hn))]
+  apply and_congr_right
+  intro _
+  constructor
+  · intro H n hn hnx
+    exact (shift_defined I env σ v hnx (hf n hn hnx)).1 (H n hn)
+  · intro H n hn
+    by_cases hnx : n = x
+    · subst hnx; simp [Subst.apply, Subst.find?, Defined]
+    · exact (shift_defined I env σ v hnx (hf n hn hnx)).2 (H n hn hnx)
+
+open Calculus
+
+mutual
+
 theorem eval_subst (I : Interp α) (env : String → α) (σ : Subst) :
     ∀ e : Expr, eval I env (e.subst σ) = eval I (σ.env I env) e
   | .var n => by simp [Expr.subst, eval, Subst.env]
@@ -195,6 +471,39 @@ theorem eval_subst (I : Interp α) (env : String → α) (σ : Subst) :
   | .app2 o a b => by
     cases o <;> simp [Expr.subst, eval, eval_subst I env σ a, eval_subst I env σ b]
   | .pow a e => by simp [Expr.subst, eval, eval_subst I env σ a, eval_subst I env σ e]
+  | .nil => by simp [Expr.subst, eval]
+  | .cons _ _ => by simp [Expr.subst, eval]
+  | .head s a => by
+    simp only [Expr.subst, eval]
+    rw [evalArgs_subst I env σ a]
+  | .fn f a => by
+    simp only [Expr.subst, eval]
+    rw [evalArgs_subst I env σ a]
+  | .bind s x b a => by
+    simp only [Expr.subst, eval]
+    rw [evalArgs_subst I env σ a, evalBodies_subst I env σ x _ b (fresh_spec σ x b)]
+
+theorem evalArgs_subst (I : Interp α) (env : String → α) (σ : Subst) :
+    ∀ e : Expr, evalArgs I env (e.substArgs σ) = evalArgs I (σ.env I env) e
+  | .cons a r => by
+    simp only [Expr.substArgs, evalArgs]
+    rw [eval_subst I env σ a, evalArgs_subst I env σ r]
+  | .var _ | .int _ | .const _ | .app1 _ _ | .app2 _ _ _ | .pow _ _ | .nil | .head _ _
+  | .fn _ _ | .bind _ _ _ _ => by simp [Expr.substArgs, evalArgs]
+
+theorem evalBodies_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String) :
+    ∀ e : Expr, (∀ n ∈ e.varList, n ≠ x → y ∉ (σ.apply n).varList) →
+      evalBodies I env y (e.substArgs ((x, .var y) :: σ)) = evalBodies I (σ.env I env) x e
+  | .cons c r, hf => by
+    simp only [Expr.substArgs, evalBodies]
+    rw [evalBodies_subst I env σ x y r (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)]
+    congr 1
+    funext v
+    rw [eval_subst I _ _ c]
+    exact eval_congr I c (fun n hn => shift_env I env σ v
+      (shift_or (b := .cons c r) hf n (by simp [Expr.varList, hn])))
+  | .var _, _ | .int _, _ | .const _, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _ | .nil, _
+  | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => by simp [Expr.substArgs, evalBodies]
 
 theorem defined_subst (I : Interp α) (env : String → α) (σ : Subst) :
     ∀ e : Expr, Defined I env (e.subst σ) ↔
@@ -217,6 +526,93 @@ theorem defined_subst (I : Interp α) (env : String → α) (σ : Subst) :
     simp only [Expr.subst, Defined, Expr.varList, eval_subst, iha, ihe, List.mem_append,
       or_imp, forall_and]
     tauto
+  | .nil => by simp [Expr.subst, Defined]
+  | .cons _ _ => by simp [Expr.subst, Defined]
+  | .head s a => by
+    have ih := definedArgs_subst I env σ a
+    simp only [Expr.subst, Defined, Expr.varList]
+    rw [ih, evalArgs_subst]
+    tauto
+  | .fn f a => by
+    have ih := definedArgs_subst I env σ a
+    simp only [Expr.subst, Defined, Expr.varList]
+    rw [ih, evalArgs_subst]
+    tauto
+  | .bind s x b a => by
+    have hf := fresh_spec σ x b
+    have ha := definedArgs_subst I env σ a
+    have hs := somewhere_subst I env σ x _ b hf
+    simp only [Expr.subst, Defined]
+    rw [ha, hs]
+    constructor
+    · rintro ⟨⟨hA, hAv⟩, ⟨hS, hSv⟩, hB⟩
+      rw [evalFns_subst I env σ x _ b hf hSv, evalArgs_subst] at hB
+      refine ⟨⟨hA, hS, hB⟩, fun n hn => ?_⟩
+      rcases mem_varList_bind.1 hn with ⟨h1, h2⟩ | h1
+      · exact hSv n h1 h2
+      · exact hAv n h1
+    · rintro ⟨⟨hA, hS, hB⟩, hall⟩
+      have hSv : ∀ n ∈ b.varList, n ≠ x → Defined I env (σ.apply n) :=
+        fun n h1 h2 => hall n (mem_varList_bind.2 (Or.inl ⟨h1, h2⟩))
+      refine ⟨⟨hA, fun n hn => hall n (mem_varList_bind.2 (Or.inr hn))⟩, ⟨hS, hSv⟩, ?_⟩
+      rw [evalFns_subst I env σ x _ b hf hSv, evalArgs_subst]
+      exact hB
+
+theorem definedArgs_subst (I : Interp α) (env : String → α) (σ : Subst) :
+    ∀ e : Expr, DefinedArgs I env (e.substArgs σ) ↔
+      DefinedArgs I (σ.env I env) e ∧ ∀ n ∈ e.varList, Defined I env (σ.apply n)
+  | .cons a r => by
+    have h1 := defined_subst I env σ a
+    have h2 := definedArgs_subst I env σ r
+    simp only [Expr.substArgs, DefinedArgs, Expr.varList, h1, h2, List.mem_append, or_imp,
+      forall_and]
+    tauto
+  | .nil => by simp [Expr.substArgs, DefinedArgs, Expr.varList]
+  | .var _ | .int _ | .const _ | .app1 _ _ | .app2 _ _ _ | .pow _ _ | .head _ _
+  | .fn _ _ | .bind _ _ _ _ => by simp [Expr.substArgs, DefinedArgs]
+
+theorem somewhere_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String) :
+    ∀ e : Expr, (∀ n ∈ e.varList, n ≠ x → y ∉ (σ.apply n).varList) →
+      (DefinedSomewhere I env y (e.substArgs ((x, .var y) :: σ)) ↔
+        DefinedSomewhere I (σ.env I env) x e ∧
+          ∀ n ∈ e.varList, n ≠ x → Defined I env (σ.apply n))
+  | .cons c r, hf => by
+    have hfc : ∀ n ∈ c.varList, n ≠ x → y ∉ (σ.apply n).varList :=
+      fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx
+    have hr := somewhere_subst I env σ x y r
+      (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)
+    have hc := defined_body_subst I env σ x y c (fun env' σ' => defined_subst I env' σ' c) hfc
+    simp only [Expr.substArgs, DefinedSomewhere, hc, hr, Expr.varList, List.mem_append,
+      or_imp, forall_and, exists_and_right]
+    tauto
+  | .nil, _ => by simp [Expr.substArgs, DefinedSomewhere, Expr.varList]
+  | .var _, _ | .int _, _ | .const _, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _
+  | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => by
+    simp [Expr.substArgs, DefinedSomewhere]
+
+theorem evalFns_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String) :
+    ∀ e : Expr, (∀ n ∈ e.varList, n ≠ x → y ∉ (σ.apply n).varList) →
+      (∀ n ∈ e.varList, n ≠ x → Defined I env (σ.apply n)) →
+      evalFns I env y (e.substArgs ((x, .var y) :: σ)) = evalFns I (σ.env I env) x e
+  | .cons c r, hf, hd => by
+    have hfc : ∀ n ∈ c.varList, n ≠ x → y ∉ (σ.apply n).varList :=
+      fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx
+    simp only [Expr.substArgs, evalFns]
+    rw [evalFns_subst I env σ x y r (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)
+      (fun n hn hnx => hd n (by simp [Expr.varList, hn]) hnx)]
+    congr 2
+    · funext v
+      rw [eval_subst I _ _ c]
+      exact eval_congr I c (fun n hn => shift_env I env σ v (shift_or hfc n hn))
+    · funext v
+      apply propext
+      rw [defined_body_subst I env σ x y c (fun env' σ' => defined_subst I env' σ' c) hfc v]
+      exact ⟨fun h => h.1, fun h => ⟨h, fun n hn hnx => hd n (by simp [Expr.varList, hn]) hnx⟩⟩
+  | .var _, _, _ | .int _, _, _ | .const _, _, _ | .app1 _ _, _, _ | .app2 _ _ _, _, _
+  | .pow _ _, _, _ | .nil, _, _ | .head _ _, _, _ | .fn _ _, _, _ | .bind _ _ _ _, _, _ => by
+    simp [Expr.substArgs, evalFns]
+
+end
 
 end Semantics
 
@@ -380,6 +776,11 @@ theorem rewriteStep_sound (rules : List Rule) (hr : RulesSound I rules) :
   | .var n, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
   | .int z, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
   | .const c, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
+  | .nil, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
+  | .cons a b, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
+  | .head f a, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
+  | .fn f a, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
+  | .bind f x b a, s, h => rootRewrite_sound rules _ s hr (by simpa [rewriteStep] using h)
   | .app1 o a, s, h => by
     simp only [rewriteStep] at h
     split at h

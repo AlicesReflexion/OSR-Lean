@@ -49,6 +49,12 @@ inductive Cond where
   /-- The expression is defined and a rational number (`set1#in` with
   `setname1#Q`; RUBI's `RationalQ[a]` on numbers). -/
   | rat (a : Expr)
+  /-- The expression is defined and not a rational number (core v2; RUBI's
+  `Not[RationalQ[a]]` read on values). -/
+  | nrat (a : Expr)
+  /-- A predicate head applied to functions of `x` and to values (core v2;
+  `PolyQ[P, x]`, `FreeQ[u, x]` on compound `u`, functional `EqQ`). -/
+  | pred (s : OMSymbol) (x : String) (bodies args : Expr)
   deriving DecidableEq, Repr, Inhabited, BEq
 
 namespace Cond
@@ -56,8 +62,23 @@ namespace Cond
 /-- Variables occurring in a condition. -/
 def vars : Cond → List String
   | .ne a b | .gt a b | .eq a b | .ge a b => (a.vars ++ b.vars).eraseDups
-  | .int a | .nint a | .rat a => a.vars
+  | .int a | .nint a | .rat a | .nrat a => a.vars
   | .or c d => (c.vars ++ d.vars).eraseDups
+  | .pred s x b a => (Expr.bind s x b a).vars
+
+/-- Whether the condition is in the v1 fragment. -/
+def isV1 : Cond → Bool
+  | .ne a b | .gt a b | .eq a b | .ge a b => a.isV1 && b.isV1
+  | .int a | .nint a | .rat a => a.isV1
+  | .or c d => c.isV1 && d.isV1
+  | .nrat _ | .pred _ _ _ _ => false
+
+/-- The head symbols of a condition (core v2). -/
+def headSymbols : Cond → List OMSymbol
+  | .ne a b | .gt a b | .eq a b | .ge a b => (a.headSymbols ++ b.headSymbols).eraseDups
+  | .int a | .nint a | .rat a | .nrat a => a.headSymbols
+  | .or c d => (c.headSymbols ++ d.headSymbols).eraseDups
+  | .pred s x b a => (Expr.bind s x b a).headSymbols
 
 /-- OpenMath symbols occurring in a condition (`relation1#neq` included). -/
 def symbols : Cond → List OMSymbol
@@ -69,6 +90,8 @@ def symbols : Cond → List OMSymbol
   | .or c d => (⟨"logic1", "or"⟩ :: c.symbols ++ d.symbols).eraseDups
   | .nint a => (⟨"set1", "notin"⟩ :: ⟨"setname1", "Z"⟩ :: a.symbols).eraseDups
   | .rat a => (⟨"set1", "in"⟩ :: ⟨"setname1", "Q"⟩ :: a.symbols).eraseDups
+  | .nrat a => (⟨"set1", "notin"⟩ :: ⟨"setname1", "Q"⟩ :: a.symbols).eraseDups
+  | .pred s x b a => (Expr.bind s x b a).symbols
 
 variable {α : Type} [Field α]
 
@@ -83,6 +106,9 @@ def Holds (I : Interp α) (env : String → α) : Cond → Prop
   | .or c d => c.Holds I env ∨ d.Holds I env
   | .nint a => Defined I env a ∧ ¬ ∃ n, I.toInt? (eval I env a) = some n
   | .rat a => Defined I env a ∧ ∃ q : ℚ, eval I env a = (q : α)
+  | .nrat a => Defined I env a ∧ ¬ ∃ q : ℚ, eval I env a = (q : α)
+  | .pred s x b a => DefinedArgs I env a ∧ DefinedSomewhere I env x b ∧
+      I.ext.pred s (evalFns I env x b) (evalArgs I env a)
 
 end Cond
 

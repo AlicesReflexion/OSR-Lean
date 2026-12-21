@@ -1,31 +1,34 @@
-## Section
+<!-- Title: "<unit>: what changed", for example "C7.S7_1_1.Proofs: rules 1–3 over ℝ". -->
 
-<!-- The section you claimed, for example: 7.1.1 (a+b arcsinh(c x))^n. Link the tracking issue. -->
+## Unit
 
-Section:
-Tracking issue: #
+Unit: <!-- C7.S7_1_1.Proofs -->
+Claim issue: #
 
 ## Rules
 
-<!-- One line per rule this pull request covers, with its status before and after, per domain.
-Statuses: unproved, proved for integer exponents only, fully proved, refuted; add a line for each new variant. -->
+<!-- One row per rule or variant this pull request changes, with its status before and after, per domain.
+Statuses: unproved, proved for integer exponents only, fully proved, refuted, — (new variant). -->
 
-| Rule | ℝ before → after | ℂ before → after | Theorems |
+| Rule | Theorems | ℝ before → after | ℂ before → after |
 |---|---|---|---|
-| 7.1.1 #1 `integration.rubi_7_1_1_r1` | unproved → fully proved | unproved → unproved | `rubi711r1_real` |
-| 7.1.1 #2 `integration.rubi_7_1_1_r2_nondegenerate` (new variant) | — → fully proved | — → unproved | `rubi711r2Nondeg_real` |
+| 7.1.1 #1 `rule1` | `rule1_fractional_real` | integer exponents only → fully proved | unproved → unproved |
+| 7.1.1 #2 `rule2` | `rule2_counterexample_real` | unproved → refuted | unproved → unproved |
+| 7.1.1 #2 `rule2_nondegenerate` (new variant) | `rule2_nondegenerate_real` | — → fully proved | — → unproved |
 
-## Checklist
+Rules I tried and left open, and why:
 
-- [ ] No `sorry`, `admit`, new `axiom`, or `native_decide`; every theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
-- [ ] Every existing status is unchanged, except unproved → proved or refuted, and added variants.
-- [ ] Rules are transcribed as Rubi states them; refuted rules are kept, with a counterexample and a finding.
-- [ ] Ids, `legacyId`s, and theorem names follow CONTRIBUTING.md; `legacyId` matches `data/rubi-rules.tsv` (or, for a release-only rule, `data/rubi-release-rules.tsv`).
-- [ ] The module is wired in (`OSR/Integration.lean` catalogue and `justfile` `check`).
-- [ ] My module and `OSR.Integration` build locally.
-- [ ] No generated file is edited (`STATUS.md`, `site/`, `data/rubi-rules.tsv`, README counts).
-- [ ] If AI assistance was used, I have read and checked the statements and proofs myself.
+## Checks
+
+<!-- Paste each command's last lines, or write "not run". -->
+
+- [ ] `just scope <your handle>`: only my unit's file changed, plus new `Lemmas/<Name>.lean` or `OSR/Toolkit/<Name>.lean` files.
+- [ ] `just verify-changed`: build, scan, and the export audit passed, and it finds every new theorem.
+- [ ] `#print axioms` of each new theorem shows only `propext`, `Classical.choice`, and `Quot.sound`.
+- [ ] No rule's statement changed; no `sorry`, `admit`, `native_decide`, or new axiom; no generated file edited.
+- [ ] Each counterexample has a docstring naming its witness, and each new variant has a finding and satisfiable conditions.
+- [ ] I have read the statements this pull request proves (whether or not an agent wrote the proofs).
 
 ## Notes
 
-<!-- Anything the reviewer should know: open cases, helper lemmas worth reusing, questions. -->
+<!-- Helpers worth reusing (and where they are), open cases, questions. -->

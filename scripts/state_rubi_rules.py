@@ -3,20 +3,26 @@
 
 Reads the vendored rule lists (`data/rubi-rules.tsv`, `data/rubi-release-rules.tsv`)
 and an export directory written by `just export` (to know which rules already
-have a record), and writes one Lean module per Rubi section,
-`OSR/Rubi/Stated/Section<…>.lean` (namespace `OSR.Rubi.Section<…>`), with the
-rule declarations and their catalogue entries, all unproved, and
-`OSR/Rubi/Stated.lean`, which collects the entries and lists the rules that
-cannot be stated (status "unsupported", with the reason and the missing
-symbols). It also removes the rules it states from `Integration.notMigrated`.
+have a record). A rule it can state is added, unproved, to its section:
+
+* its declaration, `rule<n>` (`listRule<n>` for a rule only the converted list
+  has), at the end of `OSR/Rubi/C<chapter>/S<section>/Stated.lean` (namespace
+  `OSR.Rubi.S<section>`; `S<section>List` for a list section whose number the
+  release uses for another section); a rule with core v2 constructs is followed
+  by `<rule>.heads`;
+* a row in `data/layout-v2.tsv`, which is how the exporter finds it, and
+* its findings in `data/rule-notes.tsv`.
+
+Nothing already in those files changes. A rule it cannot state is listed in
+`data/not-migrated.tsv` with the reason and the missing symbol (status
+"unsupported"). Proofs are never listed: they are found by name (AGENTS.md).
 
     python3 scripts/state_rubi_rules.py [EXPORT_DIR] [--write | --check] [--report]
 
 A rule counts as stated when the export has a record for any locator of its
-row (see scripts/status_inventory.py) other than the records this script
-writes itself, so running it again on a newer export gives the same files.
-`--check` regenerates in memory and fails if a file differs; `--report`
-prints the counts per category.
+row (see scripts/status_inventory.py), or the layout has a row for it. `--check`
+fails if `--write` would change a file; `--report` prints the counts per
+category.
 
 The translation follows the conventions of the existing transcriptions
 (docs/integration.md, Encoding; the `v1_faithfulness.py` projection of
@@ -55,16 +61,15 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import rule_notes  # noqa: E402
 import status_inventory as si  # noqa: E402
 
 RELEASE = "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4"
 GENERATOR = "scripts/state_rubi_rules.py"
-STATED_DIR = ROOT / "OSR" / "Rubi" / "Stated"
-# Rules stated with the second batch of semantics (LinearQ, TrueQ[$UseGamma], …), kept apart so
-# that the modules of OSR/Rubi/Stated/, where proofs are recorded, never change when the
-# generator learns a construct.
-STATED2_DIR = ROOT / "OSR" / "Rubi" / "Stated2"
-AGGREGATE = ROOT / "OSR" / "Rubi" / "Stated.lean"
+# The statement families of OSRExport/Discovery.lean, as theorem name infixes.
+STATEMENTS = ("", "fractional_", "v2_", "v2fractional_")
+LAYOUT = ROOT / "data" / "layout-v2.tsv"
+NOT_MIGRATED = ROOT / "data" / "not-migrated.tsv"
 PRIORITY_BASE = 200000
 MAX_CLAUSES = 16
 
@@ -110,7 +115,7 @@ FORM_TESTS = {"LinearMatchQ", "QuadraticMatchQ"}
 POLY_TESTS = {"LinearQ": 1, "QuadraticQ": 2}
 # Second batch: Rubi's user options, which choose between equivalent forms of a result.
 OPTIONS = {"$UseGamma"}
-# Constructs left unsupported, and why (the reason of `OSR.Rubi.Stated.unsupported`).
+# Constructs left unsupported, and why (the reason in data/not-migrated.tsv).
 UNSUPPORTED_WHY = {
     "PolynomialQ": "PolynomialQ[u, x] lets u stand for a polynomial of any degree in x, which a v1 "
                    "metavariable (a value, not a function of x) cannot represent",
@@ -133,6 +138,53 @@ UNSUPPORTED_WHY = {
     "Hypergeometric2F1": "uses Hypergeometric2F1; Mathlib has its power series (convergent for "
                          "|z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it",
 }
+
+# ---- core v2 (docs/core-v2.md)
+# Head symbols: (HeadSem constant, its module, the domains it has a meaning in).
+HEADS = {
+    "rubi1#PolyQ": ("OSR.Heads.polyQ", "OSR.Heads.Polynomial", ("real", "complex")),
+    "rubi1#PolynomialQuotient": ("OSR.Heads.polynomialQuotient", "OSR.Heads.Polynomial", ("real", "complex")),
+    "rubi1#PolynomialRemainder": ("OSR.Heads.polynomialRemainder", "OSR.Heads.Polynomial", ("real", "complex")),
+    "rubi1#Coeff": ("OSR.Heads.coefficient", "OSR.Heads.Polynomial", ("real", "complex")),
+    "rubi1#Expon": ("OSR.Heads.exponent", "OSR.Heads.Polynomial", ("real", "complex")),
+    "osr1#identity": ("OSR.Heads.identity", "OSR.Heads.Identity", ("real", "complex")),
+    "osr1#constant": ("OSR.Heads.constant", "OSR.Heads.Identity", ("real", "complex")),
+    "rubi1#Denominator": ("OSR.Heads.denominator", "OSR.Heads.Rational", ("real", "complex")),
+    "rubi1#Numerator": ("OSR.Heads.numerator", "OSR.Heads.Rational", ("real", "complex")),
+    "nums1#i": ("OSR.Heads.imaginaryUnit", "OSR.Heads.ImaginaryUnit", ("complex",)),
+    "hypergeo0#gamma": ("OSR.Heads.gamma", "OSR.Heads.Gamma", ("real", "complex")),
+    "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
+    "rubi1#IntPart": ("OSR.Heads.integerPart", "OSR.Heads.IntegerPart", ("real",)),
+    "rubi1#FracPart": ("OSR.Heads.fractionalPart", "OSR.Heads.IntegerPart", ("real",)),
+}
+# Rubi helpers on one value, read as point heads.
+POINT_HEADS = {"IntPart": "rubi1#IntPart", "FracPart": "rubi1#FracPart",
+               "Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
+               "Gamma": "hypergeo0#gamma"}
+# Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
+# values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
+# in a `syntactic:` finding.
+GUARDS = {"MatchQ", "SumQ", "NonsumQ", "InverseFunctionFreeQ", "FalseQ", "KnownSineIntegrandQ",
+          "KnownSecantIntegrandQ", "KnownTangentIntegrandQ", "KnownCotangentIntegrandQ",
+          "InertTrigFreeQ", "ComplexFreeQ", "CalculusFreeQ", "IntegralFreeQ", "PiecewiseLinearQ",
+          "AlgebraicFunctionQ"}
+# Rubi's integrability tests (IntBinomialQ[a, b, c, n, m, p, x]: "(c x)^m (a + b x^n)^p is
+# integrable in terms of non-hypergeometric functions"): they keep RUBI's recursion from ending in
+# special functions and imply nothing about whether the rule's identity holds; read as satisfied
+# and recorded in an `integrability:` finding. RUBI's pinned release does not define them (they
+# come from its later maintenance revision), so they are not inlined.
+INTEGRABILITY = {"IntBinomialQ", "IntQuadraticQ", "IntLinearQ"}
+# Rubi's expansion helpers: each computes a term with the value of its arguments (u, or u v);
+# read as that value and recorded in an `expansion:` finding (docs/core-v2.md, section 5).
+EXPANSIONS = {"ExpandTrig", "ExpandTrigReduce", "ExpandTrigToExp", "TrigExpand", "ActivateTrig",
+              "DeactivateTrig", "Factor", "NormalizePowerOfLinear", "ExpandLinearProduct"}
+MARKER = "\u0001"
+
+
+def omsym(s: str) -> str:
+    cd, name = s.split("#")
+    return f"⟨{lean_str(cd)}, {lean_str(name)}⟩"
+
 
 NUMERIC_PREDICATES = {"IntegerQ", "IntegersQ", "IGtQ", "ILtQ", "IGeQ", "ILeQ", "GtQ", "LtQ", "GeQ",
                       "LeQ", "RationalQ", "FractionQ", "HalfIntegerQ", "Greater", "Less",
@@ -171,6 +223,11 @@ class Ctx:
         self.linear: dict[str, list[str]] = {}
         self.features: set[str] = set()
         self.freeq: set[str] = set()
+        # core v2
+        self.v2 = False
+        self.funcs: set[str] = set()  # wildcards read as function metavariables
+        self.expansions: set[str] = set()
+        self.markers: dict[str, str] = {}  # local bound to a residual integral -> its hole
 
     def sub(self) -> "Ctx":
         """A context for a residual integrand: its own holes, the same reading of variables."""
@@ -178,6 +235,10 @@ class Ctx:
         inner.linear = self.linear
         inner.features = self.features
         inner.freeq = self.freeq
+        inner.v2 = self.v2
+        inner.funcs = self.funcs
+        inner.expansions = self.expansions
+        inner.markers = self.markers
         return inner
 
     def hole(self, integrand: tuple, point=None) -> tuple:
@@ -206,6 +267,15 @@ def subst_expr(e: tuple, var: str, g: tuple) -> tuple:
         return ("app2", e[1], subst_expr(e[2], var, g), subst_expr(e[3], var, g))
     if e[0] == "pow":
         return ("pow", subst_expr(e[1], var, g), subst_expr(e[2], var, g))
+    if e[0] in ("head", "fn"):
+        return (e[0], e[1], [subst_expr(a, var, g) for a in e[2]])
+    if e[0] == "bind":
+        _, sym, y, bodies, args = e
+        if y != var:
+            if y in expr_vars(g):
+                raise Unsupported("Subst", "a substitution into a binder head that would capture")
+            bodies = [subst_expr(b, var, g) for b in bodies]
+        return ("bind", sym, y, bodies, [subst_expr(a, var, g) for a in args])
     raise AssertionError(e)
 
 
@@ -265,6 +335,10 @@ def conv(t, ctx: Ctx, in_result: bool, point=None) -> tuple:
             return ("pi",)
         if t == "E":
             return ("app1", "exp", ("int", 1))
+        if ctx.v2 and t.startswith(MARKER):
+            return ("var", ctx.markers[t])
+        if ctx.v2 and t in ("ImaginaryI", "I"):
+            return ("head", "nums1#i", [])
         if t in ("ImaginaryI", "I"):
             raise Unsupported("ImaginaryI", "the imaginary unit, which v1 does not interpret")
         if t in SPECIAL_FUNCTIONS or t.startswith("$"):
@@ -276,15 +350,35 @@ def conv(t, ctx: Ctx, in_result: bool, point=None) -> tuple:
                 acc = ("app2", "add", acc,
                        ("app2", "mul", ("var", cs[2]), ("pow", ("var", ctx.x), ("int", 2))))
             return acc
+        if ctx.v2 and vname(t) in ctx.funcs:
+            return ("fn", vname(t), [("var", ctx.x)])
         return ("var", vname(t))
     head, args = t[0], t[1:]
     if not isinstance(head, str):
         raise Unsupported("a compound head")
+    if ctx.v2:
+        e = conv_v2(head, args, t, ctx, in_result, point)
+        if e is not None:
+            return e
     if (head == "Coefficient" and len(args) == 3 and isinstance(args[0], str)
             and vname(args[0]) in ctx.linear and is_x(args[1], ctx) and isinstance(args[2], int)
             and args[2] >= 0):
         cs = ctx.linear[vname(args[0])]
         return ("var", cs[args[2]]) if args[2] < len(cs) else ("int", 0)
+    if head == "D" and len(args) == 2 and is_x(args[1], ctx) and ctx.v2:
+        # the polynomial derivative of v1 first, for a term with no core v2 construct (it would
+        # read a function metavariable as a constant)
+        v2_atoms = ctx.funcs | set(POINT_HEADS) | X_BINDERS | EXPANSIONS | {
+            "Complex", "ImaginaryI", "I", "IntHide", "Coefficient", "Coeff"}
+        names = {a for a in atoms(args[0], set())} | set(heads_of(args[0]))
+        try:
+            if names & v2_atoms or any(a.startswith(MARKER) for a in names):
+                raise Unsupported("D")
+            return conv(["D"] + list(args), _v1_view(ctx), in_result, point)
+        except Unsupported:
+            ctx.features.add("D")
+            return ("bind", "calculus1#diff", ctx.x, [conv(args[0], ctx, in_result, point)],
+                    [("var", ctx.x)])
     if head == "D" and len(args) == 2 and is_x(args[1], ctx):
         # Only of terms in x, the FreeQ metavariables and the variables read as polynomials: a
         # wildcard without FreeQ is stated only where it is free of x, where D would be 0.
@@ -326,12 +420,12 @@ def conv(t, ctx: Ctx, in_result: bool, point=None) -> tuple:
     if head == "Dist" and len(args) in (2, 3):
         ctx.helpers.add(head)
         return ("app2", "mul", conv(args[0], ctx, in_result, point), conv(args[1], ctx, in_result, point))
-    if head in ("Int", "Unintegrable", "CannotIntegrate") and len(args) == 2:
+    if head in ("Int", "Unintegrable", "CannotIntegrate") + (("IntHide",) if ctx.v2 else ()) and len(args) == 2:
         if not in_result:
             raise Unsupported("Int", "an integral outside the result")
         if not (isinstance(args[1], str) and vname(args[1]) == ctx.x):
             raise Unsupported("Int", "an integral in another variable")
-        if head != "Int":
+        if head not in ("Int", "IntHide"):
             ctx.helpers.add(head)
         inner = ctx.sub()
         h = conv(args[0], inner, False)
@@ -356,6 +450,140 @@ def conv(t, ctx: Ctx, in_result: bool, point=None) -> tuple:
     if head in SPECIAL_FUNCTIONS:
         raise Unsupported(head)
     raise Unsupported(head)
+
+
+def heads_of(t) -> list:
+    if isinstance(t, list) and t:
+        return ([t[0]] if isinstance(t[0], str) else []) + [h for z in t[1:] for h in heads_of(z)]
+    return []
+
+
+def _v1_view(ctx: Ctx) -> Ctx:
+    """The context read as v1 would, for one D: the polynomial derivative is tried first, and
+    only a term it cannot differentiate becomes the binder head."""
+    v = ctx.sub()
+    v.holes, v.substs = ctx.holes, ctx.substs
+    v.helpers, v.roots = ctx.helpers, ctx.roots
+    v.v2 = False
+    return v
+
+
+def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
+    """Core v2 readings of a compound term, or None for the v1 reading."""
+    c = lambda u: conv(u, ctx, in_result, point)  # noqa: E731
+    if vname(head) in ctx.funcs:
+        return ("fn", vname(head), [c(a) for a in args])
+    if head == "Complex" and len(args) == 2:
+        return chain("add", [c(args[0]), ("app2", "mul", c(args[1]), ("head", "nums1#i", []))])
+    if head in POINT_HEADS and len(args) == 1:
+        return ("head", POINT_HEADS[head], [c(args[0])])
+    if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
+        return ("bind", "rubi1#" + head, ctx.x, [c(args[0]), c(args[1])], [("var", ctx.x)])
+    if head in ("Coeff", "Coefficient") and len(args) == 3 and is_x(args[1], ctx) and not (
+            isinstance(args[0], str) and vname(args[0]) in ctx.linear):
+        return ("bind", "rubi1#Coeff", ctx.x, [c(args[0])], [c(args[2])])
+    if head in ("Expon", "Exponent") and len(args) == 2 and is_x(args[1], ctx):
+        return ("bind", "rubi1#Expon", ctx.x, [c(args[0])], [])
+    if head in EXPANSIONS:
+        ctx.expansions.add(head)
+        vals = [a for a in args if not is_x(a, ctx)]
+        if head == "ExpandLinearProduct" and len(args) == 5:
+            vals = args[:2]
+        elif head in ("ExpandTrig", "ExpandTrigReduce", "ExpandTrigToExp") and len(args) in (2, 3):
+            vals = args[:-1]
+        elif len(vals) != 1:
+            raise Unsupported(head, f"{head} with {len(args)} arguments")
+        return chain("mul", [c(a) for a in vals])
+    return None
+
+
+def flatten_locals(R, ctx: Ctx, extra: list, pending: list):
+    """Core v2: substitute the locals of With and Module anywhere in the result; a local bound to
+    a residual integral becomes a marker (one shared hole); Condition only at the top."""
+
+    def flat(t, top: bool):
+        if not isinstance(t, list) or not t:
+            return t
+        h = t[0]
+        if h in ("With", "Module") and len(t) == 3:
+            sets = t[1][1:] if isinstance(t[1], list) and t[1][0] == "List" else None
+            if sets is None or not all(isinstance(z, list) and z[0] == "Set" and len(z) == 3
+                                       and isinstance(z[1], str) for z in sets):
+                raise Unsupported(h, f"{h} with uninitialized locals")
+            env = {}
+            for z in sets:
+                val = flat(z[2], False)
+                if isinstance(val, list) and val and val[0] in ("Int", "IntHide"):
+                    m = f"{MARKER}L{len(pending) + 1}"
+                    pending.append((m, val))
+                    env[vname(z[1])] = m
+                elif contains_head(val, {"Int", "IntHide", "Unintegrable", "Subst"}):
+                    raise Unsupported(h, f"a {h} local bound to a term containing an integral")
+                else:
+                    env[vname(z[1])] = val
+            ctx.with_used = True
+            return flat(subst_term(t[2], env), top)
+        if h == "Condition" and len(t) == 3:
+            if not top:
+                raise Unsupported("Condition", "a condition below the top of the result")
+            extra.append(t[2])
+            return flat(t[1], top)
+        if h in ("Block", "CompoundExpression"):
+            raise Unsupported(h)
+        return [h] + [flat(a, False) for a in t[1:]]
+
+    return flat(R, True)
+
+
+# Helpers that read their first arguments as functions of x (binder heads): a wildcard under them
+# says nothing about whether it is a number.
+X_BINDERS = {"Expon", "Exponent", "Coeff", "Coefficient", "PolynomialQuotient",
+             "PolynomialRemainder", "D"}
+
+
+def strip_binders(t):
+    if isinstance(t, list) and t:
+        if isinstance(t[0], str) and t[0] in X_BINDERS:
+            # only Coeff's index k is a value
+            return ["List"] + ([strip_binders(t[3])] if t[0] in ("Coeff", "Coefficient") and len(t) > 3 else [])
+        return [strip_binders(a) for a in t]
+    return t
+
+
+def find_funcs(P, constraints, ctx: Ctx) -> set:
+    """Core v2: the wildcards of the pattern read as function metavariables: no FreeQ, not read
+    as a polynomial, and in no numeric condition (a numeric condition only holds for numbers)."""
+    names = set(pattern_atoms(P, {}))
+
+    def heads(t):
+        if isinstance(t, list):
+            if isinstance(t[0], str) and is_pattern_atom(t[0]):
+                names.add(vname(t[0]))
+            for z in t[1:]:
+                heads(z)
+    heads(P)
+    cand = names - ctx.freeq - set(ctx.linear) - {ctx.x}
+    numeric = set()
+
+    def walk(c):
+        if not isinstance(c, list) or not c:
+            return
+        h = ALIASES.get(c[0], c[0])
+        if h in ("And", "Or", "Not"):
+            for z in c[1:]:
+                walk(z)
+            return
+        if h == "PolyQ" and len(c) == 4:
+            numeric.update(atoms(c[3], set()))  # the degree
+            return
+        if h in ("FreeQ", "PolyQ", "PolynomialQ") or h in GUARDS or h in INTEGRABILITY or h in FORM_TESTS or is_heuristic(c):
+            return
+        if h in ("EqQ", "NeQ") and ctx.x in atoms(c[1:], set()):
+            return
+        numeric.update(atoms(strip_binders(c[1:]), set()))
+    for c in constraints:
+        walk(c)
+    return cand - numeric
 
 
 # -------------------------------------------------------------- conditions
@@ -393,6 +621,10 @@ class CondState:
         self.signs = False
         self.options: list = []
         self.form_tests: list = []
+        self.v2 = False
+        self.syntactic: list = []
+        self.integrability: list = []
+        self.inlined: list = []
 
 
 def cnf(constraints, st: CondState):
@@ -428,6 +660,24 @@ def cnf(constraints, st: CondState):
         if h == "TrueQ" and len(a) == 1 and a[0] in OPTIONS:
             st.options.append(c)
             return []  # a user option: read as satisfied, whatever its polarity
+        if st.v2 and h in GUARDS:
+            st.syntactic.append(c)
+            return []
+        if st.v2 and h in INTEGRABILITY:
+            st.integrability.append(c)
+            return []  # a guard: read as satisfied, whatever its polarity
+        if st.v2 and h in ("PolyQ", "PolynomialQ"):
+            if neg:
+                raise Unsupported(h, f"Not[{h}]")
+            if h == "PolyQ" and len(a) == 3 and top:
+                # inlined from data/vendor/rubi/IntegrationUtilityFunctions.m:
+                # PolyQ[u, x, n] := PolyQ[u, x] && EqQ[Exponent[u, x], n] && NeQ[Coefficient[u, x, n], 0]
+                st.inlined.append(c)
+                return [[["PolyQ", a[0], a[1]]], [["EqQ", ["Expon", a[0], a[1]], a[2]]],
+                        [["NeQ", ["Coeff", a[0], a[1], a[2]], 0]]]
+            if len(a) != 2:
+                raise Unsupported(h, f"{h} with {len(a)} arguments")
+            return [[["PolyQ", a[0], a[1]]]]
         if h in {"LtQ", "LeQ", "GtQ", "GeQ"} and len(a) == 3:
             return norm(["And", [h, a[0], a[1]], [h, a[1], a[2]]], neg, top)
         if h in ("EqQ", "NeQ", "GtQ", "LtQ", "GeQ", "LeQ", "IGtQ", "ILtQ", "IGeQ", "ILeQ") and len(a) != 2:
@@ -441,7 +691,10 @@ def cnf(constraints, st: CondState):
                 raise Unsupported("FreeQ", "FreeQ under Or or Not")
             vs = a[0][1:] if isinstance(a[0], list) and a[0][0] == "List" else [a[0]]
             if not all(isinstance(v, str) for v in vs):
-                raise Unsupported("FreeQ", "FreeQ of a compound term")
+                if not st.v2:
+                    raise Unsupported("FreeQ", "FreeQ of a compound term")
+                st.independent.update(vname(v) for v in vs if isinstance(v, str))
+                return [[["ConstQ", v]] for v in vs if not isinstance(v, str)]
             st.independent.update(vname(v) for v in vs)
             return []
         if h not in ("And", "Or", "Not"):
@@ -478,6 +731,8 @@ def cnf(constraints, st: CondState):
                 st.signs = True
             if neg:
                 if h == "RationalQ":
+                    if st.v2:
+                        return [[["NotRationalQ"] + list(a)]]
                     raise Unsupported("Not[RationalQ]", "an irrationality condition")
                 return [[[NEGATE[h]] + list(a)]]
             return [[[h] + list(a)]]
@@ -543,6 +798,29 @@ def literal(lit, ctx: Ctx) -> tuple:
     h, a = lit[0], lit[1:]
     c = lambda t: conv(t, ctx, False)  # noqa: E731
     zero = ("int", 0)
+    if h == "PolyQ":
+        if not is_x(a[1], ctx):
+            raise Unsupported("PolyQ", "PolyQ in a term other than the variable")
+        return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [])
+    if h == "NotRationalQ":
+        return ("nrat", c(a[0]))
+    if h == "ConstQ":
+        return ("pred", "osr1#constant", ctx.x, [c(a[0])], [])
+    if ctx.v2 and h in ("EqQ", "NeQ"):
+        l, r = c(a[0]), c(a[1])
+        if ctx.x in expr_vars(l) + expr_vars(r):
+            if h == "EqQ":
+                return ("pred", "osr1#identity", ctx.x, [l, r], [])
+            if ctx.linear:
+                try:
+                    acc = None
+                    for cond in identity_conds(h, l, r, ctx):
+                        acc = cond if acc is None else ("or", acc, cond)
+                    return acc
+                except Unsupported:
+                    pass
+            raise Unsupported("NeQ", "NeQ between functions of x (its negation of an identity is "
+                              "not a condition core v2 has)")
     if h == "NeQ" and ctx.linear:
         l, r = c(a[0]), c(a[1])
         if ctx.x in expr_vars(l) + expr_vars(r):
@@ -570,7 +848,11 @@ def clause_conds(cl, ctx) -> list:
     if len(cl) == 1 and cl[0][0] == "EqQ" and ctx.linear:
         l, r = conv(cl[0][1], ctx, False), conv(cl[0][2], ctx, False)
         if ctx.x in expr_vars(l) + expr_vars(r):
-            return identity_conds("EqQ", l, r, ctx)
+            try:
+                return identity_conds("EqQ", l, r, ctx)
+            except Unsupported:
+                if not ctx.v2:
+                    raise
     acc = literal(cl[0], ctx)
     for lit in cl[1:]:
         acc = ("or", acc, literal(lit, ctx))
@@ -579,9 +861,28 @@ def clause_conds(cl, ctx) -> list:
 
 # ------------------------------------------------------------------ rules
 
+def children(e) -> list:
+    """The subexpressions of a core v2 node (head, fn: arguments; bind: bodies, then arguments)."""
+    if e[0] in ("head", "fn"):
+        return list(e[2])
+    if e[0] == "bind":
+        return list(e[3]) + list(e[4])
+    return []
+
+
 def expr_vars(e, out=None) -> list:
     out = [] if out is None else out
-    if e[0] == "var":
+    if e[0] in ("head", "fn"):
+        for a in e[2]:
+            expr_vars(a, out)
+    elif e[0] == "bind":
+        for b in e[3]:
+            for v in expr_vars(b):
+                if v != e[2] and v not in out:
+                    out.append(v)
+        for a in e[4]:
+            expr_vars(a, out)
+    elif e[0] == "var":
         if e[1] not in out:
             out.append(e[1])
     elif e[0] == "app1":
@@ -595,9 +896,36 @@ def expr_vars(e, out=None) -> list:
     return out
 
 
+def cond_exprs(c) -> list:
+    """The expressions of a condition (a predicate head as its binder form)."""
+    if c[0] == "or":
+        return cond_exprs(c[1]) + cond_exprs(c[2])
+    if c[0] == "pred":
+        return [("bind",) + tuple(c[1:])]
+    return list(c[1:])
+
+
+def expr_heads(e, out: set) -> set:
+    if e[0] in ("head", "bind"):
+        out.add(e[1])
+    for z in children(e):
+        expr_heads(z, out)
+    if e[0] == "app1":
+        expr_heads(e[2], out)
+    elif e[0] in ("app2",):
+        expr_heads(e[2], out)
+        expr_heads(e[3], out)
+    elif e[0] == "pow":
+        expr_heads(e[1], out)
+        expr_heads(e[2], out)
+    return out
+
+
 def cond_vars(c, out=None) -> list:
     out = [] if out is None else out
-    if c[0] == "or":
+    if c[0] == "pred":
+        expr_vars(("bind",) + tuple(c[1:]), out)
+    elif c[0] == "or":
         cond_vars(c[1], out)
         cond_vars(c[2], out)
     else:
@@ -607,6 +935,8 @@ def cond_vars(c, out=None) -> list:
 
 
 def expr_ops(e, out: set) -> set:
+    for z in children(e):
+        expr_ops(z, out)
     if e[0] == "app1":
         out.add(e[1])
         expr_ops(e[2], out)
@@ -641,6 +971,8 @@ def closed_value(e):
 
 def fractional_exponents(e, out: list) -> list:
     """Closed non-integer exponents of powers in e."""
+    for z in children(e):
+        fractional_exponents(z, out)
     if e[0] == "pow":
         v = closed_value(e[2])
         if v is not None and v.denominator != 1:
@@ -656,6 +988,8 @@ def fractional_exponents(e, out: list) -> list:
 
 
 def exponent_vars(e, out: set) -> set:
+    for z in children(e):
+        exponent_vars(z, out)
     if e[0] == "pow":
         out |= set(expr_vars(e[2]))
         exponent_vars(e[1], out)
@@ -735,8 +1069,9 @@ def linear_variables(P, constraints: list, R, ctx: Ctx) -> list:
     return out + extra
 
 
-def translate(pattern: str, conditions: str, result: str) -> dict:
-    """One rule of the vendored lists -> rule data, or Unsupported."""
+def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> dict:
+    """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
+    readings (docs/core-v2.md) are used as well."""
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
     R = si.parse_full_form(result)
@@ -744,13 +1079,19 @@ def translate(pattern: str, conditions: str, result: str) -> dict:
         raise Unsupported("pattern", "the pattern is not Int[F, x]")
     x = vname(P[2])
     ctx = Ctx(x)
+    ctx.v2 = v2
     st = CondState()
+    st.v2 = v2
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
     rubi_constraints = constraints
     constraints = linear_variables(P, constraints, R, ctx)
     # With[{q = e, …}, body] and Condition[body, c] in the result
     extra = []
-    while isinstance(R, list) and R and R[0] in ("With", "Condition"):
+    pending: list = []
+    if v2:
+        ctx.funcs = find_funcs(P, constraints, ctx)
+        R = flatten_locals(R, ctx, extra, pending)
+    while not v2 and isinstance(R, list) and R and R[0] in ("With", "Condition"):
         if R[0] == "Condition":
             extra.append(R[2])
             R = R[1]
@@ -770,6 +1111,15 @@ def translate(pattern: str, conditions: str, result: str) -> dict:
     if contains_head(R, {"With", "Module", "Block"}):
         raise Unsupported("Module" if contains_head(R, {"Module"}) else "With", "a local constant below the top")
     body = conv(P[1], ctx, False)
+    for m, val in pending:
+        # a local bound to a residual integral: one hole, shared by every use
+        if not (len(val) == 3 and isinstance(val[2], str) and vname(val[2]) == x):
+            raise Unsupported("IntHide", "a local bound to an integral in another variable")
+        inner = ctx.sub()
+        h = conv(val[1], inner, False)
+        ctx.helpers |= inner.helpers
+        ctx.roots |= inner.roots
+        ctx.markers[m] = ctx.hole(h)[1]
     clauses = cnf(constraints + extra, st)
     if st.options:
         ctx.features.add("option")
@@ -797,9 +1147,12 @@ def translate(pattern: str, conditions: str, result: str) -> dict:
     for v in expr_vars(res):
         if v != x and v not in body_vars and v not in holes:
             raise Unsupported("unbound symbol", f"the result names {v}, which the pattern does not bind")
-    for _, H in ctx.holes:
+    shared = False
+    for i, (_, H) in enumerate(ctx.holes):
         for v in expr_vars(H):
-            if v != x and v not in indep:
+            if v in holes[:i]:
+                shared = True
+            elif v != x and v not in indep:
                 raise Unsupported("unbound symbol", f"a residual integrand names {v}")
     for _, g in ctx.substs:
         for v in expr_vars(g):
@@ -811,6 +1164,10 @@ def translate(pattern: str, conditions: str, result: str) -> dict:
         if h in body_vars:
             raise Unsupported("hole name", f"the pattern uses the name {h}")
     shape = "antideriv" if not holes else ("antiderivSubst" if ctx.substs else "antiderivRec")
+    if shared:
+        if ctx.substs:
+            raise Unsupported("Subst", "a substitution together with shared residual integrals")
+        shape = "antiderivShared"
     # optional wildcards, in pattern order
     optional = []
 
@@ -825,8 +1182,20 @@ def translate(pattern: str, conditions: str, result: str) -> dict:
     for e in [body, res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs]:
         expr_ops(e, ops)
     for c in conds:
-        for e in (c[1:] if c[0] != "or" else []):
+        for e in cond_exprs(c):
             expr_ops(e, ops)
+    heads: set = set()
+    for e in [body, res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs] + [
+            e for c in conds for e in cond_exprs(c)]:
+        expr_heads(e, heads)
+    head_order = list(HEADS)
+    heads_used = sorted(heads, key=head_order.index)
+    domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
+    if not domains:
+        raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))
+    funcs_used = sorted(f for f in ctx.funcs if any(
+        _uses_fn(e, f) for e in [body, res] + [H for _, H in ctx.holes]
+        + [e for c in conds for e in cond_exprs(c)]))
     frac = sorted(set(fractional_exponents(body, [])))
     nint_exp = sorted({v for cl in clauses for lit in cl if lit[0] == "NotIntegerQ"
                        for v in expr_vars(conv(lit[1], ctx.sub(), False))} & exponent_vars(body, set()))
@@ -847,7 +1216,17 @@ def translate(pattern: str, conditions: str, result: str) -> dict:
         "complex_unsupported": sorted(o for o in ops if o in ("arccosh", "abs")),
         "uses_nint": any(lit[0] == "NotIntegerQ" for cl in clauses for lit in cl),
         "uses_rat": any(lit[0] == "RationalQ" for cl in clauses for lit in cl),
+        "v2": v2, "heads": heads_used, "domains": domains, "funcs": funcs_used,
+        "syntactic": st.syntactic, "integrability": st.integrability, "inlined": st.inlined, "expansions": sorted(ctx.expansions), "shared": shared,
     }
+
+
+def _uses_fn(e, f: str) -> bool:
+    if e[0] == "fn" and e[1] == f:
+        return True
+    subs = children(e) + ([e[2]] if e[0] == "app1" else [e[2], e[3]] if e[0] == "app2"
+                          else [e[1], e[2]] if e[0] == "pow" else [])
+    return any(_uses_fn(z, f) for z in subs)
 
 
 def ff(t) -> str:
@@ -879,15 +1258,27 @@ def lean_expr(e) -> str:
         return f"(.app2 .{e[1]} {lean_expr(e[2])} {lean_expr(e[3])})"
     if k == "pow":
         return f"(.pow {lean_expr(e[1])} {lean_expr(e[2])})"
+    if k == "head":
+        return f"(.head {omsym(e[1])} {lean_args(e[2])})"
+    if k == "fn":
+        return f"(.fn {lean_str(e[1])} {lean_args(e[2])})"
+    if k == "bind":
+        return f"(.bind {omsym(e[1])} {lean_str(e[2])} {lean_args(e[3])} {lean_args(e[4])})"
     raise AssertionError(e)
+
+
+def lean_args(xs) -> str:
+    return "(.args [" + ", ".join(lean_expr(a) for a in xs) + "])"
 
 
 def lean_cond(c) -> str:
     k = c[0]
     if k == "or":
         return f".or ({lean_cond(c[1])}) ({lean_cond(c[2])})"
-    if k in ("int", "nint", "rat"):
+    if k in ("int", "nint", "rat", "nrat"):
         return f".{k} {lean_expr(c[1])}"
+    if k == "pred":
+        return f".pred {omsym(c[1])} {lean_str(c[2])} {lean_args(c[3])} {lean_args(c[4])}"
     return f".{k} {lean_expr(c[1])} {lean_expr(c[2])}"
 
 
@@ -900,6 +1291,10 @@ def and_list(xs: list[str]) -> str:
     return ", ".join(xs[:-1]) + ", and " + xs[-1]
 
 
+# The texts of OSR/IntegrationFindings.lean.
+COND_FINDING = ("conditions: RUBI's {} become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.")
+REC_FINDING = ('residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.')
+
 HEURISTIC_FINDING = (
     "heuristic: RUBI's {tests} only steer its choice between rules by the form of terms and have no "
     "fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the "
@@ -910,14 +1305,19 @@ STATED2_NOTE = (" with its second batch of semantics (LinearQ, D and Coefficient
                 "term, form tests, user options)")
 
 
+V2_NOTE = " with core v2 constructs (docs/core-v2.md)"
+
+
 def findings(rule: dict) -> list[str]:
     out = ["stated: transcribed mechanically by " + GENERATOR
-           + (STATED2_NOTE if rule["features"] else "")
-           + " from the vendored rule list; no proof or counterexample yet."]
+           + (V2_NOTE if rule.get("v2") else STATED2_NOTE if rule["features"] else "")
+           + " from the vendored rule list."]
+    if rule.get("v2"):
+        out += findings_v2(rule)
     if rule["integrals"]:
-        out.append("recFinding")
+        out.append(REC_FINDING)
     if rule["conditions_text"]:
-        out.append(f"condFinding {lean_str(rule['conditions_text'])}")
+        out.append(COND_FINDING.format(rule["conditions_text"]))
     if rule["numeric_independent"]:
         vs = rule["numeric_independent"]
         out.append(
@@ -1007,17 +1407,69 @@ def findings(rule: dict) -> list[str]:
         out.append(f"complex: unsupported. The pinned registry has no complex interpretation for {and_list(syms)}.")
     if rule["optional"]:
         vs = [v + "." for v in rule["optional"]]
-        out.append(f"optionalFinding {lean_str(and_list(vs).replace(', and ', ' and '))}"
-                   + (" (plural := false)" if len(vs) == 1 else ""))
+        out.append(f"matching: the optional wildcard{'s' if len(vs) > 1 else ''} "
+                   f"{and_list(vs).replace(', and ', ' and ')} of the v0.1 pattern "
+                   f"{'are ordinary metavariables' if len(vs) > 1 else 'is an ordinary metavariable'}; "
+                   "the v1 rule does not match the instances with RUBI's default "
+                   f"value{'s' if len(vs) > 1 else ''}.")
     return out
 
 
-def lean_finding(f: str) -> str:
-    if f == "recFinding":
-        return "recFinding"
-    if f.startswith("condFinding ") or f.startswith("optionalFinding "):
-        return f
-    return lean_str(f)
+def findings_v2(rule: dict) -> list[str]:
+    out = []
+    heads = rule["heads"]
+    stmt = ("v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX "
+            "under fractional_powers/1) with the head list `<rule>.heads`")
+    stmt += (" (" + and_list(heads) + ")" if heads else " (empty: only function metavariables)")
+    if rule["domains"] != ["real", "complex"]:
+        stmt += f", over {and_list(['ℝ' if d == 'real' else 'ℂ' for d in rule['domains']])} only: " \
+                "a head it uses has no meaning in the other domain"
+    out.append(stmt + ". CRule.Holds and CRule.HoldsF do not apply to it.")
+    if rule["funcs"]:
+        fs = rule["funcs"]
+        out.append(
+            f"function metavariables: RUBI's {and_list(fs)} may depend on x; "
+            f"{'it is' if len(fs) == 1 else 'they are'} stated as function metavariables "
+            f"(Expr.fn) applied to {'its' if len(fs) == 1 else 'their'} arguments, so the "
+            "statement covers every function, with every domain.")
+    if rule["syntactic"]:
+        tests = [ff(h) for h in rule["syntactic"]]
+        out.append(
+            f"syntactic: RUBI's {and_list(tests)} only {'tests' if len(tests) == 1 else 'test'} how "
+            "terms are written, to steer RUBI between rules, and "
+            f"{'implies' if len(tests) == 1 else 'imply'} nothing about values; read as satisfied "
+            "(a stronger statement). A counterexample refutes the rule as RUBI applies it only if it "
+            f"also passes {'it' if len(tests) == 1 else 'them'}.")
+    if rule["integrability"]:
+        tests = [ff(h) for h in rule["integrability"]]
+        out.append(
+            f"integrability: RUBI's {and_list(tests)} only "
+            f"{'asks' if len(tests) == 1 else 'ask'} whether the residual integrals avoid "
+            "hypergeometric (or Appell) functions, to keep RUBI's recursion elementary; "
+            f"{'it implies' if len(tests) == 1 else 'they imply'} nothing about the identity and "
+            f"{'is' if len(tests) == 1 else 'are'} read as satisfied (a stronger statement). A "
+            "counterexample refutes the rule as RUBI applies it only if it also passes "
+            f"{'it' if len(tests) == 1 else 'them'}.")
+    if rule["inlined"]:
+        tests = [ff(h) for h in rule["inlined"]]
+        out.append(
+            f"inlined: RUBI's {and_list(tests)} {'is' if len(tests) == 1 else 'are'} stated by "
+            "RUBI's own definition (PolyQ[u, x, n] := PolyQ[u, x] && EqQ[Exponent[u, x], n] && "
+            "NeQ[Coefficient[u, x, n], 0], data/vendor/rubi/IntegrationUtilityFunctions.m), the "
+            "comparisons read on values.")
+    if rule["expansions"]:
+        out.append(
+            f"expansion: RUBI's {and_list(rule['expansions'])} rewrite a term into an equal one "
+            "(an expansion, not an integration step); read as the value of the term "
+            "(u, or u v for two terms). Certifying the expansion is not part of this rule.")
+    if rule["shared"]:
+        out.append(
+            "sharing: a residual integral bound by RUBI's With (IntHide or Int) is used again inside "
+            "a later residual integrand; the rule has the shape antiderivShared.")
+    if any(c[0] == "nrat" for c in rule["conditions"]):
+        out.append("irrationality: RUBI's Not[RationalQ[u]] is read on values (Cond.nrat: u is "
+                   "defined and not a rational number), as Not[IntegerQ] is.")
+    return out
 
 
 def section_digits(path: str) -> str:
@@ -1046,34 +1498,33 @@ class Row:
         self.home_old = bool(secs[row["s"]].get("old"))
 
 
-def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str]):
+def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str], layout: list[list[str]]):
+    decls = {c[4] for c in layout}
     for r in rows:
         kind, path, n = r.name_loc
         digits = section_digits(path)
         if kind == "r":
-            r.decl = f"r{digits.replace('_', '')}c{n}"
             r.id = f"integration.release4173_{digits}_r{n}"
             r.legacy = f"rubi@{RELEASE}:{path}.m:{n}"
             r.description = f"Rubi 4.17.3.0 {si.split_section(path)[0]} #{n}"
         else:
-            r.decl = f"rubi{digits.replace('_', '')}r{n}"
             r.id = f"integration.rubi_{digits}_r{n}"
             r.legacy = f"rubi:{path}:{n}"
             r.description = f"RUBI {si.split_section(path)[0]} #{n}"
         if r.id in taken_ids:
             # another section (of the other numbering) has the same number
-            suf = module_suffix(path)
-            r.id = r.id.replace(f"_{digits}_r", f"_{digits}_{suf}_r")
-            r.decl = r.decl + suf.capitalize()
+            r.id = r.id.replace(f"_{digits}_r", f"_{digits}_{module_suffix(path)}_r")
         if r.id in taken_ids:
             raise SystemExit(f"duplicate id {r.id} for {path}:{n}")
         taken_ids.add(r.id)
         r.locator = f"{path}.m#{n}"
-        hpath = r.home[1]
-        mod = "Section" + section_digits(hpath)
-        if r.home_old and si.split_section(hpath)[0] in dup_numbers:
-            mod += "List"
-        r.module = mod
+        hkind, hpath, hn = r.home
+        r.section = si.split_section(hpath)[0]
+        r.ns = "S" + section_digits(hpath) + ("List" if r.home_old and r.section in dup_numbers else "")
+        r.module = f"OSR.Rubi.C{r.section.split('.')[0]}.{r.ns}"
+        r.decl = ("rule" if hkind == "r" else "listRule") + str(hn)
+        if f"OSR.Rubi.{r.ns}.{r.decl}" in decls:
+            raise SystemExit(f"{r.id}: OSR.Rubi.{r.ns}.{r.decl} is already in {LAYOUT.name}")
 
 
 def load_tsv_index(tsv: pathlib.Path) -> dict:
@@ -1093,6 +1544,11 @@ def build_rows(export, report, rules, release_rules, extensions):
     return data, [Row(data, i, r) for i, r in enumerate(data["rows"])]
 
 
+def load_layout() -> list[list[str]]:
+    lines = [l for l in LAYOUT.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+    return [l.split("\t") for l in lines[1:]]
+
+
 def plan(export_dir: pathlib.Path):
     export = json.loads((export_dir / "integration.osr.json").read_text(encoding="utf-8"))
     report = json.loads((export_dir / "integration.report.json").read_text(encoding="utf-8"))
@@ -1105,278 +1561,105 @@ def plan(export_dir: pathlib.Path):
         nums[si.split_section(path)[0]].add(path)
     dup_numbers = {n for n, ps in nums.items() if len(ps) > 1}
     data, rows = build_rows(export, report, rules, release_rules, extensions)
-    # This script's own records do not count as statements.
-    own_marker = "stated: transcribed mechanically by " + GENERATOR
-    own = {r["id"] for r in export["rules"] if any(own_marker in f for f in r.get("findings", []))}
-    if own:
-        export = dict(export, rules=[r for r in export["rules"] if r["id"] not in own])
-        # Their records under extensions go too: an extension record alone may
-        # cover only one domain.
-        extensions = [dict(e, records=[r for r in e["records"] if r["id"] not in own])
-                      for e in extensions]
-        data, rows = build_rows(export, report, rules, release_rules, extensions)
-    # Not-migrated entries for rules this script states or marks unsupported are
-    # dropped as well, so the same rows are chosen on every run.
-    own_unsupported = re.compile(r"^unsupported \(" + re.escape(GENERATOR))
-    if any(own_unsupported.match(x["reason"]) for x in report["not_migrated"]):
-        report = dict(report, not_migrated=[x for x in report["not_migrated"]
-                                            if not own_unsupported.match(x["reason"])])
-        data, rows = build_rows(export, report, rules, release_rules, extensions)
-    taken = {r["id"] for r in export["rules"]}
-    targets = [r for r in rows if r.status[0] in ("ns", "nm") and r.status[1] in ("ns", "nm")]
-    plan_names(targets, dup_numbers, taken)
-    return targets, report
+    own = re.compile(r"^unsupported \(" + re.escape(GENERATOR))
+    targets = [r for r, d in zip(rows, data["rows"]) if not r.recs and (
+        all(x in ("ns", "nm") for x in r.status)
+        or (r.status == ("x", "x") and own.match(d.get("why", ""))))]
+    layout = load_layout()
+    plan_names(targets, dup_numbers, {r["id"] for r in export["rules"]}, layout)
+    # Stated since the export was written: the layout has the rule.
+    stated = {c[0] for c in layout}
+    return [r for r in targets if r.id not in stated], layout
 
 
 # ---------------------------------------------------------------- output
 
-HEADER_NOTE = (
-    "Generated by `{gen}` from `data/rubi-rules.tsv` and `data/rubi-release-rules.tsv`.\n"
-    "Each rule is stated as RUBI states it (docs/integration.md, Encoding; docs/fork-changes.md,\n"
-    "Mechanically stated rules) and is unproved. Proofs and counterexamples go in the hand-written\n"
-    "section module; when one is added, the entry's status here is edited by hand.")
-
-
-ENTRY_STATUS = re.compile(r"\{ rule := (\w+), ruleDecl := ``\1, (.*?),\n    findings := \[", re.S)
-NEW_STATUS = "proofs := [], unproved := [{}]"
-
-
-def kept_statuses(path: Path) -> dict:
-    """The status fields of the entries of an existing module, by declaration.
-
-    A rule's proofs, counterexamples and unproved domains are edited by hand
-    once it is proved or refuted; a new run keeps them."""
-    if not path.exists():
-        return {}
-    return {m.group(1): m.group(2) for m in ENTRY_STATUS.finditer(path.read_text(encoding="utf-8"))}
-
-
-HEADER_NOTE2 = (
-    "Generated by `{gen}` from `data/rubi-rules.tsv` and `data/rubi-release-rules.tsv`, with the\n"
-    "generator's second batch of semantics (docs/fork-changes.md, Mechanically stated rules): these\n"
-    "rules use a construct the first batch (`OSR/Rubi/Stated/`) has no reading for. Each rule is\n"
-    "unproved when stated; proofs and counterexamples go in the hand-written section module, and the\n"
-    "entry's status here is edited by hand.")
-
-
-def entries_name(second: bool) -> str:
-    return "stated2Entries" if second else "statedEntries"
-
-
-def render_module(module: str, title: str, items: list, kept: dict | None = None,
-                  second: bool = False) -> str:
-    kept = kept or {}
-    name = entries_name(second)
-    lines = ["module", "", "public import OSR.Rubi.Stated.Common", "", "@[expose] public section", "",
-             f"/-! # RUBI {title}: mechanically stated rules"
-             + (", second batch" if second else ""), "",
-             (HEADER_NOTE2 if second else HEADER_NOTE).format(gen=GENERATOR), "-/", "",
-             f"namespace OSR.Rubi.{module}", "",
-             "open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common", ""]
-    for r, d in items:
-        lines.append(f"/-- {r.description} -/")
-        lines.append(f"def {r.decl} : CRule where")
-        lines.append(f"  id := {lean_str(r.id)}; legacyId := some {lean_str(r.legacy)}")
-        lines.append(f"  shape := .{d['shape']}; x := {lean_str(d['x'])}")
-        lines.append(f"  body := {lean_expr(d['body'])}")
-        lines.append(f"  result := {lean_expr(d['result'])}")
-        if d["integrals"]:
-            ints = ",\n    ".join(f"({lean_str(h)}, {lean_expr(H)})" for h, H in d["integrals"])
-            lines.append(f"  integrals := [{ints}]")
-        if d["substs"]:
-            sb = ",\n    ".join(f"({lean_str(h)}, {lean_expr(g)})" for h, g in d["substs"])
-            lines.append(f"  substs := [{sb}]")
-        if d["independent"]:
-            lines.append(f"  independent := [{', '.join(lean_str(v) for v in d['independent'])}]")
-        if d["conditions"]:
-            cs = ",\n    ".join(lean_cond(c) for c in d["conditions"])
-            lines.append(f"  conditions := [{cs}]")
-        lines.append(f"  priority := {PRIORITY_BASE + r.idx}")
-        lines.append(f"  description := {lean_str(r.description)}")
-        if r.name_loc[0] == "r":
-            lines.append(f"  provenance := release {lean_str(r.locator)}")
-        elif r.name_loc[0] == "l":
-            lines.append(f"  provenance := migratedList {lean_str(r.legacy)} {lean_str(r.locator)}")
-        else:
-            lines.append(f"  provenance := migrated {lean_str(r.legacy)} {lean_str(r.locator)}")
-        lines.append("")
-    lines.append("/-- Catalogue entries of the mechanically stated rules. -/")
-    lines.append(f"def {name} : List CEntry := [")
-    ents = []
-    for r, d in items:
-        unproved = ".real" if d["complex_unsupported"] else ".real, .complex"
-        fs = ",\n      ".join(lean_finding(f) for f in findings(d))
-        status = kept.get(r.decl, NEW_STATUS.format(unproved))
-        ents.append(f"  {{ rule := {r.decl}, ruleDecl := ``{r.decl}, {status},\n"
-                    f"    findings := [{fs}] }}")
-    lines.append(",\n".join(ents) + "]")
-    lines.append("")
-    lines.append(f"theorem {name}_wellFormed : ∀ e ∈ {name},")
-    lines.append("    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then e.rule.recOk "
-                 "else e.rule.wellFormed) = true := by")
-    lines.append("  intro e he")
-    lines.append(f"  simp only [{name}, List.mem_cons, List.mem_nil_iff, or_false] at he")
-    alts = " | ".join(["rfl"] * len(items))
-    wrapped = []
-    cur = "  rcases he with "
-    for tok in alts.split(" "):
-        if len(cur) + len(tok) + 1 > 100:
-            wrapped.append(cur.rstrip())
-            cur = "    "
-        cur += tok + " "
-    wrapped.append(cur.rstrip() + (" <;> decide" if len(items) > 1 else ""))
-    if len(items) == 1:
-        lines.append("  subst he")
-        lines.append("  decide")
-    else:
-        lines.extend(wrapped)
-    lines.append("")
-    lines.append(f"end OSR.Rubi.{module}")
-    return "\n".join(lines) + "\n"
-
-
-COMMON = """module
-
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
+STATED_HEADER = """module
 
 @[expose] public section
 
-/-! # Shared definitions of the mechanically stated RUBI rules
+/-! # RUBI {title}: stated rules
 
-Provenance helpers for `OSR/Rubi/Stated/Section*.lean`, written by
-`{gen}`. -/
+Rules as RUBI states them (docs/integration.md, Encoding; docs/fork-changes.md, Mechanically stated
+rules).  Their proofs and counterexamples are found by name in this section's `Proofs` modules. -/
 
-namespace OSR.Rubi.Stated.Common
+namespace OSR.Rubi.{ns}
 
-open OSR OSR.Calculus
-
-export OSR.IntegrationNum1.Helpers (migrated)
-
-/-- The OpenSymbolicRules/Integration commit the vendored rule lists come from. -/
-def listRev : String := "cdbe5b767c3c3eb44bd3e1ad1c7499007406ead5"
-
-/-- Provenance of a rule of the list numbered by the conversion (a rule later
-than Rubi 4.16.1). -/
-def migratedList (legacy rubi : String) : Provenance :=
-  {{ method := .derived,
-    sources := [
-      {{ name := OSR.IntegrationNum1.Helpers.repo, locator := legacy, revision := some listRev,
-        license := some "MIT" }},
-      {{ name := "Rubi", locator := rubi, revision := some "4.17.3.0", license := some "MIT" }}] }}
-
-/-- Provenance of a rule of the Rubi 4.17.3.0 release. -/
-def release (rubi : String) : Provenance :=
-  {{ method := .derived,
-    sources := [{{ name := "Rubi", locator := rubi, revision := some "{rel}", license := some "MIT" }}] }}
-
-end OSR.Rubi.Stated.Common
+end OSR.Rubi.{ns}
 """
 
+NOT_MIGRATED_HEADER = ("# Rubi rules with no OSR statement, and why (read by scripts/Export.lean and "
+                       "scripts/state_rubi_rules.py).\nlegacy_id\treason\n")
 
-def render_aggregate(modules: list[str], unsupported: list, stated_legacy: list,
-                     modules2: list[str] | None = None) -> str:
-    modules2 = modules2 or []
-    lines = ["module", ""]
-    lines += [f"public import OSR.Rubi.Stated.{m}" for m in modules]
-    lines += [f"public import OSR.Rubi.Stated2.{m}" for m in modules2]
-    lines += ["", "@[expose] public section", "",
-              "/-! # Mechanically stated RUBI rules", "",
-              f"Generated by `{GENERATOR}`: the catalogue entries of `OSR/Rubi/Stated/`, and the",
-              "rules that cannot be stated, with the reason and the missing symbols (status",
-              "\"unsupported\" in the status inventory). -/", "",
-              "namespace OSR.Rubi.Stated", "", "open OSR OSR.Calculus", ""]
-    def entry_list(name: str, doc: str, names: list[str]) -> None:
-        lines.append(f"/-- {doc} -/")
-        lines.append(f"def {name} : List CEntry :=")
-        if names:
-            # right-nested, so that membership splits into a right-nested disjunction
-            lines.append("  " + " ++\n  (".join(names) + ")" * (len(names) - 1))
-        else:
-            lines.append("  []")
-        lines.append("")
-        lines.append(f"theorem {name}_wellFormed : ∀ e ∈ {name},")
-        lines.append("    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then "
-                     "e.rule.recOk else e.rule.wellFormed) = true := by")
-        lines.append("  intro e he")
-        lines.append(f"  simp only [{name}, List.mem_append] at he")
-        lines.append("  rcases he with " + " | ".join("h" for _ in names))
-        lines.extend(f"  · exact {n}_wellFormed e h" for n in names)
-        lines.append("")
 
-    first = [f"OSR.Rubi.{m}.statedEntries" for m in modules]
-    second = [f"OSR.Rubi.{m}.stated2Entries" for m in modules2]
-    if not second:
-        entry_list("entries", "The entries of every stated section.", first)
+def rule_imports(d: dict) -> list[str]:
+    if not d.get("v2"):
+        return ["OSR.Rubi.Stated.Common"]
+    return ["OSR.HeadSemantics", "OSR.Rubi.Stated.Common"] + sorted({HEADS[h][1] for h in d["heads"]})
+
+
+def render_rule(r: Row, d: dict) -> str:
+    lines = [f"/-- {r.description} -/",
+             f"def {r.decl} : CRule where",
+             f"  id := {lean_str(r.id)}; legacyId := some {lean_str(r.legacy)}",
+             f"  shape := .{d['shape']}; x := {lean_str(d['x'])}",
+             f"  body := {lean_expr(d['body'])}",
+             f"  result := {lean_expr(d['result'])}"]
+    if d["integrals"]:
+        ints = ",\n    ".join(f"({lean_str(h)}, {lean_expr(H)})" for h, H in d["integrals"])
+        lines.append(f"  integrals := [{ints}]")
+    if d["substs"]:
+        sb = ",\n    ".join(f"({lean_str(h)}, {lean_expr(g)})" for h, g in d["substs"])
+        lines.append(f"  substs := [{sb}]")
+    if d["independent"]:
+        lines.append(f"  independent := [{', '.join(lean_str(v) for v in d['independent'])}]")
+    if d["conditions"]:
+        cs = ",\n    ".join(lean_cond(c) for c in d["conditions"])
+        lines.append(f"  conditions := [{cs}]")
+    lines.append(f"  priority := {PRIORITY_BASE + r.idx}")
+    lines.append(f"  description := {lean_str(r.description)}")
+    if r.name_loc[0] == "r":
+        lines.append(f"  provenance := release {lean_str(r.locator)}")
+    elif r.name_loc[0] == "l":
+        lines.append(f"  provenance := migratedList {lean_str(r.legacy)} {lean_str(r.locator)}")
     else:
-        # Two lists: one right-nested append of every section exceeds simp's recursion depth.
-        entry_list("entries1", "The entries of every section stated by the first batch.", first)
-        entry_list("entries2", "The entries of every section stated by the second batch.", second)
-        lines.append("/-- The entries of every stated section. -/")
-        lines.append("def entries : List CEntry := entries1 ++ entries2")
-        lines.append("")
-        lines.append("theorem entries_wellFormed : ∀ e ∈ entries,")
-        lines.append("    (if e.rule.shape == .antiderivRec || e.rule.shape == .antiderivSubst then "
-                     "e.rule.recOk else e.rule.wellFormed) = true := by")
-        lines.append("  intro e he")
-        lines.append("  rcases List.mem_append.1 he with h | h")
-        lines.append("  · exact entries1_wellFormed e h")
-        lines.append("  · exact entries2_wellFormed e h")
-        lines.append("")
-    lines.append("/-- Legacy ids of the stated rules; `Integration.notMigrated` drops them. -/")
-    lines.append("def statedLegacyIds : List String := entries.filterMap (·.rule.legacyId)")
-    lines.append("")
-    # A list literal of a few thousand elements exceeds the elaborator's
-    # recursion depth: write it in parts.
-    parts = [unsupported[i:i + 400] for i in range(0, len(unsupported), 400)] or [[]]
-    for i, part in enumerate(parts):
-        lines.append(f"/-- Part {i + 1} of `unsupported`. -/")
-        lines.append(f"def unsupported{i + 1} : List (String × String) := [")
-        lines.append(",\n".join(f"  ({lean_str(l)},\n    {lean_str(w)})" for l, w in part) + "]")
-        lines.append("")
-    lines.append("/-- Rules that cannot be stated in OSR v1: legacy id and reason. -/")
-    lines.append("def unsupported : List (String × String) :=")
-    lines.append("  " + " ++ ".join(f"unsupported{i + 1}" for i in range(len(parts))))
-    lines.append("")
-    lines.append("end OSR.Rubi.Stated")
+        lines.append(f"  provenance := migrated {lean_str(r.legacy)} {lean_str(r.locator)}")
+    if d.get("v2"):
+        hs = ", ".join(HEADS[h][0] for h in d["heads"])
+        lines += ["", f"/-- The heads `{r.decl}` uses, with their registered meanings. -/",
+                  f"noncomputable def {r.decl}.heads : List OSR.HeadSem := [{hs}]"]
     return "\n".join(lines) + "\n"
 
 
-def plan_extend(export_dir: pathlib.Path):
-    """The --extend plan: the rows this script lists as unsupported in the export (and the rows
-    of its own second-batch records), with no other record. The first-batch modules and their
-    rules are left as they are."""
-    export = json.loads((export_dir / "integration.osr.json").read_text(encoding="utf-8"))
-    report = json.loads((export_dir / "integration.report.json").read_text(encoding="utf-8"))
-    rules = si.load_rules(ROOT / "data" / "rubi-rules.tsv")
-    release_rules = si.load_rules(ROOT / "data" / "rubi-release-rules.tsv")
-    extensions = si.load_extensions(export_dir)
-    nums = collections.defaultdict(set)
-    for path, *_ in rules + release_rules:
-        nums[si.split_section(path)[0]].add(path)
-    dup_numbers = {n for n, ps in nums.items() if len(ps) > 1}
-    marker2 = "stated: transcribed mechanically by " + GENERATOR + STATED2_NOTE
-    own2 = {r["id"] for r in export["rules"] if any(marker2 in f for f in r.get("findings", []))}
-    export = dict(export, rules=[r for r in export["rules"] if r["id"] not in own2])
-    extensions = [dict(e, records=[r for r in e["records"] if r["id"] not in own2])
-                  for e in extensions]
-    data, rows = build_rows(export, report, rules, release_rules, extensions)
-    own_unsupported = re.compile(r"^unsupported \(" + re.escape(GENERATOR))
-    targets = [r for r, d in zip(rows, data["rows"]) if not r.recs and (
-        r.status == ("ns", "ns") or (r.status == ("x", "x") and own_unsupported.match(d.get("why", ""))))]
-    taken = {r["id"] for r in export["rules"]}
-    plan_names(targets, dup_numbers, taken)
-    return targets, report
+def add_rules(text: str, ns: str, items: list) -> str:
+    """A stated module with rules added: missing imports, and one section at the end."""
+    lines = text.split("\n")
+    have = {l.split()[-1] for l in lines if l.startswith("public import ")}
+    new = sorted({m for _, d in items for m in rule_imports(d)} - have)
+    at = max((i for i, l in enumerate(lines) if l.startswith("public import ")), default=None)
+    block = [f"public import {m}" for m in new]
+    if at is None:
+        lines[1:1] = [""] + block
+    else:
+        lines[at + 1:at + 1] = block
+    text = "\n".join(lines)
+    end = f"\nend OSR.Rubi.{ns}\n"
+    if text.count(end) != 1 or not text.endswith(end):
+        raise SystemExit(f"OSR.Rubi.{ns}: the stated module does not end with its namespace")
+    body = "\n".join(render_rule(r, d) for r, d in items)
+    return (text[:-len(end)] + "\nsection\n\nopen OSR OSR.Calculus OSR.Rubi.Stated.Common\n\n"
+            + body + "\nend\n" + end)
 
 
-def first_batch_modules() -> list[str]:
-    """The first-batch modules the aggregate imports now."""
-    text = AGGREGATE.read_text(encoding="utf-8")
-    return re.findall(r"^public import OSR\.Rubi\.Stated\.(\w+)$", text, re.M)
+def layout_row(r: Row, proofs: str) -> list[str]:
+    decl = f"OSR.Rubi.{r.ns}.{r.decl}"
+    names = [f"{decl}_{k}{c}{dom}" for c in ("", "counterexample_") for k in STATEMENTS
+             for dom in ("real", "complex")]
+    return [r.id, r.section, f"{r.module}.Stated", proofs, decl, " ".join(names)]
 
 
-def generate(export_dir: pathlib.Path, extend: bool = False):
-    targets, report = plan_extend(export_dir) if extend else plan(export_dir)
+def generate(export_dir: pathlib.Path):
+    targets, layout = plan(export_dir)
     list_idx = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
     rel_idx = load_tsv_index(ROOT / "data" / "rubi-release-rules.tsv")
     stated, unsupported = [], []
@@ -1386,9 +1669,18 @@ def generate(export_dir: pathlib.Path, extend: bool = False):
         try:
             d = translate(*src[1:])
             stated.append((r, d))
-        except Unsupported as u:
-            unsupported.append((r, u))
-    return targets, stated, unsupported, report
+        except Unsupported:
+            try:
+                d = translate(*src[1:], v2=True)
+                rat = {c[1] for c in d["conditions"] if c[0] == "rat"}
+                if any(c[0] == "nrat" and c[1] in rat for c in d["conditions"]):
+                    # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
+                    raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
+                                      "form; read on values they contradict each other")
+                stated.append((r, d))
+            except Unsupported as u:
+                unsupported.append((r, u))
+    return targets, stated, unsupported, layout
 
 
 def unsupported_reason(u: Unsupported) -> str:
@@ -1407,74 +1699,65 @@ def unsupported_reason(u: Unsupported) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("export", nargs="?", type=pathlib.Path, default=ROOT / "generated")
-    ap.add_argument("--write", action="store_true", help="write the Lean modules")
-    ap.add_argument("--check", action="store_true", help="fail if a written module differs")
+    ap.add_argument("--write", action="store_true", help="add the rules to the sources")
+    ap.add_argument("--check", action="store_true", help="fail if --write would change a file")
     ap.add_argument("--report", action="store_true", help="print counts per category")
-    ap.add_argument("--extend", action="store_true",
-                    help="state only the rules the export lists as unsupported, in OSR/Rubi/Stated2/, "
-                         "and rewrite the aggregate; leave OSR/Rubi/Stated/ as it is")
     a = ap.parse_args(argv)
-    targets, stated, unsupported, report = generate(a.export, a.extend)
-    files = render_all(stated, unsupported, first_batch_modules() if a.extend else None)
+    targets, stated, unsupported, layout = generate(a.export)
+    files = {p: text for p, text in render_all(stated, unsupported, layout).items()
+             if not p.exists() or p.read_text(encoding="utf-8") != text}
     if a.report or not (a.write or a.check):
         print_report(targets, stated, unsupported)
     if a.check:
-        bad = [p for p, text in files.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
-        present = set(STATED2_DIR.glob("*.lean")) if STATED2_DIR.exists() else set()
-        if not a.extend and STATED_DIR.exists():
-            present |= set(STATED_DIR.glob("*.lean"))
-        extra = sorted(present - set(files))
-        for p in bad + extra:
+        for p in files:
             print(f"differs: {p.relative_to(ROOT)}")
-        if bad or extra:
+        if files:
             return 1
-        print(f"{len(files)} files up to date")
+        print("up to date")
     if a.write:
-        STATED_DIR.mkdir(parents=True, exist_ok=True)
-        STATED2_DIR.mkdir(parents=True, exist_ok=True)
-        dirs = [STATED2_DIR] if a.extend else [STATED_DIR, STATED2_DIR]
-        for p in sorted({q for d in dirs for q in d.glob("*.lean")} - set(files)):
-            p.unlink()
         for p, text in files.items():
-            if not p.exists() or p.read_text(encoding="utf-8") != text:
-                p.write_text(text, encoding="utf-8")
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
         print(f"wrote {len(files)} files: {len(stated)} rules stated, {len(unsupported)} unsupported")
     return 0
 
 
-def module_key(m: str) -> list:
-    return [int(t) if t.isdigit() else t for t in re.findall(r"\d+|\D+", m)]
-
-
-def render_all(stated, unsupported, first_modules: list[str] | None = None) -> dict:
-    """The generated files. With `first_modules` (the --extend mode), only the second-batch
-    modules and the aggregate are rendered, and the aggregate imports `first_modules` from
-    OSR/Rubi/Stated/ as they are."""
-    by_module = collections.defaultdict(list)
-    by_module2 = collections.defaultdict(list)
-    titles = {}
-    for r, d in stated:
-        (by_module2 if d["features"] else by_module)[r.module].append((r, d))
-        titles[r.module] = r.home[1].rsplit("/", 1)[-1]
+def render_all(stated, unsupported, layout: list[list[str]]) -> dict:
+    """The files `--write` writes, with their new text."""
     files = {}
-    if first_modules is None:
-        modules = sorted(by_module, key=module_key)
-        files[STATED_DIR / "Common.lean"] = COMMON.format(gen=GENERATOR, rel=RELEASE)
-        for m in modules:
-            path = STATED_DIR / f"{m}.lean"
-            files[path] = render_module(m, titles[m], by_module[m], kept_statuses(path))
-    else:
-        if by_module:
-            raise SystemExit("--extend: rules the first batch states: "
-                             + ", ".join(r.id for items in by_module.values() for r, _ in items))
-        modules = first_modules
-    modules2 = sorted(by_module2, key=module_key)
-    for m in modules2:
-        path = STATED2_DIR / f"{m}.lean"
-        files[path] = render_module(m, titles[m], by_module2[m], kept_statuses(path), second=True)
-    unsup = [(r.legacy, unsupported_reason(u)) for r, u in unsupported]
-    stated_legacy = [r.legacy for r, _ in stated]
-    files[AGGREGATE] = render_aggregate(modules, unsup, stated_legacy, modules2)
+    by_module = collections.defaultdict(list)
+    for r, d in stated:
+        by_module[r.module].append((r, d))
+    rows = list(layout)
+    for module, items in by_module.items():
+        r0 = items[0][0]
+        path = ROOT / (module.replace(".", "/") + "/Stated.lean")
+        text = (path.read_text(encoding="utf-8") if path.exists() else
+                STATED_HEADER.format(ns=r0.ns, title=r0.home[1].rsplit("/", 1)[-1]))
+        files[path] = add_rules(text, r0.ns, items)
+        # A new rule goes after the section's rows, to the section's last proofs module.
+        mine = [i for i, c in enumerate(rows) if c[2] == f"{module}.Stated"]
+        at = mine[-1] + 1 if mine else len(rows)
+        proofs = rows[mine[-1]][3] if mine else f"{module}.Proofs"
+        rows[at:at] = [layout_row(r, proofs) for r, _ in items]
+    if stated:
+        head = LAYOUT.read_text(encoding="utf-8").splitlines()[:2]
+        files[LAYOUT] = "\n".join(head + ["\t".join(c) for c in rows]) + "\n"
+        notes = rule_notes.read()
+        notes.update({r.id: findings(d) for r, d in stated})
+        files[rule_notes.PATH] = rule_notes.render(notes, rule_notes.keys())
+    # Rules other than this script's keep their reasons (written by hand) and their order.
+    mine = {r.legacy: unsupported_reason(u) for r, u in unsupported}
+    done = {r.legacy for r, _ in stated}
+    out = []
+    for line in NOT_MIGRATED.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#") or line == "legacy_id\treason":
+            continue
+        legacy, reason = line.split("\t")
+        if legacy not in done:
+            out.append((legacy, mine.pop(legacy, reason)))
+    out += mine.items()
+    files[NOT_MIGRATED] = NOT_MIGRATED_HEADER + "".join(f"{l}\t{w}\n" for l, w in out)
     return files
 
 
@@ -1498,6 +1781,12 @@ def print_report(targets, stated, unsupported):
         if d["complex_unsupported"]:
             feats["complex unsupported"] += 1
         feats["shape " + d["shape"]] += 1
+        if d.get("v2"):
+            feats["core v2"] += 1
+            for h in d["heads"]:
+                feats["core v2 head " + h] += 1
+            if d["funcs"]:
+                feats["core v2 function metavariables"] += 1
     for k, v in sorted(feats.items()):
         print(f"  stated with {k}: {v}")
 

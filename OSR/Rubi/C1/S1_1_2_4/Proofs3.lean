@@ -1,0 +1,169 @@
+module
+
+public import Mathlib.Topology.Order.LowerUpperTopology
+public import OSR.Calculus
+public import OSR.FractionalPower.HalfPowers
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.Semantics
+public import OSR.FractionalPower.Toolkit
+public import OSR.Handoff.Lp41ShiftedPower
+public import OSR.Handoff.Lp42OddWeight
+public import OSR.Handoff.Lp42SquareSubstitution
+public import OSR.Interp
+public import OSR.Registry
+public import OSR.Rubi.C1.S1_1_2_4.Stated
+public import OSR.Rubi.Stated.Common
+public import OSR.Rule
+public import OSR.Toolkit.Lp42AlgebraScale
+public import OSR.Toolkit.Lp45AlgebraProofs
+public import OSR.Toolkit.MathlibImports
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 1.1.2.4: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi.S1_1_2_4
+
+section
+open OSR OSR.Calculus Filter Topology
+open Lean.Parser.Tactic
+local syntax "esimp" simpArgs (location)? : tactic
+macro_rules
+  | `(tactic| esimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
+local syntax "projectGuard" simpArgs "from" term : tactic
+macro_rules
+  | `(tactic| projectGuard [$xs,*] from $h) => `(tactic| simpa [$xs,*] using $h)
+variable {K : Type} [NontriviallyNormedField K]
+
+theorem r1124c62_proof [CharZero K] (I : Interp K) : AntiderivRecHolds I "x" rule62.conditions rule62.body rule62.result rule62.integrals := by
+  intro env guards t source
+  have im : I.toInt? (-1:K)=some (-1:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
+  have i2 : I.toInt? (2:K)=some (2:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
+  have i3 : I.toInt? (3:K)=some (3:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
+  have i4 : I.toInt? (4:K)=some (4:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
+  rcases hm : I.toInt? (env "m") with _|jm
+  · have hs := source.self_of_nhds
+    esimp [rule62,Defined,eval,im,i2,i3,i4,hm] at hs
+  have vm := (I.toInt?_eq _ _).1 hm
+  have sm : I.toInt? (env "m"+(-2:K))=some (jm+(-2:ℤ)) := (I.toInt?_eq _ _).2 (by rw [vm];push_cast;ring)
+  have det : env "b"*env "c" + -(env "a"*env "d") ≠ 0 := by
+    have tmp := guards (rule62.conditions[0]) (by exact List.getElem_mem ..)
+    projectGuard [rule62,Cond.Holds,Defined,eval,i2,im] from tmp
+  have bounds : env "m"=2 ∨ env "m"=3 := by
+    have tmp := guards (rule62.conditions[1]) (by exact List.getElem_mem ..)
+    projectGuard [rule62,Cond.Holds,Defined,eval,i2,im] from tmp
+  have lower : 2≤jm := by
+    rcases bounds with b|b
+    · have h : jm=2 := by exact_mod_cast (vm.symm.trans b)
+      omega
+    · have h : jm=3 := by exact_mod_cast (vm.symm.trans b)
+      omega
+  constructor
+  · intro j mem
+    esimp [rule62,List.mem_cons] at mem
+    rcases mem with rfl|rfl <;> filter_upwards [source] with z h <;> esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm] at h ⊢
+    all_goals grind
+  · intro Φ slopes
+    have h1 := slopes (rule62.integrals[0]) (by exact List.getElem_mem ..)
+    have h2 := slopes (rule62.integrals[1]) (by exact List.getElem_mem ..)
+    esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm] at h1 h2
+    refine ⟨?_,?_⟩
+    · filter_upwards with z
+      esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm,recEnv,det]
+    · have h := (h1.const_mul (((-1:K)*(env "a")*((((env "b")*(env "c"))+((-1:K)*(env "a")*(env "d")))⁻¹)))).add (h2.const_mul (((env "c")*((((env "b")*(env "c"))+((-1:K)*(env "a")*(env "d")))⁻¹))))
+      have hs := source.self_of_nhds
+      esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm] at hs
+      convert h using 1
+      · funext z
+        esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm,recEnv]
+      · esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm]
+        rw [Toolkit.back2 t jm lower]
+        obtain ⟨_,ha,hb⟩ := hs
+        generalize eA : env "a"+env "b"*t^2 = A at ha ⊢
+        generalize eB : env "c"+env "d"*t^2 = B at hb ⊢
+        generalize eD : env "b"*env "c" + -(env "a"*env "d") = detVal at det ⊢
+        field_simp [ha,hb,det]
+        subst A B detVal
+        ring
+
+theorem rule62_real : rule62.Holds .real := r1124c62_proof _
+
+theorem rule62_complex : rule62.Holds .complex := r1124c62_proof _
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+omit [CharZero 𝕜] in
+/-- 1.1.2.4 #82: rewriting as the same integral. -/
+theorem rubi1124r82_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule64.conditions
+      rule64.body rule64.result
+      rule64.integrals := by
+  intro env hcs t hF
+  simp [rule64, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
+    "n" = n, env "p" = p, env "q" = q at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  tauto
+
+theorem rule64_fractional_real : rule64.HoldsF .real :=
+  rubi1124r82_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule64_fractional_complex : rule64.HoldsF .complex :=
+  rubi1124r82_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+attribute [local simp] _root_.OSR.Rubi.S1_1_2_4.rule2 _root_.OSR.Rubi.S1_1_2_4.rule3 _root_.OSR.Rubi.S1_1_2_4.rule22
+  _root_.OSR.Rubi.S1_1_2_4.rule11 _root_.OSR.Toolkit.scaleGuard
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+omit [CharZero 𝕜] in
+/-- #62: partial fractions, lowering the exponent of `x`. -/
+theorem r1124c62_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule62.conditions rule62.body
+      rule62.result rule62.integrals := by
+  intro env hcs t hF
+  simp [rule62, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
+    "p" = p, env "q" = q at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hr, -⟩ := hcs
+  obtain ⟨hX, hD⟩ := hF
+  have hX0 := K.ne_zero _ _ hX.self_of_nhds
+  have hXi := hX.mono fun x hx => K.defined_add_neg_two hx
+  have hz : ∀ᶠ x in 𝓝 t, a + b * x ^ 2 ≠ 0 ∧ c + d * x ^ 2 ≠ 0 :=
+    hD.mono fun x h => h.elim id fun h => mul_ne_zero_iff.1 (K.ne_zero _ _ h)
+  obtain ⟨hA0, hC0⟩ := hz.self_of_nhds
+  have hA := hz.mono fun x h => (Or.inl h.1 : _ ∨ P.powDefined (a + b * x ^ 2) (-1))
+  have hC := hz.mono fun x h => (Or.inl h.2 : _ ∨ P.powDefined (c + d * x ^ 2) (-1))
+  refine ⟨by tauto, fun Φ h1 h2 => ⟨Or.inl hr, ?_⟩⟩
+  convert (h1.const_mul (-(a * (b * c + -(a * d))⁻¹))).add
+    (h2.const_mul (c * (b * c + -(a * d))⁻¹)) using 1
+  · funext v; simp only [Pi.add_apply]; ring
+  rw [K.pow_add_neg_two m hX0]
+  generalize P.pow (t) m = X
+  generalize hs : b * c + -(a * d) = s at hr ⊢
+  generalize hzA : a + b * t ^ 2 = Az at hA0 ⊢
+  generalize hzC : c + d * t ^ 2 = Cz at hC0 ⊢
+  field_simp
+  rw [← hs, ← hzA, ← hzC]
+  ring
+
+theorem rule62_fractional_real : rule62.HoldsF .real :=
+  r1124c62_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule62_fractional_complex : rule62.HoldsF .complex :=
+  r1124c62_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+end OSR.Rubi.S1_1_2_4

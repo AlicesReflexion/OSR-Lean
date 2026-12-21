@@ -1,0 +1,208 @@
+module
+
+public import OSR.Calculus
+public import OSR.Expr
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.HalfPowers
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.RealCounterexample
+public import OSR.FractionalPower.Semantics
+public import OSR.FractionalPower.Toolkit
+public import OSR.Interp
+public import OSR.Registry
+public import OSR.Rubi.C1.S1.Lemmas
+public import OSR.Rubi.C1.S1_1_1_3.Stated
+public import OSR.Rubi.Stated.Common
+public import OSR.Rule
+public import OSR.Toolkit.MathlibImports
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 1.1.1.3: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi.S1_1_1_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
+/-- 1.1.1.3 #61 fails over `ℝ` at `b = 0` and `f = 0`, with `1` for every other parameter: the
+integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule61_fractional_counterexample_real : ¬rule61.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined
+    rule61 h (by simp [rule61, List.lookup])
+    (fun s => if s = "b" then 0 else if s = "f" then 0 else 1)
+    (by real_defined [rule61])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule61, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule61] at hΦ
+
+/-- 1.1.1.3 #69 fails over `ℝ` at `b = 0` and `f = 0`, with `1` for every other parameter: the
+integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule69_fractional_counterexample_real : ¬rule69.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := subst_defined
+    rule69 h (by simp [rule69, List.lookup])
+    (fun s => if s = "b" then 0 else if s = "f" then 0 else 1)
+    (by real_defined [rule69])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule69, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule69] at hΦ
+
+/-- 1.1.1.3 #54 fails over `ℝ` at `c = 0`, with `1` for every other parameter: the integrand is
+defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined
+    rule54 h (by simp [rule54, List.lookup])
+    (fun s => if s = "c" then 0 else 1)
+    (by real_defined [rule54])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule54, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule54] at hΦ
+
+/-- 1.1.1.3 #68 fails over `ℝ` at `b = 0` and `d = 0` and `f = 0`, with `1` for every other
+parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule68_fractional_counterexample_real : ¬rule68.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := subst_defined
+    rule68 h (by simp [rule68, List.lookup])
+    (fun s => if s = "b" then 0 else if s = "d" then 0 else if s = "f" then 0 else 1)
+    (by real_defined [rule68])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule68, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule68] at hΦ
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+local macro "real_near" h:ident : tactic =>
+  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
+             (repeat' apply And.intro) <;> first
+              | nlinarith
+              | exact Or.inl (real_root_ne (by nlinarith))
+              | exact Or.inl (by nlinarith)
+              | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
+              | exact Or.inl (real_pow_ne _ (by nlinarith))
+              | positivity))
+
+/-- 1.1.1.3 #56 fails over `ℝ` at `m = -3`, with `1` for every other parameter: the integrand is
+defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule56_fractional_counterexample_real : ¬rule56.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined rule56 h
+    (by simp [rule56, List.lookup])
+    (fun s => if s = "m" then -3 else 1)
+    (by real_defined [rule56, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats, S1.thirds, S1.defs_more, S1.more_vals])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule56, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats, S1.thirds,
+        S1.defs_more, S1.more_vals])
+  real_defined [rule56, substAtF, List.lookup, S1.section1StatedCounterexamplesH_root_one, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats,
+    S1.thirds, S1.defs_more, S1.more_vals] at hΦ
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+omit [CharZero 𝕜] in
+/-- 1.1.1.3 #60: rewriting as the same integral. -/
+theorem r1113c60_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule60.conditions
+      rule60.body rule60.result
+      rule60.integrals := by
+  intro env hcs t hF
+  simp [rule60, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "m" = m, env "n" = n, env "p" = p at *
+  try simp only [K.pow_two, K.pow_neg_one] at *
+  tauto
+
+theorem rule60_fractional_real : rule60.HoldsF .real :=
+  r1113c60_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule60_fractional_complex : rule60.HoldsF .complex :=
+  r1113c60_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus
+
+/-- `r1113c61` with the condition `f ≠ 0`. -/
+def rule61_nondegenerate : CRule :=
+  { rule61 with
+    id := rule61.id ++ "_nondegenerate"
+    conditions := rule61.conditions ++ [.ne (.var "f") (.int 0)] }
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 1.1.1.3 #61: splitting into two integrals. -/
+theorem r1113c61Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (oc : OrdCalc I) :
+    AntiderivRecHoldsF I P "x" rule61_nondegenerate.conditions
+      rule61_nondegenerate.body
+        rule61_nondegenerate.result
+      rule61_nondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rule61_nondegenerate, rule61, CondF, DefinedF,
+    evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "m" = m, env "n" = n at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨⟨hba, hbb⟩, hbc⟩ := hF
+  obtain ⟨hi1, ho1, he1, hn1⟩ := hcs
+  have ho1n := oc.ne _ _ ho1
+  have hba0 := K.ne_zero _ _ hba.self_of_nhds
+  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
+  have hbc0 := K.ne_of_closed_neg_one hbc.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x) (m + (-1)) :=
+    hba.mono fun x h => K.defined_of_eq (-1) h (by push_cast; ring)
+  have hd2 : ∀ᶠ x in 𝓝 t, P.powDefined (c + d * x) (n + (-1)) :=
+    hbb.mono fun x h => K.defined_of_eq (-1) h (by push_cast; ring)
+  have hg1 : ¬f ^ 2 = 0 := by grind
+  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
+  refine ((h1.const_mul _).fun_add (h2.const_mul _)).congr_deriv ?_
+  have hp1 : P.pow (a + b * t) (m + (-1)) = P.pow (a + b * t) m / (a + b * t) ^ 1 := by
+    rw [K.pow_shift hba0 m (m + (-1)) 1 (by push_cast; ring)]
+    exact (mul_div_cancel_right₀ _ (pow_ne_zero _ hba0)).symm
+  have hp2 : P.pow (c + d * t) (n + (-1)) = P.pow (c + d * t) n / (c + d * t) ^ 1 := by
+    rw [K.pow_shift hbb0 n (n + (-1)) 1 (by push_cast; ring)]
+    exact (mul_div_cancel_right₀ _ (pow_ne_zero _ hbb0)).symm
+  simp only [hp1, hp2]
+  clear hba hbb hbc hd1 hd2 h1 h2 hp1 hp2
+  generalize P.pow (a + b * t) (m + (-1)) = W1 at *
+  generalize P.pow (c + d * t) (n + (-1)) = W2 at *
+  generalize P.pow (a + b * t) m = W3 at *
+  generalize P.pow (c + d * t) n = W4 at *
+  generalize hz1 : a + b * t = z1 at *
+  generalize hz2 : c + d * t = z2 at *
+  generalize hz3 : (e + f * t) ^ 2 = z3 at *
+  field_simp
+  subst hz1 hz2 hz3
+  grind
+
+theorem rule61_nondegenerate_fractional_real : rule61_nondegenerate.HoldsF .real :=
+  r1113c61Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real
+
+theorem rule61_nondegenerate_fractional_complex : rule61_nondegenerate.HoldsF .complex
+  :=
+  r1113c61Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+
+end
+
+end OSR.Rubi.S1_1_1_3

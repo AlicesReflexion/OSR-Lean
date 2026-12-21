@@ -1,0 +1,28 @@
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import OSR.Calculus
+public import OSR.IntegrationFindings
+public import OSR.Interp
+public import OSR.Toolkit.MathlibImports
+
+@[expose] public section
+noncomputable section
+
+namespace OSR.Toolkit
+
+section
+open OSR OSR.Calculus Filter Topology
+
+theorem lp37SecantRec_readCast (k : ℤ) : intValue? (k:ℝ)=some k := (intValue?_eq _ _).2 rfl
+
+theorem readOffset (k : ℤ) : intValue? ((k:ℝ)+2)=some (k+2) :=
+  (intValue?_eq _ _).2 (by push_cast; ring)
+
+theorem lp37SecantRec_readInv : intValue? (-1:ℝ)=some (-1) := (intValue?_eq _ _).2 (by norm_num)
+
+theorem lp37SecantRec_intAtP2 : intValue? (2 : ℝ) = some (2 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
+
+end
+
+end OSR.Toolkit

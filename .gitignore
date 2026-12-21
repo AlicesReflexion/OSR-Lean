@@ -22,6 +22,8 @@
 # Build outputs and local state
 .lake/
 generated/
+# One-theorem scratch files (just scratch)
+.scratch/
 # Module lists written by scripts/aggregate.py
 OSR/Generated/
 OSRTest/Generated/

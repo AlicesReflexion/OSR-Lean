@@ -1,7 +1,9 @@
 module
 
 public import OSRTest.RecursiveRealPower
-public import OSR.Integration
+public import OSR.Rubi.C1.S1_1_1_1.Stated
+public import OSR.Toolkit.Integration
+public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 
@@ -17,8 +19,8 @@ def power_result : Expr :=
     (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))
 
 -- Match the existing published rule's actual expressions, not merely an equivalent formula.
-example : power_body = Integration.power.body := rfl
-example : power_result = Integration.power.result := rfl
+example : power_body = OSR.Rubi.S1_1_1_1.listRule2.body := rfl
+example : power_result = OSR.Rubi.S1_1_1_1.listRule2.result := rfl
 
 /-- On the positive half-line, the candidate OSR expressions have the expected derivative. -/
 theorem candidate_power_primitive (env : String → ℝ) (t : ℝ)
@@ -82,9 +84,9 @@ theorem candidate_power_primitive_integer (env : String → ℝ) (t : ℝ) (n : 
   have hFold : ∀ᶠ v in 𝓝 t, Defined Interp.real (Function.update env "x" v) power_body := by
     filter_upwards [hF] with v hv
     exact integer_body_candidate_implies_old env n hn v hv
-  have hc : ∀ c ∈ Integration.power.conditions, c.Holds Interp.real env := by
-    simp [Integration.power, Cond.Holds, Defined, eval, hp]
-  have hold := Integration.power_holds Interp.real env hc t hFold
+  have hc : ∀ c ∈ OSR.Rubi.S1_1_1_1.listRule2.conditions, c.Holds Interp.real env := by
+    simp [OSR.Rubi.S1_1_1_1.listRule2, Cond.Holds, Defined, eval, hp]
+  have hold := OSR.Toolkit.power_holds Interp.real env hc t hFold
   have heqF := (old_recursive_compatibility (Function.update env "x" t)
     power_body hFold.self_of_nhds).2
   have heqG : (fun v => evalCandidate (Function.update env "x" v) power_result) =ᶠ[𝓝 t]
@@ -119,16 +121,16 @@ theorem candidate_power_full (env : String → ℝ) (t : ℝ)
 
 /-- The full candidate statement with the published rule's original conditions. -/
 theorem candidate_published_power (env : String → ℝ) (t : ℝ)
-    (hc : ∀ c ∈ Integration.power.conditions, c.Holds Interp.real env)
-    (hF : ∀ᶠ v in 𝓝 t, definedCandidate (Function.update env Integration.power.x v)
-      Integration.power.body) :
-    (∀ᶠ v in 𝓝 t, definedCandidate (Function.update env Integration.power.x v)
-      Integration.power.result) ∧
-    HasDerivAt (fun v => evalCandidate (Function.update env Integration.power.x v)
-      Integration.power.result)
-      (evalCandidate (Function.update env Integration.power.x t) Integration.power.body) t := by
+    (hc : ∀ c ∈ OSR.Rubi.S1_1_1_1.listRule2.conditions, c.Holds Interp.real env)
+    (hF : ∀ᶠ v in 𝓝 t, definedCandidate (Function.update env OSR.Rubi.S1_1_1_1.listRule2.x v)
+      OSR.Rubi.S1_1_1_1.listRule2.body) :
+    (∀ᶠ v in 𝓝 t, definedCandidate (Function.update env OSR.Rubi.S1_1_1_1.listRule2.x v)
+      OSR.Rubi.S1_1_1_1.listRule2.result) ∧
+    HasDerivAt (fun v => evalCandidate (Function.update env OSR.Rubi.S1_1_1_1.listRule2.x v)
+      OSR.Rubi.S1_1_1_1.listRule2.result)
+      (evalCandidate (Function.update env OSR.Rubi.S1_1_1_1.listRule2.x t) OSR.Rubi.S1_1_1_1.listRule2.body) t := by
   have hp : env "m" ≠ -1 := by
-    simpa [Integration.power, Cond.Holds, Defined, eval] using hc
+    simpa [OSR.Rubi.S1_1_1_1.listRule2, Cond.Holds, Defined, eval] using hc
   exact candidate_power_full env t hp hF
 
 end OSRTest.RealPowerPrimitive

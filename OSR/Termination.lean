@@ -45,6 +45,8 @@ def eval (W : Weight) (env : String → Nat) : Expr → Nat
   | .app1 o a => W.op1 o (W.eval env a)
   | .app2 o a b => W.op2 o (W.eval env a) (W.eval env b)
   | .pow a b => W.pow (W.eval env a) (W.eval env b)
+  -- core v2 constructors are outside the rewriting fragment and weigh nothing
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => 0
 
 /-- A rule is decreasing when its right-hand side weighs strictly less than its
 left-hand side, whatever the weights of its variables. -/
@@ -59,6 +61,7 @@ theorem eval_subst (W : Weight) (env : String → Nat) (σ : Subst) :
   | .app1 o a => by simp [Expr.subst, eval, eval_subst W env σ a]
   | .app2 o a b => by simp [Expr.subst, eval, eval_subst W env σ a, eval_subst W env σ b]
   | .pow a b => by simp [Expr.subst, eval, eval_subst W env σ a, eval_subst W env σ b]
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => by simp [Expr.subst, eval]
 
 variable (W : Weight) (env : String → Nat)
 
@@ -91,6 +94,11 @@ theorem rewriteStep_lt (rules : List Rule) (hr : W.RulesDecrease rules) :
   | .var n, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
   | .int z, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
   | .const c, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
+  | .nil, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
+  | .cons a b, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
+  | .head f a, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
+  | .fn f a, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
+  | .bind f x b a, s, h => W.rootRewrite_lt env rules _ s hr (by simpa [rewriteStep] using h)
   | .app1 o a, s, h => by
     simp only [rewriteStep] at h
     split at h

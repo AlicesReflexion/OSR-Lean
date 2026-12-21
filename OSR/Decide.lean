@@ -129,6 +129,7 @@ values, `none` otherwise. -/
   | .ge a b => do return decide ((← b.ratEval?) ≤ (← a.ratEval?))
   | .nint a => do return decide ((← a.ratEval?).den ≠ 1)
   | .rat a => do let _ ← a.ratEval?; return true
+  | .nrat _ | .pred _ _ _ _ => none
   | .or c d =>
     match c.decide?, d.decide? with
     | some true, _ => some true
@@ -201,6 +202,7 @@ theorem Cond.decide?_sound {α : Type} [Field α] [CharZero α] (I : Interp α)
     obtain ⟨q, hq, -⟩ := h
     obtain ⟨hda, hva⟩ := Expr.ratEval?_sound I env a q hq
     exact ⟨hda, q, hva⟩
+  | .nrat _, h | .pred _ _ _ _, h => by simp [Cond.decide?] at h
   | .or c d, h => by
     have hc := Cond.decide?_sound I hlt env c
     have hd := Cond.decide?_sound I hlt env d
@@ -227,6 +229,9 @@ def Cond.subst (σ : Subst) : Cond → Cond
   | .or c d => .or (c.subst σ) (d.subst σ)
   | .nint a => .nint (a.subst σ)
   | .rat a => .rat (a.subst σ)
+  | .nrat a => .nrat (a.subst σ)
+  | .pred s x b a => .pred s (Subst.fresh (Expr.bindAvoid σ x b))
+      (b.substArgs ((x, .var (Subst.fresh (Expr.bindAvoid σ x b))) :: σ)) (a.substArgs σ)
 
 /-- A substituted condition that holds gives the condition under the
 assignment induced by the substitution. -/
@@ -257,5 +262,14 @@ theorem Cond.holds_subst {α : Type} [Field α] (I : Interp α) (env : String �
   | .rat a, ⟨ha, q, hq⟩ => by
     refine ⟨((defined_subst I env σ a).1 ha).1, q, ?_⟩
     rwa [eval_subst] at hq
+  | .nrat a, ⟨ha, hn⟩ => by
+    refine ⟨((defined_subst I env σ a).1 ha).1, ?_⟩
+    rwa [eval_subst] at hn
+  | .pred s x b a, ⟨hA, hS, hP⟩ => by
+    have hf := fresh_spec σ x b
+    obtain ⟨hA', -⟩ := (definedArgs_subst I env σ a).1 hA
+    obtain ⟨hS', hSv⟩ := (somewhere_subst I env σ x _ b hf).1 hS
+    refine ⟨hA', hS', ?_⟩
+    rwa [evalFns_subst I env σ x _ b hf hSv, evalArgs_subst] at hP
 
 end OSR

@@ -12,12 +12,12 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
 2. write the generated module lists (`scripts/aggregate.py`) and build `OSR` and `OSRTest`
    (the tests run at elaboration); Lake rebuilds only modules whose inputs changed;
 3. only with `--replay`: replay the changed OSR modules with `leanchecker`, `OSR_CHECK_JOBS` at
-   a time (default 1; each replay needs about 3 GB), plus the generated catalogue when a
-   catalogue changed (`--replay-since REV`, which implies `--replay`, replays only what changed
+   a time (default 1; each replay needs about 3 GB), plus the generated module list when
+   it changed (`--replay-since REV`, which implies `--replay`, replays only what changed
    since REV); the export (4) runs beside the replays.  Compiling a module already checks it in
    the kernel; the replay is a second, independent check;
-4. export to DIR (default `generated`) with `scripts/export.py`, which audits the records of the
-   catalogues; records sections unchanged since the last export come from its cache
+4. export to DIR (default `generated`) with `scripts/export.py`, which audits every rule's
+   theorems; sections unchanged since the last export come from its cache
    (`--full-export` audits everything);
 5. validate the export against the interchange schema.
 """
@@ -38,8 +38,7 @@ FORBIDDEN = re.compile(
     r"\bsorry\b|\badmit\b|^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|public|noncomputable)\s+)*axiom\b"
     r"|\bnative_decide\b|\bimplemented_by\b|\bextern\b|\bunsafe\b")
 SCHEMA_FILES = ["trigonometry", "algebra", "logic", "calculus", "integration"]
-# Changing one of these changes a generated catalogue.
-CATALOGUE_INPUTS = re.compile(r"^OSR/(Records/.*|Integration|FractionalPower/Catalog)\.lean$")
+# Changing one of these changes the generated module list.
 
 
 def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
@@ -143,15 +142,13 @@ def main(argv: list[str]) -> int:
     if run([sys.executable, "scripts/aggregate.py"]).returncode != 0:
         print("FAILED: scripts/aggregate.py")
         return 1
-    if run(["lake", "build", "OSR", "OSRTest"]).returncode != 0:
+    if run(["lake", "build", "OSR", "OSRTest", "OSRExport"]).returncode != 0:
         print("FAILED: build")
         return 1
 
     replay_files = changed_files(resolve_base(a.replay_since, True)) if a.replay_since else files
     replay = [f for f in replay_files if f in lean]
     mods = sorted({".".join(Path(f).with_suffix("").parts) for f in replay if f.startswith("OSR/")})
-    if any(CATALOGUE_INPUTS.match(f) for f in replay) or "scripts/aggregate.py" in replay_files:
-        mods.append("OSR.Generated.Catalogue")
     if not (a.replay or a.replay_since):
         mods = []
     jobs = max(1, int(os.environ.get("OSR_CHECK_JOBS", "1")))

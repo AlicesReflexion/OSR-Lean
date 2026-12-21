@@ -70,11 +70,15 @@ noncomputable def PowerExt.complex : PowerExt Interp.complex where
   | .app1 _ a => a.closed
   | .app2 _ a b => a.closed && b.closed
   | .pow a e => a.closed && e.closed
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => false
 
 variable {α : Type} [Field α]
 
+mutual
 /-- The value of an expression in the extension: `eval` with powers read by
-the extension. -/
+the extension.  The bodies of a binder head are read in the v1 semantics
+(`evalBodies`, `evalFns`): the extension changes powers in values, not the
+functions a head receives. -/
 def evalF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → α
   | .var n => env n
   | .int z => (z : α)
@@ -93,7 +97,18 @@ def evalF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → α
   | .app2 .div a b => evalF I P env a / evalF I P env b
   | .app2 .root a b => I.root (evalF I P env a) (evalF I P env b)
   | .pow a e => P.pow (evalF I P env a) (evalF I P env e)
+  | .nil | .cons _ _ => 0
+  | .head s as => I.ext.head s (evalArgsF I P env as)
+  | .fn f as => I.ext.fn f (evalArgsF I P env as)
+  | .bind s x bs as => I.ext.bind s (evalBodies I env x bs) (evalArgsF I P env as)
 
+/-- The values of an argument list in the extension. -/
+def evalArgsF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → List α
+  | .cons a as => evalF I P env a :: evalArgsF I P env as
+  | _ => []
+end
+
+mutual
 /-- Definedness in the extension: `Defined` with powers defined as the
 extension says. -/
 def DefinedF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → Prop
@@ -117,6 +132,18 @@ def DefinedF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → P
   | .pow a e => DefinedF I P env a ∧ DefinedF I P env e ∧
       ((e.closed = true ∧ ∃ n, I.toInt? (evalF I P env e) = some n ∧ (n < 0 → evalF I P env a ≠ 0)) ∨
         P.powDefined (evalF I P env a) (evalF I P env e))
+  | .nil | .cons _ _ => False
+  | .head s as => DefinedArgsF I P env as ∧ I.ext.headDefined s (evalArgsF I P env as)
+  | .fn f as => DefinedArgsF I P env as ∧ I.ext.fnDefined f (evalArgsF I P env as)
+  | .bind s x bs as => DefinedArgsF I P env as ∧ DefinedSomewhere I env x bs ∧
+      I.ext.bindDefined s (evalFns I env x bs) (evalArgsF I P env as)
+
+/-- Every element of an argument list is defined in the extension. -/
+def DefinedArgsF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → Prop
+  | .nil => True
+  | .cons a as => DefinedF I P env a ∧ DefinedArgsF I P env as
+  | _ => False
+end
 
 /-- Meaning of a condition in the extension (as `Cond.Holds`). -/
 def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
@@ -129,6 +156,9 @@ def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
   | .or c d => CondF I P env c ∨ CondF I P env d
   | .nint a => DefinedF I P env a ∧ ¬ ∃ n, I.toInt? (evalF I P env a) = some n
   | .rat a => DefinedF I P env a ∧ ∃ q : ℚ, evalF I P env a = (q : α)
+  | .nrat a => DefinedF I P env a ∧ ¬ ∃ q : ℚ, evalF I P env a = (q : α)
+  | .pred s x b a => DefinedArgsF I P env a ∧ DefinedSomewhere I env x b ∧
+      I.ext.pred s (evalFns I env x b) (evalArgsF I P env a)
 
 @[simp] theorem toInt?_ofNat (I : Interp α) (n : ℕ) [n.AtLeastTwo] :
     I.toInt? (no_index (OfNat.ofNat n : α)) = some (OfNat.ofNat n) :=
@@ -149,21 +179,52 @@ def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
 
 /-- On a v1-defined expression the extension has the v1 value, provided the
 extension's power agrees with the integer power at integer exponents. -/
-theorem evalF_eq_eval (I : Interp α) (P : PowerExt I)
+theorem evalF_eq_eval_and (I : Interp α) (P : PowerExt I)
     (hP : ∀ (u : α) (k : ℤ), P.pow u k = u ^ k) (env : String → α) (e : Expr) :
-    Defined I env e → evalF I P env e = eval I env e := by
+    (Defined I env e → evalF I P env e = eval I env e) ∧
+      (DefinedArgs I env e → evalArgsF I P env e = evalArgs I env e) := by
   induction e with
-  | var n => simp [evalF, eval]
-  | int n => simp [evalF, eval]
-  | const c => cases c; simp [evalF, eval]
+  | var n => exact ⟨by simp [evalF, eval], by simp [DefinedArgs]⟩
+  | int n => exact ⟨by simp [evalF, eval], by simp [DefinedArgs]⟩
+  | const c => exact ⟨by cases c; simp [evalF, eval], by simp [DefinedArgs]⟩
   | app1 op a ih =>
+      refine ⟨?_, by simp [DefinedArgs]⟩
+      obtain ⟨ih, -⟩ := ih
       cases op <;> simp only [Defined, evalF, eval] at * <;> aesop
   | app2 op a b iha ihb =>
+      refine ⟨?_, by simp [DefinedArgs]⟩
+      obtain ⟨iha, -⟩ := iha
+      obtain ⟨ihb, -⟩ := ihb
       cases op <;> simp only [Defined, evalF, eval] at * <;> aesop
   | pow a e iha ihe =>
+      refine ⟨?_, by simp [DefinedArgs]⟩
       intro h
       obtain ⟨ha, he, n, hn, -⟩ := h
-      rw [evalF, iha ha, ihe he, (I.toInt?_eq _ _).1 hn, hP, eval_pow_of hn]
+      rw [evalF, iha.1 ha, ihe.1 he, (I.toInt?_eq _ _).1 hn, hP, eval_pow_of hn]
+  | nil => exact ⟨by simp [Defined], by simp [evalArgsF, evalArgs]⟩
+  | cons a r iha ihr =>
+      refine ⟨by simp [Defined], fun h => ?_⟩
+      simp only [DefinedArgs] at h
+      simp only [evalArgsF, evalArgs, iha.1 h.1, ihr.2 h.2]
+  | head s a iha =>
+      refine ⟨fun h => ?_, by simp [DefinedArgs]⟩
+      simp only [Defined] at h
+      simp only [evalF, eval, iha.2 h.1]
+  | fn f a iha =>
+      refine ⟨fun h => ?_, by simp [DefinedArgs]⟩
+      simp only [Defined] at h
+      simp only [evalF, eval, iha.2 h.1]
+  | bind s x b a ihb iha =>
+      refine ⟨fun h => ?_, by simp [DefinedArgs]⟩
+      simp only [Defined] at h
+      simp only [evalF, eval, iha.2 h.1]
+
+/-- On a v1-defined expression the extension has the v1 value, provided the
+extension's power agrees with the integer power at integer exponents. -/
+theorem evalF_eq_eval (I : Interp α) (P : PowerExt I)
+    (hP : ∀ (u : α) (k : ℤ), P.pow u k = u ^ k) (env : String → α) (e : Expr) :
+    Defined I env e → evalF I P env e = eval I env e :=
+  (evalF_eq_eval_and I P hP env e).1
 
 theorem PowerExt.real_pow_int (u : ℝ) (k : ℤ) : PowerExt.real.pow u k = u ^ k :=
   Real.rpow_intCast u k
@@ -204,6 +265,20 @@ def AntiderivHoldsUnderF (I : Interp 𝕜) (P : PowerExt I) (x : String) (cs : L
       (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) G) ∧
         HasDerivAt (fun v => evalF I P (Function.update env x v) G)
           (evalF I P (Function.update env x t) F) t
+
+/-- `AntiderivSharedHolds` in the extension. -/
+def AntiderivSharedHoldsF (I : Interp 𝕜) (P : PowerExt I) (x : String) (cs : List Cond)
+    (F G : Expr) (ints : List (String × Expr)) : Prop :=
+  ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∀ t : 𝕜,
+    (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) F) →
+      ∀ Φ : String → 𝕜 → 𝕜,
+        (∀ i ∈ ints, HasDerivAt (Φ i.1)
+          (evalF I P (Calculus.recEnv env (ints.map (·.1)) Φ x t) i.2) t) →
+          (∀ i ∈ ints, ∀ᶠ v in 𝓝 t,
+            DefinedF I P (Calculus.recEnv env (ints.map (·.1)) Φ x v) i.2) ∧
+          (∀ᶠ v in 𝓝 t, DefinedF I P (Calculus.recEnv env (ints.map (·.1)) Φ x v) G) ∧
+            HasDerivAt (fun v => evalF I P (Calculus.recEnv env (ints.map (·.1)) Φ x v) G)
+              (evalF I P (Function.update env x t) F) t
 
 /-- `int(λx. F) = λx. G[h := int(λx. H_h)(x)]` under conditions, in the
 extension (as `AntiderivRecHolds`). -/
@@ -262,6 +337,9 @@ def _root_.OSR.Calculus.CRule.HoldsF (r : CRule) : Domain → Prop
     | .antiderivSubst =>
       AntiderivSubstHoldsF Interp.real PowerExt.real r.x r.conditions r.body r.result
         r.integrals r.substs
+    | .antiderivShared =>
+      AntiderivSharedHoldsF Interp.real PowerExt.real r.x r.conditions r.body r.result
+        r.integrals
   | .complex => match r.shape with
     | .deriv => DerivHoldsUnderF Interp.complex PowerExt.complex r.x r.conditions r.body r.result
     | .limit => LimitHoldsF Interp.complex PowerExt.complex r.x r.point r.body r.result
@@ -273,6 +351,9 @@ def _root_.OSR.Calculus.CRule.HoldsF (r : CRule) : Domain → Prop
     | .antiderivSubst =>
       AntiderivSubstHoldsF Interp.complex PowerExt.complex r.x r.conditions r.body r.result
         r.integrals r.substs
+    | .antiderivShared =>
+      AntiderivSharedHoldsF Interp.complex PowerExt.complex r.x r.conditions r.body r.result
+        r.integrals
   | .boolean => False
 
 end OSR.FractionalPower

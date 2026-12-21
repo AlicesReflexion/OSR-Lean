@@ -17,7 +17,25 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 name = "OSR"
 # Every module under OSR/, so a new module needs no import line anywhere.
 globs = ["OSR.+"]
+# Profiler always on (no measurable cost: 56.35 s vs 56.85 s user without, on
+# S6_7_6/Proofs1_1): the build log lists, per module, the cumulative time per category (simp,
+# omega, typeclass inference, …) and steps over 500 ms; read it with scripts/build_profile.py.
+# Per-declaration times need "-Dtrace.profiler=true" "-Dtrace.profiler.threshold=1000" as well,
+# which cost 26% (71.85 s user): add them for a profiling build only.
+weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500"]
 
 [[lean_lib]]
 name = "OSRTest"
 globs = ["OSRTest.+"]
+weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500"]
+
+# Phase 1 prototype of core v2 (docs/core-v2.md); not part of the library.
+[[lean_lib]]
+name = "CoreV2Proto"
+globs = ["CoreV2Proto.+"]
+
+# Name-based proof discovery of the exporter (scripts/Export.lean); a library so the
+# must-fail tests (OSRTest/Discovery.lean) run the same code. Not part of `OSR`.
+[[lean_lib]]
+name = "OSRExport"
+globs = ["OSRExport.+"]

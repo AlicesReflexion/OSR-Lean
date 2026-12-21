@@ -56,6 +56,18 @@ What remains trusted:
   proved;
 - a consumer parses the JSON text into the same objects.
 
+**Core v2 expressions are not covered yet.**  `decode_toOM`, `evalOM_toOM`,
+`toOM_injective` and `registry_covers_toOM` hold for expressions with
+`Expr.isV1 = true`.  Rules using the core v2 constructors (`head`, `fn`,
+`bind`, argument lists; docs/core-v2.md) are exported by the same printer
+(a head as `OMA(s, args)`, a function metavariable as `OMA(OMV f, args)`, a
+binder as `OMA(s, [OMBIND(fns1#lambda, [x], body)…] ++ args)`), but the
+faithfulness of that encoding is reviewed, not proved.  Their theorems
+(`CRule.HoldsX`, `CRule.HoldsFX`) are kernel-checked as usual; only the
+link from the JSON text back to the stated rule is trusted.  Head meanings
+(`OSR/Heads/`) are Lean definitions, so what a head means is checked; that a
+head's meaning matches Rubi's function of the same name is reviewed.
+
 ## What `applicability: defined_pattern` means
 
 For every assignment of the rule's variables that satisfies its conditions, if

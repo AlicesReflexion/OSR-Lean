@@ -46,15 +46,12 @@ and the principal square root has no complex derivative on the cut.
 
 ### Records and export
 
-[`OSR/FractionalPower/Catalog.lean`](../OSR/FractionalPower/Catalog.lean) and
-the records modules of `OSR/Records/` list the extension's records (collected in
-the generated `OSR.Catalogue.fractional`): a rule of the v1 Integration
-catalogue and the theorems that prove it under the extension.  `just export` audits every record
-(the rule equals the v1 catalogue entry; each theorem has type exactly
+A theorem `<rule>_fractional_real` or `<rule>_fractional_complex` in the rule's
+proofs module is a record of the extension ([CONTRIBUTING.md](../CONTRIBUTING.md#theorems)).
+`just export` audits every record (each theorem has type exactly
 `OSR.Calculus.CRule.HoldsF <rule> <domain>` and uses only the standard axioms)
 and writes `integration.fractional_powers.json` and its report beside the v1
-files.  `just export` audits only the sections (the core lists, each stated
-module, each records module) whose inputs changed since the last export and
+files.  `just export` audits only the Rubi sections whose inputs changed since the last export and
 takes the others from a cache keyed on the compiled modules each section
 depends on; `just export
 --full` audits everything, and `just determinism` requires both to write the
@@ -64,18 +61,10 @@ Each verification carries `"extension": "fractional_powers/1"`, and the file's
 is proved and the mapping of every symbol of the rule other than
 `arith1#power` is certifiable in that domain, exactly as in v1.
 
-A record can also refute its rule in a domain: `counterexamples` lists, per
-domain, a theorem of type exactly `¬ OSR.Calculus.CRule.HoldsF <rule> <domain>`
+A record can also refute its rule in a domain, with a theorem
+`<rule>_fractional_counterexample_<domain>` of type exactly
+`¬ OSR.Calculus.CRule.HoldsF <rule> <domain>`
 (see [Integration proofs](integration-proofs.md#counterexamples-under-fractional_powers1)).
-
-The theorems of a record may live in any module: the export records each
-theorem's own module.  New proofs under the extension go in the module of the
-rule's Rubi section (`OSR/Rubi/Section<…>.lean`), named
-`<declaration>_holdsF_real` and `<declaration>_holdsF_complex` so they do not
-clash with the v1 theorems; the section module imports
-`OSR.FractionalPower.Toolkit`, and the catalogue imports the section module
-and gains one `Entry`.  The rules above predate the section modules and keep
-their names in `OSR.FractionalPower`.
 
 A rule whose conditions no integer exponent meets (for example `0 < p < 1`)
 gets no v1 proof: its integrand is never defined under v1, so a v1 proof would
@@ -84,8 +73,8 @@ extension only.
 
 ### Rules proved under the extension
 
-38 rules, each over ℝ and all but two over ℂ (theorem names in
-`OSR.FractionalPower`, `<name>_real` and `<name>_complex`):
+The first 38 rules, each over ℝ and all but two over ℂ (names from before the core v2 layout;
+`data/rename-v2.tsv` has the new ones):
 
 | Rule (`integration.` omitted) | Theorem stem |
 |---|---|
@@ -121,7 +110,7 @@ an integer.  Under the extension they fail: their replacements contain `e^n`,
 which has no real value for `e < 0` and a non-integer `n`, while the integrand
 can be defined there.  The new rules
 `integration.rubi_1_1_3_4_r{27,28,29}_integer_order_free`
-([`OSR/Rubi/Section1_1_3_4.lean`](../OSR/Rubi/Section1_1_3_4.lean))
+([`OSR/Rubi/C1/S1_1_3_4/`](../OSR/Rubi/C1/S1_1_3_4/))
 add back only `n ∈ ℤ`, which RUBI's `IGtQ[n, 0]` already implies.  The test
 `r27_order_free_not_fractional` refutes the order-free #27 under the extension
 over ℝ (at `e = -1`, `n = 1/2`, `m = 1`, near `x = 1`).  They are
@@ -134,26 +123,26 @@ and `p`.  The order-free and strengthened rules stay as they are.
 The Rubi rules that had no statement are stated by
 [`scripts/state_rubi_rules.py`](../scripts/state_rubi_rules.py) from the
 vendored rule lists (`data/rubi-rules.tsv`, `data/rubi-release-rules.tsv`).
-It writes one module per Rubi section, `OSR/Rubi/Stated/Section<…>.lean`, in
-the namespace of the section (`OSR.Rubi.Section<…>`), so a hand-written
-section module can prove its rules under their declaration names, and
-`OSR/Rubi/Stated.lean`, which collects the catalogue entries and lists the
-rules that cannot be stated.  Names, ids, legacy ids, descriptions and
-provenance follow CONTRIBUTING.md; a rule of the list numbered by the
-conversion (Rubi version 4.17.3.0 in `data/rubi-rules.tsv`) has the provenance
-`migratedList` (`OSR/Rubi/Stated/Common.lean`), with the OpenSymbolicRules
-Integration commit the lists come from and Rubi revision 4.17.3.0.  Every new
-entry is unproved in both domains (ℂ is unsupported where the registry has no
-complex interpretation of a symbol), and its first finding says that it was
-transcribed mechanically.  The same export gives the same files
-(`python3 scripts/state_rubi_rules.py --check`).
+It adds each rule to the `Stated.lean` of its section
+(`OSR/Rubi/C<chapter>/S<section>/`), a row to `data/layout-v2.tsv`, and its
+notes to `data/rule-notes.tsv`; a rule that cannot be stated is listed in
+`data/not-migrated.tsv` with the reason.  Nothing already there changes.  Names,
+ids, legacy ids, descriptions and provenance follow CONTRIBUTING.md; a rule of
+the list numbered by the conversion (Rubi version 4.17.3.0 in
+`data/rubi-rules.tsv`) has the provenance `migratedList`
+(`OSR/Rubi/Stated/Common.lean`), with the OpenSymbolicRules Integration commit
+the lists come from and Rubi revision 4.17.3.0.  A new rule is unproved in both
+domains (ℂ is unsupported where the registry has no complex interpretation of a
+symbol), and its first note says that it was transcribed mechanically.
+`python3 scripts/state_rubi_rules.py --check` fails if there is a rule left to
+state.  At the move to the core v2 layout there were 1,610: rules that the core
+v2 constructs (docs/core-v2.md) can state and v1 could not.
 
 A rule that needs non-integer powers (a literal exponent such as `1/2`, or a
 `Not[IntegerQ]` condition on an exponent) is stated like any other and has a
 `non-integer powers:` finding: under v1 its integrand is never defined, so a
 v1 proof would be vacuous and its v1 domains stay unproved.  It is proved under
-`fractional_powers/1`.  `Integration.notMigrated` no longer lists the rules
-that are now stated.
+`fractional_powers/1`.
 
 ### Translation
 
@@ -180,8 +169,8 @@ The two new conditions are added to `Cond` with their meaning
 (`Cond.Holds`, `CondF`), their decision on closed rational arithmetic
 (`Cond.decide?`, with its soundness proof), substitution and export; the
 registry gains `set1#notin` and `setname1#Q`.  No existing rule uses them, so
-no existing record changes.  Each translation is recorded in a finding of the
-entry (`helpers:`, `roots:`, `local constants:`, `signs:`).
+no existing record changes.  Each translation is recorded in a note of the
+rule (`helpers:`, `roots:`, `local constants:`, `signs:`).
 
 `PosQ` and `NegQ` test the sign of a number; Rubi also applies them to
 symbolic terms, where they decide by the form of the term.  The v1 condition
@@ -201,13 +190,8 @@ applies it only if it also passes the recorded test.
 
 ### Second batch
 
-`python3 scripts/state_rubi_rules.py <export> --extend --write` states the
-rules the export lists as unsupported that a second batch of readings covers.
-It writes `OSR/Rubi/Stated2/Section<…>.lean` (same namespace, entries in
-`stated2Entries`) and the aggregate `OSR/Rubi/Stated.lean`, and leaves
-`OSR/Rubi/Stated/` as it is, so its entries and the statuses edited there do
-not move.  The first finding of each entry says it was stated with the second
-batch.
+A second batch of readings was added later.  The first note of a rule stated
+with it says so.
 
 | Rubi | OSR |
 |---|---|
@@ -241,7 +225,7 @@ analytic continuation of `Hypergeometric2F1`, and adding a v1 symbol changes
 the core expression type; `Not[RationalQ]` needs a new core condition.  An
 antiderivative bound by `With` (`IntHide`) and used more than once would need
 a residual integral inside another one.  It is listed in
-`OSR.Rubi.Stated.unsupported`, with a reason starting `unsupported` that names
+`data/not-migrated.tsv`, with a reason starting `unsupported` that names
 the missing symbol, and the status inventory gives it the status
 "unsupported" in both domains.
 

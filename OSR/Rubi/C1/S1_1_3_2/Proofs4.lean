@@ -1,0 +1,490 @@
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import OSR.Calculus
+public import OSR.Decide
+public import OSR.Expr
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.HalfPowers
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.RealCounterexample
+public import OSR.FractionalPower.Semantics
+public import OSR.FractionalPower.Toolkit
+public import OSR.Interp
+public import OSR.Registry
+public import OSR.Rubi.C1.S1.Lemmas
+public import OSR.Rubi.C1.S1_1_3_2.Stated
+public import OSR.Rubi.Stated.Common
+public import OSR.Rule
+public import OSR.Toolkit.IntegrationRec17
+public import OSR.Toolkit.IntegrationRec24
+public import OSR.Toolkit.MathlibImports
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 1.1.3.2: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi.S1_1_3_2
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-- Integration by parts: `∫ x^m Qᵖ = x^(m+1) Qᵖ/(m+1) - b n p/(m+1) ∫ x^(m+n) Qᵖ⁻¹`, for
+`Q = a + b xⁿ` and an integer `p ≥ 1`; the condition `(m + 1)/n + p = 0` gives `m + 1 ≠ 0`. -/
+theorem monoBinomByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
+    (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r) :
+    AntiderivRecHolds I "x" rule87.conditions rule87.body
+      rule87.result rule87.integrals := by
+  intro env hcond t hF
+  have hgp := hcond (.gt (.var "p") (.int 0)) (by simp [rule87])
+  have hE := hcond (.eq (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1))
+    (.pow (.var "n") (.int (-1)))) (.var "p")) (.int 0)) (by simp [rule87])
+  rcases hkm : I.toInt? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule87, Defined, eval, hkm] at h
+  rcases hkn : I.toInt? (env "n") with _ | n
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule87, Defined, eval, hkn] at h
+  rcases hkp : I.toInt? (env "p") with _ | p
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule87, Defined, eval, hkp] at h
+  have hm := Toolkit.integrationRec17_toInt?_val hkm
+  have hn := Toolkit.integrationRec17_toInt?_val hkn
+  have hp := Toolkit.integrationRec17_toInt?_val hkp
+  have hppos : 0 < p := by
+    simp only [Cond.Holds, Defined, eval, true_and] at hgp
+    rw [hp] at hgp
+    have h' : I.lt ((0 : ℚ) : 𝕜) ((p : ℚ) : 𝕜) := by
+      rw [Rat.cast_intCast, Rat.cast_zero]; simpa using hgp
+    exact_mod_cast (hlt _ _).1 h'
+  have hn0 : (n : 𝕜) ≠ 0 := by
+    have := hE.1
+    simp [Defined, eval, hn, Toolkit.integrationRec17_toInt?_m1 I] at this
+    exact_mod_cast this
+  have hm1 : (m : 𝕜) + 1 ≠ 0 := by
+    intro h0
+    have := hE.2.2
+    simp [eval, hm, hn, hp, Toolkit.integrationRec17_toInt?_m1 I, h0] at this
+    exact_mod_cast (show p ≠ 0 by omega) this
+  have hn0' : n ≠ 0 := by exact_mod_cast hn0
+  have hm1' : m + 1 ≠ 0 := by
+    intro h; apply hm1; exact_mod_cast (show ((m + 1 : ℤ) : 𝕜) = 0 by rw [h]; simp)
+  obtain ⟨k, rfl⟩ : ∃ k : ℕ, p = k + 1 := ⟨(p - 1).toNat, by omega⟩
+  have T : ∀ (v : 𝕜) (z : ℤ), v = (z : 𝕜) → I.toInt? v = some z :=
+    fun v z h => (I.toInt?_eq _ _).2 h
+  have e1 : I.toInt? ((m : 𝕜) + 1) = some (m + 1) := T _ _ (by push_cast; ring)
+  have e2 : I.toInt? ((m : 𝕜) + n) = some (m + n) := T _ _ (by push_cast; ring)
+  have e3 : I.toInt? ((k : 𝕜) + 1 + -1) = some k := T _ _ (by push_cast; ring)
+  have e4 : I.toInt? ((k : 𝕜) + 1) = some (k + 1) := T _ _ (by push_cast; ring)
+  have e5 : I.toInt? (k : 𝕜) = some k := T _ _ (by push_cast; ring)
+  have z1 : ∀ x : 𝕜, x ^ ((k : ℤ) + 1) = x ^ (k + 1) := fun x => by
+    rw [show ((k : ℤ) + 1) = ((k + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
+  have hk0 : ¬ ((k : ℤ) < 0) := by omega
+  have hk1 : ¬ ((k : ℤ) + 1 < 0) := by omega
+  have hD : ∀ w, Defined I (Function.update env "x" w) rule87.body →
+      (m < 0 → w ≠ 0) ∧ (n < 0 → w ≠ 0) := by
+    intro w h
+    simp [rule87, Defined, eval, hm, hn, hp, I.toInt?_cast, e4, e5, hk0, hk1] at h
+    exact h
+  have ht := hD t hF.self_of_nhds
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule87, List.mem_cons, List.not_mem_nil, or_false] at hi
+    subst hi
+    filter_upwards [hF] with w hw
+    have hw' := hD w hw
+    simp [Defined, eval, hm, hn, hp, I.toInt?_cast, e2, e3, e4, e5, hk0, hk1, Toolkit.integrationRec17_toInt?_m1 I]
+    exact ⟨fun h => if hm0 : m < 0 then hw'.1 hm0 else hw'.2 (by omega),
+      fun h => hw'.2 h⟩
+  · filter_upwards [hF] with w hw
+    have hw' := hD w hw
+    simp [rule87, Defined, eval, recEnv, hm, hn, hp, I.toInt?_cast, e1, e2, e3, e4, e5,
+      hk0, hk1, Toolkit.integrationRec17_toInt?_m1 I, hm1]
+    exact ⟨fun h => hw'.1 (by omega), hw'.2⟩
+  · simp only [rule87, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
+    have hfun : (fun w => eval I (recEnv env (rule87.integrals.map (·.1)) Φ "x" w)
+        rule87.result) = fun w =>
+          w ^ (m + 1) * (env "a" + env "b" * w ^ n) ^ (k + 1) * ((m : 𝕜) + 1)⁻¹ +
+          -1 * env "b" * (n : 𝕜) * ((k : 𝕜) + 1) * ((m : 𝕜) + 1)⁻¹ * Φ "I1" w := by
+      funext w
+      simp [rule87, eval, recEnv, hm, hn, hp, I.toInt?_cast, e1, e2, e3, e4, e5, z1,
+        Toolkit.integrationRec17_toInt?_m1 I]
+      try ring_nf
+      try simp
+    rw [hfun]
+    have htm : t ≠ 0 ∨ 0 ≤ m + 1 := by
+      by_cases h : m < 0
+      · exact Or.inl (ht.1 h)
+      · exact Or.inr (by omega)
+    have htn : t ≠ 0 ∨ 0 ≤ n := by
+      by_cases h : n < 0
+      · exact Or.inl (ht.2 h)
+      · exact Or.inr (by omega)
+    have hX := hasDerivAt_zpow (m + 1) t htm
+    have hQd : HasDerivAt (fun w : 𝕜 => env "a" + env "b" * w ^ n)
+        (env "b" * ((n : 𝕜) * t ^ (n - 1))) t :=
+      ((hasDerivAt_zpow n t htn).const_mul (env "b")).const_add (env "a")
+    have hQp := hQd.pow (k + 1)
+    simp only [Nat.add_sub_cancel] at hQp
+    refine (((hX.mul hQp).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
+    simp [rule87, eval, hm, hn, hp, I.toInt?_cast, e2, e3, e4, e5, z1]
+    have hmn : t ^ (m + 1) * t ^ (n - 1) = t ^ (m + n) := by
+      rw [Toolkit.zpow_add_of t (m + 1) (n - 1) (by
+        by_cases h : t = 0
+        · right
+          have hm0 : ¬ m < 0 := fun hm0 => ht.1 hm0 h
+          have hn0'' : ¬ n < 0 := fun hn0'' => ht.2 hn0'' h
+          omega
+        · exact Or.inl h)]
+      congr 1; ring
+    have hPi := mul_inv_cancel₀ hm1
+    linear_combination (t ^ m * (env "a" + env "b" * t ^ n) ^ (k + 1)) * hPi +
+      (((k : 𝕜) + 1) * (env "a" + env "b" * t ^ n) ^ k * env "b" * (n : 𝕜) * ((m : 𝕜) + 1)⁻¹) * hmn
+
+theorem rule87_real : rule87.Holds .real :=
+  monoBinomByParts_holds Interp.real Interp.real_lt_rat
+
+theorem rule87_complex : rule87.Holds .complex :=
+  monoBinomByParts_holds Interp.complex Interp.complex_lt_rat
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-- **1.1.3.2 #69.** -/
+theorem monoBinomPairByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
+    (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r) :
+    AntiderivRecHolds I "x" rule88.conditions rule88.body
+      rule88.result rule88.integrals := by
+  intro env hc t hF
+  have hE1 := hc (.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1")
+    (.var "b2"))) (.int 0)) (by simp [rule88])
+  have hE2 := hc (.eq (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul
+    (.int 2) (.var "n")) (.int (-1)))) (.var "p")) (.int 0)) (by simp [rule88])
+  have hG := hc (.gt (.var "p") (.int 0)) (by simp [rule88])
+  rcases hkm : I.toInt? (env "m") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule88, Defined, eval, hkm] at h
+  rcases hkn : I.toInt? (env "n") with _ | j
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule88, Defined, eval, hkn] at h
+  rcases hkp : I.toInt? (env "p") with _ | q
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule88, Defined, eval, hkp] at h
+  have hm := Toolkit.integrationRec24_toInt?_val hkm
+  have hn := Toolkit.integrationRec24_toInt?_val hkn
+  have hp := Toolkit.integrationRec24_toInt?_val hkp
+  have hab : env "a2" * env "b1" + env "a1" * env "b2" = 0 := by
+    simpa [Cond.Holds, Defined, eval] using hE1.2.2
+  have hq0 : 0 < q := by
+    have h := hG.2.2
+    simp only [eval] at h
+    rw [hp] at h
+    have h' : I.lt ((0 : ℚ) : 𝕜) ((q : ℚ) : 𝕜) := by simpa using h
+    exact_mod_cast (hlt _ _).1 h'
+  have hE2' := hE2
+  obtain ⟨hD2, -, hv2⟩ := hE2'
+  simp [Defined, eval, Toolkit.integrationRec24_toInt?_neg_one] at hD2 hv2
+  have hj0 : j ≠ 0 := by
+    rintro rfl
+    exact hD2 (by rw [hn]; simp)
+  have hj0' : (j : 𝕜) ≠ 0 := by exact_mod_cast hj0
+  have hk : k = -2 * j * q - 1 := by
+    rw [hm, hn, hp] at hv2
+    field_simp at hv2
+    have h' : ((k + 1 + 2 * j * q : ℤ) : 𝕜) = 0 := by
+      push_cast
+      linear_combination hv2
+    have := (Int.cast_eq_zero (α := 𝕜)).1 h'
+    linear_combination this
+  subst hk
+  have T : ∀ (v : 𝕜) (z : ℤ), v = (z : 𝕜) → I.toInt? v = some z :=
+    fun v z h => (I.toInt?_eq _ _).2 h
+  have hX : ∀ w, Defined I (Function.update env "x" w) rule88.body → w ≠ 0 := by
+    intro w h hw
+    subst hw
+    simp [rule88, Defined, eval, hkm, hkn, hkp] at h
+    obtain ⟨⟨h1, h2, -⟩, -⟩ := h
+    nlinarith
+  have e1 : I.toInt? (env "m" + 1) = some (-2 * j * q - 1 + 1) := T _ _ (by rw [hm]; push_cast; ring)
+  have e2 : I.toInt? (env "m" + 2 * env "n") = some (-2 * j * q - 1 + 2 * j) :=
+    T _ _ (by rw [hm, hn]; push_cast; ring)
+  have e3 : I.toInt? (env "p" + -1) = some (q - 1) := T _ _ (by rw [hp]; push_cast; ring)
+  have e4 : I.toInt? (env "p" - 1) = some (q - 1) := T _ _ (by rw [hp]; push_cast; ring)
+  have hm1 : env "m" + 1 ≠ 0 := by
+    rw [hm]
+    have : ((-2 * j * q - 1 + 1 : ℤ) : 𝕜) ≠ 0 := by
+      have : -2 * j * q - 1 + 1 ≠ 0 := by
+        have := mul_ne_zero hj0 (ne_of_gt hq0)
+        intro h; apply this; linarith
+      exact_mod_cast this
+    push_cast at this ⊢
+    exact this
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule88, List.mem_cons, List.not_mem_nil, or_false] at hi
+    subst hi
+    filter_upwards [hF] with w hw
+    have h0 := hX w hw
+    simp [Defined, eval, hkn, e2, e3, e4, h0]
+    exact ⟨fun h => absurd h (by omega), fun h => absurd h (by omega)⟩
+  · filter_upwards [hF] with w hw
+    have h0 := hX w hw
+    simp [rule88, Defined, eval, recEnv, hkn, hkp, e1, Toolkit.integrationRec24_toInt?_neg_one, h0, hm1]
+    exact ⟨fun h => absurd h (by omega), fun h => absurd h (by omega)⟩
+  · simp only [rule88, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
+    have ht0 := hX t hF.self_of_nhds
+    have hfun : (fun v => eval I (recEnv env (rule88.integrals.map (·.1)) Φ "x" v)
+        rule88.result) = fun w =>
+          w ^ (-2 * j * q - 1 + 1) * (env "a1" + env "b1" * w ^ j) ^ q *
+            (env "a2" + env "b2" * w ^ j) ^ q * (env "m" + 1)⁻¹ +
+          -1 * 2 * env "b1" * env "b2" * env "n" * env "p" * (env "m" + 1)⁻¹ * Φ "I1" w := by
+      funext w
+      simp [rule88, eval, recEnv, hkn, hkp, e1, Toolkit.integrationRec24_toInt?_neg_one]
+    rw [hfun]
+    have hN := hasDerivAt_zpow j t (Or.inl ht0)
+    have hA := (hN.const_mul (env "b1")).const_add (env "a1")
+    have hB := (hN.const_mul (env "b2")).const_add (env "a2")
+    have hAq := (hasDerivAt_zpow q _ (Or.inr hq0.le)).comp t hA
+    have hBq := (hasDerivAt_zpow q _ (Or.inr hq0.le)).comp t hB
+    have hX1 := hasDerivAt_zpow (-2 * j * q - 1 + 1) t (Or.inl ht0)
+    refine ((((hX1.mul hAq).mul hBq).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
+    simp only [Function.comp_def]
+    have f1 : I.toInt? (-(2 * (j : 𝕜) * q) - 1 + 2 * j) = some (-(2 * j * q) - 1 + 2 * j) :=
+      T _ _ (by push_cast; ring)
+    have f2 : I.toInt? ((q : 𝕜) + -1) = some (q - 1) := T _ _ (by push_cast; ring)
+    have f3 : I.toInt? (-(2 * (j : 𝕜) * q) - 1) = some (-(2 * j * q) - 1) :=
+      T _ _ (by push_cast; ring)
+    simp [rule88, eval, hkm, hkn, hkp, e2, e3, e4, hm, hn, hp, I.toInt?_cast,
+      f1, f2, f3]
+    have hq0' : (q : 𝕜) ≠ 0 := by exact_mod_cast hq0.ne'
+    have r1 : (t ^ (2 * j * q))⁻¹ = t ^ (-(2 * j * q) - 1) * t := by
+      rw [← zpow_neg, ← zpow_add_one₀ ht0]; ring_nf
+    have r2 : t ^ (j - 1) = t ^ j * t⁻¹ := zpow_sub_one₀ ht0 j
+    have r3 : t ^ (-(2 * j * q) - 1 + 2 * j) = t ^ (-(2 * j * q) - 1) * t ^ j * t ^ j := by
+      rw [zpow_add₀ ht0, show 2 * j = j + j by ring, zpow_add₀ ht0]; ring
+    have r4 : ∀ A : 𝕜, A ^ q = A ^ (q - 1) * A := fun A => by
+      have := Toolkit.integrationRec24_zpow_succ_of A (q - 1) (Or.inr (by omega))
+      rwa [sub_add_cancel] at this
+    rw [r1, r2, r3, r4 (env "a1" + env "b1" * t ^ j), r4 (env "a2" + env "b2" * t ^ j)]
+    field_simp
+    linear_combination (-((env "a1" + env "b1" * t ^ j) ^ (q - 1) *
+      (env "a2" + t ^ j * env "b2") ^ (q - 1) * t ^ j)) * hab
+
+theorem rule88_real : rule88.Holds .real :=
+  monoBinomPairByParts_holds Interp.real Interp.real_lt_rat
+
+theorem rule88_complex : rule88.Holds .complex :=
+  monoBinomPairByParts_holds Interp.complex Interp.complex_lt_rat
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
+/-- 1.1.3.2 #76 fails over `ℝ` at `a = 0`, `p = -2`, with `1` for every other parameter: the
+integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule93_fractional_counterexample_real : ¬rule93.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined
+    rule93 h (by simp [rule93, List.lookup])
+    (fun s => if s = "a" then 0 else if s = "p" then -2 else 1)
+    (by real_defined [rule93])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule93, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule93] at hΦ
+
+/-- 1.1.3.2 #97 fails over `ℝ` at `a = 0`, with `1` for every other parameter: the integrand is
+defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule97_fractional_counterexample_real : ¬rule97.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := subst_defined
+    rule97 h (by simp [rule97, List.lookup])
+    (fun s => if s = "a" then 0 else 1)
+    (by real_defined [rule97])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule97, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule97] at hΦ
+
+/-- 1.1.3.2 #77 fails over `ℝ` at `a1 = 0` and `a2 = 0`, `p = -3`, with `1` for every other
+parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
+theorem rule94_fractional_counterexample_real : ¬rule94.HoldsF .real := by
+  intro h
+  obtain ⟨Φ, hΦ⟩ := rec_defined
+    rule94 h (by simp [rule94, List.lookup])
+    (fun s => if s = "a1" then 0 else if s = "a2" then 0 else if s = "p" then -3 else 1)
+    (by real_defined [rule94])
+    (fun v h1 h2 => by
+      have h0 : 0 < v := by linarith
+      real_defined [rule94, h0, h0.ne', pow_pos h0 2])
+  real_defined [rule94] at hΦ
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 1.1.3.2 #72: lowering `p` by 1. -/
+theorem rubi1132r72_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (oc : OrdCalc I) :
+    AntiderivRecHoldsF I P "x" rule91.conditions
+      rule91.body rule91.result
+      rule91.integrals := by
+  intro env hcs t hF
+  simp [rule91, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨hba, hbb, hbc⟩ := hF
+  obtain ⟨⟨hn1, -⟩, ho1, hn2⟩ := hcs
+  have hn1 := K.ne_of_closed_neg_one hn1
+  have ho1n := oc.ne _ _ ho1
+  have hba0 := K.ne_zero _ _ hba.self_of_nhds
+  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
+  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * P.pow x n) (p + (-1)) :=
+    hbc.mono fun x h => K.defined_of_eq (-1) h (by push_cast; ring)
+  have hd2 : ∀ᶠ x in 𝓝 t, P.powDefined (c * x) (m + 1) :=
+    hba.mono fun x h => K.defined_of_eq (1) h (by push_cast; ring)
+  have hg1 : ¬c = 0 := by grind
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  refine ((((K.hasDerivAt_comp' (f := fun v => c * v) hd2.self_of_nhds
+    ((hasDerivAt_id' t).const_mul _)).fun_mul (K.hasDerivAt_comp' (f := fun v => a + b * P.pow v n)
+    hbc.self_of_nhds (((K.hasDerivAt_comp' (f := fun v => v) hbb.self_of_nhds
+    (hasDerivAt_id' t)).const_mul _).const_add _))).mul_const _).fun_add
+    (h1.const_mul _)).congr_deriv ?_
+  have hp1 : P.pow (a + b * P.pow t n) (p + (-1)) = P.pow (a + b * P.pow t n) p /
+    (a + b * P.pow t n) ^ 1 := by
+    rw [K.pow_shift hbc0 p (p + (-1)) 1 (by push_cast; ring)]
+    exact (mul_div_cancel_right₀ _ (pow_ne_zero _ hbc0)).symm
+  have hp2 : P.pow (c * t) (m + 1) = P.pow (c * t) m * (c * t) ^ 1 :=
+    K.pow_shift hba0 _ _ 1 (by push_cast; ring)
+  simp only [hp1, hp2]
+  clear hba hbb hbc hd1 hd2 h1 hp1 hp2
+  generalize P.pow (a + b * P.pow t n) (p + (-1)) = W1 at *
+  generalize P.pow (a + b * P.pow t n) p = W2 at *
+  generalize P.pow (c * t) (m + 1) = W3 at *
+  generalize P.pow (c * t) m = W4 at *
+  generalize P.pow t n = W5 at *
+  have hba_c : c ≠ 0 := by
+    rintro rfl
+    simp at hba0
+  have hba_t : t ≠ 0 := by
+    rintro rfl
+    simp at hba0
+  generalize hz3 : a + b * W5 = z3 at *
+  generalize hw1 : m + n * p + 1 = w1 at *
+  field_simp
+  subst hw1 hz3
+  grind
+
+theorem rule91_fractional_real : rule91.HoldsF .real :=
+  rubi1132r72_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real
+
+theorem rule91_fractional_complex : rule91.HoldsF .complex :=
+  rubi1132r72_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus
+
+/-- `rubi1132r76` with the condition `a ≠ 0`. -/
+def rule93_nondegenerate : CRule :=
+  { rule93 with
+    id := rule93.id ++ "_nondegenerate"
+    conditions := rule93.conditions ++ [.ne (.var "a") (.int 0)] }
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 1.1.3.2 #76: raising `p` by 1. -/
+theorem rubi1132r76Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
+      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
+    AntiderivRecHoldsF I P "x" rule93_nondegenerate.conditions
+      rule93_nondegenerate.body
+        rule93_nondegenerate.result
+      rule93_nondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rule93_nondegenerate, rule93, CondF,
+    DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨hba, hbb, hbc⟩ := hF
+  obtain ⟨⟨hn1, -⟩, hl1, hn2⟩ := hcs
+  have hn1 := K.ne_of_closed_neg_one hn1
+  have hl1 := ord.2 _ hl1
+  have hba0 := K.ne_zero _ _ hba.self_of_nhds
+  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
+  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * P.pow x n) (p + 1) :=
+    hbc.mono fun x h => K.defined_of_eq (1) h (by push_cast; ring)
+  have hd2 : ∀ᶠ x in 𝓝 t, P.powDefined (c * x) (m + 1) :=
+    hba.mono fun x h => K.defined_of_eq (1) h (by push_cast; ring)
+  have hg1 : ¬c = 0 := by grind
+  have hg2 : ¬p + 1 = 0 := by grind
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  refine (((((K.hasDerivAt_comp' (f := fun v => c * v) hd2.self_of_nhds
+    ((hasDerivAt_id' t).const_mul _)).fun_mul (K.hasDerivAt_comp' (f := fun v => a + b * P.pow v n)
+    hd1.self_of_nhds (((K.hasDerivAt_comp' (f := fun v => v) hbb.self_of_nhds
+    (hasDerivAt_id' t)).const_mul _).const_add _))).mul_const _).fun_neg).fun_add
+    (h1.const_mul _)).congr_deriv ?_
+  have hp1 : P.pow (a + b * P.pow t n) (p + 1) = P.pow (a + b * P.pow t n) p * (a + b * P.pow t n)
+    ^ 1 :=
+    K.pow_shift hbc0 _ _ 1 (by push_cast; ring)
+  have hp2 : P.pow (c * t) (m + 1) = P.pow (c * t) m * (c * t) ^ 1 :=
+    K.pow_shift hba0 _ _ 1 (by push_cast; ring)
+  simp only [hp1, hp2]
+  clear hba hbb hbc hd1 hd2 h1 hp1 hp2
+  generalize P.pow (a + b * P.pow t n) (p + 1) = W1 at *
+  generalize P.pow (a + b * P.pow t n) p = W2 at *
+  generalize P.pow (c * t) (m + 1) = W3 at *
+  generalize P.pow (c * t) m = W4 at *
+  generalize P.pow t n = W5 at *
+  have hba_c : c ≠ 0 := by
+    rintro rfl
+    simp at hba0
+  have hba_t : t ≠ 0 := by
+    rintro rfl
+    simp at hba0
+  generalize hz3 : a + b * W5 = z3 at *
+  generalize hw1 : p + 1 = w1 at *
+  field_simp
+  subst hw1 hz3
+  grind
+
+theorem rule93_nondegenerate_fractional_real : rule93_nondegenerate.HoldsF .real
+  :=
+  rubi1132r76Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1.section1StatedVariantProofsB_real_ord
+
+theorem rule93_nondegenerate_fractional_complex : rule93_nondegenerate.HoldsF
+  .complex :=
+  rubi1132r76Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1.section1StatedVariantProofsB_complex_ord
+
+end
+
+end OSR.Rubi.S1_1_3_2

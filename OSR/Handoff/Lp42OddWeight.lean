@@ -1,6 +1,7 @@
 module
 
 public import OSR.Calculus
+public import Mathlib.Topology.Order.LowerUpperTopology
 
 @[expose] public section
 open OSR OSR.Calculus Filter Topology

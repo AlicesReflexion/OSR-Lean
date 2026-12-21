@@ -49,6 +49,11 @@ inductive Shape where
   /-- An antiderivative whose result contains residual integrals, some of them
   evaluated at an expression of the bound variable (v0.1 `Subst`). -/
   | antiderivSubst
+  /-- An antiderivative whose residual integrals may use the holes of earlier
+  ones (core v2: RUBI's `With`/`Module` locals bound to a residual integral and
+  used again).  The integrals are listed in order; integrand `i` may mention
+  the holes of integrals `0 … i-1`. -/
+  | antiderivShared
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- A calculus rule. -/
@@ -96,7 +101,16 @@ structure CRule where
   match r.shape with
   | .deriv => .oma diffSymbol [lamOM r.x r.body]
   | .limit => .oma limitSymbol [r.point.toOM, .oms bothSidesSymbol, lamOM r.x r.body]
-  | .antideriv | .antiderivRec | .antiderivSubst => .oma intSymbol [lamOM r.x r.body]
+  | .antideriv | .antiderivRec | .antiderivSubst | .antiderivShared =>
+    .oma intSymbol [lamOM r.x r.body]
+
+/-- The objects filling the holes of an `antiderivShared` rule, in order:
+hole `i` is `int(λx. H_i)(x)` with the earlier holes in `H_i` filled. -/
+@[no_expose] def sharedHoleObjs (x : String) (ints : List (String × Expr)) :
+    List (String × OMObj) :=
+  ints.foldl (fun acc (h, H) =>
+    acc ++ [(h, .omapp (.oma intSymbol [.ombind lambdaSymbol [x]
+      (H.toOMWith fun n => acc.lookup n)]) [.omv x])]) []
 
 /-- The replacement as an OpenMath object. -/
 @[no_expose] def CRule.replacementOM (r : CRule) : OMObj :=
@@ -109,12 +123,15 @@ structure CRule where
   | .antiderivSubst => .ombind lambdaSymbol [r.x] (r.result.toOMWith fun n =>
       (r.integrals.lookup n).map fun H => .omapp (.oma intSymbol [lamOM r.x H])
         [((r.substs.lookup n).map Expr.toOM).getD (.omv r.x)])
+  | .antiderivShared => .ombind lambdaSymbol [r.x]
+      (r.result.toOMWith fun n => (sharedHoleObjs r.x r.integrals).lookup n)
 
 def CRule.symbols (r : CRule) : List OMSymbol :=
   let shape := match r.shape with
     | .deriv => [diffSymbol, lambdaSymbol]
     | .limit => [limitSymbol, bothSidesSymbol, lambdaSymbol]
-    | .antideriv | .antiderivRec | .antiderivSubst => [intSymbol, lambdaSymbol]
+    | .antideriv | .antiderivRec | .antiderivSubst | .antiderivShared =>
+      [intSymbol, lambdaSymbol]
   (shape ++ r.point.symbols.filter (fun _ => r.shape == .limit) ++ r.body.symbols ++
     r.result.symbols ++ (r.conditions.map Cond.symbols).flatten ++
     (r.integrals.map (·.2.symbols)).flatten ++ (r.substs.map (·.2.symbols)).flatten).eraseDups
@@ -132,6 +149,7 @@ mention the bound variable, and only antiderivative rules have conditions. -/
 def CRule.conditionsOk (r : CRule) : Bool :=
   r.conditions.all (fun c => c.vars.all (· ∈ r.independent)) &&
     (r.shape == .deriv || r.shape == .antideriv || r.shape == .antiderivRec ||
+      r.shape == .antiderivShared ||
       r.shape == .antiderivSubst || r.conditions.isEmpty)
 
 /-- The hole variables of the residual integrals. -/
@@ -143,7 +161,18 @@ are neither the bound variable nor variables of the body; the body as in
 holes; each integrand mentions the bound variable and independent
 metavariables only.  Other rules have no integrals. -/
 def CRule.recOk (r : CRule) : Bool :=
-  if r.shape == .antiderivRec || r.shape == .antiderivSubst then
+  if r.shape == .antiderivShared then
+    !r.holes.isEmpty && r.holes.eraseDups.length == r.holes.length &&
+      r.holes.all (fun h => h != r.x && !r.body.varList.contains h) &&
+      r.body.varList.all (fun n => n = r.x ∨ n ∈ r.independent) &&
+      !(r.independent.contains r.x) &&
+      r.result.varList.all (fun n => n = r.x ∨ n ∈ r.body.varList ∨ n ∈ r.holes) &&
+      -- integrand `i` mentions the bound variable, independent metavariables
+      -- and the holes of earlier integrals only
+      ((List.range r.integrals.length).zip r.integrals).all (fun (i, (_, H)) =>
+        H.varList.all (fun n => n = r.x ∨ n ∈ r.independent ∨ n ∈ r.holes.take i)) &&
+      r.substs.isEmpty
+  else if r.shape == .antiderivRec || r.shape == .antiderivSubst then
     !r.holes.isEmpty && r.holes.eraseDups.length == r.holes.length &&
       r.holes.all (fun h => h != r.x && !r.body.varList.contains h) &&
       r.body.varList.all (fun n => n = r.x ∨ n ∈ r.independent) &&
@@ -284,6 +313,25 @@ theorem not_antiderivSubstHolds_result {I : Interp 𝕜} {x : String} {cs : List
     ¬ AntiderivSubstHolds I x cs F G ints subs :=
   fun h => hG ((h env hc t hF).2 Φ hΦ).1.self_of_nhds
 
+/-- `int(λx. F) = λx. G[h := int(λx. H_h)(x)]` where an integrand `H_h` may
+use earlier holes.  Wherever `F` is defined near `t`, for **every** choice of
+functions `Φ h` whose derivative at `t` is `H_h` read with the holes as `Φ`:
+every `H_h` is defined near `t` (a definedness obligation, here inside the
+choice because `H_h` depends on it), and `G` with the holes read as `Φ` is
+defined near `t` and has derivative `F` at `t`.  Such choices always exist
+(a derivative is prescribed at one point only), so the statement is never
+vacuous. -/
+def AntiderivSharedHolds (I : Interp 𝕜) (x : String) (cs : List Cond) (F G : Expr)
+    (ints : List (String × Expr)) : Prop :=
+  ∀ env : String → 𝕜, (∀ c ∈ cs, c.Holds I env) → ∀ t : 𝕜,
+    (∀ᶠ v in 𝓝 t, Defined I (Function.update env x v) F) →
+      ∀ Φ : String → 𝕜 → 𝕜,
+        (∀ i ∈ ints, HasDerivAt (Φ i.1) (eval I (recEnv env (ints.map (·.1)) Φ x t) i.2) t) →
+          (∀ i ∈ ints, ∀ᶠ v in 𝓝 t, Defined I (recEnv env (ints.map (·.1)) Φ x v) i.2) ∧
+          (∀ᶠ v in 𝓝 t, Defined I (recEnv env (ints.map (·.1)) Φ x v) G) ∧
+            HasDerivAt (fun v => eval I (recEnv env (ints.map (·.1)) Φ x v) G)
+              (eval I (Function.update env x t) F) t
+
 /-- `int(λx. F) = λx. G[h := int(λx. H_h)(x)]` under conditions: wherever `F` is
 defined near `t`, every residual integrand `H_h` is defined near `t`, and for
 **every** choice of functions `Φ h` with derivative `H_h` at `t`, `G` with the
@@ -350,6 +398,8 @@ def CRule.Holds (r : CRule) : Domain → Prop
       AntiderivRecHolds Interp.real r.x r.conditions r.body r.result r.integrals
     | .antiderivSubst =>
       AntiderivSubstHolds Interp.real r.x r.conditions r.body r.result r.integrals r.substs
+    | .antiderivShared =>
+      AntiderivSharedHolds Interp.real r.x r.conditions r.body r.result r.integrals
   | .complex => match r.shape with
     | .deriv => DerivHoldsUnder Interp.complex r.x r.conditions r.body r.result
     | .limit => LimitHolds Interp.complex r.x r.point r.body r.result
@@ -358,6 +408,8 @@ def CRule.Holds (r : CRule) : Domain → Prop
       AntiderivRecHolds Interp.complex r.x r.conditions r.body r.result r.integrals
     | .antiderivSubst =>
       AntiderivSubstHolds Interp.complex r.x r.conditions r.body r.result r.integrals r.substs
+    | .antiderivShared =>
+      AntiderivSharedHolds Interp.complex r.x r.conditions r.body r.result r.integrals
   | .boolean => False
 
 /-! ## Rules -/
@@ -538,52 +590,6 @@ theorem rewrite_result (rules : List CRule) (t : CTerm) (s : String × CTerm)
 section Instance
 
 variable {α : Type} [Field α]
-
-theorem eval_congr (I : Interp α) :
-    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) → eval I ρ e = eval I ρ' e
-  | .var n, _, _, h => by simpa [eval, Expr.varList] using h n (by simp [Expr.varList])
-  | .int _, _, _, _ => rfl
-  | .const c, _, _, _ => by cases c; rfl
-  | .app1 o a, ρ, ρ', h => by
-    have := eval_congr I a (ρ := ρ) (ρ' := ρ') (by simpa [Expr.varList] using h)
-    cases o <;> simp [eval, this]
-  | .app2 o a b, ρ, ρ', h => by
-    have ha := eval_congr I a (ρ := ρ) (ρ' := ρ')
-      (fun n hn => h n (by simp [Expr.varList, hn]))
-    have hb := eval_congr I b (ρ := ρ) (ρ' := ρ')
-      (fun n hn => h n (by simp [Expr.varList, hn]))
-    cases o <;> simp [eval, ha, hb]
-  | .pow a b, ρ, ρ', h => by
-    have ha := eval_congr I a (ρ := ρ) (ρ' := ρ')
-      (fun n hn => h n (by simp [Expr.varList, hn]))
-    have hb := eval_congr I b (ρ := ρ) (ρ' := ρ')
-      (fun n hn => h n (by simp [Expr.varList, hn]))
-    simp [eval, ha, hb]
-
-theorem defined_congr (I : Interp α) :
-    ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
-      (Defined I ρ e ↔ Defined I ρ' e)
-  | .var _, _, _, _ => Iff.rfl
-  | .int _, _, _, _ => Iff.rfl
-  | .const _, _, _, _ => Iff.rfl
-  | .app1 o a, ρ, ρ', h => by
-    have h' : ∀ n ∈ a.varList, ρ n = ρ' n := by simpa [Expr.varList] using h
-    have hd := defined_congr I a h'
-    have he := eval_congr I a h'
-    cases o <;> simp [Defined, hd, he]
-  | .app2 o a b, ρ, ρ', h => by
-    have ha' : ∀ n ∈ a.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
-    have hb' : ∀ n ∈ b.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
-    have hda := defined_congr I a ha'
-    have hdb := defined_congr I b hb'
-    have hea := eval_congr I a ha'
-    have heb := eval_congr I b hb'
-    cases o <;> simp [Defined, hda, hdb, hea, heb]
-  | .pow a b, ρ, ρ', h => by
-    have ha' : ∀ n ∈ a.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
-    have hb' : ∀ n ∈ b.varList, ρ n = ρ' n := fun n hn => h n (by simp [Expr.varList, hn])
-    simp [Defined, defined_congr I a ha', defined_congr I b hb', eval_congr I a ha',
-      eval_congr I b hb']
 
 /-- Under a substitution that renames `x` to `y`, an expression whose other
 variables are matched by terms not mentioning `y` evaluates as the original,
@@ -842,6 +848,7 @@ def CRule.HoldsIn {𝕜 : Type} [NontriviallyNormedField 𝕜] (r : CRule) (I : 
   | .antiderivRec => AntiderivRecHolds I r.x r.conditions r.body r.result r.integrals
   | .antiderivSubst =>
     AntiderivSubstHolds I r.x r.conditions r.body r.result r.integrals r.substs
+  | .antiderivShared => AntiderivSharedHolds I r.x r.conditions r.body r.result r.integrals
 
 /-- **Engine soundness.**  A step with a well-formed rule that holds in `I`
 is correct in `I`.  A conditional antiderivative rule is applied only when its

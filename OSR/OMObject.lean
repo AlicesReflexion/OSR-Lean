@@ -73,6 +73,7 @@ end OMObj
 
 namespace Expr
 
+mutual
 /-- The OpenMath object of an expression. -/
 @[no_expose] def toOM : Expr → OMObj
   | .var n => .omv n
@@ -81,9 +82,22 @@ namespace Expr
   | .app1 op a => .oma op.symbol [a.toOM]
   | .app2 op a b => .oma op.symbol [a.toOM, b.toOM]
   | .pow a b => .oma powerSymbol [a.toOM, b.toOM]
+  | .nil => .oms ⟨"osr1", "nil"⟩
+  | .cons a r => .oma ⟨"osr1", "cons"⟩ [a.toOM, r.toOM]
+  | .head s as => .oma s (argsOM as)
+  | .fn f as => .omapp (.omv f) (argsOM as)
+  | .bind s x bs as =>
+    .oma s ((argsOM bs).map (fun b => .ombind ⟨"fns1", "lambda"⟩ [x] b) ++ argsOM as)
+/-- The objects of the elements of an argument list. -/
+@[no_expose] def argsOM : Expr → List OMObj
+  | .cons a r => a.toOM :: argsOM r
+  | _ => []
+end
 
 /-- The OpenMath object of an expression in which some variables are holes
-filled with objects (the residual integrals of a recursive rule). -/
+filled with objects (the residual integrals of a recursive rule).  Holes are
+only filled outside binder heads (the generator never puts a hole inside
+one). -/
 @[no_expose] def toOMWith (hole : String → Option OMObj) : Expr → OMObj
   | .var n => (hole n).getD (.omv n)
   | .int z => .omi z
@@ -91,10 +105,17 @@ filled with objects (the residual integrals of a recursive rule). -/
   | .app1 op a => .oma op.symbol [a.toOMWith hole]
   | .app2 op a b => .oma op.symbol [a.toOMWith hole, b.toOMWith hole]
   | .pow a b => .oma powerSymbol [a.toOMWith hole, b.toOMWith hole]
+  | e => e.toOM
 
 theorem toOMWith_none (e : Expr) : e.toOMWith (fun _ => none) = e.toOM := by
   induction e <;> simp_all [toOMWith, toOM]
 
+theorem map_attach_toJson (l : List OMObj) :
+    l.attach.map (fun x => x.1.toJson) = l.map OMObj.toJson := by
+  rw [show (fun x : {x // x ∈ l} => x.1.toJson) = OMObj.toJson ∘ Subtype.val from rfl,
+    ← List.map_map]; simp
+
+mutual
 theorem toOMJson_eq_toJson_toOM : ∀ e : Expr, e.toOMJson = e.toOM.toJson
   | .var n => by simp [toOMJson, toOM, OMObj.toJson]
   | .int z => by simp [toOMJson, toOM, OMObj.toJson]
@@ -105,6 +126,21 @@ theorem toOMJson_eq_toJson_toOM : ∀ e : Expr, e.toOMJson = e.toOM.toJson
     simp [toOMJson, toOM, OMObj.toJson, toOMJson_eq_toJson_toOM a, toOMJson_eq_toJson_toOM b]
   | .pow a b => by
     simp [toOMJson, toOM, OMObj.toJson, toOMJson_eq_toJson_toOM a, toOMJson_eq_toJson_toOM b]
+  | .nil => by simp [toOMJson, toOM, OMObj.toJson]
+  | .cons a r => by
+    simp [toOMJson, toOM, OMObj.toJson, toOMJson_eq_toJson_toOM a, toOMJson_eq_toJson_toOM r]
+  | .head s as => by
+    simp [toOMJson, toOM, OMObj.toJson, argsJson_eq as]
+  | .fn f as => by
+    simp [toOMJson, toOM, OMObj.toJson, argsJson_eq as]
+  | .bind s x bs as => by
+    simp [toOMJson, toOM, OMObj.toJson, argsJson_eq as, argsJson_eq bs, List.map_append, map_attach_toJson,
+      Function.comp_def]
+theorem argsJson_eq : ∀ e : Expr, argsJson e = (argsOM e).map OMObj.toJson
+  | .cons a r => by simp [argsJson, argsOM, toOMJson_eq_toJson_toOM a, argsJson_eq r]
+  | .var _ | .int _ | .const _ | .app1 _ _ | .app2 _ _ _ | .pow _ _ | .nil | .head _ _
+  | .fn _ _ | .bind _ _ _ _ => by simp [argsJson, argsOM]
+end
 
 end Expr
 
@@ -181,29 +217,37 @@ Objects outside the fragment decode to `none`. -/
 
 /-- **Faithfulness of the exporter.**  Decoding the exported object by symbol
 identity recovers the expression. -/
-theorem decode_toOM : ∀ e : Expr, decode e.toOM = some e
-  | .var n => rfl
-  | .int z => rfl
-  | .const c => by simp [Expr.toOM, decode, decodeConst_symbol]
-  | .app1 o a => by simp [Expr.toOM, decode, decodeOp1_symbol, decode_toOM a]
-  | .app2 o a b => by
+theorem decode_toOM : ∀ e : Expr, e.isV1 = true → decode e.toOM = some e
+  | .var n, _ => rfl
+  | .int z, _ => rfl
+  | .const c, _ => by simp [Expr.toOM, decode, decodeConst_symbol]
+  | .app1 o a, h => by
+    simp [Expr.isV1] at h
+    simp [Expr.toOM, decode, decodeOp1_symbol, decode_toOM a h]
+  | .app2 o a b, h => by
+    simp [Expr.isV1] at h
     have hne : o.symbol ≠ powerSymbol := by cases o <;> decide
-    simp [Expr.toOM, decode, decodeOp2_symbol, decode_toOM a, decode_toOM b, hne]
-  | .pow a b => by simp [Expr.toOM, decode, decode_toOM a, decode_toOM b]
+    simp [Expr.toOM, decode, decodeOp2_symbol, decode_toOM a h.1, decode_toOM b h.2, hne]
+  | .pow a b, h => by
+    simp [Expr.isV1] at h
+    simp [Expr.toOM, decode, decode_toOM a h.1, decode_toOM b h.2]
+  | .nil, h | .cons _ _, h | .head _ _, h | .fn _ _, h | .bind _ _ _ _, h => by
+    simp [Expr.isV1] at h
 
 /-- The value of an OpenMath object read through its symbols. -/
 @[no_expose] def evalOM {α : Type} [Field α] (I : Interp α) (env : String → α) (o : OMObj) : Option α :=
   (decode o).map (eval I env)
 
 /-- The exported object denotes the value the rule theorems are about. -/
-theorem evalOM_toOM {α : Type} [Field α] (I : Interp α) (env : String → α) (e : Expr) :
-    evalOM I env e.toOM = some (eval I env e) := by
-  simp [evalOM, decode_toOM]
+theorem evalOM_toOM {α : Type} [Field α] (I : Interp α) (env : String → α) (e : Expr)
+    (he : e.isV1 = true) : evalOM I env e.toOM = some (eval I env e) := by
+  simp [evalOM, decode_toOM e he]
 
 /-- Two expressions with the same export are equal: the export loses nothing. -/
-theorem toOM_injective {e f : Expr} (h : e.toOM = f.toOM) : e = f := by
-  have := decode_toOM e
-  rw [h, decode_toOM f] at this
+theorem toOM_injective {e f : Expr} (he : e.isV1 = true) (hf : f.isV1 = true)
+    (h : e.toOM = f.toOM) : e = f := by
+  have := decode_toOM e he
+  rw [h, decode_toOM f hf] at this
   exact (Option.some.inj this).symm
 
 /-! ## Registry coverage
@@ -212,19 +256,23 @@ theorem toOM_injective {e f : Expr} (h : e.toOM = f.toOM) : e = f := by
 entries their proof unfolds. -/
 
 theorem symbolsWithArity_toOM_mem :
-    ∀ (e : Expr), ∀ p ∈ e.toOM.symbolsWithArity, p ∈ fragmentSymbols
-  | .var _ => by simp [Expr.toOM, OMObj.symbolsWithArity]
-  | .int _ => by simp [Expr.toOM, OMObj.symbolsWithArity]
-  | .const c => by cases c; simp [Expr.toOM, OMObj.symbolsWithArity, fragmentSymbols]
-  | .app1 o a => by
+    ∀ (e : Expr), e.isV1 = true → ∀ p ∈ e.toOM.symbolsWithArity, p ∈ fragmentSymbols
+  | .var _, _ => by simp [Expr.toOM, OMObj.symbolsWithArity]
+  | .int _, _ => by simp [Expr.toOM, OMObj.symbolsWithArity]
+  | .const c, _ => by cases c; simp [Expr.toOM, OMObj.symbolsWithArity, fragmentSymbols]
+  | .nil, h | .cons _ _, h | .head _ _, h | .fn _ _, h | .bind _ _ _ _, h => by
+    simp [Expr.isV1] at h
+  | .app1 o a, h => by
+    simp only [Expr.isV1] at h
     intro p hp
     simp only [Expr.toOM, OMObj.symbolsWithArity, List.mem_cons, List.length_singleton] at hp
     rcases hp with rfl | hp
     · cases o <;> simp [fragmentSymbols]
     · simp only [List.attach_cons, List.attach_nil, List.map_nil, List.flatMap_cons,
         List.flatMap_nil, List.append_nil] at hp
-      exact symbolsWithArity_toOM_mem a p hp
-  | .app2 o a b => by
+      exact symbolsWithArity_toOM_mem a h p hp
+  | .app2 o a b, h => by
+    simp only [Expr.isV1, Bool.and_eq_true] at h
     intro p hp
     simp only [Expr.toOM, OMObj.symbolsWithArity, List.mem_cons] at hp
     rcases hp with rfl | hp
@@ -232,9 +280,10 @@ theorem symbolsWithArity_toOM_mem :
     · simp only [List.attach_cons, List.attach_nil, List.map_cons, List.map_nil,
         List.flatMap_cons, List.flatMap_nil, List.append_nil, List.mem_append] at hp
       rcases hp with hp | hp
-      · exact symbolsWithArity_toOM_mem a p hp
-      · exact symbolsWithArity_toOM_mem b p hp
-  | .pow a b => by
+      · exact symbolsWithArity_toOM_mem a h.1 p hp
+      · exact symbolsWithArity_toOM_mem b h.2 p hp
+  | .pow a b, h => by
+    simp only [Expr.isV1, Bool.and_eq_true] at h
     intro p hp
     simp only [Expr.toOM, OMObj.symbolsWithArity, List.mem_cons] at hp
     rcases hp with rfl | hp
@@ -242,13 +291,14 @@ theorem symbolsWithArity_toOM_mem :
     · simp only [List.attach_cons, List.attach_nil, List.map_cons, List.map_nil,
         List.flatMap_cons, List.flatMap_nil, List.append_nil, List.mem_append] at hp
       rcases hp with hp | hp
-      · exact symbolsWithArity_toOM_mem a p hp
-      · exact symbolsWithArity_toOM_mem b p hp
+      · exact symbolsWithArity_toOM_mem a h.1 p hp
+      · exact symbolsWithArity_toOM_mem b h.2 p hp
 
-/-- **Registry coverage.**  Every symbol of an exported object has a registry
-entry with the arity it is applied at. -/
-theorem registry_covers_toOM (e : Expr) :
+/-- **Registry coverage.**  Every symbol of an exported v1 object has a
+registry entry with the arity it is applied at.  (Head symbols of core v2 are
+covered by their head modules instead: `CRule.Supported`.) -/
+theorem registry_covers_toOM (e : Expr) (he : e.isV1 = true) :
     ∀ p ∈ e.toOM.symbolsWithArity, (Registry.lookup p.1).map (·.arity) = some p.2 :=
-  fun p hp => registry_covers_fragment p (symbolsWithArity_toOM_mem e p hp)
+  fun p hp => registry_covers_fragment p (symbolsWithArity_toOM_mem e he p hp)
 
 end OSR

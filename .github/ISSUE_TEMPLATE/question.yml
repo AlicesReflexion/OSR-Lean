@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        To claim a section, comment on its chapter's [tracking issue](https://github.com/Sharom-Labs/OSR-Lean/issues?q=label%3Atracking) instead. [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md) and the [worked example](https://github.com/Sharom-Labs/OSR-Lean/blob/main/docs/worked-example.md) answer many questions.
+        To claim work, use the "Claim a unit" form instead. [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md) and the [worked example](https://github.com/Sharom-Labs/OSR-Lean/blob/main/docs/worked-example.md) answer many questions.
   - type: textarea
     id: question
     attributes:
@@ -17,7 +17,7 @@ body:
     id: rule
     attributes:
       label: Rule or section (if any)
-      description: For example `7.1.1 #2` or `integration.rubi_7_1_1_r2`.
+      description: For example `7.1.1 #2`, `integration.rubi_7_1_1_r2`, or the unit `C7.S7_1_1.Proofs`.
   - type: textarea
     id: context
     attributes:

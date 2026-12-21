@@ -8,6 +8,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
 
@@ -72,6 +74,8 @@ def d (x : String) : Expr → Expr
   | .app2 .root a n =>
     .app2 .mul (.app2 .div (.int 1) (.app2 .mul (.int 2) (.app2 .root a n))) (d x a)
   | .pow a e => .app2 .mul (.app2 .mul e (.pow a (.app2 .add e (.int (-1))))) (d x a)
+  -- core v2 constructors are not differentiated symbolically (`Ok` is false)
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => .int 0
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
@@ -164,6 +168,7 @@ def Ok (C : Calc I) (x : String) (ρ : String → 𝕜) : Expr → Prop
       C.rootOk (eval I ρ a)
   | .pow a e => Ok C x ρ a ∧ x ∉ e.varList ∧
       ∃ m, I.toInt? (eval I ρ e) = some m ∧ (eval I ρ a ≠ 0 ∨ 0 ≤ m)
+  | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => False
 
 /-- An expression free of `x` does not depend on its value. -/
 theorem eval_update_free (env : String → 𝕜) {x : String} {e : Expr} (h : x ∉ e.varList)
@@ -302,6 +307,11 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
       · simp only [d, eval]
         push_cast
         ring
+  | nil => intro h; simp [Ok] at h
+  | cons _ _ _ _ => intro h; simp [Ok] at h
+  | head _ _ _ => intro h; simp [Ok] at h
+  | fn _ _ _ => intro h; simp [Ok] at h
+  | bind _ _ _ _ _ _ => intro h; simp [Ok] at h
   | pow a e iha ihe =>
     intro h
     obtain ⟨ha, hx, m, hm, h0⟩ := h
@@ -788,6 +798,11 @@ theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t 
       have hc := (hasStrictDerivAt_eval C x env t a ha).hasDerivAt.continuousAt
       filter_upwards [iha ha hd.1, hc.eventually (C.rootOpen _ _ hr h2)] with v h1 h3
       exact ⟨h1, (hnd v).2 hd.2.1, by rw [hn v]; exact h3⟩
+  | nil => intro h _; simp [Ok] at h
+  | cons _ _ _ _ => intro h _; simp [Ok] at h
+  | head _ _ _ => intro h _; simp [Ok] at h
+  | fn _ _ _ => intro h _; simp [Ok] at h
+  | bind _ _ _ _ _ _ => intro h _; simp [Ok] at h
   | pow a e iha ihe =>
     intro h hd
     obtain ⟨ha, hx, m, hm, h0⟩ := h

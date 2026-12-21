@@ -1,0 +1,38 @@
+name: Claim a unit
+description: Reserve one unit of work (a Proofs<k> module) so nobody else edits its file.
+title: "Claim C<chapter>.S<section>.Proofs<k>"
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pick an open unit on the [work board](https://sharom-labs.github.io/OSR-Lean/work/) and put its name in the title, for example `Claim C1.S1_1_1_2.Proofs2`. The first open claim for a unit wins; a maintainer confirms it here. Open a draft pull request within 3 days; a claim lapses after 14 days without activity. Until your first pull request is merged, hold one unit at a time. [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit) has the details.
+  - type: input
+    id: unit
+    attributes:
+      label: Unit
+      description: The unit's name from the work board, as in the title.
+      placeholder: C1.S1_1_1_2.Proofs2
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What you plan to do
+      multiple: true
+      options:
+        - Prove or refute unproved rules over ℝ
+        - Prove or refute unproved rules over ℂ
+        - Prove rules proved for integer exponents only under fractional_powers/1
+        - Add strengthened or corrected variants of refuted rules
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Ground rules
+      options:
+        - label: I will edit only this unit's file, and add new lemma files if I need them.
+          required: true
+        - label: I will not change any rule's statement, and I will not use sorry, admit, native_decide, or new axioms.
+          required: true

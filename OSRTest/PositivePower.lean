@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import OSR.Calculus
 
 @[expose] public section

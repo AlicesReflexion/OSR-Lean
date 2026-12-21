@@ -3,16 +3,23 @@
 
     python3 scripts/export.py [OUT] [--full]
 
-OUT defaults to `generated`.  `--full` exports everything from scratch (the nightly status
-refresh does).  Without it the Integration set and the fractional-power records are exported
-section by section (the lists their catalogues are appended from: the core lists, each stated
-module, each records module, ...), and a section whose inputs did not change since an earlier
-export is taken from the cache in `.lake/export-cache/` instead of being audited again; the
-output is byte-identical to `--full` (`just determinism` compares the two).
+OUT defaults to `generated`.  The Integration rules and the fractional-power records are not
+listed anywhere: the exporter reads `data/layout-v2.tsv` (one row per rule, variants included)
+and finds each rule's proofs by name in the row's proofs module (`OSRExport/Discovery.lean`).
+`--full` exports everything from scratch (the nightly status refresh does).  Without it they are
+exported section by section (the rows of one stated module, `OSR.Rubi.C<ch>.S<sec>.Stated`), and
+a section whose stated module, proofs modules (`...Proofs<k>`, with everything they import) and
+layout rows did not change since an earlier export is taken from the cache in
+`.lake/export-cache/` instead of being audited again; the output is byte-identical to `--full`
+(`just determinism` compares the two).  The cheap checks (which theorems exist, and where) run on
+every rule every time, so a proof in the wrong module is refused even when no key changed.
+
+The exporter's discovery code is the `OSRExport` library; this script builds it first.
 
 This script hands the exporter the parts of the cache keys that need no Lean: a SHA-256 over
-`scripts/Export.lean`, this script, the toolchain, the Lake manifest and configuration, the
-digest's length, and the modules of the exporter's cached code (`ENGINE` and what they import);
+`scripts/Export.lean`, `OSRExport/Discovery.lean`, this script, the toolchain, the Lake manifest
+and configuration, the digest's length, and the modules of the exporter's cached code (`ENGINE`
+and what they import);
 and for every OSR module, the SHA-256 of its compiled files (`.olean`, `.olean.private`,
 `.olean.server`, `.ir`) and a key over its name, that hash and the keys of its imports.  The
 exporter finds the modules each section depends on and builds its key from these (see the
@@ -49,7 +56,7 @@ KEEP = ("hashes.json", "request.json", "pairs")
 # The modules whose code the cached part of the exporter runs (with everything they import).
 # The exporter fails, naming the module, if its cached code uses an OSR module outside them.
 ENGINE = ["OSR.Export", "OSR.Calculus", "OSR.Registry", "OSR.FractionalPower.Entry",
-          "OSR.FractionalPower.Semantics"]
+          "OSR.FractionalPower.Semantics", "OSR.HeadSemantics"]
 
 IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.+?)\s*$")
 
@@ -206,8 +213,8 @@ def request(digest: str) -> dict:
 
     common = hashlib.sha256()
     common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
-    for f in ("scripts/Export.lean", "scripts/export.py", "lean-toolchain", "lake-manifest.json",
-              "lakefile.toml"):
+    for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "scripts/export.py",
+              "lean-toolchain", "lake-manifest.json", "lakefile.toml"):
         common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
     for m in ENGINE:
         common.update(f"engine {m} {key(m)}\n".encode())
@@ -231,6 +238,9 @@ def main(argv: list[str]) -> int:
     digest = os.environ.get("OSR_SOURCE_DIGEST") or subprocess.run(
         ["bash", str(ROOT / "scripts" / "source-digest.sh")], check=True, capture_output=True,
         text=True).stdout.strip()
+    if subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT).returncode != 0:
+        print("could not build the OSRExport library", file=sys.stderr)
+        return 1
     env = {**os.environ, "OSR_OUT_DIR": out, "OSR_SOURCE_DIGEST": digest}
     env.pop("OSR_EXPORT_CACHE", None)
     command = ["lake", "env", "lean", "scripts/Export.lean"]
@@ -250,7 +260,7 @@ def main(argv: list[str]) -> int:
     if rc == 0 and not full:
         # The exporter removes the section files it did not use; remove anything else.
         for p in CACHE.iterdir():
-            if not (p.name in KEEP or p.name.startswith(("int-", "frac-"))):
+            if not (p.name in KEEP or p.name.startswith("sec-")):
                 p.unlink()
     return rc
 
