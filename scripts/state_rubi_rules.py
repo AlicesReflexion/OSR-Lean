@@ -248,9 +248,10 @@ def _unknown_functions(rule: str, argument: str, functions: dict) -> dict:
     """The rules u[T[w]] T'[w] and u[T[w]] T'[w]/T[w] with y = T[w]: T, T' -> rules."""
     return {rule.format(n): (
         [f"{cofactor}[{argument}]"],
-        f"RUBI substitutes y = {function}[w]/d, and u may be defined on the values of {function} "
-        f"alone; where {cofactor}[w] = 0 the new integrand u[d y] may have no value on one side of "
-        "the value of y, although the integrand has one.")
+        f"RUBI substitutes y = {function}[w]/d. Over ℝ, u may be defined on the values of {function} "
+        f"alone; where {cofactor}[w] = 0 the new integrand u[d y] may then have no value on one side "
+        "of the value of y, although the integrand has one. Over ℂ the rule also holds at these "
+        "points, but the exclusion applies to the whole rule.")
         for (function, cofactor), rules in functions.items() for n in rules}
 
 
