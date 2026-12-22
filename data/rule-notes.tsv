@@ -4397,6 +4397,22 @@
 =4396	strengthened: adds the condition d > 0.  The result has the square root of d, which has no value over ℝ for d < 0.
 =4397	complex: not proved; the result has PolyLog, which OSR gives no value on its branch cut [1, ∞), and over ℂ the integrand has values where the argument is there.
 =4398	complex: not proved; over ℂ the last argument of Gamma in the result and the base of the power next to it can be on the negative real axis at some points, and conditions that keep them off it were not worked out.
+=4399	points left out: RUBI's result has the factor x/(Cos[ArcSin[c + d x^2]/2] - c Sin[ArcSin[c + d x^2]/2]), which has no value at x = 0, although a power of a + b ArcSin[c + d x^2] with c^2 = 1 can have one there.
+=4400	points left out: RUBI's result has the factor 1/x, which has no value at x = 0, although a power of a + b ArcCos[c + d x^2] with c^2 = 1 can have one there.
+=4401	points left out: RUBI's result has the factor 1/x, which has no value at x = 0, although a power of a + b ArcCosh[c + d x^2] with c^2 = 1 can have one there.
+=4402	strengthened: adds the condition b > 0.  The result has Sqrt[b], which has no value over ℝ, or on the branch cut over ℂ, for b < 0; its other steps hold for b < 0 too.
+=4403	strengthened: adds the condition b > 0.  The result has b^(3/2), which has no value over ℝ, or on the branch cut over ℂ, for b < 0; its other steps hold for b < 0 too.
+=4404	strengthened: adds the condition b > 0.  The result has Sqrt[1/b], which has no value over ℝ, or on the branch cut over ℂ, for b < 0; its other steps hold for b < 0 too.
+=4405	strengthened: adds the condition b > 0.  The result has Sqrt[Pi/b], which has no value over ℝ, or on the branch cut over ℂ, for b < 0; its other steps hold for b < 0 too.
+=4406	strengthened: adds the condition b > 0.  The result has (1/b)^(3/2), which has no value over ℝ, or on the branch cut over ℂ, for b < 0; its other steps hold for b < 0 too.
+=4407	strengthened: adds the condition a/b ≥ 0.  The result has CoshIntegral[(a + b ArcCosh[c + d x^2])/(2 b)], whose argument is negative for some x if a/b < 0; CoshIntegral has no value there over ℝ, and its branch cut is there over ℂ.
+=4408	strengthened: adds the condition a/b ≥ 0.  The result has CosIntegral[(a + b ArcCos[c + d x^2])/(2 b)], whose argument is negative for some x if a/b < 0; CosIntegral has no value there over ℝ, and its branch cut is there over ℂ.
+=4409	strengthened: adds the condition c a/b ≥ π/2.  The result has CosIntegral[c (a + b ArcSin[c + d x^2])/(2 b)], whose argument is negative for some x if c a/b < π/2; CosIntegral has no value there over ℝ, and its branch cut is there over ℂ.
+=4410	points left out: RUBI's result has the factor x/Sqrt[-d x^2], which has no value at x = 0, although a power of a + b ArcCos[c + d x^2] with c^2 = 1 can have one there.
+=4411	points left out: RUBI's result has the factor x/Sqrt[d x^2], which has no value at x = 0, although a power of a + b ArcCos[c + d x^2] with c^2 = 1 can have one there.
+=4412	points left out: RUBI's result has the factor x/Sqrt[d x^2], which has no value at x = 0, although a power of a + b ArcCosh[c + d x^2] with c^2 = 1 can have one there.
+=4413	unproved: the result has Log[x], which over ℝ has no value for x < 0 and over ℂ is not differentiable on the negative real axis, although the integrand has a value there.
+=4414	unproved: the argument of the result's CoshIntegral is a constant times c + d x, so it is negative on one side of x = -c/d for real c, d, f, fz, and x, where OSR gives CoshIntegral no value, although the integrand has one there.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -13027,24 +13043,39 @@ integration.rubi_4_1_12_r1	=2397	=2843	=3156	=1671	=14
 integration.rubi_4_1_12_r1_nondegenerate	=4396
 integration.rubi_4_1_12_r2	=2397	=2844	=3156	=1671	=14
 integration.rubi_4_1_12_r2_nondegenerate	=4396
-integration.rubi_5_1_6_r9	=2397	=2845	=3157	=2846	=279
-integration.rubi_5_1_6_r10	=2397	=2845	=3158	=279
-integration.rubi_5_1_6_r11	=2397	=2845	=3158	=279
-integration.rubi_5_1_6_r17	=2397	=2845	=3157	=2846	=279
-integration.rubi_5_1_6_r18	=2397	=2845	=3158	=279
-integration.rubi_5_1_6_r19	=2397	=2845	=3158	=279
-integration.rubi_5_1_6_r20	=2397	=2845	=3157	=2846	=1663	=279
-integration.rubi_5_1_6_r21	=2397	=2845	=3158	=1663	=279
-integration.rubi_5_1_6_r22	=2397	=2845	=3158	=1663	=279
+integration.rubi_5_1_6_r9	=2397	=2845	=3157	=2846	=279	=4399
+integration.rubi_5_1_6_r9_nondegenerate	strengthened: adds the condition c b > 0.  The result has Sqrt[c/b], which has no value over ℝ, or on the branch cut over ℂ, for c b < 0; its other steps hold for c b < 0 too.	=4399
+integration.rubi_5_1_6_r10	=2397	=2845	=3158	=279	=4400
+integration.rubi_5_1_6_r10_nondegenerate	=4404	=4400
+integration.rubi_5_1_6_r11	=2397	=2845	=3158	=279	=4400
+integration.rubi_5_1_6_r11_nondegenerate	=4404	=4400
+integration.rubi_5_1_6_r17	=2397	=2845	=3157	=2846	=279	=4399
+integration.rubi_5_1_6_r17_nondegenerate	strengthened: adds the condition c b > 0.  The result has Sqrt[b c], which has no value over ℝ, or on the branch cut over ℂ, for c b < 0; its other steps hold for c b < 0 too.	=4399
+integration.rubi_5_1_6_r18	=2397	=2845	=3158	=279	=4400
+integration.rubi_5_1_6_r18_nondegenerate	=4405	=4400
+integration.rubi_5_1_6_r19	=2397	=2845	=3158	=279	=4400
+integration.rubi_5_1_6_r19_nondegenerate	=4405	=4400
+integration.rubi_5_1_6_r20	=2397	=2845	=3157	=2846	=1663	=279	=4399
+integration.rubi_5_1_6_r20_nondegenerate	strengthened: adds the condition c b > 0.  The result has (c/b)^(3/2), which has no value over ℝ, or on the branch cut over ℂ, for c b < 0; its other steps hold for c b < 0 too.	=4399
+integration.rubi_5_1_6_r21	=2397	=2845	=3158	=1663	=279	=4400
+integration.rubi_5_1_6_r21_nondegenerate	=4406	=4400
+integration.rubi_5_1_6_r22	=2397	=2845	=3158	=1663	=279	=4400
+integration.rubi_5_1_6_r22_nondegenerate	=4406	=4400
 integration.rubi_7_1_6_r5	=2397	=2845	=3157	=2847	=279
 integration.rubi_7_1_6_r8	=2397	=2848	=3157	=2847	=279
 integration.rubi_7_1_6_r9	=2397	=2845	=3157	=2847	=1663	=279
-integration.rubi_7_2_6_r5	=2397	=2848	=3158	=1258	=279
+integration.rubi_7_2_6_r5	=2397	=2848	=3158	=1258	=279	=4401
+integration.rubi_7_2_6_r5_nondegenerate	=4402	=4401
 integration.rubi_7_2_6_r6	=2397	=2848	=3158	=1258	=279
-integration.rubi_7_2_6_r10	=2397	=2848	=3158	=1258	=279
+integration.rubi_7_2_6_r6_nondegenerate	=4402
+integration.rubi_7_2_6_r10	=2397	=2848	=3158	=1258	=279	=4401
+integration.rubi_7_2_6_r10_nondegenerate	=4402	=4401
 integration.rubi_7_2_6_r11	=2397	=2848	=3158	=1258	=279
-integration.rubi_7_2_6_r12	=2397	=2848	=3158	=1663	=1258	=279
+integration.rubi_7_2_6_r11_nondegenerate	=4402
+integration.rubi_7_2_6_r12	=2397	=2848	=3158	=1663	=1258	=279	=4401
+integration.rubi_7_2_6_r12_nondegenerate	=4403	=4401
 integration.rubi_7_2_6_r13	=2397	=2848	=3158	=1663	=1258	=279
+integration.rubi_7_2_6_r13_nondegenerate	=4403
 integration.rubi_8_1_r1	=2397	=2842	=3155	=6
 integration.rubi_8_1_r2	=2397	=2849	=3155	=6
 integration.rubi_8_1_r3	=2397	=2841	=3155	=6
@@ -13219,8 +13250,8 @@ integration.rubi_5_3_4_r17	=2397	=2888	=3183	=2889	=70
 integration.rubi_5_3_4_r18	=2397	=2888	=3183	=2889	=70
 integration.rubi_5_3_4_r83	=2397	=2888	=3183	=2889	=70
 integration.rubi_5_3_4_r84	=2397	=2888	=3183	=2889	=70
-integration.rubi_7_3_1_u_r3	=2397	=2885	=3184	=37
-integration.rubi_7_3_1_u_r4	=2397	=2885	=3184	=37
+integration.rubi_7_3_1_u_r3	=2397	=2885	=3184	=37	=4413
+integration.rubi_7_3_1_u_r4	=2397	=2885	=3184	=37	=4413
 integration.rubi_7_3_1_r13	=2397	=2885	=3182	=561	=70
 integration.rubi_7_3_1_r14	=2397	=2885	=3182	=561	=70
 integration.rubi_7_3_1_r15	=2397	=2885	=3182	=561	=70
@@ -13794,16 +13825,22 @@ integration.rubi_4_5_2_2_r24	=2397	=3134	=3272	=763	=784	=4053
 integration.rubi_4_5_2_2_r33	=2397	=3134	=3272	=763	=784
 integration.rubi_4_5_2_2_r33_nondegenerate	=4383	=4382	=4047
 integration.rubi_4_1_10_r4	=2397	=3136	=3283	=3135	=889
-integration.rubi_4_1_10_r7	=2397	=3137	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
+integration.rubi_4_1_10_r7	=2397	=3137	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889	unproved: the argument of the result's CosIntegral is a constant times c + d x, so it is negative on one side of x = -c/d, where OSR gives CosIntegral no value, although the integrand has one there.
 integration.rubi_4_1_12_r23	=2397	=3136	=3284	=16
 integration.rubi_4_1_12_r24	=2397	=3137	=3284	=16
 integration.rubi_4_1_12_r24_nondegenerate	strengthened: adds the conditions d > 0 and n ∉ ℤ or n/2 ∈ ℤ.  The result has CosIntegral[d x^n], which has no value over ℝ where d x^n < 0.	complex: not proved; the result has CosIntegral of d x^n, and OSR gives CosIntegral no value on its branch cut, the negative real axis, which the argument can reach where the integrand has a value.
-integration.rubi_5_1_6_r14	=2397	=3138	=3157	=2846	=279
-integration.rubi_5_1_6_r15	=2397	=3138	=3158	=279
-integration.rubi_5_1_6_r16	=2397	=3138	=3158	=279
-integration.rubi_5_1_6_r23	=2397	=3138	=3157	=2846	=279
-integration.rubi_5_1_6_r24	=2397	=3138	=3158	=279
-integration.rubi_5_1_6_r25	=2397	=3138	=3158	=279
+integration.rubi_5_1_6_r14	=2397	=3138	=3157	=2846	=279	=4399
+integration.rubi_5_1_6_r14_nondegenerate	=4409	=4399
+integration.rubi_5_1_6_r15	=2397	=3138	=3158	=279	=4410
+integration.rubi_5_1_6_r15_nondegenerate	=4408	=4410
+integration.rubi_5_1_6_r16	=2397	=3138	=3158	=279	=4411
+integration.rubi_5_1_6_r16_nondegenerate	=4408	=4411
+integration.rubi_5_1_6_r23	=2397	=3138	=3157	=2846	=279	=4399
+integration.rubi_5_1_6_r23_nondegenerate	=4409	=4399
+integration.rubi_5_1_6_r24	=2397	=3138	=3158	=279	=4400
+integration.rubi_5_1_6_r24_nondegenerate	=4408	=4400
+integration.rubi_5_1_6_r25	=2397	=3138	=3158	=279	=4400
+integration.rubi_5_1_6_r25_nondegenerate	=4408	=4400
 integration.rubi_8_4_r1	=2397	=3136	=3155	=6
 integration.rubi_8_4_r2	=2397	=3137	=3155	=6
 integration.rubi_8_4_r5	=2397	=3136	=3160	=3297	=13	=58	=621
@@ -13831,17 +13868,21 @@ integration.rubi_8_4_r26	=2397	=3137	=3167	=13	=187	=445
 integration.rubi_8_4_r28	=2397	=3136	=3168	=3297	=13	=58	=112	=445
 integration.rubi_8_4_r29	=2397	=3137	=3168	=13	=58	=112	=445
 integration.rubi_4_1_10_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i and rubi1#SinhIntegral), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.	=3283	conditions: RUBI's EqQ[Add[Multiply[d, e], Multiply[-1, c, f, fz, ImaginaryI]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
-integration.rubi_4_1_10_r5	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0]; NegQ[Multiply[c, f, fz, Power[d, -1]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=889
-integration.rubi_4_1_10_r6	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
+integration.rubi_4_1_10_r5	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0]; NegQ[Multiply[c, f, fz, Power[d, -1]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=889	=4414
+integration.rubi_4_1_10_r6	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889	=4414
 integration.rubi_6_1_12_r17	=2397	=3140	=3284	=16
 integration.rubi_6_1_12_r18	=2397	=3141	=3284	=16
 integration.rubi_6_1_12_r18_nondegenerate	strengthened: adds the conditions d > 0 and n ∉ ℤ or n/2 ∈ ℤ.  The result has CoshIntegral[d x^n], which has no value over ℝ where d x^n < 0.	complex: not proved; the result has CoshIntegral of d x^n, and OSR gives CoshIntegral no value on its branch cut, the negative real axis, which the argument can reach where the integrand has a value.
 integration.rubi_7_1_6_r7	=2397	=3142	=3157	=2847	=279
 integration.rubi_7_1_6_r10	=2397	=3142	=3157	=2847	=279
-integration.rubi_7_2_6_r8	=2397	=3142	=3158	=1258	=279
+integration.rubi_7_2_6_r8	=2397	=3142	=3158	=1258	=279	=4412
+integration.rubi_7_2_6_r8_nondegenerate	=4407	=4412
 integration.rubi_7_2_6_r9	=2397	=3142	=3158	=1258	=279
-integration.rubi_7_2_6_r14	=2397	=3142	=3158	=1258	=279
+integration.rubi_7_2_6_r9_nondegenerate	=4407
+integration.rubi_7_2_6_r14	=2397	=3142	=3158	=1258	=279	=4401
+integration.rubi_7_2_6_r14_nondegenerate	=4407	=4401
 integration.rubi_7_2_6_r15	=2397	=3142	=3158	=1258	=279
+integration.rubi_7_2_6_r15_nondegenerate	=4407
 integration.rubi_8_5_r1	=2397	=3140	=3155	=6
 integration.rubi_8_5_r2	=2397	=3141	=3155	=6
 integration.rubi_8_5_r5	=2397	=3140	=3160	=3298	=13	=58	=621
