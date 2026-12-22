@@ -6317,7 +6317,7 @@ integration.rubi_5_1_2_r12	=85	=13	=86	=476	=3269
 integration.rubi_5_3_5_r6	=71	=13	=1147	=1129	=3602
 integration.rubi_5_3_5_r19	=13	=1167	=1148	=3610
 integration.rubi_4_1_3_1_r43	=13	=765	=1172	=3563
-integration.rubi_4_1_5_r18	=104	=13	=1191	=621	=3532
+integration.rubi_4_1_5_r18	=2397	=2398	=3532	points left out: RUBI substitutes y = cot[w], and cot[w] has no value where sin[w] = 0, although the integrand can have one.	=13	=1191	=104	=621
 integration.rubi_4_1_2_2_r50	=120	=13	=1192	=783	=3629
 integration.rubi_4_1_12_r9	=127	=13	=1175	=1132	=3273
 integration.rubi_4_1_12_r32	=13	=1193	=18	=3382
@@ -6373,7 +6373,7 @@ integration.rubi_5_3_5_r18	=13	=1167	=1180	=3624
 integration.rubi_4_5_1_1_r8	=455	=13	=759	=130	=3244
 integration.rubi_4_1_2_1_r40	=13	=887	=815	=3275
 integration.rubi_4_1_2_1_r51	=85	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; IntegerQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards b., e., f., c., d. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=3558
-integration.rubi_4_1_5_r17	=104	=13	=1191	=621	=3532
+integration.rubi_4_1_5_r17	=2397	=2398	=3532	=4426	=13	=1191	=104	=621
 integration.rubi_4_1_2_2_r36	independence: g is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.	=13	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=789	=3633
 integration.rubi_4_1_2_2_r87	=1174	=13	=1170	=789	=3543
 integration.rubi_4_1_12_r31_b	=13	=1193	=18	=3382

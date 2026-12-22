@@ -278,6 +278,13 @@ EXCLUDED_POINTS = {
     **_tangents(
         "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p",
         "Add[e, Multiply[f, x]]", (36, 39, 58, 60, 63, 64)),
+    **_tangents(
+        "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n", "Add[c, Multiply[d, x]]",
+        (17,)),
+    "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:18": (
+        ["Sin[Add[c, Multiply[d, x]]]"],
+        "RUBI substitutes y = cot[w], and cot[w] has no value where sin[w] = 0, although the "
+        "integrand can have one."),
     **_half_angles(
         "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
         "7.2.6 Miscellaneous inverse hyperbolic cosine", "ArcCosh",
@@ -2280,7 +2287,10 @@ def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | N
 def translate_rule(src, legacy: str) -> dict:
     """The rule (pattern, conditions, result) as rule data, with the first readings that state it."""
     try:
-        return translate(*src)
+        d = translate(*src)
+        if legacy not in EXCLUDED_POINTS:
+            return d
+        d = translate(*src, v2=True)  # only CRule.HoldsX and CRule.HoldsFX leave points out
     except Unsupported:
         earlier = case_condition(legacy)
         try:

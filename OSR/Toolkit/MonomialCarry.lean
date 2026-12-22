@@ -383,6 +383,42 @@ theorem antiderivSubstHoldsF_pair (hN : N₀ ≠ x) (S : TrigPair I P o T C D σ
     rw [e, Bases.mon, hκ, hj]
     ring
 
+/-- `antiderivSubstHoldsF_pair` away from the zeros of `C(φ)`. -/
+theorem away_pair {o₁ : Op1} {C' : 𝕜 → 𝕜} {μ α₁ β₁ : 𝕜} (hN : N₀ ≠ x)
+    (S : TrigPair I P o T C D σ ε₀ ε₁ i j z) (S₁ : FirstOrder C C' μ α₁ β₁)
+    (h0 : ∀ u, C u = 0 → C' u ≠ 0) (hC : ∀ E e, evalF I P E (.app1 o₁ e) = C (evalF I P E e))
+    (hD : ∀ E e, DefinedF I P E e → DefinedF I P E (.app1 o₁ e))
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∃ a k γ κ : 𝕜,
+      Line I P env x N₀ o φ g κe a k γ κ ∧
+      ∀ v, DefinedF I P (Function.update env x v) (away F [.app1 o₁ φ]) →
+        D (a + k * v) ∧ C (a + k * v) ≠ 0 ∧
+        ∃ α β t : 𝕜, α ≠ 0 ∧ β ≠ 0 ∧ t ≠ 0 ∧ T (a + k * v) ^ j = t ^ j ∧ ∀ N : Bases 𝕜,
+          N.a = α → N.b = β → N.c = C (a + k * v) → N.t = t →
+          evalF I P (Function.update env x v) φ = a + k * v →
+          ∃ p q : ℤ, N.a ^ p * N.b ^ q = κ * σ * k * γ ∧
+            Mono I P (Function.update env x v) (Function.update env x (γ * T (a + k * v)))
+              N p q i j F H) :
+    ExcludedIsolatedF I P x cs F [.app1 o₁ φ] ∧
+      AntiderivSubstHoldsF I P x cs (away F [.app1 o₁ φ]) (.app2 .mul κe (.var N₀)) [(N₀, H)]
+        [(N₀, g)] := by
+  refine ⟨fun env hcs t _ e he => ?_, antiderivSubstHoldsF_pair (φ := φ) hN S fun env hc => ?_⟩
+  · obtain rfl := List.mem_singleton.1 he
+    obtain ⟨a, k, γ, κ, ln, -⟩ := h env hcs
+    have := Toolkit.eventually_ne_zero_of_hasDerivAt ((S₁.deriv (a + k * t)).hasDerivAt.comp t
+      (hasStrictDerivAt_affine a k t).hasDerivAt) fun h =>
+        mul_ne_zero (mul_ne_zero S₁.σ_ne (h0 _ h)) ln.k_ne
+    refine this.mono fun v hv => ⟨hD _ _ (ln.arg _ (.update v)).1, ?_⟩
+    rw [hC, (ln.arg _ (.update v)).2, Function.update_self]
+    exact hv
+  · obtain ⟨a, k, γ, κ, ln, h⟩ := h env hc
+    refine ⟨a, k, γ, κ, ln, fun v hF => ?_⟩
+    obtain ⟨hD, hc, α, β, t, hα, hβ, ht, hj, h⟩ := h v hF
+    refine ⟨hD, hc, α, β, t, hα, hβ, ht, hj, fun N h₁ h₂ h₃ h₄ h₅ => ?_⟩
+    obtain ⟨p, q, hκ, hm⟩ := h N h₁ h₂ h₃ h₄ h₅
+    exact ⟨p, q, hκ, fun hd => by
+      rw [evalF_away]
+      exact hm ((definedF_away I P _ _ _).1 hd).1⟩
+
 section Functions
 
 variable (Q : FunCalc I)
@@ -520,6 +556,16 @@ theorem odd_param_succ (K : PowerCalc I P) (h : CondF I P env
   obtain ⟨j, hj⟩ := h.2
   have hj := (I.toInt?_eq _ _).1 hj
   simp only [evalF, Int.cast_one, Int.cast_neg, Int.cast_ofNat, K.pow_neg_one] at hj
+  refine ⟨j, ?_⟩
+  push_cast
+  linear_combination 2 * hj
+
+theorem even_sum_param {n : String} {k : ℤ} (K : PowerCalc I P) (h : CondF I P env
+    (.int (.app2 .mul (.app2 .add (.var m) (.var n)) (.pow (.int 2) (.int (-1))))))
+    (hn : env n = k) : ∃ j : ℤ, env m = ((2 * j - k : ℤ) : 𝕜) := by
+  obtain ⟨j, hj⟩ := h.2
+  have hj := (I.toInt?_eq _ _).1 hj
+  simp only [evalF, Int.cast_one, Int.cast_neg, Int.cast_ofNat, K.pow_neg_one, hn] at hj
   refine ⟨j, ?_⟩
   push_cast
   linear_combination 2 * hj
