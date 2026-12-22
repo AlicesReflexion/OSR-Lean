@@ -22,6 +22,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section
@@ -159,6 +160,69 @@ theorem rule61_nondegenerate_fractional_real : rule61_nondegenerate.HoldsF .real
 theorem rule61_nondegenerate_fractional_complex : rule61_nondegenerate.HoldsF .complex
   :=
   r1113c61Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule69_fractional_real : CRule.HoldsF rule69 .real :=
+  antiderivSubstHoldsF_const (by decide) fun env H₀ => by
+    have hb : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 2)
+      rfl))
+    have hd : env "d" ≠ 0 := value_ne_zero (e := .var "d") (H₀ _ (List.mem_of_getElem? (i := 4)
+      rfl))
+    have hf : env "f" ≠ 0 := value_ne_zero (e := .var "f") (H₀ _ (List.mem_of_getElem? (i := 6)
+      rfl))
+    have hp : env "p" = env "n" := by simpa [CondF, evalF, DefinedF] using (H₀ _
+      (List.mem_of_getElem? (i := 0) rfl))
+    have hq : env "b" * env "d" * env "e" + env "b" * env "c" * env "f" + -2 * env "a" * env "d" *
+      env "f" = 0 := by
+      simpa [CondF, evalF, DefinedF] using (H₀ _ (List.mem_of_getElem? (i := 1) rfl))
+    refine ⟨(env "b")⁻¹, fun v => env "a" + env "b" * v, fun v hF => ?_⟩
+    dsimp only [rule69] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
+      Function.update_self, Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true] at hF ⊢
+    rw [hp] at hF
+    obtain ⟨⟨k₁, k₂⟩, k₃⟩ := hF
+    obtain ⟨k₄, e⟩ := RealRule.mul_rpow k₂ k₃
+    have e₁ : env "c" * env "e" + (env "d" * env "e" + env "c" * env "f") * v + env "d" * env "f" *
+      v ^ 2 =
+        (env "c" + env "d" * v) * (env "e" + env "f" * v) := by ring
+    have ha : env "a" = env "b" * (env "d" * env "e" + env "c" * env "f") / (2 * env "d" * env "f")
+      := by
+      field_simp
+      linarith
+    have e₂ : env "c" * env "e" + -1 * (env "d" * env "e" + env "c" * env "f") ^ 2 * (4 * env "d" *
+      env "f")⁻¹ +
+        env "d" * env "f" * (env "a" + env "b" * v) ^ 2 * (env "b" ^ 2)⁻¹ = (env "c" + env "d" * v)
+          * (env "e" + env "f" * v) := by
+      rw [ha]
+      field_simp
+      ring
+    rw [e₂]
+    have q := PowerAlg.real.ne_zero _ _ k₂
+    have r := PowerAlg.real.ne_zero _ _ k₃
+    simp only [RealRule.pow_eq] at q r
+    refine ⟨fun E hE hx => ?_, ⟨k₁, ⟨by simp [hd, hf], pow_ne_zero 2 hb⟩, k₄⟩, env "b",
+      by simpa using ((hasStrictDerivAt_id v).const_mul (env "b")).const_add (env "a"), hb, ?_⟩
+    · rw [hx, hE "b" (by decide) (by decide), hE "c" (by decide) (by decide), hE "d" (by decide) (by
+      decide), hE "e" (by decide) (by decide), hE "f" (by decide) (by decide), hE "p" (by decide)
+      (by decide), hE "n" (by decide) (by decide), hp, e₁, e]
+      exact ⟨⟨⟨k₂, k₃⟩, k₄, mul_ne_zero hb (mul_ne_zero q r)⟩, by
+        generalize (env "c" + env "d" * v) ^ env "n" = Q at q ⊢
+        generalize (env "e" + env "f" * v) ^ env "n" = R at r ⊢
+        field_simp⟩
+    · rw [hp, e]
+      generalize (env "c" + env "d" * v) ^ env "n" = Q
+      generalize (env "e" + env "f" * v) ^ env "n" = R
+      field_simp
 
 end
 

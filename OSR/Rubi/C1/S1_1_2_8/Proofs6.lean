@@ -7,6 +7,7 @@ public import OSR.Rubi.C1.S1_1_2_8.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 noncomputable section
@@ -42,6 +43,35 @@ theorem rule104_v2fractional_complex : CRule.HoldsFX rule104.heads rule104 .comp
   ⟨by simp [Supported, rule104.heads, Heads.denominator], fun E hE => rule104_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [rule104.heads]) _ rfl)⟩
+
+end
+
+/-! Roots of a linear term -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule47_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (L : PowerRoot P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule47.x rule47.conditions rule47.body rule47.result
+      rule47.integrals rule47.substs :=
+  antiderivSubstHoldsF_root K A D (.inr (.inr ⟨"c", "d", by decide, by decide, by decide, fun _ hc
+  => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc =>
+  (hc _ (List.mem_of_getElem? (i := 0) rfl)).2)
+    fun env hc q v y w r => .mul_right (.swap (.pow (.var_linear K r (ne_zero_of_ne (hc _
+    (List.mem_of_getElem? (i := 6) rfl)))) (.var rfl) (by decide)) (.root_pow K r)) (.pow (.square
+    K r (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl)))) (.var rfl) (by decide))
+
+theorem rule47_v2fractional_real : CRule.HoldsFX rule47.heads rule47 .real :=
+  ⟨by simp [Supported, rule47.heads, Heads.denominator], fun E hE => rule47_substF (PowerCalc.realWith E)
+    (Toolkit.PowerAlg.realWith E) (PowerRoot.realWith E)
+    (hE Heads.denominator (by simp [rule47.heads]) _ rfl)⟩
+
+theorem rule47_v2fractional_complex : CRule.HoldsFX rule47.heads rule47 .complex :=
+  ⟨by simp [Supported, rule47.heads, Heads.denominator], fun E hE => rule47_substF (PowerCalc.complexWith E)
+    (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
+    (hE Heads.denominator (by simp [rule47.heads]) _ rfl)⟩
 
 end
 

@@ -505,7 +505,8 @@ def rule18 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "n") (.int 0),
+    .eq (.var "b") (.int 1)]
   priority := 203810
   description := "RUBI 4.1.0.2 #16"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:16" "4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n.m#16"

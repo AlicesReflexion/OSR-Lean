@@ -34,6 +34,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -1568,6 +1569,120 @@ theorem rubi415r1Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule1_nondegenerate_fractional_complex : rule1_nondegenerate.HoldsF .complex :=
   rubi415r1Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
+
+end
+
+/-! Substitutions whose integrand is a monomial in two functions -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule17_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule17.HoldsShapeF I P :=
+  away_pair (by decide) (.tan A) (.cos A)
+    A.sin_ne_of_cos (fun _ _ => rfl) (fun _ _ h => h) fun env hc => by
+    have h0d : env "d" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 4) rfl))
+    obtain ⟨jn, hn⟩ : ∃ j : ℤ, env "n" = j := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.imp fun
+      _ => (I.toInt?_eq _ _).1
+    obtain ⟨jm, hm⟩ := even_sum_param K (m := "m") (hc _ (List.mem_of_getElem? (i := 1) rfl)) hn
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "c") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0d one_ne_zero .one (.mul (.int 1) (.inv K (.var (m := "d") (by decide) (by decide))
+      h0d))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "c" + env "d" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_away (o₂ := .cos) (fun _ _ => rfl) hF
+    replace hF := ((definedF_away I P _ _ _).1 hF).1
+    have hsin : I.sin u ≠ 0 := fr.ne_of_pow K (o₂ := .sin) (fun _ _ => rfl) "m" (by decide) hF
+    refine ⟨hcos, hcos, 1, 1, I.tan u, one_ne_zero, one_ne_zero, (A.tan_eq u ▸ mul_ne_zero hsin
+      (inv_ne_zero hcos)), rfl, fun N ha hb hc' ht hφ => ⟨0, 0, ?_, ?_⟩⟩
+    · rw [ha, hb]; push_cast; field_simp
+    have S := fr.spot_of v (1 * I.tan u) (I.tan u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.tan u) "x" = I.tan u := (Function.update_self
+      ..).trans (one_mul _)
+    have fx : Function.update env "x" (1 * I.tan u) "x" = N.mon 0 0 0 1 := (Function.update_self
+      ..).trans (by simp [Bases.mon, ha, hb, ht])
+    have hq := (TrigPair.tan (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have q1 : 1 + I.tan u ^ 2 = N.mon 0 0 (-2) 0 := N.mon_of (by
+          simp only [zpow_ofNat]
+          ring)
+      hq
+    have vcos : evalF I P (Function.update env "x" v) (.app1 .cos (.app2 .add (.var "c") (.app2
+      .mul (.var "d") (.var "x")))) = N.mon 0 0 1 0 := (congrArg I.cos hφ).trans (by simp [Bases.mon,
+      hc', mul_comm])
+    have vsin : evalF I P (Function.update env "x" v) (.app1 .sin (.app2 .add (.var "c") (.app2
+      .mul (.var "d") (.var "x")))) = N.mon 0 0 1 1 := (congrArg I.sin hφ).trans (by
+          rw [A.sin_tan _ hcos]
+          simp [Bases.mon, hc', ht, mul_comm])
+    exact Mono.congr (.right (.left (.absorb (m := "m") K vsin hm (.pow (l := "n") K (.add
+      (.coefficient (S.var (by decide)) vcos) (.right (.coefficient (S.var (by decide)) vsin) (.var
+      fx)) (by ring) (by ring) (by ring) (by ring)) hn (S.off "n" (by decide)))) (.pow K (.var fx)
+      (S.int_var (m := "m") hm (by decide)))) (.pow K (.pow K (.add_square_var K hy ⟨trivial,
+      Int.cast_one⟩ q1) (.half K (.add (.add (S.int_var (m := "m") hm (by decide)) (S.int_var (m :=
+      "n") hn (by decide))) (.lit 2)) (jm + 1) (by ring))) (.lit (-1)))) (by ring) (by ring) (by
+      ring) (by ring)
+
+theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
+  ⟨by simp [Supported, rule17.heads], fun E _ =>
+    rule17_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
+theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
+  ⟨by simp [Supported, rule17.heads], fun E _ =>
+    rule17_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
+
+theorem rule18_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule18.HoldsShapeF I P :=
+  away_pair (by decide) (.cot A) (.sin A)
+    A.cos_ne_of_sin (fun _ _ => rfl) (fun _ _ h => h) fun env hc => by
+    have h0d : env "d" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 4) rfl))
+    obtain ⟨jn, hn⟩ : ∃ j : ℤ, env "n" = j := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.imp fun
+      _ => (I.toInt?_eq _ _).1
+    obtain ⟨jm, hm⟩ := even_sum_param K (m := "m") (hc _ (List.mem_of_getElem? (i := 1) rfl)) hn
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "c") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0d one_ne_zero .one (.mul (.int (-1)) (.inv K (.var (m := "d") (by decide) (by
+      decide)) h0d))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "c" + env "d" * v
+    have hsin : I.sin u ≠ 0 := fr.ne_of_away (o₂ := .sin) (fun _ _ => rfl) hF
+    replace hF := ((definedF_away I P _ _ _).1 hF).1
+    have hcos : I.cos u ≠ 0 := fr.ne_of_pow K (o₂ := .cos) (fun _ _ => rfl) "m" (by decide) hF
+    refine ⟨hsin, hsin, 1, 1, (I.fn .cot) u, one_ne_zero, one_ne_zero, (A.cot_eq u ▸ mul_ne_zero
+      hcos (inv_ne_zero hsin)), rfl, fun N ha hb hc' ht hφ => ⟨0, 0, ?_, ?_⟩⟩
+    · rw [ha, hb]; push_cast; field_simp
+    have S := fr.spot_of v (1 * (I.fn .cot) u) ((I.fn .cot) u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * (I.fn .cot) u) "x" = (I.fn .cot) u :=
+      (Function.update_self ..).trans (one_mul _)
+    have fx : Function.update env "x" (1 * (I.fn .cot) u) "x" = N.mon 0 0 0 1 :=
+      (Function.update_self ..).trans (by simp [Bases.mon, ha, hb, ht])
+    have hq := (TrigPair.cot (P := P) A).square u hsin
+    rw [← hc'] at hq
+    have q1 : 1 + (I.fn .cot) u ^ 2 = N.mon 0 0 (-2) 0 := N.mon_of (by
+          simp only [zpow_ofNat]
+          ring)
+      hq
+    have vsin : evalF I P (Function.update env "x" v) (.app1 .sin (.app2 .add (.var "c") (.app2
+      .mul (.var "d") (.var "x")))) = N.mon 0 0 1 0 := (congrArg I.sin hφ).trans (by simp [Bases.mon,
+      hc', mul_comm])
+    have vcos : evalF I P (Function.update env "x" v) (.app1 .cos (.app2 .add (.var "c") (.app2
+      .mul (.var "d") (.var "x")))) = N.mon 0 0 1 1 := (congrArg I.cos hφ).trans (by
+          rw [A.cos_cot _ hsin]
+          simp [Bases.mon, hc', ht, mul_comm])
+    exact Mono.congr (.right (.left (.absorb (m := "m") K vcos hm (.pow (l := "n") K (.add_rev
+      (.right (.coefficient (S.var (by decide)) vcos) (.var fx)) (.coefficient (S.var (by decide))
+      vsin) (by ring) (by ring) (by ring) (by ring)) hn (S.off "n" (by decide)))) (.pow K (.var fx)
+      (S.int_var (m := "m") hm (by decide)))) (.pow K (.pow K (.add_square_var K hy ⟨trivial,
+      Int.cast_one⟩ q1) (.half K (.add (.add (S.int_var (m := "m") hm (by decide)) (S.int_var (m :=
+      "n") hn (by decide))) (.lit 2)) (jm + 1) (by ring))) (.lit (-1)))) (by ring) (by ring) (by
+      ring) (by ring)
+
+theorem rule18_v2fractional_real : CRule.HoldsFX rule18.heads rule18 .real :=
+  ⟨by simp [Supported, rule18.heads], fun E _ =>
+    rule18_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
+theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex :=
+  ⟨by simp [Supported, rule18.heads], fun E _ =>
+    rule18_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
 end
 

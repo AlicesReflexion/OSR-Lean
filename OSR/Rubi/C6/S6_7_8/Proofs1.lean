@@ -31,6 +31,7 @@ public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section
@@ -2223,6 +2224,54 @@ theorem rubi678r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule4_nondegenerate_fractional_real : rule4_nondegenerate.HoldsF .real :=
   rubi678r4Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real LogCalc.real
+
+end
+
+/-! Substitutions `y = c x ^ n` and `y = ln (c x ^ n)` with a factor -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule13_fractional_real : CRule.HoldsF rule13 .real :=
+  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
+  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .one (x
+  := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e := .var "c") (hc _
+  (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem?
+  (i := 4) rfl))) (by decide) (by decide)⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow
+  (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv
+  _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide))
+
+theorem rule14_fractional_real : CRule.HoldsF rule14 .real :=
+  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
+  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .one (x
+  := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e := .var "c") (hc _
+  (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem?
+  (i := 4) rfl))) (by decide) (by decide)⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow
+  (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv
+  _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide))
+
+theorem rule25_fractional_real : CRule.HoldsF rule25 .real :=
+  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
+  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .pow
+  (e₀ := "e") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
+  (value_ne_zero (e := .var "e") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e :=
+  .var "c") (hc _ (List.mem_of_getElem? (i := 5) rfl))) (value_ne_zero (e := .var "n") (hc _
+  (List.mem_of_getElem? (i := 6) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
+  (by decide)⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app1 _ (.app2 _ (.var (hv _
+  (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)))) (.var
+  (hv _ (by decide))) (by decide))
+
+theorem rule26_fractional_real : CRule.HoldsF rule26 .real :=
+  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
+  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .pow
+  (e₀ := "e") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
+  (value_ne_zero (e := .var "e") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e :=
+  .var "c") (hc _ (List.mem_of_getElem? (i := 5) rfl))) (value_ne_zero (e := .var "n") (hc _
+  (List.mem_of_getElem? (i := 6) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
+  (by decide)⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app1 _ (.app2 _ (.var (hv _
+  (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)))) (.var
+  (hv _ (by decide))) (by decide))
 
 end
 

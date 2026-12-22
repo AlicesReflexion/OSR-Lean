@@ -9,6 +9,7 @@ public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
 public import OSR.Toolkit.Statements
+public import OSR.HeadSemantics
 
 @[expose] public section
 noncomputable section
@@ -464,9 +465,13 @@ def rule32 : CRule where
   independent := ["b", "n"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0)]
+  excluded := [(.var "x")]
   priority := 19660
   description := "RUBI 5.1.6 #32"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:32" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#32"
+
+/-- The heads `rule32` uses, with their registered meanings. -/
+noncomputable def rule32.heads : List OSR.HeadSem := []
 
 end
 

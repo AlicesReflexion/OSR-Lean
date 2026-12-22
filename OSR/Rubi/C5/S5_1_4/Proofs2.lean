@@ -33,6 +33,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseSine
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section
@@ -2578,6 +2579,116 @@ theorem rule50_fractional_real : rule50.HoldsF .real := by
   rw [Toolkit.real_pow_add_half p hu.self_of_nhds]
   generalize √(d + e * t ^ 2) = S at *
   field_simp
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule41_fractional_real : CRule.HoldsF rule41 .real :=
+  antiderivSubstHoldsF_near (by decide) fun env H₀ => by
+    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 6)
+      rfl))
+    have hd : env "d" ≠ 0 := value_ne_zero (e := .var "d") (H₀ _ (List.mem_of_getElem? (i := 7)
+      rfl))
+    have hq : env "c" ^ 2 * env "d" + env "e" = 0 := by
+      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 0)
+        rfl))
+    have hm : ∃ k : ℤ, env "m" = k := RealRule.int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨(env "c" ^ (env "m" + 1))⁻¹ * (√(env "d"))⁻¹, fun v => Real.arcsin (env "c" * v), fun v
+      hF => ?_⟩
+    dsimp only [rule41] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
+      Function.update_self, Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨⟨k₁, -, k₂⟩, k₃, k₄⟩ := hF₀
+    have w₁ := RealRule.above hc (hF.mono fun w h => h.1.2.1.1)
+    have w₂ := RealRule.below hc (hF.mono fun w h => h.1.2.1.2)
+    have hu : 0 < 1 - (env "c" * v) ^ 2 := by nlinarith
+    have e : 1 + -1 * env "c" ^ 2 * v ^ 2 = 1 - (env "c" * v) ^ 2 := by ring
+    have e₁ : env "d" + env "e" * v ^ 2 = env "d" * (1 - (env "c" * v) ^ 2) := by
+      rw [show env "e" = -(env "c" ^ 2 * env "d") by linarith]
+      ring
+    have hv : v ≠ 0 := k₁.elim (fun h => h.ne') fun h => h.1
+    rw [e₁] at k₃ k₄
+    have hd' : 0 < env "d" := (mul_pos_iff_of_pos_right hu).1
+      (lt_of_le_of_ne k₃ fun h => k₄ (by rw [← h, Real.sqrt_zero]))
+    rw [e₁, Real.sin_arcsin w₁.le w₂.le, RealRule.mul_int hm, Real.rpow_add_one hc, Real.sqrt_mul
+      hd'.le]
+    rw [Real.sqrt_mul hd'.le] at k₄
+    have s := Real.sqrt_pos.2 hu
+    have s₁ := Real.sqrt_pos.2 hd'
+    have r := RealRule.rpow_ne (.inl hm) hc
+    refine ⟨⟨w₁.le, w₂.le⟩, fun E hE hx => ?_, ⟨k₂, .inr ⟨mul_ne_zero hc hv, hm⟩⟩, _,
+      (Real.hasStrictDerivAt_arcsin w₁.ne' w₂.ne).comp v ((hasStrictDerivAt_id v).const_mul (env
+        "c")), ?_, ?_⟩
+    · rw [hx, hE "c" (by decide) (by decide), hE "d" (by decide) (by decide), hE "e" (by decide) (by
+      decide), hE "m" (by decide) (by decide), e, e₁, Real.rpow_add_one hc, Real.sqrt_mul hd'.le]
+      exact ⟨⟨⟨.inr ⟨hc, hm.imp' (· + 1) fun k h => by push_cast; rw [h]⟩, mul_ne_zero r hc⟩, hu.le,
+        k₃, k₄⟩, by
+        generalize √(1 - (env "c" * v) ^ 2) = S at s ⊢
+        field_simp⟩
+    · simp [hc, s.ne']
+    · generalize √(1 - (env "c" * v) ^ 2) = S at s ⊢
+      generalize (env "a" + env "b" * Real.arcsin (env "c" * v)) ^ env "n" = T
+      field_simp
+
+theorem rule42_fractional_real : CRule.HoldsF rule42 .real :=
+  antiderivSubstHoldsF_near (by decide) fun env H₀ => by
+    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 6)
+      rfl))
+    have hd : env "d" ≠ 0 := value_ne_zero (e := .var "d") (H₀ _ (List.mem_of_getElem? (i := 7)
+      rfl))
+    have hq : env "c" ^ 2 * env "d" + env "e" = 0 := by
+      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 0)
+        rfl))
+    have hm : ∃ k : ℤ, env "m" = k := RealRule.int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨-(env "c" ^ (env "m" + 1))⁻¹ * (√(env "d"))⁻¹, fun v => Real.arccos (env "c" * v), fun v
+      hF => ?_⟩
+    dsimp only [rule42] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
+      Function.update_self, Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨⟨k₁, -, k₂⟩, k₃, k₄⟩ := hF₀
+    have w₁ := RealRule.above hc (hF.mono fun w h => h.1.2.1.1)
+    have w₂ := RealRule.below hc (hF.mono fun w h => h.1.2.1.2)
+    have hu : 0 < 1 - (env "c" * v) ^ 2 := by nlinarith
+    have e : 1 + -1 * env "c" ^ 2 * v ^ 2 = 1 - (env "c" * v) ^ 2 := by ring
+    have e₁ : env "d" + env "e" * v ^ 2 = env "d" * (1 - (env "c" * v) ^ 2) := by
+      rw [show env "e" = -(env "c" ^ 2 * env "d") by linarith]
+      ring
+    have hv : v ≠ 0 := k₁.elim (fun h => h.ne') fun h => h.1
+    rw [e₁] at k₃ k₄
+    have hd' : 0 < env "d" := (mul_pos_iff_of_pos_right hu).1
+      (lt_of_le_of_ne k₃ fun h => k₄ (by rw [← h, Real.sqrt_zero]))
+    rw [e₁, Real.cos_arccos w₁.le w₂.le, RealRule.mul_int hm, Real.rpow_add_one hc, Real.sqrt_mul
+      hd'.le]
+    rw [Real.sqrt_mul hd'.le] at k₄
+    have s := Real.sqrt_pos.2 hu
+    have s₁ := Real.sqrt_pos.2 hd'
+    have r := RealRule.rpow_ne (.inl hm) hc
+    refine ⟨⟨w₁.le, w₂.le⟩, fun E hE hx => ?_, ⟨k₂, .inr ⟨mul_ne_zero hc hv, hm⟩⟩, _,
+      (Real.hasStrictDerivAt_arccos w₁.ne' w₂.ne).comp v ((hasStrictDerivAt_id v).const_mul (env
+        "c")), ?_, ?_⟩
+    · rw [hx, hE "c" (by decide) (by decide), hE "d" (by decide) (by decide), hE "e" (by decide) (by
+      decide), hE "m" (by decide) (by decide), e, e₁, Real.rpow_add_one hc, Real.sqrt_mul hd'.le]
+      exact ⟨⟨⟨.inr ⟨hc, hm.imp' (· + 1) fun k h => by push_cast; rw [h]⟩, mul_ne_zero r hc⟩, hu.le,
+        k₃, k₄⟩, by
+        generalize √(1 - (env "c" * v) ^ 2) = S at s ⊢
+        field_simp⟩
+    · simp [hc, s.ne']
+    · generalize √(1 - (env "c" * v) ^ 2) = S at s ⊢
+      generalize (env "a" + env "b" * Real.arccos (env "c" * v)) ^ env "n" = T
+      field_simp
 
 end
 

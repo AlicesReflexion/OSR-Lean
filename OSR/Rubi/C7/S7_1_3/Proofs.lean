@@ -32,6 +32,7 @@ public import OSR.Toolkit.InverseHyperbolic
 public import OSR.Toolkit.InverseHyperbolicSine
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section
@@ -736,6 +737,66 @@ theorem rule7_fractional_real : rule7.HoldsF .real := by
       ring,
       hv]
     ring
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule12_fractional_real : CRule.HoldsF rule12 .real :=
+  antiderivSubstHoldsF_near (by decide) fun env H₀ => by
+    have hb : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 6)
+      rfl))
+    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 7)
+      rfl))
+    have hd : env "d" ≠ 0 := value_ne_zero (e := .var "d") (H₀ _ (List.mem_of_getElem? (i := 3)
+      rfl))
+    have hq : env "e" = env "c" ^ 2 * env "d" := by
+      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 0)
+        rfl))
+    refine ⟨(env "b" * env "c")⁻¹ * env "d" ^ env "p", fun v => env "a" + env "b" * Real.arsinh (env
+      "c" * v), fun v hF => ?_⟩
+    dsimp only [rule12] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
+      Function.update_self, Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨k₁, k₂⟩ := hF₀
+    have hu : 0 < 1 + (env "c" * v) ^ 2 := by positivity
+    have e : 1 + env "c" ^ 2 * v ^ 2 = 1 + (env "c" * v) ^ 2 := by ring
+    have e₁ : env "d" + env "e" * v ^ 2 = env "d" * (1 + (env "c" * v) ^ 2) := by
+      rw [hq]
+      ring
+    have e₂ : -1 * env "a" * (env "b")⁻¹ + (env "a" + env "b" * Real.arsinh (env "c" * v)) * (env
+      "b")⁻¹ = Real.arsinh (env "c" * v) := by
+      field_simp
+      ring
+    rw [e₁] at k₁
+    have hp : (∃ k : ℤ, env "p" = k) ∨ 0 < env "d" :=
+      k₁.symm.imp (fun h => h.2) fun h => (mul_pos_iff_of_pos_right hu).1 h
+    rw [e₁, e₂, RealRule.mul_base hp hu, Real.cosh_arsinh, RealRule.sqrt_rpow hu]
+    have s := Real.sqrt_pos.2 hu
+    have q := Real.rpow_pos_of_pos hu (env "p")
+    have r := RealRule.rpow_ne hp hd
+    refine ⟨fun E hE hx => ?_, ⟨k₂, ⟨hb, hb⟩, .inl s⟩, _,
+      (((Real.hasStrictDerivAt_arsinh (env "c" * v)).comp v ((hasStrictDerivAt_id v).const_mul
+        (env "c"))).const_mul (env "b")).const_add (env "a"), ?_, ?_⟩
+    · rw [hx, hE "b" (by decide) (by decide), hE "c" (by decide) (by decide), hE "d" (by decide) (by
+      decide), hE "e" (by decide) (by decide), hE "p" (by decide) (by decide), e, e₁,
+      RealRule.mul_base hp hu]
+      exact ⟨⟨mul_ne_zero hb hc, k₁, .inl hu, q.ne'⟩, by
+        generalize (1 + (env "c" * v) ^ 2) ^ env "p" = Q at q ⊢
+        field_simp⟩
+    · simp [hb, hc, s.ne']
+    · generalize (1 + (env "c" * v) ^ 2) ^ env "p" = Q at q ⊢
+      generalize √(1 + (env "c" * v) ^ 2) = S at s ⊢
+      generalize (env "a" + env "b" * Real.arsinh (env "c" * v)) ^ env "n" = T
+      field_simp
 
 end
 

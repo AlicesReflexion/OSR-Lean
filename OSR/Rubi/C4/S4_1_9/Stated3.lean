@@ -262,6 +262,35 @@ def rule31 : CRule where
 /-- The heads `rule31` uses, with their registered meanings. -/
 noncomputable def rule31.heads : List OSR.HeadSem := []
 
+/-- RUBI 4.1.9 #45 with `f x` in place of `x` in the trinomial, for an integer `m` or a positive constant factor `f`. -/
+def rule31_corrected : CRule where
+  id := "integration.rubi_4_1_9_r45_corrected"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:45"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app1 .tan (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n")))) (.app2 .mul (.var "c") (.pow (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n2")))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.app2 .add (.var "m") (.int 1))) (.pow (.var "e") (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "f" (.args [(.var "d"), (.var "e")])) (.var "x")) (.app2 .mul (.int 2) (.var "n")))) (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .mul (.fn "f" (.args [(.var "d"), (.var "e")])) (.var "x")) (.var "n"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .mul (.var "a") (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.var "n")))) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.app2 .mul (.var "n") (.var "p")) (.int 1))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int (-1)))))]
+  independent := ["d", "e", "m", "a", "b", "n", "c", "n2", "p"]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .nint (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
+    .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
+    .int (.var "p"),
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0),
+    .or (.int (.var "m")) (.gt (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0))]
+  priority := 204482
+  description := "RUBI 4.1.9 #45"
+  provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:45" "4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p.m#45"
+
+/-- The heads `rule31_corrected` uses, with their registered meanings. -/
+noncomputable def rule31_corrected.heads : List OSR.HeadSem := rule31.heads
+
 /-- RUBI 4.1.9 #46 -/
 def rule32 : CRule where
   id := "integration.rubi_4_1_9_r46"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:46"
@@ -289,6 +318,35 @@ def rule32 : CRule where
 
 /-- The heads `rule32` uses, with their registered meanings. -/
 noncomputable def rule32.heads : List OSR.HeadSem := []
+
+/-- RUBI 4.1.9 #46 with `f x` in place of `x` in the trinomial, for an integer `m` or a positive constant factor `f`. -/
+def rule32_corrected : CRule where
+  id := "integration.rubi_4_1_9_r46_corrected"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:46"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app1 .cot (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n")))) (.app2 .mul (.var "c") (.pow (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n2")))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.app2 .add (.var "m") (.int 1)))) (.pow (.var "e") (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "f" (.args [(.var "d"), (.var "e")])) (.var "x")) (.app2 .mul (.int 2) (.var "n")))) (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .mul (.fn "f" (.args [(.var "d"), (.var "e")])) (.var "x")) (.var "n"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .mul (.var "a") (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.var "n")))) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.app2 .mul (.var "n") (.var "p")) (.int 1))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.app1 .cot (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int (-1)))))]
+  independent := ["d", "e", "m", "a", "b", "n", "c", "n2", "p"]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .nint (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
+    .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
+    .int (.var "p"),
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0),
+    .or (.int (.var "m")) (.gt (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0))]
+  priority := 204483
+  description := "RUBI 4.1.9 #46"
+  provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:46" "4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p.m#46"
+
+/-- The heads `rule32_corrected` uses, with their registered meanings. -/
+noncomputable def rule32_corrected.heads : List OSR.HeadSem := rule32.heads
 
 /-- RUBI 4.1.9 #47 -/
 def rule35 : CRule where
@@ -371,6 +429,34 @@ def rule41 : CRule where
 /-- The heads `rule41` uses, with their registered meanings. -/
 noncomputable def rule41.heads : List OSR.HeadSem := []
 
+/-- RUBI 4.1.9 #49 for an integer `m` or a positive constant factor `f`. -/
+def rule41_nondegenerate : CRule where
+  id := "integration.rubi_4_1_9_r49_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:49"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app1 .cot (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n")))) (.app2 .mul (.var "c") (.pow (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n2")))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.app2 .add (.var "m") (.int 1)))) (.pow (.var "e") (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.var "b") (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .mul (.var "a") (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.var "n")))) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.app2 .mul (.var "n") (.var "p")) (.int 1))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.app1 .cot (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int (-1)))))]
+  independent := ["d", "e", "m", "a", "b", "n", "c", "n2", "p"]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
+    .int (.var "p"),
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0),
+    .or (.int (.var "m")) (.gt (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0))]
+  priority := 204492
+  description := "RUBI 4.1.9 #49"
+  provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:49" "4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p.m#49"
+
+/-- The heads `rule41_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule41_nondegenerate.heads : List OSR.HeadSem := rule41.heads
+
 /-- RUBI 4.1.9 #50 -/
 def rule42 : CRule where
   id := "integration.rubi_4_1_9_r50"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:50"
@@ -397,6 +483,34 @@ def rule42 : CRule where
 
 /-- The heads `rule42` uses, with their registered meanings. -/
 noncomputable def rule42.heads : List OSR.HeadSem := []
+
+/-- RUBI 4.1.9 #50 for an integer `m` or a positive constant factor `f`. -/
+def rule42_nondegenerate : CRule where
+  id := "integration.rubi_4_1_9_r50_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:50"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app1 .tan (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n")))) (.app2 .mul (.var "c") (.pow (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n2")))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.app2 .add (.var "m") (.int 1))) (.pow (.var "e") (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.var "b") (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .mul (.var "a") (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.var "n")))) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.app2 .mul (.var "n") (.var "p")) (.int 1))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.pow (.fn "f" (.args [(.var "d"), (.var "e")])) (.int (-1)))))]
+  independent := ["d", "e", "m", "a", "b", "n", "c", "n2", "p"]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
+    .int (.var "p"),
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0),
+    .or (.int (.var "m")) (.gt (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0))]
+  priority := 204493
+  description := "RUBI 4.1.9 #50"
+  provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:50" "4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p.m#50"
+
+/-- The heads `rule42_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule42_nondegenerate.heads : List OSR.HeadSem := rule42.heads
 
 end
 

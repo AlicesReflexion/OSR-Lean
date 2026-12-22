@@ -213,6 +213,12 @@ EVALUATED_FIRST = {
         "Mathematica evaluates BesselJ[-1, x] to -BesselJ[1, x], BesselJ[-2, x] to BesselJ[2, x], and "
         "so on, so RUBI's pattern never matches a negative integer n",
         "n ∉ ℤ or n ≥ 0"),
+    "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:16": (
+        "EqQ[b, 1]",
+        "Mathematica evaluates (b Tan[u])^n to b^n Tan[u]^n for every integer n, and RUBI requires an "
+        "odd n and takes the constant b^n out, so its pattern only ever matches b = 1; its result "
+        "has no factor b^n and would be wrong for other b",
+        "b = 1"),
 }
 # Rules that hold except at isolated points (`CRule.excluded`):
 # legacy id -> (the expressions whose zeros the rule leaves out, why it leaves them out).
@@ -241,6 +247,15 @@ def _tangents(section: str, argument: str, rules: tuple) -> dict:
         [f"Cos[{argument}]"],
         "RUBI substitutes y = tan[w]/d, and tan[w] has no value where cos[w] = 0, although the "
         "integrand can have one.") for n in rules}
+
+
+def _root_ratios(section: str, argument: str, rules: tuple) -> dict:
+    """The rules with y = sin[w] and a factor Cos[w]/(Sqrt[1 + Sin[w]] Sqrt[1 - Sin[w]])."""
+    return {f"rubi:{section}:{n}": (
+        [f"Cos[{argument}]"],
+        "RUBI's result has the factor cos[w]/(Sqrt[a + b sin[w]] Sqrt[a - b sin[w]]) with a^2 = b^2, or "
+        "its inverse, which changes sign and has no value where cos[w] = 0, although the integrand can "
+        "have one.") for n in rules}
 
 
 def _half_angles(section: str, inverse: str, factors: dict) -> dict:
@@ -318,7 +333,14 @@ EXCLUDED_POINTS = {
         "Add[e, Multiply[f, x]]", {("Sin", "Cos"): (59,), ("Cos", "Sin"): (60,)}),
     **_tangents(
         "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p",
-        "Add[e, Multiply[f, x]]", (36, 39, 58, 60, 63, 64)),
+        "Add[e, Multiply[f, x]]", (35, 36, 39, 58, 59, 60, 63, 64, 65)),
+    **_tangents(
+        "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n", "Add[c, Multiply[d, x]]",
+        (17,)),
+    "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:18": (
+        ["Sin[Add[c, Multiply[d, x]]]"],
+        "RUBI substitutes y = cot[w], and cot[w] has no value where sin[w] = 0, although the "
+        "integrand can have one."),
     **_half_angles(
         "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
         "7.2.6 Miscellaneous inverse hyperbolic cosine", "ArcCosh",
@@ -330,12 +352,25 @@ EXCLUDED_POINTS = {
         "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcCos",
         {"1/x": (10, 11, 18, 19, 21, 22, 24, 25), "x/Sqrt[-d x^2]": (15,),
          "x/Sqrt[d x^2]": (16,)}),
+    **{f"rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:{n}": (
+        ["Cos[Add[e, Multiply[f, x]]]"],
+        "RUBI's result has the factor Sqrt[Cos[e + f x]^2]/Cos[e + f x], which changes sign and has no "
+        "value where Cos[e + f x] = 0, although the integrand can have one.") for n in (37, 40)},
+    "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:32": (
+        ["x"],
+        "RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, "
+        "although ArcSin[Sqrt[1 + b x^2]]^n/Sqrt[1 + b x^2] has one there."),
     **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
     **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
     "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:10": (
         ["Cos[Add[c, Multiply[d, x]]]"],
         "RUBI's result has the factor cos(c + d x)/Sqrt[cos(c + d x)^2], which changes sign and has no "
         "value where cos(c + d x) = 0, although (b sin(c + d x))^n can have one."),
+    **_root_ratios("4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n", "Add[c, Multiply[d, x]]", (28,)),
+    **_root_ratios("4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n",
+                   "Add[e, Multiply[f, x]]", (22, 43, 51, 52, 55)),
+    **_root_ratios("4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n",
+                   "Add[e, Multiply[f, x]]", (24,)),
     "rubi:8 Special functions/8.10 Bessel functions:3": (
         ["Add[a, Multiply[b, x]]"],
         "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "
@@ -1574,9 +1609,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
                                                            ctx.funcs, ctx.linear)
         constraints = constraints + conditions_nz
+    if earlier:
+        constraints = constraints + [si.parse_full_form(earlier[0])]
     if v2:
-        if earlier:
-            constraints = constraints + [si.parse_full_form(earlier[0])]
         R = flatten_locals(R, ctx, extra, pending)
     while not v2 and isinstance(R, list) and R and R[0] in ("With", "Condition"):
         if R[0] == "Condition":
@@ -1896,8 +1931,7 @@ def findings(rule: dict) -> list[str]:
     out = ["stated: transcribed mechanically by " + GENERATOR
            + (V2_NOTE if rule.get("v2") else STATED2_NOTE if rule["features"] else "")
            + " from the vendored rule list."]
-    if rule.get("v2"):
-        out += findings_v2(rule)
+    out += findings_v2(rule) if rule.get("v2") else rule["shapes"]
     if rule["integrals"]:
         out.append(REC_FINDING)
     if rule["conditions_text"]:
@@ -2323,10 +2357,10 @@ def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | N
 def translate_rule(src, legacy: str) -> dict:
     """The rule (pattern, conditions, result) as rule data, with the first readings that state it."""
     try:
-        d = translate(*src)
-        if legacy in EXCLUDED_POINTS:
-            exclude_points(d, *EXCLUDED_POINTS[legacy])
-        return d
+        d = translate(*src, earlier=case_condition(legacy))
+        if legacy not in EXCLUDED_POINTS:
+            return d
+        d = translate(*src, v2=True)  # only CRule.HoldsX and CRule.HoldsFX leave points out
     except Unsupported:
         earlier = case_condition(legacy)
         try:

@@ -26,6 +26,7 @@ public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section
@@ -491,6 +492,72 @@ theorem rule3_fractional_counterexample_complex :
       PowerExt.complex, Interp.complex,
       recEnv, Function.update] at hG
   exact S1_1_2.neg_one_neg hG
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule22_fractional_real : CRule.HoldsF rule22 .real :=
+  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
+    have hb : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 1)
+      rfl))
+    have ha : env "a" < 0 := by simpa [CondF, evalF, DefinedF, Interp.real] using (H₀ _
+      (List.mem_of_getElem? (i := 0) rfl))
+    refine ⟨2 * (√(env "b" / -env "a") / env "b"), fun v => (env "a" + env "b" * v ^ 2) ^ (4⁻¹ : ℝ),
+      fun v hF => ?_⟩
+    dsimp only [rule22] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
+      Function.update_self, Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    simp only [RealRule.rpow_quarter hF₀.1]
+    obtain ⟨hU, h⟩ := hF₀
+    have ha₀ := ha.ne
+    have hv : v ≠ 0 := by
+      rintro rfl
+      norm_num at hU
+      linarith
+    have hb' : 0 < env "b" := by
+      by_contra h
+      nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 h)) (sq_nonneg v)]
+    have hs : 0 < env "b" / -env "a" := div_pos hb' (neg_pos.2 ha)
+    have e : √(-1 * env "b" * v ^ 2 * (env "a")⁻¹) = √(env "b" / -env "a") * |v| := by
+      rw [show -1 * env "b" * v ^ 2 * (env "a")⁻¹ = env "b" / -env "a" * v ^ 2 by field_simp,
+        Real.sqrt_mul hs.le,
+        Real.sqrt_sq_eq_abs]
+    have e₁ : 1 + -1 * (env "a" + env "b" * v ^ 2) * (env "a")⁻¹ = -1 * env "b" * v ^ 2 * (env
+      "a")⁻¹ := by
+      field_simp
+      ring
+    have p : 0 ≤ -1 * env "b" * v ^ 2 * (env "a")⁻¹ := by
+      rw [show -1 * env "b" * v ^ 2 * (env "a")⁻¹ = env "b" / -env "a" * v ^ 2 by field_simp]
+      positivity
+    have s := (Real.sqrt_pos.2 hs).ne'
+    have hv' := abs_ne_zero.2 hv
+    have hy := Real.rpow_pos_of_pos hU 4⁻¹
+    have hd := RealRule.hasStrictDerivAt_quarter (((hasStrictDerivAt_pow 2 v).const_mul (env
+      "b")).const_add
+      (env "a")) hU
+    rw [e₁, e]
+    refine ⟨hv, hU, fun E hE hx => ?_, ⟨⟨ha.ne, p⟩, mul_ne_zero s hv'⟩, _, hd, ?_, ?_⟩
+    · rw [hx, hE "a" (by decide) (by decide), hE "b" (by decide) (by decide), e]
+      exact ⟨⟨⟨ha.ne, p⟩, mul_ne_zero hb hv⟩, by ring⟩
+    · simp [hb, hv, hy.ne', hU.ne']
+    · have h4 := RealRule.rpow_quarter hU
+      rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at h4
+      generalize √(env "b" / -env "a") = S at *
+      generalize env "a" + env "b" * v ^ 2 = U at *
+      generalize U ^ (4⁻¹ : ℝ) = y at *
+      subst h4
+      field_simp
+      norm_num
+      ring
 
 end
 

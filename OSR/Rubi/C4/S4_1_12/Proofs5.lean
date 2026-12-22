@@ -8,6 +8,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 noncomputable section
@@ -145,6 +146,54 @@ theorem rule66_v2fractional_complex : CRule.HoldsFX rule66.heads rule66 .complex
   ⟨by simp [Supported, rule66.heads, Heads.denominator], fun E hE => rule66_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [rule66.heads]) _ rfl)⟩
+
+end
+
+/-! Roots of a linear term -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule13_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (L : PowerRoot P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule13.x rule13.conditions rule13.body rule13.result
+      rule13.integrals rule13.substs :=
+  antiderivSubstHoldsF_root K A D (.inr (.inr ⟨"e", "f", by decide, by decide, by decide, fun _ hc
+  => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc =>
+  (hc _ (List.mem_of_getElem? (i := 2) rfl)).2)
+    fun env hc q v y w r => .root_one K r (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _
+    (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.root_base_pow K r)))))) (.var rfl) (by decide))
+
+theorem rule13_v2fractional_real : CRule.HoldsFX rule13.heads rule13 .real :=
+  ⟨by simp [Supported, rule13.heads, Heads.denominator], fun E hE => rule13_substF (PowerCalc.realWith E)
+    (Toolkit.PowerAlg.realWith E) (PowerRoot.realWith E)
+    (hE Heads.denominator (by simp [rule13.heads]) _ rfl)⟩
+
+theorem rule13_v2fractional_complex : CRule.HoldsFX rule13.heads rule13 .complex :=
+  ⟨by simp [Supported, rule13.heads, Heads.denominator], fun E hE => rule13_substF (PowerCalc.complexWith E)
+    (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
+    (hE Heads.denominator (by simp [rule13.heads]) _ rfl)⟩
+
+theorem rule14_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (L : PowerRoot P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule14.x rule14.conditions rule14.body rule14.result
+      rule14.integrals rule14.substs :=
+  antiderivSubstHoldsF_root K A D (.inr (.inr ⟨"e", "f", by decide, by decide, by decide, fun _ hc
+  => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc =>
+  (hc _ (List.mem_of_getElem? (i := 2) rfl)).2)
+    fun env hc q v y w r => .root_one K r (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _
+    (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.root_base_pow K r)))))) (.var rfl) (by decide))
+
+theorem rule14_v2fractional_real : CRule.HoldsFX rule14.heads rule14 .real :=
+  ⟨by simp [Supported, rule14.heads, Heads.denominator], fun E hE => rule14_substF (PowerCalc.realWith E)
+    (Toolkit.PowerAlg.realWith E) (PowerRoot.realWith E)
+    (hE Heads.denominator (by simp [rule14.heads]) _ rfl)⟩
+
+theorem rule14_v2fractional_complex : CRule.HoldsFX rule14.heads rule14 .complex :=
+  ⟨by simp [Supported, rule14.heads, Heads.denominator], fun E hE => rule14_substF (PowerCalc.complexWith E)
+    (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
+    (hE Heads.denominator (by simp [rule14.heads]) _ rfl)⟩
 
 end
 

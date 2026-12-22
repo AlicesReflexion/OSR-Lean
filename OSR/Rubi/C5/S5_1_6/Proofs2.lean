@@ -20,6 +20,8 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.InverseSine
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.RealTrigRule
 
 @[expose] public section
 noncomputable section
@@ -120,6 +122,124 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule33_fractional_real : CRule.HoldsF rule33 .real :=
+  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
+    have hb : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 0)
+      rfl))
+    refine ⟨√(-env "b") / env "b", fun v => √(1 + env "b" * v ^ 2), fun v hF => ?_⟩
+    dsimp only [rule33] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨⟨⟨-, h₁, h₂⟩, k⟩, h₃, h₄⟩ := hF₀
+    have hU : 0 < 1 + env "b" * v ^ 2 := lt_of_le_of_ne h₃ fun h => h₄ (by rw [← h, Real.sqrt_zero])
+    have hUv := Real.sq_sqrt hU.le
+    have hy := Real.sqrt_pos.2 hU
+    have hy₁ : √(1 + env "b" * v ^ 2) ≠ 1 := fun h => by
+      rw [h, Real.arccos_one] at k
+      simp at k
+    have h₅ : 0 < 1 + -1 * √(1 + env "b" * v ^ 2) ^ 2 := by
+      have := lt_of_le_of_ne h₂ hy₁
+      nlinarith
+    have hv : v ≠ 0 := by
+      rintro rfl
+      norm_num at hUv
+      norm_num at h₅
+    have hb' : 0 < -env "b" := by
+      by_contra h
+      nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 h)) (sq_nonneg v)]
+    have e : √(-1 * env "b" * v ^ 2) = √(-env "b") * |v| := by
+      rw [show -1 * env "b" * v ^ 2 = -env "b" * v ^ 2 by ring, Real.sqrt_mul hb'.le,
+        Real.sqrt_sq_eq_abs]
+    have p : 0 ≤ -1 * env "b" * v ^ 2 := by nlinarith
+    have e₁ : √(1 + -1 * √(1 + env "b" * v ^ 2) ^ 2) = √(-env "b") * |v| := by
+      rw [← e, hUv]
+      ring_nf
+    have s := Real.sqrt_pos.2 hb'
+    have hv' := abs_ne_zero.2 hv
+    have hd := (((hasStrictDerivAt_pow 2 v).const_mul (env "b")).const_add 1).sqrt hU.ne'
+    rw [e₁]
+    refine ⟨hv, hU.le, fun E hE hx => ?_, ⟨⟨⟨h₁, h₂⟩, k⟩, h₅.le, mul_ne_zero s.ne' hv'⟩, _, hd, ?_,
+      ?_⟩
+    · rw [hx, hE "b" (by decide) (by decide), e]
+      exact ⟨⟨p, mul_ne_zero hb hv⟩, by ring⟩
+    · simp [hb, hv, hy.ne']
+    · generalize Real.arccos √(1 + env "b" * v ^ 2) ^ env "n" = T
+      generalize √(1 + env "b" * v ^ 2) = Y at *
+      generalize √(-env "b") = S at *
+      field_simp
+      norm_num
+      ring
+
+end
+
+/-! Substitutions with a factor that changes sign -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule32_v2fractional_real : CRule.HoldsFX rule32.heads rule32 .real :=
+  ⟨by simp [Supported, rule32.heads], fun E _ => sign_away_withExt E (by decide) (by decide)
+    fun env H₀ => by
+    have hb₀ : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 0)
+      rfl))
+    refine ⟨√(-env "b") / env "b", fun v => √(1 + env "b" * v ^ 2), fun v hv hF => ?_⟩
+    dsimp only [rule32, TrigPoint] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    obtain ⟨⟨⟨-, h₁, h₂⟩, k⟩, h₃, h₄⟩ := hF
+    have hb := hb₀
+    have hU : 0 < 1 + env "b" * v ^ 2 := lt_of_le_of_ne h₃ fun h => h₄ (by rw [← h, Real.sqrt_zero])
+    have hUv := Real.sq_sqrt hU.le
+    have hy := Real.sqrt_pos.2 hU
+    have hy₁ : √(1 + env "b" * v ^ 2) ≠ 1 := fun h => by
+      rw [h] at hUv
+      exact mul_ne_zero hb (pow_ne_zero 2 hv) (by linarith)
+    have h₅ : 0 < 1 + -1 * √(1 + env "b" * v ^ 2) ^ 2 := by
+      have := lt_of_le_of_ne h₂ hy₁
+      nlinarith
+    have hb' : 0 < -env "b" := by
+      by_contra h
+      nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 h)) (sq_nonneg v)]
+    have e : √(-1 * env "b" * v ^ 2) = √(-env "b") * |v| := by
+      rw [show -1 * env "b" * v ^ 2 = -env "b" * v ^ 2 by ring, Real.sqrt_mul hb'.le,
+        Real.sqrt_sq_eq_abs]
+    have p : 0 ≤ -1 * env "b" * v ^ 2 := by nlinarith
+    have e₁ : √(1 + -1 * √(1 + env "b" * v ^ 2) ^ 2) = √(-env "b") * |v| := by
+      rw [← e, hUv]
+      ring_nf
+    have s := Real.sqrt_pos.2 hb'
+    have hv' := abs_ne_zero.2 hv
+    have hd := (((hasStrictDerivAt_pow 2 v).const_mul (env "b")).const_add 1).sqrt hU.ne'
+    rw [e₁]
+    refine ⟨hU.le, fun E hE hx => ?_, ⟨⟨⟨h₁, h₂⟩, k⟩, h₅.le, mul_ne_zero s.ne' hv'⟩, _, hd, ?_, ?_⟩
+    · rw [hx, hE "b" (by decide) (by decide), e]
+      exact ⟨⟨p, mul_ne_zero hb hv⟩, by ring⟩
+    · simp [hb, hv, hy.ne']
+    · generalize Real.arcsin √(1 + env "b" * v ^ 2) ^ env "n" = T
+      generalize √(1 + env "b" * v ^ 2) = Y at *
+      generalize √(-env "b") = S at *
+      field_simp
+      norm_num
+      ring⟩
 
 end
 
