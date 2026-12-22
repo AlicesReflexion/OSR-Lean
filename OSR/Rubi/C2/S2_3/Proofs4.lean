@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import OSR.Calculus
@@ -351,6 +352,73 @@ theorem rule92_fractional_real : CRule.HoldsF rule92 .real :=
 
 theorem rule92_fractional_complex : CRule.HoldsF rule92 .complex :=
   rule92_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+end OSR.Rubi.S2_3
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S2_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule101_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule101.conditions rule101.body rule101.result rule101.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule101, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.cast_neg,
+    Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "a" = a, env "F" = F, env "v0" = v0, env "v1" = v1, env "b" = b,
+      env "w0" = w0, env "w1" = w1, env "n" = n at *
+  obtain ⟨⟨k1, rfl⟩, -, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.shift (v := F) (e := (k1 : 𝕜) * (v0 + v1 * x)) (r := P.pow F (v0 + v1
+      * x) ^ k1) k1 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp2 := L.shift₂ (v := F) (e := w0 + w1 * x + -1 * (v0 + v1 * x)) (r := P.pow F (w0 + w1
+      * x) * (P.pow F (v0 + v1 * x))⁻¹) 1 (-1) 0 H8 H7
+      rfl (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : P.pow F (v0 + v1 * x) * a + P.pow F (w0 + w1 * x)
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H9) (by linear_combination h)
+  have hp3 := L.int_pow (v := a * P.pow F (v0 + v1 * x) + b * P.pow F (w0 + w1
+      * x)) (e := (k1 : 𝕜)) (r := (P.pow F (v0 + v1 * x) * a + P.pow F (w0 + w1 * x)
+      * b) ^ k1) k1 (L.pow.ne_zero _ _ H9)
+      (by ring) (by
+      rw [show a * P.pow F (v0 + v1 * x) + b * P.pow F (w0 + w1 * x) = (P.pow F (v0 + v1 * x)
+          * a + P.pow F (w0 + w1 * x) * b) by ring, ])
+  have hx1 : P.pow F (v0 + v1 * x) ≠ 0 := (L.pow_ne H7)
+  have hn2 : a + b * (P.pow F (w0 + w1 * x) * (P.pow F (v0 + v1 * x))⁻¹) ≠ 0 := by
+    rw [show a + b * (P.pow F (w0 + w1 * x) * (P.pow F (v0 + v1 * x))⁻¹) = ((P.pow F (v0 + v1
+        * x) * a + P.pow F (w0 + w1 * x) * b)) / (P.pow F (v0 + v1
+        * x)) by (generalize P.pow F (w0 + w1 * x) = X2 at *; generalize P.pow F (v0 + v1 * x) = X1 at *; field_simp)]
+    exact div_ne_zero (hn1) ((L.pow_ne H7))
+  have hz1 : P.pow F (v0 + v1 * x) ^ (-k1) = (P.pow F (v0 + v1
+      * x) ^ k1)⁻¹ := zpow_shift (n := k1) (L.pow_ne H7) (-1) 0 (by ring) (by simp only [zpow_neg,
+      zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.int_pow (v := a + b * (P.pow F (w0 + w1 * x) * (P.pow F (v0 + v1
+      * x))⁻¹)) (e := (k1 : 𝕜)) (r := (P.pow F (v0 + v1 * x) * a + P.pow F (w0 + w1 * x)
+      * b) ^ k1 * (P.pow F (v0 + v1 * x) ^ k1)⁻¹) k1 (hn2)
+      (by ring) (by
+      rw [show a + b * (P.pow F (w0 + w1 * x) * (P.pow F (v0 + v1 * x))⁻¹) = (P.pow F (v0 + v1
+          * x) * a + P.pow F (w0 + w1 * x) * b) * P.pow F (v0 + v1
+          * x) ^ (-1 : ℤ) by (generalize P.pow F (w0 + w1 * x) = X2 at *; generalize P.pow F (v0 + v1 * x) = X1 at *; field_simp), mul_zpow, ← zpow_mul (P.pow F (v0 + v1 * x)), show (-1 : ℤ) * k1 = -k1 by ring, hz1])
+  simp only [hp3.2, hp4.2]
+  refine ⟨⟨hp1.1, hp2.1, hp4.1⟩, ?_⟩
+  have hx2 : P.pow F (v0 + v1 * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow_ne H7))
+  generalize P.pow F (v0 + v1 * x) = X1 at *
+  generalize P.pow F (w0 + w1 * x) = X2 at *
+  generalize X1 ^ k1 = X3 at *
+  generalize (X1 * a + X2 * b) ^ k1 = X4 at *
+  field_simp
+
+theorem rule101_fractional_real : rule101.HoldsF .real := rule101_linear Laws.real
+
+theorem rule101_fractional_complex : rule101.HoldsF .complex := rule101_linear Laws.complex
 
 end
 

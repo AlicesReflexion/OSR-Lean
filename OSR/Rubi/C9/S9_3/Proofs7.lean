@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
@@ -80,6 +81,56 @@ theorem rule55_v2fractional_complex : CRule.HoldsFX rule55.heads rule55 .complex
   ⟨by simp [Supported, rule55.heads, Heads.denominator], fun E hE => rule55_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [rule55.heads]) _ rfl)⟩
+
+end
+
+end OSR.Rubi.S9_3
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S9_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule47_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule47.conditions rule47.body rule47.result rule47.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule47, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, H1, H2⟩ := hc
+  obtain ⟨H3, H4, H5⟩ := hF
+  exact ⟨H3, H4, H5⟩
+
+theorem rule47_v2fractional_real : CRule.HoldsFX rule47.heads rule47 .real :=
+  ⟨by simp [Supported, rule47.heads], fun E _ => rule47_linear (Laws.realWith E)⟩
+
+theorem rule47_v2fractional_complex : CRule.HoldsFX rule47.heads rule47 .complex :=
+  ⟨by simp [Supported, rule47.heads], fun E _ => rule47_linear (Laws.complexWith E)⟩
+
+theorem rule50_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule50.conditions rule50.body rule50.result rule50.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule50, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "c" = c, env "n2" = n2 at *
+  obtain ⟨rfl, ⟨k1, rfl⟩, Hg1, H1, H2⟩ := hc
+  obtain ⟨H3, ⟨H4, H5⟩, H6⟩ := hF
+  exact ⟨⟨H3, ⟨H4, H5⟩, H6⟩, rfl⟩
+
+theorem rule50_v2fractional_real : CRule.HoldsFX rule50.heads rule50 .real :=
+  ⟨by simp [Supported, rule50.heads], fun E _ => rule50_linear (Laws.realWith E)⟩
+
+theorem rule50_v2fractional_complex : CRule.HoldsFX rule50.heads rule50 .complex :=
+  ⟨by simp [Supported, rule50.heads], fun E _ => rule50_linear (Laws.complexWith E)⟩
 
 end
 

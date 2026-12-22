@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
 public import OSR.FractionalPower.HalfPowers
@@ -160,6 +161,44 @@ theorem rule62_fractional_real : rule62.HoldsF .real :=
 
 theorem rule62_fractional_complex : rule62.HoldsF .complex :=
   r1124c62_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+end OSR.Rubi.S1_1_2_4
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_2_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule55_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule55.conditions rule55.body rule55.result rule55.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule55, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨⟨H6, H7⟩, H8⟩ := hF
+  have hn1 : I.root (c + d
+      * x ^ 2) 2 ≠ 0 := fun h => H8 (by linear_combination I.root (a + b * x ^ 2) 2 * h)
+  refine ⟨⟨⟨H6, H7, hn1⟩, ⟨H6, H7⟩, H8⟩, ⟨H3, H3⟩, ?_⟩
+  have hn3 : I.root (a + b
+      * x ^ 2) 2 ≠ 0 := fun h => H8 (by linear_combination I.root (c + d * x ^ 2) 2 * h)
+  have hs1 := L.root_sq _ H6
+  generalize I.root (a + b * x ^ 2) 2 = X1 at *
+  generalize I.root (c + d * x ^ 2) 2 = X2 at *
+  obtain rfl : a = -(b * x ^ 2) + X1 ^ 2 := by linear_combination -hs1
+  field_simp
+  ring
+
+theorem rule55_fractional_real : rule55.HoldsF .real := rule55_linear Laws.real
+
+theorem rule55_fractional_complex : rule55.HoldsF .complex := rule55_linear Laws.complex
 
 end
 

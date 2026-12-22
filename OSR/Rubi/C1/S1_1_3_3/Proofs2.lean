@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
@@ -636,3 +637,44 @@ theorem OSR.Rubi.S1_1_3_3.listRule15_real : OSR.Rubi.S1_1_3_3.listRule15.Holds .
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_1_3_3.listRule15_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule40_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule40.conditions rule40.body rule40.result rule40.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule40, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat,
+    pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  replace H6 := H6.resolve_left (Laws.not_int 5 4 (by decide) (by norm_num))
+  have hp1 := L.shift (v := a + b * x ^ 4) (e := 1 * 4⁻¹) (r := P.pow (a + b * x ^ 4) (5 * 4⁻¹)
+      * (a + b * x ^ 4)⁻¹) 1 (-1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2]
+  refine ⟨⟨Or.inr hp1.1, Or.inr hp1.1, H7⟩, ⟨H5, H5⟩, ?_⟩
+  have hx1 : a + b * x ^ 4 ≠ 0 := (L.pow.ne_zero _ _ H6)
+  generalize P.pow (a + b * x ^ 4) (5 * 4⁻¹) = X1 at *
+  generalize eD1 : a + b * x ^ 4 = D1 at *
+  generalize eD2 : c + d * x ^ 4 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule40_fractional_real : rule40.HoldsF .real := rule40_linear Laws.real
+
+theorem rule40_fractional_complex : rule40.HoldsF .complex := rule40_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_1_3_3

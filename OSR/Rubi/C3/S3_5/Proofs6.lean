@@ -1,5 +1,7 @@
 module
 
+public import OSR.Registry
+public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLogArcs
@@ -90,6 +92,62 @@ theorem rule2_v2fractional_real : CRule.HoldsFX rule2.heads rule2 .real :=
       (readsDifferentiable_real (by simp [rule2.heads]) hE)
       (fun z hz => ⟨(show 0 < z from hz).ne', show 1 - z < 1 from by linarith [show 0 < z from hz],
         Real.hasDerivAt_log (show 0 < z from hz).ne'⟩)⟩
+
+end
+
+end OSR.Rubi.S3_5
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S3_5
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule11_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule11, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "n" = n at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, -, -, -, -, H1, H2, H3⟩ := hc
+  obtain ⟨⟨H4, H5, H6⟩, ⟨⟨⟨H7, H8, H9⟩, H10⟩, H11⟩, H12⟩ := hF
+  have hp1 := L.int_pow (v := a + b * I.ln (c * P.pow (I.ext.fn "P" [x]
+      * (I.ext.fn "Q" [x])⁻¹) p)) (e := (k1 : 𝕜)) (r := (a + b * I.ln (c
+      * P.pow (I.ext.fn "P" [x] * (I.ext.fn "Q" [x])⁻¹) p)) ^ k1) k1 (L.pow.ne_zero _ _ H12)
+      (by ring) (rfl)
+  simp only [hp1.2]
+  refine ⟨⟨⟨⟨⟨⟨H7, H8, H9⟩, H10⟩, H11⟩, hp1.1⟩, H4, H5, H6⟩, ?_⟩
+  ring
+
+theorem rule11_v2fractional_real : CRule.HoldsFX rule11.heads rule11 .real :=
+  ⟨by simp [Supported, rule11.heads, Heads.polyQ], fun E _ => rule11_linear (Laws.realWith E)⟩
+
+theorem rule11_v2fractional_complex : CRule.HoldsFX rule11.heads rule11 .complex :=
+  ⟨by simp [Supported, rule11.heads, Heads.polyQ], fun E _ => rule11_linear (Laws.complexWith E)⟩
+
+theorem rule12_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule12, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "n" = n at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, -, -, -, -, H1, H2, H3⟩ := hc
+  obtain ⟨⟨H4, H5, H6⟩, ⟨⟨⟨H7, H8, H9⟩, H10⟩, H11⟩, H12⟩ := hF
+  exact ⟨⟨H4, H5, H6⟩, ⟨⟨⟨H7, H8, H9⟩, H10⟩, H11⟩, H12⟩
+
+theorem rule12_v2fractional_real : CRule.HoldsFX rule12.heads rule12 .real :=
+  ⟨by simp [Supported, rule12.heads, Heads.polyQ], fun E _ => rule12_linear (Laws.realWith E)⟩
+
+theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
+  ⟨by simp [Supported, rule12.heads, Heads.polyQ], fun E _ => rule12_linear (Laws.complexWith E)⟩
 
 end
 

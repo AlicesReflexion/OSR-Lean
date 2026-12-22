@@ -660,25 +660,26 @@ theorem rule33_nondegenerate_fractional_real : rule33_nondegenerate.HoldsF .real
 
 /-- 7.3.6 #43: rewriting as another integral. -/
 theorem weightedAtanhExpGuarded_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ae : Toolkit.ArtanhExp I P) (ic : InvCalc I) (al : PowerAlg I P) :
-    AntiderivRecHoldsF I P "x" rule43_nondegenerate.conditions
+    (ae : ∀ u q, I.fnDefined .arctanh u → P.powDefined (1 + u) q ∧ P.powDefined (1 + -u) q ∧
+      I.exp (2 * q * I.fn .arctanh u) = P.pow (1 + u) q * (P.pow (1 + -u) q)⁻¹)
+    (ic : InvCalc I) (al : PowerAlg I P) (cs : List Cond) :
+    AntiderivRecHoldsF I P "x" cs
       rule43_nondegenerate.body rule43_nondegenerate.result
       rule43_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule43_nondegenerate, Toolkit.weightedAtanhExp, CondF, DefinedF, evalF, recEnv]
-    at hcs hF ⊢
+  intro env _ t hF
+  simp [rule43_nondegenerate, Toolkit.weightedAtanhExp, DefinedF, evalF, recEnv]
+    at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
     "n" = n at *
   simp only [K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  have hi1 := hcs
   have hbbi : ∀ᶠ x in 𝓝 t, ¬1 + (-(c * (a + b * x)) ^ 2) = 0 ∨ P.powDefined
     (1 + (-(c * (a + b * x)) ^ 2)) (-1) :=
     hbb.mono fun x h => Or.inl (by have h := ic.arctanh_ne _ h; rwa [sub_eq_add_neg] at h)
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbbi0 := K.ne_of_closed_neg_one hbbi.self_of_nhds
   have hae := fun x (ha : I.fnDefined Op1.arctanh (c * (a + b * x))) =>
-    ae.int (c * (a + b * x)) (n * 2⁻¹) ha
+    ae (c * (a + b * x)) (n * 2⁻¹) ha
   have he1 (x : 𝕜) : 1 + c * (a + b * x) = 1 + a * c + b * c * x := by ring
   have he2 (x : 𝕜) : 1 + -(c * (a + b * x)) = 1 + (-(a * c)) + (-(b * c * x)) := by ring
   simp only [he1, he2, show 2 * (n * 2⁻¹) = n by ring] at hae
@@ -694,8 +695,34 @@ theorem weightedAtanhExpGuarded_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : P
   ring
 
 theorem rule43_nondegenerate_fractional_real : rule43_nondegenerate.HoldsF .real :=
-  weightedAtanhExpGuarded_holdsF Interp.real PowerExt.real PowerCalc.real _root_.OSR.Rubi.Section7.ArtanhExp.real
-    InvCalc.real PowerAlg.real
+  weightedAtanhExpGuarded_holdsF Interp.real PowerExt.real PowerCalc.real
+    _root_.OSR.Rubi.Section7.ArtanhExp.real.int InvCalc.real PowerAlg.real _
+
+/-- Over `ℂ`, `exp (2 q artanh u)` is the quotient of the principal powers of `1 + u` and `1 - u`,
+because `artanh u` is half the difference of their logarithms. -/
+theorem complex_exp_artanh (u q : ℂ) (h : Interp.complex.fnDefined .arctanh u) :
+    PowerExt.complex.powDefined (1 + u) q ∧ PowerExt.complex.powDefined (1 + -u) q ∧
+      Interp.complex.exp (2 * q * Interp.complex.fn .arctanh u) =
+        PowerExt.complex.pow (1 + u) q * (PowerExt.complex.pow (1 + -u) q)⁻¹ := by
+  have h1 : 1 + u ∈ Complex.slitPlane := h.1
+  have h2 : 1 + -u ∈ Complex.slitPlane := by rw [← sub_eq_add_neg]; exact h.2
+  refine ⟨Or.inl h1, Or.inl h2, ?_⟩
+  rw [(InvValues.complex.arctanh_ln u h).2.2]
+  show Complex.exp (2 * q * (2⁻¹ * Complex.log (1 + u) + -(2⁻¹ * Complex.log (1 + -u)))) =
+    (1 + u) ^ q * ((1 + -u) ^ q)⁻¹
+  rw [Complex.cpow_def_of_ne_zero (Complex.slitPlane_ne_zero h1),
+    Complex.cpow_def_of_ne_zero (Complex.slitPlane_ne_zero h2), ← Complex.exp_neg,
+    ← Complex.exp_add]
+  congr 1
+  ring
+
+theorem rule43_fractional_real : rule43.HoldsF .real :=
+  weightedAtanhExpGuarded_holdsF Interp.real PowerExt.real PowerCalc.real
+    _root_.OSR.Rubi.Section7.ArtanhExp.real.int InvCalc.real PowerAlg.real _
+
+theorem rule43_fractional_complex : rule43.HoldsF .complex :=
+  weightedAtanhExpGuarded_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+    complex_exp_artanh InvCalc.complex PowerAlg.complex _
 
 omit [CharZero 𝕜] in
 /-- 7.3.6 #43: rewriting as another integral. -/

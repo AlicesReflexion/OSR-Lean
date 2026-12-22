@@ -68,6 +68,7 @@ integration.rubi_3_1_4_r2_nondegenerate	v1	special-point
 integration.rubi_3_1_5_r27_nondegenerate	v1	special-point
 integration.rubi_3_1_5_r3_nondegenerate	v1	special-point
 integration.rubi_3_5_r16_nondegenerate	v1	special-point
+integration.rubi_3_5_r20	v1	special-point
 integration.rubi_3_5_r20_nondegenerate	v1	special-point
 integration.rubi_3_5_r21_nondegenerate	v1	special-point
 integration.rubi_3_5_r23_nondegenerate	v1	special-point
@@ -91,3 +92,4 @@ integration.rubi_6_7_8_r50_nondegenerate	v1	special-point
 integration.sin_log	v1	special-point
 integration.sin_power_log_reduction	v1	special-point
 integration.sin_x_log_times_log_nondegenerate	v1	special-point
+integration.source_4_3_12_r6	v1	special-point

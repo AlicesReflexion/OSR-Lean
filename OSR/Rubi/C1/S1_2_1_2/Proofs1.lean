@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import OSR.Rubi.C1.S1_2_1_2.Proofs6
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -27,6 +28,7 @@ public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.PerfectSquarePower
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
@@ -577,6 +579,29 @@ theorem rule1_constant_fractional_real : rule1_constant.HoldsF .real :=
 
 theorem rule1_constant_fractional_complex : rule1_constant.HoldsF .complex :=
   oneFactor_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+/-- #1: the quadratic has discriminant `0`, and `p` is an integer. -/
+theorem perfectSquare_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
+  intro env hcs t hF
+  simp [rule1, CondF, DefinedF, evalF, recEnv, K.pow_two, K.pow_neg_one] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
+    env "p" = p at *
+  obtain ⟨h, hp, he, hm, ha, hb, hc, hp0⟩ := hcs
+  obtain ⟨k, rfl⟩ := eq_intCast hp
+  obtain ⟨hD, hQ⟩ := hF
+  have hL := fun x hx => Toolkit.perfectSquare_pow K k h hc x hx
+  have hck := zpow_ne_zero k hc
+  refine ⟨⟨hD, hQ.mono fun x hx => (hL x hx).1⟩, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simpa [K.pow_int] using And.intro (K.int_defined c k hc) (Or.inl hck)
+  · rw [(hL t hQ.self_of_nhds).2]
+    exact (hΦ.const_mul _).congr_deriv (by ring)
+
+theorem rule1_fractional_real : rule1.HoldsF .real :=
+  perfectSquare_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule1_fractional_complex : rule1.HoldsF .complex :=
+  perfectSquare_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- #2 at `c ≠ 0`: a repeated quadratic and the linear factor with the same root. -/
 theorem fixed_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
@@ -1188,3 +1213,64 @@ theorem OSR.Rubi.S1_2_1_2.listRule67_complex : OSR.Rubi.S1_2_1_2.listRule67.Hold
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_2.listRule67_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_1_2.listRule67, OSR.Rubi.S1_2_1_2.listRule67_nondegenerate]) (by simp)
     OSR.Rubi.S1_2_1_2.listRule67_nondegenerate_complex
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_1_2
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule24_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule24.conditions rule24.body rule24.result rule24.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule24, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨hq1, ⟨k1, rfl⟩, -, H1, H2, H3, H4, H5, H6⟩ := hc
+  have hn1 : e ^ 2 ≠ 0 := by
+    rw [show e ^ 2 = e ^ 2 by ring]
+    exact pow_ne_zero _ H2
+  obtain rfl : a = d * (b * e - c * d) / e ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H7, H8⟩ := hF
+  have hn2 : b * e - c * d + c * e * x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by
+    rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (b * e - c * d + c * e * x)
+        * ((d + e * x) / e ^ 2) by (field_simp; ring), h, zero_mul])
+  have hz1 : e ^ (-(2 * k1)) = ((e ^ k1) ^ 2)⁻¹ := zpow_shift (n := k1) H2 (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hp1 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 + b * x + c
+      * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e * x) ^ k1 * (b * e - c * d + c * e * x) ^ k1
+      * ((e ^ k1) ^ 2)⁻¹) k1 (L.pow.ne_zero _ _ H8)
+      (by ring) (by
+      rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (d + e * x) * (b * e - c * d + c
+          * e * x) * e ^ (-2 : ℤ) by (field_simp; ring), mul_zpow, mul_zpow, ← zpow_mul e,
+          show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1])
+  have hb1 : (d + e * x) ^ k1 = (d + e * x) ^ k1 := rfl
+  have hp2 := L.shift (v := d + e * x) (e := m + (k1 : 𝕜)) (r := P.pow (d + e * x) m * (d + e
+      * x) ^ k1) 1 k1 H7 rfl
+      (by push_cast; ring) (by rw [hb1]; simp only [zpow_ofNat, pow_one])
+  have hn3 : d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x ≠ 0 := by
+    rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x = ((b * e - c * d + c * e
+        * x)) / (e ^ 2) by (field_simp)]
+    exact div_ne_zero (hn2) (pow_ne_zero _ H2)
+  have hp3 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹
+      * x) (e := (k1 : 𝕜)) (r := (b * e - c * d + c * e * x) ^ k1 * ((e ^ k1) ^ 2)⁻¹) k1 (hn3)
+      (by ring) (by
+      rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x = (b * e - c * d + c * e * x)
+          * e ^ (-2 : ℤ) by (field_simp), mul_zpow, ← zpow_mul e,
+          show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1])
+  simp only [hp1.2, hp2.2, hp3.2]
+  refine ⟨⟨hp2.1, ⟨H1, H2⟩, hp3.1⟩, ?_⟩
+  ring
+
+theorem rule24_fractional_real : rule24.HoldsF .real := rule24_linear Laws.real
+
+theorem rule24_fractional_complex : rule24.HoldsF .complex := rule24_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_1_2

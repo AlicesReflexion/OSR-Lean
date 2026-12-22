@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C1.S1_2_4_3.Stated
 public import OSR.Toolkit.AffineSubstitution
 
@@ -34,6 +36,35 @@ theorem rule12_fractional_real : CRule.HoldsF rule12 .real :=
 
 theorem rule12_fractional_complex : CRule.HoldsF rule12 .complex :=
   rule12_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+end OSR.Rubi.S1_2_4_3
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_4_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule11_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule11, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "j" = j, env "a" = a, env "q" = q, env "b" = b,
+      env "n" = n, env "c" = c, env "r" = r, env "p" = p at *
+  obtain ⟨rfl, rfl, H1, H2, H3, H4, H5, H6, H7, H8, H9, H10⟩ := hc
+  obtain ⟨H11, ⟨⟨H12, H13⟩, H14⟩, H15⟩ := hF
+  exact ⟨⟨H11, ⟨⟨H12, H13⟩, H14⟩, H15⟩, rfl⟩
+
+theorem rule11_fractional_real : rule11.HoldsF .real := rule11_linear Laws.real
+
+theorem rule11_fractional_complex : rule11.HoldsF .complex := rule11_linear Laws.complex
 
 end
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
@@ -1297,6 +1298,46 @@ theorem rule30_nondegenerateConstantLogTerm_fractional_real : rule30_nondegenera
 
 end
 
+section
+
+open OSR OSR.Calculus Filter Topology
+
+/-- RUBI 3.5 #27 over ℂ: with a = q = 3, r = 2 and the other parameters 1 the result jumps
+at x = -1, on the branch cut of the logarithm. -/
+theorem rule27_counterexample_complex : ¬ rule27.Holds .complex := by
+  intro rule
+  let env : String → ℂ := fun s => if s = "q" ∨ s = "a" then 3 else if s = "r" then 2 else 1
+  have im : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+  have i1 : intValue? (1 : ℂ) = some 1 := (intValue?_eq _ _).2 (by norm_num)
+  have i2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+  have i3 : intValue? (3 : ℂ) = some 3 := (intValue?_eq _ _).2 (by norm_num)
+  have src : ∀ᶠ w in 𝓝 (-1 : ℂ), Defined Interp.complex (Function.update env "x" w)
+      rule27.body := by
+    filter_upwards [isOpen_ne.mem_nhds (show (-1 : ℂ) ≠ 0 by norm_num)] with w hw
+    norm_num [rule27, Defined, eval, Interp.complex, env, im, i1, i2, i3, hw]
+  have hc := (rule env (by
+    norm_num [rule27, Cond.Holds, Defined, eval, Interp.complex, env]) (-1)
+      src).2.continuousAt
+  let P : ℂ × ℂ → ℂ := fun z => (3 * z.1 + z.2 ^ 3) ^ 2 * 6⁻¹
+  have hP : ContinuousAt (fun z => P (z, Complex.log z)) (-1) := by
+    convert hc using 1
+    funext z
+    norm_num [P, rule27, eval, Interp.complex, env, im, i1, i2, i3]
+  have h := Toolkit.equal_values_across_log_cut P (by dsimp [P]; fun_prop) hP
+  have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have h2 : (Real.pi : ℂ) ^ 3 * Complex.I = 0 := by
+    have hI : Complex.I ^ 3 = -Complex.I := by rw [pow_succ, Complex.I_sq]; ring
+    have e1 : ((Real.pi : ℂ) * Complex.I) ^ 3 = -(Real.pi : ℂ) ^ 3 * Complex.I := by
+      rw [mul_pow, hI]; ring
+    have e2 : (-((Real.pi : ℂ) * Complex.I)) ^ 3 = (Real.pi : ℂ) ^ 3 * Complex.I := by
+      rw [show (-((Real.pi : ℂ) * Complex.I)) ^ 3 = -((Real.pi : ℂ) * Complex.I) ^ 3 by ring, e1]
+      ring
+    simp only [P, e1, e2] at h
+    linear_combination (1 / 2 : ℂ) * h
+  exact (mul_ne_zero (pow_ne_zero 3 hpi) Complex.I_ne_zero) h2
+
+end
+
 end OSR.Rubi.S3_5
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
@@ -1390,3 +1431,69 @@ theorem OSR.Rubi.S3_5.rule30_real : OSR.Rubi.S3_5.rule30.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_5.rule30_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_5.rule30, OSR.Rubi.S3_5.rule30_nondegenerate]) (by simp)
     OSR.Rubi.S3_5.rule30_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S3_5
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule45_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule45.conditions rule45.body rule45.result rule45.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule45, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.cast_neg,
+    Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "a" = a, env "m" = m, env "b" = b, env "r" = r, env "c" = c,
+      env "n" = n, env "q" = q, env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, H1, H2, H3, H4, H5, H6, H7, H8, H9⟩ := hc
+  obtain ⟨⟨H10, H11, ⟨H12, H13⟩, H14⟩, H15⟩ := hF
+  have hp1 := L.shift (v := x) (e := (k1 : 𝕜) * r) (r := P.pow x r ^ k1) k1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp2 := L.shift₂ (v := x) (e := m + -1 * r) (r := P.pow x m * (P.pow x r)⁻¹) 1 (-1) 0 H10 H11
+      rfl (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : P.pow (I.ln (c * P.pow x n)) q * P.pow x r * b + P.pow x m
+      * a ≠ 0 := fun h => (L.pow.ne_zero _ _ H15) (by linear_combination h)
+  have hp3 := L.int_pow (v := a * P.pow x m + b * P.pow x r * P.pow (I.ln (c
+      * P.pow x n)) q) (e := (k1 : 𝕜)) (r := (P.pow (I.ln (c * P.pow x n)) q * P.pow x r
+      * b + P.pow x m * a) ^ k1) k1 (L.pow.ne_zero _ _ H15)
+      (by ring) (by
+      rw [show a * P.pow x m + b * P.pow x r * P.pow (I.ln (c * P.pow x n)) q = (P.pow (I.ln (c
+          * P.pow x n)) q * P.pow x r * b + P.pow x m * a) by ring, ])
+  have hx1 : P.pow x r ≠ 0 := (L.pow_ne H11)
+  have hn2 : a * (P.pow x m * (P.pow x r)⁻¹) + b * P.pow (I.ln (c * P.pow x n)) q ≠ 0 := by
+    rw [show a * (P.pow x m * (P.pow x r)⁻¹) + b * P.pow (I.ln (c
+        * P.pow x n)) q = ((P.pow (I.ln (c * P.pow x n)) q * P.pow x r * b + P.pow x m
+        * a)) / (P.pow x r) by (generalize P.pow (I.ln (c * P.pow x n)) q = X6 at *; generalize P.pow x r = X2 at *; generalize P.pow x m = X1 at *; field_simp; ring)]
+    exact div_ne_zero (hn1) ((L.pow_ne H11))
+  have hz1 : P.pow x r ^ (-k1) = (P.pow x r ^ k1)⁻¹ := zpow_shift (n := k1) (L.pow_ne H11) (-1) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.int_pow (v := a * (P.pow x m * (P.pow x r)⁻¹) + b * P.pow (I.ln (c
+      * P.pow x n)) q) (e := (k1 : 𝕜)) (r := (P.pow (I.ln (c * P.pow x n)) q * P.pow x r
+      * b + P.pow x m * a) ^ k1 * (P.pow x r ^ k1)⁻¹) k1 (hn2)
+      (by ring) (by
+      rw [show a * (P.pow x m * (P.pow x r)⁻¹) + b * P.pow (I.ln (c
+          * P.pow x n)) q = (P.pow (I.ln (c * P.pow x n)) q * P.pow x r * b + P.pow x m * a)
+          * P.pow x r ^ (-1 : ℤ) by (generalize P.pow (I.ln (c * P.pow x n)) q = X6 at *; generalize P.pow x r = X2 at *; generalize P.pow x m = X1 at *; field_simp; ring), mul_zpow, ← zpow_mul (P.pow x r), show (-1 : ℤ) * k1 = -k1 by ring, hz1])
+  simp only [hp3.2, hp4.2]
+  refine ⟨⟨hp1.1, ⟨hp2.1, ⟨H12, H13⟩, H14⟩, hp4.1⟩, ?_⟩
+  have hx2 : P.pow x r ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow_ne H11))
+  generalize P.pow x m = X1 at *
+  generalize P.pow x r = X2 at *
+  generalize P.pow x n = X3 at *
+  generalize X2 ^ k1 = X4 at *
+  generalize I.ln (c * X3) = X5 at *
+  generalize P.pow X5 q = X6 at *
+  generalize (P.pow (I.ln (c * X3)) q * X2 * b + X1 * a) ^ k1 = X7 at *
+  field_simp
+
+theorem rule45_fractional_real : rule45.HoldsF .real := rule45_linear Laws.real
+
+theorem rule45_fractional_complex : rule45.HoldsF .complex := rule45_linear Laws.complex
+
+end
+
+end OSR.Rubi.S3_5

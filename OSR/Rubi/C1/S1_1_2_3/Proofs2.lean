@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.FractionalPower.HalfPowers
@@ -86,6 +87,45 @@ theorem rule40_fractional_real : rule40.HoldsF .real :=
 
 theorem rule40_fractional_complex : rule40.HoldsF .complex :=
   rubi1123r53_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+end OSR.Rubi.S1_1_2_3
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_2_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule33_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule33.conditions rule33.body rule33.result rule33.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule33, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat,
+    pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hq1, H1, H2, H3, H4⟩ := hc
+  obtain rfl : b = 2 * a * d / c := (eq_div_iff (H3)).2 (by linear_combination hq1)
+  obtain ⟨H5, H6⟩ := hF
+  replace H5 := H5.resolve_left (Laws.not_int 3 4 (by decide) (by norm_num))
+  refine ⟨⟨⟨Or.inr H5, (L.pow_ne H5)⟩, Or.inr H5, H6⟩, ⟨H3, H3⟩, ?_⟩
+  have hx1 : P.pow (a + 2 * a * d / c * x ^ 2) (3 * 4⁻¹) ≠ 0 := (L.pow_ne H5)
+  have hn1 : c + d * x ^ 2 ≠ 0 := fun h => H6 (by linear_combination P.pow (a + 2 * a * d / c * x ^ 2) (3 * 4⁻¹) * h)
+  have hn2 : c + d * x ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow (a + 2 * a * d / c * x ^ 2) (3 * 4⁻¹) = X1 at *
+  generalize eD1 : c + d * x ^ 2 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule33_fractional_real : rule33.HoldsF .real := rule33_linear Laws.real
+
+theorem rule33_fractional_complex : rule33.HoldsF .complex := rule33_linear Laws.complex
 
 end
 
