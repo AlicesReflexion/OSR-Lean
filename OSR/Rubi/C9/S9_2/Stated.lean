@@ -3,6 +3,7 @@ module
 public import OSR.HeadSemantics
 public import OSR.Heads.Comparison
 public import OSR.Heads.Derivative
+public import OSR.Heads.Hypergeometric2F1
 public import OSR.Rubi.Stated.Common
 
 @[expose] public section
@@ -143,6 +144,24 @@ def rule7 : CRule where
 
 /-- The heads `rule7` uses, with their registered meanings. -/
 noncomputable def rule7.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
+
+/-- RUBI 9.2 #8 -/
+def rule8 : CRule where
+  id := "integration.rubi_9_2_piec_r8"; legacyId := some "rubi:9 Miscellaneous/9.2 Piecewise linear functions:8"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.fn "v" (.args [(.var "x")])) (.var "n")) (.pow (.fn "u" (.args [(.var "x")])) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.pow (.fn "v" (.args [(.var "x")])) (.app2 .add (.var "n") (.int 1))) (.pow (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")]))))) (.int (-1)))) (.head ⟨"rubi1", "Hypergeometric2F1"⟩ (.args [(.int 1), (.app2 .add (.var "n") (.int 1)), (.app2 .add (.var "n") (.int 2)), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")]))) (.pow (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")])))) (.int (-1))))])))
+  independent := ["n"]
+  conditions := [.pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
+    .pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
+    .nint (.var "n"),
+    .pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))), (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")])))]) (.args [])]
+  priority := 208127
+  description := "RUBI 9.2 #8"
+  provenance := migratedList "rubi:9 Miscellaneous/9.2 Piecewise linear functions:8" "9 Miscellaneous/9.2 Piecewise linear functions.m#8"
+
+/-- The heads `rule8` uses, with their registered meanings. -/
+noncomputable def rule8.heads : List OSR.HeadSem := [OSR.Heads.hypergeometric2F1, OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
 
 /-- RUBI 9.2 #9 -/
 def rule9 : CRule where
@@ -322,6 +341,25 @@ def rule16 : CRule where
 
 /-- The heads `rule16` uses, with their registered meanings. -/
 noncomputable def rule16.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
+
+/-- RUBI 9.2 #17 -/
+def rule17 : CRule where
+  id := "integration.rubi_9_2_piec_r17"; legacyId := some "rubi:9 Miscellaneous/9.2 Piecewise linear functions:17"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "m")) (.pow (.fn "v" (.args [(.var "x")])) (.var "n")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "m")) (.pow (.fn "v" (.args [(.var "x")])) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.app2 .add (.var "n") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))) (.pow (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")])))) (.int (-1)))) (.var "m"))) (.int (-1)))) (.head ⟨"rubi1", "Hypergeometric2F1"⟩ (.args [(.app2 .mul (.int (-1)) (.var "m")), (.app2 .add (.var "n") (.int 1)), (.app2 .add (.var "n") (.int 2)), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")]))) (.pow (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")])))) (.int (-1))))])))
+  independent := ["m", "n"]
+  conditions := [.pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
+    .pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
+    .nint (.var "m"),
+    .nint (.var "n"),
+    .pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))), (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")])))]) (.args [])]
+  priority := 208136
+  description := "RUBI 9.2 #17"
+  provenance := migratedList "rubi:9 Miscellaneous/9.2 Piecewise linear functions:17" "9 Miscellaneous/9.2 Piecewise linear functions.m#17"
+
+/-- The heads `rule17` uses, with their registered meanings. -/
+noncomputable def rule17.heads : List OSR.HeadSem := [OSR.Heads.hypergeometric2F1, OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
 
 /-- RUBI 9.2 #18 -/
 def rule18 : CRule where

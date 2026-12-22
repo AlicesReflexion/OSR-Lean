@@ -37,16 +37,6 @@ namespace OSR.Rubi.S6_7_9
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- The real sum-of-squares guard forces both coefficients to vanish. -/
-theorem rule3_source_real : rule3_source.Holds .real := by
-  intro env guards t dom
-  have g := guards _ (show rule3_source.conditions[2]! ∈ rule3_source.conditions by simp [rule3_source])
-  norm_num [rule3_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at g
-  obtain ⟨ha,hb⟩ := Toolkit.zeroPair g
-  have pt := dom.self_of_nhds
-  exfalso
-  simp [rule3_source, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one, ha, hb] at pt
-
 end
 
 section
@@ -3021,9 +3011,6 @@ theorem rubi679r7_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hz1 hz5
   grind
 
-theorem rule7_fractional_real : rule7.HoldsF .real :=
-  rubi679r7_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 theorem rule7_fractional_complex : rule7.HoldsF .complex :=
   rubi679r7_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
@@ -3078,9 +3065,6 @@ theorem rubi679r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   field_simp
   subst hz1 hz5
   grind
-
-theorem rule15_fractional_real : rule15.HoldsF .real :=
-  rubi679r15_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real
 
 theorem rule15_fractional_complex : rule15.HoldsF .complex :=
   rubi679r15_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex

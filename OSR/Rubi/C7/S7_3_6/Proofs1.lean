@@ -411,26 +411,6 @@ theorem rule3_exponent_fractional_real : rule3_exponent.HoldsF .real := by
   refine h.congr_deriv ?_
   rw [S7_3.exp_artanh n s r]
 
-/-- 7.3.6 #8: `exp (n artanh (a x))` is `(1 + a x)^(n/2) (1 - a x)^(-n/2)`. -/
-theorem rule8_fractional_real : rule8.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule8.conditions
-    rule8.body rule8.result
-      rule8.integrals
-  intro env hcs t hF
-  simp [rule8, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "u" = u at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨h1, hu⟩ := hF
-  have hp := hu.mono fun x h => S7_3.pos_of h
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl h.1⟩, hp.mono fun x h => Or.inl h.2,
-    hp.mono fun x h => Or.inl (Real.rpow_pos_of_pos h.2 _).ne'⟩, fun Φ h => ?_⟩
-  obtain ⟨s, r⟩ := hp.self_of_nhds
-  refine h.congr_deriv ?_
-  rw [S7_3.exp_artanh n s r]
-  ring
-
 /-- 7.3.6 #11: `exp (n artanh (a x))` is `(1 + a x)^(n/2) (1 - a x)^(-n/2)`. -/
 theorem rule11_fractional_real : rule11.HoldsF .real := by
   have K := PowerCalc.real
@@ -540,66 +520,6 @@ theorem rule17_exponent_fractional_real : rule17_exponent.HoldsF .real := by
   generalize (1 + a * t) ^ (n * 2⁻¹) = A at *
   generalize (1 + -(a * t)) ^ (n * 2⁻¹) = B at *
   field_simp
-
-/-- 7.3.6 #19: no point qualifies, since `c + d x² ≤ 0` and `p` is not an integer. -/
-theorem rule19_exponent_fractional_real : rule19_exponent.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    rule19_exponent.conditions
-    rule19_exponent.body rule19_exponent.result
-      rule19_exponent.integrals
-  intro env hcs t hF
-  simp [rule19_exponent, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨h2, hu⟩ := hF
-  exfalso
-  obtain ⟨hcd, hni, hc, -, -⟩ := hcs
-  have hp := hu.mono fun x h => S7_3.pos_of h
-  have hd : d = -(a ^ 2 * c) := by linarith
-  have fac : ∀ x, c + d * x ^ 2 = c * ((1 + a * x) * (1 + -(a * x))) := by
-    intro x
-    rw [hd]
-    ring
-  simp only [fac] at h2
-  obtain ⟨s, r⟩ := hp.self_of_nhds
-  rcases h2.self_of_nhds with h | ⟨-, k, hk⟩
-  · have hw := mul_pos s r
-    rcases hc with hc | hc
-    · exact absurd h (by nlinarith)
-    · simp [← hc] at h
-  · exact hni k ((Interp.real.toInt?_eq _ _).2 hk)
-
-/-- 7.3.6 #20: no point qualifies, since `c + d x² ≤ 0` and `p` is not an integer. -/
-theorem rule20_exponent_fractional_real : rule20_exponent.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    rule20_exponent.conditions
-    rule20_exponent.body rule20_exponent.result
-      rule20_exponent.integrals
-  intro env hcs t hF
-  simp [rule20_exponent, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨h2, hu⟩ := hF
-  exfalso
-  obtain ⟨hcd, hni, hc, -, -⟩ := hcs
-  have hp := hu.mono fun x h => S7_3.pos_of h
-  have hd : d = -(a ^ 2 * c) := by linarith
-  have fac : ∀ x, c + d * x ^ 2 = c * ((1 + a * x) * (1 + -(a * x))) := by
-    intro x
-    rw [hd]
-    ring
-  simp only [fac] at h2
-  obtain ⟨s, r⟩ := hp.self_of_nhds
-  rcases h2.self_of_nhds with h | ⟨-, k, hk⟩
-  · have hw := mul_pos s r
-    rcases hc with hc | hc
-    · exact absurd h (by nlinarith)
-    · simp [← hc] at h
-  · exact hni k ((Interp.real.toInt?_eq _ _).2 hk)
 
 /-- 7.3.6 #10: `1 ± a x` is `±a x (1 ± 1/(a x))`, with the integer power `n/2`. -/
 theorem rule10_exponent_fractional_real : rule10_exponent.HoldsF .real := by

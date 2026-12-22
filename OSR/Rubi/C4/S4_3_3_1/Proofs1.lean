@@ -89,42 +89,6 @@ set_option linter.unusedSimpArgs false
 
 def rule13_nondegenerate : CRule := { rule13 with id := rule13.id ++ "_nondegenerate",conditions := rule13.conditions ++ [Toolkit.crossSum] }
 
-theorem r4331c13_real_empty (env : String → ℝ) (gs : ∀ c ∈ rule13.conditions,c.Holds .real env) : False := by
-  have g0 := gs _ (show rule13.conditions[0]! ∈ rule13.conditions by simp [rule13,rule13])
-  norm_num [rule13,rule13,Cond.Holds,Defined,eval,Interp.real,Toolkit.crossSum] at g0
-  have g1 := gs _ (show rule13.conditions[1]! ∈ rule13.conditions by simp [rule13,rule13])
-  norm_num [rule13,rule13,Cond.Holds,Defined,eval,Interp.real,Toolkit.crossSum] at g1
-  have ha : env "a"=0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  have hb : env "b"=0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  simp [ha,hb] at g0
-
-theorem rule13_real : rule13.Holds .real := by
-  intro env gs;exact (r4331c13_real_empty env gs).elim
-
-theorem r4331c15_real_empty (env : String → ℝ) (gs : ∀ c ∈ rule15.conditions,c.Holds .real env) : False := by
-  have g0 := gs _ (show rule15.conditions[0]! ∈ rule15.conditions by simp [rule15,rule13])
-  norm_num [rule15,rule13,Cond.Holds,Defined,eval,Interp.real,Toolkit.crossSum] at g0
-  have g1 := gs _ (show rule15.conditions[1]! ∈ rule15.conditions by simp [rule15,rule13])
-  norm_num [rule15,rule13,Cond.Holds,Defined,eval,Interp.real,Toolkit.crossSum] at g1
-  have ha : env "a"=0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  have hb : env "b"=0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  simp [ha,hb] at g0
-
-theorem rule15_real : rule15.Holds .real := by
-  intro env gs;exact (r4331c15_real_empty env gs).elim
-
-theorem r4331c13Nondeg_real_empty (env : String → ℝ) (gs : ∀ c ∈ rule13_nondegenerate.conditions,c.Holds .real env) : False := by
-  have g0 := gs _ (show rule13_nondegenerate.conditions[0]! ∈ rule13_nondegenerate.conditions by simp [rule13_nondegenerate,rule13])
-  norm_num [rule13_nondegenerate,rule13,Cond.Holds,Defined,eval,Interp.real,Toolkit.crossSum] at g0
-  have g1 := gs _ (show rule13_nondegenerate.conditions[1]! ∈ rule13_nondegenerate.conditions by simp [rule13_nondegenerate,rule13])
-  norm_num [rule13_nondegenerate,rule13,Cond.Holds,Defined,eval,Interp.real,Toolkit.crossSum] at g1
-  have ha : env "a"=0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  have hb : env "b"=0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  simp [ha,hb] at g0
-
-theorem rule13_nondegenerate_real : rule13_nondegenerate.Holds .real := by
-  intro env gs;exact (r4331c13Nondeg_real_empty env gs).elim
-
 end
 
 section
@@ -1470,25 +1434,6 @@ theorem rule5_nondegenerate_fractional_complex : rule5_nondegenerate.HoldsF .com
   rubi4331r5Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
 
 omit [CharZero 𝕜] in
-/-- 4.3.3.1 #13: splitting into two integrals; over `ℝ`, `a ^ 2 + b ^ 2 = 0` leaves no case. -/
-theorem r4331c13_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (sq : ∀ a b : 𝕜, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0) :
-    AntiderivRecHoldsF I P "x" rule13.conditions rule13.body
-      rule13.result rule13.integrals := by
-  intro env hcs t hF
-  simp [rule13, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env
-    "e" = e, env "f" = f, env "m" = m at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have hz : a ^ 2 + b ^ 2 = 0 := by tauto
-  have hn : ¬b * c + -(a * d) = 0 := by tauto
-  obtain ⟨rfl, rfl⟩ := sq _ _ hz
-  simp at hn
-
-theorem rule13_fractional_real : rule13.HoldsF .real :=
-  r4331c13_holdsF Interp.real PowerExt.real PowerCalc.real S4_3.real_sq
-
-omit [CharZero 𝕜] in
 /-- 4.3.3.1 #13: splitting into two integrals. -/
 theorem r4331c13Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (tand : ∀ a b t, I.tanDefined (a + b * t) →
@@ -1518,9 +1463,6 @@ theorem r4331c13Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   subst hw1 hw2 hw3 hz2 hz5
   clear hn1 hn2 hn3 hb20 hb50
   grind
-
-theorem rule13_nondegenerate_fractional_real : rule13_nondegenerate.HoldsF .real :=
-  r4331c13Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear
 
 theorem rule13_nondegenerate_fractional_complex : rule13_nondegenerate.HoldsF .complex :=
   r4331c13Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
@@ -1554,9 +1496,6 @@ theorem r4331c15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hw1 hw2 hz2 hz4
   clear hn1 hn2 hg1 hb20 hb40
   grind
-
-theorem rule15_fractional_real : rule15.HoldsF .real :=
-  r4331c15_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear
 
 theorem rule15_fractional_complex : rule15.HoldsF .complex :=
   r4331c15_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear

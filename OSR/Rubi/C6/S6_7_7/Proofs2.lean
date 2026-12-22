@@ -497,9 +497,6 @@ theorem rubi677r32_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hz4
   grind
 
-theorem rule34_fractional_real : rule34.HoldsF .real :=
-  rubi677r32_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
-
 theorem rule34_fractional_complex : rule34.HoldsF .complex :=
   rubi677r32_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 

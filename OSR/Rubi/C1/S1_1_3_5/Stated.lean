@@ -545,16 +545,12 @@ open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 def rule16 : CRule where
   id := "integration.rubi_1_1_3_5_r40"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:40"
   shape := .antiderivSubst; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.var "n")))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "v") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "w") (.var "n")))) (.var "r")))
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.var "n")))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.var "n")))) (.var "r")))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "u1") (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.var "r"))))]
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
-  independent := ["a", "b", "u0", "u1", "n", "p", "c", "d", "v", "q", "e", "f", "w", "r"]
-  conditions := [.eq (.var "u0") (.var "v"),
-    .eq (.var "u1") (.int 0),
-    .eq (.var "u0") (.var "w"),
-    .eq (.var "u1") (.int 0),
-    .or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
+  independent := ["a", "b", "u0", "u1", "n", "p", "c", "d", "q", "e", "f", "r"]
+  conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
     .ne (.var "u1") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
@@ -562,9 +558,7 @@ def rule16 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "f") (.int 0),
-    .ne (.var "r") (.int 0),
-    .ne (.var "v") (.int 1),
-    .ne (.var "w") (.int 1)]
+    .ne (.var "r") (.int 0)]
   priority := 201287
   description := "RUBI 1.1.3.5 #40"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:40" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#40"

@@ -1,16 +1,13 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Heads.ImaginaryUnit
-public import OSR.Heads.Sum
-public import OSR.Rubi.Stated.Common
+public import OSR.Rubi.C4.S4_1_7.Stated4
 
 @[expose] public section
 
-/-! # RUBI 4.1.7 (d trig)^m (a+b (c sin)^n)^p: stated rules
+/-! # Rubi section 4.1.7: variants of the elliptic rules (core v2 layout, docs/core-v2.md)
 
-Rules as RUBI states them (docs/integration.md, Encoding; docs/fork-changes.md, Mechanically stated
-rules).  Their proofs and counterexamples are found by name in this section's `Proofs` modules. -/
+The conditions added here keep the elliptic parameter at most `1` (below `1` for `EllipticF` and
+`EllipticPi`), so that the results are real at every amplitude. -/
 
 namespace OSR.Rubi.S4_1_7
 
@@ -18,47 +15,42 @@ section
 
 open OSR OSR.Calculus OSR.Rubi.Stated.Common
 
-/-- Rubi 4.17.3.0 4.1.7 #44 -/
-def rule44 : CRule where
-  id := "integration.release4173_4_1_7_r44"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m:44"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "n")))) (.int (-1))))
-  result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.var "a") (.var "n")) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.bind ⟨"arith1", "sum"⟩ "k" (.args [(.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2))) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.const .pi)) (.app2 .mul (.app2 .mul (.int 4) (.var "k")) (.pow (.var "n") (.int (-1)))))) (.fn "r" (.args [(.var "a"), (.var "b"), (.var "n")]))) (.int (-1))))) (.int (-1)))]) (.args [(.int 1), (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))])))]
-  independent := ["a", "b", "e", "f", "n"]
-  conditions := [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .gt (.var "n") (.int 0),
-    .eq (.pow (.fn "r" (.args [(.var "a"), (.var "b"), (.var "n")])) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))),
-    .ne (.var "a") (.int 0),
+/-- RUBI 4.1.7 #8 with the condition a + b ≥ 0, under which the result is real at every amplitude -/
+def rule9_nondegenerate : CRule where
+  id := "integration.rubi_4_1_7_r8_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:8"
+  shape := .antideriv; x := "x"
+  body := (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2)))) (.int 2))
+  result := (.app2 .mul (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.pow (.var "f") (.int (-1)))) (.head ⟨"rubi1", "EllipticE"⟩ (.args [(.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))), (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1))))])))
+  independent := ["a", "b", "e", "f"]
+  conditions := [.gt (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0)]
-  priority := 204416
-  description := "Rubi 4.17.3.0 4.1.7 #44"
-  provenance := release "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#44"
+    .ne (.var "f") (.int 0),
+    .ge (.app2 .add (.var "a") (.var "b")) (.int 0)]
+  priority := 204382
+  description := "RUBI 4.1.7 #8"
+  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:8" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#8"
 
-/-- The heads `rule44` uses, with their registered meanings. -/
-noncomputable def rule44.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit, OSR.Heads.finiteSum]
+/-- The heads `rule9_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule9_nondegenerate.heads : List OSR.HeadSem := rule9.heads
 
-/-- RUBI 4.1.7 #18 -/
-def listRule18 : CRule where
-  id := "integration.rubi_4_1_7_r18"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:18"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "n")))) (.int (-1))))
-  result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.var "a") (.var "n")) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.bind ⟨"arith1", "sum"⟩ "k" (.args [(.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2))) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.const .pi)) (.app2 .mul (.app2 .mul (.int 4) (.var "k")) (.pow (.var "n") (.int (-1)))))) (.fn "r" (.args [(.var "a"), (.var "b"), (.var "n")]))) (.int (-1))))) (.int (-1)))]) (.args [(.int 1), (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))])))]
-  independent := ["a", "b", "e", "f", "n"]
-  conditions := [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .gt (.var "n") (.int 0),
-    .eq (.pow (.fn "r" (.args [(.var "a"), (.var "b"), (.var "n")])) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))),
-    .ne (.var "a") (.int 0),
+/-- RUBI 4.1.7 #12 with the condition a + b > 0, under which the result is real at every amplitude -/
+def rule14_nondegenerate : CRule where
+  id := "integration.rubi_4_1_7_r12_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:12"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2)))) (.int 2)) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.var "f")) (.int (-1)))) (.head ⟨"rubi1", "EllipticF"⟩ (.args [(.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))), (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1))))])))
+  independent := ["a", "b", "e", "f"]
+  conditions := [.gt (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0)]
-  priority := 204447
-  description := "RUBI 4.1.7 #18"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:18" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#18"
+    .ne (.var "f") (.int 0),
+    .ne (.app2 .add (.var "a") (.var "b")) (.int 0),
+    .gt (.app2 .add (.var "a") (.var "b")) (.int 0)]
+  priority := 204387
+  description := "RUBI 4.1.7 #12"
+  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:12" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#12"
 
-/-- The heads `listRule18` uses, with their registered meanings. -/
-noncomputable def listRule18.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit, OSR.Heads.finiteSum]
+/-- The heads `rule14_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule14_nondegenerate.heads : List OSR.HeadSem := rule14.heads
 
 end
 

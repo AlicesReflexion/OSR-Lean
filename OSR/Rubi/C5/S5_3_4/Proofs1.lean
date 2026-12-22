@@ -120,22 +120,6 @@ local syntax "normalise" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-/-- The nonpositive scalar guard makes the reciprocal square root undefined
-on the real source domain. -/
-theorem rule27_source_real : rule27_source.Holds .real := by
-  intro env guards t source
-  have hw := source.self_of_nhds
-  have he := guards _ (show rule27_source.conditions[0]! ∈ rule27_source.conditions by simp [rule27_source])
-  have hd := guards _ (show rule27_source.conditions[3]! ∈ rule27_source.conditions by simp [rule27_source])
-  normalise [rule27_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at he hd
-  have hd0 : env "d" ≤ 0 := by grind
-  have fac : 0 ≤ 1 + (env "c" * t)^2 := by
-    positivity
-  have nonpos : env "d" + env "e" * t^2 ≤ 0 := by
-    linear_combination (norm := (ring_nf; exact le_rfl)) (t^2) * he + (mul_nonpos_of_nonpos_of_nonneg hd0 fac)
-  have hz := Real.sqrt_eq_zero_of_nonpos nonpos
-  normalise [rule27_source, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, hz] at hw
-
 end
 
 section
@@ -297,49 +281,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
-
-theorem cotLinearLower_empty (env:String→ℝ) (gs:∀ g ∈ rule2.conditions,g.Holds .real env)
-    (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule2.body) : False := by
-  have g := gs _ (show rule2.conditions[2]! ∈ rule2.conditions by simp [rule2])
-  obtain ⟨p,hp⟩ := gs _ (show Cond.int (.var "p") ∈ rule2.conditions by simp [rule2])
-  norm_num [Cond.Holds,Defined,eval,Interp.real,rule2] at g
-  rcases hm:intValue? (env "m") with _ | m
-  · simp [rule2,Defined,eval,Interp.real,hm] at h
-  norm_num [rule2,Defined,eval,Interp.real,hp,hm] at h
-  apply Toolkit.cotDegenerate (env "c") (env "d") (env "e") z g <;> tauto
-
-theorem rule2_real : rule2.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule2.conditions rule2.body rule2.result rule2.integrals
-  intro env gs t source
-  exact False.elim (cotLinearLower_empty env gs t source.self_of_nhds)
-
-theorem cotLinearLog_empty (env:String→ℝ) (gs:∀ g ∈ rule4.conditions,g.Holds .real env)
-    (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule4.body) : False := by
-  have g := gs _ (show rule4.conditions[2]! ∈ rule4.conditions by simp [rule4])
-  obtain ⟨p,hp⟩ := gs _ (show Cond.int (.var "p") ∈ rule4.conditions by simp [rule4])
-  norm_num [Cond.Holds,Defined,eval,Interp.real,rule4] at g
-  norm_num [rule4,Defined,eval,Interp.real,hp] at h
-  apply Toolkit.cotDegenerate (env "c") (env "d") (env "e") z g <;> tauto
-
-theorem rule4_real : rule4.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule4.conditions rule4.body rule4.result rule4.integrals
-  intro env gs t source
-  exact False.elim (cotLinearLog_empty env gs t source.self_of_nhds)
-
-theorem cotLinearRaise_empty (env:String→ℝ) (gs:∀ g ∈ rule6.conditions,g.Holds .real env)
-    (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule6.body) : False := by
-  have g := gs _ (show rule6.conditions[2]! ∈ rule6.conditions by simp [rule6])
-  obtain ⟨p,hp⟩ := gs _ (show Cond.int (.var "p") ∈ rule6.conditions by simp [rule6])
-  norm_num [Cond.Holds,Defined,eval,Interp.real,rule6] at g
-  rcases hm:intValue? (env "m") with _ | m
-  · simp [rule6,Defined,eval,Interp.real,hm] at h
-  norm_num [rule6,Defined,eval,Interp.real,hp,hm] at h
-  apply Toolkit.cotDegenerate (env "c") (env "d") (env "e") z g <;> tauto
-
-theorem rule6_real : rule6.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule6.conditions rule6.body rule6.result rule6.integrals
-  intro env gs t source
-  exact False.elim (cotLinearRaise_empty env gs t source.self_of_nhds)
 
 end
 
@@ -1115,121 +1056,6 @@ theorem rubi534r9Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule13_nondegenerate_fractional_real : rule13_nondegenerate.HoldsF .real :=
   rubi534r9Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
-
-/-- 5.3.4 #2: splitting into two integrals. -/
-theorem cotLinearLower_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (atc : ArctanCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule2.conditions
-      rule2.body rule2.result
-      rule2.integrals := by
-  intro env hcs t hF
-  simp [rule2, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m, env "p" = p at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨hba, ⟨hbb, hbc⟩, hbd⟩, hbe⟩ := hF
-  obtain ⟨hi1, ho1, he1, ho2⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
-  have ho2n := oc.ne _ _ ho2
-  have hbci : ∀ᶠ x in 𝓝 t, ¬1 + (c * x)⁻¹ ^ 2 = 0 ∨ P.powDefined (1 + (c * x)⁻¹ ^ 2) (-1) :=
-    hbc.mono fun x h => Or.inl (atc.ne _ h)
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  obtain ⟨hbba0, hbbb0⟩ :=
-    hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-  have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
-  have hbe0 := K.ne_of_closed_neg_one hbe.self_of_nhds
-  have hbci0 := K.ne_of_closed_neg_one hbci.self_of_nhds
-  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (f * x) (m + (-1)) :=
-    hba.mono fun x h => K.defined_of_eq (-1) h (by push_cast; ring)
-  have hg1 : ¬e = 0 := by grind
-  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
-  refine ((h1.const_mul _).fun_add ((h2.const_mul _).fun_neg)).congr_deriv ?_
-  have hp1 : P.pow (f * t) (m + (-1)) = P.pow (f * t) m / (f * t) ^ 1 := by
-    rw [K.pow_shift hba0 m (m + (-1)) 1 (by push_cast; ring)]
-    exact (mul_div_cancel_right₀ _ (pow_ne_zero _ hba0)).symm
-  simp only [hp1]
-  clear hba hbb hbc hbd hbe hbci hd1 h1 h2 hp1
-  generalize P.pow (a + b * I.arctan ((c * t)⁻¹)) p = W1 at *
-  generalize P.pow (f * t) (m + (-1)) = W2 at *
-  generalize I.arctan ((c * t)⁻¹) = z1 at *
-  generalize P.pow (f * t) m = W3 at *
-  have hfa1 : 1 + (c * t)⁻¹ ^ 2 = (1 + c ^ 2 * t ^ 2) * ((c * t) ^ 2)⁻¹ := by field_simp <;> ring
-  simp only [hfa1] at *
-  have hzW0 : 1 + c ^ 2 * t ^ 2 ≠ 0 := left_ne_zero_of_mul hbci0
-  generalize hzW : 1 + c ^ 2 * t ^ 2 = zW at *
-  have hba_f : f ≠ 0 := by
-    rintro rfl
-    simp at hba0
-  have hba_t : t ≠ 0 := by
-    rintro rfl
-    simp at hba0
-  generalize hz6 : a + b * z1 = z6 at *
-  generalize hz7 : d + e * t = z7 at *
-  field_simp
-  subst hz6 hz7
-  grind
-
-theorem rule2_fractional_real : rule2.HoldsF .real :=
-  cotLinearLower_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
-
-/-- 5.3.4 #6: splitting into two integrals. -/
-theorem cotLinearRaise_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (atc : ArctanCalc I) (oc : OrdCalc I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    AntiderivRecHoldsF I P "x" rule6.conditions
-      rule6.body rule6.result
-      rule6.integrals := by
-  intro env hcs t hF
-  simp [rule6, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m, env "p" = p at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨hba, ⟨hbb, hbc⟩, hbd⟩, hbe⟩ := hF
-  obtain ⟨hi1, ho1, he1, hl1⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
-  have hl1 := ord.2 _ hl1
-  have hbci : ∀ᶠ x in 𝓝 t, ¬1 + (c * x)⁻¹ ^ 2 = 0 ∨ P.powDefined (1 + (c * x)⁻¹ ^ 2) (-1) :=
-    hbc.mono fun x h => Or.inl (atc.ne _ h)
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  obtain ⟨hbba0, hbbb0⟩ :=
-    hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-  have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
-  have hbe0 := K.ne_of_closed_neg_one hbe.self_of_nhds
-  have hbci0 := K.ne_of_closed_neg_one hbci.self_of_nhds
-  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (f * x) (m + 1) :=
-    hba.mono fun x h => K.defined_of_eq (1) h (by push_cast; ring)
-  have hg1 : ¬d = 0 := by grind
-  have hg2 : ¬f = 0 := by grind
-  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
-  refine ((h1.const_mul _).fun_add ((h2.const_mul _).fun_neg)).congr_deriv ?_
-  have hp1 : P.pow (f * t) (m + 1) = P.pow (f * t) m * (f * t) ^ 1 :=
-    K.pow_shift hba0 _ _ 1 (by push_cast; ring)
-  simp only [hp1]
-  clear hba hbb hbc hbd hbe hbci hd1 h1 h2 hp1
-  generalize P.pow (a + b * I.arctan ((c * t)⁻¹)) p = W1 at *
-  generalize P.pow (f * t) (m + 1) = W2 at *
-  generalize I.arctan ((c * t)⁻¹) = z1 at *
-  generalize P.pow (f * t) m = W3 at *
-  have hfa1 : 1 + (c * t)⁻¹ ^ 2 = (1 + c ^ 2 * t ^ 2) * ((c * t) ^ 2)⁻¹ := by field_simp <;> ring
-  simp only [hfa1] at *
-  have hzW0 : 1 + c ^ 2 * t ^ 2 ≠ 0 := left_ne_zero_of_mul hbci0
-  generalize hzW : 1 + c ^ 2 * t ^ 2 = zW at *
-  have hba_f : f ≠ 0 := by
-    rintro rfl
-    simp at hba0
-  have hba_t : t ≠ 0 := by
-    rintro rfl
-    simp at hba0
-  generalize hz6 : a + b * z1 = z6 at *
-  generalize hz7 : d + e * t = z7 at *
-  field_simp
-  subst hz6 hz7
-  grind
-
-theorem rule6_fractional_real : rule6.HoldsF .real :=
-  cotLinearRaise_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
-    Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 /-- 5.3.4 #14: lowering `q` by 1. -/
 theorem cotPosQuad_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

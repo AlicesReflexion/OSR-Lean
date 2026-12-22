@@ -144,26 +144,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- The real sum-of-squares guard forces both coefficients to vanish. -/
-theorem rule9_source_real : rule9_source.Holds .real := by
-  intro env guards t dom
-  have g := guards _ (show rule9_source.conditions[0]! ∈ rule9_source.conditions by simp [rule9_source])
-  norm_num [rule9_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at g
-  obtain ⟨ha,hb⟩ := Toolkit.zeroPair g
-  have pt := dom.self_of_nhds
-  exfalso
-  simp [rule9_source, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, ha, hb] at pt
-
-/-- The real sum-of-squares guard forces both coefficients to vanish. -/
-theorem rule12_source_real : rule12_source.Holds .real := by
-  intro env guards t dom
-  have g := guards _ (show rule12_source.conditions[0]! ∈ rule12_source.conditions by simp [rule12_source])
-  norm_num [rule12_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at g
-  obtain ⟨ha,hb⟩ := Toolkit.zeroPair g
-  have pt := dom.self_of_nhds
-  exfalso
-  simp [rule12_source, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one, ha, hb] at pt
-
 end
 
 section
@@ -202,22 +182,6 @@ end
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-/-- A real sum of two squares vanishes only at the origin. Both coefficients
-of the tangent denominator then vanish, everywhere, including when d ≠ 0. -/
-theorem tan_empty (env : String → ℝ)
-    (guards : ∀ c ∈ rule9_sourceNondegenerate.conditions, c.Holds Interp.real env) (t : ℝ) :
-    ¬ Defined Interp.real (Function.update env "x" t) rule9_sourceNondegenerate.body := by
-  have g := guards _ (show rule9_source.conditions[0]! ∈ rule9_sourceNondegenerate.conditions by
-    simp [rule9_sourceNondegenerate, rule9_source])
-  norm_num [rule9_source, Cond.Holds, Defined, eval, Interp.real] at g
-  have ha : env "a" = 0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  have hb : env "b" = 0 := by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-  simp [rule9_sourceNondegenerate, rule9_source, Defined, eval, Interp.real, ha, hb]
-
-theorem rule9_sourceNondegenerate_real : rule9_sourceNondegenerate.Holds .real := by
-  intro env guards t source
-  exact False.elim (tan_empty env guards t source.self_of_nhds)
 
 end
 
