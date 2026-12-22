@@ -4374,6 +4374,14 @@
 =4373	conditions: RUBI's IGtQ[Multiply[n, Power[2, -1]], 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 =4374	root: RUBI's Rt[-a/b, n] is stated as a constant r (a function metavariable of its parameters) with r^(n) = -a/b. More general than RUBI's rule: any such root, not only the principal one.
 =4375	helpers: RUBI's Dist and Together are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).
+=4376	points left out: the factor tan(e + f x) of the result has no value where cos(e + f x) = 0, although the integrand can have one there.
+=4377	points left out: the result divides by cos(e + f x) and has no value where cos(e + f x) = 0, although the integrand can have one there.
+=4378	strengthened: adds the conditions that c < 0 and b (c - d) < 0, which make the radicands in the result positive.
+=4379	strengthened: adds the conditions that (b c - a d)/(c + d) < 0 and (b c - a d)/(c - d) > 0, which make the radicands in the result positive.
+=4380	unproved: for b > 0 as for b < 0, there is an interval of csc values where the integrand has a real value and a radicand in the result is negative, so no condition on the coefficients is enough; over ℂ the square roots of quotients in the result need a choice of branch that was not worked out.
+=4381	strengthened: adds the conditions that a > |b| and d > |c|, which make the radicands in the result positive.
+=4382	points left out: the result divides by cot(e + f x) and has no value where cos(e + f x) = 0, although the integrand can have one there.
+=4383	strengthened: adds the conditions that c > |d| and b > |a|, which make the radicands in the result positive.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -13705,21 +13713,28 @@ integration.rubi_4_1_1_1_r25	=2397	=3114	=3244	=3128	=130
 integration.rubi_4_1_2_1_r80	=2397	=3114	=3275	conditions: RUBI's LtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Power[d, 2], 1]; GtQ[Multiply[b, d], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=766	=4047
 integration.rubi_4_1_2_1_r82	=2397	=3114	=3275	conditions: RUBI's GtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; PosQ[Multiply[Add[a, b], Power[d, -1]]]; GtQ[Power[a, 2], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766	=4053
 integration.rubi_4_1_2_1_r83	=2397	=3114	=3275	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; PosQ[Multiply[Add[a, b], Power[d, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766
+integration.rubi_4_1_2_1_r83_nondegenerate	strengthened: adds the conditions that a < 0 and d (a - b) < 0, which make the radicands in the result positive.	=4376	=4047
 integration.rubi_4_1_2_1_r85	=2397	=3114	=3276	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; PosQ[Multiply[Add[c, d], Power[Add[a, b], -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766
+integration.rubi_4_1_2_1_r85_nondegenerate	strengthened: adds the conditions that (b c - a d)/(a + b) > 0 and (b c - a d)/(a - b) < 0, which make the radicands in the result positive.	=4377	=4047
 integration.rubi_4_1_2_3_r4	=2397	=3112	nonzero: RUBI's pattern cannot match with a = 0 or f = 0 or c = 0 or d = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions a ≠ 0, f ≠ 0, c ≠ 0, d ≠ 0, which RUBI's rule leaves to its pattern.	conditions: RUBI's EqQ[d, c]; GtQ[Add[Power[b, 2], Multiply[-1, Power[a, 2]]], 0]; GtQ[b, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=766	=4047
 integration.rubi_4_1_2_3_r5	=2397	=3112	=3651	=3129	matching: the optional wildcards b., e., f., g. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_4_1_2_3_r5_nondegenerate	strengthened: adds the conditions that c d g > 0 and a + b d/c > 0.  Otherwise the radicand of a square root in the result is negative where the integrand has a value.	=4047
 integration.rubi_4_1_3_1_r29	=2397	=3112	=3841	conditions: RUBI's NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; EqQ[A, B]; PosQ[Multiply[Add[c, d], Power[b, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=1663	=2062
+integration.rubi_4_1_3_1_r29_nondegenerate	=4378	=4376	=4047
 integration.rubi_4_1_3_1_r31	=2397	=3112	=3842	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; EqQ[A, B]; PosQ[Multiply[Add[a, b], Power[Add[c, d], -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=1663	=2062
+integration.rubi_4_1_3_1_r31_nondegenerate	=4379	=4377	=4047
 integration.rubi_4_1_7_r8	=2397	=3112	=3265	=1790	=780
 integration.rubi_4_1_7_r12	=2397	=3114	=3265	earlier rule: RUBI tries 4.1.7 #7 first, and it takes the instances with a + b = 0; so the statement has the condition a + b ≠ 0.	=1790	=780
-integration.rubi_4_5_1_2_r46	=2397	=3114	=3548	=812	=1671	=908
+integration.rubi_4_5_1_2_r46	=2397	=3114	=3548	=812	=1671	=908	=4380
 integration.rubi_4_5_2_2_r19	=2397	=3112	=3272	=3129	=784
 integration.rubi_4_5_2_2_r19_nondegenerate	strengthened: adds the conditions that a^2 < b^2 and b c d > 0.  Otherwise the radicand of a square root in the result is negative at some points where the integrand has a value.	=4047
 integration.rubi_4_5_2_2_r35	=2397	=3114	=3272	=763	=1671	=784
+integration.rubi_4_5_2_2_r35_nondegenerate	=4381	=4382	=4047
 integration.rubi_4_5_2_2_r45	=2397	=3112	=3277	=3130	=1671	=1663	=3131
+integration.rubi_4_5_2_2_r45_nondegenerate	=4381	points left out: the result divides by tan(e + f x) and has no value where sin(e + f x) = 0, although the integrand can have one there.	=4047
 integration.rubi_4_5_2_2_r46	=2397	=3112	=3277	=3130	=1671	=1663	=3131
-integration.rubi_4_5_3_1_r9	=2397	=3112	=3562	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Power[A, 2], Multiply[-1, Power[B, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1671	=960
+integration.rubi_4_5_2_2_r46_nondegenerate	=4381	=4382	=4047
+integration.rubi_4_5_3_1_r9	=2397	=3112	=3562	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Power[A, 2], Multiply[-1, Power[B, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1671	=960	=4380
 integration.rubi_1_1_3_5_r17	=2397	=3134	=3904	conditions: RUBI's Not[GtQ[Multiply[d, Power[c, -1]], 0]]; GtQ[c, 0]; GtQ[e, 0]; Not[And[Not[GtQ[Multiply[f, Power[e, -1]], 0]], SimplerSqrtQ[Multiply[-1, f, Power[e, -1]], Multiply[-1, d, Power[c, -1]]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=3132	=1671	=31
 integration.rubi_1_1_3_5_r19	=2397	=3134	=3730	conditions: RUBI's PosQ[Multiply[d, Power[c, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=1763
 integration.rubi_1_1_3_5_r19_nondegenerate	strengthened: adds the condition that e > 0.  For e < 0 the radicand of a square root in the result is negative where the integrand has a value.
@@ -13740,15 +13755,21 @@ integration.rubi_4_1_2_1_r72	=2397	=3134	=3280	conditions: RUBI's NeQ[Add[Multip
 integration.rubi_4_1_2_1_r73	=2397	=3134	=3280	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; GtQ[Add[c, Multiply[-1, d]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=844
 integration.rubi_4_1_2_1_r75	=2397	=3134	=3281	conditions: RUBI's GtQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; PosQ[Multiply[Add[c, d], Power[b, -1]]]; GtQ[Power[c, 2], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766	unproved: over ℝ the result contains √(1 + csc(e + f x)) √(1 - csc(e + f x)), whose radicands never have the same sign, so it has no real value.
 integration.rubi_4_1_2_1_r76	=2397	=3134	=3281	conditions: RUBI's NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; PosQ[Multiply[Add[c, d], Power[b, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766
+integration.rubi_4_1_2_1_r76_nondegenerate	=4378	=4376	=4047
 integration.rubi_4_1_2_1_r78	=2397	=3134	=3275	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; PosQ[Multiply[Add[a, b], Power[Add[c, d], -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=815
+integration.rubi_4_1_2_1_r78_nondegenerate	=4379	=4377	=4047
 integration.rubi_4_1_2_3_r10	=2397	=3134	=3489	=763	=789	=4053
 integration.rubi_4_1_2_3_r18	=2397	=3134	=3276	=763	=1671	=766
+integration.rubi_4_1_2_3_r18_nondegenerate	strengthened: adds the conditions that (a + b)/(c + d) > 0, (b c - a d)/(c + d) < 0, and (b c - a d)/(c - d) > 0, which make the radicands in the result positive.	=4377	=4047
 integration.rubi_4_1_3_1_r39	=2397	=3134	nonzero: RUBI's pattern cannot match with A = 0 or B = 0 or f = 0 or a = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions A ≠ 0, B ≠ 0, f ≠ 0, a ≠ 0, which RUBI's rule leaves to its pattern.	conditions: RUBI's GtQ[b, 0]; GtQ[Add[Power[b, 2], Multiply[-1, Power[a, 2]]], 0]; EqQ[A, B] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards B., e., f. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_4_5_1_1_r14	=2397	=3134	=3244	=812	=1671	=130
-integration.rubi_4_5_1_1_r18	=2397	=3134	=3244	=812	=1671	=130
+integration.rubi_4_5_1_1_r14_nondegenerate	strengthened: adds the condition that b > |a|, which makes the radicands in the result positive.	points left out: the result divides by cot(c + d x) and has no value where cos(c + d x) = 0, although the integrand can have one there.	=4047
+integration.rubi_4_5_1_1_r18	=2397	=3134	=3244	=812	=1671	=130	=4380
 integration.rubi_4_5_2_1_r34	=2397	=3134	=3276	=763	=1671	=766
+integration.rubi_4_5_2_1_r34_nondegenerate	=4383	=4382	=4047
 integration.rubi_4_5_2_2_r24	=2397	=3134	=3272	=763	=784	=4053
 integration.rubi_4_5_2_2_r33	=2397	=3134	=3272	=763	=784
+integration.rubi_4_5_2_2_r33_nondegenerate	=4383	=4382	=4047
 integration.rubi_4_1_10_r4	=2397	=3136	=3283	=3135	=889
 integration.rubi_4_1_10_r7	=2397	=3137	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
 integration.rubi_4_1_12_r23	=2397	=3136	=3284	=16
