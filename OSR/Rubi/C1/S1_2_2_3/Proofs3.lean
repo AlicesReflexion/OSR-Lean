@@ -1,8 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -20,12 +17,17 @@ public import OSR.Rubi.C1.S1_2_2_3.Lemmas
 public import OSR.Rubi.C1.S1_2_2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -734,6 +736,164 @@ theorem rule69_linear [CharZero 𝕜] (L : NearLaws I P) :
 theorem rule69_fractional_real : rule69.HoldsF .real := rule69_linear NearLaws.real
 
 theorem rule69_fractional_complex : rule69.HoldsF .complex := rule69_linear NearLaws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule60` where the denominators of the result are not zero. -/
+def rule60_nondegenerate : CRule := {rule60 with
+  id := rule60.id ++ "_nondegenerate"
+  conditions := rule60.conditions ++ [.ne (.app2 .add (.app2 .add (.app2 .mul (.int 4) (.var "p"))
+      (.app2 .mul (.int 2) (.var "q"))) (.int 1)) (.int 0)]}
+
+/-- The heads `rule60_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule60_nondegenerate.heads : List HeadSem := rule60.heads
+
+theorem rule60_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule60_nondegenerate.conditions
+        (away rule60.body rule60.excluded) rule60_nondegenerate.result
+        rule60_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule60_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule60_nondegenerate, rule60, List.cons_append, List.nil_append, away, Conds, CondVal,
+    Doms, Dom, val, withHoles, evalF, DefinedF, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, zero_div, add_zero, Smooth] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨H1, H2, ⟨k1, rfl⟩, Ho1, H3, H4, H5, H6, H7, H8, H10⟩ := hc
+  obtain ⟨⟨H11, H12⟩, H9⟩ := hF
+  have hp1 := L.int_pow (v := d + e * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e
+      * x ^ 2) ^ k1) k1 (L.pow.ne_zero _ _ H11)
+      (by ring) (rfl)
+  have hp2 := L.int_pow (v := e) (e := (k1 : 𝕜)) (r := e ^ k1) k1 (H4)
+      (by ring) (rfl)
+  have hz1 : x ^ (2 * k1 - 3) = (x ^ k1) ^ 2
+      * (x ^ 3)⁻¹ := zpow_shift (n := k1) H9 2 (-3) (by ring) (by simp only [zpow_neg, zpow_ofNat])
+  have hp3 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 3) (r := (x ^ k1) ^ 2 * (x ^ 3)⁻¹) (2
+      * k1 - 3) (H9)
+      (by push_cast; ring) (hz1)
+  have hp4 := L.shift (v := a + b * x ^ 2 + c * x ^ 4) (e := p + 1) (r := P.pow (a + b
+      * x ^ 2 + c * x ^ 4) p * (a + b * x ^ 2 + c * x ^ 4)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hz2 : x ^ (2 * k1 - 4) = (x ^ k1) ^ 2
+      * (x ^ 4)⁻¹ := zpow_shift (n := k1) H9 2 (-4) (by ring) (by simp only [zpow_neg, zpow_ofNat])
+  have hp5 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 3 + -1) (r := (x ^ k1) ^ 2
+      * (x ^ 4)⁻¹) (2 * k1 - 4) (H9)
+      (by push_cast; ring) (hz2)
+  have hp6 := L.shift (v := a + b * x ^ 2 + c * x ^ 4) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2 + c * x ^ 4) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp7 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 4) (r := (x ^ k1) ^ 2 * (x ^ 4)⁻¹) (2
+      * k1 - 4) (H9)
+      (by push_cast; ring) (hz2)
+  have hz3 : x ^ (2 * k1 - 2) = (x ^ k1) ^ 2
+      * (x ^ 2)⁻¹ := zpow_shift (n := k1) H9 2 (-2) (by ring) (by simp only [zpow_neg, zpow_ofNat])
+  have hp8 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 2) (r := (x ^ k1) ^ 2 * (x ^ 2)⁻¹) (2
+      * k1 - 2) (H9)
+      (by push_cast; ring) (hz3)
+  have hz4 : x ^ (2 * k1) = (x ^ k1) ^ 2 := zpow_shift (n := k1) H9 2 0 (by ring)
+      (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp9 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜)) (r := (x ^ k1) ^ 2) (2 * k1) (H9)
+      (by push_cast; ring) (hz4)
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2, hp8.2, hp9.2]
+  refine ⟨⟨H12, ⟨⟨hp1.1, hp2.1, hp7.1⟩, hp2.1, hp8.1⟩, hp2.1, hp9.1⟩, ⟨⟨⟨⟨hp2.1, hp3.1⟩, hp4.1⟩,
+      mul_ne_zero (H7) (H10)⟩, mul_ne_zero (H7) (H10)⟩, ?_⟩
+  generalize P.pow (a + b * x ^ 2 + c * x ^ 4) p = X1 at *
+  generalize (d + e * x ^ 2) ^ k1 = X2 at *
+  generalize e ^ k1 = X3 at *
+  generalize x ^ k1 = X4 at *
+  generalize eD1 : 4 * p + 2 * (k1 : 𝕜) + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule60_nondegenerate_v2fractional_real :
+    CRule.HoldsFX rule60_nondegenerate.heads rule60_nondegenerate .real :=
+  ⟨by simp [Supported, rule60_nondegenerate.heads, rule60.heads], fun E _ =>
+    ⟨excludedIsolated_x _ _, rule60_nondegenerate_reduction (Laws.realWith E)⟩⟩
+
+theorem rule60_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule60_nondegenerate.heads rule60_nondegenerate .complex :=
+  ⟨by simp [Supported, rule60_nondegenerate.heads, rule60.heads], fun E _ =>
+    ⟨excludedIsolated_x _ _, rule60_nondegenerate_reduction (Laws.complexWith E)⟩⟩
+
+/-- `rule61` where the denominators of the result are not zero. -/
+def rule61_nondegenerate : CRule := {rule61 with
+  id := rule61.id ++ "_nondegenerate"
+  conditions := rule61.conditions ++ [.ne (.app2 .add (.app2 .add (.app2 .mul (.int 4) (.var "p"))
+      (.app2 .mul (.int 2) (.var "q"))) (.int 1)) (.int 0)]}
+
+/-- The heads `rule61_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule61_nondegenerate.heads : List HeadSem := rule61.heads
+
+theorem rule61_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule61_nondegenerate.conditions
+        (away rule61.body rule61.excluded) rule61_nondegenerate.result
+        rule61_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule61_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule61_nondegenerate, rule61, List.cons_append, List.nil_append, away, Conds, CondVal,
+    Doms, Dom, val, withHoles, evalF, DefinedF, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, zero_div, add_zero, Smooth] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "c" = c, env "p" = p at *
+  obtain ⟨H1, ⟨k1, rfl⟩, Ho1, H2, H3, H4, H5, H6, H8⟩ := hc
+  obtain ⟨⟨H9, H10⟩, H7⟩ := hF
+  have hp1 := L.int_pow (v := d + e * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e
+      * x ^ 2) ^ k1) k1 (L.pow.ne_zero _ _ H9)
+      (by ring) (rfl)
+  have hp2 := L.int_pow (v := e) (e := (k1 : 𝕜)) (r := e ^ k1) k1 (H3)
+      (by ring) (rfl)
+  have hz1 : x ^ (2 * k1 - 3) = (x ^ k1) ^ 2
+      * (x ^ 3)⁻¹ := zpow_shift (n := k1) H7 2 (-3) (by ring) (by simp only [zpow_neg, zpow_ofNat])
+  have hp3 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 3) (r := (x ^ k1) ^ 2 * (x ^ 3)⁻¹) (2
+      * k1 - 3) (H7)
+      (by push_cast; ring) (hz1)
+  have hp4 := L.shift (v := a + c * x ^ 4) (e := p + 1) (r := P.pow (a + c * x ^ 4) p * (a + c
+      * x ^ 4)) 1 1 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hz2 : x ^ (2 * k1 - 4) = (x ^ k1) ^ 2
+      * (x ^ 4)⁻¹ := zpow_shift (n := k1) H7 2 (-4) (by ring) (by simp only [zpow_neg, zpow_ofNat])
+  have hp5 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 3 + -1) (r := (x ^ k1) ^ 2
+      * (x ^ 4)⁻¹) (2 * k1 - 4) (H7)
+      (by push_cast; ring) (hz2)
+  have hp6 := L.shift (v := a + c * x ^ 4) (e := p + 1 + -1) (r := P.pow (a + c
+      * x ^ 4) p) 1 0 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp7 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜) + -1 * 4) (r := (x ^ k1) ^ 2 * (x ^ 4)⁻¹) (2
+      * k1 - 4) (H7)
+      (by push_cast; ring) (hz2)
+  have hz3 : x ^ (2 * k1) = (x ^ k1) ^ 2 := zpow_shift (n := k1) H7 2 0 (by ring)
+      (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp8 := L.int_pow (v := x) (e := 2 * (k1 : 𝕜)) (r := (x ^ k1) ^ 2) (2 * k1) (H7)
+      (by push_cast; ring) (hz3)
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2, hp8.2]
+  refine ⟨⟨H10, ⟨hp1.1, hp2.1, hp7.1⟩, hp2.1, hp8.1⟩, ⟨⟨⟨⟨hp2.1, hp3.1⟩, hp4.1⟩,
+      mul_ne_zero (H5) (H8)⟩, mul_ne_zero (H5) (H8)⟩, ?_⟩
+  generalize P.pow (a + c * x ^ 4) p = X1 at *
+  generalize (d + e * x ^ 2) ^ k1 = X2 at *
+  generalize e ^ k1 = X3 at *
+  generalize x ^ k1 = X4 at *
+  generalize eD1 : 4 * p + 2 * (k1 : 𝕜) + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule61_nondegenerate_v2fractional_real :
+    CRule.HoldsFX rule61_nondegenerate.heads rule61_nondegenerate .real :=
+  ⟨by simp [Supported, rule61_nondegenerate.heads, rule61.heads], fun E _ =>
+    ⟨excludedIsolated_x _ _, rule61_nondegenerate_reduction (Laws.realWith E)⟩⟩
+
+theorem rule61_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule61_nondegenerate.heads rule61_nondegenerate .complex :=
+  ⟨by simp [Supported, rule61_nondegenerate.heads, rule61.heads], fun E _ =>
+    ⟨excludedIsolated_x _ _, rule61_nondegenerate_reduction (Laws.complexWith E)⟩⟩
 
 end
 

@@ -373,6 +373,62 @@ theorem rule37_fractional_complex : rule37.HoldsF .complex := rule37_reduction L
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule26` where the denominators of the result are not zero. -/
+def rule26_nondegenerate : CRule := {rule26 with
+  id := rule26.id ++ "_nondegenerate"
+  conditions := rule26.conditions ++ [.ne (.app2 .add (.var "m") (.int 1)) (.int 0)]}
+
+theorem rule26_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule26_nondegenerate.conditions rule26_nondegenerate.body
+        rule26_nondegenerate.result rule26_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule26_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule26_nondegenerate, rule26, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨⟨k1, hi1⟩, Ho1, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain rfl : m = (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 := by linear_combination 2 * hi1
+  obtain ⟨H7, H8⟩ := hF
+  have hp1 := L.shift (v := c * x) (e := (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 1) (r := P.pow (c
+      * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1) * (c * x)) 1 1 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
+      * x ^ 2)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := c * x) (e := (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 1 + -1) (r := P.pow (c
+      * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1)) 1 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2) p) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := c * x) (e := (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 2) (r := P.pow (c
+      * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1) * (c * x) ^ 2) 1 2 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
+  refine ⟨⟨hp5.1, H8⟩, ⟨⟨⟨hp1.1, hp2.1⟩, mul_ne_zero (mul_ne_zero (H3) (H1)) (H6)⟩,
+      mul_ne_zero (mul_ne_zero (H3) (pow_ne_zero _ (H1))) (H6)⟩, ?_⟩
+  generalize P.pow (a + b * x ^ 2) p = X1 at *
+  generalize P.pow (c * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1) = X2 at *
+  generalize eD1 : (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule26_nondegenerate_fractional_real : rule26_nondegenerate.HoldsF .real :=
+    rule26_nondegenerate_reduction Laws.real
+
+theorem rule26_nondegenerate_fractional_complex : rule26_nondegenerate.HoldsF .complex :=
+    rule26_nondegenerate_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S1_1_2_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

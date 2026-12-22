@@ -1,8 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -18,13 +15,19 @@ public import OSR.Registry
 public import OSR.Rubi.C6.S6_7_7.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.Hyperbolic
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MiscellaneousHyperbolic
+public import OSR.Toolkit.ReductionExponent
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
 
 @[expose] public section
@@ -2215,6 +2218,202 @@ theorem rule11_linear [CharZero 𝕜] (L : NearLaws I P) :
 theorem rule11_fractional_real : rule11.HoldsF .real := rule11_linear NearLaws.real
 
 theorem rule11_fractional_complex : rule11.HoldsF .complex := rule11_linear NearLaws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule13` where the denominator of the result is not zero. -/
+def rule13_nondegenerate : CRule := {rule13 with
+  id := rule13.id ++ "_nondegenerate"
+  conditions := rule13.conditions ++ [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow
+      (.var "n") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b")
+      (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)]}
+
+theorem rule13_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (K : ExpBase I P) :
+    AntiderivRecHoldsF I P "x" rule13_nondegenerate.conditions rule13_nondegenerate.body
+        rule13_nondegenerate.result rule13_nondegenerate.integrals := by
+  refine L.reduction_exp (derivative% rule13_nondegenerate) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule13_nondegenerate, rule13, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth, ExpSmooth] at hc hF hN ⊢
+  generalize env "F" = F, env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
+      env "n" = n at *
+  obtain ⟨⟨H1, H2⟩, Ho1, H3, H4, H5, H6, ⟨H7, hd⟩⟩ := hc
+  obtain ⟨H11, H12, H13⟩ := hF
+  have H8 : I.ln F * b * c + -1 * e
+      * n ≠ 0 := fun h => hd (by linear_combination (-(b * c * I.ln F + e * n)) * h)
+  have H10 : b * c * I.ln F + e
+      * n ≠ 0 := fun h => hd (by linear_combination (-(b * c * I.ln F - e * n)) * h)
+  have hp1 := L.shift (v := I.fn .sech (d + e * x)) (e := n + 1) (r := P.pow (I.fn .sech (d + e
+      * x)) n * I.fn .sech (d + e * x)) 1 1 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := I.fn .sech (d + e * x)) (e := n + -1) (r := P.pow (I.fn .sech (d + e
+      * x)) n * (I.fn .sech (d + e * x))⁻¹) 1 (-1) H13 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := I.fn .sech (d + e
+      * x)) (e := n + 1 + -1) (r := P.pow (I.fn .sech (d + e * x)) n) 1 0 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := I.fn .sech (d + e * x)) (e := n + 2) (r := P.pow (I.fn .sech (d + e
+      * x)) n * I.fn .sech (d + e * x) ^ 2) 1 2 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  have hn1 : b * c ≠ 0 := by
+    rw [show b * c = b * c by ring]
+    exact mul_ne_zero (H4) (H3)
+  obtain ⟨hb1, hb1p⟩ := K.defined F (a * c) (b * c) 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (P.powDefined _) (by ring)) hv.1) (Or.inl hn1)
+  have hn2 : b * c * I.ln F - e * n ≠ 0 := fun h => H8 (by linear_combination h)
+  have hn3 : e ^ 2 * n ^ 2 + -1 * b ^ 2 * c ^ 2 * I.ln F ^ 2 ≠ 0 := by
+    rw [show e ^ 2 * n ^ 2 + -1 * b ^ 2 * c ^ 2 * I.ln F ^ 2 = (-1) * (b * c * I.ln F - e * n)
+        * (b * c * I.ln F + e * n) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn2)) (H10)
+  refine ⟨⟨H11, H12, hp4.1⟩, ⟨⟨⟨⟨⟨⟨hb1, H11⟩, H12, H13⟩, hb1, hn3⟩, ⟨⟨H11, H12, hp1.1⟩,
+      L.sinh_defined _⟩, hb1, hn3⟩, hb1, hn3⟩, ⟨⟨⟨⟨fun h => absurd h (by decide),
+      fun _ => FnDeriv.sech L.fn H12 rfl⟩, fun h => absurd h (by decide)⟩,
+      fun _ => FnDeriv.sech L.fn H12 rfl, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, ⟨⟨⟨fun _ => ⟨rfl, hb1, hb1p⟩, fun h => absurd h (by decide)⟩,
+      ⟨⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      ⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩, ⟨fun _ => ⟨rfl, hb1, hb1p⟩,
+      fun h => absurd h (by decide)⟩, ⟨⟨fun h => absurd h (by decide),
+      fun h => absurd h (by decide)⟩, ⟨fun h => absurd h (by decide),
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide),
+      ⟨⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      ⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow F (c * (a + b * x)) * P.pow (I.fn .sech (d + e * x)) n * e * n
+      * (b * c * I.ln F + e * n * I.fn .sech (d + e * x) * I.fn .sinh (d + e * x) + e
+      * I.fn .sech (d + e * x) * I.fn .sinh (d + e * x)))) / ((b * c * I.ln F - e * n) * (b * c
+      * I.ln F + e * n))) (tanh_sech L.fn (d + e * x)) ?_
+  refine eq_of_relation ((P.pow F (c * (a + b * x)) * P.pow (I.fn .sech (d + e * x)) n * e ^ 2
+      * n * I.fn .sech (d + e * x)) / ((b * c * I.ln F - e * n) * (b * c * I.ln F + e
+      * n))) (cosh_sech L.fn (d + e * x)) ?_
+  refine eq_of_relation ((-(P.pow F (c * (a + b * x)) * P.pow (I.fn .sech (d + e * x)) n * e ^ 2
+      * n * I.fn .sech (d + e * x) ^ 2 * (n + 1))) / ((b * c * I.ln F - e * n) * (b * c
+      * I.ln F + e * n))) (sinh_sq_sech L.fn (d + e * x)) ?_
+  have hx1 : I.fn .sech (d + e * x) ≠ 0 := (L.pow.ne_zero _ _ H13)
+  have hn4 : b * c * I.ln F - e * n ≠ 0 := fun h => hn2 (by linear_combination h)
+  generalize I.ln F = X1 at *
+  generalize I.fn .sech (d + e * x) = X2 at *
+  generalize P.pow X2 n = X3 at *
+  generalize P.pow F (c * (a + b * x)) = X4 at *
+  generalize I.fn .tanh (d + e * x) = X5 at *
+  generalize I.fn .sinh (d + e * x) = X6 at *
+  generalize I.fn .cosh (d + e * x) = X7 at *
+  generalize eD1 : e ^ 2 * n ^ 2 + -1 * b ^ 2 * c ^ 2 * X1 ^ 2 = D1 at *
+  generalize eD2 : b * c * X1 - e * n = D2 at *
+  generalize eD3 : b * c * X1 + e * n = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule13_nondegenerate_fractional_real : rule13_nondegenerate.HoldsF .real :=
+    rule13_nondegenerate_reduction Laws.real (.real .none)
+
+theorem rule13_nondegenerate_fractional_complex : rule13_nondegenerate.HoldsF .complex :=
+    rule13_nondegenerate_reduction Laws.complex (.complex .none)
+
+/-- `rule14` where the denominator of the result is not zero. -/
+def rule14_nondegenerate : CRule := {rule14 with
+  id := rule14.id ++ "_nondegenerate"
+  conditions := rule14.conditions ++ [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow
+      (.var "n") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b")
+      (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)]}
+
+theorem rule14_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (K : ExpBase I P) :
+    AntiderivRecHoldsF I P "x" rule14_nondegenerate.conditions rule14_nondegenerate.body
+        rule14_nondegenerate.result rule14_nondegenerate.integrals := by
+  refine L.reduction_exp (derivative% rule14_nondegenerate) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule14_nondegenerate, rule14, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth, ExpSmooth] at hc hF hN ⊢
+  generalize env "F" = F, env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
+      env "n" = n at *
+  obtain ⟨⟨H1, H2⟩, Ho1, H3, H4, H5, H6, ⟨H7, hd⟩⟩ := hc
+  obtain ⟨H11, H12, H13⟩ := hF
+  have H8 : I.ln F * b * c + -1 * e
+      * n ≠ 0 := fun h => hd (by linear_combination (-(b * c * I.ln F + e * n)) * h)
+  have H10 : b * c * I.ln F + e
+      * n ≠ 0 := fun h => hd (by linear_combination (-(b * c * I.ln F - e * n)) * h)
+  have hp1 := L.shift (v := I.fn .csch (d + e * x)) (e := n + 1) (r := P.pow (I.fn .csch (d + e
+      * x)) n * I.fn .csch (d + e * x)) 1 1 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := I.fn .csch (d + e * x)) (e := n + -1) (r := P.pow (I.fn .csch (d + e
+      * x)) n * (I.fn .csch (d + e * x))⁻¹) 1 (-1) H13 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := I.fn .csch (d + e
+      * x)) (e := n + 1 + -1) (r := P.pow (I.fn .csch (d + e * x)) n) 1 0 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := I.fn .csch (d + e * x)) (e := n + 2) (r := P.pow (I.fn .csch (d + e
+      * x)) n * I.fn .csch (d + e * x) ^ 2) 1 2 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  have hn1 : b * c ≠ 0 := by
+    rw [show b * c = b * c by ring]
+    exact mul_ne_zero (H4) (H3)
+  obtain ⟨hb1, hb1p⟩ := K.defined F (a * c) (b * c) 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (P.powDefined _) (by ring)) hv.1) (Or.inl hn1)
+  have hn2 : b * c * I.ln F - e * n ≠ 0 := fun h => H8 (by linear_combination h)
+  have hn3 : e ^ 2 * n ^ 2 + -1 * b ^ 2 * c ^ 2 * I.ln F ^ 2 ≠ 0 := by
+    rw [show e ^ 2 * n ^ 2 + -1 * b ^ 2 * c ^ 2 * I.ln F ^ 2 = (-1) * (b * c * I.ln F - e * n)
+        * (b * c * I.ln F + e * n) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn2)) (H10)
+  refine ⟨⟨H11, H12, hp4.1⟩, ⟨⟨⟨⟨⟨⟨hb1, H11⟩, H12, H13⟩, hb1, hn3⟩, ⟨⟨H11, H12, hp1.1⟩,
+      L.cosh_defined _⟩, hb1, hn3⟩, hb1, hn3⟩, ⟨⟨⟨⟨fun h => absurd h (by decide),
+      fun _ => FnDeriv.csch L.fn H12 rfl⟩, fun h => absurd h (by decide)⟩,
+      fun _ => FnDeriv.csch L.fn H12 rfl, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, ⟨⟨⟨fun _ => ⟨rfl, hb1, hb1p⟩, fun h => absurd h (by decide)⟩,
+      ⟨⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      ⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩, ⟨fun _ => ⟨rfl, hb1, hb1p⟩,
+      fun h => absurd h (by decide)⟩, ⟨⟨fun h => absurd h (by decide),
+      fun h => absurd h (by decide)⟩, ⟨fun h => absurd h (by decide),
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide),
+      ⟨⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      ⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow F (c * (a + b * x)) * P.pow (I.fn .csch (d + e * x)) n * e * n
+      * (b * c * I.ln F + I.fn .cosh (d + e * x) * I.fn .csch (d + e * x) * e
+      * n + I.fn .cosh (d + e * x) * I.fn .csch (d + e * x) * e))) / ((b * c * I.ln F - e * n)
+      * (b * c * I.ln F + e * n))) (coth_csch L.fn (d + e * x)) ?_
+  refine eq_of_relation ((P.pow F (c * (a + b * x)) * P.pow (I.fn .csch (d + e * x)) n
+      * I.fn .csch (d + e * x) * e ^ 2 * n) / ((b * c * I.ln F - e * n) * (b * c * I.ln F + e
+      * n))) (sinh_csch L.fn (d + e * x)) ?_
+  refine eq_of_relation ((-(P.pow F (c * (a + b * x)) * P.pow (I.fn .csch (d + e * x)) n
+      * I.fn .csch (d + e * x) ^ 2 * e ^ 2 * n * (n + 1))) / ((b * c * I.ln F - e * n) * (b * c
+      * I.ln F + e * n))) (cosh_sq_csch L.fn (d + e * x)) ?_
+  have hx1 : I.fn .csch (d + e * x) ≠ 0 := (L.pow.ne_zero _ _ H13)
+  have hn4 : b * c * I.ln F - e * n ≠ 0 := fun h => hn2 (by linear_combination h)
+  generalize I.ln F = X1 at *
+  generalize I.fn .csch (d + e * x) = X2 at *
+  generalize P.pow X2 n = X3 at *
+  generalize P.pow F (c * (a + b * x)) = X4 at *
+  generalize I.fn .coth (d + e * x) = X5 at *
+  generalize I.fn .cosh (d + e * x) = X6 at *
+  generalize I.fn .sinh (d + e * x) = X7 at *
+  generalize eD1 : e ^ 2 * n ^ 2 + -1 * b ^ 2 * c ^ 2 * X1 ^ 2 = D1 at *
+  generalize eD2 : b * c * X1 - e * n = D2 at *
+  generalize eD3 : b * c * X1 + e * n = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule14_nondegenerate_fractional_real : rule14_nondegenerate.HoldsF .real :=
+    rule14_nondegenerate_reduction Laws.real (.real .none)
+
+theorem rule14_nondegenerate_fractional_complex : rule14_nondegenerate.HoldsF .complex :=
+    rule14_nondegenerate_reduction Laws.complex (.complex .none)
 
 end
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -62,9 +63,13 @@ def rule16 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 9930
   description := "RUBI 7.2.6 #16"
   provenance := Toolkit.Statements.Helpers.integrationRec124_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:16" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#16"
+
+/-- The heads `rule16` uses, with their registered meanings. -/
+noncomputable def rule16.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.2.6 #7 -/
 def rule7 : CRule where
@@ -79,9 +84,13 @@ def rule7 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 9931
   description := "RUBI 7.2.6 #7"
   provenance := Toolkit.Statements.Helpers.integrationRec124_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:7" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#7"
+
+/-- The heads `rule7` uses, with their registered meanings. -/
+noncomputable def rule7.heads : List OSR.HeadSem := []
 
 end
 

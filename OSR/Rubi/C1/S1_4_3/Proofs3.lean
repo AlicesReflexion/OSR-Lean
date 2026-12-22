@@ -9,8 +9,10 @@ public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_4_3.Stated
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.CarriedIntegrand
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 noncomputable section
@@ -48,6 +50,51 @@ theorem rule62_fractional_real : CRule.HoldsF rule62 .real :=
 
 theorem rule62_fractional_complex : CRule.HoldsF rule62 .complex :=
   rule62_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule54_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule54.conditions rule54.body rule54.result rule54.integrals := by
+  refine L.reduction (derivative% rule54) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule54, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat,
+    pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  obtain ⟨H5, H6⟩ := hF
+  replace H5 := H5.resolve_left (Laws.not_int 2 3 (by decide) (by norm_num))
+  have hp1 := L.shift (v := a + b * x ^ 3) (e := 2 * 3⁻¹ + -1) (r := P.pow (a + b * x ^ 3) (2
+      * 3⁻¹) * (a + b * x ^ 3)⁻¹) 1 (-1) H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 3) (e := 1 * 3⁻¹) (r := P.pow (a + b * x ^ 3) (2
+      * 3⁻¹) ^ 2 * (a + b * x ^ 3)⁻¹) 2 (-1) H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2]
+  refine ⟨⟨⟨Or.inr hp2.1,
+      mul_ne_zero (pow_ne_zero _ ((L.pow_ne H5))) (inv_ne_zero ((L.pow.ne_zero _ _ H5)))⟩,
+      Or.inr hp2.1, mul_ne_zero (H6) (mul_ne_zero (pow_ne_zero _ ((L.pow_ne H5))) (inv_ne_zero
+          ((L.pow.ne_zero _ _ H5))))⟩, ⟨⟨⟨Or.inr H5, mul_ne_zero (by norm_num) (H4)⟩, pow_ne_zero _
+          (H4)⟩, pow_ne_zero _ (H4)⟩, ?_⟩
+  refine eq_of_relation ((-(a * d) + b * c * x ^ 2) / (d * P.pow (a + b * x ^ 3) (2 * 3⁻¹) ^ 2
+      * (c + d * x) * (a + b * x ^ 3))) (pow_of_frac L H5 (q := 3) (k := 2) (by push_cast; ring)) ?_
+  have hx1 : P.pow (a + b * x ^ 3) (2 * 3⁻¹) ≠ 0 := (L.pow_ne H5)
+  have hx2 : a + b * x ^ 3 ≠ 0 := (L.pow.ne_zero _ _ H5)
+  generalize P.pow (a + b * x ^ 3) (2 * 3⁻¹) = X1 at *
+  generalize eD1 : a + b * x ^ 3 = D1 at *
+  generalize eD2 : c + d * x = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule54_fractional_real : rule54.HoldsF .real := rule54_reduction Laws.real
+
+theorem rule54_fractional_complex : rule54.HoldsF .complex := rule54_reduction Laws.complex
 
 end
 

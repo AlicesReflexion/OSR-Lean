@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -1221,9 +1222,13 @@ def rule60 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "p") (.int 0)]
+  excluded := [(.var "x")]
   priority := 202337
   description := "RUBI 1.2.2.3 #30"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:30" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#30"
+
+/-- The heads `rule60` uses, with their registered meanings. -/
+noncomputable def rule60.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.2.3 #31 -/
 def rule61 : CRule where
@@ -1241,9 +1246,13 @@ def rule61 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "p") (.int 0)]
+  excluded := [(.var "x")]
   priority := 202338
   description := "RUBI 1.2.2.3 #31"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:31" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#31"
+
+/-- The heads `rule61` uses, with their registered meanings. -/
+noncomputable def rule61.heads : List OSR.HeadSem := []
 
 /-- Rubi 4.17.3.0 1.2.2.3 #64 -/
 def rule64 : CRule where

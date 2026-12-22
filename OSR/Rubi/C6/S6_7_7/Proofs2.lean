@@ -17,9 +17,11 @@ public import OSR.Registry
 public import OSR.Rubi.C6.S6_7_7.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionExponent
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 
 @[expose] public section
@@ -501,6 +503,112 @@ theorem rubi677r32_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 
 theorem rule34_fractional_complex : rule34.HoldsF .complex :=
   rubi677r32_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule39` where the denominators of the result are not zero. -/
+def rule39_nondegenerate : CRule := {rule39 with
+  id := rule39.id ++ "_nondegenerate"
+  conditions := rule39.conditions ++ [.ne (.app2 .add (.var "m") (.int 1)) (.int 0)]}
+
+theorem rule39_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (K : ExpBase I P) :
+    AntiderivRecHoldsF I P "x" rule39_nondegenerate.conditions rule39_nondegenerate.body
+        rule39_nondegenerate.result rule39_nondegenerate.integrals := by
+  refine L.reduction_exp (derivative% rule39_nondegenerate) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule39_nondegenerate, rule39, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero, Smooth, ExpSmooth] at hc hF hN ⊢
+  generalize env "f" = f, env "m" = m, env "F" = F, env "c" = c, env "a" = a, env "b" = b,
+      env "d" = d, env "e" = e at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : b * c ≠ 0 := by
+    rw [show b * c = b * c by ring]
+    exact mul_ne_zero (H4) (H3)
+  obtain ⟨hb1, hb1p⟩ := K.defined F (a * c) (b * c) 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (P.powDefined _) (by ring)) hv.1.2) (Or.inl hn1)
+  refine ⟨⟨⟨⟨hp1.1, H9⟩, L.cosh_defined _⟩, ⟨hp1.1, H9⟩, L.sinh_defined _⟩, ⟨⟨⟨⟨⟨⟨hp1.1,
+      mul_ne_zero (H1) (H7)⟩, H9⟩, L.sinh_defined _⟩, mul_ne_zero (H1) (H7)⟩, hb1,
+      mul_ne_zero (H1) (H7)⟩, fun h => absurd h (by decide), ⟨⟨⟨fun h => absurd h (by decide),
+      fun h => absurd h (by decide)⟩, fun _ => ⟨rfl, hb1, hb1p⟩⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, ?_⟩
+  generalize P.pow (f * x) m = X1 at *
+  generalize P.pow F (c * (a + b * x)) = X2 at *
+  generalize I.fn .sinh (d + e * x) = X3 at *
+  generalize I.ln F = X4 at *
+  generalize I.fn .cosh (d + e * x) = X5 at *
+  generalize eD1 : m + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule39_nondegenerate_fractional_real : rule39_nondegenerate.HoldsF .real :=
+    rule39_nondegenerate_reduction Laws.real (.real .none)
+
+theorem rule39_nondegenerate_fractional_complex : rule39_nondegenerate.HoldsF .complex :=
+    rule39_nondegenerate_reduction Laws.complex (.complex .none)
+
+/-- `rule40` where the denominators of the result are not zero. -/
+def rule40_nondegenerate : CRule := {rule40 with
+  id := rule40.id ++ "_nondegenerate"
+  conditions := rule40.conditions ++ [.ne (.app2 .add (.var "m") (.int 1)) (.int 0)]}
+
+theorem rule40_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (K : ExpBase I P) :
+    AntiderivRecHoldsF I P "x" rule40_nondegenerate.conditions rule40_nondegenerate.body
+        rule40_nondegenerate.result rule40_nondegenerate.integrals := by
+  refine L.reduction_exp (derivative% rule40_nondegenerate) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule40_nondegenerate, rule40, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero, Smooth, ExpSmooth] at hc hF hN ⊢
+  generalize env "f" = f, env "m" = m, env "F" = F, env "c" = c, env "a" = a, env "b" = b,
+      env "d" = d, env "e" = e at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : b * c ≠ 0 := by
+    rw [show b * c = b * c by ring]
+    exact mul_ne_zero (H4) (H3)
+  obtain ⟨hb1, hb1p⟩ := K.defined F (a * c) (b * c) 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (P.powDefined _) (by ring)) hv.1.2) (Or.inl hn1)
+  refine ⟨⟨⟨⟨hp1.1, H9⟩, L.sinh_defined _⟩, ⟨hp1.1, H9⟩, L.cosh_defined _⟩, ⟨⟨⟨⟨⟨⟨hp1.1,
+      mul_ne_zero (H1) (H7)⟩, H9⟩, L.cosh_defined _⟩, mul_ne_zero (H1) (H7)⟩, hb1,
+      mul_ne_zero (H1) (H7)⟩, fun h => absurd h (by decide), ⟨⟨⟨fun h => absurd h (by decide),
+      fun h => absurd h (by decide)⟩, fun _ => ⟨rfl, hb1, hb1p⟩⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, ?_⟩
+  generalize P.pow (f * x) m = X1 at *
+  generalize P.pow F (c * (a + b * x)) = X2 at *
+  generalize I.fn .cosh (d + e * x) = X3 at *
+  generalize I.ln F = X4 at *
+  generalize I.fn .sinh (d + e * x) = X5 at *
+  generalize eD1 : m + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule40_nondegenerate_fractional_real : rule40_nondegenerate.HoldsF .real :=
+    rule40_nondegenerate_reduction Laws.real (.real .none)
+
+theorem rule40_nondegenerate_fractional_complex : rule40_nondegenerate.HoldsF .complex :=
+    rule40_nondegenerate_reduction Laws.complex (.complex .none)
 
 end
 
