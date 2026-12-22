@@ -2,6 +2,8 @@
 # any proof there would be vacuous.  One row per rule and domain, with the argument.  The exporter
 # gives the domain the status "unsupported" and rejects a proof in it.  Under fractional_powers/1 a
 # real power with a non-integer exponent is defined only for a positive base.
+# Each row is proved in Lean: `<rule>_no_real_instance` or `<rule>_no_complex_instance` in
+# OSR/Rubi/C<chapter>/NoInstance.lean (OSR/Toolkit/NoInstance.lean has the statements).
 id	domain	reason
 integration.rubi_1_1_1_2_r28	real	m and n are not integers, so the integrand needs b*x > 0 and c + d*x > 0. The conditions say c <= 0 and -d/(b*c) <= 0 (so c is not 0); then d/b <= 0, d*x = (d/b)*(b*x) <= 0, and c + d*x < 0.
 integration.rubi_1_1_1_2_r29	real	m and n are not integers, so the integrand needs b*x > 0 and c + d*x > 0. The conditions say c <= 0 and -d/(b*c) <= 0 (so c is not 0); then d/b <= 0, d*x = (d/b)*(b*x) <= 0, and c + d*x < 0.
@@ -16,3 +18,226 @@ integration.rubi_7_3_3_r31	real	p is not an integer, so the integrand needs c + 
 integration.rubi_7_3_3_r33	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
 integration.rubi_7_3_3_r34	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
 integration.rubi_7_3_3_r75	real	p is not an integer, so the integrand needs c + d/x^2 > 0. With c = -a^2*d this is c*(1 - 1/(a^2*x^2)); arctanh(1/(a*x)) needs a^2*x^2 > 1, and the conditions say c <= 0.
+integration.rubi_1_1_1_2_r15	real	The conditions say a^2*b^2 < 0, and a real square is not negative.
+integration.rubi_1_1_1_2_r17	real	The conditions say a^2*b^2 < 0, and a real square is not negative.
+integration.rubi_1_1_2_2_r29	real	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2.
+integration.rubi_1_1_4_1_r4	real	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive.
+integration.rubi_1_2_1_5_r2	real	p and q are not integers, so the integrand needs a + b*x + c*x^2 > 0 and d + e*x + f*x^2 > 0. The conditions c*d = a*f and b*d = a*e make the first c/f times the second, and they say c/f <= 0.
+integration.rubi_1_2_1_6_r2	real	p and q are not integers, so the integrand needs a + b*x + c*x^2 > 0 and d + e*x + f*x^2 > 0. The conditions c*d = a*f and b*d = a*e make the first c/f times the second, and they say c/f <= 0.
+integration.rubi_1_2_1_7_r3	real	p and q are not integers, so the integrand needs a + b*x + c*x^2 > 0 and d + e*x + f*x^2 > 0. The conditions c*d = a*f and b*d = a*e make the first c/f times the second, and they say c/f <= 0.
+integration.rubi_1_2_1_7_r4	real	p and q are not integers, so the integrand needs a + b*x + c*x^2 > 0 and d + e*x + f*x^2 > 0. The conditions c*d = a*f and b*d = a*e make the first c/f times the second, and they say c/f <= 0.
+integration.rubi_1_2_1_9_p_r2	real	p and q are not integers, so the integrand needs a + b*x + c*x^2 > 0 and d + e*x + f*x^2 > 0. The conditions c*d = a*f and b*d = a*e make the first c/f times the second, and they say c/f <= 0.
+integration.release4173_1_2_2_1_r13	real	The conditions say c/a < 0 and (a <= 0) and (a >= 0 or c <= 0), with a and c not 0. Then a and c are both negative and c/a > 0.
+integration.rubi_9_1_r22	real	m and n are not integers, so the integrand needs a + b*v > 0 and c + d*v > 0. With b*c = a*d the first is b/d times the second, and the conditions say b/d <= 0.
+integration.rubi_1_3_3_misc_r16	real	m is a half-integer, so the integrand needs g + h*x + i*x^2 > 0, and its square root needs a + b*x + c*x^2 >= 0. With c*g = a*i and c*h = b*i the first is i/c times the second, and the conditions say i/c <= 0.
+integration.rubi_1_3_3_misc_r17	real	m is a half-integer, so the integrand needs g + i*x^2 > 0, and its square root needs a + c*x^2 >= 0. With c*g = a*i the first is i/c times the second, and the conditions say i/c <= 0.
+integration.rubi_1_3_3_misc_r18	real	m is a half-integer, so the integrand needs g + h*x + i*x^2 > 0, and its square root needs a + b*x + c*x^2 >= 0. With c*g = a*i and c*h = b*i the first is i/c times the second, and the conditions say i/c <= 0.
+integration.rubi_1_3_3_misc_r19	real	m is a half-integer, so the integrand needs g + i*x^2 > 0, and its square root needs a + c*x^2 >= 0. With c*g = a*i the first is i/c times the second, and the conditions say i/c <= 0.
+integration.rubi_3_1_4_r6	real	m = r - 1 is not an integer, so the integrand needs f*x > 0 and x > 0, and the conditions say f <= 0.
+integration.rubi_4_1_1_1_r19	real	2*n is not an integer, so the integrand needs a + b*sin(c + d*x) > 0. With a^2 = b^2 this is at most a + |a|, and the conditions say a <= 0.
+integration.rubi_4_1_2_1_r54	real	m is not an integer, so the integrand needs a + b*sin(e + f*x) > 0. With a^2 = b^2 this is at most a + |a|, and the conditions say a <= 0.
+integration.rubi_4_1_5_r1	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r1_nondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r21	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r22	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r40	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_6_r6	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_6_r10	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_1_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_1_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_1_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_1_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r2	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r3	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.source_4_3_1_2_r4	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi_4_3_1_2_r5	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r16	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r17	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r18	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r19	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r20	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r28	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r29	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_2_1_r2	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_4_3_2_1_r5	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r6	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.source_4_3_2_1_r12	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_2_1_r15	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_4_3_2_1_r21	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.source_4_3_2_1_r22	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r26	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r27	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r28	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r29	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r30	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r31	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi_4_3_2_1_r29	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r34	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi_4_3_2_1_r32	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r37	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r38	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r39	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r40	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r41	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r42	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r43	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.source_4_3_2_1_r41	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi_4_3_2_1_r42	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r1	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r3	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_4_3_3_1_r13	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_3_1_r13_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_3_1_r15	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi_4_3_3_1_r15	real	The conditions say A^2 + B^2 = 0 and A is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r28	real	The conditions say A^2 + B^2 = 0 and B is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_1_r5	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_1_r6	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_2_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_2_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_2_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_2_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_2_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_4_2_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_10_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.source_4_3_10_r9	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.source_4_3_10_r9_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi_4_3_10_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.source_4_3_10_r11	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi_4_3_10_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_10_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_10_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_10_r19	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_10_r21	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_4_3_10_r16	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_10_r27	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_5_1_2_r40	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
+integration.rubi_4_7_7_r5	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
+integration.rubi_4_7_7_r6	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
+integration.rubi_4_7_7_r15	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi_4_7_7_r15_nondegenerate	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi_4_7_7_r16	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi_4_7_8_r5	real	The conditions say p > 0 and b^2*d^2*p^2 + b^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi_4_7_8_r6	real	The conditions say p > 0 and b^2*d^2*p^2 + b^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi_4_7_8_r15	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi_4_7_8_r16	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.release4173_4_7_9_r100	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_4_7_9_r100_nondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_1_5_r27	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of c*x needs c^2*x^2 <= 1, and the conditions say d <= 0.
+integration.rubi_5_1_5_r28	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of c*x needs c^2*x^2 <= 1, and the conditions say d <= 0.
+integration.rubi_5_1_5_r31	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of c*x needs c^2*x^2 <= 1, and the conditions say d <= 0.
+integration.rubi_5_1_5_r32	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of c*x needs c^2*x^2 <= 1, and the conditions say d <= 0.
+integration.rubi_5_3_3_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_3_r2	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_4_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_4_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_4_r2	real	The conditions say c^2*d^2 + e^2 = 0, so e = 0 and c = 0 or d = 0. The integrand divides by c*x or by c, and by d + e*x, so one of its denominators is 0.
+integration.rubi_5_3_4_r3	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_4_r4	real	The conditions say c^2*d^2 + e^2 = 0, so e = 0 and c = 0 or d = 0. The integrand divides by c*x or by c, and by d + e*x, so one of its denominators is 0.
+integration.release4173_5_3_4_r6	real	The conditions say c^2*d^2 + e^2 = 0, so e = 0 and c = 0 or d = 0. The integrand divides by c*x or by c, and by d + e*x, so one of its denominators is 0.
+integration.source_5_3_4_r21	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.rubi_5_3_4_r22	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.rubi_5_3_4_r36	real	q is not an integer, so the integrand needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.source_5_3_4_r87	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.rubi_5_3_4_r88	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.rubi_5_3_4_r100	real	q is not an integer, so the integrand needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.release4173_5_3_4_r127	real	The conditions say c^2*f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_4_r115	real	The conditions say c^2*f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_4_r116	real	The conditions say c^2*f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_4_r9	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_4_r10	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_4_r150	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_4_r151	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_6_r7	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_6_r10	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_6_r39	real	p is not an integer, so the integrand needs c + d*x + e*x^2 > 0. With b*d = 2*a*e and b^2*c = e*(1 + a^2) this is e*((a + b*x)^2 + 1)/b^2, so e > 0 and c/(1 + a^2) = e/b^2 > 0, and the conditions say c/(1 + a^2) <= 0.
+integration.rubi_5_3_6_r5	real	The conditions say a^2*c^2 + d^2 = 0 and d is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_5_3_6_r6	real	The conditions say a^2*c^2 + d^2 = 0 and d is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.source_5_3_7_r51	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi_5_3_7_r52	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.source_5_3_7_r53	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi_5_3_7_r54	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.source_5_3_7_r59	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi_5_3_7_r60	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.source_5_3_7_r61	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi_5_3_7_r62	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi_5_5_1_r19	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of 1/(c*x) needs c^2*x^2 >= 1, so d < 0 and e > 0. The conditions say e <= 0 or d >= 0.
+integration.rubi_5_5_1_r20	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of 1/(c*x) needs c^2*x^2 >= 1, so d < 0 and e > 0. The conditions say e <= 0 or d >= 0.
+integration.rubi_5_5_1_r27	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of 1/(c*x) needs c^2*x^2 >= 1, so d < 0 and e > 0. The conditions say e <= 0 or d >= 0.
+integration.rubi_5_5_1_r28	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arcsin or arccos of 1/(c*x) needs c^2*x^2 >= 1, so d < 0 and e > 0. The conditions say e <= 0 or d >= 0.
+integration.rubi_6_7_7_r23	real	The conditions say f^2 + g^2 = 0 and f is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_6_7_7_r26	real	The conditions say f^2 + g^2 = 0 and f is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_6_7_7_r29	real	The conditions say f^2 + g^2 = 0 and f is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_6_7_7_r32	real	The conditions say f^2 + g^2 = 0, so f = g = 0, and the integrand divides by f + g*sinh(d + e*x), which is then 0.
+integration.source_6_7_9_r3	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi_6_7_9_r7	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi_6_7_9_r15	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi_7_1_3_r12	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_7_1_3_r13	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_7_1_4_r26	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_7_1_4_r27	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_7_1_5_r14	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.rubi_7_1_5_r16	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = c^2*d this is d*(1 + c^2*x^2), and the conditions say d <= 0.
+integration.rubi_7_1_6_r6	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_1_6_r11	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_1_6_r5	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_1_6_r8	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_1_6_r9	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_1_6_r7	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_1_6_r10	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi_7_2_5_r16	real	p is a half-integer, so the integrand needs d1 + e1*x = d1*(1 + c*x) > 0 and d2 + e2*x = d2*(1 - c*x) > 0; arccosh(c*x) needs c*x >= 1. Then d1 > 0 and d2 < 0, which the conditions exclude.
+integration.rubi_7_3_1_r40	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.source_7_3_4_r21	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(c*x) needs c^2*x^2 < 1, and the conditions say d <= 0.
+integration.rubi_7_3_1_r56	real	q is not an integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(c*x) needs c^2*x^2 < 1, and the conditions say d <= 0.
+integration.rubi_7_3_1_r106	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.source_7_3_4_r87	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(c*x) needs c^2*x^2 < 1, and the conditions say d <= 0.
+integration.rubi_7_3_1_r120	real	q is not an integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(c*x) needs c^2*x^2 < 1, and the conditions say d <= 0.
+integration.release4173_7_3_4_r137	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
+integration.rubi_7_3_1_r146	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
+integration.rubi_7_3_1_r147	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
+integration.rubi_7_3_1_r38	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi_7_3_1_r104	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi_7_3_3_r8	real	p is not an integer, so the integrand needs c + d*x > 0. With a^2*c^2 = d^2 and a^2*x^2 < 1 (for arctanh(a*x)), (d*x)^2 <= c^2, and the conditions say c <= 0, so c + d*x <= 0.
+integration.rubi_7_3_3_expo_r19	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_expo_r20	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r29	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r30	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = -a^2*c this is c*(1 - a^2*x^2); arctanh(a*x) needs a^2*x^2 < 1, and the conditions say c <= 0.
+integration.rubi_7_3_3_r36	real	p is not an integer, so the integrand needs c + d/x^2 > 0. 
+integration.rubi_7_3_3_r43	real	p is not an integer, so the integrand needs c + d*x + e*x^2 > 0. With b*d = 2*a*e and b^2*c + e*(1 - a^2) = 0 this is e*((a + b*x)^2 - 1)/b^2; arctanh(a + b*x) needs (a + b*x)^2 < 1, so e < 0 and c/(1 - a^2) = -e/b^2 > 0, and the conditions say c/(1 - a^2) <= 0.
+integration.rubi_7_3_3_r60	real	p is not an integer, so the integrand needs c + d/x > 0. With c^2 = a^2*d^2 and a^2*x^2 > 1 (for arctanh(1/(a*x))), (d/x)^2 <= c^2, and the conditions say c <= 0, so c + d/x <= 0.
+integration.rubi_7_5_1_r17	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arccosh(1/(c*x)) needs 0 < c*x <= 1, and the conditions say d < 0.
+integration.rubi_7_5_1_r18	real	The conditions say e = c^2*d, e > 0 and d < 0, but then e <= 0.
+integration.rubi_7_5_1_r25	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arccosh(1/(c*x)) needs 0 < c*x <= 1, and the conditions say d < 0.
+integration.rubi_7_5_1_r26	real	The conditions say e = c^2*d, e > 0 and d < 0, but then e <= 0.
+integration.rubi_4_7_5_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_8_1_r56	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_1_r57	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_1_r58	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_1_r59	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_1_r60	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_1_r61	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_2_r19	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_8_2_r20	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi_1_1_2_2_r29	complex	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2. An order condition over ℂ says that both sides are real.
+integration.rubi_1_1_4_1_r4	complex	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive. An order condition over ℂ says that both sides are real.
+integration.release4173_1_2_2_1_r13	complex	The conditions say c/a < 0 and (a <= 0) and (a >= 0 or c <= 0), with a and c not 0. Then a and c are both negative and c/a > 0. An order condition over ℂ says that both sides are real.

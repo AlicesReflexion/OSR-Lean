@@ -84,6 +84,7 @@ OSR/Rubi/C<chapter>/S<section>/Stated2.lean       generated: rules stated later 
 OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean     proofs of the unit's rules          (the holder edits)
 OSR/Rubi/C<chapter>/S<section>/Lemmas.lean        helpers shared by the section       (maintainers)
 OSR/Rubi/C<chapter>/S<section>/Lemmas/<Name>.lean new shared helpers                  (anyone adds)
+OSR/Rubi/C<chapter>/NoInstance.lean               rules without an instance, proved   (with data/no-instance.tsv)
 OSR/Toolkit/<Concept>.lean                        general toolkits                    (anyone adds new ones)
 OSR/Heads/<Name>.lean                             meanings of functions and helpers   (reviewed separately)
 ```

@@ -254,17 +254,6 @@ open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
 
-theorem r479c100Nondeg_real_empty (env : String → ℝ)
-    (gs : ∀ c ∈ rule100_nondegenerate.conditions,c.Holds .real env) : False := by
-  have h := gs _ (show rule100.conditions[0]! ∈ rule100_nondegenerate.conditions by simp [rule100,rule100_nondegenerate])
-  have b := gs _ (show (.ne (.var "b") (.int 0)) ∈ rule100_nondegenerate.conditions by simp [rule100,rule100_nondegenerate])
-  norm_num [rule100,rule100_nondegenerate,Cond.Holds,Defined,eval,Interp.real] at h b
-  apply b
-  nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")]
-
-theorem rule100_nondegenerate_real : rule100_nondegenerate.Holds .real := by
-  intro env gs;exact (r479c100Nondeg_real_empty env gs).elim
-
 theorem rule100_nondegenerate_complex : rule100_nondegenerate.Holds .complex := by
   intro env gs t source
   have h := gs _ (show rule100.conditions[0]! ∈ rule100_nondegenerate.conditions by simp [rule100,rule100_nondegenerate])
@@ -1249,10 +1238,6 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-theorem euler_real (a b v : ℝ) (h : a ^ 2 + b ^ 2 = 0) (hb : b ≠ 0) :
-    a * Interp.real.cos v + b * Interp.real.sin v = a * Interp.real.exp (-(a * b⁻¹ * v)) :=
-  absurd h (by positivity)
-
 theorem euler_complex (a b v : ℂ) (h : a ^ 2 + b ^ 2 = 0) (hb : b ≠ 0) :
     a * Interp.complex.cos v + b * Interp.complex.sin v = a * Interp.complex.exp (-(a * b⁻¹ * v)) := by
   change a * Complex.cos v + b * Complex.sin v = a * Complex.exp (-(a * b⁻¹ * v))
@@ -1291,9 +1276,6 @@ theorem r479c100Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   rw [hE a b v_ h0 hb] at *
   exact ⟨⟨Or.inl hb, hF⟩, fun Φ h1 => h1⟩
 
-theorem rule100_nondegenerate_fractional_real : rule100_nondegenerate.HoldsF .real :=
-  r479c100Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real euler_real
-
 theorem rule100_nondegenerate_fractional_complex : rule100_nondegenerate.HoldsF .complex :=
   r479c100Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex euler_complex
 
@@ -1312,16 +1294,6 @@ theorem OSR.Rubi.S4_7_9.rule100_fractional_complex : OSR.Rubi.S4_7_9.rule100.Hol
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_7_9.rule100_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_7_9.rule100, OSR.Rubi.S4_7_9.rule100_nondegenerate]) (by simp)
     OSR.Rubi.S4_7_9.rule100_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S4_7_9.rule100_fractional_real : OSR.Rubi.S4_7_9.rule100.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_7_9.rule100_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule100, OSR.Rubi.S4_7_9.rule100_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule100_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S4_7_9.rule100_real : OSR.Rubi.S4_7_9.rule100.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule100_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule100, OSR.Rubi.S4_7_9.rule100_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule100_nondegenerate_real
 
 theorem OSR.Rubi.S4_7_9.rule78_complex : OSR.Rubi.S4_7_9.rule78.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S4_7_9.rule78_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "d")) (.int 0))]

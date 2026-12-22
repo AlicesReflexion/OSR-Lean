@@ -1284,6 +1284,39 @@ def linear_variables(P, constraints: list, R, ctx: Ctx) -> list:
     return out + extra
 
 
+def subst_pattern(t, v: str, e):
+    """Replace the pattern atom `v_` in t."""
+    if isinstance(t, list):
+        return [t[0]] + [subst_pattern(a, v, e) for a in t[1:]]
+    return e if t == v + "_" else t
+
+
+def tied_variables(P, constraints: list, R, ctx: Ctx):
+    """EqQ[v, e] on a wildcard `v_` of the pattern, with e in the variables that LinearQ reads: v is
+    then e, as a function of x, so it is replaced by e and the condition is dropped.  (Read as a
+    number independent of x, v would contradict the condition that the coefficient of x in e is
+    not 0.)  Returns the pattern, constraints and result without such v, and [(v, e, condition)]."""
+    pats, tied = pattern_atoms(P, {}), []
+
+    def side(v, e) -> bool:
+        return (isinstance(v, str) and pats.get(vname(v)) == {vname(v) + "_"}
+                and vname(v) not in ctx.freeq | set(ctx.linear) | {ctx.x}
+                and bool({vname(a) for a in atoms(e, set())} & set(ctx.linear)))
+
+    for c in constraints:
+        if not (isinstance(c, list) and len(c) == 3 and c[0] == "EqQ"):
+            continue
+        for v, e in ((c[1], c[2]), (c[2], c[1])):
+            if side(v, e) and vname(v) not in {t[0] for t in tied}:
+                tied.append((vname(v), e, c))
+                break
+    constraints = [c for c in constraints if not any(c is t[2] for t in tied)]
+    for v, e, _ in tied:
+        constraints = [subst_term(k, {v: e}) for k in constraints]
+        P, R = subst_pattern(P, v, e), subst_term(R, {v: e})
+    return P, constraints, R, tied
+
+
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
               shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
@@ -1312,6 +1345,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         ctx.used |= shaped.used
     rubi_pattern, nonzero_notes = si.parse_full_form(pattern), []
     constraints = linear_variables(P, constraints, R, ctx)
+    P, constraints, R, tied = tied_variables(P, constraints, R, ctx)
     # With[{q = e, …}, body] and Condition[body, c] in the result
     extra = []
     pending: list = []
@@ -1462,7 +1496,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         "eq_independent": eq_extra, "unbound": unbound, "optional": optional, "helpers": sorted(ctx.helpers),
         "roots": sorted(ctx.roots), "with": ctx.with_used,
         "heuristics": st.heuristics, "signs": st.signs,
-        "options": st.options, "form_tests": st.form_tests, "linear": dict(ctx.linear),
+        "options": st.options, "form_tests": st.form_tests, "linear": dict(ctx.linear), "tied": tied,
         "features": sorted(ctx.features),
         "conditions_text": "; ".join(si.full_form_text(c) if hasattr(si, "full_form_text") else ff(c)
                                      for c in rubi_constraints if not (isinstance(c, list) and c[0] == "FreeQ")),
@@ -1637,6 +1671,12 @@ STATED2_NOTE = (" with its second batch of semantics (LinearQ, D and Coefficient
 V2_NOTE = " with core v2 constructs (docs/core-v2.md)"
 
 
+def tied_findings(rule: dict) -> list[str]:
+    return [f"identity: RUBI's {ff(c)} compares {v} with {ff(e)} as functions of x (Mathematica's "
+            f"PossibleZeroQ of the difference), so {v} is stated as {ff(e)}."
+            for v, e, c in rule.get("tied", ())]
+
+
 def findings(rule: dict) -> list[str]:
     out = ["stated: transcribed mechanically by " + GENERATOR
            + (V2_NOTE if rule.get("v2") else STATED2_NOTE if rule["features"] else "")
@@ -1689,6 +1729,7 @@ def findings(rule: dict) -> list[str]:
                 f"{v0}, {v1} and {v2} independent of x and the conditions {v2} ≠ 0 and ({v0} ≠ 0 or "
                 f"{v1} ≠ 0), read on values as NeQ is; Coefficient[{v}, x, k] is read as {v0}, {v1}, "
                 f"{v2} or 0 for k = 0, 1, 2 or more.")
+    out += tied_findings(rule)
     if "identity" in rule["features"]:
         out.append("identity: RUBI's EqQ and NeQ between terms that depend on x compare them as "
                    "functions of x (Mathematica's PossibleZeroQ of the difference); both are "
@@ -1776,6 +1817,7 @@ def findings_v2(rule: dict) -> list[str]:
         out.append(
             "identity: RUBI's EqQ between terms that depend on x compares them as functions of x; "
             "it is stated as osr1#identity (both sides defined at every x, and equal).")
+    out += tied_findings(rule)
     if rule.get("real_empty"):
         out.append(
             "conditions: over ℝ the rule has no instance (data/no-instance.tsv), so a proof there "

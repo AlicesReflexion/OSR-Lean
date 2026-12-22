@@ -844,9 +844,6 @@ theorem rubi477r15Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   subst hw1 hw2
   grind
 
-theorem rule15_nondegenerate_fractional_real : rule15_nondegenerate.HoldsF .real :=
-  rubi477r15Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-
 theorem rule15_nondegenerate_fractional_complex : rule15_nondegenerate.HoldsF
   .complex :=
   rubi477r15Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
@@ -1138,11 +1135,6 @@ theorem OSR.Rubi.S4_7_7.rule15_fractional_complex : OSR.Rubi.S4_7_7.rule15.Holds
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_7_7.rule15_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_7_7.rule15, OSR.Rubi.S4_7_7.rule15_nondegenerate]) (by simp)
     OSR.Rubi.S4_7_7.rule15_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S4_7_7.rule15_fractional_real : OSR.Rubi.S4_7_7.rule15.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_7_7.rule15_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_7.rule15, OSR.Rubi.S4_7_7.rule15_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_7.rule15_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S4_7_7.rule7_fractional_complex : OSR.Rubi.S4_7_7.rule7.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_7_7.rule7_nondegenerate) rfl []

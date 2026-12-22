@@ -347,14 +347,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-/-- A real sum of squares cannot vanish when b is nonzero. -/
-theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
-  intro env guards
-  have g := guards _ (show rule1.conditions[0]! ∈ rule1_nondegenerate.conditions by simp [rule1,rule1_nondegenerate])
-  have hb := guards (.ne (.var "b") (.int 0)) (by simp [rule1_nondegenerate])
-  norm_num [rule1, Cond.Holds, Defined, eval, Interp.real] at g hb
-  exact (hb (by nlinarith [sq_nonneg (env "a"),sq_nonneg (env "b")])).elim
-
 end
 
 section
@@ -1574,9 +1566,6 @@ theorem rubi415r1Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
   subst hz1
   grind
 
-theorem rule1_nondegenerate_fractional_real : rule1_nondegenerate.HoldsF .real :=
-  rubi415r1Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
-
 theorem rule1_nondegenerate_fractional_complex : rule1_nondegenerate.HoldsF .complex :=
   rubi415r1Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 
@@ -1595,16 +1584,6 @@ theorem OSR.Rubi.S4_1_5.rule1_fractional_complex : OSR.Rubi.S4_1_5.rule1.HoldsF 
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_5.rule1_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_1_5.rule1, OSR.Rubi.S4_1_5.rule1_nondegenerate]) (by simp)
     OSR.Rubi.S4_1_5.rule1_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S4_1_5.rule1_fractional_real : OSR.Rubi.S4_1_5.rule1.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_5.rule1_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_5.rule1, OSR.Rubi.S4_1_5.rule1_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_5.rule1_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S4_1_5.rule1_real : OSR.Rubi.S4_1_5.rule1.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_5.rule1_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_5.rule1, OSR.Rubi.S4_1_5.rule1_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_5.rule1_nondegenerate_real
 
 theorem OSR.Rubi.S4_1_5.rule23_fractional_complex : OSR.Rubi.S4_1_5.rule23.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_5.rule23_nondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]

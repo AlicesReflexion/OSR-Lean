@@ -45,24 +45,6 @@ local syntax "normalise" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-/-- The nonpositive scalar guard makes the reciprocal square root undefined
-on the real source domain. -/
-theorem rule95_source_real : rule95_source.Holds .real := by
-  intro env guards t source
-  have hw := source.self_of_nhds
-  have he := guards _ (show rule95_source.conditions[0]! ∈ rule95_source.conditions by simp [rule95_source])
-  have hd := guards _ (show rule95_source.conditions[3]! ∈ rule95_source.conditions by simp [rule95_source])
-  normalise [rule95_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at he hd
-  have bound : -1 < env "c" * t ∧ env "c" * t < 1 := by
-    simpa [rule95_source, eval, Interp.real] using hw.1.1.2.2.2
-  have hd0 : env "d" ≤ 0 := by grind
-  have fac : 0 ≤ 1 - (env "c" * t)^2 := by
-    nlinarith [mul_nonneg (show 0 ≤ 1 - env "c" * t by linarith [bound.2]) (show 0 ≤ 1 + env "c" * t by linarith [bound.1])]
-  have nonpos : env "d" + env "e" * t^2 ≤ 0 := by
-    linear_combination (norm := (ring_nf; exact le_rfl)) (t^2) * he + (mul_nonpos_of_nonpos_of_nonneg hd0 fac)
-  have hz := Real.sqrt_eq_zero_of_nonpos nonpos
-  normalise [rule95_source, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, hz] at hw
-
 end
 
 section

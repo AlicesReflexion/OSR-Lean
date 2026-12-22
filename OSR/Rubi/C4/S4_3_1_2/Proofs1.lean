@@ -213,16 +213,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- The real sum-of-squares guard forces both coefficients to vanish. -/
-theorem rule4_source_real : rule4_source.Holds .real := by
-  intro env guards t dom
-  have g := guards _ (show rule4_source.conditions[0]! ∈ rule4_source.conditions by simp [rule4_source])
-  norm_num [rule4_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at g
-  obtain ⟨ha,hb⟩ := Toolkit.zeroPair g
-  have pt := dom.self_of_nhds
-  exfalso
-  simp [rule4_source, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, ha, hb] at pt
-
 end
 
 section

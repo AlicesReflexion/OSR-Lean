@@ -139,12 +139,6 @@ theorem rubi1141r4_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hw1 hz3
   grind
 
-theorem rule4_fractional_real : rule4.HoldsF .real :=
-  rubi1141r4_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real
-
-theorem rule4_fractional_complex : rule4.HoldsF .complex :=
-  rubi1141r4_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
-
 omit [CharZero 𝕜] in
 /-- 1.1.4.1 #5: lowering `p` by 1. -/
 theorem rubi1141r5_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

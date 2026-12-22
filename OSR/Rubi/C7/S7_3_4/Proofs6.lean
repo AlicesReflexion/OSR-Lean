@@ -183,21 +183,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem mixedTanhLog_empty (env:String→ℝ) (_gs:∀ g ∈ rule137.conditions,g.Holds .real env)
-    (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule137.body) : False := by
-  norm_num [rule137,Defined,eval,Interp.real] at h
-  apply Toolkit.separateCharts (w:=env "c"*z)
-  · apply mul_ne_zero <;> tauto
-  · tauto
-  · tauto
-  · rw [mul_inv_rev];tauto
-  · rw [mul_inv_rev];tauto
-
-theorem rule137_real : rule137.Holds .real := by
-  change AntiderivHoldsUnder Interp.real "x" rule137.conditions rule137.body rule137.result
-  intro env gs t source
-  exact False.elim (mixedTanhLog_empty env gs t source.self_of_nhds)
-
 end
 
 section

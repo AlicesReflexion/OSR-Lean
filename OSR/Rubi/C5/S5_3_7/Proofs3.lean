@@ -29,33 +29,6 @@ namespace OSR.Rubi.S5_3_7
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- A real square cannot have the source rules' required value of minus one. -/
-theorem impossibleSquare (env : String → ℝ)
-    (h : (Cond.eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2))
-          (.int (-1))).Holds Interp.real env) : False := by
-  norm_num [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
-  nlinarith [sq_nonneg (env "c" - env "d")]
-
-/-- Empty real guard: (c-d)² = -1. -/
-theorem rule53_source_real : rule53_source.Holds .real := by
-  intro env guards
-  exact (impossibleSquare env (guards _ (by simp [rule53_source]))).elim
-
-/-- Empty real guard: (c-d)² = -1. -/
-theorem rule55_source_real : rule55_source.Holds .real := by
-  intro env guards
-  exact (impossibleSquare env (guards _ (by simp [rule55_source]))).elim
-
-/-- Empty real guard: (c-d)² = -1. -/
-theorem rule61_source_real : rule61_source.Holds .real := by
-  intro env guards
-  exact (impossibleSquare env (guards _ (by simp [rule61_source]))).elim
-
-/-- Empty real guard: (c-d)² = -1. -/
-theorem rule63_source_real : rule63_source.Holds .real := by
-  intro env guards
-  exact (impossibleSquare env (guards _ (by simp [rule63_source]))).elim
-
 end
 
 section

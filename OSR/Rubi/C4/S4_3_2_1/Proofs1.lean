@@ -100,59 +100,10 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- The real sum-of-squares guard forces both coefficients to vanish. -/
-theorem rule25_source_real : rule25_source.Holds .real := by
-  intro env guards t dom
-  have g := guards _ (show rule25_source.conditions[1]! ∈ rule25_source.conditions by simp [rule25_source])
-  norm_num [rule25_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at g
-  obtain ⟨ha,hb⟩ := Toolkit.zeroPair g
-  have det := guards _ (show rule25_source.conditions[0]! ∈ rule25_source.conditions by simp [rule25_source])
-  simp [rule25_source, Cond.Holds, Defined, eval, Interp.real, ha, hb] at det
-
 end
 
 section
 open OSR OSR.Calculus
-
-theorem r5_empty (env : String → ℝ) (gs : ∀ g∈rule5.conditions, g.Holds .real env) : False :=
-  Toolkit.impossible env (gs rule5.conditions[0] (by exact List.getElem_mem ..))
-    (gs rule5.conditions[1] (by exact List.getElem_mem ..))
-
-theorem rule5_real : rule5.Holds .real := by
-  intro env gs
-  exact (r5_empty env gs).elim
-
-theorem r6_empty (env : String → ℝ) (gs : ∀ g∈rule6.conditions, g.Holds .real env) : False :=
-  Toolkit.impossible env (gs rule6.conditions[0] (by exact List.getElem_mem ..))
-    (gs rule6.conditions[1] (by exact List.getElem_mem ..))
-
-theorem rule6_real : rule6.Holds .real := by
-  intro env gs
-  exact (r6_empty env gs).elim
-
-theorem r21_empty (env : String → ℝ) (gs : ∀ g∈rule21.conditions, g.Holds .real env) : False :=
-  Toolkit.impossible env (gs rule21.conditions[0] (by exact List.getElem_mem ..))
-    (gs rule21.conditions[2] (by exact List.getElem_mem ..))
-
-theorem rule21_real : rule21.Holds .real := by
-  intro env gs
-  exact (r21_empty env gs).elim
-
-theorem r26_empty (env : String → ℝ) (gs : ∀ g∈rule26.conditions, g.Holds .real env) : False :=
-  Toolkit.impossible env (gs rule26.conditions[0] (by exact List.getElem_mem ..))
-    (gs rule26.conditions[1] (by exact List.getElem_mem ..))
-
-theorem rule26_real : rule26.Holds .real := by
-  intro env gs
-  exact (r26_empty env gs).elim
-
-theorem r27_empty (env : String → ℝ) (gs : ∀ g∈rule27.conditions, g.Holds .real env) : False :=
-  Toolkit.impossible env (gs rule27.conditions[0] (by exact List.getElem_mem ..))
-    (gs rule27.conditions[1] (by exact List.getElem_mem ..))
-
-theorem rule27_real : rule27.Holds .real := by
-  intro env gs
-  exact (r27_empty env gs).elim
 
 end
 
@@ -1592,44 +1543,6 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
-/-- 4.3.2.1 #5: raising `m` by 1; over `ℝ`, `a ^ 2 + b ^ 2 = 0` leaves no case. -/
-theorem r5_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (sq : ∀ a b : 𝕜, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0) :
-    AntiderivRecHoldsF I P "x" rule5.conditions rule5.body
-      rule5.result rule5.integrals := by
-  intro env hcs t hF
-  simp [rule5, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have hz : a ^ 2 + b ^ 2 = 0 := by tauto
-  have hn : ¬b * c + -(a * d) = 0 := by tauto
-  obtain ⟨rfl, rfl⟩ := sq _ _ hz
-  simp at hn
-
-theorem rule5_fractional_real : rule5.HoldsF .real :=
-  r5_holdsF Interp.real PowerExt.real PowerCalc.real S4_3.real_sq
-
-omit [CharZero 𝕜] in
-/-- 4.3.2.1 #6: rewriting as another integral; over `ℝ`, `a ^ 2 + b ^ 2 = 0` leaves no case. -/
-theorem r6_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (sq : ∀ a b : 𝕜, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0) :
-    AntiderivRecHoldsF I P "x" rule6.conditions rule6.body
-      rule6.result rule6.integrals := by
-  intro env hcs t hF
-  simp [rule6, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have hz : a ^ 2 + b ^ 2 = 0 := by tauto
-  have hn : ¬b * c + -(a * d) = 0 := by tauto
-  obtain ⟨rfl, rfl⟩ := sq _ _ hz
-  simp at hn
-
-theorem rule6_fractional_real : rule6.HoldsF .real :=
-  r6_holdsF Interp.real PowerExt.real PowerCalc.real S4_3.real_sq
-
-omit [CharZero 𝕜] in
 /-- 4.3.2.1 #7: lowering `m` by 1. -/
 theorem rubi4321r7Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (tand : ∀ a b t, I.tanDefined (a + b * t) →
@@ -1782,65 +1695,6 @@ theorem rule24_nondegenerate_fractional_real : rule24_nondegenerate.HoldsF .real
 
 theorem rule24_nondegenerate_fractional_complex : rule24_nondegenerate.HoldsF .complex :=
   rubi4321r21Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
-
-omit [CharZero 𝕜] in
-/-- 4.3.2.1 #21: raising `m` by 1; over `ℝ`, `a ^ 2 + b ^ 2 = 0` leaves no case. -/
-theorem r21_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (sq : ∀ a b : 𝕜, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0) :
-    AntiderivRecHoldsF I P "x" rule21.conditions rule21.body
-      rule21.result rule21.integrals := by
-  intro env hcs t hF
-  simp [rule21, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have hz : a ^ 2 + b ^ 2 = 0 := by tauto
-  have hn : ¬b * c + -(a * d) = 0 := by tauto
-  obtain ⟨rfl, rfl⟩ := sq _ _ hz
-  simp at hn
-
-theorem rule21_fractional_real : rule21.HoldsF .real :=
-  r21_holdsF Interp.real PowerExt.real PowerCalc.real S4_3.real_sq
-
-omit [CharZero 𝕜] in
-/-- 4.3.2.1 #26: lowering `m` by 1 and raising `n` by 1; over `ℝ`, `a ^ 2 + b ^ 2 = 0` leaves no
-  case. -/
-theorem r26_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (sq : ∀ a b : 𝕜, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0) :
-    AntiderivRecHoldsF I P "x" rule26.conditions rule26.body
-      rule26.result rule26.integrals := by
-  intro env hcs t hF
-  simp [rule26, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m, env "n" = n at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have hz : a ^ 2 + b ^ 2 = 0 := by tauto
-  have hn : ¬b * c + -(a * d) = 0 := by tauto
-  obtain ⟨rfl, rfl⟩ := sq _ _ hz
-  simp at hn
-
-theorem rule26_fractional_real : rule26.HoldsF .real :=
-  r26_holdsF Interp.real PowerExt.real PowerCalc.real S4_3.real_sq
-
-omit [CharZero 𝕜] in
-/-- 4.3.2.1 #27: raising `m` by 1 and lowering `n` by 1; over `ℝ`, `a ^ 2 + b ^ 2 = 0` leaves no
-  case. -/
-theorem r27_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (sq : ∀ a b : 𝕜, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0) :
-    AntiderivRecHoldsF I P "x" rule27.conditions rule27.body
-      rule27.result rule27.integrals := by
-  intro env hcs t hF
-  simp [rule27, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m, env "n" = n at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have hz : a ^ 2 + b ^ 2 = 0 := by tauto
-  have hn : ¬b * c + -(a * d) = 0 := by tauto
-  obtain ⟨rfl, rfl⟩ := sq _ _ hz
-  simp at hn
-
-theorem rule27_fractional_real : rule27.HoldsF .real :=
-  r27_holdsF Interp.real PowerExt.real PowerCalc.real S4_3.real_sq
 
 /-- 4.3.2.1 #5 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/

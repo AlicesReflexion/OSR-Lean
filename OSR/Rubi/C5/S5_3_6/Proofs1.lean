@@ -179,11 +179,6 @@ theorem OSR.Rubi.S5_3_6.rule7_complex : OSR.Rubi.S5_3_6.rule7.Holds .complex :=
     (by simp [OSR.Rubi.S5_3_6.rule7, OSR.Rubi.S5_3_6.rule7_nondegenerate]) (by simp)
     OSR.Rubi.S5_3_6.rule7_nondegenerate_complex
 
-theorem OSR.Rubi.S5_3_6.rule7_real : OSR.Rubi.S5_3_6.rule7.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_6.rule7_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S5_3_6.rule7, OSR.Rubi.S5_3_6.rule7_nondegenerate]) (by simp)
-    OSR.Rubi.S5_3_6.rule7_nondegenerate_real
-
 theorem OSR.Rubi.S5_3_6.rule13_real : OSR.Rubi.S5_3_6.rule13.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_6.rule13_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.var "n")) (.int 0))]
     (by simp [OSR.Rubi.S5_3_6.rule13, OSR.Rubi.S5_3_6.rule13_nondegenerate]) (by
