@@ -1023,20 +1023,6 @@ open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 variable [CharZero K]
 
-theorem r1213c28_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_2_1_3.rule28.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_2_1_3.rule28.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_2_1_3.rule28.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_2_1_3.rule28.result := by
-  let env (s:String) : K := if s="e" ∨ s="g" ∨ s="p" then (0:K) else 1
-  refine ⟨env,1,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_2_1_3.rule28,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    filter_upwards [eventually_ne_nhds (show (1:K)≠0 by norm_num)] with z nz
-    norm_num [Rubi.S1_2_1_3.rule28,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,nz]
-  · norm_num [Rubi.S1_2_1_3.rule28,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_2_1_3.rule28,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
 end
 
 section

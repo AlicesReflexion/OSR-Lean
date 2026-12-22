@@ -80,6 +80,14 @@ def append(value: str, new: list[str]) -> str:
     return f"{value} ++\n    [{', '.join(new)}]"
 
 
+def in_scope(value: str, source: Block, b: Block, lib: Library) -> str:
+    """The conditions of `source`, with full names where `b` would read a name in another way."""
+    def name(m: re.Match) -> str:
+        c = lib.resolve(m[0], source)
+        return m[0] if c is None or lib.resolve(m[0], b) is c else "_root_." + c.name
+    return "".join(p if p.startswith('"') else IDENT.sub(name, p) for p in re.split(r'("[^"]*")', value))
+
+
 def freeze(b: Block, old: dict[str, str], lib: Library) -> str | None:
     """A definition built from rules in `old` (full name -> their conditions), with the conditions
     it had; None if it does not depend on theirs."""
@@ -93,7 +101,7 @@ def freeze(b: Block, old: dict[str, str], lib: Library) -> str | None:
             c = lib.resolve(t.removesuffix(".conditions"), b)
             if c is not None and c.name in old:
                 uses = True
-                v = old[c.name]
+                v = in_scope(old[c.name], c, b, lib)
                 return v if v.startswith("[") and value_end(v, 1) == len(v) - 1 else f"({v})"
         return t
     parts = re.split(r'("[^"]*"|/-.*?-/)', text, flags=re.S)
@@ -103,5 +111,5 @@ def freeze(b: Block, old: dict[str, str], lib: Library) -> str | None:
     x = base(b)
     c = lib.resolve(x, b) if x else None
     if c is not None and c.name in old:
-        return set_conditions(b, old[c.name])
+        return set_conditions(b, in_scope(old[c.name], c, b, lib))
     return None

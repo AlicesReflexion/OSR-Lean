@@ -321,40 +321,11 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-theorem r4521c21_a_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (Rubi.S4_5_2_1.rule21.conditions ++ extra) Rubi.S4_5_2_1.rule21.body Rubi.S4_5_2_1.rule21.result Rubi.S4_5_2_1.rule21.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ Rubi.S4_5_2_1.rule21.conditions ++ extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) Rubi.S4_5_2_1.rule21.body) : env "a" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := residual_defined_of_holds Rubi.S4_5_2_1.rule21.body Rubi.S4_5_2_1.rule21.result Rubi.S4_5_2_1.rule21.integrals[0]!.2 _ valid env gs t hs
-  norm_num [Rubi.S4_5_2_1.rule21,Defined,eval,Interp.real,recEnv] at h
-  tauto
-
-theorem r4541c20_a_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (Rubi.S4_5_4_1.rule20.conditions ++ extra) Rubi.S4_5_4_1.rule20.body Rubi.S4_5_4_1.rule20.result Rubi.S4_5_4_1.rule20.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ Rubi.S4_5_4_1.rule20.conditions ++ extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) Rubi.S4_5_4_1.rule20.body) : env "a" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := residual_defined_of_holds Rubi.S4_5_4_1.rule20.body Rubi.S4_5_4_1.rule20.result Rubi.S4_5_4_1.rule20.integrals[0]!.2 _ valid env gs t hs
-  norm_num [Rubi.S4_5_4_1.rule20,Defined,eval,Interp.real,recEnv] at h
-  tauto
-
-theorem r4541c21_a_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (Rubi.S4_5_4_1.rule21.conditions ++ extra) Rubi.S4_5_4_1.rule21.body Rubi.S4_5_4_1.rule21.result Rubi.S4_5_4_1.rule21.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ Rubi.S4_5_4_1.rule21.conditions ++ extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) Rubi.S4_5_4_1.rule21.body) : env "a" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := residual_defined_of_holds Rubi.S4_5_4_1.rule21.body Rubi.S4_5_4_1.rule21.result Rubi.S4_5_4_1.rule21.integrals[0]!.2 _ valid env gs t hs
-  norm_num [Rubi.S4_5_4_1.rule21,Defined,eval,Interp.real,recEnv] at h
-  tauto
-
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-/-- The residual has a literal 3/2 exponent for every environment. -/
-theorem r4512c67_residual_undefined (env:String → ℝ) (t:ℝ) :
-    ¬ Defined Interp.real (Function.update env "x" t) Rubi.S4_5_1_2.rule67.integrals[0]!.2 := by
-  norm_num [Rubi.S4_5_1_2.rule67,Defined,eval,Interp.real,intValue_real_three_halves_eq_none,div_eq_mul_inv]
 
 end
 

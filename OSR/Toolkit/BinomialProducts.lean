@@ -933,13 +933,6 @@ section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 
-/-- Every defined instance of the unmodified output must have a nonzero
-determinant, including when a coefficient numerator also vanishes. -/
-theorem lp43AlgebraCounterexample_necessary (I : Interp K) (env : String → K) (ok : Defined I env Rubi.S1_1_2_5.rule2.result) :
-    env "b"*env "c" - env "a"*env "d"≠0 := by
-  have im : I.toInt? (-1:K)=some (-1) := (I.toInt?_eq _ _).2 (by simp)
-  simpa [Rubi.S1_1_2_5.rule2,Defined,eval,im,sub_eq_add_neg] using ok
-
 def bad (s:String) : K := if s="b" ∨ s="d" ∨ s="f" then 0 else 1
 
 end
@@ -1209,20 +1202,6 @@ open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 variable [CharZero K]
 
-theorem r1122c3_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_2.rule3.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_2.rule3.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_2.rule3.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_2.rule3.result := by
-  let env (s:String) : K := if s="p" then (-2:K) else if s="a" then (0:K) else 1
-  refine ⟨env,1,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_2.rule3,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    filter_upwards [eventually_ne_nhds (show (1:K)≠0 by norm_num)] with z nz
-    norm_num [Rubi.S1_1_2_2.rule3,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,nz]
-  · norm_num [Rubi.S1_1_2_2.rule3,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_2.rule3,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
 theorem r1124c2_failure (I : Interp K) : ∃ (env : String → K) (t:K),
     (∀ g∈Rubi.S1_1_2_4.rule2.conditions, g.Holds I env) ∧
     (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_4.rule2.body) ∧
@@ -1258,64 +1237,6 @@ theorem r1124c3_failure (I : Interp K) : ∃ (env : String → K) (t:K),
     norm_num [Rubi.S1_1_2_4.rule3,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,hz,hp,nz]
   · norm_num [Rubi.S1_1_2_4.rule3,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
   · norm_num [Rubi.S1_1_2_4.rule3,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
-theorem r1124c22_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_4.rule22.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_4.rule22.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_4.rule22.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_4.rule22.result := by
-  let env (s:String) : K := if s="p" then (-2:K) else if s="a" then (0:K) else 1
-  refine ⟨env,1,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_4.rule22,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    filter_upwards [eventually_ne_nhds (show (1:K)≠0 by norm_num)] with z nz
-    norm_num [Rubi.S1_1_2_4.rule22,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,nz]
-  · norm_num [Rubi.S1_1_2_4.rule22,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_4.rule22,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
-theorem r1127c10_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_7.rule10.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_7.rule10.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_7.rule10.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_7.rule10.result := by
-  let env (s:String) : K := if s="a" ∨ s="p" then (-1:K) else if s="n" then (0:K) else 1
-  refine ⟨env,2,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_7.rule10,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    have H := (show ContinuousAt (fun w:K => -1+w^2) 2 by fun_prop).tendsto.eventually (eventually_ne_nhds (show (-1+(2:K)^2)≠0 by norm_num))
-    filter_upwards [H] with z hz
-    norm_num at hz
-    norm_num [Rubi.S1_1_2_7.rule10,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,hz]
-  · norm_num [Rubi.S1_1_2_7.rule10,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_7.rule10,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
-theorem r1129c6_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_9.rule6.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_9.rule6.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_9.rule6.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_9.rule6.result := by
-  let env (s:String) : K := if s="b" then (-2:K) else if s="d" then (2:K) else if s="a" ∨ s="c" ∨ s="e" then (0:K) else 1
-  refine ⟨env,1,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_9.rule6,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    filter_upwards [eventually_ne_nhds (show (1:K)≠0 by norm_num)] with z nz
-    norm_num [Rubi.S1_1_2_9.rule6,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,nz]
-  · norm_num [Rubi.S1_1_2_9.rule6,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_9.rule6,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
-theorem r1129c26_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_9.rule26.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_9.rule26.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_9.rule26.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_9.rule26.result := by
-  let env (s:String) : K := if s="e" ∨ s="g" ∨ s="p" then (0:K) else 1
-  refine ⟨env,1,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_9.rule26,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    filter_upwards [eventually_ne_nhds (show (1:K)≠0 by norm_num)] with z nz
-    norm_num [Rubi.S1_1_2_9.rule26,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,nz]
-  · norm_num [Rubi.S1_1_2_9.rule26,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_9.rule26,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
 
 end
 

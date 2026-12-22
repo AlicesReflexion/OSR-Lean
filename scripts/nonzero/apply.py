@@ -91,8 +91,9 @@ def references(b: Block, lib: Library) -> set[str]:
     return out
 
 
-def dead(lib: Library, roots: set[str]) -> set[str]:
-    """`roots` and the declarations of the chapters that only they use.  The shared lemmas stay."""
+def dead(lib: Library, roots: set[str], changed=frozenset()) -> set[str]:
+    """`roots` and the declarations that only they use.  The shared lemmas (outside the chapters)
+    stay, except the ones about a rule in `changed`."""
     refs = {n: references(b, lib) for n, b in lib.by_name.items()}
     users = collections.defaultdict(set)
     for n, r in refs.items():
@@ -107,7 +108,8 @@ def dead(lib: Library, roots: set[str]) -> set[str]:
     while todo:
         for q in refs[todo.pop()]:
             b = lib.by_name[q]
-            if q in out or q in pinned or "Rubi" not in b.path.parts or lib.is_rule(b) or re.search(r"^@\[", b.text, re.M):
+            if q in out or q in pinned or lib.is_rule(b) or (
+                    "Rubi" not in b.path.parts and not refs[q] & changed) or re.search(r"^@\[", b.text, re.M):
                 continue
             if users[q] <= out:
                 out.add(q)
@@ -167,7 +169,7 @@ def main() -> None:
     absent = sorted(t for t in roots if t not in lib.by_name)
     if absent:
         print("not in the files, so not removed (or a new proof that is left out):", *absent)
-    gone = dead(lib, roots - set(absent))
+    gone = dead(lib, roots - set(absent), set(plan.new))
     for n in gone:
         text[id(lib.by_name[n])] = ""
     count["counterexamples removed"] = len({t for _, t, _ in plan.drop} & gone)

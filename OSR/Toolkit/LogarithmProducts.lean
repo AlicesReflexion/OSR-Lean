@@ -335,7 +335,7 @@ open OSR OSR.Calculus
 
 abbrev domainCondition := Cond.or (.ne (Statements.lp48LogProportional_v "d") (.int 0)) (.eq (Statements.lp48LogProportional_v "p") (.int 0))
 
-def lp48LogProportional_repaired : CRule := {Rubi.S3_2_3.rule1 with id := Rubi.S3_2_3.rule1.id ++ "_nondegenerate",conditions := [determinantCondition,.int (Toolkit.Statements.lp48LogProportional_v "p")] ++ [domainCondition]}
+def lp48LogProportional_repaired : CRule := {Rubi.S3_2_3.rule1 with id := Rubi.S3_2_3.rule1.id ++ "_nondegenerate",conditions := [_root_.OSR.Rubi.S3_2_3.determinantCondition,.int (Toolkit.Statements.lp48LogProportional_v "p")] ++ [domainCondition]}
 
 end
 
