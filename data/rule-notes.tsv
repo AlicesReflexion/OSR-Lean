@@ -3141,6 +3141,14 @@
 =3140	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#SinhIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
 =3141	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#CoshIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
 =3142	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#SinhIntegral and rubi1#CoshIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
+=3143	conditions: RUBI's Not[TrueQ[$UseGamma]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3144	matching: the optional wildcards g., e., f., c. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=3145	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralEi). CRule.Holds and CRule.HoldsF do not apply to it.
+=3146	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Gamma). CRule.Holds and CRule.HoldsF do not apply to it.
+=3147	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#LogIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
+=3148	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralE). CRule.Holds and CRule.HoldsF do not apply to it.
+=3149	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ProductLog and rubi1#ExpIntegralEi). CRule.Holds and CRule.HoldsF do not apply to it.
+=3150	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ProductLog and rubi1#Gamma). CRule.Holds and CRule.HoldsF do not apply to it.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -10159,7 +10167,7 @@ integration.rubi_1_3_3_misc_r11	=2278	=13	conditions: RUBI's LinearQ[u, x]; Quad
 integration.rubi_1_3_3_misc_r20	=2278	=13	conditions: RUBI's LinearQ[u, x]; QuadraticQ[{v, w}, x]; Not[And[And[LinearMatchQ[u, x], QuadraticMatchQ[{v, w}, x]], Or[EqQ[j, 0], EqQ[f, 1]]]]; EqQ[Add[Power[Coefficient[u, x, 1], 2], Multiply[-1, Coefficient[v, x, 2], Power[f, 2], Power[k, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2280	=2297	=2299	=2284	=1700	matching: the optional wildcards m., f., j., k. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_2_1_r1	=2278	=13	conditions: RUBI's GtQ[m, 0]; IntegerQ[Multiply[2, m]]; Not[TrueQ[$UseGamma]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=2300	=87
 integration.rubi_2_1_r2	=2278	=13	conditions: RUBI's LtQ[m, -1]; IntegerQ[Multiply[2, m]]; Not[TrueQ[$UseGamma]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=2300	matching: the optional wildcards c., d., b., g., e., f. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
-integration.rubi_2_1_r5	=2278	=13	conditions: RUBI's Not[TrueQ[$UseGamma]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2300	matching: the optional wildcards g., e., f., c. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_2_1_r5	=2278	=13	=3143	=2300	=3144
 integration.release4173_2_1_r14	=2278	=13	conditions: RUBI's LinearQ[v, x]; Not[LinearMatchQ[v, x]]; IntegerQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=2286	=2395	=1700	matching: the optional wildcards c., d., m., a., b., g., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.release4173_2_3_r1	=2278	conditions: RUBI's LinearQ[v, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2286	=2282	=2271
 integration.release4173_2_3_r4	=2278	conditions: RUBI's LinearQ[v, x]; EqQ[Add[Multiply[e, g, Add[m, 1]], Multiply[-1, D[v, x], Add[Multiply[e, f], Multiply[-1, d, g]], Log[F]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2286	=2282	matching: the optional wildcards d., e., m., f. and g. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -12584,3 +12592,54 @@ integration.rubi_8_5_r25	=2397	=3140	=13	=187
 integration.rubi_8_5_r26	=2397	=3141	=13	=187	=445
 integration.rubi_8_5_r28	=2397	=3140	=13	=58	=112
 integration.rubi_8_5_r29	=2397	=3141	=13	=58	=112	=445
+integration.rubi_2_1_r3	=2397	=3145	=3143	=2300	=3144
+integration.rubi_2_1_r4	=2397	=3146	=980	=85	matching: the optional wildcards c., d., m., g., e. and f. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_2_1_r6	=2397	=3146	=2402	=2019	=1746	matching: the optional wildcards c., d., g., e. and f. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_2_3_r12	=2397	=3146	conditions: RUBI's Not[IntegerQ[Multiply[2, Power[n, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1666	=23
+integration.rubi_2_3_r14	=2397	=3145	=3135	=198
+integration.rubi_2_3_r21	=2397	=3146	=3135	=398
+integration.rubi_2_3_r41	=2397	=3145	=284	=26
+integration.release4173_2_3_r99	=2397	=3146	matching: the optional wildcards d., c., a. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_1_1_r4	=2397	=3147	=2	=445
+integration.rubi_8_3_r1	=2397	=3148	=6
+integration.rubi_8_3_r2	=2397	=3148	=13	conditions: RUBI's EqQ[Add[m, n], 0]; IGtQ[m, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=104	=204
+integration.rubi_8_3_r4	=2397	=3148	=13	conditions: RUBI's EqQ[Add[m, n], 0]; ILtQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=104	=128
+integration.rubi_8_3_r6	=2397	=3148	conditions: RUBI's NeQ[Add[m, n], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2864
+integration.rubi_8_3_r7	=2397	=3148	=13	conditions: RUBI's Or[Or[IGtQ[m, 0], ILtQ[n, 0]], And[GtQ[m, 0], LtQ[n, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1218
+integration.rubi_8_3_r8	=2397	=3148	=13	conditions: RUBI's Or[IGtQ[n, 0], And[LtQ[m, -1], GtQ[n, 0]]]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1218
+integration.rubi_8_3_r9	=2397	=3148	=13	=1765	=1218
+integration.rubi_8_3_r10	=2397	=3145	=6
+integration.rubi_8_3_r11	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralEi and rubi1#ExpIntegralE). CRule.Holds and CRule.HoldsF do not apply to it.	=13	=128
+integration.rubi_8_3_r12	=2397	=3145	=13	=1765	=23
+integration.rubi_8_3_r13	=2397	=3145	=13	=58	=621
+integration.rubi_8_3_r14	=2397	=3145	=13	=6
+integration.rubi_8_3_r15	=2397	=3145	=13	=86	=85	=204
+integration.rubi_8_3_r16	=2397	=3145	=13	=86	=85	=204
+integration.rubi_8_3_r17	=2397	=3145	=13	=23
+integration.rubi_8_3_r18	=2397	=3145	=13	=86	=85	=623
+integration.rubi_8_3_r19	=2397	=3145	=13	=695	=85	=23
+integration.rubi_8_3_r20	=2397	=3145	=13	=187	=445
+integration.rubi_8_3_r21	=2397	=3145	=187
+integration.rubi_8_3_r22	=2397	=3145	=13	=58	=112
+integration.rubi_8_3_r23	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralEi and rubi1#LogIntegral). CRule.Holds and CRule.HoldsF do not apply to it.	=6
+integration.rubi_8_3_r24	=2397	=3147	=128
+integration.rubi_8_3_r25	=2397	=3147	=13	=1765	=23
+integration.rubi_8_3_r26	=2397	=3147	=13	=58	=621
+integration.rubi_8_6_r1	=2397	=3146	=6
+integration.rubi_8_6_r3	=2397	=3146	=13	=686	=77	=128
+integration.rubi_8_6_r4	=2397	=3146	=13	=1791	=77	=128
+integration.rubi_8_6_r6	=2397	=3146	=58	=2864
+integration.rubi_8_6_r7	=2397	=3146	=13	=281	=2864
+integration.rubi_8_6_r8	=2397	=3146	=13	=686	=77	=23
+integration.rubi_8_6_r9	=2397	=3146	=13	=1765	=621
+integration.rubi_8_6_r18	=2397	=3146	=13	=187
+integration.rubi_8_6_r19	=2397	=3146	=187
+integration.rubi_8_6_r20	=2397	=3146	=13	=58	=112
+integration.rubi_8_6_r21	=2397	=3146	=13	matching: the optional wildcards f., a., b., c., e. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_6_r22	=2397	=3146	=13	=287	matching: the optional wildcards h., m., f., a., b., c., e. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_9_r14	=2397	=3149	=279
+integration.rubi_8_9_r18	=2397	=3150	matching: the optional wildcards c., a., b., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_9_r23	=2397	=3149	conditions: RUBI's IntegerQ[p]; EqQ[Multiply[n, p], -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=127	matching: the optional wildcards a., n., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_9_r32	=2397	=3150	=2019	=1746	=2785
+integration.rubi_8_9_r37	=2397	=3149	conditions: RUBI's IntegerQ[p]; EqQ[Add[m, Multiply[n, p]], -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards m., a., n., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_9_r42	=2397	=3150	=58	matching: the optional wildcards m., c., a., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.

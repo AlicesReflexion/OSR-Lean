@@ -142,9 +142,6 @@ UNSUPPORTED_WHY = {
                 "written, not only on its value",
     "IntPart": "IntPart[u] is the sum of the integer terms of u, which depends on how u is written, "
                "not only on its value",
-    "Gamma": "uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument "
-             "Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either",
-    "ExpIntegralEi": "uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for",
     "PiecewiseLinearQ": "PiecewiseLinearQ[u, x] says that the derivative of u is constant between "
                         "jumps, which the rule needs and OSR has no condition for",
     "Hypergeometric2F1": "uses Hypergeometric2F1; Mathlib has its power series (convergent for "
@@ -179,6 +176,10 @@ HEADS = {
     "rubi1#CosIntegral": ("OSR.Heads.cosIntegral", "OSR.Heads.CosIntegral", ("real", "complex")),
     "rubi1#SinhIntegral": ("OSR.Heads.sinhIntegral", "OSR.Heads.SinhIntegral", ("real", "complex")),
     "rubi1#CoshIntegral": ("OSR.Heads.coshIntegral", "OSR.Heads.CoshIntegral", ("real", "complex")),
+    "rubi1#ExpIntegralEi": ("OSR.Heads.expIntegralEi", "OSR.Heads.ExpIntegralEi", ("real", "complex")),
+    "rubi1#LogIntegral": ("OSR.Heads.logIntegral", "OSR.Heads.LogIntegral", ("real", "complex")),
+    "rubi1#Gamma": ("OSR.Heads.incompleteGamma", "OSR.Heads.IncompleteGamma", ("real", "complex")),
+    "rubi1#ExpIntegralE": ("OSR.Heads.expIntegralE", "OSR.Heads.ExpIntegralE", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 HEADS.update(rubi_shapes.HEADS)
@@ -190,9 +191,11 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "EllipticF": "rubi1#EllipticF", "EllipticE": "rubi1#EllipticE",
                "EllipticPi": "rubi1#EllipticPi",
                "SinIntegral": "rubi1#SinIntegral", "CosIntegral": "rubi1#CosIntegral",
-               "SinhIntegral": "rubi1#SinhIntegral", "CoshIntegral": "rubi1#CoshIntegral"}
+               "SinhIntegral": "rubi1#SinhIntegral", "CoshIntegral": "rubi1#CoshIntegral",
+               "ExpIntegralEi": "rubi1#ExpIntegralEi", "LogIntegral": "rubi1#LogIntegral",
+               "ExpIntegralE": "rubi1#ExpIntegralE"}
 # Point heads with more than one argument, and how many they take.
-POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3}
+POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
@@ -535,6 +538,8 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
                               "FreeQ test for it)")
         k = ctx.integer_part(arg)
         return k if head == "IntPart" else _add(arg, _mul(("int", -1), k))
+    if head == "Gamma" and len(args) == 2:  # the upper incomplete gamma function
+        return ("head", "rubi1#Gamma", [c(a) for a in args])
     if head in POINT_HEADS and len(args) == POINT_ARITY.get(head, 1):
         return ("head", POINT_HEADS[head], [c(a) for a in args])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
