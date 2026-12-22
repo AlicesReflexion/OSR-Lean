@@ -8,6 +8,7 @@ public import OSR.Rubi.C1.S1_4_1.Stated4
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.QuotientRoot
 
 @[expose] public section
 noncomputable section
@@ -87,6 +88,135 @@ theorem rule78_v2fractional_real : CRule.HoldsFX rule78.heads rule78 .real :=
 
 theorem rule78_v2fractional_complex : CRule.HoldsFX rule78.heads rule78 .complex :=
   ⟨by simp [Supported, rule78.heads], fun E _ => rule78_linear (Laws.complexWith E)⟩
+
+end
+
+/-! Roots of a quotient of linear terms -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+/-- The root of a quotient, times a power of a polynomial. -/
+theorem rule64_nondegenerate_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule64_nondegenerate.x rule64_nondegenerate.conditions rule64_nondegenerate.body rule64_nondegenerate.result
+      rule64_nondegenerate.integrals rule64_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_quotient (X := .pow (.var "x") (.var "n")) K A D fun env hc => ?_
+  obtain ⟨q, hq⟩ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2
+  have he : env "e" ≠ 0 := ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl))
+  have hE : env "b" * env "c" - env "a" * env "d" ≠ 0 := by
+    have h := (hc _ (List.mem_of_getElem? (i := 11) rfl)).2.2
+    simp only [eval_mul, eval_add, eval_int, eval_var] at h
+    exact fun h0 => h (by push_cast; linear_combination h0)
+  have hn : env "n" ≠ 0 := ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 8) rfl))
+  obtain ⟨z, hz⟩ := int_exponent (hc _ (List.mem_of_getElem? (i := 3) rfl))
+  replace hz : (env "n")⁻¹ = z := by
+    simpa only [eval_mul, eval_inv K, eval_int, eval_var, Int.cast_one, one_mul] using hz
+  refine ⟨q, (env "n")⁻¹, hq, he, hE, fun E hE' => ?_, fun v hF => ?_⟩
+  · obtain ⟨d, h⟩ := quotientFactor_eval (P := P) (A := E) D ((hE' "p" (by decide) (by decide)).trans hq)
+    have hn' := hE' "n" (by decide) (by decide)
+    refine ⟨⟨d, defined_inv _ trivial (by rwa [eval_var, hn'])⟩, ?_⟩
+    rw [eval_mul, h, eval_inv K, eval_var, hn', hE' "e" (by decide) (by decide),
+      hE' "a" (by decide) (by decide), hE' "b" (by decide) (by decide),
+      hE' "c" (by decide) (by decide), hE' "d" (by decide) (by decide)]
+  have hv : P.powDefined v (env "n") := by
+    simpa [Expr.closed, evalF] using hF.2.1.1.2.2.2.2.2
+  have hv₀ := K.ne_zero _ _ hv
+  have hv₁ : P.powDefined v (env "n" - 1) := K.defined_of_eq (-1) hv (by push_cast; ring)
+  refine ⟨hF.2, P.pow v (env "n"), env "n" * P.pow v (env "n" - 1), by simp [evalF],
+    A.ne_zero _ _ hv, by simpa [evalF] using K.hasStrictDerivAt hv,
+    mul_ne_zero hn (A.ne_zero _ _ hv₁), fun B hB M hM h => ?_⟩
+  have hn' : B "n" ≠ 0 := by rwa [hB "n" (by decide)]
+  have hz' : (B "n")⁻¹ = z := by rwa [hB "n" (by decide)]
+  obtain ⟨d₁, e₁⟩ := over_eval (I := I) (P := P) K (A := B) (r := .int 1) (j := 1) hn' hz' trivial rfl
+  obtain ⟨hs, ht⟩ := exponents_eval d₁ e₁
+  have hU := quotient_var K A hn' hz' (by rwa [hB "n" (by decide)]) hM quotientNum quotientDen
+    ⟨(h _ _ _ hs ht).1.1.1, (h _ _ _ hs ht).1.2.trans (by rw [hB "n" (by decide)])⟩
+    ⟨(h _ _ _ hs ht).2.1.1.1, (h _ _ _ hs ht).2.1.2⟩
+  have hu : Agree I P (Function.update env "x" v) B (.pow (.fn "u" (.args [.var "x"])) (.var "r"))
+      (.pow (.fn "u" (.args [_])) (.var "r")) :=
+    .pow (.fn _ (.cons (fun _ => ⟨hU.1, hU.2.trans (by rw [eval_var, Function.update_self])⟩) .nil))
+      (.var ((hB "r" (by decide)).trans (Function.update_of_ne (by decide) _ _).symm)) (by decide)
+  obtain ⟨d, e⟩ := hu hF.1
+  refine ⟨_, _, _, _, hs, ht, ⟨(h _ _ _ hs ht).2.2, d⟩, rfl, ?_⟩
+  rw [show rule64_nondegenerate.body = .app2 .mul
+    (.pow (.fn "u" (.args [.var "x"])) (.var "r"))
+    (.pow (quotientBase (.pow (.var "x") (.var "n"))) (.var "p")) from rfl, root_int_carry K A hn hz hv, sub_self, zpow_zero, one_mul, eval_mul, e, mul_comm]
+
+theorem rule64_nondegenerate_v2fractional_real : CRule.HoldsFX rule64_nondegenerate.heads rule64_nondegenerate .real :=
+  ⟨by simp [Supported, rule64_nondegenerate.heads, Heads.polyQ, Heads.denominator], fun E hE => rule64_nondegenerate_substF
+    (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E)
+    (hE Heads.denominator (by simp [rule64_nondegenerate.heads]) _ rfl)⟩
+
+theorem rule64_nondegenerate_v2fractional_complex : CRule.HoldsFX rule64_nondegenerate.heads rule64_nondegenerate .complex :=
+  ⟨by simp [Supported, rule64_nondegenerate.heads, Heads.polyQ, Heads.denominator], fun E hE => rule64_nondegenerate_substF
+    (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)
+    (hE Heads.denominator (by simp [rule64_nondegenerate.heads]) _ rfl)⟩
+
+/-- The root of a quotient, times `x ^ m` and a power of a polynomial. -/
+theorem rule65_nondegenerate_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule65_nondegenerate.x rule65_nondegenerate.conditions rule65_nondegenerate.body rule65_nondegenerate.result
+      rule65_nondegenerate.integrals rule65_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_quotient (X := .pow (.var "x") (.var "n")) K A D fun env hc => ?_
+  obtain ⟨q, hq⟩ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2
+  have he : env "e" ≠ 0 := ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 8) rfl))
+  have hE : env "b" * env "c" - env "a" * env "d" ≠ 0 := by
+    have h := (hc _ (List.mem_of_getElem? (i := 13) rfl)).2.2
+    simp only [eval_mul, eval_add, eval_int, eval_var] at h
+    exact fun h0 => h (by push_cast; linear_combination h0)
+  obtain ⟨m, hm⟩ := int_value (hc _ (List.mem_of_getElem? (i := 4) rfl))
+  have hn : env "n" ≠ 0 := ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 10) rfl))
+  obtain ⟨z, hz⟩ := int_exponent (hc _ (List.mem_of_getElem? (i := 3) rfl))
+  replace hz : (env "n")⁻¹ = z := by
+    simpa only [eval_mul, eval_inv K, eval_int, eval_var, Int.cast_one, one_mul] using hz
+  refine ⟨q, (env "n")⁻¹, hq, he, hE, fun E hE' => ?_, fun v hF => ?_⟩
+  · obtain ⟨d, h⟩ := quotientFactor_eval (P := P) (A := E) D ((hE' "p" (by decide) (by decide)).trans hq)
+    have hn' := hE' "n" (by decide) (by decide)
+    refine ⟨⟨d, defined_inv _ trivial (by rwa [eval_var, hn'])⟩, ?_⟩
+    rw [eval_mul, h, eval_inv K, eval_var, hn', hE' "e" (by decide) (by decide),
+      hE' "a" (by decide) (by decide), hE' "b" (by decide) (by decide),
+      hE' "c" (by decide) (by decide), hE' "d" (by decide) (by decide)]
+  have hv : P.powDefined v (env "n") := by
+    simpa [Expr.closed, evalF] using hF.2.1.1.2.2.2.2.2
+  have hv₀ := K.ne_zero _ _ hv
+  have hv₁ : P.powDefined v (env "n" - 1) := K.defined_of_eq (-1) hv (by push_cast; ring)
+  refine ⟨hF.2, P.pow v (env "n"), env "n" * P.pow v (env "n" - 1), by simp [evalF],
+    A.ne_zero _ _ hv, by simpa [evalF] using K.hasStrictDerivAt hv,
+    mul_ne_zero hn (A.ne_zero _ _ hv₁), fun B hB M hM h => ?_⟩
+  have hn' : B "n" ≠ 0 := by rwa [hB "n" (by decide)]
+  have hz' : (B "n")⁻¹ = z := by rwa [hB "n" (by decide)]
+  obtain ⟨d₁, e₁⟩ := over_eval (I := I) (P := P) K (A := B) (r := .app2 .add (.var "m") (.int 1)) (j := m + 1) hn' hz' ⟨trivial, trivial⟩ (by
+    rw [eval_add, eval_var, hB "m" (by decide), hm, eval_int]
+    push_cast
+    rfl)
+  obtain ⟨hs, ht⟩ := exponents_eval d₁ e₁
+  have hU := quotient_var K A hn' hz' (by rwa [hB "n" (by decide)]) hM quotientNum quotientDen
+    ⟨(h _ _ _ hs ht).1.1.1, (h _ _ _ hs ht).1.2.trans (by rw [hB "n" (by decide)])⟩
+    ⟨(h _ _ _ hs ht).2.1.1.1, (h _ _ _ hs ht).2.1.2⟩
+  have hu : Agree I P (Function.update env "x" v) B (.pow (.fn "u" (.args [.var "x"])) (.var "r"))
+      (.pow (.fn "u" (.args [_])) (.var "r")) :=
+    .pow (.fn _ (.cons (fun _ => ⟨hU.1, hU.2.trans (by rw [eval_var, Function.update_self])⟩) .nil))
+      (.var ((hB "r" (by decide)).trans (Function.update_of_ne (by decide) _ _).symm)) (by decide)
+  obtain ⟨d, e⟩ := hu hF.1.2
+  refine ⟨_, _, _, _, hs, ht, ⟨(h _ _ _ hs ht).2.2, d⟩, rfl, ?_⟩
+  have hx : evalF I P (Function.update env "x" v) (.pow (.var "x") (.var "m")) = v ^ m := by
+    simp only [evalF, Function.update_self, Function.update_of_ne (show "m" ≠ "x" by decide), hm, K.pow_int]
+  rw [show rule65_nondegenerate.body = .app2 .mul
+    (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.fn "u" (.args [.var "x"])) (.var "r")))
+    (.pow (quotientBase (.pow (.var "x") (.var "n"))) (.var "p")) from rfl, root_int_carry K A hn hz hv, add_sub_cancel_right, eval_mul, eval_mul, e, hx]
+  ring
+
+theorem rule65_nondegenerate_v2fractional_real : CRule.HoldsFX rule65_nondegenerate.heads rule65_nondegenerate .real :=
+  ⟨by simp [Supported, rule65_nondegenerate.heads, Heads.polyQ, Heads.denominator], fun E hE => rule65_nondegenerate_substF
+    (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E)
+    (hE Heads.denominator (by simp [rule65_nondegenerate.heads]) _ rfl)⟩
+
+theorem rule65_nondegenerate_v2fractional_complex : CRule.HoldsFX rule65_nondegenerate.heads rule65_nondegenerate .complex :=
+  ⟨by simp [Supported, rule65_nondegenerate.heads, Heads.polyQ, Heads.denominator], fun E hE => rule65_nondegenerate_substF
+    (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)
+    (hE Heads.denominator (by simp [rule65_nondegenerate.heads]) _ rfl)⟩
 
 end
 

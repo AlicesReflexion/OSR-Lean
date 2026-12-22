@@ -233,6 +233,34 @@ def rule64 : CRule where
 /-- The heads `rule64` uses, with their registered meanings. -/
 noncomputable def rule64.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.denominator]
 
+/-- RUBI 1.4.1 #108 where `b c - a d` is not `0`. -/
+def rule64_nondegenerate : CRule where
+  id := "integration.rubi_1_4_1_r108_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:108"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "r")) (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.var "e")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "n") (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.app2 .add (.var "p") (.int 1))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .mul (.var "c") (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.int 1))) (.int (-1)))) (.pow (.fn "u" (.args [(.app2 .mul (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .mul (.var "c") (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1))))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .mul (.int (-1)) (.pow (.var "n") (.int (-1))))))])) (.var "r"))))]
+  substs := [("I1", (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.app2 .mul (.int 1) (.pow (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int (-1))))))]
+  independent := ["r", "e", "a", "b", "n", "c", "d", "p"]
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
+    .rat (.var "p"),
+    .nint (.var "p"),
+    .int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
+    .int (.var "r"),
+    .ne (.var "r") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  priority := 203189
+  description := "RUBI 1.4.1 #108"
+  provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:108" "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#108"
+
+/-- The heads `rule64_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule64_nondegenerate.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.denominator]
+
 /-- RUBI 1.4.1 #109 -/
 def rule65 : CRule where
   id := "integration.rubi_1_4_1_r109"; legacyId := some "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:109"
@@ -261,6 +289,36 @@ def rule65 : CRule where
 
 /-- The heads `rule65` uses, with their registered meanings. -/
 noncomputable def rule65.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.denominator]
+
+/-- RUBI 1.4.1 #109 where `b c - a d` is not `0`. -/
+def rule65_nondegenerate : CRule where
+  id := "integration.rubi_1_4_1_r109_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:109"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.fn "u" (.args [(.var "x")])) (.var "r"))) (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.var "e")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "n") (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.app2 .add (.var "p") (.int 1))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .mul (.var "c") (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 1))) (.int (-1)))) (.pow (.fn "u" (.args [(.app2 .mul (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .mul (.var "c") (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1))))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "x") (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")]))))) (.app2 .mul (.int (-1)) (.pow (.var "n") (.int (-1))))))])) (.var "r"))))]
+  substs := [("I1", (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.app2 .mul (.int 1) (.pow (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int (-1))))))]
+  independent := ["m", "r", "e", "a", "b", "n", "c", "d", "p"]
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
+    .rat (.var "p"),
+    .nint (.var "p"),
+    .int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
+    .int (.var "m"),
+    .int (.var "r"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  priority := 203190
+  description := "RUBI 1.4.1 #109"
+  provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:109" "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#109"
+
+/-- The heads `rule65_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule65_nondegenerate.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.denominator]
 
 /-- RUBI 1.4.1 #121 -/
 def rule78 : CRule where

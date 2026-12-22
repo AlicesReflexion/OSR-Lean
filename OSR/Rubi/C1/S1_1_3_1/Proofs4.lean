@@ -7,6 +7,7 @@ public import OSR.Rubi.C1.S1_1_3_1.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.DenominatorOf
 
 @[expose] public section
 noncomputable section
@@ -77,6 +78,52 @@ theorem listRule66_v2fractional_complex : CRule.HoldsFX listRule66.heads listRul
   ⟨by simp [Supported, listRule66.heads, Heads.denominator], fun E hE => listRule66_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [listRule66.heads]) _ rfl)⟩
+
+end
+
+/-! The root of `x` whose index is the denominator of `2 n` -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+/-- The root of `x` whose index is the denominator of `2 n`. -/
+theorem rule51_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (L : PowerRoot P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule51.x rule51.conditions rule51.body rule51.result
+      rule51.integrals rule51.substs := by
+  refine antiderivSubstHoldsF_twice K A L D (by decide)
+    (fun _ hc => (hc _ (List.mem_of_getElem? (i := 1) rfl)).2) fun env v y k j hk hy hd hp hn => ?_
+  have hc : ∀ s, s ≠ "x" → Agree I P (Function.update env "x" v) (Function.update env "x" y)
+      (.var s) (.var s) := fun s hs =>
+    .var ((Function.update_of_ne hs _ _).trans (Function.update_of_ne hs _ _).symm)
+  refine .mul_right ?_ (.pow (.app2 .add (hc "a2" (by decide)) (.app2 .mul (hc "b2" (by decide)) hn))
+    (hc "p" (by decide)) (by decide))
+  intro h
+  obtain ⟨d, e⟩ := Agree.pow (.app2 .add (hc "a1" (by decide)) (.app2 .mul (hc "b1" (by decide)) hn))
+    (hc "p" (by decide)) (by decide) h
+  obtain ⟨d₁, e₁⟩ := hd _ rfl
+  have h₀ := K.int_defined y 0 hy
+  have h₀' := K.pow_int y 0
+  rw [Int.cast_zero] at h₀ h₀'
+  obtain ⟨d₂, e₂⟩ := shifted_pow (k := j) (e := .app2 .add (den twice) (.app2 .mul (.int (-1)) (.int 1)))
+    K (Function.update_self "x" y env) hy ⟨d₁, trivial, trivial⟩ (by
+      simp only [eval_add, eval_mul, eval_int, e₁, hk]
+      push_cast
+      ring) h₀
+  refine ⟨⟨d₂, d⟩, ?_⟩
+  rw [eval_mul, e, e₂, h₀', zpow_zero]
+  field_simp
+
+theorem rule51_v2fractional_real : CRule.HoldsFX rule51.heads rule51 .real :=
+  ⟨by simp [Supported, rule51.heads, Heads.denominator], fun E hE => rule51_substF
+    (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerRoot.realWith E)
+    (hE Heads.denominator (by simp [rule51.heads]) _ rfl)⟩
+
+theorem rule51_v2fractional_complex : CRule.HoldsFX rule51.heads rule51 .complex :=
+  ⟨by simp [Supported, rule51.heads, Heads.denominator], fun E hE => rule51_substF
+    (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
+    (hE Heads.denominator (by simp [rule51.heads]) _ rfl)⟩
 
 end
 

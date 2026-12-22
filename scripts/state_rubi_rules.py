@@ -315,6 +315,10 @@ EXCLUDED_POINTS = {
         ["Cos[Add[e, Multiply[f, x]]]"],
         "RUBI's result has the factor Sqrt[Cos[e + f x]^2]/Cos[e + f x], which changes sign and has no "
         "value where Cos[e + f x] = 0, although the integrand can have one.") for n in (37, 40)},
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:18": (
+        ["Add[b, Multiply[2, c, x]]"],
+        "RUBI's result has the denominator b + 2*c*x, so it has no value where b + 2*c*x = 0, "
+        "although the integrand has one there if a - b^2/(4*c) > 0."),
     "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:32": (
         ["x"],
         "RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, "
