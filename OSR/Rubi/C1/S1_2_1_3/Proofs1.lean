@@ -24,6 +24,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
+public import OSR.Toolkit.PerfectSquarePower
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
@@ -1634,6 +1635,29 @@ theorem rule4_constant_fractional_real : rule4_constant.HoldsF .real :=
 
 theorem rule4_constant_fractional_complex : rule4_constant.HoldsF .complex :=
   twoFactors_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+/-- #4: the quadratic has discriminant `0`, and `p` is an integer. -/
+theorem perfectSquare_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
+  intro env hcs t hF
+  simp [rule4, CondF, DefinedF, evalF, recEnv, K.pow_two, K.pow_neg_one] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
+    env "g" = g, env "m" = m, env "n" = n, env "p" = p at *
+  obtain ⟨h, hp, he, hm, hg, hn, ha, hb, hc, hp0⟩ := hcs
+  obtain ⟨k, rfl⟩ := eq_intCast hp
+  obtain ⟨hD, hQ⟩ := hF
+  have hL := fun x hx => Toolkit.perfectSquare_pow K k h hc x hx
+  have hck := zpow_ne_zero k hc
+  refine ⟨⟨hD, hQ.mono fun x hx => (hL x hx).1⟩, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simpa [K.pow_int] using And.intro (K.int_defined c k hc) (Or.inl hck)
+  · rw [(hL t hQ.self_of_nhds).2]
+    exact (hΦ.const_mul _).congr_deriv (by ring)
+
+theorem rule4_fractional_real : rule4.HoldsF .real :=
+  perfectSquare_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule4_fractional_complex : rule4.HoldsF .complex :=
+  perfectSquare_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 theorem rubi1213r5Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivHoldsUnderF I P "x" rule5_nondegenerate.conditions rule5_nondegenerate.body

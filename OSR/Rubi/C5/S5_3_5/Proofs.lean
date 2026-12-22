@@ -25,6 +25,7 @@ public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
+public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseTrigonometric
@@ -1007,8 +1008,7 @@ theorem rule6_nondegenerate_fractional_real : rule6_nondegenerate.HoldsF .real :
 
 omit [CharZero 𝕜] in
 /-- 5.3.5 #9: rewriting as another integral. -/
-theorem rubi535r9Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (atc : ArctanCalc I) (oc : OrdCalc I) :
+theorem rubi535r9Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivSubstHoldsF I P "x" rule9_nondegenerate.conditions
       rule9_nondegenerate.body rule9_nondegenerate.result
       rule9_nondegenerate.integrals rule9_nondegenerate.substs := by
@@ -1018,45 +1018,27 @@ theorem rubi535r9Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
     "m" = m, env "p" = p at *
   simp only [K.pow_neg_one] at *
   obtain ⟨hba, hbb, hbc⟩ := hF
-  obtain ⟨hi1, ho1, hn1⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
-  have hbbi : ∀ᶠ x in 𝓝 t, ¬1 + (c + d * x) ^ 2 = 0 ∨ P.powDefined (1 + (c + d * x) ^ 2) (-1) :=
-    hbb.mono fun x h => Or.inl (atc.ne _ h)
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
-  have hbbi0 := K.ne_of_closed_neg_one hbbi.self_of_nhds
-  have hu1 : ∀ᶠ x in 𝓝 (c + d * t), P.powDefined ((d * e + (-(c * f))) * d⁻¹ + f * x * d⁻¹) m :=
-    ((((hasDerivAt_id' (c + d * t)).const_mul _).mul_const _).const_add _).continuousAt.eventually
-      (K.defined_nhds _ _ (by
-      show P.powDefined ((d * e + (-(c * f))) * d⁻¹ + f * (c + d * t) * d⁻¹) m
-      have hw := hba.self_of_nhds
-      rw [show e + f * t = (d * e + (-(c * f))) * d⁻¹ + f * (c + d * t) * d⁻¹ by field_simp; grind]
-        at hw
-      exact K.defined_of_eq (0) hw (by push_cast; ring)))
-  have hu2 : ∀ᶠ x in 𝓝 (c + d * t), I.arctanDefined x :=
-    atc.nhds _ hbb.self_of_nhds
+  obtain ⟨-, -, hd⟩ := hcs
+  have ha (x : 𝕜) : (d * e + (-(c * f))) * d⁻¹ + f * (c + d * x) * d⁻¹ = e + f * x := by
+    field_simp
+    ring
+  have hu1 : ∀ᶠ x in 𝓝 (c + d * t),
+      P.powDefined ((d * e + (-(c * f))) * d⁻¹ + f * x * d⁻¹) m :=
+    Toolkit.nhds_affine hd (by simpa only [ha] using hba)
+  have hu2 : ∀ᶠ x in 𝓝 (c + d * t), I.arctanDefined x := Toolkit.nhds_affine hd hbb
   have hu3 : ∀ᶠ x in 𝓝 (c + d * t), P.powDefined (a + b * I.arctan x) p :=
-    (((chain (f := fun x => x) (atc.arctan _ hbb.self_of_nhds)
-      (hasDerivAt_id' (c + d * t))).const_mul _).const_add _).continuousAt.eventually
-      (K.defined_nhds _ _ hbc.self_of_nhds)
+    Toolkit.nhds_affine hd hbc
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   refine ((chain (f := fun v => c + d * v) h1 (((hasDerivAt_id' t).const_mul _).const_add
     _)).const_mul _).congr_deriv ?_
-  have ha1 : (d * e + (-(c * f))) * d⁻¹ + f * (c + d * t) * d⁻¹ = e + f * t := by
-    field_simp
-    grind
-  simp only [ha1]
-  clear hu1 hu2 hu3 hba hbb hbc hbbi h1
-  generalize P.pow (a + b * I.arctan (c + d * t)) p = W1 at *
-  generalize I.arctan (c + d * t) = z1 at *
-  generalize P.pow (e + f * t) m = W2 at *
-  generalize hz1 : e + f * t = z1 at *
-  generalize hz3 : a + b * z1 = z3 at *
-  generalize hz4 : 1 + (c + d * t) ^ 2 = z4 at *
+  simp only [ha]
   field_simp
 
 theorem rule9_nondegenerate_fractional_real : rule9_nondegenerate.HoldsF .real :=
-  rubi535r9Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
+  rubi535r9Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule9_nondegenerate_fractional_complex : rule9_nondegenerate.HoldsF .complex :=
+  rubi535r9Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 omit [CharZero 𝕜] in
 /-- 5.3.5 #10: rewriting as another integral. -/
@@ -1465,6 +1447,11 @@ theorem OSR.Rubi.S5_3_5.rule9_complex : OSR.Rubi.S5_3_5.rule9.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S5_3_5.rule9_nondegenerate) rfl []
     (by simp [OSR.Rubi.S5_3_5.rule9, OSR.Rubi.S5_3_5.rule9_nondegenerate]) (by simp)
     OSR.Rubi.S5_3_5.rule9_nondegenerate_complex
+
+theorem OSR.Rubi.S5_3_5.rule9_fractional_complex : OSR.Rubi.S5_3_5.rule9.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S5_3_5.rule9_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S5_3_5.rule9, OSR.Rubi.S5_3_5.rule9_nondegenerate]) (by simp)
+    OSR.Rubi.S5_3_5.rule9_nondegenerate_fractional_complex
 
 theorem OSR.Rubi.S5_3_5.rule9_fractional_real : OSR.Rubi.S5_3_5.rule9.HoldsF .real :=
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S5_3_5.rule9_nondegenerate) rfl []
