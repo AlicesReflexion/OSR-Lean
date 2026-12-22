@@ -257,6 +257,6 @@ the negative reals (provisional mapping). There the principal square root `s` ha
 part (`FnC.sqrt_re_pos`); since `(i z + s)(-i z + s) = 1` (respectively `(z + s)(-z + s) = 1`), the
 argument of the logarithm has a positive real part too, so the logarithm is differentiable, and the
 derivatives are `1/sqrt (1 - z²)`, `-1/sqrt (1 - z²)` and `1/sqrt (z² + 1)`
-(`FnC.hasStrictDerivAt_arcsin`, `hasStrictDerivAt_arcsinh`). `transc1#arccosh` keeps no complex
-interpretation.
+(`FnC.hasStrictDerivAt_arcsin`, `hasStrictDerivAt_arcsinh`). `transc1#arccosh` has a complex
+interpretation (`OSR/FractionalPower/ComplexArccosh.lean`), which this toolkit does not use.
 

@@ -170,6 +170,8 @@ theorem complex_arcsin_def (z : ℂ) :
     FnC.arcsin z = -Complex.I * Complex.log (Complex.I * z + FnC.sqrt (1 - z ^ 2)) := rfl
 theorem complex_arccos_def (z : ℂ) : FnC.arccos z = (Real.pi : ℂ) / 2 - FnC.arcsin z := rfl
 theorem complex_arcsinh_cmp (z : ℂ) : FnC.arcsinh z = Complex.log (z + FnC.sqrt (z ^ 2 + 1)) := rfl
+theorem complex_arccosh_cmp (z : ℂ) :
+    FnC.arccosh z = Complex.log (z + FnC.sqrt (z - 1) * FnC.sqrt (z + 1)) := rfl
 theorem complex_arctanh_def (z : ℂ) :
     FnC.arctanh z = (Complex.log (1 + z) - Complex.log (1 - z)) / 2 := rfl
 theorem real_arcsinh_cmp (x : ℝ) : Real.arsinh x = Real.log (x + Real.sqrt (1 + x ^ 2)) := rfl
@@ -608,7 +610,13 @@ open OSR.Semantics.Helpers
     interpretations := [
       { domain := .real, leanConst := ``Real.arcosh, assurance := .reviewed,
         definedness := "x ≥ 1",
-        justification := "Mathlib's real inverse hyperbolic cosine on [1, ∞)." }] },
+        justification := "Mathlib's real inverse hyperbolic cosine on [1, ∞)." },
+      { domain := .complex, leanConst := ``OSR.FnC.arccosh, assurance := .provisional,
+        definedness := "z - 1 off the negative reals and not 0 (z off the cut (-∞, 1])",
+        justification := "The principal inverse hyperbolic cosine log (z + sqrt (z - 1) sqrt (z + 1)), with the principal logarithm and square root (Mathematica's ArcCosh). It agrees with the real one on [1, ∞) (ComplexArccosh.arccosh_ofReal). The fragment leaves it undefined on its branch cut, which contains the point 1, where the real one is defined.",
+        obligations := [
+          { cmp := "(principal branch)", theoremName := ``complex_arccosh_cmp,
+            note := "not a CMP; the defining formula" }] }] },
   { symbol := ⟨"transc1", "arctanh"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.artanh, assurance := .reviewed,

@@ -198,8 +198,8 @@ def ev(t, env, real: bool, holes=None):
         if name == "arccosh":
             if real and a.real < 1:
                 raise Undef("below 1")
-            if not real:
-                raise Undef("no complex interpretation")
+            if not real and a.imag == 0 and a.real <= 1:
+                raise Undef("on the branch cut")
             return cmath.acosh(a)
         if name == "abs":
             if not real:
