@@ -22,21 +22,22 @@ legacy ids) count for their row like any other record.
 
 A row gets one status per domain, the best over the v1 records of all its
 locators (the rule as transcribed and its strengthened, corrected, or
-generalized variants): proved > proved with a provisional mapping > proved
-under an extension (e.g. `fractional_powers/1`, from `integration.<name>.json`
-in the export directory) > unproved > unsupported > refuted, except that a
-counterexample under an extension makes a row refuted where its best v1 status
-is unproved (the v1 statement says nothing at non-integer exponents). Rows
-refuted under an extension are also counted as such. A rule that uses
-the imaginary unit, or that `data/no-instance.tsv` lists, is "not applicable"
-where it would be unsupported. A complex refutation listed in
-`data/complex-special-points.tsv` counts as "refuted, but may hold at
-ordinary points" (ranked just above refuted). Rows without a
-record are "unsupported" if the report lists them as not migrated with a
-reason starting "unsupported" (they use a symbol or construct OSR has no
-semantics for), "non-integer powers, not yet stated" if it lists them
-otherwise, and "not started" if it does not list them. Rows with an extension proof are
-also counted as such, whatever their status.
+generalized variants, except those that `data/excluded-case-variants.tsv`
+lists, which cover only a case the rule excludes): proved > proved with a
+provisional mapping > proved under an extension (e.g. `fractional_powers/1`,
+from `integration.<name>.json` in the export directory) > unproved >
+unsupported > refuted, except that a counterexample under an extension makes a
+row refuted where its best v1 status is unproved (the v1 statement says nothing
+at non-integer exponents). Rows refuted under an extension are also counted as
+such. A rule that uses the imaginary unit, or that `data/no-instance.tsv`
+lists, is "not applicable" where it would be unsupported. A complex refutation
+listed in `data/complex-special-points.tsv` counts as "refuted, but may hold at
+ordinary points" (ranked just above refuted). Rows without a record are
+"unsupported" if the report lists them as not migrated with a reason starting
+"unsupported" (they use a symbol or construct OSR has no semantics for),
+"non-integer powers, not yet stated" if it lists them otherwise, and "not
+started" if it does not list them. Rows with an extension proof are also
+counted as such, whatever their status.
 
 Output is deterministic for the same inputs. Standard library only.
 """
@@ -466,6 +467,12 @@ def load_no_instance(path: pathlib.Path = ROOT / "data" / "no-instance.tsv") -> 
     return {tuple(x.split("\t")[:2]) for x in lines if x and not x.startswith("#")}
 
 
+def load_excluded_cases(path: pathlib.Path = ROOT / "data" / "excluded-case-variants.tsv") -> dict[str, str]:
+    """The variants that cover only a case their rule excludes: variant id -> the excluded case."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return dict(x.split("\t") for x in lines if x and not x.startswith("#"))
+
+
 def uses_symbol(x, cd: str, name: str) -> bool:
     if isinstance(x, dict):
         return (x.get("cd") == cd and x.get("name") == name) or any(uses_symbol(v, cd, name) for v in x.values())
@@ -553,6 +560,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
     special, no_instance = load_special_points(), load_no_instance()
+    excluded = {i.removeprefix("integration."): case for i, case in load_excluded_cases().items()}
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -637,16 +645,21 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         row = {"locs": [locs[i] for i in group], "recs": [r for i in group for r in recs_of.get(i, [])]}
         whys = [why_of[i] for i in group if i in why_of]
         row["recs"].sort(key=lambda r: (r["id"], r.get("ext", "")))
-        if row["recs"]:
+        for r in row["recs"]:
+            if r["id"] in excluded:
+                r["xc"] = excluded[r["id"]]
+        # A variant for a case the rule excludes says nothing about the rule.
+        counted = [r for r in row["recs"] if "xc" not in r]
+        if counted:
             for d in "RC":
-                row[d] = max((r[d] for r in row["recs"] if d in r), key=RANK.__getitem__)
-                if any(r.get("ext") and r.get(d) in ("p", "pv") for r in row["recs"]):
+                row[d] = max((r[d] for r in counted if d in r), key=RANK.__getitem__)
+                if any(r.get("ext") and r.get(d) in ("p", "pv") for r in counted):
                     row["x" + d] = 1
-                if any(r.get("ext") and r.get(d) == "r" for r in row["recs"]):
+                if any(r.get("ext") and r.get(d) == "r" for r in counted):
                     row["xr" + d] = 1
                     if row[d] in ("u", "b"):
                         row[d] = "r"
-                elif any(r.get("ext") and r.get(d) == "b" for r in row["recs"]) and row[d] == "u":
+                elif any(r.get("ext") and r.get(d) == "b" for r in counted) and row[d] == "u":
                     row[d] = "b"
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
@@ -860,6 +873,7 @@ def status_md(data: dict) -> str:
         f"Status of Rubi's {fmt(m['rubi_rules'])} distinct integration rules, per domain, "
         f"from {snapshot(m)}, which has {fmt(m['records'])} rule records. {placement(m)} "
         "A rule counts as proved if it, or a strengthened or corrected variant of it, has a Lean proof. "
+        "A variant that covers only a case the rule itself excludes does not count. "
         "Proofs on working branches appear here after the next export. "
         f"The status page is <{SITE_URL}>; [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help.",
         "",
@@ -936,6 +950,7 @@ def readme_status(data: dict) -> str:
           if R.get("ns") or C.get("ns") else []),
         "",
         "A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
+        "A variant that covers only a case the rule itself excludes does not count. "
         "A proof in OSR v1 covers integer exponents only; a rule with a symbolic exponent is proved for "
         "every exponent once its conditions force the exponents to be integers or it is also proved under "
         "the non-integer power extension. "
