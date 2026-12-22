@@ -31,6 +31,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -204,6 +205,71 @@ theorem rule27_fractional_real : rule27.HoldsF .real :=
 
 theorem rule27_fractional_complex : rule27.HoldsF .complex :=
   r4331c27_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
+
+end
+
+/-! Integrands that are monomials in two functions of the argument. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule31_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule31.x rule31.conditions rule31.body rule31.result
+      rule31.integrals rule31.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.tan A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 4) rfl))
+    have h0B : env "B" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 8) rfl))
+    have he : env "A" ^ 2 + env "B" ^ 2 = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 2) rfl)).2.2
+    have h0A : env "A" ≠ 0 := fun h => h0B (by simpa [h] using he)
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.pow_int (z := 2) K (.var (m := "A") (by decide) (by
+      decide)) h0A (.int 2) (by
+          push_cast
+          ring))
+      (.inv K (.var (m := "f") (by decide) (by decide)) h0f))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_tan A (by decide) hF
+    have hφ0 := (fr.arg _ (.update v)).2.trans (congrArg (fun w => env "e" + env "f" * w)
+      (Function.update_self ..))
+    have hq0 := (TrigPair.tan (P := P) A).square u hcos
+    have hr1 : (env "A" + env "B" * I.tan u) * (env "A" - env "B" * I.tan u) = env "A" ^ 2 * I.cos
+      u ^ (-2 : ℤ) := by
+      linear_combination -I.tan u ^ 2 * he + env "A" ^ 2 * hq0
+    have hr0 : (env "A" + env "B" * I.tan u) ≠ 0 :=
+      left_ne_zero_of_mul (hr1 ▸ mul_ne_zero (pow_ne_zero 2 h0A) (zpow_ne_zero _ hcos))
+    refine ⟨hcos, hcos, (env "A" + env "B" * I.tan u), (env "A"), 1, hr0, h0A, one_ne_zero, by rw
+      [zpow_zero, zpow_zero], fun N ha hb hc' ht hφ => ⟨0, 2, ?_, ?_⟩⟩
+    · rw [ha, hb]; field_simp
+    have S := fr.spot_of v (1 * I.tan u) (I.tan u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.tan u) "x" = I.tan u := (Function.update_self
+      ..).trans (one_mul _)
+    have hT : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2 .mul
+      (.var "f") (.var "x")))) = I.tan u := congrArg (I.tan) hφ
+    have hq := (TrigPair.tan (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have g1 : (env "A" + ((((-1 : ℤ) : 𝕜) * env "B") * (1 * I.tan u))) = N.mon (-1) 2 (-2) 0 :=
+      N.mon_of_mul ha (by
+          rw [hb]
+          push_cast
+          simp only [zpow_ofNat]
+          linear_combination -I.tan u ^ 2 * he)
+      hq
+    have g2 : (env "A" + (env "B" * I.tan u)) = N.mon 1 0 0 0 := N.mon_self ha
+    have vg2 : evalF I P (Function.update env "x" v) (.app2 .add (.var "A") (.app2 .mul (.var "B")
+      (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "A" + (env "B" * I.tan w))) hφ).trans g2
+    exact Mono.congr (.right (.absorb_one vg2 (.of_agree (.app2 _ (.pow (.app2 _ (S.var (by
+      decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans hy.symm)))) (S.var (by decide)) (by
+      decide)) (.pow (.app2 _ (S.var (by decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans
+      hy.symm)))) (S.var (by decide)) (by decide))))) (.pow K ⟨⟨trivial, ⟨⟨trivial, trivial⟩,
+      trivial⟩⟩, g1⟩ (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule31_fractional_complex : CRule.HoldsF rule31 .complex :=
+  rule31_substF PowerCalc.complex FunCalc.complex
 
 end
 

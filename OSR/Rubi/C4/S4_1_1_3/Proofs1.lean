@@ -42,6 +42,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -1206,6 +1207,136 @@ theorem rule11_fractional_counterexample_complex :
   obtain ⟨-, -, n, hn, h0⟩ := hG
   have hn : n = -1 := by exact_mod_cast ((intValue?_eq _ _).1 hn).symm
   omega
+
+end
+
+/-! Integrands that are monomials in two functions of the argument. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule2_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule2.x rule2.conditions rule2.body rule2.result
+      rule2.integrals rule2.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.sin A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+    have he : env "a" ^ 2 + -1 * env "b" ^ 2 = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 0) rfl)).2.2
+    have h0b : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 5) rfl))
+    obtain ⟨jp, hp⟩ := odd_param_succ K (m := "p") (hc _ (List.mem_of_getElem? (i := 1) rfl))
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.int 1) (.inv K (.var (m := "f") (by decide) (by decide))
+      h0f))
+    refine ⟨_, _, _, _, fr.line_scaled (.var (m := "b") (by decide) (by decide)) h0b _, fun v hF =>
+      ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_tan A (by decide) hF
+    have hsin : I.sin u ≠ 0 := left_ne_zero_of_mul (A.tan_eq _ ▸ fr.ne_of_pow K (o₂ := .tan) (G :=
+      I.tan) (fun _ _ => rfl) "p" (by decide) hF)
+    have hφ0 := (fr.arg _ (.update v)).2.trans (congrArg (fun w => env "e" + env "f" * w)
+      (Function.update_self ..))
+    have hr0 : (env "a" + env "b" * I.sin u) ≠ 0 := (congrArg (fun w => env "a" + env "b" * I.sin
+      w) hφ0) ▸ K.base_ne (m := "m") (e := (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin
+      (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (by decide) hF
+    refine ⟨trivial, hcos, (env "a" + env "b" * I.sin u), (env "b"), I.sin u, hr0, h0b, hsin, rfl,
+      fun N ha hb hc' ht hφ => ⟨0, 1, ?_, ?_⟩⟩
+    · rw [ha, hb]; push_cast; field_simp
+    have S := fr.spot_of v (env "b" * I.sin u) (env "b" * I.sin u) (one_mul _)
+    have hy : Function.update env "x" (env "b" * I.sin u) "x" = env "b" * I.sin u :=
+      Function.update_self ..
+    have hT : evalF I P (Function.update env "x" v) (.app2 .mul (.var "b") (.app1 .sin (.app2 .add
+      (.var "e") (.app2 .mul (.var "f") (.var "x"))))) = env "b" * I.sin u := congrArg (fun w => env
+      "b" * I.sin w) hφ
+    have fx : Function.update env "x" (env "b" * I.sin u) "x" = N.mon 0 1 0 1 :=
+      (Function.update_self ..).trans (by simp [Bases.mon, ha, hb, ht, mul_comm])
+    have hq := (TrigPair.sin (P := P) A).square u trivial
+    rw [← hc'] at hq
+    have g1 : (env "a" + (((-1 : ℤ) : 𝕜) * (env "b" * I.sin u))) = N.mon (-1) 2 2 0 := N.mon_of_mul
+      ha (by
+          rw [hb]
+          push_cast
+          simp only [zpow_ofNat]
+          linear_combination he)
+      hq
+    have g2 : (env "a" + (env "b" * I.sin u)) = N.mon 1 0 0 0 := N.mon_self ha
+    have vg2 : evalF I P (Function.update env "x" v) (.app2 .add (.var "a") (.app2 .mul (.var "b")
+      (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "a" + (env "b" * I.sin w))) hφ).trans g2
+    have vtan : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2
+      .mul (.var "f") (.var "x")))) = N.mon 0 0 (-1) 1 := (congrArg I.tan hφ).trans (by
+          rw [A.tan_eq]
+          simp [Bases.mon, hc', ht, mul_comm])
+    exact Mono.congr (.right (.left (.absorb (m := "p") K vtan hp (.shift (m := "m") (z := -jp) K
+      (.app2 _ (S.var (by decide)) (.to_var (hT.trans hy.symm))) vg2 ⟨trivial, ⟨⟨trivial, ⟨trivial,
+      trivial⟩⟩, ((Fixed.inv K (.int 2) (by norm_num)) _ (.update (x := "x") (N := "I1") _)).1⟩⟩
+      (show (env "m" + ((((-1 : ℤ) : 𝕜) * (env "p" + ((1 : ℤ) : 𝕜))) * P.pow (((2 : ℤ) : 𝕜)) ((-1 :
+      ℤ) : 𝕜))) = env "m" + ((-jp : ℤ) : 𝕜) from (by
+          rw [hp]
+          push_cast
+          rw [K.pow_neg_one]
+          ring))))
+      (.pow K (.var fx) (S.int_var (m := "p") hp (by decide)))) (.pow K (.pow K ⟨⟨trivial, ⟨trivial,
+      trivial⟩⟩, g1⟩ (.half K (.add (S.int_var (m := "p") hp (by decide)) (.lit 1)) (jp) (by ring)))
+      (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule2_fractional_real : CRule.HoldsF rule2 .real :=
+  rule2_substF PowerCalc.real FunCalc.real
+
+theorem rule2_fractional_complex : CRule.HoldsF rule2 .complex :=
+  rule2_substF PowerCalc.complex FunCalc.complex
+
+theorem rule16_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule16.x rule16.conditions rule16.body rule16.result
+      rule16.integrals rule16.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.sin A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+    have h0b : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 5) rfl))
+    obtain ⟨jp, hp⟩ := odd_param_succ K (m := "p") (hc _ (List.mem_of_getElem? (i := 1) rfl))
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.int 1) (.inv K (.var (m := "f") (by decide) (by decide))
+      h0f))
+    refine ⟨_, _, _, _, fr.line_scaled (.var (m := "b") (by decide) (by decide)) h0b _, fun v hF =>
+      ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_tan A (by decide) hF
+    have hsin : I.sin u ≠ 0 := left_ne_zero_of_mul (A.tan_eq _ ▸ fr.ne_of_pow K (o₂ := .tan) (G :=
+      I.tan) (fun _ _ => rfl) "p" (by decide) hF)
+    refine ⟨trivial, hcos, 1, env "b", I.sin u, one_ne_zero, h0b, hsin, rfl, fun N ha hb hc' ht hφ
+      => ⟨0, 1, ?_, ?_⟩⟩
+    · rw [ha, hb]; push_cast; field_simp
+    have S := fr.spot_of v (env "b" * I.sin u) (env "b" * I.sin u) (one_mul _)
+    have hy : Function.update env "x" (env "b" * I.sin u) "x" = env "b" * I.sin u :=
+      Function.update_self ..
+    have hT : evalF I P (Function.update env "x" v) (.app2 .mul (.var "b") (.app1 .sin (.app2 .add
+      (.var "e") (.app2 .mul (.var "f") (.var "x"))))) = env "b" * I.sin u := congrArg (fun w => env
+      "b" * I.sin w) hφ
+    have fx : Function.update env "x" (env "b" * I.sin u) "x" = N.mon 0 1 0 1 :=
+      (Function.update_self ..).trans (by simp [Bases.mon, ha, hb, ht, mul_comm])
+    have hq := (TrigPair.sin (P := P) A).square u trivial
+    rw [← hc'] at hq
+    have q1 : env "b" ^ 2 - (env "b" * I.sin u) ^ 2 = N.mon 0 2 2 0 := N.mon_of (by
+          rw [hb]
+          simp only [zpow_ofNat]
+          ring)
+      hq
+    have vtan : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2
+      .mul (.var "f") (.var "x")))) = N.mon 0 0 (-1) 1 := (congrArg I.tan hφ).trans (by
+          rw [A.tan_eq]
+          simp [Bases.mon, hc', ht, mul_comm])
+    exact Mono.congr (.right (.left (.absorb (m := "p") K vtan hp (.of_agree (.pow (.app2 _ (S.var
+      (by decide)) (.to_var (hT.trans hy.symm))) (S.var (by decide)) (by decide)))) (.pow K (.var fx)
+      (S.int_var (m := "p") hp (by decide)))) (.pow K (.pow K (.sub_square_var K hy (S.square (m :=
+      "b") K (by decide)) q1) (.half K (.add (S.int_var (m := "p") hp (by decide)) (.lit 1)) (jp) (by
+      ring))) (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule16_fractional_real : CRule.HoldsF rule16 .real :=
+  rule16_substF PowerCalc.real FunCalc.real
+
+theorem rule16_fractional_complex : CRule.HoldsF rule16 .complex :=
+  rule16_substF PowerCalc.complex FunCalc.complex
 
 end
 

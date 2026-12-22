@@ -35,6 +35,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -1082,6 +1083,52 @@ theorem rule10_fractional_counterexample_complex : ¬rule10.HoldsF .complex := b
     rw [e] at h
     linarith [Complex.ofReal_mem_slitPlane.1 h]
   · exact Toolkit.complex_half_ne_intCast k hk
+
+end
+
+/-! Integrands that are monomials in two functions of the argument. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule1_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule1.x rule1.conditions rule1.body rule1.result
+      rule1.integrals rule1.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.cos A) fun env hc => by
+    have h0d : env "d" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+    obtain ⟨jn, hn⟩ := odd_param K (m := "n") (hc _ (List.mem_of_getElem? (i := 0) rfl))
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "c") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0d one_ne_zero .one (.mul (.int (-1)) (.inv K (.var (m := "d") (by decide) (by
+      decide)) h0d))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "c" + env "d" * v
+    have hsin : I.sin u ≠ 0 := fr.ne_of_pow K (o₂ := .sin) (fun _ _ => rfl) "n" (by decide) hF
+    refine ⟨trivial, hsin, 1, 1, 1, one_ne_zero, one_ne_zero, one_ne_zero, by rw [zpow_zero,
+      zpow_zero], fun N ha hb hc' ht hφ => ⟨0, 0, ?_, ?_⟩⟩
+    · rw [ha, hb]; push_cast; field_simp
+    have S := fr.spot_of v (1 * I.cos u) (I.cos u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.cos u) "x" = I.cos u := (Function.update_self
+      ..).trans (one_mul _)
+    have hq := (TrigPair.cos (P := P) A).square u trivial
+    rw [← hc'] at hq
+    have q1 : 1 - I.cos u ^ 2 = N.mon 0 0 2 0 := N.mon_of (by
+          simp only [zpow_ofNat]
+          ring)
+      hq
+    have vsin : evalF I P (Function.update env "x" v) (.app1 .sin (.app2 .add (.var "c") (.app2
+      .mul (.var "d") (.var "x")))) = N.mon 0 0 1 0 := (congrArg I.sin hφ).trans (by simp [Bases.mon,
+      hc', mul_comm])
+    exact Mono.congr (.absorb_all (m := "n") K vsin hn (.pow K (.sub_square_var K hy ⟨trivial,
+      Int.cast_one⟩ q1) (.half K (.add (S.int_var (m := "n") hn (by decide)) (.mul (.lit (-1)) (.lit
+      1))) (jn) (by ring)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule1_fractional_real : CRule.HoldsF rule1 .real :=
+  rule1_substF PowerCalc.real FunCalc.real
+
+theorem rule1_fractional_complex : CRule.HoldsF rule1 .complex :=
+  rule1_substF PowerCalc.complex FunCalc.complex
 
 end
 

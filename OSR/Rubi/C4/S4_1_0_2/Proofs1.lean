@@ -37,6 +37,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -2174,6 +2175,56 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
+
+end
+
+/-! Integrands that are monomials in two functions of the argument. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule19_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule19.x rule19.conditions rule19.body rule19.result
+      rule19.integrals rule19.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.tan A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+    obtain ⟨jm, hm⟩ := even_param K (n := "m") (hc _ (List.mem_of_getElem? (i := 0) rfl))
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.int 1) (.inv K (.var (m := "f") (by decide) (by decide))
+      h0f))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_sec A (by decide) hF
+    refine ⟨hcos, hcos, 1, 1, 1, one_ne_zero, one_ne_zero, one_ne_zero, by rw [zpow_zero,
+      zpow_zero], fun N ha hb hc' ht hφ => ⟨0, 0, ?_, ?_⟩⟩
+    · rw [ha, hb]; push_cast; field_simp
+    have S := fr.spot_of v (1 * I.tan u) (I.tan u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.tan u) "x" = I.tan u := (Function.update_self
+      ..).trans (one_mul _)
+    have hT : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2 .mul
+      (.var "f") (.var "x")))) = I.tan u := congrArg (I.tan) hφ
+    have hq := (TrigPair.tan (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have q1 : 1 + I.tan u ^ 2 = N.mon 0 0 (-2) 0 := N.mon_of (by
+          simp only [zpow_ofNat]
+          ring)
+      hq
+    have vsec : evalF I P (Function.update env "x" v) (.app1 .sec (.app2 .add (.var "e") (.app2
+      .mul (.var "f") (.var "x")))) = N.mon 0 0 (-1) 0 := (congrArg (I.fn .sec) hφ).trans (by
+          rw [A.sec_eq]
+          simp [Bases.mon, hc', mul_comm])
+    exact Mono.congr (.right (.absorb (m := "m") K vsec hm (.of_agree (.pow (.app2 _ (S.var (by
+      decide)) (.to_var (hT.trans hy.symm))) (S.var (by decide)) (by decide)))) (.pow K
+      (.add_square_var K hy ⟨trivial, Int.cast_one⟩ q1) (.add (.half K (S.int_var (m := "m") hm (by
+      decide)) (jm) (by ring)) (.mul (.lit (-1)) (.lit 1))))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule19_fractional_real : CRule.HoldsF rule19 .real :=
+  rule19_substF PowerCalc.real FunCalc.real
+
+theorem rule19_fractional_complex : CRule.HoldsF rule19 .complex :=
+  rule19_substF PowerCalc.complex FunCalc.complex
 
 end
 

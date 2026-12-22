@@ -41,6 +41,7 @@ public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.Tangent
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -1621,6 +1622,193 @@ theorem rule13_fractional_counterexample_complex :
   simp [rule13, DefinedF, evalF, recEnv, PowerExt.complex, Interp.complex, env,
     Function.update,
     S4_3.iv_neg] at hG
+
+end
+
+/-! Integrands that are monomials in two functions of the argument. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule1_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule1.x rule1.conditions rule1.body rule1.result
+      rule1.integrals rule1.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.tan A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 4) rfl))
+    have h0a : env "a" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+    have h0c : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 6) rfl))
+    have he1 : env "b" * env "c" + env "a" * env "d" = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 0) rfl)).2.2
+    have he : env "a" ^ 2 + env "b" ^ 2 = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 1) rfl)).2.2
+    have he3 : env "b" * env "d" = env "a" * env "c" := mul_left_cancel₀ h0a <| by
+      linear_combination env "b" * he1 - env "c" * he
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.mul (.var (m := "a") (by decide) (by decide)) (.var (m :=
+      "c") (by decide) (by decide))) (.inv K (.var (m := "f") (by decide) (by decide)) h0f))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_tan A (by decide) hF
+    have hφ0 := (fr.arg _ (.update v)).2.trans (congrArg (fun w => env "e" + env "f" * w)
+      (Function.update_self ..))
+    have hr0 : (env "a" + env "b" * I.tan u) ≠ 0 := (congrArg (fun w => env "a" + env "b" * I.tan
+      w) hφ0) ▸ K.base_ne (m := "m") (e := (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan
+      (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (by decide) hF
+    refine ⟨hcos, hcos, (env "a" + env "b" * I.tan u), (env "a" * env "c"), 1, hr0, (mul_ne_zero
+      h0a h0c), one_ne_zero, by rw [zpow_zero, zpow_zero], fun N ha hb hc' ht hφ => ⟨0, 1, ?_, ?_⟩⟩
+    · rw [ha, hb]; field_simp
+    have S := fr.spot_of v (1 * I.tan u) (I.tan u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.tan u) "x" = I.tan u := (Function.update_self
+      ..).trans (one_mul _)
+    have hT : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2 .mul
+      (.var "f") (.var "x")))) = I.tan u := congrArg (I.tan) hφ
+    have hq := (TrigPair.tan (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have g1 : (env "a" + (env "b" * I.tan u)) = N.mon 1 0 0 0 := N.mon_self ha
+    have vg1 : evalF I P (Function.update env "x" v) (.app2 .add (.var "a") (.app2 .mul (.var "b")
+      (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "a" + (env "b" * I.tan w))) hφ).trans g1
+    have g3 : (env "c" + (env "d" * I.tan u)) = N.mon (-1) 1 (-2) 0 := N.mon_of_mul ha (by
+          rw [hb]
+          simp only [zpow_ofNat]
+          linear_combination I.tan u * he1 + I.tan u ^ 2 * he3)
+      hq
+    have vg3 : evalF I P (Function.update env "x" v) (.app2 .add (.var "c") (.app2 .mul (.var "d")
+      (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "c" + (env "d" * I.tan w))) hφ).trans g3
+    exact Mono.congr (.mul (.mul (.shift (m := "m") (z := -1) K (.app2 _ (S.var (by decide)) (.app2
+      _ (S.var (by decide)) (.to_var (hT.trans hy.symm)))) vg1 ⟨trivial, ⟨trivial, trivial⟩⟩ (show
+      (env "m" + (((-1 : ℤ) : 𝕜) * ((1 : ℤ) : 𝕜))) = env "m" + ((-1 : ℤ) : 𝕜) from (by
+          push_cast
+          ring)))
+      (.shift (m := "n") (z := -1) K (.app2 _ (S.var (by decide)) (.app2 _ (S.var (by decide))
+      (.to_var (hT.trans hy.symm)))) vg3 ⟨trivial, ⟨trivial, trivial⟩⟩ (show (env "n" + (((-1 : ℤ) :
+      𝕜) * ((1 : ℤ) : 𝕜))) = env "n" + ((-1 : ℤ) : 𝕜) from (by
+          push_cast
+          ring))))
+      (.of_agree (.app2 _ (S.var (by decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans
+      hy.symm)))))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule1_fractional_complex : CRule.HoldsF rule1 .complex :=
+  rule1_substF PowerCalc.complex FunCalc.complex
+
+theorem rule12_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule12.x rule12.conditions rule12.body rule12.result
+      rule12.integrals rule12.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.tan A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 5) rfl))
+    have h0b : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 4) rfl))
+    have h0B : env "B" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 9) rfl))
+    have h0a : env "a" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 3) rfl))
+    have he : env "a" ^ 2 + env "b" ^ 2 = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 1) rfl)).2.2
+    have he1 : env "A" * env "b" + env "a" * env "B" = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 2) rfl)).2.2
+    have he3 : env "a" * env "A" = env "b" * env "B" := mul_left_cancel₀ h0a <| by
+      linear_combination env "A" * he - env "b" * he1
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.mul (.var (m := "b") (by decide) (by decide)) (.var (m :=
+      "B") (by decide) (by decide))) (.inv K (.var (m := "f") (by decide) (by decide)) h0f))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_tan A (by decide) hF
+    have hφ0 := (fr.arg _ (.update v)).2.trans (congrArg (fun w => env "e" + env "f" * w)
+      (Function.update_self ..))
+    have hr0 : (env "a" + env "b" * I.tan u) ≠ 0 := (congrArg (fun w => env "a" + env "b" * I.tan
+      w) hφ0) ▸ K.base_ne (m := "m") (e := (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan
+      (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (by decide) hF
+    refine ⟨hcos, hcos, (env "a" + env "b" * I.tan u), (env "b" * env "B"), 1, hr0, (mul_ne_zero
+      h0b h0B), one_ne_zero, by rw [zpow_zero, zpow_zero], fun N ha hb hc' ht hφ => ⟨0, 1, ?_, ?_⟩⟩
+    · rw [ha, hb]; field_simp
+    have S := fr.spot_of v (1 * I.tan u) (I.tan u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.tan u) "x" = I.tan u := (Function.update_self
+      ..).trans (one_mul _)
+    have hT : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2 .mul
+      (.var "f") (.var "x")))) = I.tan u := congrArg (I.tan) hφ
+    have hq := (TrigPair.tan (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have g1 : (env "A" + (env "B" * I.tan u)) = N.mon (-1) 1 (-2) 0 := N.mon_of_mul ha (by
+          rw [hb]
+          simp only [zpow_ofNat]
+          linear_combination he3 + I.tan u * he1)
+      hq
+    have vg1 : evalF I P (Function.update env "x" v) (.app2 .add (.var "A") (.app2 .mul (.var "B")
+      (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "A" + (env "B" * I.tan w))) hφ).trans g1
+    have g3 : (env "a" + (env "b" * I.tan u)) = N.mon 1 0 0 0 := N.mon_self ha
+    have vg3 : evalF I P (Function.update env "x" v) (.app2 .add (.var "a") (.app2 .mul (.var "b")
+      (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "a" + (env "b" * I.tan w))) hφ).trans g3
+    exact Mono.congr (.absorb_one vg1 (.mul (.shift (m := "m") (z := -1) K (.app2 _ (S.var (by
+      decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans hy.symm)))) vg3 ⟨trivial, ⟨trivial,
+      trivial⟩⟩ (show (env "m" + (((-1 : ℤ) : 𝕜) * ((1 : ℤ) : 𝕜))) = env "m" + ((-1 : ℤ) : 𝕜) from
+      (by
+          push_cast
+          ring)))
+      (.of_agree (.pow (.app2 _ (S.var (by decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans
+      hy.symm)))) (S.var (by decide)) (by decide))))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule12_fractional_complex : CRule.HoldsF rule12 .complex :=
+  rule12_substF PowerCalc.complex FunCalc.complex
+
+theorem rule16_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule16.x rule16.conditions rule16.body rule16.result
+      rule16.integrals rule16.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.tan A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 7) rfl))
+    have h0A : env "A" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 9) rfl))
+    have he : env "A" ^ 2 + env "B" ^ 2 = 0 := by simpa [evalF, K.pow_two] using (hc _
+      (List.mem_of_getElem? (i := 5) rfl)).2.2
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.pow_int (z := 2) K (.var (m := "A") (by decide) (by
+      decide)) h0A (.int 2) (by
+          push_cast
+          ring))
+      (.inv K (.var (m := "f") (by decide) (by decide)) h0f))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_tan A (by decide) hF
+    have hφ0 := (fr.arg _ (.update v)).2.trans (congrArg (fun w => env "e" + env "f" * w)
+      (Function.update_self ..))
+    have hq0 := (TrigPair.tan (P := P) A).square u hcos
+    have hr1 : (env "A" + env "B" * I.tan u) * (env "A" - env "B" * I.tan u) = env "A" ^ 2 * I.cos
+      u ^ (-2 : ℤ) := by
+      linear_combination -I.tan u ^ 2 * he + env "A" ^ 2 * hq0
+    have hr0 : (env "A" + env "B" * I.tan u) ≠ 0 :=
+      left_ne_zero_of_mul (hr1 ▸ mul_ne_zero (pow_ne_zero 2 h0A) (zpow_ne_zero _ hcos))
+    refine ⟨hcos, hcos, (env "A" + env "B" * I.tan u), (env "A"), 1, hr0, h0A, one_ne_zero, by rw
+      [zpow_zero, zpow_zero], fun N ha hb hc' ht hφ => ⟨0, 2, ?_, ?_⟩⟩
+    · rw [ha, hb]; field_simp
+    have S := fr.spot_of v (1 * I.tan u) (I.tan u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * I.tan u) "x" = I.tan u := (Function.update_self
+      ..).trans (one_mul _)
+    have hT : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2 .mul
+      (.var "f") (.var "x")))) = I.tan u := congrArg (I.tan) hφ
+    have hq := (TrigPair.tan (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have g1 : (env "A" + ((((-1 : ℤ) : 𝕜) * env "B") * (1 * I.tan u))) = N.mon (-1) 2 (-2) 0 :=
+      N.mon_of_mul ha (by
+          rw [hb]
+          push_cast
+          simp only [zpow_ofNat]
+          linear_combination -I.tan u ^ 2 * he)
+      hq
+    have g2 : (env "A" + (env "B" * I.tan u)) = N.mon 1 0 0 0 := N.mon_self ha
+    have vg2 : evalF I P (Function.update env "x" v) (.app2 .add (.var "A") (.app2 .mul (.var "B")
+      (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) = _ := (congrArg (fun
+      w => (env "A" + (env "B" * I.tan w))) hφ).trans g2
+    exact Mono.congr (.right (.absorb_one vg2 (.of_agree (.app2 _ (.pow (.app2 _ (S.var (by
+      decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans hy.symm)))) (S.var (by decide)) (by
+      decide)) (.pow (.app2 _ (S.var (by decide)) (.app2 _ (S.var (by decide)) (.to_var (hT.trans
+      hy.symm)))) (S.var (by decide)) (by decide))))) (.pow K ⟨⟨trivial, ⟨⟨trivial, trivial⟩,
+      trivial⟩⟩, g1⟩ (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule16_fractional_complex : CRule.HoldsF rule16 .complex :=
+  rule16_substF PowerCalc.complex FunCalc.complex
 
 end
 
