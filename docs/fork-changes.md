@@ -299,8 +299,8 @@ that the points left out are isolated.
 
 ### Rules that cannot be stated
 
-A rule that uses a function OSR has no semantics for (`AppellF1`, …; the
-functions that have one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
+A rule that uses a function OSR has no semantics for (the functions that have
+one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
 has no value, …), a wildcard that stands for a function of `x` in a way that the
 readings above do not cover, or a condition with no v1
@@ -311,7 +311,9 @@ the others Mathlib has the series inside its disc of convergence, but not the
 analytic continuation.  `Hypergeometric2F1[a, b, c, z]` has a meaning for `c = b + 1` or
 `c = a + 1`, which covers every rule with it that Rubi has; there
 it is an integral along the segment from 0 to `z`, continued to all `z` off the
-cut `[1, ∞)` (`OSR/Toolkit/Hypergeometric2F1.lean`).
+cut `[1, ∞)` (`OSR/Toolkit/Hypergeometric2F1.lean`).  In the same way
+`AppellF1[a, b₁, b₂, c, x, y]` has a meaning for `c = a + 1`
+(`OSR/Toolkit/AppellF1.lean`).
 `Not[RationalQ]` needs a new core condition.  An
 antiderivative bound by `With` (`IntHide`) and used more than once would need
 a residual integral inside another one.  It is listed in

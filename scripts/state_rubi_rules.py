@@ -191,6 +191,7 @@ HEADS = {
                                 ("real", "complex")),
     "rubi1#Hypergeometric2F1": ("OSR.Heads.hypergeometric2F1", "OSR.Heads.Hypergeometric2F1",
                                 ("real", "complex")),
+    "rubi1#AppellF1": ("OSR.Heads.appellF1", "OSR.Heads.AppellF1", ("real", "complex")),
     "nums1#gamma": ("OSR.Heads.eulerGamma", "OSR.Heads.EulerGamma", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
@@ -650,6 +651,11 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         # OSR/Heads/Hypergeometric2F1.lean defines it for c = b + 1 and c = a + 1
         if not (is_successor(args[2], args[1]) or is_successor(args[2], args[0])):
             raise Unsupported(head, f"{head}[a, b, c, z] with c neither a + 1 nor b + 1")
+        return ("head", "rubi1#" + head, [c(a) for a in args])
+    if head == "AppellF1" and len(args) == 6:
+        # OSR/Heads/AppellF1.lean defines it for c = a + 1
+        if not is_successor(args[3], args[0]):
+            raise Unsupported(head, f"{head}[a, b1, b2, c, x, y] with c other than a + 1")
         return ("head", "rubi1#" + head, [c(a) for a in args])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
         return ("bind", "rubi1#" + head, ctx.x, [c(args[0]), c(args[1])], [("var", ctx.x)])

@@ -17,48 +17,32 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-structure Hyp2F1Calc {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
-    (F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜) (Off : 𝕜 → Prop) : Prop where
-  head : ∀ a b c z, I.ext.head ⟨"rubi1", "Hypergeometric2F1"⟩ [a, b, c, z] = F a b c z
-  dom : ∀ a b c z, I.ext.headDefined ⟨"rubi1", "Hypergeometric2F1"⟩ [a, b, c, z] ↔
-    Hypergeometric2F1Domain Off a b c z
-  symm : ∀ a b c z, c = b + 1 ∨ c = a + 1 → F a b c z = F b a c z
-  deriv : ∀ a b z, ¬NonposInt b → Off z ∨ NonposInt a →
-    ∃ F', HasDerivAt (F a b (b + 1)) F' z ∧ z * F' + b * F a b (b + 1) z = b * P.pow (1 - z) (-a)
+/-- Powers and a function with the cut `[1, ∞)`: `Off z` says that `z` is off the cut. -/
+structure CutCalc {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+    (Off : 𝕜 → Prop) : Prop where
   off : ∀ u p, P.powDefined u p → (∀ k : ℤ, p ≠ k) → Off (1 - u)
   scale : ∀ e u p, I.lt 0 e → P.powDefined u p → P.powDefined (e * u) p
   inv_pos : ∀ e, I.lt 0 e → I.lt 0 e⁻¹ ∧ e ≠ 0
+  pos : ∀ e, I.lt 0 e → ¬NonposInt e
 
-namespace Hyp2F1Calc
-
-theorem real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
-    (hE : E.Admits HeadSem.real l) :
-    Hyp2F1Calc (Interp.real.withExt E) (PowerExt.realWith E) realHypergeometric2F1 (· < 1) := by
-  have h := hE Heads.hypergeometric2F1 hl _ rfl
-  simp only [Ext.Gives, Heads.hypergeometric2F1] at h
-  refine ⟨fun a b c z => (h _).1, fun a b c z => (h _).2, fun a b c z hc => ?_,
-    fun a b z hb hz => realHypergeometric2F1_deriv hb hz, fun u p hu hp => ?_, fun e u p he hu => ?_,
-    fun e he => ⟨_root_.inv_pos.2 he, ne_of_gt he⟩⟩
-  · unfold realHypergeometric2F1
-    rw [hypergeometric2F1_symm]
-    exact hc.imp (fun h => by rw [h]; push_cast; rfl) (fun h => by rw [h]; push_cast; rfl)
+theorem CutCalc.real (E : Ext ℝ) :
+    CutCalc (Interp.real.withExt E) (PowerExt.realWith E) (· < 1) := by
+  refine ⟨fun u p hu hp => ?_, fun e u p he hu => ?_, fun e he => ⟨_root_.inv_pos.2 he, ne_of_gt he⟩,
+    fun e he => ?_⟩
   · rcases hu with hu | ⟨-, k, hk⟩
     · exact sub_lt_self 1 hu
     · exact absurd hk (hp k)
   · exact hu.imp (mul_pos he) fun ⟨h1, h2⟩ => ⟨mul_ne_zero (ne_of_gt he) h1, h2⟩
+  · rintro ⟨n, hn⟩
+    have h1 : 0 < e := he
+    have h2 : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith
 
-theorem complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
-    (hE : E.Admits HeadSem.complex l) :
-    Hyp2F1Calc (Interp.complex.withExt E) (PowerExt.complexWith E) hypergeometric2F1
-      (fun z => 1 - z ∈ Complex.slitPlane) := by
-  have h := hE Heads.hypergeometric2F1 hl _ rfl
-  simp only [Ext.Gives, Heads.hypergeometric2F1] at h
+theorem CutCalc.complex (E : Ext ℂ) : CutCalc (Interp.complex.withExt E) (PowerExt.complexWith E)
+    (fun z => 1 - z ∈ Complex.slitPlane) := by
   have pos : ∀ e : ℂ, Interp.complex.lt 0 e → ∃ r : ℝ, 0 < r ∧ e = r := fun e ⟨_, h1, h2⟩ =>
     ⟨e.re, by simpa using h2, Complex.ext rfl (by simpa using h1)⟩
-  refine ⟨fun a b c z => (h _).1, fun a b c z => (h _).2, fun a b c z hc => ?_,
-    fun a b z hb hz => hypergeometric2F1_deriv hb hz, fun u p hu hp => ?_, fun e u p he hu => ?_,
-    fun e he => ?_⟩
-  · exact hypergeometric2F1_symm _ hc
+  refine ⟨fun u p hu hp => ?_, fun e u p he hu => ?_, fun e he => ?_, fun e he => ?_⟩
   · rcases hu with hu | ⟨-, k, hk⟩
     · simpa using hu
     · exact absurd hk (hp k)
@@ -72,6 +56,54 @@ theorem complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 �
     show (0 : ℂ).im = 0 ∧ ((r : ℂ)⁻¹).im = 0 ∧ (0 : ℂ).re < ((r : ℂ)⁻¹).re
     rw [← Complex.ofReal_inv]
     simpa using hr
+  · obtain ⟨r, hr, rfl⟩ := pos e he
+    rintro ⟨n, hn⟩
+    have h1 : r = -(n : ℝ) := by exact_mod_cast hn
+    have h2 : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith
+
+/-- A power of `w`, for `e > 0`, in terms of `e⁻¹ w`. -/
+theorem CutCalc.split {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    {Off : 𝕜 → Prop} (H : CutCalc I P Off) (A : PowerAlg I P) {e w p : 𝕜} (he : I.lt 0 e)
+    (hw : P.powDefined w p) :
+    P.powDefined (e⁻¹ * w) p ∧ P.powDefined e p ∧ P.pow w p = P.pow e p * P.pow (e⁻¹ * w) p := by
+  obtain ⟨h1, h0⟩ := H.inv_pos e he
+  have h2 := H.scale _ _ _ h1 hw
+  have e1 : w = e * (e⁻¹ * w) := by field_simp
+  obtain ⟨h3, h4⟩ := A.mul_base e (e⁻¹ * w) p (Or.inr he) (e1 ▸ hw) h2
+  exact ⟨h2, h3, by rw [← h4, ← e1]⟩
+
+structure Hyp2F1Calc {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+    (F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜) (Off : 𝕜 → Prop) : Prop extends CutCalc I P Off where
+  head : ∀ a b c z, I.ext.head ⟨"rubi1", "Hypergeometric2F1"⟩ [a, b, c, z] = F a b c z
+  dom : ∀ a b c z, I.ext.headDefined ⟨"rubi1", "Hypergeometric2F1"⟩ [a, b, c, z] ↔
+    Hypergeometric2F1Domain Off a b c z
+  symm : ∀ a b c z, c = b + 1 ∨ c = a + 1 → F a b c z = F b a c z
+  deriv : ∀ a b z, ¬NonposInt b → Off z ∨ NonposInt a →
+    ∃ F', HasDerivAt (F a b (b + 1)) F' z ∧ z * F' + b * F a b (b + 1) z = b * P.pow (1 - z) (-a)
+
+namespace Hyp2F1Calc
+
+theorem real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
+    (hE : E.Admits HeadSem.real l) :
+    Hyp2F1Calc (Interp.real.withExt E) (PowerExt.realWith E) realHypergeometric2F1 (· < 1) := by
+  have h := hE Heads.hypergeometric2F1 hl _ rfl
+  simp only [Ext.Gives, Heads.hypergeometric2F1] at h
+  refine ⟨.real E, fun a b c z => (h _).1, fun a b c z => (h _).2, fun a b c z hc => ?_,
+    fun a b z hb hz => realHypergeometric2F1_deriv hb hz⟩
+  unfold realHypergeometric2F1
+  rw [hypergeometric2F1_symm]
+  exact hc.imp (fun h => by rw [h]; push_cast; rfl) (fun h => by rw [h]; push_cast; rfl)
+
+theorem complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
+    (hE : E.Admits HeadSem.complex l) :
+    Hyp2F1Calc (Interp.complex.withExt E) (PowerExt.complexWith E) hypergeometric2F1
+      (fun z => 1 - z ∈ Complex.slitPlane) := by
+  have h := hE Heads.hypergeometric2F1 hl _ rfl
+  simp only [Ext.Gives, Heads.hypergeometric2F1] at h
+  exact ⟨.complex E, fun a b c z => (h _).1, fun a b c z => (h _).2,
+    fun a b c z hc => hypergeometric2F1_symm _ hc,
+    fun a b z hb hz => hypergeometric2F1_deriv hb hz⟩
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
   {F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜} {Off : 𝕜 → Prop}
@@ -129,16 +161,6 @@ theorem mul_left_symm (H : Hyp2F1Calc I P F Off) {a b c p t ρ : 𝕜} {y z : �
   have e : ∀ w, F b a c w = F a b c w := fun w => H.symm _ _ _ _ (Or.inr hc)
   simp only [e]
   exact H.mul_left hb hc hp ho hy hz
-
-/-- A power of `w`, for `e > 0`, in terms of `e⁻¹ w`. -/
-theorem split (H : Hyp2F1Calc I P F Off) (A : PowerAlg I P) {e w p : 𝕜} (he : I.lt 0 e)
-    (hw : P.powDefined w p) :
-    P.powDefined (e⁻¹ * w) p ∧ P.powDefined e p ∧ P.pow w p = P.pow e p * P.pow (e⁻¹ * w) p := by
-  obtain ⟨h1, h0⟩ := H.inv_pos e he
-  have h2 := H.scale _ _ _ h1 hw
-  have e1 : w = e * (e⁻¹ * w) := by field_simp
-  obtain ⟨h3, h4⟩ := A.mul_base e (e⁻¹ * w) p (Or.inr he) (e1 ▸ hw) h2
-  exact ⟨h2, h3, by rw [← h4, ← e1]⟩
 
 /-- The function with `z = -b w/a`, `a > 0`, where `(a + b w)^p` is defined and `p` is not an
 integer: `1 - z = (a + b w)/a`. -/
