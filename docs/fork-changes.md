@@ -284,6 +284,11 @@ in `scripts/state_rubi_rules.py` lists those rules by hand, with the condition
 and the earlier rule (`earlier rule:` finding).  So 4.1.7 #12 has `a + b ≠ 0`,
 because 4.1.7 #7 takes the instances with `a + b = 0`.
 
+Mathematica can also rewrite the integrand before Rubi sees it.  `EVALUATED_FIRST`
+in the same script lists the condition this leaves to a rule (`evaluation:`
+finding).  So 8.10 #3 has `n ∉ ℤ or n ≥ 0`, because Mathematica writes
+`BesselJ[-2, x]` as `BesselJ[2, x]`.
+
 A rule that holds except at isolated points leaves these out in the open.
 `EXCLUDED_POINTS` in `scripts/state_rubi_rules.py` lists the expressions whose
 zeros are left out, and why; they become `CRule.excluded` (docs/core-v2.md,
@@ -294,8 +299,8 @@ that the points left out are isolated.
 
 ### Rules that cannot be stated
 
-A rule that uses a function OSR has no semantics for (`Hypergeometric2F1`,
-`AppellF1`, …; the functions that have one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
+A rule that uses a function OSR has no semantics for (the functions that have
+one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
 has no value, …), a wildcard that stands for a function of `x` in a way that the
 readings above do not cover, or a condition with no v1
@@ -303,7 +308,12 @@ counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
 clauses) is not stated.  `HypergeometricPFQ` has a meaning if it has no
 more upper than lower parameters, where its series converges everywhere; for
 the others Mathlib has the series inside its disc of convergence, but not the
-analytic continuation.
+analytic continuation.  `Hypergeometric2F1[a, b, c, z]` has a meaning for `c = b + 1` or
+`c = a + 1`, which covers every rule with it that Rubi has; there
+it is an integral along the segment from 0 to `z`, continued to all `z` off the
+cut `[1, ∞)` (`OSR/Toolkit/Hypergeometric2F1.lean`).  In the same way
+`AppellF1[a, b₁, b₂, c, x, y]` has a meaning for `c = a + 1`
+(`OSR/Toolkit/AppellF1.lean`).
 `Not[RationalQ]` needs a new core condition.  An
 antiderivative bound by `With` (`IntHide`) and used more than once would need
 a residual integral inside another one.  It is listed in

@@ -14,9 +14,9 @@ noncomputable section
 `m = b c/(a d)`, for `a > 0`; those with `arccos y` use `a + b x² = (a - b c/d) (1 - m (1 - y²))`,
 `m = b c/(b c - a d)`, for `a - b c/d > 0`.
 
-The rules with `arccos` are not proved over ℝ: for `m > 1`, which is `a < 0`, their results are not
-real at amplitudes beyond `π/2`.  The one with `EllipticF` is not proved over ℂ either: at `a = 0`,
-which RUBI's pattern does not match but the statement allows, `m = 1`. -/
+The results with `arccos` are not real at amplitudes beyond `π/2` for `m > 1`, which is `a < 0`, so
+these rules are proved over ℝ only with a condition on `a` added.  Those proofs, and the one of the
+rule with `EllipticF` over ℂ, are in `Proofs6`. -/
 
 namespace OSR.Rubi.S1_1_2_3
 
