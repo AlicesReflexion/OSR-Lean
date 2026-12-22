@@ -29,6 +29,7 @@ public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section
 noncomputable section
@@ -3500,6 +3501,30 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (real_root_ne (by nlinarith))
               | exact Or.inl (by nlinarith)
               | positivity))
+
+end
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule28_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule28.x rule28.conditions rule28.body rule28.result
+      rule28.integrals rule28.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 12) rfl)))
+    fun env hc hn v hv => .mul_right (.mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i :=
+    2) rfl)) hn) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.power_div K A hv (hc _
+    (List.mem_of_getElem? (i := 1) rfl)) hn))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl)
+    (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl) .power_self)))) (.var rfl) (by decide))
+
+theorem rule28_fractional_real : CRule.HoldsF rule28 .real :=
+  rule28_substF PowerCalc.real PowerAlg.real
+
+theorem rule28_fractional_complex : CRule.HoldsF rule28 .complex :=
+  rule28_substF PowerCalc.complex PowerAlg.complex
 
 end
 

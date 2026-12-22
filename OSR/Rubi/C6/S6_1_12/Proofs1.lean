@@ -18,6 +18,8 @@ public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LiteralSubstitution
+public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section
 noncomputable section
@@ -511,6 +513,64 @@ theorem rule16_fractional_real : rule16.HoldsF .real :=
 
 theorem rule16_fractional_complex : rule16.HoldsF .complex :=
   antiderivRecHoldsF_self (by decide)
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule13_fractional_real : CRule.HoldsF rule13 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
+
+theorem rule13_fractional_complex : CRule.HoldsF rule13 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
+
+theorem rule14_fractional_real : CRule.HoldsF rule14 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
+
+theorem rule14_fractional_complex : CRule.HoldsF rule14 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
+
+end
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule23_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule23.x rule23.conditions rule23.body rule23.result
+      rule23.integrals rule23.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 6) rfl)))
+    fun env hc hn v hv => .mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i := 0) rfl)) hn)
+    (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    .power_self))))) (.var rfl) (by decide))
+
+theorem rule23_fractional_real : CRule.HoldsF rule23 .real :=
+  rule23_substF PowerCalc.real PowerAlg.real
+
+theorem rule23_fractional_complex : CRule.HoldsF rule23 .complex :=
+  rule23_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule24_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule24.x rule24.conditions rule24.body rule24.result
+      rule24.integrals rule24.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 6) rfl)))
+    fun env hc hn v hv => .mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i := 0) rfl)) hn)
+    (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    .power_self))))) (.var rfl) (by decide))
+
+theorem rule24_fractional_real : CRule.HoldsF rule24 .real :=
+  rule24_substF PowerCalc.real PowerAlg.real
+
+theorem rule24_fractional_complex : CRule.HoldsF rule24 .complex :=
+  rule24_substF PowerCalc.complex PowerAlg.complex
 
 end
 

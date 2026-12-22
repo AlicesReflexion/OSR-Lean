@@ -15,6 +15,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.InverseHyperbolic
 public import OSRTest.Calculus
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -341,6 +342,26 @@ theorem rule16_fractional_real : rule16.HoldsF .real :=
 
 theorem rule16_fractional_complex : rule16.HoldsF .complex :=
   rubi752r14_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule3_fractional_real : CRule.HoldsF rule3 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
+
+theorem rule3_fractional_complex : CRule.HoldsF rule3 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
+
+theorem rule4_fractional_real : CRule.HoldsF rule4 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
+
+theorem rule4_fractional_complex : CRule.HoldsF rule4 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
 
 end
 

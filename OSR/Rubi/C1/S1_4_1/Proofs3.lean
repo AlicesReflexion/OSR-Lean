@@ -22,6 +22,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section
 noncomputable section
@@ -141,6 +142,30 @@ theorem rule66_fractional_real : rule66.HoldsF .real :=
 
 theorem rule66_fractional_complex : rule66.HoldsF .complex :=
   r141c66_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule62_normalized_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule62_normalized.x rule62_normalized.conditions rule62_normalized.body rule62_normalized.result
+      rule62_normalized.integrals rule62_normalized.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 4) rfl)))
+    fun env hc hn v hv => .mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i := 0) rfl)) hn)
+    (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app2 _ (.var rfl) .power_self))) (.pow
+    (.app2 _ (.var rfl) (.app2 _ (.var rfl) .power_self)) (.int _) (by decide))) (.var rfl) (by
+    decide))
+
+theorem rule62_normalized_fractional_real : CRule.HoldsF rule62_normalized .real :=
+  rule62_normalized_substF PowerCalc.real PowerAlg.real
+
+theorem rule62_normalized_fractional_complex : CRule.HoldsF rule62_normalized .complex :=
+  rule62_normalized_substF PowerCalc.complex PowerAlg.complex
 
 end
 

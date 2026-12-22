@@ -17,6 +17,7 @@ public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSRTest.Calculus
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -103,6 +104,20 @@ theorem rule110_fractional_real : rule110.HoldsF .real := by
     hS.mono fun x h => Or.inl h.1⟩, fun Φ i1 => i1.congr_deriv ?_⟩
   rw [mul_comm (d + e * t)]
   exact half_shift hU.self_of_nhds hS.self_of_nhds.2 hS.self_of_nhds.1
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule116_fractional_real : CRule.HoldsF rule116 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule116_fractional_complex : CRule.HoldsF rule116 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

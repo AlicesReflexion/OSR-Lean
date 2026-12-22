@@ -25,6 +25,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -497,6 +498,20 @@ theorem rule50_fractional_real : rule50.HoldsF .real :=
 
 theorem rule50_fractional_complex : rule50.HoldsF .complex :=
   antiderivRecHoldsF_self (by decide)
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule45_fractional_real : CRule.HoldsF rule45 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule45_fractional_complex : CRule.HoldsF rule45 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

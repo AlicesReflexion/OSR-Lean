@@ -48,6 +48,7 @@ public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -1071,6 +1072,20 @@ theorem rule14_nonzeroConstant_fractional_real : rule14_nonzeroConstant.HoldsF .
 theorem rule14_nonzeroConstant_fractional_complex : rule14_nonzeroConstant.HoldsF .complex :=
   r1111c14NonzeroConst_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     Section1_1_1_1.PowerLaws.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule24_fractional_real : CRule.HoldsF rule24 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule24_fractional_complex : CRule.HoldsF rule24 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

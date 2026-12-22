@@ -29,6 +29,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
+public import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 noncomputable section
@@ -330,6 +331,29 @@ theorem rule5_nondegenerate_fractional_real : rule5_nondegenerate.HoldsF .real :
 
 theorem rule5_nondegenerate_fractional_complex : rule5_nondegenerate.HoldsF .complex :=
   rubi1231r5Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
+
+end
+
+/-! Rules whose substitution is `y = 1/x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule3_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    AntiderivSubstHoldsF I P rule3.x rule3.conditions rule3.body rule3.result
+      rule3.integrals rule3.substs :=
+  antiderivSubstHoldsF_reciprocal K (.inr rfl)
+    fun env hc v hd => have hv := K.ne_zero_of_occurs "n2" (by decide) hd; ⟨hv, .inv_two K hv (.pow
+    (.app2 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.app2 _ (.var rfl)
+    (.inv_pow_two R (hc _ (List.mem_of_getElem? (i := 0) rfl))))) (.var rfl) (by decide))⟩
+
+theorem rule3_fractional_real : CRule.HoldsF rule3 .real :=
+  rule3_substF PowerCalc.real PowerAlg.real PowerInv.real
+
+theorem rule3_fractional_complex : CRule.HoldsF rule3 .complex :=
+  rule3_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
 
 end
 

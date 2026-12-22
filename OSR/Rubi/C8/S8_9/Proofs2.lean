@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 noncomputable section
@@ -276,6 +278,49 @@ theorem rule41_v2fractional_complex :
   ⟨supported_complex, fun E hE => rule41_holdsF
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
     (ordCalc_complexWith E)⟩
+
+end
+
+/-! Rules whose substitution is `y = 1/x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule34_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    AntiderivSubstHoldsF I P rule34.x rule34.conditions rule34.body rule34.result
+      rule34.integrals rule34.substs :=
+  antiderivSubstHoldsF_reciprocal K (.inr rfl)
+    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .one_mul
+    (.inv_pow_mul K A R hv (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.head _ (.cons (.app2 _ (.var
+    rfl) (.inv_pow R)) .nil)))))⟩
+
+theorem rule34_v2fractional_real : CRule.HoldsFX rule34.heads rule34 .real :=
+  ⟨by simp [Supported, rule34.heads, Heads.productLog], fun E _ =>
+    rule34_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerInv.realWith E)⟩
+
+theorem rule34_v2fractional_complex : CRule.HoldsFX rule34.heads rule34 .complex :=
+  ⟨by simp [Supported, rule34.heads, Heads.productLog], fun E _ =>
+    rule34_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerInv.complexWith E)⟩
+
+theorem rule43_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    AntiderivSubstHoldsF I P rule43.x rule43.conditions rule43.body rule43.result
+      rule43.integrals rule43.substs :=
+  antiderivSubstHoldsF_reciprocal K (.inr rfl)
+    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .right_comm (.pow
+    (.app2 _ (.var rfl) (.head _ (.cons (.app2 _ (.var rfl) (.inv_pow R)) .nil))) (.var rfl) (by
+    decide)) (.inv_pow_mul K A R hv (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.head _ (.cons (.app2
+    _ (.var rfl) (.inv_pow R)) .nil)))))⟩
+
+theorem rule43_v2fractional_real : CRule.HoldsFX rule43.heads rule43 .real :=
+  ⟨by simp [Supported, rule43.heads, Heads.productLog], fun E _ =>
+    rule43_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerInv.realWith E)⟩
+
+theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex :=
+  ⟨by simp [Supported, rule43.heads, Heads.productLog], fun E _ =>
+    rule43_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerInv.complexWith E)⟩
 
 end
 

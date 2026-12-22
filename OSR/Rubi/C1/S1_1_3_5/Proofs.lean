@@ -50,6 +50,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -2037,6 +2038,20 @@ theorem rule12_proportional_fractional_counterexample_complex : ¬rule12_proport
     Function.update] at hI
   exact hI.elim (by norm_num [Complex.mem_slitPlane_iff])
     (Toolkit.not_intCast_of_not_dvd (-5) 2 (by norm_num) (by norm_num))
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule16_fractional_real : CRule.HoldsF rule16 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule16_fractional_complex : CRule.HoldsF rule16 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

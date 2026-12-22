@@ -24,6 +24,7 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -236,6 +237,20 @@ theorem rule8_fractional_real : rule8.HoldsF .real :=
 
 theorem rule8_fractional_complex : rule8.HoldsF .complex :=
   rubi1141r8_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule15_fractional_real : CRule.HoldsF rule15 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule15_fractional_complex : CRule.HoldsF rule15 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

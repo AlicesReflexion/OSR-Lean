@@ -16,6 +16,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.InverseTrigonometric
 public import OSRTest.Calculus
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -156,6 +157,26 @@ theorem rule16_fractional_real : rule16.HoldsF .real := by
     ring
   simp only [e]
   exact ⟨⟨⟨⟨Or.inl c0, h1, Or.inl c0⟩, h4⟩, h5⟩, fun Φ h => h⟩
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule3_fractional_real : CRule.HoldsF rule3 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
+
+theorem rule3_fractional_complex : CRule.HoldsF rule3 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
+
+theorem rule4_fractional_real : CRule.HoldsF rule4 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
+
+theorem rule4_fractional_complex : CRule.HoldsF rule4 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "c" "d" rfl rfl (List.mem_of_getElem? (i := 4) rfl)
 
 end
 

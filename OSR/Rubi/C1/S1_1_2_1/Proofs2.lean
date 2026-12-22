@@ -12,6 +12,7 @@ public import OSR.Rubi.C1.S1_1_2_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -77,6 +78,20 @@ theorem rule29_fractional_real : rule29.HoldsF .real :=
 
 theorem rule29_fractional_complex : rule29.HoldsF .complex :=
   rubi1131r36_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule33_fractional_real : CRule.HoldsF rule33 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "v0" "v1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule33_fractional_complex : CRule.HoldsF rule33 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "v0" "v1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

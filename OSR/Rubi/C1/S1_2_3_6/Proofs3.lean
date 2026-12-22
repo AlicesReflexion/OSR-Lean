@@ -5,6 +5,8 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_3_6.Stated3
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.CarriedIntegrand
+public import OSR.Toolkit.PolyLog
 
 @[expose] public section
 noncomputable section
@@ -12,5 +14,49 @@ noncomputable section
 /-! # Rubi section 1.2.3.6: proofs (core v2 layout, docs/core-v2.md) -/
 
 namespace OSR.Rubi.S1_2_3_6
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule1_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule1.x rule1.conditions rule1.body rule1.result
+      rule1.integrals rule1.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 6) rfl)))
+    fun env hc hn v hv => .mul_right (.factor_mul (fun _ => power_factor (hc _
+    (List.mem_of_getElem? (i := 1) rfl))) (.fn _ (.cons .power_self .nil))) (.pow (.app2 _ (.app2 _
+    (.var rfl) (.app2 _ (.var rfl) .power_self)) (.app2 _ (.var rfl) (.power_two K A hv (hc _
+    (List.mem_of_getElem? (i := 0) rfl))))) (.var rfl) (by decide))
+
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads, Heads.polyQ], fun E _ =>
+    rule1_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E)⟩
+
+theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
+  ⟨by simp [Supported, rule1.heads, Heads.polyQ], fun E _ =>
+    rule1_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)⟩
+
+theorem rule5_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule5.x rule5.conditions rule5.body rule5.result
+      rule5.integrals rule5.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 7) rfl)))
+    fun env hc hn v hv => .mul_right (.mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i :=
+    2) rfl)) hn) (.fn _ (.cons .power_self .nil))) (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _
+    (.var rfl) .power_self)) (.app2 _ (.var rfl) (.power_two K A hv (hc _ (List.mem_of_getElem? (i
+    := 0) rfl))))) (.var rfl) (by decide))
+
+theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
+  ⟨by simp [Supported, rule5.heads, Heads.polyQ], fun E _ =>
+    rule5_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E)⟩
+
+theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
+  ⟨by simp [Supported, rule5.heads, Heads.polyQ], fun E _ =>
+    rule5_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)⟩
+
+end
 
 end OSR.Rubi.S1_2_3_6

@@ -26,6 +26,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -588,6 +589,26 @@ theorem rule39_fractional_real : rule39.HoldsF .real :=
 
 theorem rule39_fractional_complex : rule39.HoldsF .complex :=
   rubi1215r20_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule40_fractional_real : CRule.HoldsF rule40 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule40_fractional_complex : CRule.HoldsF rule40 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule41_fractional_real : CRule.HoldsF rule41 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule41_fractional_complex : CRule.HoldsF rule41 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

@@ -12,6 +12,7 @@ public import OSR.Rubi.C1.S1_1_3_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 noncomputable section
@@ -86,6 +87,44 @@ theorem rule55_fractional_real : rule55.HoldsF .real :=
 theorem rule55_fractional_complex : rule55.HoldsF .complex :=
   rubi1132r37_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
     OrdCalc.complex
+
+end
+
+/-! Rules whose substitution is `y = 1/x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule73_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    AntiderivSubstHoldsF I P rule73.x rule73.conditions rule73.body rule73.result
+      rule73.integrals rule73.substs :=
+  antiderivSubstHoldsF_reciprocal K (.inr rfl)
+    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .swap' (.inv_pow K A
+    R hv) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var rfl) (by decide))⟩
+
+theorem rule73_fractional_real : CRule.HoldsF rule73 .real :=
+  rule73_substF PowerCalc.real PowerAlg.real PowerInv.real
+
+theorem rule73_fractional_complex : CRule.HoldsF rule73 .complex :=
+  rule73_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+
+theorem rule74_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    AntiderivSubstHoldsF I P rule74.x rule74.conditions rule74.body rule74.result
+      rule74.integrals rule74.substs :=
+  antiderivSubstHoldsF_reciprocal K (.inr rfl)
+    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .assoc (.swap'
+    (.inv_pow K A R hv) (.app2 _ (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var
+    rfl) (by decide)) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var rfl) (by
+    decide))))⟩
+
+theorem rule74_fractional_real : CRule.HoldsF rule74 .real :=
+  rule74_substF PowerCalc.real PowerAlg.real PowerInv.real
+
+theorem rule74_fractional_complex : CRule.HoldsF rule74 .complex :=
+  rule74_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
 
 end
 

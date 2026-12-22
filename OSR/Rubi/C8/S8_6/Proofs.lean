@@ -6,6 +6,8 @@ public import OSR.Toolkit.ExcludedArguments
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Rubi.C8.S8_6.Stated
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -140,6 +142,22 @@ theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
       · exact Or.inl hz
       · exact Or.inr ⟨h0, n, by push_cast; ring⟩)
     fun u w hu => ⟨Or.inl hu, Real.rpow_def_of_pos hu w⟩⟩
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
+  ⟨by simp [Supported, rule24.heads, Heads.incompleteGamma], fun E _ =>
+    antiderivSubstHoldsF_linear (PowerCalc.realWith E) "d" "e" rfl rfl (List.mem_of_getElem? (i := 4) rfl)⟩
+
+theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
+  ⟨by simp [Supported, rule24.heads, Heads.incompleteGamma], fun E _ =>
+    antiderivSubstHoldsF_linear (PowerCalc.complexWith E) "d" "e" rfl rfl (List.mem_of_getElem? (i := 4) rfl)⟩
 
 end
 

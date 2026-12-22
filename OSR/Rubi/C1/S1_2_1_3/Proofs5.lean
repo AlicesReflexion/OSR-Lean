@@ -16,6 +16,7 @@ public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.General
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -92,6 +93,20 @@ theorem rule117_real : rule117.Holds .real :=
 
 theorem rule117_complex : rule117.Holds .complex :=
   rubi1213r177_holds Interp.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule118_fractional_real : CRule.HoldsF rule118 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule118_fractional_complex : CRule.HoldsF rule118 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

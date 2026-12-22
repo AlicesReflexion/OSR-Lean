@@ -23,6 +23,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -252,6 +253,20 @@ theorem listRule104_nondegenerate_fractional_real : listRule104_nondegenerate.Ho
 theorem listRule104_nondegenerate_fractional_complex : listRule104_nondegenerate.HoldsF .complex
   :=
   rubi1212r104Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem listRule128_fractional_real : CRule.HoldsF listRule128 .real :=
+  antiderivSubstHoldsF_linear PowerCalc.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem listRule128_fractional_complex : CRule.HoldsF listRule128 .complex :=
+  antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
 

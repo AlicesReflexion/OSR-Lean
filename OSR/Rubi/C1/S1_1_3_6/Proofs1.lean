@@ -30,6 +30,8 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.CarriedIntegrand
+public import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 noncomputable section
@@ -1029,6 +1031,56 @@ theorem rule5_nondegenerate_fractional_real : rule5_nondegenerate.HoldsF .real :
 
 theorem rule5_nondegenerate_fractional_complex : rule5_nondegenerate.HoldsF .complex :=
   rubi1136r5Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule7_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule7.x rule7.conditions rule7.body rule7.result
+      rule7.integrals rule7.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 4) rfl)))
+    fun env hc hn v hv => .mul_right (.mul_right (.mul_right (.power K A hv (hc _
+    (List.mem_of_getElem? (i := 0) rfl)) hn) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    .power_self)) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    .power_self)) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    .power_self)) (.var rfl) (by decide))
+
+theorem rule7_fractional_real : CRule.HoldsF rule7 .real :=
+  rule7_substF PowerCalc.real PowerAlg.real
+
+theorem rule7_fractional_complex : CRule.HoldsF rule7 .complex :=
+  rule7_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+/-! Rules whose substitution is `y = 1/x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule21_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    AntiderivSubstHoldsF I P rule21.x rule21.conditions rule21.body rule21.result
+      rule21.integrals rule21.substs :=
+  antiderivSubstHoldsF_reciprocal K (.inr rfl)
+    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .assoc' (.swap'
+    (.inv_pow K A R hv) (.app2 _ (.app2 _ (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow
+    R))) (.var rfl) (by decide)) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var
+    rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var rfl) (by
+    decide))))⟩
+
+theorem rule21_fractional_real : CRule.HoldsF rule21 .real :=
+  rule21_substF PowerCalc.real PowerAlg.real PowerInv.real
+
+theorem rule21_fractional_complex : CRule.HoldsF rule21 .complex :=
+  rule21_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
 
 end
 

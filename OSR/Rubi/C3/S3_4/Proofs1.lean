@@ -49,6 +49,7 @@ public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.Logarithmic
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section
 noncomputable section
@@ -715,6 +716,29 @@ theorem rubi34r2Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
 
 theorem rule3_nondegenerate_fractional_real : rule3_nondegenerate.HoldsF .real :=
   rubi34r2Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real OrdCalc.real
+
+end
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule9_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule9.x rule9.conditions rule9.body rule9.result
+      rule9.integrals rule9.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 9) rfl)))
+    fun env hc hn v hv => .mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i := 0) rfl)) hn)
+    (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.pow (.app2 _ (.var
+    rfl) (.app2 _ (.var rfl) .power_self)) (.var rfl) (by decide)))))) (.var rfl) (by decide))
+
+theorem rule9_fractional_real : CRule.HoldsF rule9 .real :=
+  rule9_substF PowerCalc.real PowerAlg.real
+
+theorem rule9_fractional_complex : CRule.HoldsF rule9 .complex :=
+  rule9_substF PowerCalc.complex PowerAlg.complex
 
 end
 

@@ -30,6 +30,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
+public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section
 noncomputable section
@@ -835,6 +836,44 @@ theorem rule22_nondegenerate_fractional_real : rule22_nondegenerate.HoldsF .real
 
 theorem rule22_nondegenerate_fractional_complex : rule22_nondegenerate.HoldsF .complex :=
   rubi1232r18Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
+
+end
+
+/-! Rules whose substitution is `y = x ^ n`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule5_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule5.x rule5.conditions rule5.body rule5.result
+      rule5.integrals rule5.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 5) rfl)))
+    fun env hc hn v hv => .factor_mul (fun _ => power_factor (hc _ (List.mem_of_getElem? (i := 1)
+    rfl))) (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) .power_self)) (.app2 _ (.var rfl)
+    (.power_two K A hv (hc _ (List.mem_of_getElem? (i := 0) rfl))))) (.var rfl) (by decide))
+
+theorem rule5_fractional_real : CRule.HoldsF rule5 .real :=
+  rule5_substF PowerCalc.real PowerAlg.real
+
+theorem rule5_fractional_complex : CRule.HoldsF rule5 .complex :=
+  rule5_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule8_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule8.x rule8.conditions rule8.body rule8.result
+      rule8.integrals rule8.substs :=
+  antiderivSubstHoldsF_power K A "n" (by decide) (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 5) rfl)))
+    fun env hc hn v hv => .mul_right (.power K A hv (hc _ (List.mem_of_getElem? (i := 1) rfl)) hn)
+    (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) .power_self)) (.app2 _ (.var rfl)
+    (.power_two K A hv (hc _ (List.mem_of_getElem? (i := 0) rfl))))) (.var rfl) (by decide))
+
+theorem rule8_fractional_real : CRule.HoldsF rule8 .real :=
+  rule8_substF PowerCalc.real PowerAlg.real
+
+theorem rule8_fractional_complex : CRule.HoldsF rule8 .complex :=
+  rule8_substF PowerCalc.complex PowerAlg.complex
 
 end
 
