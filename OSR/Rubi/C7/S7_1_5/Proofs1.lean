@@ -977,7 +977,7 @@ theorem OSR.Rubi.S7_1_5.rule17_listRule11_fractional_real : OSR.Rubi.S7_1_5.rule
       have h2 := h (.gt (.int (-1)) (.var "n")) (by simp [OSR.Rubi.S7_1_5.rule17_listRule11])
       have h3 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S7_1_5.rule17_listRule11])
       have h4 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S7_1_5.rule17_listRule11])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)

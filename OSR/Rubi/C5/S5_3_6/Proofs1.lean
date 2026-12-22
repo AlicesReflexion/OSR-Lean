@@ -96,24 +96,6 @@ theorem scaleNecessary (r : CRule) (member : r=rule7 ∨ r=S7_3_6.rule9) (I : In
   intro z
   rcases member with h|h <;> subst r <;> simp [rule7,S7_3_6.rule9,Defined,eval,z,neg] at src
 
-theorem falseAt (I : Interp K) (r : CRule) (hr : r=rule7 ∨ r=S7_3_6.rule9)
-    (angle : (I.arctanDefined 0 ∨ r=S7_3_6.rule9) ∧ (I.fnDefined .arctanh 0 ∨ r=rule7)) :
-    ¬ AntiderivRecHolds I r.x r.conditions r.body r.result r.integrals := by
-  have two : I.toInt? (2:K)=some 2 := by simpa using I.toInt?_cast 2
-  have one : I.toInt? (1:K)=some 1 := by simpa using I.toInt?_cast 1
-  have neg : I.toInt? (-1:K)=some (-1) := by simpa using I.toInt?_cast (-1)
-  apply not_antiderivRecHolds_integrand (setting 0) (1:K)
-  · rcases hr with h|h <;> subst r <;> projectNum [rule7,S7_3_6.rule9,setting,Cond.Holds,Defined,eval,two,one]
-  · filter_upwards [eventually_ne_nhds (one_ne_zero : (1:K)≠0)] with v hv
-    rcases hr with h|h <;> subst r <;> projectNum [rule7,S7_3_6.rule9,setting,Defined,eval,one,neg,hv] <;>
-      grind [rule7,S7_3_6.rule9]
-  · refine ⟨r.integrals[0]!,?_,?_⟩
-    · rcases hr with h|h <;> subst r <;> exact List.Mem.head _
-    · intro hd
-      have ex : r.x="x" := by rcases hr with h|h <;> subst r <;> rfl
-      rw [ex] at hd
-      exact scaleNecessary r hr I (setting 0) 1 hd (by simp [setting])
-
 end
 
 section

@@ -518,12 +518,14 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.i
 open OSR OSR.Calculus Filter Topology
 
 theorem r415c16_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_1_5.rule16 env t := by
-  let env : String → ℝ := fun s => if s = "c" then 0 else if s = "d" then 0 else if s = "m" then 1 else if s = "n" then -1 else 1
+  let env : String → ℝ := fun s => if s = "c" then 0 else if s = "n" then -1 else 1
+  have near : ∀ᶠ z in 𝓝 (0 : ℝ), Real.cos z + Real.sin z ≠ 0 :=
+    (show ContinuousAt (fun z => Real.cos z + Real.sin z) 0 by fun_prop).eventually_ne (by simp)
   refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_1_5.rule16,Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_1_5.rule16,Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · norm_num [Rubi.S4_1_5.rule16,Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · norm_num [Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.real]
+  · filter_upwards [near] with z h
+    norm_num [Rubi.S4_1_5.rule16,env,Defined,eval,Interp.real,h]
+  · norm_num [Rubi.S4_1_5.rule16,env,eval,Interp.real]
 
 end
 
@@ -532,12 +534,14 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolki
 open OSR OSR.Calculus Filter Topology
 
 theorem r415c16_complex_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.complex Rubi.S4_1_5.rule16 env t := by
-  let env : String → ℂ := fun s => if s = "c" then 0 else if s = "d" then 0 else if s = "m" then 1 else if s = "n" then -1 else 1
+  let env : String → ℂ := fun s => if s = "c" then 0 else if s = "n" then -1 else 1
+  have near : ∀ᶠ z in 𝓝 (0 : ℂ), Complex.cos z + Complex.sin z ≠ 0 :=
+    (show ContinuousAt (fun z => Complex.cos z + Complex.sin z) 0 by fun_prop).eventually_ne (by simp)
   refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_1_5.rule16,Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.complex,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_1_5.rule16,Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.complex,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · norm_num [Rubi.S4_1_5.rule16,Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.complex,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · norm_num [Rubi.S4_1_5.rule16,env,Cond.Holds,Defined,eval,Interp.complex]
+  · filter_upwards [near] with z h
+    norm_num [Rubi.S4_1_5.rule16,env,Defined,eval,Interp.complex,h]
+  · norm_num [Rubi.S4_1_5.rule16,env,eval,Interp.complex]
 
 end
 

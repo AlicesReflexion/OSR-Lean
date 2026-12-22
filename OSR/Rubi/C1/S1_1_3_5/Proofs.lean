@@ -1611,7 +1611,7 @@ theorem powerRatioNondeg_holds (I : Interp 𝕜) :
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule9_powerRatioSplitNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-      simp [rule9_powerRatioSplitNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto | (trace_state; sorry)
+      simp [rule9_powerRatioSplitNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rule9_powerRatioSplitNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, hN0] at hw ⊢
     first | done | exact hw | tauto | (trace_state; sorry)
@@ -1642,7 +1642,7 @@ theorem pfGeneralNondeg_holds (I : Interp 𝕜) :
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule2_partialFractionsGeneralNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-      simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw ⊢ <;> first | exact hw | tauto | (trace_state; sorry)
+      simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hN0] at hw ⊢
     first | done | exact hw | tauto | (trace_state; sorry)

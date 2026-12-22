@@ -1779,7 +1779,7 @@ theorem linFourNondeg_holds (I : Interp 𝕜) :
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     simp [listRule6_twoLinearFactorsTimesPowersNondegenerate, Defined, eval, recEnv, hkm, hkn, e1, e2, Toolkit.toInt_two, Toolkit.toInt_neg_one]
-    first | exact ⟨⟨fun h => h1 (by omega), fun h => h2 (by omega)⟩, by simpa [Toolkit.toInt_two] using hD⟩ | (trace_state; sorry)
+    first | exact ⟨⟨fun h => h1 (by omega), fun h => h2 (by omega)⟩, by simpa [Toolkit.toInt_two] using hD⟩
   · simp only [listRule6_twoLinearFactorsTimesPowersNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hA, hC⟩ := hBody t hF.self_of_nhds
     have hA0 : env "a" + env "b" * t ≠ 0 ∨ 0 ≤ j := by
@@ -1987,7 +1987,7 @@ theorem linOverLinNondeg_holds (I : Interp 𝕜) :
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [listRule17_linearFactorOverLinearNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-      simp [listRule17_linearFactorOverLinearNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto | (trace_state; sorry)
+      simp [listRule17_linearFactorOverLinearNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [listRule17_linearFactorOverLinearNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, hN0] at hw ⊢
     first | done | exact hw | tauto | (trace_state; sorry)
@@ -2940,3 +2940,33 @@ theorem OSR.Rubi.S1_1_1_4.listRule6_twoLinearFactorsTimesPowers_real : OSR.Rubi.
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_1_1_4.listRule6_twoLinearFactorsTimesPowersNondegenerate_real
+
+theorem OSR.Rubi.S1_1_1_4.rule6_fractional_real : OSR.Rubi.S1_1_1_4.rule6.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule6_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_4.rule6, OSR.Rubi.S1_1_1_4.rule6_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_4.rule6_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_4.rule6_fractional_complex : OSR.Rubi.S1_1_1_4.rule6.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule6_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_4.rule6, OSR.Rubi.S1_1_1_4.rule6_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_4.rule6_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_1_4.rule12_fractional_real : OSR.Rubi.S1_1_1_4.rule12.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule12_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_4.rule12, OSR.Rubi.S1_1_1_4.rule12_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_4.rule12_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_4.rule12_fractional_complex : OSR.Rubi.S1_1_1_4.rule12.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule12_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_4.rule12, OSR.Rubi.S1_1_1_4.rule12_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_4.rule12_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_1_4.rule17_fractional_real : OSR.Rubi.S1_1_1_4.rule17.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule17_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_4.rule17, OSR.Rubi.S1_1_1_4.rule17_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_4.rule17_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_4.rule17_fractional_complex : OSR.Rubi.S1_1_1_4.rule17.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule17_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_4.rule17, OSR.Rubi.S1_1_1_4.rule17_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_4.rule17_nondegenerate_fractional_complex

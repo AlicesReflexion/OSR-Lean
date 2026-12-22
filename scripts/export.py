@@ -233,13 +233,14 @@ def restore() -> bool:
     """Put the compiled files the exporter reads under `.lake/build`.  With a Lake artifact cache
     (`LAKE_ARTIFACT_CACHE`), a module taken from the cache has no files there: Lake copies them
     when asked to.  Without the cache, this builds the modules that are missing."""
-    missing = [m for m in source_modules()
-               if m.startswith("OSR.") and not (BUILD / Path(*m.split("."))).with_suffix(".olean").exists()]
+    library = [m for m in source_modules() if m.startswith("OSR.")]
+    library += [f"OSRExport.{f.stem}" for f in sorted((ROOT / "OSRExport").glob("*.lean"))]
+    missing = [m for m in library if not (BUILD / Path(*m.split("."))).with_suffix(".olean").exists()]
     if not missing:
         return True
     print(f"export: {len(missing)} modules have no compiled files in .lake/build "
           f"({missing[0]}, ...): restoring or building them", flush=True)
-    return subprocess.run(["lake", "-q", "build", "OSR"], cwd=ROOT,
+    return subprocess.run(["lake", "-q", "build", "OSR", "OSRExport"], cwd=ROOT,
                           env={**os.environ, "LAKE_RESTORE_ARTIFACTS": "true"}).returncode == 0
 
 

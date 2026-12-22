@@ -71,7 +71,13 @@ set_option linter.unusedSimpArgs false
 theorem rule7_nondegenerate_real : rule7_nondegenerate.Holds .real := by
   apply antiderivSubst_chain_open Calc.real rule7_nondegenerate.body (rule7_nondegenerate.integrals[0]!).2 (rule7_nondegenerate.substs[0]!).2 (coefficient rule7_nondegenerate.result) (by decide) (by decide)
   intro env gs t source
-  obtain ⟨m,hm,em⟩ := asinAffineSubst_m_binder env (fun g hg => gs g (List.mem_append_left _ hg))
+  obtain ⟨m,hm,em⟩ : ∃ m : ℤ, 0 < m ∧ env "m"=(m:ℝ) := by
+    have gi := gs (.int (.var "m")) (by simp [rule7_nondegenerate])
+    have gh := gs (.gt (.var "m") (.int 0)) (by simp [rule7_nondegenerate])
+    norm_num [Cond.Holds,Defined,eval,Interp.real] at gi gh
+    obtain ⟨m,hm⟩ := gi
+    have e := (intValue?_eq _ _).1 hm
+    exact ⟨m,by exact_mod_cast (show (0:ℝ)<(m:ℝ) by rwa [←e]),e⟩
   have hM := (intValue?_eq _ m).2 em
   have plus : intValue? (env "m"+1)=some (m+1) := (intValue?_eq _ _).2 (by rw [em];push_cast;rfl)
   have hc := gs _ (show (.ne (.var "c") (.int 0)) ∈ rule7_nondegenerate.conditions by simp [rule7_nondegenerate])
@@ -127,7 +133,13 @@ set_option linter.unusedSimpArgs false
 theorem rule8_nondegenerate_real : rule8_nondegenerate.Holds .real := by
   apply antiderivSubst_chain_open Calc.real rule8_nondegenerate.body (rule8_nondegenerate.integrals[0]!).2 (rule8_nondegenerate.substs[0]!).2 (coefficient rule8_nondegenerate.result) (by decide) (by decide)
   intro env gs t source
-  obtain ⟨m,hm,em⟩ := acosAffineSubst_m_binder env (fun g hg => gs g (List.mem_append_left _ hg))
+  obtain ⟨m,hm,em⟩ : ∃ m : ℤ, 0 < m ∧ env "m"=(m:ℝ) := by
+    have gi := gs (.int (.var "m")) (by simp [rule8_nondegenerate])
+    have gh := gs (.gt (.var "m") (.int 0)) (by simp [rule8_nondegenerate])
+    norm_num [Cond.Holds,Defined,eval,Interp.real] at gi gh
+    obtain ⟨m,hm⟩ := gi
+    have e := (intValue?_eq _ _).1 hm
+    exact ⟨m,by exact_mod_cast (show (0:ℝ)<(m:ℝ) by rwa [←e]),e⟩
   have hM := (intValue?_eq _ m).2 em
   have plus : intValue? (env "m"+1)=some (m+1) := (intValue?_eq _ _).2 (by rw [em];push_cast;rfl)
   have hc := gs _ (show (.ne (.var "c") (.int 0)) ∈ rule8_nondegenerate.conditions by simp [rule8_nondegenerate])

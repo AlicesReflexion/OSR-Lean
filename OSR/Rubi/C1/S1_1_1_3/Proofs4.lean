@@ -2017,3 +2017,43 @@ theorem OSR.Rubi.S1_1_1_3.listRule9_real : OSR.Rubi.S1_1_1_3.listRule9.Holds .re
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_1_1_3.listRule9_nondegenerate_real
+
+theorem OSR.Rubi.S1_1_1_3.rule2_fractional_real : OSR.Rubi.S1_1_1_3.rule2.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_3.rule2_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule2, OSR.Rubi.S1_1_1_3.rule2_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule2_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_3.rule2_fractional_complex : OSR.Rubi.S1_1_1_3.rule2.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_3.rule2_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule2, OSR.Rubi.S1_1_1_3.rule2_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule2_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_1_3.rule9_fractional_real : OSR.Rubi.S1_1_1_3.rule9.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_3.rule9_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule9, OSR.Rubi.S1_1_1_3.rule9_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule9_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_3.rule9_fractional_complex : OSR.Rubi.S1_1_1_3.rule9.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_3.rule9_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule9, OSR.Rubi.S1_1_1_3.rule9_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule9_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_1_3.rule14_fractional_real : OSR.Rubi.S1_1_1_3.rule14.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_3.rule14_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule14, OSR.Rubi.S1_1_1_3.rule14_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule14_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_3.rule14_fractional_complex : OSR.Rubi.S1_1_1_3.rule14.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_3.rule14_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule14, OSR.Rubi.S1_1_1_3.rule14_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule14_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_1_3.rule20_fractional_real : OSR.Rubi.S1_1_1_3.rule20.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_3.rule20_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule20, OSR.Rubi.S1_1_1_3.rule20_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule20_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_1_3.rule20_fractional_complex : OSR.Rubi.S1_1_1_3.rule20.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_3.rule20_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_3.rule20, OSR.Rubi.S1_1_1_3.rule20_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_3.rule20_nondegenerate_fractional_complex

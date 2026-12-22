@@ -110,11 +110,11 @@ theorem rubi1212r40Nondeg_holds [CharZero 𝕜] (I : Interp 𝕜) (hlt : ∀ q r
     filter_upwards [hF] with w hw
     obtain ⟨-, hQ⟩ := hBody w hw
     simp [Defined, eval, hk_m, hk_p, em1, em1', em2, em2', em3, ep1, toInt_neg_one, toInt_two, hk1]
-    first | exact fun _ => hQ (by omega) | (trace_state; sorry)
+    first | exact fun _ => hQ (by omega)
   · filter_upwards [hF] with w hw
     obtain ⟨-, hQ⟩ := hBody w hw
     simp [rubi1212r40Nondeg, Defined, eval, recEnv, hk_m, hk_p, em1, em1', em2, em2', em3, ep1, toInt_neg_one, toInt_two, hk0, hA0, hA1]
-    first | exact fun _ => hQ (by omega) | (trace_state; sorry)
+    first | exact fun _ => hQ (by omega)
   · simp only [rubi1212r40Nondeg, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hQ0 : (env "a" + env "c" * t ^ 2) ≠ 0 := (hBody t hF.self_of_nhds).2 (by omega)
     have hΦ' : HasDerivAt (Φ "I1") ((env "d" + env "e" * t) ^ (k - 1) * (env "a" + env "c" * t ^ 2) ^ (q + 1)) t := by
@@ -337,7 +337,7 @@ theorem rubi1212r39Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     filter_upwards [hF] with w hw
     have h := hD w hw
     simp [Defined, eval, e1, e1', e2, toInt_two]
-    first | exact ⟨fun h' => absurd h' (by omega), fun _ => h⟩ | (trace_state; sorry)
+    first | exact ⟨fun h' => absurd h' (by omega), fun _ => h⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
     have hW1' := hW1
@@ -1488,7 +1488,7 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem r1221c3_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_Active I Rubi.S1_2_2_1.rule3 := by
-  let sample := fun s:String => if s="b" then 2 else if s="n" ∨ s="n2" then 0 else (1:K)
+  let sample := fun s:String => if s="b" ∨ s="n2" then 2 else (1:K)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_2_2_1.rule3,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
   ·
@@ -1621,7 +1621,7 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem r1221c10_real_active : lp51AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_1.rule10 := by
-  let sample := fun s:String => if s="n2" then 2 else if s="d" then 2 else if s="c" then -1 else if s="b" then 0 else if s="a" then 4 else (1:ℝ)
+  let sample := fun s:String => if s="n2" ∨ s="d" then 2 else if s="c" then -1 else if s="a" then 6 else (1:ℝ)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_2_2_1.rule10,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
   · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
@@ -1635,15 +1635,6 @@ theorem r1221c10Nondeg_real_active : lp51AlgebraWitnesses_Active Interp.real Rub
   · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
     projectNum [Rubi.S1_2_2_1.rule10_nondegenerate,Rubi.S1_2_2_1.rule10,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
   · projectNum [Rubi.S1_2_2_1.rule10_nondegenerate,Rubi.S1_2_2_1.rule10,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-
-theorem r1221c10_without_e : ¬ Rubi.S1_2_2_1.rule10.Holds .real := by
-  let sample := fun s:String => if s="n2" then 2 else if s="e" then 0 else if s="c" then 0 else (1:ℝ)
-  apply not_antiderivRecHolds_integrand sample (1:ℝ) ?_ ?_ ?_
-  · projectNum [Rubi.S1_2_2_1.rule10,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    projectNum [Rubi.S1_2_2_1.rule10,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · refine ⟨Rubi.S1_2_2_1.rule10.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [Rubi.S1_2_2_1.rule10,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
 
 theorem r1221c11_real_active : lp51AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_1.rule11 := by
   let sample := fun s:String => if s="n2" then 2 else if s="d" then 2 else if s="c" then -1 else if s="b" then 0 else if s="a" then 4 else (1:ℝ)
@@ -1661,17 +1652,8 @@ theorem r1221c11Nondeg_real_active : lp51AlgebraWitnesses_Active Interp.real Rub
     projectNum [Rubi.S1_2_2_1.rule11_nondegenerate,Rubi.S1_2_2_1.rule11,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
   · projectNum [Rubi.S1_2_2_1.rule11_nondegenerate,Rubi.S1_2_2_1.rule11,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
 
-theorem r1221c11_without_e : ¬ Rubi.S1_2_2_1.rule11.Holds .real := by
-  let sample := fun s:String => if s="n2" then 2 else if s="e" then 0 else if s="c" then 0 else (1:ℝ)
-  apply not_antiderivRecHolds_integrand sample (1:ℝ) ?_ ?_ ?_
-  · projectNum [Rubi.S1_2_2_1.rule11,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    projectNum [Rubi.S1_2_2_1.rule11,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · refine ⟨Rubi.S1_2_2_1.rule11.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [Rubi.S1_2_2_1.rule11,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-
 theorem r1213c35_real_active : lp51AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.rule35 := by
-  let sample := fun s:String => if s="n2" then 2 else if s="d" then 2 else if s="c" then -1 else if s="b" then 0 else if s="a" then 4 else (1:ℝ)
+  let sample := fun s:String => if s="n2" ∨ s="d" then 2 else if s="c" then -1 else if s="a" then 6 else (1:ℝ)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
   · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
@@ -1685,15 +1667,6 @@ theorem r1213c35Nondeg_real_active : lp51AlgebraWitnesses_Active Interp.real Rub
   · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
     projectNum [Rubi.S1_2_1_3.rule35_nondegenerate,Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]; positivity
   · projectNum [Rubi.S1_2_1_3.rule35_nondegenerate,Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-
-theorem r1213c35_without_e : ¬ Rubi.S1_2_1_3.rule35.Holds .real := by
-  let sample := fun s:String => if s="n2" then 2 else if s="e" then 0 else if s="c" then 0 else (1:ℝ)
-  apply not_antiderivRecHolds_integrand sample (1:ℝ) ?_ ?_ ?_
-  · projectNum [Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    projectNum [Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · refine ⟨Rubi.S1_2_1_3.rule35.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
 
 end
 

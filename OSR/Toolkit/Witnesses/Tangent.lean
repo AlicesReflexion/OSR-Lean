@@ -204,11 +204,11 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit
 open OSR OSR.Calculus Filter Topology
 
 theorem r4321c46_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_2_1.rule46 env t := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then 3 else if s = "n" then -2 else 1
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 1 else if s = "c" then 2 else if s = "m" then 3 else if s = "n" then -2 else 1
   refine ⟨env,0,?_,?_,?_⟩
   · norm_num [Rubi.S4_3_2_1.rule46,Rubi.S4_3_2_1.rule46,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_3_2_1.rule46,Rubi.S4_3_2_1.rule46,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · filter_upwards [lp50ElementaryApplicability_nearTan] with z h
+    norm_num [Rubi.S4_3_2_1.rule46,Rubi.S4_3_2_1.rule46,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero,h.1,h.2.1,h.2.2]
   · norm_num [Rubi.S4_3_2_1.rule46,Rubi.S4_3_2_1.rule46,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
 
 theorem r4321c46Nondeg_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_2_1.rule46_nondegenerate env t := by
@@ -226,11 +226,11 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.i
 open OSR OSR.Calculus Filter Topology
 
 theorem r4321c49_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_2_1.rule49 env t := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then -2 else if s = "n" then 1 else 1
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 1 else if s = "c" then 2 else if s = "m" then -2 else if s = "n" then 1 else 1
   refine ⟨env,0,?_,?_,?_⟩
   · norm_num [Rubi.S4_3_2_1.rule49,Rubi.S4_3_2_1.rule49,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_3_2_1.rule49,Rubi.S4_3_2_1.rule49,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · filter_upwards [lp50ElementaryApplicability_nearTan] with z h
+    norm_num [Rubi.S4_3_2_1.rule49,Rubi.S4_3_2_1.rule49,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero,h.1,h.2.1,h.2.2]
   · norm_num [Rubi.S4_3_2_1.rule49,Rubi.S4_3_2_1.rule49,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
 
 theorem r4321c49Nondeg_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_2_1.rule49_nondegenerate env t := by
@@ -248,11 +248,11 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.i
 open OSR OSR.Calculus Filter Topology
 
 theorem r4321c51_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_2_1.rule51 env t := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then 2 else if s = "n" then 1 else 1
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 1 else if s = "c" then 2 else if s = "m" then 2 else if s = "n" then 1 else 1
   refine ⟨env,0,?_,?_,?_⟩
   · norm_num [Rubi.S4_3_2_1.rule51,Rubi.S4_3_2_1.rule51,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_3_2_1.rule51,Rubi.S4_3_2_1.rule51,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · filter_upwards [lp50ElementaryApplicability_nearTan] with z h
+    norm_num [Rubi.S4_3_2_1.rule51,Rubi.S4_3_2_1.rule51,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero,h.1,h.2.1,h.2.2]
   · norm_num [Rubi.S4_3_2_1.rule51,Rubi.S4_3_2_1.rule51,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
 
 theorem r4321c51Nondeg_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_2_1.rule51_nondegenerate env t := by
@@ -270,11 +270,11 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.i
 open OSR OSR.Calculus Filter Topology
 
 theorem r4331c18_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_3_1.rule18 env t := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then 1 else if s = "n" then -2 else 1
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 1 else if s = "c" then 2 else if s = "m" then 1 else if s = "n" then -2 else 1
   refine ⟨env,0,?_,?_,?_⟩
   · norm_num [Rubi.S4_3_3_1.rule18,Rubi.S4_3_3_1.rule18,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_3_3_1.rule18,Rubi.S4_3_3_1.rule18,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · filter_upwards [lp50ElementaryApplicability_nearTan] with z h
+    norm_num [Rubi.S4_3_3_1.rule18,Rubi.S4_3_3_1.rule18,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero,h.1,h.2.1,h.2.2]
   · norm_num [Rubi.S4_3_3_1.rule18,Rubi.S4_3_3_1.rule18,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
 
 theorem r4331c18Nondeg_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_3_1.rule18_nondegenerate env t := by
@@ -286,11 +286,11 @@ theorem r4331c18Nondeg_real_applies : ∃ env t, lp50ElementaryApplicability_Adm
   · norm_num [Rubi.S4_3_3_1.rule18_nondegenerate,Rubi.S4_3_3_1.rule18,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
 
 theorem r4342c5_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_4_2.rule5 env t := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then 1 else if s = "n" then -2 else 1
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 1 else if s = "c" then 2 else if s = "m" then 1 else if s = "n" then -2 else 1
   refine ⟨env,0,?_,?_,?_⟩
   · norm_num [Rubi.S4_3_4_2.rule5,Rubi.S4_3_4_2.rule5,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_3_4_2.rule5,Rubi.S4_3_4_2.rule5,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · filter_upwards [lp50ElementaryApplicability_nearTan] with z h
+    norm_num [Rubi.S4_3_4_2.rule5,Rubi.S4_3_4_2.rule5,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero,h.1,h.2.1,h.2.2]
   · norm_num [Rubi.S4_3_4_2.rule5,Rubi.S4_3_4_2.rule5,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
 
 theorem r4342c5Nondeg_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_3_4_2.rule5_nondegenerate env t := by

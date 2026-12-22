@@ -1373,12 +1373,12 @@ end OSR.Rubi.S6_7_9
 
 theorem OSR.Rubi.S6_7_9.rule92_complex : OSR.Rubi.S6_7_9.rule92.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_9.rule92_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule92, OSR.Rubi.S6_7_9.rule92_nondegenerate]) (by simp)
+    (by simp [OSR.Rubi.S6_7_9.rule92, OSR.Rubi.S6_7_9.rule92_nondegenerate, OSR.Toolkit.lp50HyperProducts_repaired] <;> tauto) (by simp)
     OSR.Rubi.S6_7_9.rule92_nondegenerate_complex
 
 theorem OSR.Rubi.S6_7_9.rule92_real : OSR.Rubi.S6_7_9.rule92.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule92_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule92, OSR.Rubi.S6_7_9.rule92_nondegenerate]) (by simp)
+    (by simp [OSR.Rubi.S6_7_9.rule92, OSR.Rubi.S6_7_9.rule92_nondegenerate, OSR.Toolkit.lp50HyperProducts_repaired] <;> tauto) (by simp)
     OSR.Rubi.S6_7_9.rule92_nondegenerate_real
 
 theorem OSR.Rubi.S6_7_9.rule80_listRule78_complex : OSR.Rubi.S6_7_9.rule80_listRule78.Holds .complex :=
