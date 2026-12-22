@@ -527,6 +527,52 @@ theorem rule100_fractional_complex : rule100.HoldsF .complex := rule100_reductio
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule101_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule101.conditions rule101.body rule101.result rule101.integrals :=
+        by
+  refine L.reduction (derivative% rule101) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule101, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_zero, Smooth] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n at *
+  obtain ⟨-, ⟨H1, Ho1⟩, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7, H8⟩ := hF
+  have hp1 := L.shift (v := x) (e := m + 1) (r := P.pow x m * x) 1 1 H6 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := x) (e := m + 1 + -1) (r := P.pow x m) 1 0 H6 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift₂ (v := x) (e := m + n) (r := P.pow x m * P.pow x n) 1 1 0 H6 H7
+      rfl (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp2.2, hp3.2]
+  have hn1 : m + 1 ≠ 0 := fun h => Ho1 ⟨0, by
+    rw [show (m + 1) * n⁻¹ = 0 by
+      have h : m + 1 = 0 * n := by linear_combination 1 * h
+      field_simp; linear_combination h]; push_cast; rfl⟩
+  have hn2 : a * (m + 1) ≠ 0 := by
+    rw [show a * (m + 1) = a * (m + 1) by ring]
+    exact mul_ne_zero (H3) (hn1)
+  refine ⟨⟨hp3.1, H7, H8⟩, ⟨⟨hp1.1, hn2⟩, H3⟩, ?_⟩
+  have hn3 : m + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow x m = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize eD1 : m + 1 = D1 at *
+  generalize eD2 : a + b * X2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule101_fractional_real : rule101.HoldsF .real := rule101_reduction Laws.real
+
+theorem rule101_fractional_complex : rule101.HoldsF .complex := rule101_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S1_1_3_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
