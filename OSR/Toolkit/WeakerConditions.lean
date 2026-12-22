@@ -28,6 +28,11 @@ theorem intValue?_one : intValue? (1 : 𝕜) = some 1 := (intValue?_eq _ _).2 (b
 
 theorem intValue?_neg_one : intValue? (-1 : 𝕜) = some (-1) := (intValue?_eq _ _).2 (by simp)
 
+theorem intValue?_intCast (n : ℤ) : intValue? (n : 𝕜) = some n := (intValue?_eq _ _).2 rfl
+
+theorem intValue?_intCast_add_one (n : ℤ) : intValue? ((n : 𝕜) + 1) = some (n + 1) :=
+  (intValue?_eq _ _).2 (by push_cast; rfl)
+
 theorem intValue?_ofNat (n : ℕ) [n.AtLeastTwo] :
     intValue? (no_index (OfNat.ofNat n : 𝕜)) = some (OfNat.ofNat n) :=
   (intValue?_eq _ _).2 (by norm_cast)
@@ -37,6 +42,15 @@ theorem intValue?_neg_ofNat (n : ℕ) [n.AtLeastTwo] :
   (intValue?_eq _ _).2 (by push_cast; rfl)
 
 end Literals
+
+theorem rpow_intCast_add_one (x : ℝ) (n : ℤ) : x ^ ((n : ℝ) + 1) = x ^ (n + 1) := by
+  rw [← Real.rpow_intCast]; push_cast; rfl
+
+theorem cpow_intCast_add_one (x : ℂ) (n : ℤ) : x ^ ((n : ℂ) + 1) = x ^ (n + 1) := by
+  rw [← Complex.cpow_intCast]; push_cast; rfl
+
+theorem exists_intCast_add_one {𝕜 : Type} [NontriviallyNormedField 𝕜] (n : ℤ) :
+    ∃ k : ℤ, (n : 𝕜) + 1 = k := ⟨n + 1, by push_cast; rfl⟩
 
 /-- Everything a statement says except its conditions. -/
 def CRule.core (r : CRule) :=

@@ -49,7 +49,7 @@ class Plan:
             rule, action, arg, detail = line.split("\t")
             if action == "conditions":
                 self.decl[rule], self.id_of[arg] = arg, rule
-                self.new[arg] = [f'.ne (.var "{v}") (.int {k})' for v, k in
+                self.new[arg] = self.new.get(arg, []) + [f'.ne (.var "{v}") (.int {k})' for v, k in
                                  (z.split("≠") for z in detail.split())]
             elif action == "degree":
                 d = json.loads(detail)

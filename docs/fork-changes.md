@@ -254,13 +254,16 @@ reason starting `not applicable`, and it has that status in both domains.
 #### Nonzero conditions
 
 Mathematica evaluates `0 u` to `0`, `u^0` to `1`, and `0 + u` to `u` before Rubi
-sees the integrand, so some wildcards of a pattern never stand for 0.  A rule
-that `scripts/rubi_shapes.py` states, or that uses a head added since the first
-ones of core v2 (`FIRST_HEADS` in `scripts/state_rubi_rules.py`: a special
-function, `arith1#sum`, or `arith1#gcd`), has the condition `v ≠ 0` for each
-such parameter `v`, unless its other conditions already exclude 0 (`nonzero:`
-finding).  A new head needs no further step.  The other rules, all of them
-older, have no such conditions: read as values, their parameters can be 0.
+sees the integrand, so some wildcards of a pattern never stand for 0.  Every rule
+that `scripts/state_rubi_rules.py` states has the condition `v ≠ 0` for each such
+parameter `v`, unless its other conditions already exclude 0 (`nonzero:`
+finding).  The older rules got the same conditions from `scripts/nonzero`:
+`plan.py` lists what changes for each rule, and `apply.py` edits the Lean files.
+Rules that were already proved without the conditions keep that stronger
+statement.  Where a variant had conditions that follow from the new ones, its
+proof is now also the proof of the rule, through
+`OSR/Toolkit/WeakerConditions.lean`.  Counterexamples that use an excluded value
+are gone.
 `MatchQ` and `ReplaceList` decide, for each place in a pattern:
 
 | Place | Example | Can be 0 |

@@ -1,6 +1,8 @@
 """Conditions of an export as Lean terms, and the proof that a rule follows from another record."""
 from __future__ import annotations
 
+import re
+
 UNARY = {"ln": "ln", "exp": "exp", "sin": "sin", "cos": "cos", "tan": "tan", "sec": "sec",
          "csc": "csc", "cot": "cot", "sinh": "sinh", "cosh": "cosh", "tanh": "tanh",
          "coth": "coth", "sech": "sech", "csch": "csch", "arcsin": "arcsin", "arccos": "arccos",
@@ -42,6 +44,20 @@ def cond(c: dict) -> str:
     raise ValueError(f"no Lean term for {str(c)[:80]}")
 
 
+def symbolic_power(c: str) -> bool:
+    """Whether a term has a power whose exponent is not a number."""
+    for m in re.finditer(r"\(\.pow ", c):
+        depth, k = 0, m.end()
+        while True:
+            depth += {"(": 1, ")": -1}.get(c[k], 0)
+            k += 1
+            if depth == 0:
+                break
+        if not c[k:].startswith(" (.int "):
+            return True
+    return False
+
+
 def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
             new: list, use: list, name: str, mine: list = (), theirs: list = ()) -> str:
     """The Lean theorem `name`: `rule` holds because `other` does (`theorem`).  `new` are the
@@ -58,6 +74,9 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
           "OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one"
           if fractional else "OSR.Defined, OSR.eval, " + ", ".join(
               f"OSR.Calculus.intValue?_{k}" for k in ("zero", "one", "neg_one", "ofNat", "neg_ofNat")))
+    # a power with a symbolic exponent: name the integers that the conditions give
+    symbolic = any(symbolic_power(c) for c in new)
+    integers = [k for k, c in enumerate(use) if symbolic and c.startswith("(.int ")]
     last = ["assumption", "grind"]
     if domain == "complex":
         last.append("(intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; "
@@ -66,6 +85,18 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
     for k, c in enumerate(use):
         lines.append(f"      have h{k} := h {c} (by simp [{', '.join(dict.fromkeys([rule, *mine]))}])")
     at = " ".join(f"h{k}" for k in range(len(use)))
+    for k in integers:
+        lines.append(f"      obtain ⟨-, n{k}, h{k}⟩ := h{k}")
+        lines.append(f"      replace h{k} := (OSR.intValue?_eq _ _).1 h{k}")
+        lines.append(f"      norm_num [{ev}, OSR.Interp.{domain}] at h{k}")
+    if integers:
+        ev += (", OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, "
+               "OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, "
+               "OSR.Calculus.exists_intCast_add_one, Real.rpow_intCast, Complex.cpow_intCast, " + ", ".join(
+                   f"h{k}" for k in integers))
+        at = " ".join(f"h{k}" for k in range(len(use)) if k not in integers)
+        last.insert(1, "exact zpow_ne_zero _ (by assumption)")
+        last.insert(2, "exact ⟨_, rfl⟩")
     lines.append(f"      norm_num [{holds}, {ev}, OSR.Interp.{domain}] at {at} ⊢ <;>")
     lines.append("        (repeat' apply And.intro) <;> first" + "".join(f"\n        | {t}" for t in last) + ")")
     return "\n".join(lines) + f"\n    {theorem}\n"
