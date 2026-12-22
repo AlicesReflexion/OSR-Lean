@@ -608,11 +608,6 @@ theorem OSR.Rubi.S1_2_2_2.listRule4_fractional_real : OSR.Rubi.S1_2_2_2.listRule
         | grind)
     OSR.Rubi.S1_2_2_2.listRule4_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S1_2_2_2.listRule5_complex : OSR.Rubi.S1_2_2_2.listRule5.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_2_2.rule16) rfl []
-    (by simp [OSR.Rubi.S1_2_2_2.listRule5, OSR.Rubi.S1_2_2_2.rule16]) (by simp)
-    OSR.Rubi.S1_2_2_2.rule16_complex
-
 theorem OSR.Rubi.S1_2_2_2.listRule5_fractional_complex : OSR.Rubi.S1_2_2_2.listRule5.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_2.rule16) rfl []
     (by simp [OSR.Rubi.S1_2_2_2.listRule5, OSR.Rubi.S1_2_2_2.rule16]) (by simp)
@@ -622,8 +617,3 @@ theorem OSR.Rubi.S1_2_2_2.listRule5_fractional_real : OSR.Rubi.S1_2_2_2.listRule
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_2.rule16) rfl []
     (by simp [OSR.Rubi.S1_2_2_2.listRule5, OSR.Rubi.S1_2_2_2.rule16]) (by simp)
     OSR.Rubi.S1_2_2_2.rule16_fractional_real
-
-theorem OSR.Rubi.S1_2_2_2.listRule5_real : OSR.Rubi.S1_2_2_2.listRule5.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_2_2.rule16) rfl []
-    (by simp [OSR.Rubi.S1_2_2_2.listRule5, OSR.Rubi.S1_2_2_2.rule16]) (by simp)
-    OSR.Rubi.S1_2_2_2.rule16_real

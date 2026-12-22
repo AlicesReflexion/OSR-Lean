@@ -1480,9 +1480,6 @@ theorem rubi4321r1_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K 
     | linear_combination P.pow (c + d * I.tan (e + f * t)) n * e2
     | grind
 
-theorem rule1_fractional_real : rule1.HoldsF .real :=
-  rubi4321r1_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
-
 theorem rule1_fractional_complex : rule1.HoldsF .complex :=
   rubi4321r1_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 

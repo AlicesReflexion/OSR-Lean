@@ -51,7 +51,7 @@ def aboveMeaning : Meaning 𝕜 :=
     | [f, g] => ∀ v, f.dom v → g.dom v → ∃ r : ℝ, 0 < r ∧ f.val v = g.val v + (r : 𝕜)
     | _ => False
 
-def above : HeadSem :=
+noncomputable def above : HeadSem :=
   { sym := ⟨"osr1", "above"⟩, real := some aboveMeaning, complex := some aboveMeaning }
 
 def differentiableMeaning : Meaning 𝕜 :=
@@ -59,7 +59,7 @@ def differentiableMeaning : Meaning 𝕜 :=
     | [u] => ∀ v, (∀ᶠ w in 𝓝 v, u.dom w) → DifferentiableAt 𝕜 u.val v
     | _ => False
 
-def differentiable : HeadSem :=
+noncomputable def differentiable : HeadSem :=
   { sym := ⟨"osr1", "differentiable"⟩, real := some differentiableMeaning,
     complex := some differentiableMeaning }
 
@@ -68,7 +68,7 @@ def piecewiseLinearMeaning : Meaning 𝕜 :=
     | [u] => ∃ c : 𝕜, c ≠ 0 ∧ ∀ v, (∀ᶠ w in 𝓝 v, u.dom w) → HasDerivAt u.val c v
     | _ => False
 
-def piecewiseLinear : HeadSem :=
+noncomputable def piecewiseLinear : HeadSem :=
   { sym := ⟨"osr1", "piecewiseLinear"⟩, real := some piecewiseLinearMeaning,
     complex := some piecewiseLinearMeaning }
 

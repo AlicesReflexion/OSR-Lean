@@ -632,21 +632,6 @@ theorem OSR.Rubi.S4_3_1_2.rule29_fractional_real : OSR.Rubi.S4_3_1_2.rule29.Hold
         | grind)
     OSR.Rubi.S4_3_1_2.rule29_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S4_3_1_2.rule29_real : OSR.Rubi.S4_3_1_2.rule29.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_3_1_2.listRule23_nondegenerate) rfl [(.ne (.var "m") (.int (-1))), (.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S4_3_1_2.rule29, OSR.Rubi.S4_3_1_2.listRule23_nondegenerate]) (by
-      intro env h
-      have h0 := h (.nint (.var "m")) (by simp [OSR.Rubi.S4_3_1_2.rule29])
-      have h1 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S4_3_1_2.rule29])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S4_3_1_2.listRule23_nondegenerate_real
-
 theorem OSR.Rubi.S4_3_1_2.listRule22_real : OSR.Rubi.S4_3_1_2.listRule22.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_3_1_2.listRule22_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_3_1_2.listRule22, OSR.Rubi.S4_3_1_2.listRule22_nondegenerate]) (by simp)

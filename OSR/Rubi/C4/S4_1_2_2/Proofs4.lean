@@ -1102,11 +1102,6 @@ theorem OSR.Rubi.S4_1_2_2.rule79_fractional_real : OSR.Rubi.S4_1_2_2.rule79.Hold
     (by simp [OSR.Rubi.S4_1_2_2.rule79, OSR.Rubi.S4_1_2_2.rule79_nondegenerate]) (by simp)
     OSR.Rubi.S4_1_2_2.rule79_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S4_1_2_2.rule79_real : OSR.Rubi.S4_1_2_2.rule79.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_2_2.rule79_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_2_2.rule79, OSR.Rubi.S4_1_2_2.rule79_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_2_2.rule79_nondegenerate_real
-
 theorem OSR.Rubi.S4_1_2_2.rule80_fractional_complex : OSR.Rubi.S4_1_2_2.rule80.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule80_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_1_2_2.rule80, OSR.Rubi.S4_1_2_2.rule80_nondegenerate]) (by simp)
@@ -1116,11 +1111,6 @@ theorem OSR.Rubi.S4_1_2_2.rule80_fractional_real : OSR.Rubi.S4_1_2_2.rule80.Hold
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule80_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_1_2_2.rule80, OSR.Rubi.S4_1_2_2.rule80_nondegenerate]) (by simp)
     OSR.Rubi.S4_1_2_2.rule80_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S4_1_2_2.rule80_real : OSR.Rubi.S4_1_2_2.rule80.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_2_2.rule80_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_2_2.rule80, OSR.Rubi.S4_1_2_2.rule80_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_2_2.rule80_nondegenerate_real
 
 theorem OSR.Rubi.S4_1_2_2.rule81_complex : OSR.Rubi.S4_1_2_2.rule81.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S4_1_2_2.rule81_nondegenerate) rfl []

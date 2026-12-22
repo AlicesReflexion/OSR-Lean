@@ -334,11 +334,6 @@ end OSR.Rubi.S2_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S2_3.rule65_complex : OSR.Rubi.S2_3.rule65.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S2_3.rule65_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S2_3.rule65, OSR.Rubi.S2_3.rule65_nondegenerate]) (by simp)
-    OSR.Rubi.S2_3.rule65_nondegenerate_complex
-
 theorem OSR.Rubi.S2_3.rule65_fractional_complex : OSR.Rubi.S2_3.rule65.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S2_3.rule65_nondegenerate) rfl []
     (by simp [OSR.Rubi.S2_3.rule65, OSR.Rubi.S2_3.rule65_nondegenerate]) (by simp)
@@ -348,8 +343,3 @@ theorem OSR.Rubi.S2_3.rule65_fractional_real : OSR.Rubi.S2_3.rule65.HoldsF .real
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S2_3.rule65_nondegenerate) rfl []
     (by simp [OSR.Rubi.S2_3.rule65, OSR.Rubi.S2_3.rule65_nondegenerate]) (by simp)
     OSR.Rubi.S2_3.rule65_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S2_3.rule65_real : OSR.Rubi.S2_3.rule65.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S2_3.rule65_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S2_3.rule65, OSR.Rubi.S2_3.rule65_nondegenerate]) (by simp)
-    OSR.Rubi.S2_3.rule65_nondegenerate_real
