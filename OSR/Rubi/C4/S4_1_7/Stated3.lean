@@ -30,6 +30,7 @@ def rule6 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "B") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]
   priority := 204379
   description := "RUBI 4.1.7 #35"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:35" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#35"
@@ -72,6 +73,7 @@ def rule17 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]
   priority := 204390
   description := "RUBI 4.1.7 #37"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:37" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#37"
@@ -143,6 +145,7 @@ def rule20 : CRule where
     .ne (.var "m") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]
   priority := 204393
   description := "RUBI 4.1.7 #40"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:40" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#40"
@@ -597,6 +600,7 @@ def rule43 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "p") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]
   priority := 204415
   description := "RUBI 4.1.7 #59"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:59" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#59"
@@ -746,6 +750,7 @@ def rule53 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "p") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]
   priority := 204424
   description := "RUBI 4.1.7 #65"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:65" "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m#65"

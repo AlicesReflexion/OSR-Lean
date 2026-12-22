@@ -30,6 +30,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseHyperbolic
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.RealTrigRule
 
 @[expose] public section
 noncomputable section
@@ -1504,6 +1505,119 @@ theorem rule37_listRule51Section7_3_1_nondegenerate_fractional_real : rule37_lis
 theorem rule37_listRule51Section7_3_1_nondegenerate_fractional_complex : rule37_listRule51Section7_3_1_nondegenerate.HoldsF .complex :=
   rubi731r51Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
     Toolkit.complex_ne_of_one_lt_or_lt_neg_one
+
+end
+
+/-! Substitutions with a factor that changes sign -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule44_fractional_real : CRule.HoldsF rule44 .real :=
+  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
+    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 7)
+      rfl))
+    have hq : env "e" = -(env "c" ^ 2 * env "d") := by
+      have : env "c" ^ 2 * env "d" + env "e" = 0 := by
+        simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 0)
+          rfl))
+      linarith
+    have hk : ∃ k : ℤ, 2 * (env "q" + 1) = k := by
+      simpa [evalF] using RealRule.int (H₀ _ (List.mem_of_getElem? (i := 1) rfl))
+    have hq₀ : ¬ ∃ k : ℤ, env "q" = k := RealRule.not_int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨-(-env "d") ^ env "q" * (|env "c"|)⁻¹, fun v => Real.artanh (env "c" * v)⁻¹, fun v hF =>
+      ?_⟩
+    dsimp only [rule44] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨k₁, ⟨hcv, z₁, z₂⟩, k⟩ := hF₀
+    have hv : v ≠ 0 := right_ne_zero_of_mul hcv
+    have hz : (env "c" * v)⁻¹ ≠ 0 := inv_ne_zero hcv
+    have hv' := abs_pos.2 hv
+    have hc' := abs_pos.2 hc
+    have hR : 0 < 1 - ((env "c" * v)⁻¹) ^ 2 := by nlinarith
+    have eU : env "d" + env "e" * v ^ 2 = -env "d" * ((env "c" * v) ^ 2 * (1 - ((env "c" * v)⁻¹) ^
+      2)) := by
+      rw [hq]
+      field_simp
+      ring
+    have pU : 0 < env "d" + env "e" * v ^ 2 := RealRule.pos_of_not_int hq₀ k₁
+    have hd : 0 < -env "d" := by
+      rw [eU] at pU
+      exact (mul_pos_iff_of_pos_right (by positivity)).1 pU
+    have hr := Real.sqrt_pos.2 hR
+    have hr₂ := Real.sq_sqrt hR.le
+    have s := Real.sqrt_pos.2 hd
+    have e₁ : √(env "d" + env "e" * v ^ 2) = √(-env "d") * (|env "c"| * |v| * √(1 - ((env "c" *
+      v)⁻¹) ^ 2)) := by
+      rw [eU, Real.sqrt_mul hd.le, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, abs_mul]
+    have hI : HasStrictDerivAt (fun w => (env "c" * w)⁻¹) (-((env "c" * v) ^ 2)⁻¹ * (env "c" * 1)) v
+      :=
+      (hasStrictDerivAt_inv hcv).comp v ((hasStrictDerivAt_id v).const_mul (env "c"))
+    have hD : HasStrictDerivAt (fun w => Real.artanh (env "c" * w)⁻¹)
+        (-(env "c" * ((env "c" * v) ^ 2)⁻¹) * (1 - ((env "c" * v)⁻¹) ^ 2)⁻¹) v :=
+      (HasStrictDerivAt.comp v (h₂ := Real.artanh) (RealRule.hasStrictDerivAt_artanh z₁ z₂)
+        hI).congr_deriv
+        (by ring)
+    have hD₀ : -(env "c" * ((env "c" * v) ^ 2)⁻¹) * (1 - ((env "c" * v)⁻¹) ^ 2)⁻¹ ≠ 0 :=
+      mul_ne_zero (neg_ne_zero.2 (mul_ne_zero hc (inv_ne_zero (pow_ne_zero 2 hcv))))
+        (inv_ne_zero hR.ne')
+    have hz₂ : 0 < ((env "c" * v)⁻¹ / √(1 - ((env "c" * v)⁻¹) ^ 2)) ^ 2 := by positivity
+    have e₂ : (env "d" + env "e" * v ^ 2) ^ env "q" =
+        (-env "d") ^ env "q" * ((((env "c" * v)⁻¹ / √(1 - ((env "c" * v)⁻¹) ^ 2)) ^ 2) ^ env "q")⁻¹
+          := by
+      rw [← Real.inv_rpow hz₂.le, ← Real.mul_rpow hd.le (inv_pos.2 hz₂).le, eU, div_pow, hr₂]
+      congr 1
+      field_simp
+    have e₃ : √((env "c" ^ 2 * v ^ 2 + -1) * (env "c" ^ 2 * v ^ 2)⁻¹) = √(1 - ((env "c" * v)⁻¹) ^ 2)
+      := by
+      congr 1
+      field_simp
+      ring
+    have e₄ : (env "c" ^ 2 * v ^ 2 + -1) * (env "c" ^ 2 * v ^ 2)⁻¹ = 1 - ((env "c" * v)⁻¹) ^ 2 := by
+      field_simp
+      ring
+    have p₁ := Real.rpow_pos_of_pos hd (env "q")
+    have p₂ := Real.rpow_pos_of_pos hz₂ (env "q")
+    rw [Real.sinh_artanh ⟨z₁, z₂⟩, e₂, RealRule.rpow_odd (div_ne_zero hz hr.ne') hk hq₀]
+    have hz' := abs_pos.2 (div_ne_zero hz hr.ne')
+    refine ⟨hv, ⟨hcv, z₁, z₂⟩, fun E hE hx => ?_, ⟨k, .inr ⟨div_ne_zero hz hr.ne', hk⟩,
+      mul_ne_zero p₂.ne' (mul_ne_zero (div_ne_zero hz hr.ne') hz'.ne')⟩, _, hD, hD₀, ?_⟩
+    · rw [hx, hE "c" (by decide) (by decide), hE "d" (by decide) (by decide), hE "e" (by decide) (by
+      decide), hE "q" (by decide) (by decide), neg_one_mul, e₃, e₄, e₁, Real.rpow_add hd, ← one_div
+      (2 : ℝ), ← Real.sqrt_eq_rpow]
+      refine ⟨⟨⟨.inl hd, mul_ne_zero (pow_ne_zero 2 hc) (pow_ne_zero 2 hv), hR.le⟩, pU.le, by
+        positivity⟩, ?_⟩
+      generalize (-env "d") ^ env "q" = Q at *
+      generalize Real.artanh (env "c" * v)⁻¹ = A at *
+      generalize √(1 - ((env "c" * v)⁻¹) ^ 2) = R at *
+      generalize √(-env "d") = S at *
+      have a₁ := abs_mul_abs_self v
+      have a₂ := abs_mul_abs_self (env "c")
+      generalize |v| = a at *
+      generalize |env "c"| = b at *
+      field_simp
+      linear_combination a₁
+    · rw [abs_div, abs_of_pos hr, abs_inv, abs_mul]
+      generalize (((env "c" * v)⁻¹ / √(1 - ((env "c" * v)⁻¹) ^ 2)) ^ 2) ^ env "q" = B at *
+      generalize (-env "d") ^ env "q" = Q at *
+      generalize Real.artanh (env "c" * v)⁻¹ = A at *
+      generalize √(1 - ((env "c" * v)⁻¹) ^ 2) = R at *
+      generalize √(-env "d") = S at *
+      have a₁ := abs_mul_abs_self v
+      have a₂ := abs_mul_abs_self (env "c")
+      generalize |v| = a at *
+      generalize |env "c"| = b at *
+      rw [← hr₂]
+      generalize (env "a" + env "b" * A) ^ env "p" = T
+      field_simp
+      linear_combination -T * a₁
 
 end
 

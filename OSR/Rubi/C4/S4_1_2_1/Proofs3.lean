@@ -34,6 +34,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.RealTrigRule
 
 @[expose] public section
 noncomputable section
@@ -1254,6 +1255,239 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
+
+end
+
+/-! Substitutions with a factor `√(cos² w) / cos w` -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule51_v2fractional_real : CRule.HoldsFX rule51.heads rule51 .real :=
+  ⟨by simp [Supported, rule51.heads], fun E _ => trig_away_withExt (a := "e") (b := "f") E .cos (by decide) (by decide) (by decide) (by decide)
+    fun env H₀ => by
+    have hf₀ : env "f" ≠ 0 := value_ne_zero (e := .var "f") (H₀ _ (List.mem_of_getElem? (i := 6)
+      rfl))
+    have ha₀ : env "a" ≠ 0 := value_ne_zero (e := .var "a") (H₀ _ (List.mem_of_getElem? (i := 4)
+      rfl))
+    have hq : env "a" ^ 2 + -1 * env "b" ^ 2 = 0 := by
+      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 1)
+        rfl))
+    have hm : ∃ k : ℤ, env "m" = k := RealRule.int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨hf₀, fun σ => env "a" ^ env "m" * (env "f")⁻¹ * σ, fun v => Real.sin (env "e" + env "f"
+      * v), fun v hc hF => ?_⟩
+    dsimp only [rule51, TrigPoint] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hsc := Real.sin_sq_add_cos_sq (env "e" + env "f" * v)
+    have hD := RealRule.hasStrictDerivAt_sin_line (env "e") (env "f") v
+    obtain ⟨σ, s₀, s₁, s₂, s₃⟩ := RealRule.exists_sign hc
+    have hc' := abs_pos.2 hc
+    have hf₁ : Real.cos (env "e" + env "f" * v) * env "f" ≠ 0 := mul_ne_zero hc hf₀
+    obtain ⟨u₁, u₂, u₃⟩ := RealRule.unit_pos hc hsc
+    have r := RealRule.sqrt_pair u₁ u₃
+    have r₀ : √(1 + Real.sin (env "e" + env "f" * v)) * √(1 + -1 * Real.sin (env "e" + env "f" * v))
+      ≠ 0 := r ▸ hc'.ne'
+    obtain ⟨w₁, w₂, w₃⟩ := RealRule.ratio_pos hc hsc ha₀ hq
+    have t₁ := Real.sqrt_pos.2 w₁
+    have t₂ := Real.sqrt_pos.2 w₂
+    have t := RealRule.sqrt_pair w₁ w₃
+    have t₃ := Real.mul_self_sqrt w₁.le
+    have eX : env "a" + env "b" * Real.sin (env "e" + env "f" * v) = env "a" * (1 + env "b" * (env
+      "a")⁻¹ * Real.sin (env "e" + env "f" * v)) := by field_simp
+    have a₁ : 0 < env "a" ∨ env "a" ≠ 0 ∧ ∃ k : ℤ, env "m" = k := .inr ⟨ha₀, hm⟩
+    have a₂ := RealRule.rpow_ne (.inl hm) ha₀
+    rw [s₀, eX, RealRule.mul_int hm, RealRule.sqrt_shift w₁]
+    refine ⟨fun E hE hx => ?_, by
+        (try casesm* _ ∧ _)
+        constructorm* _ ∧ _ <;>
+          first | assumption | exact .inl (by assumption) | exact le_of_lt (by assumption) |
+            positivity |
+            (change _ ≠ _; positivity), _, hD, hf₁, ?_⟩
+    · rw [hx, hE "a" (by decide) (by decide), hE "e" (by decide) (by decide), hE "f" (by decide) (by
+      decide), hE "m" (by decide) (by decide)]
+      refine ⟨by
+        (try casesm* _ ∧ _)
+        constructorm* _ ∧ _ <;>
+          first | assumption | exact .inl (by assumption) | exact le_of_lt (by assumption) |
+            positivity |
+            (change _ ≠ _; positivity), ?_⟩
+      rw [mul_assoc (env "f"), r]
+      generalize env "a" ^ env "m" = N at *
+      generalize |Real.cos (env "e" + env "f" * v)| = A at *
+      rw [s₁]
+      field_simp
+    · skip
+      generalize (env "c" + env "d" * Real.sin (env "e" + env "f" * v)) ^ env "n" = T at *
+      generalize env "a" ^ env "m" = N at *
+      generalize (1 + env "b" * (env "a")⁻¹ * Real.sin (env "e" + env "f" * v)) ^ env "m" = M at *
+      generalize √(1 + env "b" * (env "a")⁻¹ * Real.sin (env "e" + env "f" * v)) = X at *
+      generalize √(1 + -1 * env "b" * (env "a")⁻¹ * Real.sin (env "e" + env "f" * v)) = Y at *
+      generalize |Real.cos (env "e" + env "f" * v)| = A at *
+      rw [s₁]
+      rw [← t]
+      field_simp
+      linear_combination -(M * T) * s₂⟩
+
+theorem rule52_v2fractional_real : CRule.HoldsFX rule52.heads rule52 .real :=
+  ⟨by simp [Supported, rule52.heads], fun E _ => trig_away_withExt (a := "e") (b := "f") E .cos (by decide) (by decide) (by decide) (by decide)
+    fun env H₀ => by
+    have hf₀ : env "f" ≠ 0 := value_ne_zero (e := .var "f") (H₀ _ (List.mem_of_getElem? (i := 5)
+      rfl))
+    have hb₀ : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 4)
+      rfl))
+    have hq : env "a" ^ 2 + -1 * env "b" ^ 2 = 0 := by
+      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 0)
+        rfl))
+    have hm : ¬ ∃ k : ℤ, env "m" = k := RealRule.not_int (H₀ _ (List.mem_of_getElem? (i := 1) rfl))
+    have ha₀ : env "a" ≠ 0 := by
+      have : 0 < env "a" := by simpa [CondF, evalF, DefinedF, Interp.real] using (H₀ _
+        (List.mem_of_getElem? (i := 2) rfl))
+      exact this.ne'
+    have hδ : 0 < env "d" * (env "b")⁻¹ := by
+      have := (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
+      simp only [CondF, evalF, Interp.real, RealRule.pow_eq, Int.cast_neg, Int.cast_one,
+        Real.rpow_neg_one, Int.cast_zero] at this
+      exact this.2.2
+    refine ⟨hf₀, fun σ => -env "b" * (env "d" * (env "b")⁻¹) ^ env "n" * (env "f" * env "a")⁻¹ * σ,
+      fun v => env "a" + -1 * env "b" * Real.sin (env "e" + env "f" * v), fun v hc hF => ?_⟩
+    dsimp only [rule52, TrigPoint] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hsc := Real.sin_sq_add_cos_sq (env "e" + env "f" * v)
+    have hD := RealRule.hasStrictDerivAt_sin_line (env "e") (env "f") v
+    obtain ⟨σ, s₀, s₁, s₂, s₃⟩ := RealRule.exists_sign hc
+    have hc' := abs_pos.2 hc
+    have hf₁ : Real.cos (env "e" + env "f" * v) * env "f" ≠ 0 := mul_ne_zero hc hf₀
+    have x₁ : 0 < env "a" + env "b" * Real.sin (env "e" + env "f" * v) := RealRule.pos_of_not_int hm
+      hF.1
+    obtain ⟨ha, x₂, x₃⟩ := RealRule.sum_pos hc hsc ha₀ hq x₁
+    have t₁ := Real.sqrt_pos.2 x₁
+    have t₂ := Real.sqrt_pos.2 x₂
+    have t₃ := Real.mul_self_sqrt x₁.le
+    have x₄ : |env "a" * Real.cos (env "e" + env "f" * v)| = env "a" * |Real.cos (env "e" + env "f"
+      * v)| := by rw [abs_mul, abs_of_pos ha]
+    have hac : env "a" * Real.cos (env "e" + env "f" * v) ≠ 0 := mul_ne_zero ha₀ hc
+    have t := x₄ ▸ RealRule.sqrt_pair x₁ x₃
+    have eS : env "d" * Real.sin (env "e" + env "f" * v) = env "d" * (env "b")⁻¹ * (env "b" *
+      Real.sin (env "e" + env "f" * v)) := by field_simp
+    have k₁ : 0 < env "b" * Real.sin (env "e" + env "f" * v) ∨ env "b" * Real.sin (env "e" + env "f"
+      * v) ≠ 0 ∧ ∃ k : ℤ, env "n" = k := by
+      have := hF.2
+      rw [eS] at this
+      exact this.imp (fun h => (mul_pos_iff_of_pos_left hδ).1 h) fun h => ⟨right_ne_zero_of_mul h.1,
+        h.2⟩
+    have eD := (RealRule.mul_rpow (.inl hδ) k₁).2
+    have k₂ := (Real.rpow_pos_of_pos hδ (env "n")).ne'
+    have e₁ : env "a" + -1 * (env "a" + -1 * env "b" * Real.sin (env "e" + env "f" * v)) = env "b" *
+      Real.sin (env "e" + env "f" * v) := by ring
+    have e₂ : 2 * env "a" + -1 * (env "a" + -1 * env "b" * Real.sin (env "e" + env "f" * v)) = env
+      "a" + env "b" * Real.sin (env "e" + env "f" * v) := by ring
+    rw [s₀, e₁, e₂, RealRule.sqrt_shift x₁, eS, eD]
+    refine ⟨fun E hE hx => ?_, by
+        (try casesm* _ ∧ _)
+        constructorm* _ ∧ _ <;>
+          first | assumption | exact .inl (by assumption) | exact le_of_lt (by assumption) |
+            positivity |
+            (change _ ≠ _; positivity), _, (hD.const_mul (-1 * env "b")).const_add (env "a"),
+              mul_ne_zero (by simpa using hb₀) hf₁, ?_⟩
+    · rw [hx, hE "a" (by decide) (by decide), hE "b" (by decide) (by decide), hE "d" (by decide) (by
+      decide), hE "e" (by decide) (by decide), hE "f" (by decide) (by decide), hE "n" (by decide)
+      (by decide)]
+      refine ⟨by
+        (try casesm* _ ∧ _)
+        constructorm* _ ∧ _ <;>
+          first | assumption | exact .inl (by assumption) | exact le_of_lt (by assumption) |
+            positivity |
+            (change _ ≠ _; positivity), ?_⟩
+      rw [mul_assoc (env "f"), t]
+      generalize (env "d" * (env "b")⁻¹) ^ env "n" = Q at *
+      generalize |Real.cos (env "e" + env "f" * v)| = A at *
+      rw [s₁]
+      field_simp
+    · skip
+      generalize (env "d" * (env "b")⁻¹) ^ env "n" = Q at *
+      generalize (env "b" * Real.sin (env "e" + env "f" * v)) ^ env "n" = T at *
+      generalize (env "a" + env "b" * Real.sin (env "e" + env "f" * v)) ^ env "m" = M at *
+      generalize √(env "a" + env "b" * Real.sin (env "e" + env "f" * v)) = X at *
+      generalize √(env "a" + -1 * env "b" * Real.sin (env "e" + env "f" * v)) = Y at *
+      generalize |Real.cos (env "e" + env "f" * v)| = A at *
+      rw [s₁]
+      field_simp
+      linear_combination (M * T * env "a") * t - (M * T * A * env "b" ^ 2) * s₂ + (M * T * A) * hq⟩
+
+theorem rule55_v2fractional_real : CRule.HoldsFX rule55.heads rule55 .real :=
+  ⟨by simp [Supported, rule55.heads], fun E _ => trig_away_withExt (a := "e") (b := "f") E .cos (by decide) (by decide) (by decide) (by decide)
+    fun env H₀ => by
+    have hf₀ : env "f" ≠ 0 := value_ne_zero (e := .var "f") (H₀ _ (List.mem_of_getElem? (i := 6)
+      rfl))
+    have ha₀ : env "a" ≠ 0 := value_ne_zero (e := .var "a") (H₀ _ (List.mem_of_getElem? (i := 4)
+      rfl))
+    have hq : env "a" ^ 2 + -1 * env "b" ^ 2 = 0 := by
+      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 1)
+        rfl))
+    have hm : ¬ ∃ k : ℤ, env "m" = k := RealRule.not_int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨hf₀, fun σ => env "a" * (env "f")⁻¹ * σ, fun v => Real.sin (env "e" + env "f" * v), fun
+      v hc hF => ?_⟩
+    dsimp only [rule55, TrigPoint] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hsc := Real.sin_sq_add_cos_sq (env "e" + env "f" * v)
+    have hD := RealRule.hasStrictDerivAt_sin_line (env "e") (env "f") v
+    obtain ⟨σ, s₀, s₁, s₂, s₃⟩ := RealRule.exists_sign hc
+    have hc' := abs_pos.2 hc
+    have hf₁ : Real.cos (env "e" + env "f" * v) * env "f" ≠ 0 := mul_ne_zero hc hf₀
+    have x₁ : 0 < env "a" + env "b" * Real.sin (env "e" + env "f" * v) := RealRule.pos_of_not_int hm
+      hF.1
+    obtain ⟨ha, x₂, x₃⟩ := RealRule.sum_pos hc hsc ha₀ hq x₁
+    have t₁ := Real.sqrt_pos.2 x₁
+    have t₂ := Real.sqrt_pos.2 x₂
+    have t₃ := Real.mul_self_sqrt x₁.le
+    have x₄ : |env "a" * Real.cos (env "e" + env "f" * v)| = env "a" * |Real.cos (env "e" + env "f"
+      * v)| := by rw [abs_mul, abs_of_pos ha]
+    have hac : env "a" * Real.cos (env "e" + env "f" * v) ≠ 0 := mul_ne_zero ha₀ hc
+    have t := x₄ ▸ RealRule.sqrt_pair x₁ x₃
+    rw [s₀, RealRule.sqrt_shift x₁]
+    refine ⟨fun E hE hx => ?_, by
+        (try casesm* _ ∧ _)
+        constructorm* _ ∧ _ <;>
+          first | assumption | exact .inl (by assumption) | exact le_of_lt (by assumption) |
+            positivity |
+            (change _ ≠ _; positivity), _, hD, hf₁, ?_⟩
+    · rw [hx, hE "a" (by decide) (by decide), hE "b" (by decide) (by decide), hE "e" (by decide) (by
+      decide), hE "f" (by decide) (by decide)]
+      refine ⟨by
+        (try casesm* _ ∧ _)
+        constructorm* _ ∧ _ <;>
+          first | assumption | exact .inl (by assumption) | exact le_of_lt (by assumption) |
+            positivity |
+            (change _ ≠ _; positivity), ?_⟩
+      rw [mul_assoc (env "f"), t]
+      generalize |Real.cos (env "e" + env "f" * v)| = A at *
+      rw [s₁]
+      field_simp
+    · skip
+      generalize (env "c" + env "d" * Real.sin (env "e" + env "f" * v)) ^ env "n" = T at *
+      generalize (env "a" + env "b" * Real.sin (env "e" + env "f" * v)) ^ env "m" = M at *
+      generalize √(env "a" + env "b" * Real.sin (env "e" + env "f" * v)) = X at *
+      generalize √(env "a" + -1 * env "b" * Real.sin (env "e" + env "f" * v)) = Y at *
+      generalize |Real.cos (env "e" + env "f" * v)| = A at *
+      rw [s₁]
+      field_simp
+      linear_combination (M * T) * t - (M * T * env "a" * A) * s₂⟩
 
 end
 

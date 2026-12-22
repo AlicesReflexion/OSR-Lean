@@ -249,6 +249,15 @@ def _tangents(section: str, argument: str, rules: tuple) -> dict:
         "integrand can have one.") for n in rules}
 
 
+def _root_ratios(section: str, argument: str, rules: tuple) -> dict:
+    """The rules with y = sin[w] and a factor Cos[w]/(Sqrt[1 + Sin[w]] Sqrt[1 - Sin[w]])."""
+    return {f"rubi:{section}:{n}": (
+        [f"Cos[{argument}]"],
+        "RUBI's result has the factor cos[w]/(Sqrt[a + b sin[w]] Sqrt[a - b sin[w]]) with a^2 = b^2, or "
+        "its inverse, which changes sign and has no value where cos[w] = 0, although the integrand can "
+        "have one.") for n in rules}
+
+
 def _half_angles(section: str, inverse: str, factors: dict) -> dict:
     """The rules for powers of a + b `inverse`[c + d x^2]: factor of the result -> rules."""
     return {f"rubi:{section}:{n}": (
@@ -283,7 +292,7 @@ EXCLUDED_POINTS = {
         "Add[e, Multiply[f, x]]", {("Sin", "Cos"): (59,), ("Cos", "Sin"): (60,)}),
     **_tangents(
         "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p",
-        "Add[e, Multiply[f, x]]", (36, 39, 58, 60, 63, 64)),
+        "Add[e, Multiply[f, x]]", (35, 36, 39, 58, 59, 60, 63, 64, 65)),
     **_tangents(
         "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n", "Add[c, Multiply[d, x]]",
         (17,)),
@@ -302,12 +311,25 @@ EXCLUDED_POINTS = {
         "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcCos",
         {"1/x": (10, 11, 18, 19, 21, 22, 24, 25), "x/Sqrt[-d x^2]": (15,),
          "x/Sqrt[d x^2]": (16,)}),
+    **{f"rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:{n}": (
+        ["Cos[Add[e, Multiply[f, x]]]"],
+        "RUBI's result has the factor Sqrt[Cos[e + f x]^2]/Cos[e + f x], which changes sign and has no "
+        "value where Cos[e + f x] = 0, although the integrand can have one.") for n in (37, 40)},
+    "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:32": (
+        ["x"],
+        "RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, "
+        "although ArcSin[Sqrt[1 + b x^2]]^n/Sqrt[1 + b x^2] has one there."),
     **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
     **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
     "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:10": (
         ["Cos[Add[c, Multiply[d, x]]]"],
         "RUBI's result has the factor cos(c + d x)/Sqrt[cos(c + d x)^2], which changes sign and has no "
         "value where cos(c + d x) = 0, although (b sin(c + d x))^n can have one."),
+    **_root_ratios("4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n", "Add[c, Multiply[d, x]]", (28,)),
+    **_root_ratios("4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n",
+                   "Add[e, Multiply[f, x]]", (22, 43, 51, 52, 55)),
+    **_root_ratios("4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n",
+                   "Add[e, Multiply[f, x]]", (24,)),
     "rubi:8 Special functions/8.10 Bessel functions:3": (
         ["Add[a, Multiply[b, x]]"],
         "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "

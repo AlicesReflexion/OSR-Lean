@@ -9,6 +9,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.Statements
+public import OSR.HeadSemantics
 
 @[expose] public section
 noncomputable section
@@ -442,9 +443,13 @@ def rule35 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
   priority := 203868
   description := "RUBI 4.1.1.1 #28"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:28" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#28"
+
+/-- The heads `rule35` uses, with their registered meanings. -/
+noncomputable def rule35.heads : List OSR.HeadSem := []
 
 end
 
