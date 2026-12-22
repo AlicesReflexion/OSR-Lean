@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.Comparison
 public import OSR.Heads.Binomial
+public import Mathlib.Analysis.Calculus.Deriv.Abs
 
 @[expose] public section
 
