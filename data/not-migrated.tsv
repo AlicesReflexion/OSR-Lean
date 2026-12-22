@@ -322,20 +322,12 @@ rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:18	unsupported (scripts/state
 rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:32	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:35	unsupported (scripts/state_rubi_rules.py): uses AppellF1, a function OSR has no semantics for; missing symbol: AppellF1
 rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:81	unsupported (scripts/state_rubi_rules.py): uses RUBI's Sign, which OSR has no semantics for; missing symbol: Sign
-rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:7	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
-rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:8	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
 rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:13	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:14	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
-rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:4	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
-rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:7	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
-rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:8	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
-rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:11	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
-rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:12	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
 rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:15	unsupported (scripts/state_rubi_rules.py): uses RUBI's RemoveContent, which OSR has no semantics for; missing symbol: RemoveContent
 rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:16	unsupported (scripts/state_rubi_rules.py): uses RUBI's RemoveContent, which OSR has no semantics for; missing symbol: RemoveContent
 rubi:4 Trig functions/4.1 Sine/4.1.6 (a+b cos+c sin)^n:17	unsupported (scripts/state_rubi_rules.py): uses RUBI's RemoveContent, which OSR has no semantics for; missing symbol: RemoveContent
 rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p.m:44	unsupported (scripts/state_rubi_rules.py): Rt with a symbolic or non-positive index; missing symbol: Rt
-rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:33	unsupported (scripts/state_rubi_rules.py): uses RUBI's Atan2, which OSR has no semantics for; missing symbol: Atan2
 rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:18	unsupported (scripts/state_rubi_rules.py): Rt with a symbolic or non-positive index; missing symbol: Rt
 rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:3	unsupported (scripts/state_rubi_rules.py): a residual integrand names u (unbound symbol); missing symbol: unbound symbol
 rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:4	unsupported (scripts/state_rubi_rules.py): a residual integrand names u (unbound symbol); missing symbol: unbound symbol

@@ -5,6 +5,9 @@
 id	domain	reason
 integration.rubi_1_1_1_2_r28	real	m and n are not integers, so the integrand needs b*x > 0 and c + d*x > 0. The conditions say c <= 0 and -d/(b*c) <= 0 (so c is not 0); then d/b <= 0, d*x = (d/b)*(b*x) <= 0, and c + d*x < 0.
 integration.rubi_1_1_1_2_r29	real	m and n are not integers, so the integrand needs b*x > 0 and c + d*x > 0. The conditions say c <= 0 and -d/(b*c) <= 0 (so c is not 0); then d/b <= 0, d*x = (d/b)*(b*x) <= 0, and c + d*x < 0.
+integration.rubi_4_1_5_r8	real	The conditions exclude a^2 + b^2 > 0 and a^2 + b^2 = 0, and a sum of real squares is never negative.
+integration.rubi_4_1_6_r8	real	With r = sqrt(b^2 + c^2) > 0 the conditions say a + r <= 0. The integrand is the root of a + r*cos(u), which is at most a + r, so near the point a + r*cos(u) = 0. Then cos(u) is constant and a = -r, which the condition a^2 != b^2 + c^2 excludes.
+integration.rubi_4_1_6_r12	real	With r = sqrt(b^2 + c^2) the conditions say a + r <= 0. The integrand needs a + b*cos(u) + c*sin(u) > 0, but this is at most a + r.
 integration.rubi_5_3_6_r18	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = a^2*c this is c*(1 + a^2*x^2), and the conditions say c <= 0.
 integration.rubi_5_3_6_r27	real	p is not an integer, so the integrand needs c + d*x^2 > 0. With d = a^2*c this is c*(1 + a^2*x^2), and the conditions say c <= 0.
 integration.rubi_7_2_5_r18	real	p is a half-integer, so the integrand needs d1 + e1*x = d1*(1 + c*x) > 0 and d2 + e2*x = d2*(1 - c*x) > 0; arccosh(c*x) needs c*x >= 1. Then d1 > 0 and d2 < 0, which the conditions exclude.

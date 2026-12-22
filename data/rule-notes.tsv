@@ -3284,6 +3284,12 @@
 =3283	nonzero: RUBI's pattern cannot match with f = 0 or d = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, d ≠ 0, which RUBI's rule leaves to its pattern.
 =3284	nonzero: RUBI's pattern cannot match with d = 0 or n = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions d ≠ 0, n ≠ 0, which RUBI's rule leaves to its pattern.
 =3285	nonzero: RUBI's pattern cannot match with d = 0 or m = 0 or a = 0 or b = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions d ≠ 0, m ≠ 0, a ≠ 0, b ≠ 0, which RUBI's rule leaves to its pattern.
+=3286	matching: the optional wildcards b., c., e., f. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=3287	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Atan2). CRule.Holds and CRule.HoldsF do not apply to it.
+=3288	nonzero: RUBI's pattern cannot match with a = 0 or d = 0 or b = 0 or n = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions a ≠ 0, d ≠ 0, b ≠ 0, n ≠ 0, which RUBI's rule leaves to its pattern.
+=3289	conditions: RUBI's NeQ[Add[Power[b, 2], Power[c, 2]], 0]; GtQ[Add[a, Sqrt[Add[Power[b, 2], Power[c, 2]]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3290	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]], Multiply[-1, Power[c, 2]]], 0]; NeQ[Add[Power[b, 2], Power[c, 2]], 0]; Not[GtQ[Add[a, Sqrt[Add[Power[b, 2], Power[c, 2]]]], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3291	domain: unproved over ℂ. The integrand and the residual integrand have square roots whose arguments differ by the constant factor a + √(b^2 + c^2), so their branch cuts are at different points, and the residual integrand can be undefined where the integrand is defined.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -9370,7 +9376,7 @@ integration.rubi_4_1_7_r24	=1650	=13	conditions: RUBI's IGtQ[Multiply[m, Power[2
 integration.rubi_4_1_7_r26	=1650	=13	=1765	=2069
 integration.rubi_4_1_7_r28	=1650	=13	=1765	=2069
 integration.rubi_4_1_7_r31	=1650	=13	=2070	=1746	=2071
-integration.rubi_4_1_7_r34	=1650	=13	conditions: RUBI's EqQ[Power[p, 2], Multiply[1, Power[4, -1]]]; Not[GtQ[a, 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards b., c., e., f. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_4_1_7_r34	=1650	=13	conditions: RUBI's EqQ[Power[p, 2], Multiply[1, Power[4, -1]]]; Not[GtQ[a, 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	=3286
 integration.rubi_4_1_9_r7	=1650	=13	=2072	=360	=1654	=758
 integration.rubi_4_1_9_r8	=1650	=13	=2072	=360	=1654	=758
 integration.rubi_4_1_9_r11	=1650	=13	=2073	=371	=1746	=2074
@@ -12767,3 +12773,11 @@ integration.rubi_8_6_r14	=2397	=3152	=3165	=13	=767	=85	=621
 integration.rubi_8_6_r15	=2397	=3152	=3165	=13	=817	=85	=621
 integration.rubi_8_6_r16	=2397	=3152	=3160	=13	=1765	=621
 integration.rubi_8_6_r17	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma and rubi1#PolyGamma). CRule.Holds and CRule.HoldsF do not apply to it.	=3159	=606
+integration.rubi_4_1_5_r7	=2397	=3287	=3288	=13	conditions: RUBI's Not[Or[GeQ[n, 1], LeQ[n, -1]]]; GtQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=776
+integration.rubi_4_1_5_r8	=2397	=3287	=3288	=13	conditions: RUBI's Not[Or[GeQ[n, 1], LeQ[n, -1]]]; Not[Or[GtQ[Add[Power[a, 2], Power[b, 2]], 0], EqQ[Add[Power[a, 2], Power[b, 2]], 0]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=776	domain: unproved over ℂ. (a cos u + b sin u)^n and cos(u - Atan2[a, b])^n, whose bases differ by the constant factor √(a^2 + b^2), have their branch cuts at different points, so the residual integrand can be undefined where the integrand is defined.
+integration.rubi_4_1_6_r4	=2397	=3287	=3245	=13	=790	=791	domain: unproved over ℂ. The residual integrand uses √(b^2 + c^2), and no condition keeps b^2 + c^2 off the cut (-∞, 0], where the square root has no value in OSR.
+integration.rubi_4_1_6_r7	=2397	=3287	=3245	=13	=3289	=791
+integration.rubi_4_1_6_r8	=2397	=3287	=3245	=13	=3290	=791	=3291
+integration.rubi_4_1_6_r11	=2397	=3287	=3245	=13	=3289	=791
+integration.rubi_4_1_6_r12	=2397	=3287	=3245	=13	=3290	=791	=3291
+integration.rubi_4_1_7_r33	=2397	=3287	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or f = 0 or d = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, f ≠ 0, d ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=13	conditions: RUBI's EqQ[Power[p, 2], Multiply[1, Power[4, -1]]]; GtQ[a, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	=3286	domain: unproved over ℂ. The residual integrand uses √(c^2 + d^2), and no condition keeps c^2 + d^2 off the cut (-∞, 0], where the square root has no value in OSR.
