@@ -25,13 +25,14 @@ public import OSR.Rubi.C1.S1_1_2_6.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
 public import OSRTest.Calculus
@@ -966,6 +967,48 @@ theorem rule3_linear [CharZero 𝕜] (L : NearLaws I P) :
 theorem rule3_fractional_real : rule3.HoldsF .real := rule3_linear NearLaws.real
 
 theorem rule3_fractional_complex : rule3.HoldsF .complex := rule3_linear NearLaws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule19_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule19.conditions rule19.body rule19.result rule19.integrals := by
+  refine L.reduction (derivative% rule19) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule19, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "p" = p, env "c" = c, env "d" = d at *
+  obtain ⟨H1, Ho1, -, H2, H3, H4, H5, H6⟩ := hc
+  have H7 : p + 1 ≠ 0 := fun h => by
+    obtain rfl : p = -1 := by linear_combination h
+    rcases Ho1 with h1 | ⟨k, hk⟩
+    · exact O.combination _ _ _ _ 1 0 0 (by decide) h1 h1 (by push_cast; ring)
+    · have h2 : ((2 * k + 1 : ℤ) : 𝕜) = 0 := by push_cast; linear_combination (-2) * hk
+      have h3 : 2 * k + 1 = 0 := by exact_mod_cast h2
+      omega
+  have hp1 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
+      * x ^ 2)) 1 1 hF rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2) p) 1 0 hF rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  refine ⟨hp1.1, ⟨⟨hp1.1, mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (H3)) (H7)⟩,
+      mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (H3)) (H7)⟩, ?_⟩
+  generalize P.pow (a + b * x ^ 2) p = X1 at *
+  generalize eD1 : p + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule19_fractional_real : rule19.HoldsF .real := rule19_reduction Laws.real .real
+
+theorem rule19_fractional_complex : rule19.HoldsF .complex := rule19_reduction Laws.complex .complex
 
 end
 

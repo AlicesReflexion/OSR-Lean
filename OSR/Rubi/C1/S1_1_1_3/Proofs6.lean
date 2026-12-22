@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -22,14 +21,16 @@ public import OSR.Rubi.C1.S1_1_1_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LiteralSubstitution
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Provenance
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
-public import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section
@@ -576,6 +577,79 @@ theorem listRule58_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
 theorem listRule58_nondegenerate_fractional_real : listRule58_nondegenerate.HoldsF .real := listRule58_nondegenerate_linear Laws.real
 
 theorem listRule58_nondegenerate_fractional_complex : listRule58_nondegenerate.HoldsF .complex := listRule58_nondegenerate_linear Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `listRule59` where the denominators of the result are not zero. -/
+def listRule59_nondegenerate : CRule := {listRule59 with
+  id := listRule59.id ++ "_nondegenerate"
+  conditions := listRule59.conditions ++ [.ne (.app2 .add (.app2 .mul (.var "a") (.var "d"))
+      (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c"))) (.int 0), .ne (.app2 .add
+      (.app2 .mul (.var "a") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b"))
+      (.var "e"))) (.int 0)]}
+
+theorem listRule59_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule59_nondegenerate.conditions listRule59_nondegenerate.body
+        listRule59_nondegenerate.result listRule59_nondegenerate.integrals := by
+  refine L.reduction (derivative% listRule59_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [listRule59_nondegenerate, listRule59, List.cons_append, List.nil_append, Conds,
+    CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n,
+      env "e" = e, env "f" = f, env "p" = p at *
+  obtain ⟨⟨k1, hi1⟩, Ho1, H1, H2, H3, H4, H5, H6, H7, H8, H9⟩ := hc
+  obtain rfl : m = -n - p + (k1 : 𝕜) - 2 := by linear_combination hi1
+  obtain ⟨⟨H10, H11⟩, H12⟩ := hF
+  have hp1 := L.shift (v := a + b * x) (e := -n - p + (k1 : 𝕜) - 2 + 1) (r := P.pow (a + b
+      * x) (-n - p + (k1 : 𝕜) - 2) * (a + b * x)) 1 1 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := c + d * x) (e := n + 1) (r := P.pow (c + d * x) n * (c + d
+      * x)) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := e + f * x) (e := p + 1) (r := P.pow (e + f * x) p * (e + f
+      * x)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := a + b * x) (e := -n - p + (k1 : 𝕜) - 2 + 1 + -1) (r := P.pow (a + b
+      * x) (-n - p + (k1 : 𝕜) - 2)) 1 0 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := c + d * x) (e := n + 1 + -1) (r := P.pow (c + d * x) n) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := e + f * x) (e := p + 1 + -1) (r := P.pow (e + f * x) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : a * d - b * c ≠ 0 := fun h => H8 (by linear_combination h)
+  have hn2 : a * f - b * e ≠ 0 := fun h => H9 (by linear_combination h)
+  have hn3 : n + p - (k1 : 𝕜) + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination -1 * h)
+  have hn4 : (-n - p + (k1 : 𝕜) - 2 + 1) * (b * c + -1 * a * d) * (b * e + -1 * a * f) ≠ 0 := by
+    rw [show (-n - p + (k1 : 𝕜) - 2 + 1) * (b * c + -1 * a * d) * (b * e + -1 * a * f) = (-1)
+        * (a * d - b * c) * (a * f - b * e) * (n + p - (k1 : 𝕜) + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)) (hn3)
+  refine ⟨⟨⟨hp1.1, H11⟩, H12⟩, ⟨⟨⟨⟨hp1.1, hp2.1⟩, hp3.1⟩, hn4⟩, hn4⟩, ?_⟩
+  have hn5 : -n - p + (k1 : 𝕜) - 2 + 1 ≠ 0 := fun h => hn3 (by linear_combination -h)
+  have hn6 : b * c + -1 * a * d ≠ 0 := fun h => hn1 (by linear_combination -h)
+  have hn7 : b * e + -1 * a * f ≠ 0 := fun h => hn2 (by linear_combination -h)
+  generalize P.pow (c + d * x) n = X1 at *
+  generalize P.pow (e + f * x) p = X2 at *
+  generalize P.pow (a + b * x) (-n - p + (k1 : 𝕜) - 2) = X3 at *
+  generalize eD1 : -n - p + (k1 : 𝕜) - 2 + 1 = D1 at *
+  generalize eD2 : b * c + -1 * a * d = D2 at *
+  generalize eD3 : b * e + -1 * a * f = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem listRule59_nondegenerate_fractional_real : listRule59_nondegenerate.HoldsF .real :=
+    listRule59_nondegenerate_reduction Laws.real
+
+theorem listRule59_nondegenerate_fractional_complex : listRule59_nondegenerate.HoldsF .complex :=
+    listRule59_nondegenerate_reduction Laws.complex
 
 end
 
