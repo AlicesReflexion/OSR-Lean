@@ -27,7 +27,9 @@ under an extension (e.g. `fractional_powers/1`, from `integration.<name>.json`
 in the export directory) > unproved > unsupported > refuted, except that a
 counterexample under an extension makes a row refuted where its best v1 status
 is unproved (the v1 statement says nothing at non-integer exponents). Rows
-refuted under an extension are also counted as such. Rows without a
+refuted under an extension are also counted as such. A complex refutation listed in
+`data/complex-special-points.tsv` counts as "refuted, but may hold at
+ordinary points" (ranked just above refuted). Rows without a
 record are "unsupported" if the report lists them as not migrated with a
 reason starting "unsupported" (they use a symbol or construct OSR has no
 semantics for), "non-integer powers, not yet stated" if it lists them
@@ -69,11 +71,12 @@ LABELS = {
     "u": "unproved",
     "x": "unsupported",
     "r": "refuted",
+    "b": "refuted, but may hold at ordinary points",
     "nm": "non-integer powers, not yet stated",
     "ns": "not started",
 }
-RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "u": 3, "x": 2, "r": 1}
-ORDER = ["p", "pv", "i", "iv", "r", "u", "x", "nm", "ns"]
+RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "u": 3, "x": 2, "b": 1.5, "r": 1}
+ORDER = ["p", "pv", "i", "iv", "r", "b", "u", "x", "nm", "ns"]
 INTEGER_ONLY = {"p": "i", "pv": "iv"}
 KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
 DOMAINS = {"real": "R", "complex": "C"}
@@ -454,6 +457,12 @@ def record_status(v: dict) -> str:
     return {"counterexample": "r", "unproved": "u", "unsupported": "x"}[s]
 
 
+def load_special_points(path: pathlib.Path = ROOT / "data" / "complex-special-points.tsv") -> set[tuple[str, str]]:
+    """The (rule id, semantics) pairs whose complex refutation is counted as "b"."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {tuple(x.split("\t")[:2]) for x in lines if x and not x.startswith("#")}
+
+
 def first_finding(rule: dict) -> str:
     f = rule.get("findings") or ""
     if isinstance(f, list):
@@ -520,6 +529,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     recs_of = collections.defaultdict(list)
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
+    special = load_special_points()
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -531,6 +541,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         status = {}
         for d in "RC":
             status[d] = record_status(st[d])
+            if d == "C" and status[d] == "r" and (rule["id"], "v1") in special:
+                status[d] = "b"
             if status[d] in INTEGER_ONLY:
                 exponent_classes[d][cls] += 1
                 if cls == "free":
@@ -559,6 +571,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             for v in rule["verification"]:
                 d = DOMAINS[v["domain"]]
                 st = record_status(v)
+                if d == "C" and st == "r" and (rule["id"], name) in special:
+                    st = "b"
                 rec[d] = st
                 rec["t" + d] = v.get("theorem", "")
             recs_of[node].append(rec)
@@ -602,8 +616,10 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                     row["x" + d] = 1
                 if any(r.get("ext") and r.get(d) == "r" for r in row["recs"]):
                     row["xr" + d] = 1
-                    if row[d] == "u":
+                    if row[d] in ("u", "b"):
                         row[d] = "r"
+                elif any(r.get("ext") and r.get(d) == "b" for r in row["recs"]) and row[d] == "u":
+                    row[d] = "b"
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -743,7 +759,7 @@ def exponent_note(m: dict) -> str:
             f"{fmt(sum(x.values()))} v1 records proved over ℝ, {fmt(x['literal'])} have only constant "
             f"integer exponents, {fmt(x['forced'])} have symbolic exponents that their conditions force to "
             f"be integers, and {fmt(x['free'])} have exponents that may be non-integers."
-            + refuted_note(m))
+            + refuted_note(m) + special_note(m))
 
 
 def refuted_note(m: dict) -> str:
@@ -757,6 +773,16 @@ def refuted_note(m: dict) -> str:
             "or a proved variant), whose status it keeps.")
 
 
+def special_note(m: dict) -> str:
+    """What "refuted, but may hold at ordinary points" means; empty if no rule has it."""
+    if not m["rubi"]["C"].get("b"):
+        return ""
+    return (" Over ℂ, a rule counts as refuted but possibly right at ordinary points if its counterexample "
+            "lies on a branch cut or at an isolated point and numerical tests found no other clear failure "
+            "(`data/complex-special-points.tsv`): log x fails as an antiderivative of 1/x at x = -1, where the "
+            "complex logarithm jumps.")
+
+
 def unstated(m: dict) -> list[str]:
     """The statuses of rules with no statement that occur anywhere ("nm", "ns"), as table columns."""
     return [k for k in ("nm", "ns") if m["rubi"]["R"].get(k)]
@@ -766,8 +792,8 @@ def table_head(m: dict, first: str) -> list[str]:
     extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
     return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted | ℝ unproved "
             f"| Unsupported (ℝ){extra} | ℂ proved "
-            "| ℂ integer exponents only | ℂ refuted | ℂ unproved | ℂ unsupported |",
-            "|---|" + "--:|" * (12 + len(unstated(m)))]
+            "| ℂ integer exponents only | ℂ refuted | ℂ refuted, may hold at ordinary points | ℂ unproved | ℂ unsupported |",
+            "|---|" + "--:|" * (13 + len(unstated(m)))]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
@@ -776,7 +802,7 @@ def table_row(m: dict, name: str, k: dict) -> str:
     return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))} | {fmt(R.get('r', 0))} "
             f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))}{extra} "
             f"| {fmt(proved(C))} | {fmt(integer_only(C))} "
-            f"| {fmt(C.get('r', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))} |")
+            f"| {fmt(C.get('r', 0))} | {fmt(C.get('b', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))} |")
 
 
 def sec_name(s: dict) -> str:
@@ -869,6 +895,7 @@ def readme_status(data: dict) -> str:
         f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
         f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
+        f"| Refuted, but may hold at ordinary points | {fmt(R.get('b', 0))} | {fmt(C.get('b', 0))} |",
         f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
         f"| Unsupported (a symbol OSR has no semantics for, or no instance) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
         *([f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |"]
