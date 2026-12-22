@@ -33,7 +33,9 @@ def rule10 : CRule where
     .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.int 2),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0)]
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0)]
   priority := 203240
   description := "RUBI 1.4.3 #62"
   provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions:62" "1 Algebraic functions/1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions.m#62"

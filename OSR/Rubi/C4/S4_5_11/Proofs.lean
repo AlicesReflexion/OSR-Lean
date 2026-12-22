@@ -31,6 +31,7 @@ public import OSR.Toolkit.Lp43ElementarySubst
 public import OSR.Toolkit.Lp62Cx27
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Section4_5_1
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -994,6 +995,24 @@ theorem rule18_nondegenerate_fractional_real : rule18_nondegenerate.HoldsF .real
 theorem rule18_nondegenerate_fractional_complex : rule18_nondegenerate.HoldsF .complex :=
   rubi4511r18Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_5_1_complex_trig
     Toolkit.section4_5_1_complex_tri S4_5.complex_csc Toolkit.section4_5_1_complex_cot
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule3_fractional_real : rule3.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule3_fractional_complex : rule3.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule12_fractional_real : rule12.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule12_fractional_complex : rule12.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 

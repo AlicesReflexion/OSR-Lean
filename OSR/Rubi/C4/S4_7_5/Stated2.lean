@@ -25,7 +25,9 @@ def rule17 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205571
   description := "RUBI 4.7.5 #17"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:17" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#17"
@@ -42,7 +44,9 @@ def rule18 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205572
   description := "RUBI 4.7.5 #18"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:18" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#18"
@@ -59,7 +63,9 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))) (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))]))))]
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205575
   description := "RUBI 4.7.5 #21"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:21" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#21"
@@ -76,7 +82,9 @@ def rule22 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))) (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))]))))]
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205576
   description := "RUBI 4.7.5 #22"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:22" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#22"
@@ -93,7 +101,9 @@ def rule24 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205578
   description := "RUBI 4.7.5 #24"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:24" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#24"
@@ -110,7 +120,9 @@ def rule26 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .cot (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205580
   description := "RUBI 4.7.5 #26"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:26" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#26"
@@ -127,7 +139,9 @@ def rule27 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .tanh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205581
   description := "RUBI 4.7.5 #27"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:27" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#27"
@@ -144,7 +158,9 @@ def rule28 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .coth (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205582
   description := "RUBI 4.7.5 #28"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:28" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#28"
@@ -162,7 +178,10 @@ def rule31 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .tanh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.var "n"),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205585
   description := "RUBI 4.7.5 #31"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:31" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#31"
@@ -180,7 +199,10 @@ def rule32 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .coth (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.var "n"),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205586
   description := "RUBI 4.7.5 #32"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:32" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#32"
@@ -233,7 +255,9 @@ def rule39 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205593
   description := "RUBI 4.7.5 #37"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:37" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#37"
@@ -250,7 +274,9 @@ def rule40 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))])))]
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205594
   description := "RUBI 4.7.5 #38"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:38" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#38"
@@ -267,7 +293,9 @@ def rule43 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))) (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))]))))]
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205597
   description := "RUBI 4.7.5 #41"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:41" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#41"
@@ -284,7 +312,9 @@ def rule44 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))) (.fn "u" (.args [(.app2 .mul (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.var "x"))]))))]
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b"]
-  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+  conditions := [.ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205598
   description := "RUBI 4.7.5 #42"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:42" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#42"
@@ -302,7 +332,10 @@ def rule49 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205603
   description := "RUBI 4.7.5 #47"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:47" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#47"
@@ -320,7 +353,10 @@ def rule50 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205604
   description := "RUBI 4.7.5 #48"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:48" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#48"
@@ -338,7 +374,10 @@ def rule51 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205605
   description := "RUBI 4.7.5 #49"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:49" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#49"
@@ -356,7 +395,10 @@ def rule52 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205606
   description := "RUBI 4.7.5 #50"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:50" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#50"
@@ -374,7 +416,10 @@ def rule55 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205609
   description := "RUBI 4.7.5 #53"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:53" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#53"
@@ -392,7 +437,10 @@ def rule56 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int (-1)))))]
   independent := ["c", "a", "b", "n"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0)]
+    .ne (.fn "d" (.args [(.var "c"), (.var "a"), (.var "b")])) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205610
   description := "RUBI 4.7.5 #54"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:54" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#54"
@@ -463,7 +511,9 @@ def rule71 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .sin (.app2 .mul (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.pow (.int 2) (.int (-1))))) (.app2 .mul (.int 2) (.var "m")))) (.pow (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .mul (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.pow (.int 2) (.int (-1)))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "v0", "v1", "m"]
   conditions := [.int (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "v1") (.int 0)]
+    .ne (.var "v1") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 205625
   description := "RUBI 4.7.5 #66"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:66" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#66"

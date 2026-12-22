@@ -27,6 +27,9 @@ def rule2 : CRule where
   conditions := [.nint (.var "p"),
     .int (.var "n"),
     .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "n") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 204874
   description := "RUBI 4.3.7 #15"
@@ -48,7 +51,13 @@ def rule5 : CRule where
     .or (.or (.or (.int (.var "n")) (.gt (.var "p") (.int 0))) (.eq (.pow (.var "n") (.int 2)) (.int 4))) (.eq (.pow (.var "n") (.int 2)) (.int 16)),
     .or (.or (.or (.int (.var "p")) (.int (.var "p"))) (.eq (.pow (.var "n") (.int 2)) (.int 4))) (.eq (.pow (.var "n") (.int 2)) (.int 16)),
     .or (.or (.or (.int (.var "p")) (.gt (.var "p") (.int 0))) (.eq (.pow (.var "n") (.int 2)) (.int 4))) (.eq (.pow (.var "n") (.int 2)) (.int 16)),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204877
   description := "RUBI 4.3.7 #16"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:16" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#16"
@@ -66,7 +75,14 @@ def rule7 : CRule where
   substs := [("I1", (.app2 .mul (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int (-1)))))]
   independent := ["e", "f", "m", "a", "b", "c", "n", "p"]
   conditions := [.int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204879
   description := "RUBI 4.3.7 #17"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:17" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#17"
@@ -84,7 +100,12 @@ def rule8 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .sec (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int (-1)))))]
   independent := ["e", "f", "m", "a", "b", "p"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204880
   description := "RUBI 4.3.7 #18"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:18" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#18"
@@ -103,7 +124,13 @@ def rule9 : CRule where
   independent := ["e", "f", "m", "a", "b", "n", "p"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204881
   description := "RUBI 4.3.7 #19"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:19" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#19"
@@ -121,7 +148,12 @@ def rule11 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int (-1)))))]
   independent := ["d", "e", "f", "m", "a", "b", "p"]
   conditions := [.nint (.var "m"),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204883
   description := "RUBI 4.3.7 #20"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:20" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#20"
@@ -142,7 +174,15 @@ def rule14 : CRule where
     .or (.or (.or (.int (.var "p")) (.eq (.var "n") (.int 2))) (.eq (.var "n") (.int 4))) (.rat (.var "n")),
     .or (.or (.or (.gt (.var "p") (.int 0)) (.eq (.var "n") (.int 2))) (.eq (.var "n") (.int 4))) (.int (.var "p")),
     .or (.or (.or (.gt (.var "p") (.int 0)) (.eq (.var "n") (.int 2))) (.eq (.var "n") (.int 4))) (.rat (.var "n")),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204886
   description := "RUBI 4.3.7 #21"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:21" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#21"
@@ -168,7 +208,14 @@ def rule19 : CRule where
     .or (.or (.or (.or (.int (.var "p")) (.int (.var "m"))) (.gt (.var "p") (.int 0))) (.eq (.pow (.var "n") (.int 2)) (.int 4))) (.eq (.pow (.var "n") (.int 2)) (.int 16)),
     .or (.or (.or (.or (.int (.var "p")) (.gt (.var "m") (.int 0))) (.int (.var "p"))) (.eq (.pow (.var "n") (.int 2)) (.int 4))) (.eq (.pow (.var "n") (.int 2)) (.int 16)),
     .or (.or (.or (.or (.int (.var "p")) (.gt (.var "m") (.int 0))) (.gt (.var "p") (.int 0))) (.eq (.pow (.var "n") (.int 2)) (.int 4))) (.eq (.pow (.var "n") (.int 2)) (.int 16)),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204891
   description := "RUBI 4.3.7 #22"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:22" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#22"
@@ -188,7 +235,13 @@ def rule20 : CRule where
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .int (.var "p"),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204892
   description := "RUBI 4.3.7 #23"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:23" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#23"
@@ -208,7 +261,12 @@ def rule21 : CRule where
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .nint (.var "p"),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 204893
   description := "RUBI 4.3.7 #24"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:24" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#24"
@@ -226,7 +284,12 @@ def rule23 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int (-1)))))]
   independent := ["d", "e", "f", "m", "a", "b", "p"]
   conditions := [.nint (.var "m"),
-    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0)]
+    .ne (.fn "ff" (.args [(.var "e"), (.var "f")])) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204895
   description := "RUBI 4.3.7 #25"
   provenance := migratedList "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:25" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#25"

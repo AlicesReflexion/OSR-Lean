@@ -27,6 +27,7 @@ def rule1 : CRule where
   body := (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app1 .cos (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2)))) (.pow (.app2 .mul (.var "b") (.const .pi)) (.int (-1)))))
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207848
   description := "RUBI 8.2 #1"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:1" "8 Special functions/8.2 Fresnel integral functions.m#1"
@@ -41,6 +42,7 @@ def rule2 : CRule where
   body := (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .sin (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2))))) (.pow (.app2 .mul (.var "b") (.const .pi)) (.int (-1)))))
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207849
   description := "RUBI 8.2 #2"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:2" "8 Special functions/8.2 Fresnel integral functions.m#2"
@@ -56,6 +58,7 @@ def rule3 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.int 2))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app1 .sin (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2))))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207850
   description := "RUBI 8.2 #3"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:3" "8 Special functions/8.2 Fresnel integral functions.m#3"
@@ -71,6 +74,7 @@ def rule4 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.int 2))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app1 .cos (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2))))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207851
   description := "RUBI 8.2 #4"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:4" "8 Special functions/8.2 Fresnel integral functions.m#4"
@@ -87,7 +91,9 @@ def rule5 : CRule where
   integrals := [("I1", (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n")))]
   independent := ["a", "b", "n"]
   conditions := [.ne (.var "n") (.int 1),
-    .ne (.var "n") (.int 2)]
+    .ne (.var "n") (.int 2),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207852
   description := "RUBI 8.2 #5"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:5" "8 Special functions/8.2 Fresnel integral functions.m#5"
@@ -104,7 +110,9 @@ def rule6 : CRule where
   integrals := [("I1", (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n")))]
   independent := ["a", "b", "n"]
   conditions := [.ne (.var "n") (.int 1),
-    .ne (.var "n") (.int 2)]
+    .ne (.var "n") (.int 2),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207853
   description := "RUBI 8.2 #6"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:6" "8 Special functions/8.2 Fresnel integral functions.m#6"
@@ -121,6 +129,7 @@ def rule7 : CRule where
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.head ⟨"nums1", "i"⟩ (.args [])))) (.var "b")) (.var "x"))])) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))))) (.var "b")) (.var "x"))])) (.pow (.var "x") (.int (-1)))))]
   independent := ["b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207854
   description := "RUBI 8.2 #7"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:7" "8 Special functions/8.2 Fresnel integral functions.m#7"
@@ -137,6 +146,7 @@ def rule8 : CRule where
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.head ⟨"nums1", "i"⟩ (.args [])))) (.var "b")) (.var "x"))])) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))))) (.var "b")) (.var "x"))])) (.pow (.var "x") (.int (-1)))))]
   independent := ["b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207855
   description := "RUBI 8.2 #8"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:8" "8 Special functions/8.2 Fresnel integral functions.m#8"
@@ -152,7 +162,10 @@ def rule9 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.app1 .sin (.app2 .mul (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.var "b") (.int 2))) (.pow (.var "x") (.int 2))))))]
   independent := ["d", "m", "b"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207856
   description := "RUBI 8.2 #9"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:9" "8 Special functions/8.2 Fresnel integral functions.m#9"
@@ -168,7 +181,10 @@ def rule10 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.app1 .cos (.app2 .mul (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.var "b") (.int 2))) (.pow (.var "x") (.int 2))))))]
   independent := ["d", "m", "b"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207857
   description := "RUBI 8.2 #10"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:10" "8 Special functions/8.2 Fresnel integral functions.m#10"
@@ -185,7 +201,9 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .sin (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2))))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207858
   description := "RUBI 8.2 #11"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:11" "8 Special functions/8.2 Fresnel integral functions.m#11"
@@ -202,7 +220,9 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .cos (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2))))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207859
   description := "RUBI 8.2 #12"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:12" "8 Special functions/8.2 Fresnel integral functions.m#12"
@@ -219,7 +239,9 @@ def rule13 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.app1 .sin (.app2 .mul (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.var "b") (.int 2))) (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["m", "b"]
   conditions := [.int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207860
   description := "RUBI 8.2 #13"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:13" "8 Special functions/8.2 Fresnel integral functions.m#13"
@@ -236,7 +258,9 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.app1 .cos (.app2 .mul (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.var "b") (.int 2))) (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["m", "b"]
   conditions := [.int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207861
   description := "RUBI 8.2 #14"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:14" "8 Special functions/8.2 Fresnel integral functions.m#14"
@@ -254,7 +278,10 @@ def rule15 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207862
   description := "RUBI 8.2 #15"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:15" "8 Special functions/8.2 Fresnel integral functions.m#15"
@@ -272,7 +299,10 @@ def rule16 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207863
   description := "RUBI 8.2 #16"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:16" "8 Special functions/8.2 Fresnel integral functions.m#16"
@@ -288,6 +318,10 @@ def rule17 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "m", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207864
   description := "RUBI 8.2 #17"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:17" "8 Special functions/8.2 Fresnel integral functions.m#17"
@@ -303,6 +337,10 @@ def rule18 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "m", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207865
   description := "RUBI 8.2 #18"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:18" "8 Special functions/8.2 Fresnel integral functions.m#18"
@@ -319,7 +357,9 @@ def rule19 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.head ⟨"nums1", "i"⟩ (.args [])))) (.var "b")) (.var "x"))])))),
     ("I2", (.app2 .mul (.app1 .exp (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))))) (.var "b")) (.var "x"))]))))]
   independent := ["c", "d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.const .pi) (.int 2))) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.const .pi) (.int 2))) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207866
   description := "RUBI 8.2 #19"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:19" "8 Special functions/8.2 Fresnel integral functions.m#19"
@@ -336,7 +376,9 @@ def rule20 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.head ⟨"nums1", "i"⟩ (.args [])))) (.var "b")) (.var "x"))])))),
     ("I2", (.app2 .mul (.app1 .exp (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.const .pi) (.int 2)) (.pow (.int 2) (.int (-1)))) (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))))) (.var "b")) (.var "x"))]))))]
   independent := ["c", "d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.const .pi) (.int 2))) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.const .pi) (.int 2))) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207867
   description := "RUBI 8.2 #20"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:20" "8 Special functions/8.2 Fresnel integral functions.m#20"
@@ -352,6 +394,9 @@ def rule21 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207868
   description := "RUBI 8.2 #21"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:21" "8 Special functions/8.2 Fresnel integral functions.m#21"
@@ -367,6 +412,9 @@ def rule22 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207869
   description := "RUBI 8.2 #22"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:22" "8 Special functions/8.2 Fresnel integral functions.m#22"
@@ -383,7 +431,10 @@ def rule23 : CRule where
   integrals := [("I1", (.pow (.var "x") (.var "n")))]
   substs := [("I1", (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))]
   independent := ["d", "b", "n"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207870
   description := "RUBI 8.2 #23"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:23" "8 Special functions/8.2 Fresnel integral functions.m#23"
@@ -400,7 +451,10 @@ def rule24 : CRule where
   integrals := [("I1", (.pow (.var "x") (.var "n")))]
   substs := [("I1", (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))]
   independent := ["d", "b", "n"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207871
   description := "RUBI 8.2 #24"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:24" "8 Special functions/8.2 Fresnel integral functions.m#24"
@@ -417,7 +471,10 @@ def rule25 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))),
     ("I2", (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["c", "d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207872
   description := "RUBI 8.2 #25"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:25" "8 Special functions/8.2 Fresnel integral functions.m#25"
@@ -434,7 +491,10 @@ def rule26 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))),
     ("I2", (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["c", "d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207873
   description := "RUBI 8.2 #26"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:26" "8 Special functions/8.2 Fresnel integral functions.m#26"
@@ -450,6 +510,9 @@ def rule27 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207874
   description := "RUBI 8.2 #27"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:27" "8 Special functions/8.2 Fresnel integral functions.m#27"
@@ -465,6 +528,9 @@ def rule28 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207875
   description := "RUBI 8.2 #28"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:28" "8 Special functions/8.2 Fresnel integral functions.m#28"
@@ -481,7 +547,10 @@ def rule31 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))),
     ("I2", (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["c", "d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207878
   description := "RUBI 8.2 #31"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:31" "8 Special functions/8.2 Fresnel integral functions.m#31"
@@ -498,7 +567,10 @@ def rule32 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))),
     ("I2", (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["c", "d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207879
   description := "RUBI 8.2 #32"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:32" "8 Special functions/8.2 Fresnel integral functions.m#32"
@@ -514,6 +586,9 @@ def rule33 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207880
   description := "RUBI 8.2 #33"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:33" "8 Special functions/8.2 Fresnel integral functions.m#33"
@@ -529,6 +604,9 @@ def rule34 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207881
   description := "RUBI 8.2 #34"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:34" "8 Special functions/8.2 Fresnel integral functions.m#34"
@@ -544,7 +622,9 @@ def rule35 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.int 2) (.var "d")) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.const .pi)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app1 .sin (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.pow (.var "x") (.int 2)))))]
   independent := ["d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207882
   description := "RUBI 8.2 #35"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:35" "8 Special functions/8.2 Fresnel integral functions.m#35"
@@ -560,7 +640,9 @@ def rule36 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.int 2) (.var "d")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .mul (.int 4) (.var "d")) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app1 .sin (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.pow (.var "x") (.int 2)))))]
   independent := ["d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207883
   description := "RUBI 8.2 #36"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:36" "8 Special functions/8.2 Fresnel integral functions.m#36"
@@ -579,7 +661,9 @@ def rule37 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207884
   description := "RUBI 8.2 #37"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:37" "8 Special functions/8.2 Fresnel integral functions.m#37"
@@ -598,7 +682,9 @@ def rule38 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207885
   description := "RUBI 8.2 #38"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:38" "8 Special functions/8.2 Fresnel integral functions.m#38"
@@ -617,7 +703,9 @@ def rule39 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.int (-2)) (.var "m")]
+    .gt (.int (-2)) (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207886
   description := "RUBI 8.2 #39"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:39" "8 Special functions/8.2 Fresnel integral functions.m#39"
@@ -636,7 +724,9 @@ def rule40 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.int (-2)) (.var "m")]
+    .gt (.int (-2)) (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207887
   description := "RUBI 8.2 #40"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:40" "8 Special functions/8.2 Fresnel integral functions.m#40"
@@ -652,6 +742,11 @@ def rule41 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))))) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["e", "m", "c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207888
   description := "RUBI 8.2 #41"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:41" "8 Special functions/8.2 Fresnel integral functions.m#41"
@@ -667,6 +762,11 @@ def rule42 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["e", "m", "c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207889
   description := "RUBI 8.2 #42"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:42" "8 Special functions/8.2 Fresnel integral functions.m#42"
@@ -682,7 +782,9 @@ def rule43 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.int 2) (.var "d")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.const .pi) (.var "b")) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.pow (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))]
   independent := ["d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207890
   description := "RUBI 8.2 #43"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:43" "8 Special functions/8.2 Fresnel integral functions.m#43"
@@ -698,7 +800,9 @@ def rule44 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.int 2) (.var "d")) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .mul (.int 2) (.var "d")) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.pow (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))]
   independent := ["d", "b"]
-  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4)))]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207891
   description := "RUBI 8.2 #44"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:44" "8 Special functions/8.2 Fresnel integral functions.m#44"
@@ -717,7 +821,9 @@ def rule45 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207892
   description := "RUBI 8.2 #45"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:45" "8 Special functions/8.2 Fresnel integral functions.m#45"
@@ -736,7 +842,9 @@ def rule46 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207893
   description := "RUBI 8.2 #46"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:46" "8 Special functions/8.2 Fresnel integral functions.m#46"
@@ -755,7 +863,9 @@ def rule47 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207894
   description := "RUBI 8.2 #47"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:47" "8 Special functions/8.2 Fresnel integral functions.m#47"
@@ -774,7 +884,9 @@ def rule48 : CRule where
   independent := ["m", "d", "b"]
   conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
     .int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207895
   description := "RUBI 8.2 #48"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:48" "8 Special functions/8.2 Fresnel integral functions.m#48"
@@ -790,6 +902,11 @@ def rule49 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))))) (.pow (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["e", "m", "c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207896
   description := "RUBI 8.2 #49"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:49" "8 Special functions/8.2 Fresnel integral functions.m#49"
@@ -805,6 +922,11 @@ def rule50 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n"))))]
   independent := ["e", "m", "c", "d", "a", "b", "n"]
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207897
   description := "RUBI 8.2 #50"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:50" "8 Special functions/8.2 Fresnel integral functions.m#50"
@@ -820,6 +942,10 @@ def rule51 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.var "I1")))
   integrals := [("I1", (.app1 .sin (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int 2)))))]
   independent := ["d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207898
   description := "RUBI 8.2 #51"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:51" "8 Special functions/8.2 Fresnel integral functions.m#51"
@@ -835,6 +961,10 @@ def rule52 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.var "I1")))
   integrals := [("I1", (.app1 .cos (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int 2)))))]
   independent := ["d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207899
   description := "RUBI 8.2 #52"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:52" "8 Special functions/8.2 Fresnel integral functions.m#52"
@@ -850,7 +980,13 @@ def rule54 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sin (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int 2))))))]
   independent := ["e", "m", "d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207901
   description := "RUBI 8.2 #54"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:54" "8 Special functions/8.2 Fresnel integral functions.m#54"
@@ -866,7 +1002,13 @@ def rule55 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cos (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int 2))))))]
   independent := ["e", "m", "d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207902
   description := "RUBI 8.2 #55"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:55" "8 Special functions/8.2 Fresnel integral functions.m#55"

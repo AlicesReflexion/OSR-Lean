@@ -26,6 +26,7 @@ def rule9 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.var "x")])))]
   substs := [("I1", (.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")]))))]
   independent := ["a"]
+  conditions := [.ne (.var "a") (.int 0)]
   priority := 208092
   description := "RUBI 9.1 #7"
   provenance := migratedList "rubi:9 Miscellaneous/9.1 Derivative integration rules:7" "9 Miscellaneous/9.1 Derivative integration rules.m#7"
@@ -42,7 +43,10 @@ def rule12 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.var "x")])))]
   substs := [("I1", (.app2 .mul (.pow (.fn "f" (.args [(.var "x")])) (.app2 .add (.var "p") (.int 1))) (.fn "g" (.args [(.var "x")]))))]
   independent := ["p", "a", "b"]
-  conditions := [.eq (.var "a") (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1)))]
+  conditions := [.eq (.var "a") (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208093
   description := "RUBI 9.1 #8"
   provenance := migratedList "rubi:9 Miscellaneous/9.1 Derivative integration rules:8" "9 Miscellaneous/9.1 Derivative integration rules.m#8"

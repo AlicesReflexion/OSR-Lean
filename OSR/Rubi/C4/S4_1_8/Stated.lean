@@ -31,7 +31,14 @@ def rule1 : CRule where
     .int (.var "n"),
     .gt (.var "p") (.int 0),
     .ge (.var "q") (.var "p"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 204448
   description := "RUBI 4.1.8 #1"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n:1" "4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n.m#1"
@@ -54,7 +61,14 @@ def rule2 : CRule where
     .int (.var "n"),
     .gt (.var "p") (.int 0),
     .ge (.var "q") (.var "p"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 204449
   description := "RUBI 4.1.8 #2"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n:2" "4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n.m#2"
@@ -77,7 +91,15 @@ def rule3 : CRule where
     .int (.var "n"),
     .gt (.var "q") (.int 0),
     .gt (.var "p") (.var "q"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 204450
   description := "RUBI 4.1.8 #3"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n:3" "4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n.m#3"
@@ -100,7 +122,15 @@ def rule4 : CRule where
     .int (.var "n"),
     .gt (.var "q") (.int 0),
     .gt (.var "p") (.var "q"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 204451
   description := "RUBI 4.1.8 #4"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n:4" "4 Trig functions/4.1 Sine/4.1.8 trig^m (a+b cos^p+c sin^q)^n.m#4"

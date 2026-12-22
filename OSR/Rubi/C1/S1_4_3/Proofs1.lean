@@ -16,6 +16,7 @@ public import OSR.Toolkit.Lp60Cx9
 public import OSR.Toolkit.Lp61Cx1
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Statements.IntegrationRecovered
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -568,6 +569,18 @@ def rule12_source : CRule := { rule12 with
 /-- counterexample: at a = 1, d = 1, f = 1, g = 1, h = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi133r7_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule12_source_counterexample_real : ¬ rule12_source.Holds .real :=
   rule12_counterexample_real
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule18_miscellaneous_fractional_real : rule18_miscellaneous.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule18_miscellaneous_fractional_complex : rule18_miscellaneous.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 

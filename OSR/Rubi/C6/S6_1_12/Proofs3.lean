@@ -24,6 +24,7 @@ public import OSR.Toolkit.IntegrationRec122
 public import OSR.Toolkit.LocalSimp.BoundsHyperbolic
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Statements.IntegrationBounds
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -508,6 +509,24 @@ theorem rule75_nondegenerate_fractional_real : rule75_nondegenerate.HoldsF .real
 theorem rule75_nondegenerate_fractional_complex : rule75_nondegenerate.HoldsF .complex :=
   rubi6112r67Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
     PowerAlg.complex OrdCalc.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule69_fractional_real : rule69.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule69_fractional_complex : rule69.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule70_fractional_real : rule70.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule70_fractional_complex : rule70.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 

@@ -29,7 +29,7 @@ theorem rule5_holdsF (K : PowerCalc I P) (lc : PolyLogCalc I L D)
   intro env hcs t hF
   simp [rule5, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, lc.head, lc.dom, K.pow_neg_one] at hcs hF ⊢
   generalize env "c" = c, env "d" = d, env "e" = e at *
-  obtain rfl : e = -(c * d) := by linear_combination hcs
+  obtain rfl : e = -(c * d) := by linear_combination hcs.1
   obtain ⟨hl, hE⟩ := hF
   have hD : ∀ᶠ x in 𝓝 t, 1 + -(c * x) ∈ D := hl.mono fun x hx => by
     simpa [sub_eq_add_neg] using hlD _ hx

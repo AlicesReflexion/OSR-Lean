@@ -235,7 +235,7 @@ cannot be stated otherwise, so rules stated before are unchanged.
 |---|---|---|
 | `FreeFactors[v, x]`, `NonfreeFactors[v, x]` | a constant `c` (a function metavariable of the term's parameters) with `c ≠ 0`, and `v/c`; `free factor:` finding | more general: every nonzero constant, not only the factor Rubi takes out |
 | `PolyQ[Pq, x^n]` and `SubstFor[x^n, Pq, x]` | `Pq` is `p(x^n)` with `rubi1#PolyQ[p]`, and the second term is `p(x)`; `polynomial in a power:` finding | the same where `x^n` is defined |
-| `BinomialQ[u, x]`, `TrinomialQ`, `GeneralizedTrinomialQ` | `u` is `u0 + u1 x^un` (`+ u2 x^(2 un)`, …) with new parameters; `shape:` finding | more general: exponents and coefficients may be zero |
+| `BinomialQ[u, x]`, `TrinomialQ`, `GeneralizedTrinomialQ` | `u` is `u0 + u1 x^un` (`+ u2 x^(2 un)`, …) with new parameters, and `u1 ≠ 0`, `un ≠ 0` (`u2`, `uq` too); `shape:` finding | at least as general |
 | `FunctionOfQ[v, u, x]` and `SubstFor[w, v, u, x]` | `u` is `g(v)`, `g` a function metavariable, and the second term is `w g(x)`; `function of a term:` finding | more general: any function `g` with any domain |
 | `FunctionOfTrig[u, x]` | the linear term `e + f x` with `f ≠ 0`; `linear argument:` finding | the same over ℂ |
 | `PolyQ`, `LinearQ`, `…MatchQ`, `FunctionOfExponentialQ` where the identity does not need them | dropped; `syntactic:` finding | more general |
@@ -251,20 +251,48 @@ programs (`IntSum`, `DeactivateTrig`, `TrigSimplify`, `NormalizeIntegrand`)
 makes no claim about particular functions.  `data/not-migrated.tsv` gives it a
 reason starting `not applicable`, and it has that status in both domains.
 
+#### Nonzero conditions
+
+Mathematica evaluates `0 u` to `0`, `u^0` to `1`, and `0 + u` to `u` before Rubi
+sees the integrand, so some wildcards of a pattern never stand for 0.  A rule
+that `scripts/rubi_shapes.py` states, or that uses a head added since the first
+ones of core v2 (`FIRST_HEADS` in `scripts/state_rubi_rules.py`: a special
+function, `arith1#sum`, or `arith1#gcd`), has the condition `v ≠ 0` for each
+such parameter `v`, unless its other conditions already exclude 0 (`nonzero:`
+finding).  A new head needs no further step.  The other rules, all of them
+older, have no such conditions: read as values, their parameters can be 0.
+`MatchQ` and `ReplaceList` decide, for each place in a pattern:
+
+| Place | Example | Can be 0 |
+|---|---|---|
+| factor | `b_.*x^n_`, `sin[e_. + f_.*x]`, `Pq_*(a_ + b_.*x)^p_` | no: the term disappears |
+| exponent | `x^n_.`, `(a_ + b_.*x)^p_`, `x^(2 n_)` | no: the power becomes 1 |
+| term without a default | `a_ + b_.*x` | no: the sum disappears |
+| term with a default | `a_. + b_.*x`, `x^(m_. - 1)` | yes: the default is 0 |
+| base of a power | `F_^(c_.*x)`, `a_^n_` | yes: `0^x` stays as it is; but it cannot be 1, because `1^u` becomes `1`, so the condition is `F ≠ 1` |
+
+For a polynomial `Pq` that is a factor, the condition (its leading coefficient
+is not 0) is added where the rule uses the degree of `Pq`.  A coefficient that
+is 0 but not written as 0, such as `Sqrt[2] Sqrt[3] - Sqrt[6]`, can match in
+Rubi; the statement leaves such an instance out.
+
+A rule can also leave instances to one that Rubi tries first.  `EARLIER_RULES`
+in `scripts/state_rubi_rules.py` lists those rules by hand, with the condition
+and the earlier rule (`earlier rule:` finding).  So 4.1.7 #12 has `a + b ≠ 0`,
+because 4.1.7 #7 takes the instances with `a + b = 0`.
+
 ### Rules that cannot be stated
 
-A rule that uses a function OSR has no semantics for (elliptic integrals,
-polylogarithms, hypergeometric functions, `Erf`, Fresnel integrals, `Si`,
-`Ci`, `Gamma`, `ProductLog`, …), the imaginary unit, a Rubi construct with no
+A rule that uses a function OSR has no semantics for (hypergeometric
+functions, `Zeta`, `BesselJ`, …; the functions that have one are in
+`OSR/Heads/`), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
 has no value, …), a wildcard that stands for a function of `x` in a way that the
 readings above do not cover, or a condition with no v1
 counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
-clauses) is not stated.  For the special functions: Mathlib has the complete
-Gamma function and the hypergeometric series inside its disc of convergence,
-but not the incomplete Gamma function, `Erf`, `Erfi`, `ExpIntegralEi`, or the
-analytic continuation of `Hypergeometric2F1`, and adding a v1 symbol changes
-the core expression type; `Not[RationalQ]` needs a new core condition.  An
+clauses) is not stated.  For the hypergeometric functions: Mathlib has the
+series inside its disc of convergence, but not the analytic continuation;
+`Not[RationalQ]` needs a new core condition.  An
 antiderivative bound by `With` (`IntHide`) and used more than once would need
 a residual integral inside another one.  It is listed in
 `data/not-migrated.tsv`, with a reason starting `unsupported` that names

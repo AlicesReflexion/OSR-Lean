@@ -142,9 +142,6 @@ UNSUPPORTED_WHY = {
                 "written, not only on its value",
     "IntPart": "IntPart[u] is the sum of the integer terms of u, which depends on how u is written, "
                "not only on its value",
-    "Gamma": "uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument "
-             "Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either",
-    "ExpIntegralEi": "uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for",
     "PiecewiseLinearQ": "PiecewiseLinearQ[u, x] says that the derivative of u is constant between "
                         "jumps, which the rule needs and OSR has no condition for",
     "Hypergeometric2F1": "uses Hypergeometric2F1; Mathlib has its power series (convergent for "
@@ -172,16 +169,48 @@ HEADS = {
     "rubi1#FresnelC": ("OSR.Heads.fresnelC", "OSR.Heads.FresnelC", ("real", "complex")),
     "rubi1#ProductLog": ("OSR.Heads.productLog", "OSR.Heads.ProductLog", ("real", "complex")),
     "rubi1#PolyLog": ("OSR.Heads.polyLog", "OSR.Heads.PolyLog", ("real", "complex")),
+    "rubi1#EllipticF": ("OSR.Heads.ellipticF", "OSR.Heads.EllipticF", ("real", "complex")),
+    "rubi1#EllipticE": ("OSR.Heads.ellipticE", "OSR.Heads.EllipticE", ("real", "complex")),
+    "rubi1#EllipticPi": ("OSR.Heads.ellipticPi", "OSR.Heads.EllipticPi", ("real",)),
+    "rubi1#SinIntegral": ("OSR.Heads.sinIntegral", "OSR.Heads.SinIntegral", ("real", "complex")),
+    "rubi1#CosIntegral": ("OSR.Heads.cosIntegral", "OSR.Heads.CosIntegral", ("real", "complex")),
+    "rubi1#SinhIntegral": ("OSR.Heads.sinhIntegral", "OSR.Heads.SinhIntegral", ("real", "complex")),
+    "rubi1#CoshIntegral": ("OSR.Heads.coshIntegral", "OSR.Heads.CoshIntegral", ("real", "complex")),
+    "rubi1#ExpIntegralEi": ("OSR.Heads.expIntegralEi", "OSR.Heads.ExpIntegralEi", ("real", "complex")),
+    "rubi1#LogIntegral": ("OSR.Heads.logIntegral", "OSR.Heads.LogIntegral", ("real", "complex")),
+    "rubi1#Gamma": ("OSR.Heads.incompleteGamma", "OSR.Heads.IncompleteGamma", ("real", "complex")),
+    "rubi1#ExpIntegralE": ("OSR.Heads.expIntegralE", "OSR.Heads.ExpIntegralE", ("real", "complex")),
+    "rubi1#LogGamma": ("OSR.Heads.logGamma", "OSR.Heads.LogGamma", ("real", "complex")),
+    "rubi1#PolyGamma": ("OSR.Heads.polyGamma", "OSR.Heads.PolyGamma", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
+# The heads core v2 began with.  A rule with any other head gets the nonzero conditions
+# (docs/fork-changes.md, "Nonzero conditions"); the statements of the rules before them stay.
+FIRST_HEADS = {"rubi1#PolyQ", "rubi1#PolynomialQuotient", "rubi1#PolynomialRemainder", "rubi1#Coeff",
+               "rubi1#Expon", "osr1#identity", "osr1#constant", "rubi1#Denominator", "rubi1#Numerator",
+               "nums1#i", "hypergeo0#gamma", "calculus1#diff"}
 HEADS.update(rubi_shapes.HEADS)
+# Conditions that a rule leaves to an earlier one, which takes the other instances:
+# legacy id -> (condition, earlier rule, the instances it takes, the condition in words).
+EARLIER_RULES = {
+    "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:12": (
+        "NeQ[Add[a, b], 0]", "4.1.7 #7", "a + b = 0", "a + b ≠ 0"),
+}
 # Rubi helpers on one value, read as point heads.
 POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
                "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
                "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC",
-               "ProductLog": "rubi1#ProductLog", "PolyLog": "rubi1#PolyLog"}
+               "ProductLog": "rubi1#ProductLog", "PolyLog": "rubi1#PolyLog",
+               "EllipticF": "rubi1#EllipticF", "EllipticE": "rubi1#EllipticE",
+               "EllipticPi": "rubi1#EllipticPi",
+               "SinIntegral": "rubi1#SinIntegral", "CosIntegral": "rubi1#CosIntegral",
+               "SinhIntegral": "rubi1#SinhIntegral", "CoshIntegral": "rubi1#CoshIntegral",
+               "ExpIntegralEi": "rubi1#ExpIntegralEi", "LogIntegral": "rubi1#LogIntegral",
+               "ExpIntegralE": "rubi1#ExpIntegralE",
+               "LogGamma": "rubi1#LogGamma", "PolyGamma": "rubi1#PolyGamma"}
 # Point heads with more than one argument, and how many they take.
-POINT_ARITY = {"PolyLog": 2}
+POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2,
+               "PolyGamma": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
@@ -524,6 +553,8 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
                               "FreeQ test for it)")
         k = ctx.integer_part(arg)
         return k if head == "IntPart" else _add(arg, _mul(("int", -1), k))
+    if head == "Gamma" and len(args) == 2:  # the upper incomplete gamma function
+        return ("head", "rubi1#Gamma", [c(a) for a in args])
     if head in POINT_HEADS and len(args) == POINT_ARITY.get(head, 1):
         return ("head", POINT_HEADS[head], [c(a) for a in args])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
@@ -1217,10 +1248,12 @@ def linear_variables(P, constraints: list, R, ctx: Ctx) -> list:
 
 
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
-              shapes: bool = False) -> dict:
+              shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
-    tests (scripts/rubi_shapes.py)."""
+    tests (scripts/rubi_shapes.py).  A rule with these readings or with a head of its own gets the
+    conditions of `rubi_shapes.nonzero` (`nonzero`, set here), and `earlier`, its entry of
+    EARLIER_RULES."""
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
     R = si.parse_full_form(result)
@@ -1240,6 +1273,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         P, constraints, R = shaped.P, shaped.cs, shaped.R
         ctx.with_used = shaped.with_used
         ctx.used |= shaped.used
+    rubi_pattern, nonzero_notes = si.parse_full_form(pattern), []
     constraints = linear_variables(P, constraints, R, ctx)
     # With[{q = e, …}, body] and Condition[body, c] in the result
     extra = []
@@ -1248,6 +1282,12 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         ctx.funcs = find_funcs(P, constraints, ctx)
         if shaped:
             ctx.funcs |= shaped.functions | shaped.witnesses
+        if nonzero:
+            conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
+                                                               ctx.funcs, ctx.linear)
+            constraints = constraints + conditions_nz
+        if earlier:
+            constraints = constraints + [si.parse_full_form(earlier[0])]
         R = flatten_locals(R, ctx, extra, pending)
     while not v2 and isinstance(R, list) and R and R[0] in ("With", "Condition"):
         if R[0] == "Condition":
@@ -1357,6 +1397,8 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         expr_heads(e, heads)
     head_order = list(HEADS)
     heads_used = sorted(heads, key=head_order.index)
+    if v2 and not nonzero and (shapes or earlier or set(heads_used) - FIRST_HEADS):
+        return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
         raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))
@@ -1384,7 +1426,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         "uses_rat": any(lit[0] == "RationalQ" for cl in clauses for lit in cl),
         "v2": v2, "heads": heads_used, "domains": domains,
         "funcs": [f for f in funcs_used if not (shaped and f in shaped.witnesses)],
-        "shapes": shaped.notes if shaped else [],
+        "shapes": (shaped.notes if shaped else []) + nonzero_notes + ([
+            f"earlier rule: RUBI tries {earlier[1]} first, and it takes the instances with "
+            f"{earlier[2]}; so the statement has the condition {earlier[3]}."] if earlier else []),
         "integer_parts": list(ctx.integer_parts.values()),
         "syntactic": st.syntactic, "integrability": st.integrability, "inlined": st.inlined, "expansions": sorted(ctx.expansions), "shared": shared,
     }
@@ -1944,12 +1988,30 @@ def layout_row(r: Row, stated: str, proofs: str) -> list[str]:
     return [r.id, r.section, stated, proofs, decl, " ".join(names)]
 
 
-def translate_shapes(src, reason: Unsupported) -> dict:
+def translate_shapes(src, reason: Unsupported, earlier: tuple | None = None) -> dict:
     """The rule with Rubi's structural tests read as properties, or `reason` if it has none."""
     try:
-        return translate(*src, v2=True, shapes=True)
+        return translate(*src, v2=True, shapes=True, earlier=earlier)
     except Unsupported as u:
         raise (u if reason.what in rubi_shapes.READ else reason) from None
+
+
+def translate_rule(src, legacy: str) -> dict:
+    """The rule (pattern, conditions, result) as rule data, with the first readings that state it."""
+    try:
+        return translate(*src)
+    except Unsupported:
+        earlier = EARLIER_RULES.get(legacy)
+        try:
+            d = translate(*src, v2=True, earlier=earlier)
+        except Unsupported as v2:
+            d = translate_shapes(src, v2, earlier)
+    rat = {c[1] for c in d["conditions"] if c[0] == "rat"}
+    if any(c[0] == "nrat" and c[1] in rat for c in d["conditions"]):
+        # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
+        raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
+                          "form; read on values they contradict each other")
+    return d
 
 
 def generate(export_dir: pathlib.Path):
@@ -1961,24 +2023,13 @@ def generate(export_dir: pathlib.Path):
         kind, path, n = r.name_loc
         src = rel_idx[(path, n)] if kind == "r" else list_idx[(path, n)]
         try:
-            d = translate(*src[1:])
-            stated.append((r, d))
-        except Unsupported:
-            try:
-                try:
-                    d = translate(*src[1:], v2=True)
-                except Unsupported as v2:
-                    d = translate_shapes(src[1:], v2)
-                rat = {c[1] for c in d["conditions"] if c[0] == "rat"}
-                if any(c[0] == "nrat" and c[1] in rat for c in d["conditions"]):
-                    # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
-                    raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
-                                      "form; read on values they contradict each other")
+            d = translate_rule(src[1:], r.legacy)
+            if d["v2"]:
                 d["real_empty"] = REAL_EMPTY.get(r.id)
-                stated.append((r, d))
-            except Unsupported as u:
-                program = rewriting_program(*(si.parse_full_form(t) for t in (src[1], src[3])))
-                unsupported.append((r, Unsupported(program) if program else u))
+            stated.append((r, d))
+        except Unsupported as u:
+            program = rewriting_program(*(si.parse_full_form(t) for t in (src[1], src[3])))
+            unsupported.append((r, Unsupported(program) if program else u))
     return targets, stated, unsupported, layout
 
 
