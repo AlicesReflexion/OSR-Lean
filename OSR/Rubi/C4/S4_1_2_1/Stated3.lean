@@ -38,6 +38,28 @@ def rule83 : CRule where
 /-- The heads `rule83` uses, with their registered meanings. -/
 noncomputable def rule83.heads : List OSR.HeadSem := [OSR.Heads.ellipticF]
 
+/-- RUBI 4.1.2.1 #80 for real `a`. -/
+def rule83_nondegenerate : CRule where
+  id := "integration.rubi_4_1_2_1_r80_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:80"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.app2 .root (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.int 2))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.pow (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "d"))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticF"⟩ (.args [(.app1 .arcsin (.app2 .mul (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))), (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "d"))) (.int (-1))))])))
+  independent := ["a", "b", "e", "f", "d"]
+  conditions := [.gt (.int 0) (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))),
+    .eq (.pow (.var "d") (.int 2)) (.int 1),
+    .gt (.app2 .mul (.var "b") (.var "d")) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .gt (.pow (.var "a") (.int 2)) (.int 0)]
+  priority := 204016
+  description := "RUBI 4.1.2.1 #80"
+  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:80" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#80"
+
+/-- The heads `rule83_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule83_nondegenerate.heads : List OSR.HeadSem := rule83.heads
+
 /-- RUBI 4.1.2.1 #82 -/
 def rule85 : CRule where
   id := "integration.rubi_4_1_2_1_r82"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:82"

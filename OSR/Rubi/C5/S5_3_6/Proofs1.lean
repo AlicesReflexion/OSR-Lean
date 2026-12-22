@@ -32,7 +32,9 @@ open OSR OSR.Calculus
 
 def rule7_nondegenerate : CRule := {rule7 with
   id := rule7.id ++ "_nondegenerate"
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int (2))) (.app2 .mul (.pow (.var "a") (.int (2))) (.pow (.var "d") (.int (2))))) (.int (0)), .int (.var "p")] ++ [.ne (.var "d") (.int 0)]}
+  conditions := [.eq (.app2 .add (.pow (.var "c") (.int (2))) (.app2 .mul (.pow (.var "a") (.int (2))) (.pow (.var "d") (.int (2))))) (.int (0)), .int (.var "p")] ++ [.ne (.var "d") (.int 0),
+    .ne (.var "u") (.int 0), .ne (.var "c") (.int 0), .ne (.var "p") (.int 0),
+    .ne (.var "n") (.int 0), .ne (.var "a") (.int 0)]}
 
 end
 
@@ -65,8 +67,6 @@ theorem atanLinFixed_step (I : Interp K) : WeightedStep I rule7_nondegenerate.co
   · exact by grind
   · rw [law.2]
     ring
-
-theorem rule7_nondegenerate_real : rule7_nondegenerate.Holds .real := scaled (by decide) (atanLinFixed_step .real)
 
 theorem rule7_nondegenerate_complex : rule7_nondegenerate.Holds .complex := scaled (by decide) (atanLinFixed_step .complex)
 

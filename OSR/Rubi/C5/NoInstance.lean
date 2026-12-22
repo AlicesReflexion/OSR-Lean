@@ -5,6 +5,7 @@ public import OSR.Rubi.C5.S5_1_5.Stated
 public import OSR.Rubi.C5.S5_3_3.Stated
 public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Rubi.C5.S5_3_4.Stated2
+public import OSR.Rubi.C5.S5_3_6.Proofs1
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
 public import OSR.Rubi.C5.S5_3_7.Stated
@@ -412,6 +413,17 @@ theorem rule7_no_real_instance : rule7.NoRealInstance [] := by
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
   have n_c := hc _ (List.mem_of_getElem? (i := 3) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_c
+  simp [intValue?_eq, Interp.real, Interp.withExt] at n_c
+  have k : 0 < env "c"^2+env "a"^2*env "d"^2 := by positivity
+  linarith
+
+theorem rule7_nondegenerate_no_real_instance : rule7_nondegenerate.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  have n_c := hc _ (List.mem_of_getElem? (i := 4) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_c
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_c
   have k : 0 < env "c"^2+env "a"^2*env "d"^2 := by positivity

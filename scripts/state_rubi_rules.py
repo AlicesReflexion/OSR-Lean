@@ -352,13 +352,6 @@ REAL_EMPTY = {row[0]: row[2] for row in (
     line.split("\t") for line in
     (ROOT / "data" / "no-instance.tsv").read_text(encoding="utf-8").splitlines()
     if line and not line.startswith("#")) if row[1] == "real"}
-# Variants that do have instances over ℝ although their rule has none, and why.
-REAL_INSTANCES = {
-    "integration.rubi_4_3_1_1_r6_nondegenerate":
-        "it does not say a ≠ 0, and a = b = 0 meets its conditions",
-    "integration.release4173_5_3_6_r7_nondegenerate":
-        "it does not say c ≠ 0, and c = a = 0 meets its conditions",
-}
 MARKER = "\u0001"
 
 
@@ -2408,7 +2401,7 @@ def unsupported_reason(u: Unsupported) -> str:
 def variants_without_row(layout_ids) -> list[str]:
     """The variants (`<rule id>_<suffix>`) of a rule with a real row in data/no-instance.tsv that
     have no such row themselves: the status page would call them unproved over ℝ."""
-    return sorted(i for i in layout_ids if i not in REAL_EMPTY and i not in REAL_INSTANCES
+    return sorted(i for i in layout_ids if i not in REAL_EMPTY
                   and any(i.startswith(base + "_") for base in REAL_EMPTY))
 
 
