@@ -40,6 +40,7 @@ Output is deterministic for the same inputs. Standard library only.
 from __future__ import annotations
 
 import argparse
+import gc
 import collections
 from fractions import Fraction
 import hashlib
@@ -991,6 +992,7 @@ def issue_body(data: dict, c: dict) -> str:
 # -------------------------------------------------------------------- main
 
 def main(argv=None) -> int:
+    gc.disable()  # one short run over 150 MB of JSON: collecting costs seconds and frees nothing
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("export", type=pathlib.Path, help="export directory written by `just export`")
     ap.add_argument("--rules", type=pathlib.Path, default=ROOT / "data" / "rubi-rules.tsv",
