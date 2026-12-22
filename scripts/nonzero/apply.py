@@ -124,6 +124,10 @@ def add_import(text: str, module: str) -> str:
     return re.sub(r"^public import ", f"public import {module}\npublic import ", text, count=1, flags=re.M)
 
 
+# `… : ¬rule13.HoldsF .real := by show ¬Toolkit.r1113c13.HoldsF .real`: the rule and its copy
+COPY = re.compile(r": ¬ ?([\w.]+)\.Holds\w* [^\n]*:= by\s+show ¬ ?((?:OSR\.)?Toolkit\.\w+)\.Holds")
+
+
 def main() -> None:
     write = "--check" not in sys.argv
     lib, plan = Library(ROOT), Plan()
@@ -167,6 +171,15 @@ def main() -> None:
         text[id(lib.by_name[n])] = ""
     count["counterexamples removed"] = len({t for _, t, _ in plan.drop} & gone)
     count["lemmas removed that only they used"] = len(gone) - len(roots & gone)
+
+    # some of the others speak about a copy of the rule in OSR/Toolkit, which keeps the old conditions
+    for _, t, _ in plan.keep:
+        b = lib.by_name.get(t)
+        m = b and t not in gone and COPY.search(b.text)
+        if m and lib.resolve(m[1], b).name in plan.new:
+            statement = text[id(b)]
+            text[id(b)] = statement.replace(m[2], m[1])
+            count["counterexamples that now speak about the rule itself"] += 1
 
     # the proofs
     layout_path = ROOT / "data" / "layout-v2.tsv"
@@ -242,7 +255,8 @@ def main() -> None:
 
     # the notes
     notes = rule_notes.read()
-    complex_proved = {r for r, form, b in plan.promote if form.endswith("complex")}
+    complex_proved = {r for r, form, b in plan.promote
+                      if form.endswith("complex") and f"{layout[r][4]}_{form}" not in broken}
     refuted = {r for r in kept}
     for rule in plan.decl:
         old_notes = [n for n in notes.get(rule, []) if not (
