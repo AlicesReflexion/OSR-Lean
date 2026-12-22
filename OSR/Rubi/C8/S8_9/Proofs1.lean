@@ -4,8 +4,6 @@ public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Toolkit.ErrorFunctions
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 noncomputable section
@@ -825,83 +823,6 @@ theorem rule27_v2fractional_complex :
   ⟨supported_complex, fun E hE => rule27_holdsF
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
     (ordCalc_complexWith E)⟩
-
-end
-
-/-! Rules whose substitution is `y = 1/x`. -/
-
-section
-
-open OSR OSR.Calculus OSR.FractionalPower
-
-theorem rule6_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
-    AntiderivSubstHoldsF I P rule6.x rule6.conditions rule6.body rule6.result
-      rule6.integrals rule6.substs :=
-  antiderivSubstHoldsF_reciprocal K (.inr rfl)
-    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .inv_two K hv (.pow
-    (.app2 _ (.var rfl) (.head _ (.cons (.app2 _ (.var rfl) (.inv_pow R)) .nil))) (.var rfl) (by
-    decide))⟩
-
-theorem rule6_v2fractional_real : CRule.HoldsFX rule6.heads rule6 .real :=
-  ⟨by simp [Supported, rule6.heads, Heads.productLog], fun E _ =>
-    rule6_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerInv.realWith E)⟩
-
-theorem rule6_v2fractional_complex : CRule.HoldsFX rule6.heads rule6 .complex :=
-  ⟨by simp [Supported, rule6.heads, Heads.productLog], fun E _ =>
-    rule6_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerInv.complexWith E)⟩
-
-theorem rule10_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
-    AntiderivSubstHoldsF I P rule10.x rule10.conditions rule10.body rule10.result
-      rule10.integrals rule10.substs :=
-  antiderivSubstHoldsF_reciprocal K (.inr rfl)
-    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .swap' (.inv_pow K A
-    R hv) (.pow (.app2 _ (.var rfl) (.head _ (.cons (.app2 _ (.var rfl) (.inv_pow R)) .nil))) (.var
-    rfl) (by decide))⟩
-
-theorem rule10_v2fractional_real : CRule.HoldsFX rule10.heads rule10 .real :=
-  ⟨by simp [Supported, rule10.heads, Heads.productLog], fun E _ =>
-    rule10_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerInv.realWith E)⟩
-
-theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex :=
-  ⟨by simp [Supported, rule10.heads, Heads.productLog], fun E _ =>
-    rule10_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerInv.complexWith E)⟩
-
-theorem rule21_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
-    AntiderivSubstHoldsF I P rule21.x rule21.conditions rule21.body rule21.result
-      rule21.integrals rule21.substs :=
-  antiderivSubstHoldsF_reciprocal K (.inr rfl)
-    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .mul_left (.int _)
-    (.inv_two_mul K hv (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.head _ (.cons (.app2 _ (.var rfl)
-    (.inv_pow R)) .nil)))))⟩
-
-theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
-  ⟨by simp [Supported, rule21.heads, Heads.productLog], fun E _ =>
-    rule21_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerInv.realWith E)⟩
-
-theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
-  ⟨by simp [Supported, rule21.heads, Heads.productLog], fun E _ =>
-    rule21_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerInv.complexWith E)⟩
-
-theorem rule28_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
-    AntiderivSubstHoldsF I P rule28.x rule28.conditions rule28.body rule28.result
-      rule28.integrals rule28.substs :=
-  antiderivSubstHoldsF_reciprocal K (.inr rfl)
-    fun env hc v hd => have hv := K.ne_zero_of_occurs "n" (by decide) hd; ⟨hv, .mul_left (.pow
-    (.app2 _ (.var rfl) (.head _ (.cons (.app2 _ (.var rfl) (.inv_pow R)) .nil))) (.var rfl) (by
-    decide)) (.inv_two_mul K hv (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.head _ (.cons (.app2 _
-    (.var rfl) (.inv_pow R)) .nil)))))⟩
-
-theorem rule28_v2fractional_real : CRule.HoldsFX rule28.heads rule28 .real :=
-  ⟨by simp [Supported, rule28.heads, Heads.productLog], fun E _ =>
-    rule28_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerInv.realWith E)⟩
-
-theorem rule28_v2fractional_complex : CRule.HoldsFX rule28.heads rule28 .complex :=
-  ⟨by simp [Supported, rule28.heads, Heads.productLog], fun E _ =>
-    rule28_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerInv.complexWith E)⟩
 
 end
 
