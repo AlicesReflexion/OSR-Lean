@@ -6,6 +6,7 @@ public import OSR.Rubi.C4.S4_1_2_1.Stated2
 public import OSR.Rubi.C4.S4_1_5.Proofs1
 public import OSR.Rubi.C4.S4_1_5.Stated
 public import OSR.Rubi.C4.S4_1_5.Stated3
+public import OSR.Rubi.C4.S4_1_5.Stated4
 public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.C4.S4_1_6.Stated3
 public import OSR.Rubi.C4.S4_3_10.Proofs1
@@ -141,6 +142,14 @@ theorem rule8_no_real_instance : rule8.NoRealInstance [] := by
   rcases h1 with h | h
   · nlinarith [sq_nonneg (env "a"), sq_nonneg (env "b")]
   · exact h2 (by linarith)
+
+theorem rule13_no_real_instance : rule13.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
+    (List.mem_of_getElem? (i := 5) rfl)
+
+theorem rule14_no_real_instance : rule14.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
+    (List.mem_of_getElem? (i := 5) rfl)
 
 end OSR.Rubi.S4_1_5
 

@@ -241,3 +241,5 @@ integration.rubi_8_2_r20	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 
 integration.rubi_1_1_2_2_r29	complex	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2. An order condition over ℂ says that both sides are real.
 integration.rubi_1_1_4_1_r4	complex	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive. An order condition over ℂ says that both sides are real.
 integration.release4173_1_2_2_1_r13	complex	The conditions say c/a < 0 and (a <= 0) and (a >= 0 or c <= 0), with a and c not 0. Then a and c are both negative and c/a > 0. An order condition over ℂ says that both sides are real.
+integration.rubi_4_1_5_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_5_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
