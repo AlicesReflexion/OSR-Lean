@@ -9524,7 +9524,7 @@ integration.rubi_4_7_4_r46	=1650	=13	=2133	=117	=1654	=2129
 integration.rubi_4_7_4_r47	=1650	=13	=2134	=85	=1654	=2129
 integration.rubi_4_7_4_r48	=1650	=13	=2134	=85	=1654	=2129
 integration.rubi_4_7_4_r49	=1650	=13	=2123	=1654	=2125
-integration.rubi_4_7_4_r50	=1650	conditions: RUBI's EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], Abs[Add[m, 2]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	complex: unsupported. The pinned registry has no complex interpretation for arith1#abs.	matching: the optional wildcards e., a., b., m., c. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_4_7_4_r50	=1650	conditions: RUBI's EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], Abs[Add[m, 2]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards e., a., b., m., c. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_4_7_6_r14	=1650	=13	conditions: RUBI's IntegerQ[n]; RationalQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=109
 integration.rubi_4_7_7_r1	=1650	=2135	=323
 integration.rubi_4_7_7_r2	=1650	=2135	=323

@@ -202,9 +202,7 @@ def ev(t, env, real: bool, holes=None):
                 raise Undef("on the branch cut")
             return cmath.acosh(a)
         if name == "abs":
-            if not real:
-                raise Undef("no complex interpretation")
-            return complex(abs(a.real), 0.0)
+            return complex(abs(a), 0.0)
     except (OverflowError, ZeroDivisionError, ValueError) as e:
         raise Undef(str(e))
     raise ValueError(name)

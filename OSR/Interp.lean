@@ -217,11 +217,12 @@ noncomputable def Interp.complex : Interp ℂ where
     | .coth => FnC.coth | .arctanh => FnC.arctanh
     | .arcsin => FnC.arcsin | .arccos => FnC.arccos | .arcsinh => FnC.arcsinh
     | .arccosh => FnC.arccosh
+    | .abs => fun z => (‖z‖ : ℂ)
     | _ => fun _ => 0
-  -- Every unary function but `abs` has a complex interpretation; the inverse functions are
+  -- Every unary function has a complex interpretation; the inverse functions are
   -- undefined on their branch cuts.
   fnDefined o := match o with
-    | .sinh | .cosh => fun _ => True
+    | .sinh | .cosh | .abs => fun _ => True
     | .tanh | .sech => fun z => Complex.cosh z ≠ 0
     | .cot | .csc => fun z => Complex.sin z ≠ 0
     | .sec => fun z => Complex.cos z ≠ 0

@@ -56,9 +56,9 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
 -- Symbols without a complex interpretation are not certified over ℂ; the reciprocal
 -- functions sec, csc, sech and csch are interpreted over ℂ as in the CMP, and
 -- arith1#root (index 2) as the principal square root off its branch cut (provisional);
--- arith1#abs stays real-only.
+-- arith1#abs as the modulus.
 #guard Registry.mappingAssurance [⟨"arith1", "root"⟩] .complex == .provisional
-#guard Registry.mappingAssurance [⟨"arith1", "abs"⟩] .complex == .unsupported
+#guard Registry.mappingAssurance [⟨"arith1", "abs"⟩] .complex == .formallyRelated
 #guard [⟨"transc1", "sec"⟩, ⟨"transc1", "csc"⟩, ⟨"transc1", "sech"⟩, ⟨"transc1", "csch"⟩].all fun s =>
   Registry.mappingAssurance [s] .complex == .formallyRelated
 -- The logic1 symbols are interpreted in the Boolean domain only, except
