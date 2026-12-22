@@ -1076,6 +1076,257 @@ theorem rule5_fractional_complex : rule5.HoldsF .complex := rule5_reduction Laws
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule6` where the denominators of the result are not zero. -/
+def rule6_nondegenerate : CRule := {rule6 with
+  id := rule6.id ++ "_nondegenerate"
+  conditions := rule6.conditions ++ [.ne (.app2 .add (.app2 .mul (.var "a") (.var "d")) (.app2 .mul
+      (.app2 .mul (.int (-1)) (.var "b")) (.var "c"))) (.int 0)]}
+
+theorem rule6_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule6_nondegenerate.conditions rule6_nondegenerate.body
+        rule6_nondegenerate.result rule6_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule6_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule6_nondegenerate, rule6, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "g" = g, env "m" = m, env "a" = a, env "b" = b, env "p" = p, env "c" = c,
+      env "d" = d, env "q" = q, env "e" = e, env "f" = f at *
+  obtain ⟨Ho1, Ho2, H1, H2, H3, H4, H5, H6, H7, H8, H9⟩ := hc
+  obtain ⟨⟨H10, H11⟩, H12⟩ := hF
+  have hp1 := L.shift (v := g * x) (e := m + -1 * 1) (r := P.pow (g * x) m * (g
+      * x)⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
+      * x ^ 2)) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := c + d * x ^ 2) (e := q + 1) (r := P.pow (c + d * x ^ 2) q * (c + d
+      * x ^ 2)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := g * x) (e := m + -1 * 1 + -1) (r := P.pow (g * x) m * ((g
+      * x) ^ 2)⁻¹) 1 (-2) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2) p) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := c + d * x ^ 2) (e := q + 1 + -1) (r := P.pow (c + d
+      * x ^ 2) q) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp7 := L.shift (v := g * x) (e := m + -1 * 2) (r := P.pow (g * x) m * ((g
+      * x) ^ 2)⁻¹) 1 (-2) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2]
+  have hn1 : a * d - b * c ≠ 0 := fun h => H9 (by linear_combination h)
+  have hn2 : p + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn3 : 2 * b * (b * c + -1 * a * d) * (p + 1) ≠ 0 := by
+    rw [show 2 * b * (b * c + -1 * a * d) * (p + 1) = (-2) * (a * d - b * c) * b * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (H3)) (hn2)
+  refine ⟨⟨⟨hp7.1, hp2.1⟩, H12⟩, ⟨⟨⟨⟨hp1.1, hp2.1⟩, hp3.1⟩, hn3⟩, hn3⟩, ?_⟩
+  have hn4 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H10) (by linear_combination g * h)
+  have hn5 : b * c + -1 * a * d ≠ 0 := fun h => hn1 (by linear_combination -h)
+  have hn6 : p + 1 ≠ 0 := fun h => hn2 (by linear_combination h)
+  generalize P.pow (g * x) m = X1 at *
+  generalize P.pow (a + b * x ^ 2) p = X2 at *
+  generalize P.pow (c + d * x ^ 2) q = X3 at *
+  generalize eD1 : b * c + -1 * a * d = D1 at *
+  generalize eD2 : p + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule6_nondegenerate_fractional_real : rule6_nondegenerate.HoldsF .real :=
+    rule6_nondegenerate_reduction Laws.real .real
+
+theorem rule6_nondegenerate_fractional_complex : rule6_nondegenerate.HoldsF .complex :=
+    rule6_nondegenerate_reduction Laws.complex .complex
+
+theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
+  refine L.reduction (derivative% rule8) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule8, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "g" = g, env "m" = m, env "a" = a, env "b" = b, env "p" = p, env "c" = c,
+      env "d" = d, env "q" = q, env "e" = e, env "f" = f at *
+  obtain ⟨Hg1, Ho1, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain ⟨⟨H9, H10⟩, H11⟩ := hF
+  have hp1 := L.shift (v := g * x) (e := m + 1) (r := P.pow (g * x) m * (g * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
+      * x ^ 2)) 1 1 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := g * x) (e := m + 1 + -1) (r := P.pow (g * x) m) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2) p) 1 0 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := c + d * x ^ 2) (e := q + -1) (r := P.pow (c + d * x ^ 2) q * (c + d
+      * x ^ 2)⁻¹) 1 (-1) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := g * x) (e := m + 2) (r := P.pow (g * x) m * (g * x) ^ 2) 1 2 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp7 := L.shift (v := c + d * x ^ 2) (e := q + -1 * 1) (r := P.pow (c + d * x ^ 2) q
+      * (c + d * x ^ 2)⁻¹) 1 (-1) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2]
+  have hn1 : m + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : a * g * (m + 1) ≠ 0 := by
+    rw [show a * g * (m + 1) = a * g * (m + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H2) (H1)) (hn1)
+  have hn3 : a * g ^ 2 * (m + 1) ≠ 0 := by
+    rw [show a * g ^ 2 * (m + 1) = a * (m + 1) * g ^ 2 by ring]
+    exact mul_ne_zero (mul_ne_zero (H2) (hn1)) (pow_ne_zero _ H1)
+  refine ⟨⟨⟨hp6.1, H10⟩, hp7.1⟩, ⟨⟨⟨⟨hp1.1, hp2.1⟩, H11⟩, hn2⟩, hn3⟩, ?_⟩
+  have hx1 : c + d * x ^ 2 ≠ 0 := (L.pow.ne_zero _ _ H11)
+  have hn4 : m + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow (g * x) m = X1 at *
+  generalize P.pow (a + b * x ^ 2) p = X2 at *
+  generalize P.pow (c + d * x ^ 2) q = X3 at *
+  generalize eD1 : c + d * x ^ 2 = D1 at *
+  generalize eD2 : m + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule8_fractional_real : rule8.HoldsF .real := rule8_reduction Laws.real .real
+
+theorem rule8_fractional_complex : rule8.HoldsF .complex := rule8_reduction Laws.complex .complex
+
+/-- `rule9` where the denominators of the result are not zero. -/
+def rule9_nondegenerate : CRule := {rule9 with
+  id := rule9.id ++ "_nondegenerate"
+  conditions := rule9.conditions ++ [.ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul
+      (.int 2) (.var "p"))) (.app2 .mul (.int 2) (.var "q"))) (.int 3)) (.int 0)]}
+
+theorem rule9_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule9_nondegenerate.conditions rule9_nondegenerate.body
+        rule9_nondegenerate.result rule9_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule9_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule9_nondegenerate, rule9, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "g" = g, env "m" = m, env "a" = a, env "b" = b, env "p" = p, env "c" = c,
+      env "d" = d, env "q" = q, env "e" = e, env "f" = f at *
+  obtain ⟨Hg1, H1, H2, H3, H4, H5, H6, H7, H8, H9, H10⟩ := hc
+  obtain ⟨⟨H11, H12⟩, H13⟩ := hF
+  have hp1 := L.shift (v := g * x) (e := m + 1) (r := P.pow (g * x) m * (g * x)) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
+      * x ^ 2)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := g * x) (e := m + 1 + -1) (r := P.pow (g * x) m) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := c + d * x ^ 2) (e := q + -1) (r := P.pow (c + d * x ^ 2) q * (c + d
+      * x ^ 2)⁻¹) 1 (-1) H13 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := c + d * x ^ 2) (e := q + -1 * 1) (r := P.pow (c + d * x ^ 2) q
+      * (c + d * x ^ 2)⁻¹) 1 (-1) H13 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : b * g * (m + 2 * (p + q + 1) + 1) ≠ 0 := by
+    rw [show b * g * (m + 2 * (p + q + 1) + 1) = b * g * (m + 2 * p + 2 * q + 3) by ring]
+    exact mul_ne_zero (mul_ne_zero (H4) (H1)) (H10)
+  have hn2 : b * (m + 2 * (p + q + 1) + 1) ≠ 0 := by
+    rw [show b * (m + 2 * (p + q + 1) + 1) = b * (m + 2 * p + 2 * q + 3) by ring]
+    exact mul_ne_zero (H4) (H10)
+  refine ⟨⟨⟨H11, H12⟩, hp6.1⟩, ⟨⟨⟨⟨hp1.1, hp2.1⟩, H13⟩, hn1⟩, hn2⟩, ?_⟩
+  have hx1 : c + d * x ^ 2 ≠ 0 := (L.pow.ne_zero _ _ H13)
+  have hn3 : m + 2 * (p + q + 1) + 1 ≠ 0 := fun h => H10 (by linear_combination h)
+  generalize P.pow (g * x) m = X1 at *
+  generalize P.pow (a + b * x ^ 2) p = X2 at *
+  generalize P.pow (c + d * x ^ 2) q = X3 at *
+  generalize eD1 : c + d * x ^ 2 = D1 at *
+  generalize eD2 : m + 2 * (p + q + 1) + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule9_nondegenerate_fractional_real : rule9_nondegenerate.HoldsF .real :=
+    rule9_nondegenerate_reduction Laws.real
+
+theorem rule9_nondegenerate_fractional_complex : rule9_nondegenerate.HoldsF .complex :=
+    rule9_nondegenerate_reduction Laws.complex
+
+/-- `rule10` where the denominators of the result are not zero. -/
+def rule10_nondegenerate : CRule := {rule10 with
+  id := rule10.id ++ "_nondegenerate"
+  conditions := rule10.conditions ++ [.ne (.app2 .add (.app2 .add (.app2 .add (.var "m")
+      (.app2 .mul (.int 2) (.var "p"))) (.app2 .mul (.int 2) (.var "q"))) (.int 3)) (.int 0)]}
+
+theorem rule10_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule10_nondegenerate.conditions rule10_nondegenerate.body
+        rule10_nondegenerate.result rule10_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule10_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule10_nondegenerate, rule10, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "g" = g, env "m" = m, env "a" = a, env "b" = b, env "p" = p, env "c" = c,
+      env "d" = d, env "q" = q, env "e" = e, env "f" = f at *
+  obtain ⟨Ho1, H1, H2, H3, H4, H5, H6, H7, H8, H9, H10⟩ := hc
+  obtain ⟨⟨H11, H12⟩, H13⟩ := hF
+  have hp1 := L.shift (v := g * x) (e := m + -1 * 1) (r := P.pow (g * x) m * (g
+      * x)⁻¹) 1 (-1) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
+      * x ^ 2)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := c + d * x ^ 2) (e := q + 1) (r := P.pow (c + d * x ^ 2) q * (c + d
+      * x ^ 2)) 1 1 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := g * x) (e := m + -1 * 1 + -1) (r := P.pow (g * x) m * ((g
+      * x) ^ 2)⁻¹) 1 (-2) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
+      * x ^ 2) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := c + d * x ^ 2) (e := q + 1 + -1) (r := P.pow (c + d
+      * x ^ 2) q) 1 0 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp7 := L.shift (v := g * x) (e := m + -1 * 2) (r := P.pow (g * x) m * ((g
+      * x) ^ 2)⁻¹) 1 (-2) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2]
+  have hn1 : b * d * (m + 2 * (p + q + 1) + 1) ≠ 0 := by
+    rw [show b * d * (m + 2 * (p + q + 1) + 1) = b * d * (m + 2 * p + 2 * q + 3) by ring]
+    exact mul_ne_zero (mul_ne_zero (H3) (H6)) (H10)
+  refine ⟨⟨⟨hp7.1, H12⟩, H13⟩, ⟨⟨⟨⟨hp1.1, hp2.1⟩, hp3.1⟩, hn1⟩, hn1⟩, ?_⟩
+  have hn2 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H11) (by linear_combination g * h)
+  have hn3 : m + 2 * (p + q + 1) + 1 ≠ 0 := fun h => H10 (by linear_combination h)
+  generalize P.pow (g * x) m = X1 at *
+  generalize P.pow (a + b * x ^ 2) p = X2 at *
+  generalize P.pow (c + d * x ^ 2) q = X3 at *
+  generalize eD1 : m + 2 * (p + q + 1) + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule10_nondegenerate_fractional_real : rule10_nondegenerate.HoldsF .real :=
+    rule10_nondegenerate_reduction Laws.real
+
+theorem rule10_nondegenerate_fractional_complex : rule10_nondegenerate.HoldsF .complex :=
+    rule10_nondegenerate_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S1_1_2_6
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

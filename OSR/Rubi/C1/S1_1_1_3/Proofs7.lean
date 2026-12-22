@@ -1,12 +1,13 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_1_3.Stated2
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RootSubstitution
 
 @[expose] public section
@@ -171,6 +172,122 @@ theorem listRule10_v2fractional_real : CRule.HoldsFX listRule10.heads listRule10
 
 theorem listRule10_v2fractional_complex : CRule.HoldsFX listRule10.heads listRule10 .complex :=
   ⟨by simp [Supported, listRule10.heads], fun E _ => listRule10_linear (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule7` where the denominators of the result are not zero. -/
+def rule7_nondegenerate : CRule := {rule7 with
+  id := rule7.id ++ "_nondegenerate"
+  conditions := rule7.conditions ++ [.ne (.app2 .add (.app2 .mul (.var "c") (.var "f")) (.app2 .mul
+      (.app2 .mul (.int (-1)) (.var "d")) (.var "e"))) (.int 0), .ne (.app2 .add (.var "p")
+      (.int 1)) (.int 0)]}
+
+/-- The heads `rule7_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule7_nondegenerate.heads : List HeadSem := rule7.heads
+
+theorem rule7_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule7_nondegenerate.conditions rule7_nondegenerate.body
+        rule7_nondegenerate.result rule7_nondegenerate.integrals := by
+  refine L.reduction (derivative% rule7_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule7_nondegenerate, rule7, List.cons_append, List.nil_append, Conds, CondVal, Doms,
+    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "e" = e,
+      env "f" = f, env "p" = p at *
+  obtain ⟨-, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨H7, H8⟩ := hF
+  have hp1 := L.shift (v := c + d * x) (e := n + 1) (r := P.pow (c + d * x) n * (c + d
+      * x)) 1 1 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := e + f * x) (e := p + 1) (r := P.pow (e + f * x) p * (e + f
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := c + d * x) (e := n + 1 + -1) (r := P.pow (c + d * x) n) 1 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := e + f * x) (e := p + 1 + -1) (r := P.pow (e + f * x) p) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  refine ⟨⟨H7, hp2.1⟩, ⟨⟨⟨hp1.1, hp2.1⟩, mul_ne_zero (mul_ne_zero (H4) (H6)) (H5)⟩,
+      mul_ne_zero (mul_ne_zero (H4) (H6)) (H5)⟩, ?_⟩
+  generalize P.pow (c + d * x) n = X1 at *
+  generalize P.pow (e + f * x) p = X2 at *
+  generalize eD1 : p + 1 = D1 at *
+  generalize eD2 : c * f + -1 * d * e = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule7_nondegenerate_v2fractional_real :
+    CRule.HoldsFX rule7_nondegenerate.heads rule7_nondegenerate .real :=
+  ⟨by simp [Supported, rule7_nondegenerate.heads, rule7.heads], fun E _ =>
+    rule7_nondegenerate_reduction (Laws.realWith E)⟩
+
+theorem rule7_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule7_nondegenerate.heads rule7_nondegenerate .complex :=
+  ⟨by simp [Supported, rule7_nondegenerate.heads, rule7.heads], fun E _ =>
+    rule7_nondegenerate_reduction (Laws.complexWith E)⟩
+
+/-- `listRule7` where the denominators of the result are not zero. -/
+def listRule7_nondegenerate : CRule := {listRule7 with
+  id := listRule7.id ++ "_nondegenerate"
+  conditions := listRule7.conditions ++ [.ne (.app2 .add (.app2 .mul (.var "c") (.var "f"))
+      (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e"))) (.int 0), .ne (.app2 .add
+      (.var "p") (.int 1)) (.int 0)]}
+
+/-- The heads `listRule7_nondegenerate` uses, with their registered meanings. -/
+noncomputable def listRule7_nondegenerate.heads : List HeadSem := listRule7.heads
+
+theorem listRule7_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule7_nondegenerate.conditions listRule7_nondegenerate.body
+        listRule7_nondegenerate.result listRule7_nondegenerate.integrals := by
+  refine L.reduction (derivative% listRule7_nondegenerate) rfl (by decide) fun env hc x hF => ?_
+  simp only [listRule7_nondegenerate, listRule7, List.cons_append, List.nil_append, Conds, CondVal,
+    Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "e" = e,
+      env "f" = f, env "p" = p at *
+  obtain ⟨-, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨H7, H8⟩ := hF
+  have hp1 := L.shift (v := c + d * x) (e := n + 1) (r := P.pow (c + d * x) n * (c + d
+      * x)) 1 1 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := e + f * x) (e := p + 1) (r := P.pow (e + f * x) p * (e + f
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := c + d * x) (e := n + 1 + -1) (r := P.pow (c + d * x) n) 1 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := e + f * x) (e := p + 1 + -1) (r := P.pow (e + f * x) p) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  refine ⟨⟨H7, hp2.1⟩, ⟨⟨⟨hp1.1, hp2.1⟩, mul_ne_zero (mul_ne_zero (H4) (H6)) (H5)⟩,
+      mul_ne_zero (mul_ne_zero (H4) (H6)) (H5)⟩, ?_⟩
+  generalize P.pow (c + d * x) n = X1 at *
+  generalize P.pow (e + f * x) p = X2 at *
+  generalize eD1 : p + 1 = D1 at *
+  generalize eD2 : c * f + -1 * d * e = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem listRule7_nondegenerate_v2fractional_real :
+    CRule.HoldsFX listRule7_nondegenerate.heads listRule7_nondegenerate .real :=
+  ⟨by simp [Supported, listRule7_nondegenerate.heads, listRule7.heads], fun E _ =>
+    listRule7_nondegenerate_reduction (Laws.realWith E)⟩
+
+theorem listRule7_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX listRule7_nondegenerate.heads listRule7_nondegenerate .complex :=
+  ⟨by simp [Supported, listRule7_nondegenerate.heads, listRule7.heads], fun E _ =>
+    listRule7_nondegenerate_reduction (Laws.complexWith E)⟩
 
 end
 

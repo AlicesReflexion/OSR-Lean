@@ -1,8 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
-public import OSR.Rubi.C1.S1_2_2_2.Proofs1
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -18,14 +15,18 @@ public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_2_2.Lemmas
+public import OSR.Rubi.C1.S1_2_2_2.Proofs1
 public import OSR.Rubi.C1.S1_2_2_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
 
 @[expose] public section
@@ -668,6 +669,52 @@ theorem rule40_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule40_fractional_real : rule40.HoldsF .real := rule40_linear Laws.real
 
 theorem rule40_fractional_complex : rule40.HoldsF .complex := rule40_linear Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule28_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule28.conditions rule28.body rule28.result rule28.integrals := by
+  refine L.reduction (derivative% rule28) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule28, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨H1, Ho1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := d * x) (e := m + -1 * 3) (r := P.pow (d * x) m * ((d
+      * x) ^ 3)⁻¹) 1 (-3) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d * x) (e := m + -1 * 3 + -1) (r := P.pow (d * x) m * ((d
+      * x) ^ 4)⁻¹) 1 (-4) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := d * x) (e := m + -1 * 4) (r := P.pow (d * x) m * ((d
+      * x) ^ 4)⁻¹) 1 (-4) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp2.2, hp3.2]
+  have hn1 : m - 3 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination h)
+  have hn2 : c * (m + -1 * 3) ≠ 0 := by
+    rw [show c * (m + -1 * 3) = (m - 3) * c by ring]
+    exact mul_ne_zero (hn1) (H5)
+  refine ⟨⟨hp3.1, H7⟩, ⟨⟨hp1.1, hn2⟩, H5⟩, ?_⟩
+  have hn3 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H6) (by linear_combination d * h)
+  have hn4 : m + -1 * 3 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow (d * x) m = X1 at *
+  generalize eD1 : m + -1 * 3 = D1 at *
+  generalize eD2 : a + b * x ^ 2 + c * x ^ 4 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule28_fractional_real : rule28.HoldsF .real := rule28_reduction Laws.real .real
+
+theorem rule28_fractional_complex : rule28.HoldsF .complex := rule28_reduction Laws.complex .complex
 
 end
 
