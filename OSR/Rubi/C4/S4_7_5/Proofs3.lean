@@ -6,6 +6,7 @@ public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_5.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
 noncomputable section
@@ -74,6 +75,73 @@ theorem listRule33_v2fractional_real : CRule.HoldsFX listRule33.heads listRule33
 
 theorem listRule33_v2fractional_complex : CRule.HoldsFX listRule33.heads listRule33 .complex :=
   ⟨by simp [Supported, listRule33.heads], fun E _ => listRule33_holdsF (PowerCalc.complexWith E) (FunCalc.complexWith E) (TrigStrict.complexWith E)⟩
+
+end
+
+/-! An unknown function of a trigonometric or hyperbolic function. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem listRule57_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.sin u) :
+    AntiderivSubstHoldsF I P listRule57.x listRule57.conditions listRule57.body listRule57.result
+      listRule57.integrals listRule57.substs :=
+  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+    have hb0 : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
+    have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
+    have s := Fixed.fn_two (x := "x") (N := "I1") (hc _ (List.mem_of_getElem? (i := 1) rfl)).1 ⟨by
+      decide, by decide⟩ ⟨by decide, by decide⟩
+    have fr := Frame.affine (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ hb0 hδ s (.mul
+      s (.inv K (.var (m := "f") (by decide) (by decide)) hb0))
+    exact ⟨_, _, _, _, fr, fr.step_cofactor (.sin A) hO (fun _ _ => rfl) (by field_simp)⟩
+
+theorem listRule57_v2fractional_complex : CRule.HoldsFX listRule57.heads listRule57 .complex :=
+  ⟨by simp [Supported, listRule57.heads], fun E _ =>
+    listRule57_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_sin E)⟩
+
+theorem listRule58_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.cos u) :
+    AntiderivSubstHoldsF I P listRule58.x listRule58.conditions listRule58.body listRule58.result
+      listRule58.integrals listRule58.substs :=
+  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+    have hb0 : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
+    have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
+    have s := Fixed.fn_two (x := "x") (N := "I1") (hc _ (List.mem_of_getElem? (i := 1) rfl)).1 ⟨by
+      decide, by decide⟩ ⟨by decide, by decide⟩
+    have fr := Frame.affine (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ hb0 hδ s (.mul
+      (.mul (.int (-1)) s) (.inv K (.var (m := "f") (by decide) (by decide)) hb0))
+    exact ⟨_, _, _, _, fr, fr.step_cofactor (.cos A) hO (fun _ _ => rfl) (by
+          push_cast
+          field_simp)
+      ⟩
+
+theorem listRule58_v2fractional_complex : CRule.HoldsFX listRule58.heads listRule58 .complex :=
+  ⟨by simp [Supported, listRule58.heads], fun E _ =>
+    listRule58_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_cos E)⟩
+
+theorem listRule65_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P listRule65.x listRule65.conditions listRule65.body listRule65.result
+      listRule65.integrals listRule65.substs :=
+  antiderivSubstHoldsF_unknown_alone K (fun _ _ => rfl) (by decide) fun env hc => by
+    have hb0 : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
+    have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
+    have s := Fixed.fn_two (x := "x") (N := "I1") (hc _ (List.mem_of_getElem? (i := 1) rfl)).1 ⟨by
+      decide, by decide⟩ ⟨by decide, by decide⟩
+    have fr := Frame.affine (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ hb0 hδ s (.mul
+      s (.inv K (.var (m := "f") (by decide) (by decide)) hb0))
+    exact ⟨_, _, _, _, fr, fr.step_alone K (.tan A) (fun _ _ h => h.2) (s.quadratic K (by simp))
+      (by field_simp)⟩
+
+theorem listRule65_v2fractional_real : CRule.HoldsFX listRule65.heads listRule65 .real :=
+  ⟨by simp [Supported, listRule65.heads], fun E _ =>
+    listRule65_substF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
+theorem listRule65_v2fractional_complex : CRule.HoldsFX listRule65.heads listRule65 .complex :=
+  ⟨by simp [Supported, listRule65.heads], fun E _ =>
+    listRule65_substF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
 end
 
