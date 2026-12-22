@@ -2619,16 +2619,6 @@ theorem OSR.Rubi.S1_2_1_2.listRule63_real : OSR.Rubi.S1_2_1_2.listRule63.Holds .
         | grind)
     OSR.Rubi.S1_2_1_2.listRule63_nondegenerate_real
 
-theorem OSR.Rubi.S1_2_1_2.listRule67_complex : OSR.Rubi.S1_2_1_2.listRule67.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_2.listRule67_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule67, OSR.Rubi.S1_2_1_2.listRule67_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule67_nondegenerate_complex
-
-theorem OSR.Rubi.S1_2_1_2.listRule67_real : OSR.Rubi.S1_2_1_2.listRule67.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_1_2.listRule67_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule67, OSR.Rubi.S1_2_1_2.listRule67_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule67_nondegenerate_real
-
 theorem OSR.Rubi.S1_2_1_2.listRule69_complex : OSR.Rubi.S1_2_1_2.listRule69.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_2.listRule69_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [OSR.Rubi.S1_2_1_2.listRule69, OSR.Rubi.S1_2_1_2.listRule69_nondegenerate]) (by

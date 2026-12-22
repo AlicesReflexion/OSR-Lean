@@ -775,16 +775,6 @@ end OSR.Rubi.S1_1_1_4
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S1_1_1_4.rule12_fractional_complex : OSR.Rubi.S1_1_1_4.rule12.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule12_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.rule12, OSR.Rubi.S1_1_1_4.rule12_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule12_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_1_1_4.rule12_fractional_real : OSR.Rubi.S1_1_1_4.rule12.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule12_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.rule12, OSR.Rubi.S1_1_1_4.rule12_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule12_nondegenerate_fractional_real
-
 theorem OSR.Rubi.S1_1_1_4.rule13_fractional_complex : OSR.Rubi.S1_1_1_4.rule13.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule13_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_1_4.rule13, OSR.Rubi.S1_1_1_4.rule13_nondegenerate, OSR.Toolkit.r1114c13]) (by simp)
@@ -794,23 +784,3 @@ theorem OSR.Rubi.S1_1_1_4.rule13_fractional_real : OSR.Rubi.S1_1_1_4.rule13.Hold
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule13_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_1_4.rule13, OSR.Rubi.S1_1_1_4.rule13_nondegenerate, OSR.Toolkit.r1114c13]) (by simp)
     OSR.Rubi.S1_1_1_4.rule13_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S1_1_1_4.rule17_fractional_complex : OSR.Rubi.S1_1_1_4.rule17.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule17_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.rule17, OSR.Rubi.S1_1_1_4.rule17_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule17_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_1_1_4.rule17_fractional_real : OSR.Rubi.S1_1_1_4.rule17.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule17_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.rule17, OSR.Rubi.S1_1_1_4.rule17_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule17_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S1_1_1_4.rule6_fractional_complex : OSR.Rubi.S1_1_1_4.rule6.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_4.rule6_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.rule6, OSR.Rubi.S1_1_1_4.rule6_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule6_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_1_1_4.rule6_fractional_real : OSR.Rubi.S1_1_1_4.rule6.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule6_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.rule6, OSR.Rubi.S1_1_1_4.rule6_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule6_nondegenerate_fractional_real
