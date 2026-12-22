@@ -174,6 +174,7 @@ HEADS = {
     "rubi1#PolyLog": ("OSR.Heads.polyLog", "OSR.Heads.PolyLog", ("real", "complex")),
     "rubi1#EllipticF": ("OSR.Heads.ellipticF", "OSR.Heads.EllipticF", ("real", "complex")),
     "rubi1#EllipticE": ("OSR.Heads.ellipticE", "OSR.Heads.EllipticE", ("real", "complex")),
+    "rubi1#EllipticPi": ("OSR.Heads.ellipticPi", "OSR.Heads.EllipticPi", ("real",)),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 HEADS.update(rubi_shapes.HEADS)
@@ -182,9 +183,10 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
                "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC",
                "ProductLog": "rubi1#ProductLog", "PolyLog": "rubi1#PolyLog",
-               "EllipticF": "rubi1#EllipticF", "EllipticE": "rubi1#EllipticE"}
+               "EllipticF": "rubi1#EllipticF", "EllipticE": "rubi1#EllipticE",
+               "EllipticPi": "rubi1#EllipticPi"}
 # Point heads with more than one argument, and how many they take.
-POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2}
+POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
