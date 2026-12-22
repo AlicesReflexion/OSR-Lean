@@ -35,6 +35,7 @@ public import OSR.Toolkit.Lp62Cx16
 public import OSR.Toolkit.Lp62Cx31
 public import OSR.Toolkit.Lp62Cx32
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -2183,6 +2184,18 @@ theorem rubi322r1Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule1_nondegenerate_fractional_real : rule1_nondegenerate.HoldsF .real :=
   rubi322r1Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real OrdCalc.real
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule14_fractional_real : rule14.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule14_fractional_complex : rule14.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 

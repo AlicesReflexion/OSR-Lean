@@ -24,6 +24,7 @@ public import OSR.Toolkit.LocalSimp.Lp37bReal
 public import OSR.Toolkit.LocalSimp.RealSourcesD
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SourceWitness
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -309,6 +310,18 @@ theorem rule9_fractional_real : rule9.HoldsF .real :=
 
 theorem rule9_fractional_complex : rule9.HoldsF .complex :=
   rubi4312r7_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule10_fractional_real : rule10.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule10_fractional_complex : rule10.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 

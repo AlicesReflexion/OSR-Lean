@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C8.S8_8.Stated
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -792,6 +793,18 @@ theorem rule10_v2fractional_counterexample_complex : ¬ CRule.HoldsFX rule10.hea
   refine ⟨Complex.slitPlane_ne_zero hv, fun h => hv1 ?_, Or.inl hv⟩
   rw [← Complex.exp_log (Complex.slitPlane_ne_zero hv)]
   exact (congrArg Complex.exp h).trans Complex.exp_zero
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
+  ⟨by simp [Supported, rule24.heads, Heads.polyQ, Heads.polyLog], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
+
+theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
+  ⟨by simp [Supported, rule24.heads, Heads.polyQ, Heads.polyLog], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
 
 end
 

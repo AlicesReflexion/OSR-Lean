@@ -20,6 +20,7 @@ public import OSR.Rule
 public import OSR.Toolkit.IntegrationRec29
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Section1_1_1_4
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -592,6 +593,36 @@ theorem rule40_nondegenerate_fractional_real : rule40_nondegenerate.HoldsF .real
 theorem rule40_nondegenerate_fractional_complex : rule40_nondegenerate.HoldsF .complex
   :=
   r1114c40Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule47_fractional_real : rule47.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule47_fractional_complex : rule47.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule48_fractional_real : rule48.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule48_fractional_complex : rule48.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule49_fractional_real : rule49.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule49_fractional_complex : rule49.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule50_fractional_real : rule50.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule50_fractional_complex : rule50.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 

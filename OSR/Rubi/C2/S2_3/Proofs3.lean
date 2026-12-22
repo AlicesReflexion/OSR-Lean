@@ -24,6 +24,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.NextMiscVacuous
 public import OSR.Toolkit.Section2_3
 public import OSR.Toolkit.Syntax.NextMiscVacuous
+public import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -439,6 +440,30 @@ theorem rule59_fractional_counterexample_real : ¬rule59.HoldsF .real := by
       have h0 : 0 < v := by linarith
       real_defined [rule59, h0, h0.ne', pow_pos h0 2])
   real_defined [rule59] at hΦ
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rule51_fractional_real : rule51.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule51_fractional_complex : rule51.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule60_fractional_real : rule60.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule60_fractional_complex : rule60.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule69_fractional_real : rule69.HoldsF .real :=
+  antiderivRecHoldsF_self (by decide)
+
+theorem rule69_fractional_complex : rule69.HoldsF .complex :=
+  antiderivRecHoldsF_self (by decide)
 
 end
 
