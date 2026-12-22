@@ -38,6 +38,7 @@ def rule10 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 207995
   description := "RUBI 8.6 #23"
   provenance := migratedList "rubi:8 Special functions/8.6 Gamma functions:23" "8 Special functions/8.6 Gamma functions.m#23"

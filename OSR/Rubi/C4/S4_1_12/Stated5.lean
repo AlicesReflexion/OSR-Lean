@@ -50,6 +50,24 @@ def rule26 : CRule where
 /-- The heads `rule26` uses, with their registered meanings. -/
 noncomputable def rule26.heads : List OSR.HeadSem := [OSR.Heads.cosIntegral]
 
+/-- RUBI 4.1.12 #24 for `d > 0` and `n` that is not an odd integer. -/
+def rule26_nondegenerate : CRule where
+  id := "integration.rubi_4_1_12_r24_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:24"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1))))
+  result := (.app2 .mul (.head ⟨"rubi1", "CosIntegral"⟩ (.args [(.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))])) (.pow (.var "n") (.int (-1))))
+  independent := ["d", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .gt (.var "d") (.int 0),
+    .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))]
+  priority := 204584
+  description := "RUBI 4.1.12 #24"
+  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:24" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#24"
+
+/-- The heads `rule26_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule26_nondegenerate.heads : List OSR.HeadSem := rule26.heads
+
 end
 
 end OSR.Rubi.S4_1_12

@@ -53,6 +53,26 @@ def rule18 : CRule where
 /-- The heads `rule18` uses, with their registered meanings. -/
 noncomputable def rule18.heads : List OSR.HeadSem := [OSR.Heads.productLog, OSR.Heads.incompleteGamma]
 
+/-- RUBI 8.9 #18 for `c < 0` and `p` that is not an integer. -/
+def rule18_nondegenerate : CRule where
+  id := "integration.rubi_8_9_r18_nondegenerate"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:18"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "Gamma"⟩ (.args [(.app2 .add (.var "p") (.int 1)), (.app2 .mul (.int (-1)) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))])) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.pow (.app2 .mul (.int (-1)) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p"))) (.int (-1))))
+  independent := ["c", "a", "b", "p", "d"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0),
+    .gt (.int 0) (.var "c"),
+    .nint (.var "p")]
+  priority := 208059
+  description := "RUBI 8.9 #18"
+  provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:18" "8 Special functions/8.9 Product logarithm function.m#18"
+
+/-- The heads `rule18_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule18_nondegenerate.heads : List OSR.HeadSem := rule18.heads
+
 /-- RUBI 8.9 #23 -/
 def rule23 : CRule where
   id := "integration.rubi_8_9_r23"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:23"
@@ -89,6 +109,24 @@ def rule32 : CRule where
 
 /-- The heads `rule32` uses, with their registered meanings. -/
 noncomputable def rule32.heads : List OSR.HeadSem := [OSR.Heads.productLog, OSR.Heads.incompleteGamma]
+
+/-- RUBI 8.9 #32 for `a (m + 1) < 0`. -/
+def rule32_nondegenerate : CRule where
+  id := "integration.rubi_8_9_r32_nondegenerate"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:32"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.app2 .add (.var "m") (.int 1)), (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))]))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.app1 .exp (.app2 .mul (.var "m") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))))) (.pow (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.var "m"))) (.int (-1))))
+  independent := ["m", "d", "a"]
+  conditions := [.nint (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .gt (.int 0) (.app2 .mul (.var "a") (.app2 .add (.var "m") (.int 1)))]
+  priority := 208073
+  description := "RUBI 8.9 #32"
+  provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:32" "8 Special functions/8.9 Product logarithm function.m#32"
+
+/-- The heads `rule32_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule32_nondegenerate.heads : List OSR.HeadSem := rule32.heads
 
 /-- RUBI 8.9 #37 -/
 def rule37 : CRule where
@@ -130,6 +168,28 @@ def rule42 : CRule where
 
 /-- The heads `rule42` uses, with their registered meanings. -/
 noncomputable def rule42.heads : List OSR.HeadSem := [OSR.Heads.productLog, OSR.Heads.incompleteGamma]
+
+/-- RUBI 8.9 #42 for `a (m + 1) < 0` and `m` that is not an integer. -/
+def rule42_nondegenerate : CRule where
+  id := "integration.rubi_8_9_r42_nondegenerate"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:42"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)), (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))]))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.app1 .exp (.app2 .mul (.var "m") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))))) (.pow (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.app2 .add (.var "m") (.var "p")))) (.int (-1))))
+  independent := ["m", "c", "a", "p", "d"]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0),
+    .gt (.int 0) (.app2 .mul (.var "a") (.app2 .add (.var "m") (.int 1))),
+    .nint (.var "m")]
+  priority := 208083
+  description := "RUBI 8.9 #42"
+  provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:42" "8 Special functions/8.9 Product logarithm function.m#42"
+
+/-- The heads `rule42_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule42_nondegenerate.heads : List OSR.HeadSem := rule42.heads
 
 end
 

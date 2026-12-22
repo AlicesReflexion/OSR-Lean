@@ -69,6 +69,30 @@ def rule24 : CRule where
 /-- The heads `rule24` uses, with their registered meanings. -/
 noncomputable def rule24.heads : List OSR.HeadSem := [OSR.Heads.incompleteGamma]
 
+/-- RUBI 2.3 #93 for `m ∈ ℤ` or `f/d > 0`. -/
+def rule24_nondegenerate : CRule where
+  id := "integration.rubi_2_3_r93_nondegenerate"; legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:93"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))))))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "F") (.var "a"))) (.pow (.app2 .mul (.var "f") (.pow (.var "d") (.int (-1)))) (.var "m"))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .ln (.var "F"))) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))) (.int (-1)))) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))) (.app1 .ln (.var "F")))])))
+  independent := ["e", "f", "m", "F", "a", "b", "c", "d", "n"]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
+    .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
+    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1),
+    .or (.int (.var "m")) (.gt (.app2 .mul (.var "f") (.pow (.var "d") (.int (-1)))) (.int 0))]
+  priority := 203334
+  description := "RUBI 2.3 #93"
+  provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:93" "2 Exponentials/2.3 Miscellaneous exponentials.m#93"
+
+/-- The heads `rule24_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule24_nondegenerate.heads : List OSR.HeadSem := rule24.heads
+
 /-- RUBI 2.3 #95 -/
 def rule55 : CRule where
   id := "integration.rubi_2_3_r95"; legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:95"
