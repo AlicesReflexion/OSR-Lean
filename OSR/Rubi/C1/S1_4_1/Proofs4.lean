@@ -43,7 +43,7 @@ theorem rule23_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨hu, -, hp⟩, hQx, hq⟩ := hF
   have h3 := L.pow.ne_zero _ _ hq
   have h4 := L.pow.ne_zero _ _ hp
-  have r := quotient_mul hP hQ hR hI
+  have r := poly_quotient_mul hP hQ hR hI
     (g := ⟨fun v => I.ext.fn "Qx" [v], fun v => I.ext.fnDefined "Qx" [v]⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ((hP _ _).1 h0) ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at r

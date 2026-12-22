@@ -137,7 +137,7 @@ theorem rule1_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨hD, -⟩, h4⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
+  have q := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C d + .C e * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at q
   have p1 := L.shift (e := m + 1) 1 1 hD rfl (by push_cast; ring) rfl
@@ -177,7 +177,7 @@ theorem rule8_linear [CharZero 𝕜] (L : NearLaws I P)
   have h6 : b + c * x ≠ 0 := right_ne_zero_of_mul (h5 ▸ mul_ne_zero he h4)
   have h7 : e * ((e * x)⁻¹ * (b * x + c * x ^ 2)) = b + c * x := by
     rw [← mul_assoc, mul_comm (e), mul_assoc, ← h5, inv_mul_cancel_left₀ h3]
-  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => b + c * v, fun v => True⟩) h1 h2
+  have q := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => b + c * v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C b + .C c * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h6⟩ x
   dsimp only [Heads.polynomialQuotient] at q
   have p1 := L.shift (e := m + -1 * 1) 1 (-1) hA rfl (by push_cast; ring) rfl
@@ -220,7 +220,7 @@ theorem rule9_linear [CharZero 𝕜] (L : NearLaws I P)
   have h6 : a * e + c * d * x ≠ 0 := right_ne_zero_of_mul (h5 ▸ mul_ne_zero (mul_ne_zero hd he) h4)
   have h7 : d * e * ((d + e * x)⁻¹ * (a + b * x + c * x ^ 2)) = a * e + c * d * x := by
     rw [← mul_assoc, mul_comm (d * e), mul_assoc, ← h5, inv_mul_cancel_left₀ h3]
-  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => a * e + c * d * v, fun v => True⟩) h1 h2
+  have q := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => a * e + c * d * v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C (a * e) + .C (c * d) * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x,
         h6⟩ x
   dsimp only [Heads.polynomialQuotient] at q

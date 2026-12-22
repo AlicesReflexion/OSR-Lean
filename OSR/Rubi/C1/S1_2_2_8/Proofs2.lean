@@ -168,7 +168,7 @@ theorem rule7_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨-, hD⟩, h4⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have r := quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
+  have r := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C d + .C e * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at r
   have p1 := L.shift (e := q + 1) 1 1 hD rfl (by push_cast; ring) rfl
@@ -203,7 +203,7 @@ theorem rule8_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨-, hD⟩, h4⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have r := quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
+  have r := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C d + .C e * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at r
   have p1 := L.shift (e := q + 1) 1 1 hD rfl (by push_cast; ring) rfl
@@ -239,7 +239,7 @@ theorem rule9_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨-, h4⟩, hD⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have r := quotient_mul hP hQ hR hI (g := ⟨fun v => a + b * v ^ 2 + c * v ^ 4, fun v => (∃ n : ℤ,
+  have r := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => a + b * v ^ 2 + c * v ^ 4, fun v => (∃ n : ℤ,
       some 2 = some n ∧ (n < 0 → ¬v = 0)) ∧ ∃ n : ℤ, some 4 = some n ∧ (n < 0 → ¬v = 0)⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C a + .C b * .X ^ 2 + .C c * .X ^ 4, fun v => ⟨⟨pow_dom 2 v,
         pow_dom 4 v⟩, by simp⟩⟩ ⟨x, h3⟩ x
@@ -276,7 +276,7 @@ theorem rule10_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨-, h4⟩, hD⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have r := quotient_mul hP hQ hR hI (g := ⟨fun v => a + c * v ^ 4, fun v => ∃ n : ℤ,
+  have r := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => a + c * v ^ 4, fun v => ∃ n : ℤ,
       some 4 = some n ∧ (n < 0 → ¬v = 0)⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C a + .C c * .X ^ 4, fun v => ⟨pow_dom 4 v, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at r

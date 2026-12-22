@@ -57,7 +57,7 @@ theorem rule1_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨⟨-, h4⟩, hD⟩, h5⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => c + d * v, fun v => True⟩) h1 h2
+  have q := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => c + d * v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C c + .C d * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at q
   have p1 := L.shift (e := n + 1) 1 1 hD rfl (by push_cast; ring) rfl

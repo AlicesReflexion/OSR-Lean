@@ -84,7 +84,7 @@ theorem rule3_linear [CharZero 𝕜] (L : NearLaws I P)
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨-, hD⟩ := hF
   have h3 := L.pow.ne_zero _ _ hD
-  have r := quotient_mul hP hQ hR hI (g := ⟨fun v => a + b * v ^ 2, fun v => ∃ n : ℤ,
+  have r := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => a + b * v ^ 2, fun v => ∃ n : ℤ,
       some 2 = some n ∧ (n < 0 → ¬v = 0)⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C a + .C b * .X ^ 2, fun v => ⟨pow_dom 2 v, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at r

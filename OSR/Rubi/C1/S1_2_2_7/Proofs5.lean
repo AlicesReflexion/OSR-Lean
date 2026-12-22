@@ -391,7 +391,7 @@ theorem listRule2_linear [CharZero 𝕜] (L : NearLaws I P)
       env "p" = p at *
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
   obtain ⟨⟨-, h4⟩, h5⟩ := hF
-  have r := quotient_mul hP hQ hR hI (g := ⟨fun v => v, fun v => True⟩) h1 h2
+  have r := poly_quotient_mul hP hQ hR hI (g := ⟨fun v => v, fun v => True⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.X, fun v => ⟨trivial, by simp⟩⟩ ⟨1, one_ne_zero⟩ x
   dsimp only [Heads.polynomialQuotient] at r
   refine ⟨⟨⟨⟨⟨s1, x, trivial⟩, r.1⟩, h4⟩, h5⟩, ?_⟩

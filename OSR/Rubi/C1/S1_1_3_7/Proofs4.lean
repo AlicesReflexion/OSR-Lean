@@ -140,7 +140,7 @@ theorem rule4_linear [CharZero 𝕜] (L : PolyLaws I P)
   have e2 := (L.int_pow (v := x) (e := n) K h4 (by rw [hn]; push_cast; rfl) (zpow_natCast x K)).2
   simp only [e1, zpow_natCast] at h2 ⊢
   rw [e2] at hD h3 ⊢
-  have q := quotient_mul hP hQ hR hI
+  have q := poly_quotient_mul hP hQ hR hI
     (g := ⟨fun v => a + b * v ^ K, fun v => ∃ n, some (K : ℤ) = some n ∧ (n < 0 → ¬v = 0)⟩) h1 h2
     (fun _ => rfl) (fun _ => rfl) ⟨.C a + .C b * .X ^ K, fun v => ⟨pow_dom K v, by simp⟩⟩ ⟨x, h3⟩ x
   dsimp only [Heads.polynomialQuotient] at q
