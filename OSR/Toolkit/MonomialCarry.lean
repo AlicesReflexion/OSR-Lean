@@ -344,6 +344,14 @@ theorem _root_.OSR.FractionalPower.PowerCalc.base_ne (K : PowerCalc I P) {F e : 
   · exact absurd h.1 (by simp [Expr.closed])
   · exact K.ne_zero _ _ h
 
+/-- A parameter with the condition `m = 1` as a factor. -/
+theorem value_one_mul {e : Expr} {v w : 𝕜} (hm : CondF I P env (.eq (.var m) (.int 1)))
+    (hx : m ≠ x) (h : evalF I P (Function.update env x v) e = w) :
+    evalF I P (Function.update env x v) (.app2 .mul (.var m) e) = w := by
+  have h1 : env m = 1 := hm.2.2.trans Int.cast_one
+  simp only [evalF, Function.update_of_ne hx, h1, one_mul] at h ⊢
+  exact h
+
 /-! ### The substitution -/
 
 /-- `T` and the companion function `C`: `T' = σ C ^ i T ^ j` and `ε₀ + ε₁ T² = C ^ l`. -/

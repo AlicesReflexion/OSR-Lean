@@ -213,6 +213,12 @@ EVALUATED_FIRST = {
         "Mathematica evaluates BesselJ[-1, x] to -BesselJ[1, x], BesselJ[-2, x] to BesselJ[2, x], and "
         "so on, so RUBI's pattern never matches a negative integer n",
         "n ∉ ℤ or n ≥ 0"),
+    "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:16": (
+        "EqQ[b, 1]",
+        "Mathematica evaluates (b Tan[u])^n to b^n Tan[u]^n for every integer n, and RUBI requires an "
+        "odd n and takes the constant b^n out, so its pattern only ever matches b = 1; its result "
+        "has no factor b^n and would be wrong for other b",
+        "b = 1"),
 }
 # Rules that hold except at isolated points (`CRule.excluded`):
 # legacy id -> (the expressions whose zeros the rule leaves out, why it leaves them out).
@@ -1540,9 +1546,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
                                                            ctx.funcs, ctx.linear)
         constraints = constraints + conditions_nz
+    if earlier:
+        constraints = constraints + [si.parse_full_form(earlier[0])]
     if v2:
-        if earlier:
-            constraints = constraints + [si.parse_full_form(earlier[0])]
         R = flatten_locals(R, ctx, extra, pending)
     while not v2 and isinstance(R, list) and R and R[0] in ("With", "Condition"):
         if R[0] == "Condition":
@@ -1862,8 +1868,7 @@ def findings(rule: dict) -> list[str]:
     out = ["stated: transcribed mechanically by " + GENERATOR
            + (V2_NOTE if rule.get("v2") else STATED2_NOTE if rule["features"] else "")
            + " from the vendored rule list."]
-    if rule.get("v2"):
-        out += findings_v2(rule)
+    out += findings_v2(rule) if rule.get("v2") else rule["shapes"]
     if rule["integrals"]:
         out.append(REC_FINDING)
     if rule["conditions_text"]:
@@ -2287,7 +2292,7 @@ def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | N
 def translate_rule(src, legacy: str) -> dict:
     """The rule (pattern, conditions, result) as rule data, with the first readings that state it."""
     try:
-        d = translate(*src)
+        d = translate(*src, earlier=case_condition(legacy))
         if legacy not in EXCLUDED_POINTS:
             return d
         d = translate(*src, v2=True)  # only CRule.HoldsX and CRule.HoldsFX leave points out

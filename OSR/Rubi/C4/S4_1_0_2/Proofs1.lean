@@ -2228,6 +2228,75 @@ theorem rule19_fractional_complex : CRule.HoldsF rule19 .complex :=
 
 end
 
+/-! Substitutions whose integrand is a monomial in two functions -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule18_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : FunCalc I) :
+    AntiderivSubstHoldsF I P rule18.x rule18.conditions rule18.body rule18.result
+      rule18.integrals rule18.substs :=
+  antiderivSubstHoldsF_pair (by decide) (.sec A) fun env hc => by
+    have h0f : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 3) rfl))
+    have h0a : env "a" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+    have h0A : env "a" ≠ 0 := h0a
+    obtain ⟨jn, hn⟩ := odd_param K (m := "n") (hc _ (List.mem_of_getElem? (i := 0) rfl))
+    have fr := Frame.affine (x := "x") (N := "I1") (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by
+      decide⟩ h0f one_ne_zero .one (.mul (.var (m := "a") (by decide) (by decide)) (.inv K (.var (m
+      := "f") (by decide) (by decide)) h0f))
+    refine ⟨_, _, _, _, fr.line_self _, fun v hF => ?_⟩
+    set u := env "e" + env "f" * v
+    have hcos : I.cos u ≠ 0 := fr.ne_of_sec A (by decide) hF
+    have hsin : I.sin u ≠ 0 := left_ne_zero_of_mul (A.tan_eq u ▸ fun h => right_ne_zero_of_mul
+      (K.base_ne (m := "n") (e := (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2
+      .mul (.var "f") (.var "x")))))) (by decide) hF) ((congrArg I.tan ((fr.arg _ (.update
+      v)).2.trans (congrArg (fun w => env "e" + env "f" * w) (Function.update_self ..)))).trans h))
+    have hφ0 := (fr.arg _ (.update v)).2.trans (congrArg (fun w => env "e" + env "f" * w)
+      (Function.update_self ..))
+    have hq0 := (TrigPair.sec (P := P) A).square u hcos
+    have hr0 : env "a" ≠ 0 := h0A
+    refine ⟨hcos, (A.tan_eq u ▸ mul_ne_zero hsin (inv_ne_zero hcos)), (env "a"), (1), (I.fn .sec)
+      u, hr0, one_ne_zero, (A.sec_eq u ▸ inv_ne_zero hcos), rfl, fun N ha hb hc' ht hφ => ⟨1, 0, ?_,
+      ?_⟩⟩
+    · rw [ha, hb]; field_simp
+    have S := fr.spot_of v (1 * (I.fn .sec) u) ((I.fn .sec) u) (by rw [one_mul, one_mul])
+    have hy : Function.update env "x" (1 * (I.fn .sec) u) "x" = (I.fn .sec) u :=
+      (Function.update_self ..).trans (one_mul _)
+    have hT : evalF I P (Function.update env "x" v) (.app1 .sec (.app2 .add (.var "e") (.app2 .mul
+      (.var "f") (.var "x")))) = (I.fn .sec) u := congrArg ((I.fn .sec)) hφ
+    have hq := (TrigPair.sec (P := P) A).square u hcos
+    rw [← hc'] at hq
+    have q1 : (-1) + (I.fn .sec) u ^ 2 = N.mon 0 0 2 0 := N.mon_of (by
+          simp only [zpow_ofNat]
+          ring)
+      hq
+    have g1 : (env "a" * (I.fn .sec) u) = N.mon 1 0 0 1 := by simp [Bases.mon, ha, ht]
+    have vg1 : evalF I P (Function.update env "x" v) (.app2 .mul (.var "a") (.app1 .sec (.app2 .add
+      (.var "e") (.app2 .mul (.var "f") (.var "x"))))) = _ := (congrArg (fun w => (env "a" * (I.fn
+      .sec) w)) hφ).trans g1
+    have vtan : evalF I P (Function.update env "x" v) (.app1 .tan (.app2 .add (.var "e") (.app2
+      .mul (.var "f") (.var "x")))) = N.mon 0 0 1 0 := (congrArg I.tan hφ).trans (by simp [Bases.mon,
+      hc', mul_comm])
+    exact Mono.congr (.right (.absorb_right (m := "n") K (value_one_mul (hc _ (List.mem_of_getElem?
+      (i := 7) rfl)) (by decide) vtan) hn (.shift (m := "m") (z := -1) K (.app2 _ (S.var (by decide))
+      (.to_var (hT.trans hy.symm))) vg1 ⟨trivial, ⟨trivial, trivial⟩⟩ (show (env "m" + (((-1 : ℤ) :
+      𝕜) * ((1 : ℤ) : 𝕜))) = env "m" + ((-1 : ℤ) : 𝕜) from (by
+          push_cast
+          ring))))
+      (.pow K (.add_square_var K hy ⟨trivial, by simp only [evalF, Int.cast_neg, Int.cast_one]⟩ q1)
+      (.half K (.add (S.int_var (m := "n") hn (by decide)) (.mul (.lit (-1)) (.lit 1))) (jn) (by
+      ring)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rule18_fractional_real : CRule.HoldsF rule18 .real :=
+  rule18_substF PowerCalc.real FunCalc.real
+
+theorem rule18_fractional_complex : CRule.HoldsF rule18 .complex :=
+  rule18_substF PowerCalc.complex FunCalc.complex
+
+end
+
 end OSR.Rubi.S4_1_0_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
