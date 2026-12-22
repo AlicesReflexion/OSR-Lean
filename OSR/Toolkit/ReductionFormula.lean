@@ -19,6 +19,10 @@ result are defined and the differentiated result equals the integrand (`Laws.red
 Logarithms and inverse functions are differentiated where they have a derivative (`FnDeriv`).  Over
 ℂ, `ln` and `arctan` are defined on their branch cuts and have no derivative there, so rules that
 differentiate them are proved over ℝ only.  `Laws.reduction_exp` allows the variable in exponents.
+
+A function metavariable `u(x)` has the derivative `calculus1#diff[u, x]`, where it has one.  A
+binder head such as `rubi1#PolynomialRemainder` can stand in a result if its value does not depend
+on the variable (`Smooth`).
 -/
 
 namespace OSR.Toolkit
@@ -48,6 +52,14 @@ def derivFn (a : Expr) : Op1 → Option Expr
   | .exp => some (.app1 .exp a)
   | .sinh => some (.app1 .cosh a)
   | .cosh => some (.app1 .sinh a)
+  | .tan => some (.app2 .add (.int 1) (.pow (.app1 .tan a) (.int 2)))
+  | .cot => some (.app1 .neg (.app2 .add (.int 1) (.pow (.app1 .cot a) (.int 2))))
+  | .sec => some (.app2 .mul (.app1 .sec a) (.app1 .tan a))
+  | .csc => some (.app1 .neg (.app2 .mul (.app1 .csc a) (.app1 .cot a)))
+  | .tanh => some (.app2 .add (.int 1) (.app1 .neg (.pow (.app1 .tanh a) (.int 2))))
+  | .coth => some (.app2 .add (.int 1) (.app1 .neg (.pow (.app1 .coth a) (.int 2))))
+  | .sech => some (.app1 .neg (.app2 .mul (.app1 .sech a) (.app1 .tanh a)))
+  | .csch => some (.app1 .neg (.app2 .mul (.app1 .csch a) (.app1 .coth a)))
   | .ln => some (.pow a (.int (-1)))
   | .arctan => some (.pow (.app2 .add (.int 1) (.pow a (.int 2))) (.int (-1)))
   | .arctanh => some (.pow (.app2 .add (.int 1) (.app1 .neg (.pow a (.int 2)))) (.int (-1)))
@@ -94,6 +106,11 @@ def derivE (x : String) (holes : List String) : Expr → Option Expr
       else if constIn x holes a && holeFree holes e then
         (derivE x holes e).map fun e' => mkMul (.app2 .mul (.pow a e) (.app1 .ln a)) e'
       else none
+  | .fn f as => if constIn x holes as then some (.int 0) else
+      if as = .cons (.var x) .nil ∧ !holes.contains x then
+        some (.bind ⟨"calculus1", "diff"⟩ x (.cons (.fn f as) .nil) as)
+      else none
+  | .bind _ _ bs as => if holeFree holes bs && holeFree holes as then some (.int 0) else none
   | _ => none
 
 section
@@ -136,6 +153,21 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
 functions that are smooth everywhere this says nothing. -/
 def FnDeriv (I : Interp 𝕜) (o : Op1) (u : 𝕜) : Prop :=
   match o with
+  | .tan => HasDerivAt I.tan (1 + I.tan u ^ 2) u ∧ ∀ᶠ w in 𝓝 u, I.tanDefined w
+  | .cot => HasDerivAt (I.fn .cot) (-(1 + I.fn .cot u ^ 2)) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .cot w
+  | .sec => HasDerivAt (I.fn .sec) (I.fn .sec u * I.tan u) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .sec w
+  | .csc => HasDerivAt (I.fn .csc) (-(I.fn .csc u * I.fn .cot u)) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .csc w
+  | .tanh => HasDerivAt (I.fn .tanh) (1 + -I.fn .tanh u ^ 2) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .tanh w
+  | .coth => HasDerivAt (I.fn .coth) (1 + -I.fn .coth u ^ 2) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .coth w
+  | .sech => HasDerivAt (I.fn .sech) (-(I.fn .sech u * I.fn .tanh u)) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .sech w
+  | .csch => HasDerivAt (I.fn .csch) (-(I.fn .csch u * I.fn .coth u)) u ∧
+      ∀ᶠ w in 𝓝 u, I.fnDefined .csch w
   | .ln => HasDerivAt I.ln u⁻¹ u ∧ ∀ᶠ w in 𝓝 u, I.lnDefined w
   | .arctan => HasDerivAt I.arctan (1 + u ^ 2)⁻¹ u ∧ ∀ᶠ w in 𝓝 u, I.arctanDefined w
   | .arctanh => HasDerivAt (I.fn .arctanh) (1 + -u ^ 2)⁻¹ u ∧
@@ -168,6 +200,79 @@ variable {u v : 𝕜}
 theorem ln (lc : LogCalc I) (h : I.lnDefined v) (e : v = u) : FnDeriv I .ln u :=
   e ▸ ⟨lc.ln v h, lc.nhds v h⟩
 
+theorem tan (F : FunCalc I) (h : I.tanDefined v) (e : v = u) : FnDeriv I .tan u := by
+  subst e
+  have h0 := F.tan_ne v h
+  refine ⟨?_, ((F.cos v).continuousAt.eventually_ne h0).mono fun w => F.tan_of w⟩
+  rw [show I.tan = fun w => I.sin w * (I.cos w)⁻¹ from funext F.tan_eq]
+  convert (F.sin v).mul ((F.cos v).inv h0) using 1
+  rw [Pi.inv_apply]
+  field_simp
+
+theorem cot (F : FunCalc I) (h : I.fnDefined .cot v) (e : v = u) : FnDeriv I .cot u := by
+  subst e
+  have h0 := F.cot_ne v h
+  refine ⟨?_, ((F.sin v).continuousAt.eventually_ne h0).mono fun w => F.cot_of w⟩
+  rw [show I.fn .cot = fun w => I.cos w * (I.sin w)⁻¹ from funext F.cot_eq]
+  convert (F.cos v).mul ((F.sin v).inv h0) using 1
+  rw [Pi.inv_apply]
+  field_simp
+  ring
+
+theorem sec (F : FunCalc I) (h : I.fnDefined .sec v) (e : v = u) : FnDeriv I .sec u := by
+  subst e
+  have h0 := F.sec_ne v h
+  refine ⟨?_, ((F.cos v).continuousAt.eventually_ne h0).mono fun w => F.sec_of w⟩
+  rw [show I.fn .sec = fun w => (I.cos w)⁻¹ from funext F.sec_eq]
+  convert (F.cos v).inv h0 using 1
+  rw [F.tan_eq]
+  field_simp
+
+theorem csc (F : FunCalc I) (h : I.fnDefined .csc v) (e : v = u) : FnDeriv I .csc u := by
+  subst e
+  have h0 := F.csc_ne v h
+  refine ⟨?_, ((F.sin v).continuousAt.eventually_ne h0).mono fun w => F.csc_of w⟩
+  rw [show I.fn .csc = fun w => (I.sin w)⁻¹ from funext F.csc_eq]
+  convert (F.sin v).inv h0 using 1
+  rw [F.cot_eq]
+  field_simp
+
+theorem tanh (F : FunCalc I) (h : I.fnDefined .tanh v) (e : v = u) : FnDeriv I .tanh u := by
+  subst e
+  have h0 := F.tanh_ne v h
+  refine ⟨?_, ((F.cosh v).continuousAt.eventually_ne h0).mono fun w => F.tanh_of w⟩
+  rw [show I.fn .tanh = fun w => I.fn .sinh w * (I.fn .cosh w)⁻¹ from funext F.tanh_eq]
+  convert (F.sinh v).mul ((F.cosh v).inv h0) using 1
+  rw [Pi.inv_apply]
+  field_simp
+
+theorem coth (F : FunCalc I) (h : I.fnDefined .coth v) (e : v = u) : FnDeriv I .coth u := by
+  subst e
+  have h0 := F.coth_ne v h
+  refine ⟨?_, ((F.sinh v).continuousAt.eventually_ne h0).mono fun w => F.coth_of w⟩
+  rw [show I.fn .coth = fun w => I.fn .cosh w * (I.fn .sinh w)⁻¹ from funext F.coth_eq]
+  convert (F.cosh v).mul ((F.sinh v).inv h0) using 1
+  rw [Pi.inv_apply]
+  field_simp
+
+theorem sech (F : FunCalc I) (h : I.fnDefined .sech v) (e : v = u) : FnDeriv I .sech u := by
+  subst e
+  have h0 := F.sech_ne v h
+  refine ⟨?_, ((F.cosh v).continuousAt.eventually_ne h0).mono fun w => F.sech_of w⟩
+  rw [show I.fn .sech = fun w => (I.fn .cosh w)⁻¹ from funext F.sech_eq]
+  convert (F.cosh v).inv h0 using 1
+  rw [F.tanh_eq]
+  field_simp
+
+theorem csch (F : FunCalc I) (h : I.fnDefined .csch v) (e : v = u) : FnDeriv I .csch u := by
+  subst e
+  have h0 := F.csch_ne v h
+  refine ⟨?_, ((F.sinh v).continuousAt.eventually_ne h0).mono fun w => F.csch_of w⟩
+  rw [show I.fn .csch = fun w => (I.fn .sinh w)⁻¹ from funext F.csch_eq]
+  convert (F.sinh v).inv h0 using 1
+  rw [F.coth_eq]
+  field_simp
+
 theorem arctan (ac : ArctanCalc I) (h : I.arctanDefined v) (e : v = u) : FnDeriv I .arctan u :=
   e ▸ ⟨ac.arctan v h, ac.nhds v h⟩
 
@@ -197,6 +302,14 @@ end FnDeriv
 /-- Each square root that is differentiated has a radicand that is not zero, and each logarithm
 and inverse function that is differentiated has a derivative. -/
 def Smooth (I : Interp 𝕜) (P : PowerExt I) (x : String) (ρ : String → 𝕜) : Expr → Prop
+  | .app1 .tan a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .tan (val I P ρ a))
+  | .app1 .cot a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .cot (val I P ρ a))
+  | .app1 .sec a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .sec (val I P ρ a))
+  | .app1 .csc a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .csc (val I P ρ a))
+  | .app1 .tanh a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .tanh (val I P ρ a))
+  | .app1 .coth a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .coth (val I P ρ a))
+  | .app1 .sech a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .sech (val I P ρ a))
+  | .app1 .csch a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .csch (val I P ρ a))
   | .app1 .ln a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .ln (val I P ρ a))
   | .app1 .arctan a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .arctan (val I P ρ a))
   | .app1 .arctanh a => Smooth I P x ρ a ∧ (x ∈ a.varList → FnDeriv I .arctanh (val I P ρ a))
@@ -208,6 +321,13 @@ def Smooth (I : Interp 𝕜) (P : PowerExt I) (x : String) (ρ : String → 𝕜
   | .app2 .root a _ => Smooth I P x ρ a ∧ (x ∈ a.varList → val I P ρ a ≠ 0)
   | .app2 _ a b => Smooth I P x ρ a ∧ Smooth I P x ρ b
   | .pow a _ => Smooth I P x ρ a
+  | .fn f as => x ∈ as.varList →
+      HasDerivAt (fun v => I.ext.fn f [v])
+        (evalF I P ρ (.bind ⟨"calculus1", "diff"⟩ x (.cons (.fn f as) .nil) as)) (ρ x) ∧
+      ∀ᶠ v in 𝓝 (ρ x), I.ext.fnDefined f [v]
+  | .bind s y bs as => ∀ v, val I P (Function.update ρ x v) (.bind s y bs as) =
+        val I P ρ (.bind s y bs as) ∧
+      (Dom I P (Function.update ρ x v) (.bind s y bs as) ↔ Dom I P ρ (.bind s y bs as))
   | _ => True
 
 /-- `x` is in no exponent. -/
@@ -613,6 +733,43 @@ theorem derivE_spec (L : Laws I P) [CharZero 𝕜] (env : String → 𝕜) (Φ :
             rw [(ha v).1]
         · filter_upwards [e2] with v h1
           exact ⟨(ha v).2.2 hD.1, h1, Or.inr (by rw [(ha v).1]; exact hp _)⟩
+  | fn f as _ =>
+    intro G' h hD hS _
+    simp only [derivE] at h
+    split_ifs at h with hK hf
+    · obtain rfl := Option.some_injective _ h
+      exact const' _ hK hD
+    · obtain rfl := Option.some_injective _ h
+      obtain ⟨rfl, -⟩ := hf
+      obtain ⟨h1, h2⟩ := hS (by simp [Expr.varList])
+      rw [hx] at h1 h2
+      refine ⟨?_, h2.mono fun v hv => ?_⟩
+      · simpa [val, evalF, evalArgsF, recEnv] using h1
+      · simpa [Dom, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv] using hv
+  | bind s y bs as _ _ =>
+    intro G' h hD hS _
+    simp only [derivE] at h
+    split_ifs at h with hf
+    obtain rfl := Option.some_injective _ h
+    simp only [Bool.and_eq_true] at hf
+    have key : ∀ v, val I P (recEnv env holes Φ "x" v) (.bind s y bs as) =
+          val I P ρ (.bind s y bs as) ∧
+        (Dom I P (recEnv env holes Φ "x" v) (.bind s y bs as) ↔ Dom I P ρ (.bind s y bs as)) := by
+      intro v
+      have h1 := L.val_congr (ρ := recEnv env holes Φ "x" v) (ρ' := Function.update ρ "x" v)
+        (.bind s y bs as) fun n hn => ?_
+      · exact ⟨h1.1.trans (hS v).1, h1.2.trans (hS v).2⟩
+      · have hn' : n ∉ holes := by
+          simp only [Expr.varList, List.mem_append, List.mem_filter] at hn
+          rcases hn with hn | hn
+          · simpa using List.all_eq_true.1 hf.1 n hn.1
+          · simpa using List.all_eq_true.1 hf.2 n hn
+        by_cases hnx : n = "x"
+        · subst hnx; simp [recEnv]
+        · simp [recEnv, Function.update_of_ne hnx, hn', hc n hnx hn']
+    exact ⟨((hasDerivAt_const t (val I P ρ (.bind s y bs as))).congr_deriv
+        (by simp only [val, Int.cast_zero])).congr_of_eventuallyEq
+          (Eventually.of_forall fun v => (key v).1), Eventually.of_forall fun v => (key v).2.2 hD⟩
   | _ => intro G' h; simp [derivE] at h
 
 /-- `reduction_near` for results with the variable in an exponent. -/
