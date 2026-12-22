@@ -1,16 +1,96 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.PolyLogArcs
+public import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 3.5: proofs (core v2 layout, docs/core-v2.md) -/
+/-! # Rubi section 3.5: proofs (core v2 layout, docs/core-v2.md)
+
+`Li₂(1 - v)` for a function `v` of `x`, over ℝ. -/
 
 namespace OSR.Rubi.S3_5
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+  {Lis : 𝕜 → 𝕜 → 𝕜} {DLis : Set 𝕜}
+
+/-- RUBI 3.5 #33, in any interpretation with these laws. -/
+theorem rule1_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Lis DLis)
+    (hD : ReadsDerivative I)
+    (hln : ∀ z, I.lnDefined z → z ≠ 0 ∧ 1 - z ∈ DLis ∧ HasDerivAt I.ln z⁻¹ z) :
+    AntiderivHoldsUnderF I P "x" rule1.conditions rule1.body rule1.result := by
+  intro env hcs t hF
+  simp [rule1, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, pl.head, pl.dom,
+    K.pow_neg_one, hD.val, hD.dom, evalFns, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere] at hcs hF ⊢
+  generalize env "q" = q at *
+  obtain ⟨⟨⟨-, hd1, hv⟩, -, h1⟩, -, hL⟩ := hF
+  have hL' : ∀ᶠ x in 𝓝 t, 1 + -I.ext.fn "v" [x] ∈ DLis := hL.mono fun x h => by
+    rw [← sub_eq_add_neg]; exact (hln _ h).2.1
+  have h0 : 1 + -I.ext.fn "v" [t] ≠ 0 := h1.self_of_nhds.elim id (K.ne_zero _ _)
+  have H := pl.comp (s := 1) (w := fun x => 1 + -I.ext.fn "v" [x])
+    (ρ := -deriv (fun v => I.ext.fn "v" [v]) t * (1 + -I.ext.fn "v" [t])⁻¹) hL'.self_of_nhds h0
+    ((hv.self_of_nhds.hasDerivAt.fun_neg.const_add 1).congr_deriv (by field_simp))
+  rw [one_add_one_eq_two, pl.one _ hL'.self_of_nhds, show 1 - (1 + -I.ext.fn "v" [t]) =
+    I.ext.fn "v" [t] by ring] at H
+  exact ⟨⟨hd1, hL'⟩, (H.const_mul q).congr_deriv (by ring)⟩
+
+/-- RUBI 3.5 #33, over ℝ. -/
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads, Heads.polyLog, Heads.derivative],
+    fun E hE => rule1_holdsF (PowerCalc.realWith E) (PolyLogCalc.real (hE.single (by simp [rule1.heads])))
+      (readsDerivative_real (by simp [rule1.heads]) hE)
+      (fun z hz => ⟨(show 0 < z from hz).ne', show 1 - z < 1 from by linarith [show 0 < z from hz],
+        Real.hasDerivAt_log (show 0 < z from hz).ne'⟩)⟩
+
+/-- RUBI 3.5 #34, in any interpretation with these laws. -/
+theorem rule2_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Lis DLis)
+    (hD : ReadsDerivative I) (hd : ReadsDifferentiable I)
+    (hln : ∀ z, I.lnDefined z → z ≠ 0 ∧ 1 - z ∈ DLis ∧ HasDerivAt I.ln z⁻¹ z) :
+    AntiderivRecHoldsF I P "x" rule2.conditions rule2.body rule2.result rule2.integrals := by
+  intro env hcs t hF
+  simp [rule2, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, recEnv, pl.head, pl.dom,
+    K.pow_neg_one, hd _, hD.val, hD.dom, evalFns, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "q" = q at *
+  obtain ⟨-, ⟨-, hdu⟩, -⟩ := hcs
+  obtain ⟨⟨⟨hu, hlu⟩, hd1, hL⟩, ⟨-, -, hv⟩, -, h1⟩ := hF
+  have hL' : ∀ᶠ x in 𝓝 t, 1 + -I.ext.fn "v" [x] ∈ DLis := hL.mono fun x h => by
+    rw [← sub_eq_add_neg]; exact (hln _ h).2.1
+  have h0 : 1 + -I.ext.fn "v" [t] ≠ 0 := h1.self_of_nhds.elim id (K.ne_zero _ _)
+  have H := pl.comp (s := 1) (w := fun x => 1 + -I.ext.fn "v" [x])
+    (ρ := -deriv (fun v => I.ext.fn "v" [v]) t * (1 + -I.ext.fn "v" [t])⁻¹) hL'.self_of_nhds h0
+    ((hv.self_of_nhds.hasDerivAt.fun_neg.const_add 1).congr_deriv (by field_simp))
+  rw [one_add_one_eq_two, pl.one _ hL'.self_of_nhds, show 1 - (1 + -I.ext.fn "v" [t]) =
+    I.ext.fn "v" [t] by ring] at H
+  have hu' : ∀ᶠ x in 𝓝 t, DifferentiableAt 𝕜 (fun v => I.ext.fn "u" [v]) x :=
+    hu.eventually_nhds.mono fun x h => hdu x h
+  have hu0 : ∀ᶠ x in 𝓝 t, ¬I.ext.fn "u" [x] = 0 ∨ P.powDefined (I.ext.fn "u" [x]) (-1) :=
+    hlu.mono fun x h => .inl (hln _ h).1
+  have hu1 : ∃ x, I.ext.fnDefined "u" [x] := ⟨t, hu.self_of_nhds⟩
+  have HU := (hln _ hlu.self_of_nhds).2.2.comp t hu'.self_of_nhds.hasDerivAt
+  refine ⟨by from_hyps, fun Φ H1 => ⟨by from_hyps, ?_⟩⟩
+  refine ((((HU.const_mul b).const_add a).const_mul q).fun_mul H |>.fun_add
+    (H1.const_mul b).fun_neg).congr_deriv ?_
+  simp only [Function.comp_apply]
+  ring
+
+/-- RUBI 3.5 #34, over ℝ. -/
+theorem rule2_v2fractional_real : CRule.HoldsFX rule2.heads rule2 .real :=
+  ⟨by simp [Supported, rule2.heads, Heads.polyLog, Heads.derivative, Heads.differentiable],
+    fun E hE => rule2_holdsF (PowerCalc.realWith E) (PolyLogCalc.real (hE.single (by simp [rule2.heads])))
+      (readsDerivative_real (by simp [rule2.heads]) hE)
+      (readsDifferentiable_real (by simp [rule2.heads]) hE)
+      (fun z hz => ⟨(show 0 < z from hz).ne', show 1 - z < 1 from by linarith [show 0 < z from hz],
+        Real.hasDerivAt_log (show 0 < z from hz).ne'⟩)⟩
+
+end
 
 end OSR.Rubi.S3_5

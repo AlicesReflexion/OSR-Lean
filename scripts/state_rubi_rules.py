@@ -309,7 +309,7 @@ EXCLUDED_POINTS = {
         "integral; it has no value here where a + b x = 0, although Gamma[n, a + b x] has one there "
         "for n = 1, 2, …."),
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}": _BY_PARTS_LINEAR
-       for n in (11, 13, 15, 18)},
+       for n in (11, 13, 15, 18, 23, 24)},
     "rubi:8 Special functions/8.6 Gamma functions:18": (
         [_LOGARITHM],
         "RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it "
