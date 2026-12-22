@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
@@ -18,11 +17,13 @@ public import OSR.Rubi.C1.S1_1_2_5.Stated
 public import OSR.Rubi.C1.S1_1_2_6.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
 
 @[expose] public section
@@ -292,6 +293,83 @@ theorem rule30_fractional_real : rule30.HoldsF .real :=
 
 theorem rule30_fractional_complex : rule30.HoldsF .complex :=
   resonant_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_sign_exclusions
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule36_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule36.conditions rule36.body rule36.result rule36.integrals := by
+  refine L.reduction (derivative% rule36) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule36, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b at *
+  obtain ⟨-, Ho1, H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5⟩ := hF
+  have hp1 := L.shift (v := x) (e := m + -1 * 1) (r := P.pow x m * x⁻¹) 1 (-1) H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := x) (e := m + -1 * 1 + -1) (r := P.pow x m * (x ^ 2)⁻¹) 1 (-2) H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := x) (e := m + -1 * 2) (r := P.pow x m * (x ^ 2)⁻¹) 1 (-2) H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp2.2, hp3.2]
+  have hn1 : m - 1 ≠ 0 := fun h => Ho1 ⟨1, by push_cast; linear_combination (1 / 2) * h⟩
+  have hn2 : b * (m + -1 * 1) ≠ 0 := by
+    rw [show b * (m + -1 * 1) = (m - 1) * b by ring]
+    exact mul_ne_zero (hn1) (H3)
+  refine ⟨⟨hp3.1, H5⟩, ⟨⟨hp1.1, hn2⟩, H3⟩, ?_⟩
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H4)
+  have hn3 : m + -1 * 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow x m = X1 at *
+  generalize eD1 : m + -1 * 1 = D1 at *
+  generalize eD2 : a + b * x ^ 2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule36_fractional_real : rule36.HoldsF .real := rule36_reduction Laws.real
+
+theorem rule36_fractional_complex : rule36.HoldsF .complex := rule36_reduction Laws.complex
+
+theorem rule37_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule37.conditions rule37.body rule37.result rule37.integrals := by
+  refine L.reduction (derivative% rule37) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule37, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b at *
+  obtain ⟨-, Ho1, H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5⟩ := hF
+  have hp1 := L.shift (v := x) (e := m + 1) (r := P.pow x m * x) 1 1 H4 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := x) (e := m + 1 + -1) (r := P.pow x m) 1 0 H4 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := m + 2) (r := P.pow x m * x ^ 2) 1 2 H4 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  simp only [hp2.2, hp3.2]
+  have hn1 : m + 1 ≠ 0 := fun h => Ho1 ⟨0, by push_cast; linear_combination (1 / 2) * h⟩
+  have hn2 : a * (m + 1) ≠ 0 := by
+    rw [show a * (m + 1) = a * (m + 1) by ring]
+    exact mul_ne_zero (H2) (hn1)
+  refine ⟨⟨hp3.1, H5⟩, ⟨⟨hp1.1, hn2⟩, H2⟩, ?_⟩
+  have hn3 : m + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow x m = X1 at *
+  generalize eD1 : m + 1 = D1 at *
+  generalize eD2 : a + b * x ^ 2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule37_fractional_real : rule37.HoldsF .real := rule37_reduction Laws.real
+
+theorem rule37_fractional_complex : rule37.HoldsF .complex := rule37_reduction Laws.complex
 
 end
 
