@@ -16,6 +16,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
+public import OSR.FractionalPower.ComplexArccosh
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -1476,6 +1477,10 @@ theorem rubi724r1_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 theorem rule1_fractional_real : rule1.HoldsF .real :=
   rubi724r1_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
 
+theorem rule1_fractional_complex : rule1.HoldsF .complex :=
+  rubi724r1_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
+
 /-- 7.2.4 #3: lowering `n` by 1. -/
 theorem c724r3_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (chc : CoshCalc I) (rp : RootPow I P) (rm : RootMul I P) (oc : OrdCalc I) :
@@ -2061,6 +2066,10 @@ theorem acoshWeightedRoot_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 theorem rule13_fractional_real : rule13.HoldsF .real :=
   acoshWeightedRoot_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
     OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
+
+theorem rule13_fractional_complex : rule13.HoldsF .complex :=
+  acoshWeightedRoot_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 

@@ -85,6 +85,10 @@ structure CRule where
   for `int(λx. H)(g)`, an antiderivative of `H` evaluated at `g` (v0.1
   `Subst[Int[H, x], x, g]`); a hole not listed stands for `int(λx. H)(x)`. -/
   substs : List (String × Expr) := []
+  /-- Excluded points (antiderivative rules only): the rule claims nothing where one of these
+  expressions in the bound variable is `0`.  Read by the core v2 statements only
+  (`CRule.HoldsX`, `CRule.HoldsFX`), which also demand that the excluded points are isolated. -/
+  excluded : List Expr := []
   deriving Repr, Inhabited, BEq
 
 @[no_expose] def diffSymbol : OMSymbol := ⟨"calculus1", "diff"⟩
@@ -134,7 +138,8 @@ def CRule.symbols (r : CRule) : List OMSymbol :=
       [intSymbol, lambdaSymbol]
   (shape ++ r.point.symbols.filter (fun _ => r.shape == .limit) ++ r.body.symbols ++
     r.result.symbols ++ (r.conditions.map Cond.symbols).flatten ++
-    (r.integrals.map (·.2.symbols)).flatten ++ (r.substs.map (·.2.symbols)).flatten).eraseDups
+    (r.integrals.map (·.2.symbols)).flatten ++ (r.substs.map (·.2.symbols)).flatten ++
+    (r.excluded.map Expr.symbols).flatten).eraseDups
 
 /-- Well-formedness: the body only mentions the bound variable and
 independent metavariables, the result only variables of the body, and the
@@ -151,6 +156,13 @@ def CRule.conditionsOk (r : CRule) : Bool :=
     (r.shape == .deriv || r.shape == .antideriv || r.shape == .antiderivRec ||
       r.shape == .antiderivShared ||
       r.shape == .antiderivSubst || r.conditions.isEmpty)
+
+/-- Excluded points belong to antiderivative rules, and each expression mentions the bound
+variable, and otherwise independent metavariables only. -/
+def CRule.excludedOk (r : CRule) : Bool :=
+  r.excluded.isEmpty || (r.shape != .deriv && r.shape != .limit &&
+    r.excluded.all fun e => e.varList.contains r.x &&
+      e.varList.all (fun n => n = r.x ∨ n ∈ r.independent))
 
 /-- The hole variables of the residual integrals. -/
 def CRule.holes (r : CRule) : List String := r.integrals.map (·.1)

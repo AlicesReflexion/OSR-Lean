@@ -84,6 +84,9 @@ noncomputable def arccos (z : ℂ) : ℂ := (Real.pi : ℂ) / 2 - arcsin z
 /-- `transc1#arcsinh` over ℂ: the principal value `log (z + sqrt (z² + 1))`, used off its branch
 cuts on the imaginary axis beyond `±i` (where `z² + 1` is off the negative reals). -/
 noncomputable def arcsinh (z : ℂ) : ℂ := Complex.log (z + sqrt (z ^ 2 + 1))
+/-- `transc1#arccosh` over ℂ: the principal value `log (z + sqrt (z - 1) sqrt (z + 1))`, used off
+its branch cut `(-∞, 1]` (where `z - 1` is off the negative reals and not 0). -/
+noncomputable def arccosh (z : ℂ) : ℂ := Complex.log (z + sqrt (z - 1) * sqrt (z + 1))
 
 end FnC
 
@@ -213,11 +216,13 @@ noncomputable def Interp.complex : Interp ℂ where
     | .sec => FnC.sec | .csc => FnC.csc | .sech => FnC.sech | .csch => FnC.csch
     | .coth => FnC.coth | .arctanh => FnC.arctanh
     | .arcsin => FnC.arcsin | .arccos => FnC.arccos | .arcsinh => FnC.arcsinh
+    | .arccosh => FnC.arccosh
+    | .abs => fun z => (‖z‖ : ℂ)
     | _ => fun _ => 0
-  -- sinh, cosh, tanh, cot and the reciprocals sec, csc, sech, csch have a complex
-  -- interpretation here; the other functions do not.
+  -- Every unary function has a complex interpretation; the inverse functions are
+  -- undefined on their branch cuts.
   fnDefined o := match o with
-    | .sinh | .cosh => fun _ => True
+    | .sinh | .cosh | .abs => fun _ => True
     | .tanh | .sech => fun z => Complex.cosh z ≠ 0
     | .cot | .csc => fun z => Complex.sin z ≠ 0
     | .sec => fun z => Complex.cos z ≠ 0
@@ -225,6 +230,7 @@ noncomputable def Interp.complex : Interp ℂ where
     | .arctanh => fun z => (1 + z) ∈ Complex.slitPlane ∧ (1 - z) ∈ Complex.slitPlane
     | .arcsin | .arccos => fun z => (1 - z ^ 2) ∈ Complex.slitPlane
     | .arcsinh => fun z => (z ^ 2 + 1) ∈ Complex.slitPlane
+    | .arccosh => fun z => (z - 1) ∈ Complex.slitPlane
     | _ => fun _ => False
   -- `arith1#root` with index 2: the principal square root, defined off its branch
   -- cut (the negative reals), where it is analytic, and at 0. Unlike `ln`, which is

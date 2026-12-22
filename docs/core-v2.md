@@ -163,6 +163,29 @@ condition: the remainder is undefined there, so the condition
   `CompoundExpression` and uninitialized locals stay unsupported (about 20
   rules).
 
+### Excluded points
+
+Some rules fail only at isolated points. Integration by parts of
+`SinIntegral[c + d x]` leaves the integrand `Sin[c + d x]/(c + d x)`, which has
+no value where `c + d x = 0`, although the original integrand does. Such a rule
+lists the expressions whose zeros it leaves out, in the open:
+`CRule.excluded := [c + d x]`. `HoldsX` and `HoldsFX` then say two things:
+
+1. the ordinary statement holds at every `t` near which `c + d x` is defined and
+   not `0` (`away`, `antiderivRecHoldsF_away`);
+2. the points left out are isolated (`ExcludedIsolated`): wherever the integrand
+   is defined near `t`, every other point near `t` is covered. An exclusion that
+   hides a region makes the rule false, not weaker, and a rule that excludes
+   everything can't be proved. For `c + d x` this needs the condition `d ≠ 0`.
+
+With `excluded = []` the statement is the ordinary one, by definition. The v1
+statements (`Holds`, `HoldsF`) ignore `excluded`, so the exporter refuses them
+for such a rule. It exports each expression as the condition
+`osr1#away_from_zeros(λx. e)`: a consumer that doesn't know it can't decide it, and
+so must not apply the rule. The exporter also writes the finding `excluded points:`,
+and the status page shows `where c + d x ≠ 0` next to the rule. Must-fail tests:
+`OSRTest/ExcludedPoints.lean`.
+
 ## 4. The imaginary unit
 
 `ImaginaryI` is the head `nums1#i` with no arguments

@@ -11,6 +11,7 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
+public import OSR.FractionalPower.ComplexArccosh
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -830,6 +831,10 @@ theorem rule3_fractional_real : rule3.HoldsF .real :=
   rubi722r3_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real OrdPos.real
     OrdCalc.real
 
+theorem rule3_fractional_complex : rule3.HoldsF .complex :=
+  rubi722r3_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex OrdPos.complex OrdCalc.complex
+
 omit [CharZero 𝕜] in
 /-- 7.2.2 #2: raising `m` by 1 and lowering `n` by 1. -/
 theorem rubi722r2Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -910,6 +915,10 @@ theorem rubi722r2Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 theorem rule2_nondegenerate_fractional_real : rule2_nondegenerate.HoldsF .real :=
   rubi722r2Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
     OrdCalc.real
+
+theorem rule2_nondegenerate_fractional_complex : rule2_nondegenerate.HoldsF .complex :=
+  rubi722r2Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex OrdCalc.complex
 
 /-- 7.2.2 #6: rewriting as another integral. -/
 theorem rubi722r6Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1007,6 +1016,10 @@ theorem rubi722r6Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 theorem rule6_nondegenerate_fractional_real : rule6_nondegenerate.HoldsF .real :=
   rubi722r6Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
     CoshValues.real FunCalc.real PowerAlg.real OrdCalc.real
+
+theorem rule6_nondegenerate_fractional_complex : rule6_nondegenerate.HoldsF .complex :=
+  rubi722r6Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex CoshValues.complex FunCalc.complex PowerAlg.complex OrdCalc.complex
 
 /-- 7.2.2 #5: splitting into two integrals. -/
 theorem rubi722r5Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

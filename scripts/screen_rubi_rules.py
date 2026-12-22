@@ -198,13 +198,11 @@ def ev(t, env, real: bool, holes=None):
         if name == "arccosh":
             if real and a.real < 1:
                 raise Undef("below 1")
-            if not real:
-                raise Undef("no complex interpretation")
+            if not real and a.imag == 0 and a.real <= 1:
+                raise Undef("on the branch cut")
             return cmath.acosh(a)
         if name == "abs":
-            if not real:
-                raise Undef("no complex interpretation")
-            return complex(abs(a.real), 0.0)
+            return complex(abs(a), 0.0)
     except (OverflowError, ZeroDivisionError, ValueError) as e:
         raise Undef(str(e))
     raise ValueError(name)
@@ -467,13 +465,25 @@ def check_point(F, G, holes, env, x, t, real):
     return None
 
 
+def near_zero(e, env, real) -> bool:
+    """An excluded expression is 0 or undefined at the point."""
+    try:
+        return abs(ev(e, env, real)) < 1e-9
+    except Undef:
+        return True
+
+
 def screen_rule(rule, real, rng, points=10):
     lam = rule["pattern"]["arguments"][0]
     x = lam["variables"][0]["name"]
     F = parse(lam["object"])
     G = parse(rule["replacement"]["object"])
     holes = holes_of(G, [])
-    conds = [parse_cond(c) for c in rule.get("conditions", [])]
+    # excluded points: the rule claims nothing where one of these is 0
+    away = [parse(c["arguments"][0]["object"]) for c in rule.get("conditions", [])
+            if c["applicant"]["name"] == "away_from_zeros"]
+    conds = [parse_cond(c) for c in rule.get("conditions", [])
+             if c["applicant"]["name"] != "away_from_zeros"]
     params = sorted((tree_vars(F, set()) | tree_vars(G, set())) - {x})
     good, tried = 0, 0
     for _ in range(150):
@@ -487,6 +497,8 @@ def screen_rule(rule, real, rng, points=10):
                 t = complex(rng.uniform(-2.5, 2.5))
             else:
                 t = complex(rng.uniform(-2, 2), rng.uniform(-2, 2))
+            if any(near_zero(e, {**env, x: t}, real) for e in away):
+                continue
             r = check_point(F, G, holes, env, x, t, real)
             if r is None:
                 continue

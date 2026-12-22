@@ -120,19 +120,97 @@ def Interp.withExt [Field α] (I : Interp α) (E : Ext α) : Interp α := { I wi
 
 namespace Calculus
 
-open FractionalPower
+open FractionalPower Filter Topology
 
-/-- The statement of a rule in an interpretation (every shape). -/
+/-! ### Excluded points
+
+A rule may leave out points (`CRule.excluded`): `∫ sin(c + d x)/(c + d x) dx` as a residual
+integral has no value where `c + d x = 0`.  Its statement then has two parts:
+
+* the excluded points are isolated (`ExcludedIsolated`): around every point near which the
+  integrand is defined, every other nearby point is claimed.  So an exclusion cannot hide a
+  region, and a rule that excludes everything is false, not vacuous;
+* the ordinary statement for the integrand `away F es`, which has the value of `F` and is
+  defined where `F` is and every `e ∈ es` is defined and not `0` (`defined_away`,
+  `eval_away`).
+
+With no excluded points the statement is the ordinary one, by definition. -/
+
+/-- `F` away from the zeros of `es`: `F + 0/e₁ + 0/e₂ + …`. -/
+def away (F : Expr) : List Expr → Expr
+  | [] => F
+  | e :: es => .app2 .add (away F es) (.app2 .div (.int 0) e)
+
+section Away
+
+variable [Field α]
+
+theorem defined_away (I : Interp α) (env : String → α) (F : Expr) (es : List Expr) :
+    Defined I env (away F es) ↔
+      Defined I env F ∧ ∀ e ∈ es, Defined I env e ∧ eval I env e ≠ 0 := by
+  induction es with
+  | nil => simp [away]
+  | cons e es ih => simp only [away, Defined, ih, true_and, List.forall_mem_cons]; tauto
+
+theorem eval_away (I : Interp α) (env : String → α) (F : Expr) (es : List Expr) :
+    eval I env (away F es) = eval I env F := by
+  induction es with
+  | nil => rfl
+  | cons e es ih => simp [away, eval, ih]
+
+theorem definedF_away (I : Interp α) (P : PowerExt I) (env : String → α) (F : Expr)
+    (es : List Expr) :
+    DefinedF I P env (away F es) ↔
+      DefinedF I P env F ∧ ∀ e ∈ es, DefinedF I P env e ∧ evalF I P env e ≠ 0 := by
+  induction es with
+  | nil => simp [away]
+  | cons e es ih => simp only [away, DefinedF, ih, true_and, List.forall_mem_cons]; tauto
+
+theorem evalF_away (I : Interp α) (P : PowerExt I) (env : String → α) (F : Expr)
+    (es : List Expr) : evalF I P env (away F es) = evalF I P env F := by
+  induction es with
+  | nil => rfl
+  | cons e es ih => simp [away, evalF, ih]
+
+end Away
+
+/-- The excluded points are isolated: wherever `F` is defined near `t`, at every nearby point
+other than `t` each `e ∈ es` is defined and not `0`. -/
+def ExcludedIsolated {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (x : String)
+    (cs : List Cond) (F : Expr) (es : List Expr) : Prop :=
+  ∀ env : String → 𝕜, (∀ c ∈ cs, c.Holds I env) → ∀ t : 𝕜,
+    (∀ᶠ v in 𝓝 t, Defined I (Function.update env x v) F) →
+      ∀ e ∈ es, ∀ᶠ v in 𝓝[≠] t, Defined I (Function.update env x v) e ∧
+        eval I (Function.update env x v) e ≠ 0
+
+/-- `ExcludedIsolated` in the extension `fractional_powers/1`. -/
+def ExcludedIsolatedF {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+    (x : String) (cs : List Cond) (F : Expr) (es : List Expr) : Prop :=
+  ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∀ t : 𝕜,
+    (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) F) →
+      ∀ e ∈ es, ∀ᶠ v in 𝓝[≠] t, DefinedF I P (Function.update env x v) e ∧
+        evalF I P (Function.update env x v) e ≠ 0
+
+/-- The statement of a rule in an interpretation, with the integrand `F` (every shape). -/
+def CRule.HoldsShapeOf {𝕜 : Type} [NontriviallyNormedField 𝕜] (r : CRule) (I : Interp 𝕜)
+    (F : Expr) : Prop :=
+  match r.shape with
+  | .deriv => DerivHoldsUnder I r.x r.conditions F r.result
+  | .limit => LimitHolds I r.x r.point F r.result
+  | .antideriv => AntiderivHoldsUnder I r.x r.conditions F r.result
+  | .antiderivRec => AntiderivRecHolds I r.x r.conditions F r.result r.integrals
+  | .antiderivSubst =>
+    AntiderivSubstHolds I r.x r.conditions F r.result r.integrals r.substs
+  | .antiderivShared => AntiderivSharedHolds I r.x r.conditions F r.result r.integrals
+
+/-- The statement of a rule in an interpretation: away from its excluded points, which are
+isolated. -/
 def CRule.HoldsShape {𝕜 : Type} [NontriviallyNormedField 𝕜] (r : CRule) (I : Interp 𝕜) :
     Prop :=
-  match r.shape with
-  | .deriv => DerivHoldsUnder I r.x r.conditions r.body r.result
-  | .limit => LimitHolds I r.x r.point r.body r.result
-  | .antideriv => AntiderivHoldsUnder I r.x r.conditions r.body r.result
-  | .antiderivRec => AntiderivRecHolds I r.x r.conditions r.body r.result r.integrals
-  | .antiderivSubst =>
-    AntiderivSubstHolds I r.x r.conditions r.body r.result r.integrals r.substs
-  | .antiderivShared => AntiderivSharedHolds I r.x r.conditions r.body r.result r.integrals
+  match r.excluded with
+  | [] => r.HoldsShapeOf I r.body
+  | e :: es => ExcludedIsolated I r.x r.conditions r.body (e :: es) ∧
+      r.HoldsShapeOf I (away r.body (e :: es))
 
 /-- **The core v2 statement.**  The heads `hs` are supported in the domain,
 and for every open part giving them their meaning (function metavariables and
@@ -144,18 +222,26 @@ def CRule.HoldsX (hs : List HeadSem) (r : CRule) : Domain → Prop
       ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → r.HoldsShape (Interp.complex.withExt E)
   | .boolean => False
 
-/-- The statement of a rule in the extension `fractional_powers/1`, in an
-interpretation and power extension. -/
+/-- `CRule.HoldsShapeOf` in the extension `fractional_powers/1`, in an interpretation and power
+extension. -/
+def CRule.HoldsShapeOfF {𝕜 : Type} [NontriviallyNormedField 𝕜] (r : CRule) (I : Interp 𝕜)
+    (P : PowerExt I) (F : Expr) : Prop :=
+  match r.shape with
+  | .deriv => DerivHoldsUnderF I P r.x r.conditions F r.result
+  | .limit => LimitHoldsF I P r.x r.point F r.result
+  | .antideriv => AntiderivHoldsUnderF I P r.x r.conditions F r.result
+  | .antiderivRec => AntiderivRecHoldsF I P r.x r.conditions F r.result r.integrals
+  | .antiderivSubst =>
+    AntiderivSubstHoldsF I P r.x r.conditions F r.result r.integrals r.substs
+  | .antiderivShared => AntiderivSharedHoldsF I P r.x r.conditions F r.result r.integrals
+
+/-- `CRule.HoldsShape` in the extension `fractional_powers/1`. -/
 def CRule.HoldsShapeF {𝕜 : Type} [NontriviallyNormedField 𝕜] (r : CRule) (I : Interp 𝕜)
     (P : PowerExt I) : Prop :=
-  match r.shape with
-  | .deriv => DerivHoldsUnderF I P r.x r.conditions r.body r.result
-  | .limit => LimitHoldsF I P r.x r.point r.body r.result
-  | .antideriv => AntiderivHoldsUnderF I P r.x r.conditions r.body r.result
-  | .antiderivRec => AntiderivRecHoldsF I P r.x r.conditions r.body r.result r.integrals
-  | .antiderivSubst =>
-    AntiderivSubstHoldsF I P r.x r.conditions r.body r.result r.integrals r.substs
-  | .antiderivShared => AntiderivSharedHoldsF I P r.x r.conditions r.body r.result r.integrals
+  match r.excluded with
+  | [] => r.HoldsShapeOfF I P r.body
+  | e :: es => ExcludedIsolatedF I P r.x r.conditions r.body (e :: es) ∧
+      r.HoldsShapeOfF I P (away r.body (e :: es))
 
 /-- The real power extension, over an interpretation with an open part. -/
 noncomputable def _root_.OSR.FractionalPower.PowerExt.realWith (E : Ext ℝ) : PowerExt (Interp.real.withExt E) where
@@ -177,18 +263,20 @@ def CRule.HoldsFX (hs : List HeadSem) (r : CRule) : Domain → Prop
         r.HoldsShapeF (Interp.complex.withExt E) (PowerExt.complexWith E)
   | .boolean => False
 
-/-- The expressions of a rule: body, point, result, conditions' expressions
-and residual integrands. -/
+/-- The rule needs no core v2 statement: no core v2 constructor in its body, point, result,
+conditions and residual integrands, no shared integrals, and no excluded points. -/
 def CRule.isV1 (r : CRule) : Bool :=
   r.body.isV1 && r.point.isV1 && r.result.isV1 &&
     r.integrals.all (·.2.isV1) && r.substs.all (·.2.isV1) &&
-    r.conditions.all Cond.isV1 && r.shape != .antiderivShared
+    r.conditions.all Cond.isV1 && r.shape != .antiderivShared &&
+    r.excluded.isEmpty
 
 /-- The head symbols a rule uses (heads, binder heads and predicate heads). -/
 def CRule.headSymbols (r : CRule) : List OMSymbol :=
   (r.body.headSymbols ++ r.point.headSymbols ++ r.result.headSymbols ++
     (r.integrals.flatMap (·.2.headSymbols)) ++ (r.substs.flatMap (·.2.headSymbols)) ++
-    (r.conditions.flatMap Cond.headSymbols)).eraseDups
+    (r.conditions.flatMap Cond.headSymbols) ++
+    (r.excluded.flatMap Expr.headSymbols)).eraseDups
 
 end Calculus
 

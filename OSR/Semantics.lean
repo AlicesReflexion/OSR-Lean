@@ -170,6 +170,8 @@ theorem complex_arcsin_def (z : ℂ) :
     FnC.arcsin z = -Complex.I * Complex.log (Complex.I * z + FnC.sqrt (1 - z ^ 2)) := rfl
 theorem complex_arccos_def (z : ℂ) : FnC.arccos z = (Real.pi : ℂ) / 2 - FnC.arcsin z := rfl
 theorem complex_arcsinh_cmp (z : ℂ) : FnC.arcsinh z = Complex.log (z + FnC.sqrt (z ^ 2 + 1)) := rfl
+theorem complex_arccosh_cmp (z : ℂ) :
+    FnC.arccosh z = Complex.log (z + FnC.sqrt (z - 1) * FnC.sqrt (z + 1)) := rfl
 theorem complex_arctanh_def (z : ℂ) :
     FnC.arctanh z = (Complex.log (1 + z) - Complex.log (1 - z)) / 2 := rfl
 theorem real_arcsinh_cmp (x : ℝ) : Real.arsinh x = Real.log (x + Real.sqrt (1 + x ^ 2)) := rfl
@@ -183,6 +185,10 @@ theorem complex_root_arg (a : ℂ) : FnC.sqrt a = Complex.exp (Complex.log a / 2
     rw [FnC.sqrt, Complex.cpow_def_of_ne_zero h]
     congr 1
 theorem real_abs_cmp (a : ℝ) : 0 ≤ |a| := abs_nonneg a
+theorem complex_abs_cmp (z : ℂ) : 0 ≤ ‖z‖ := norm_nonneg z
+/-- On the reals the complex absolute value is the real one. -/
+theorem complex_abs_ofReal (a : ℝ) : ((‖(a : ℂ)‖ : ℝ) : ℂ) = ((|a| : ℝ) : ℂ) := by
+  rw [Complex.norm_real, Real.norm_eq_abs]
 
 /-! ## Entries -/
 
@@ -608,7 +614,13 @@ open OSR.Semantics.Helpers
     interpretations := [
       { domain := .real, leanConst := ``Real.arcosh, assurance := .reviewed,
         definedness := "x ≥ 1",
-        justification := "Mathlib's real inverse hyperbolic cosine on [1, ∞)." }] },
+        justification := "Mathlib's real inverse hyperbolic cosine on [1, ∞)." },
+      { domain := .complex, leanConst := ``OSR.FnC.arccosh, assurance := .provisional,
+        definedness := "z - 1 off the negative reals and not 0 (z off the cut (-∞, 1])",
+        justification := "The principal inverse hyperbolic cosine log (z + sqrt (z - 1) sqrt (z + 1)), with the principal logarithm and square root (Mathematica's ArcCosh). It agrees with the real one on [1, ∞) (ComplexArccosh.arccosh_ofReal). The fragment leaves it undefined on its branch cut, which contains the point 1, where the real one is defined.",
+        obligations := [
+          { cmp := "(principal branch)", theoremName := ``complex_arccosh_cmp,
+            note := "not a CMP; the defining formula" }] }] },
   { symbol := ⟨"transc1", "arctanh"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.artanh, assurance := .reviewed,
@@ -636,13 +648,20 @@ open OSR.Semantics.Helpers
           { cmp := "(principal branch)", theoremName := ``complex_root_arg,
             note := "not a CMP; root(z, 2) = exp(log z / 2) for z ≠ 0" }] }] },
   { symbol := ⟨"arith1", "abs"⟩, arity := 1,
-    fragment := "real absolute value only; no complex interpretation",
     interpretations := [
       { domain := .real, leanConst := ``abs, assurance := .formallyRelated,
         definedness := "everywhere",
         justification := "Mathlib's absolute value |x| = max x (-x) on the real field.",
         obligations := [
-          { cmp := "for all a | abs(a) >= 0", theoremName := ``real_abs_cmp }] }] },
+          { cmp := "for all a | abs(a) >= 0", theoremName := ``real_abs_cmp }] },
+      { domain := .complex, leanConst := ``norm, assurance := .formallyRelated,
+        definedness := "everywhere",
+        justification := "The modulus |z|, as a complex number. It agrees with the absolute value on the reals.",
+        obligations := [
+          { cmp := "for all a | abs(a) >= 0", theoremName := ``complex_abs_cmp,
+            note := "of the modulus as a real number" },
+          { cmp := "(real/complex agreement)", theoremName := ``complex_abs_ofReal,
+            note := "not a CMP; relates the real and complex interpretations" }] }] },
   { symbol := ⟨"nums1", "pi"⟩, arity := 0,
     interpretations := [
       { domain := .real, leanConst := ``Real.pi, assurance := .reviewed, definedness := "constant",

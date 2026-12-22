@@ -13,8 +13,8 @@ public import OSR.Toolkit.RealDerivatives
 hyperbolic functions of an interpretation, at the points where the functions are differentiable,
 together with the facts that take a rule there: near an interior point of its domain a function
 is defined, and a function that is defined near a point where its argument moves is
-differentiable there. `ArctanCalc I` and `CoshCalc I` do the same for `arctan` and
-`arccosh`, over the real domain only. -/
+differentiable there. `ArctanCalc I` does the same for `arctan`, over the real domain only, and
+`CoshCalc I` for `arccosh`, over the complex domain in `OSR/FractionalPower/ComplexArccosh.lean`. -/
 
 namespace OSR.FractionalPower
 

@@ -668,6 +668,8 @@ unsafe def auditCalcEntry (e : Calculus.CEntry) : MetaM (List Verification) := d
     throwError "{e.rule.id}: ill-formed calculus rule"
   unless e.rule.recOk do
     throwError "{e.rule.id}: ill-formed residual integrals"
+  unless e.rule.excluded.isEmpty do
+    throwError "{e.rule.id}: a v1 statement does not read excluded points"
   unless e.rule.conditionsOk do
     throwError "{e.rule.id}: conditions mention the bound variable or a non-antiderivative rule has conditions"
   for s in e.rule.symbols do
@@ -824,7 +826,9 @@ has derivative `F[x := t]` at `t` (`HasDerivAt`), for every assignment of the
 metavariables satisfying the rule's conditions. A recursive rule
 `int(λx. F) ⟶ λx. G[int(λx. H)(x)]` states that the residual integrands are
 defined near `t` and that, for every choice of antiderivatives of them, the
-result is an antiderivative of `F`. Each entry identifies its source rule and records its real and complex status separately.
+result is an antiderivative of `F`. A rule with excluded points (the condition
+`osr1#away_from_zeros(λx. e)`) claims this only at the `t` near which `e` is defined
+and not `0`, and that the points it leaves out are isolated. Each entry identifies its source rule and records its real and complex status separately.
 A source rule may have additional, explicitly identified strengthened variants.
 The table below counts catalogue entries. The v0.1 manifest defines RUBI load order.
 The reference rewriter applies a
@@ -834,6 +838,58 @@ recursive rules."
   strategy := "Rules apply at the root of an `int` term (their bodies are field expressions,
 to which no calculus rule applies); the result of a rule is a lambda, so
 normalization takes at most one step (`OSR.Calculus.rewrite_result`)."
+
+/-! ### Excluded points (`CRule.excluded`) -/
+
+/-- The condition that carries an excluded expression `e`: `osr1#away_from_zeros(λx. e)`, "the rule
+claims nothing where `e` is `0`".  It is exported as a condition, not as a field of its own, so that
+a consumer that does not know it cannot decide it, and so does not apply the rule. -/
+def awayFromZerosSymbol : OMSymbol := ⟨"osr1", "away_from_zeros"⟩
+
+/-- The symbols of an exported rule: its own, and `osr1#away_from_zeros` if it leaves out points. -/
+def exportedSymbols (r : Calculus.CRule) : List OMSymbol :=
+  r.symbols ++ if r.excluded.isEmpty then [] else [awayFromZerosSymbol]
+
+/-- The entry of a symbol in the symbol table of a calculus set.  A reader rejects the whole file
+if a rule uses a symbol the table lacks, so `osr1#away_from_zeros` has an entry too. -/
+def tableEntry? (s : OMSymbol) : Option SymbolEntry :=
+  if s == awayFromZerosSymbol then
+    some { symbol := s, arity := 1, interpretations := [],
+           fragment := "a condition: the function argument is defined and not 0 near the point" }
+  else Registry.lookup s
+
+def awayJson (x : String) (e : OSR.Expr) : Json :=
+  Expr.omaJson awayFromZerosSymbol [(Calculus.lamOM x e).toJson]
+
+/-- An expression for people, `c + d x` (precedence: 0 sum, 1 product, 2 power, 3 atom). -/
+partial def exprText (e : OSR.Expr) (prec : Nat := 0) : String :=
+  let paren (p : Nat) (s : String) := if prec > p then s!"({s})" else s
+  match e with
+  | .var n => n
+  | .int z => if z < 0 then paren 0 (toString z) else toString z
+  | .const c => c.symbol.name
+  | .app1 .neg a => paren 0 s!"-{exprText a 1}"
+  | .app1 o a => s!"{o.symbol.name}({exprText a})"
+  | .app2 .add a b => paren 0 s!"{exprText a} + {exprText b}"
+  | .app2 .sub a b => paren 0 s!"{exprText a} - {exprText b 1}"
+  | .app2 .mul a b => paren 1 s!"{exprText a 1} {exprText b 2}"
+  | .app2 .div a b => paren 1 s!"{exprText a 1}/{exprText b 2}"
+  | .app2 .root a b => s!"root({exprText a}, {exprText b})"
+  | .pow a n => paren 2 s!"{exprText a 3}^{exprText n 3}"
+  | .nil => ""
+  | .cons a .nil => exprText a
+  | .cons a as => s!"{exprText a}, {exprText as}"
+  | .head s as => s!"{s.name}({exprText as})"
+  | .fn f as => s!"{f}({exprText as})"
+  | .bind s x bs as => s!"{s.name}({x} ↦ {exprText bs}; {exprText as})"
+
+/-- The finding of a rule with excluded points.  `scripts/status_inventory.py` shows the part up to
+the semicolon next to the rule. -/
+def excludedFinding (r : Calculus.CRule) : List String :=
+  if r.excluded.isEmpty then [] else
+    let cs := " and ".intercalate (r.excluded.map fun e => s!"{exprText e} ≠ 0")
+    [s!"excluded points: stated where {cs}; the rule claims nothing at the other points, and a proof \
+      also shows that they are isolated."]
 
 def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
     (vjson : Verification → Json := verificationJson b "OSR.Calculus") : Json :=
@@ -847,12 +903,12 @@ def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
       omv).toArray),
     ("pattern", r.patternOM.toJson),
     ("replacement", r.replacementOM.toJson),
-    ("conditions", Json.arr (r.conditions.map condJson).toArray),
+    ("conditions", Json.arr (r.conditions.map condJson ++ r.excluded.map (awayJson r.x)).toArray),
     ("orientation", jstr "forward"),
     ("applicability", jstr "defined_pattern"),
     ("profiles", jstrs ["default"]),
     ("priority", toJson r.priority),
-    ("symbols", jstrs (r.symbols.map OMSymbol.uri)),
+    ("symbols", jstrs ((exportedSymbols r).map OMSymbol.uri)),
     ("provenance", provenanceJson r.provenance),
     ("verification", Json.arr (vs.map vjson).toArray),
     ("findings", jstrs e.findings)] ++
@@ -1029,7 +1085,7 @@ unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : 
   let mut audited : Array (Calculus.CEntry × List Verification) := #[]
   for e in cs.catalog do
     audited := audited.push (e, ← withCurrHeartbeats (auditCalcEntry e))
-  let syms := ((audited.toList.map (·.1.rule.symbols)).flatten.eraseDups).filterMap Registry.lookup
+  let syms := ((audited.toList.map (exportedSymbols ·.1.rule)).flatten.eraseDups).filterMap tableEntry?
   let doc := calcDocJson cs build ids syms (audited.map fun (e, vs) => calcRuleJson build e vs)
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json") (doc.pretty ++ "\n")
   let c := calcCountsOf (audited.toList.map (·.2))
@@ -1070,7 +1126,7 @@ def entryOf (d : Discovery.Discovered) : Calculus.CEntry :=
     else none
   { rule := d.rule, ruleDecl := d.row.ruleDecl, proofs := pick false,
     counterexamples := pick true,
-    findings := (d.row.notes ++ d.found.toList.filterMap fun f =>
+    findings := (excludedFinding d.rule ++ d.row.notes ++ d.found.toList.filterMap fun f =>
       f.finding.map (findingTag f.claim.kind ++ ·)).eraseDups }
 
 /-- The symbols of a rule that must be in the registry: all but its head symbols (core v2 heads
@@ -1086,6 +1142,8 @@ def checkIntRule (r : Calculus.CRule) : MetaM Unit := do
     throwError "{r.id}: ill-formed calculus rule"
   unless r.recOk do
     throwError "{r.id}: ill-formed residual integrals"
+  unless r.excludedOk do
+    throwError "{r.id}: ill-formed excluded points"
   unless r.conditionsOk do
     throwError "{r.id}: conditions mention the bound variable or a non-antiderivative rule has conditions"
   for s in registrySymbols r do
@@ -1506,7 +1564,7 @@ unsafe def computeIntFrag (build : BuildInfo) (env : Environment)
   let cases ← (sectionSeeds (audited.toList.map (·.1))).mapM fun (name, t) =>
     liftRender (renderElement (calcCaseJson name t none) .comma)
   return { counts := calcCountsOf (audited.toList.map (·.2)),
-           symbols := (audited.toList.map (·.1.rule.symbols)).flatten.eraseDups,
+           symbols := (audited.toList.map (exportedSymbols ·.1.rule)).flatten.eraseDups,
            rules, lastRule, rows := audited.map fun (e, vs) => calcRow e vs, cases }
 
 /-- The seeds (by index) to which one of `rules` applies, with their rendered cases. -/
@@ -1751,7 +1809,7 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
     let f := ints[k]
     if lastIdx == some k then ruleTexts := ruleTexts ++ f.rules.pop.push f.lastRule
     else ruleTexts := ruleTexts ++ f.rules
-  let syms := ((ints.toList.map (·.symbols)).flatten.eraseDups).filterMap Registry.lookup
+  let syms := ((ints.toList.map (·.symbols)).flatten.eraseDups).filterMap tableEntry?
   let docText ← spliceArray (calcDocJson cs build ids syms placeholderArray).pretty ruleTexts
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json")
     (replaceAll docText (token pbuild.sourceDigest) (token build.sourceDigest) ++ "\n")

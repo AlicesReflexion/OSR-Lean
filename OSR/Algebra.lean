@@ -29,8 +29,8 @@ Four square-root rules are authored in OSR rather than migrated, with the real
 principal square root (`arith1#root` with index 2): `sqrt(a^2) ⟶ a` for `a ≥ 0`,
 `sqrt(a^2) ⟶ |a|` (`arith1#abs`), `(sqrt a)^2 ⟶ a` for `a ≥ 0` and
 `sqrt(a b) ⟶ sqrt a sqrt b` for `a, b ≥ 0`. They are stated over ℝ only: over ℂ
-their conditions (`relation1#geq`) or `arith1#abs` have no interpretation.
-`arith1#root` is the principal square root over ℂ (off its cut), where `sqrt(a^2) ⟶ |a|` fails;
+their conditions (`relation1#geq`) have no interpretation, and `sqrt(a^2) ⟶ |a|` fails
+(`arith1#root` is the principal square root off its cut, `arith1#abs` the modulus);
 the engine is proved sound over ℂ without that rule.
 -/
 
@@ -538,22 +538,27 @@ theorem sqrtSqAbs_real : sqrtSqAbs.Holds .real := by
   exact Real.sqrt_sq_eq_abs _
 
 /-- `sqrt(a^2) ⟶ |a|` fails over ℂ: at `a = 1 + i`, `sqrt((1+i)^2) = sqrt(2i)` is defined (the
-principal square root, off its cut) while `|1+i|` is not (`arith1#abs` has no complex
-interpretation). -/
+principal square root, off its cut), and its square is `2i`, while `|1+i|^2 = 2`. -/
 theorem sqrtSqAbs_not_complex : ¬ sqrtSqAbs.Holds .complex := by
   intro h
   simp only [Rule.Holds, Rule.Sound] at h
   have iv2C : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have hm : (1 + Complex.I) ^ (2 : ℤ) ∈ Complex.slitPlane := by
+  have hs : (1 + Complex.I) ^ (2 : ℤ) = 2 * Complex.I := by
+    rw [zpow_ofNat]; linear_combination Complex.I_sq
+  have hm : 2 * Complex.I ∈ Complex.slitPlane := by
     rw [Complex.mem_slitPlane_iff]
     right
-    norm_num [zpow_ofNat, sq, Complex.mul_im]
+    norm_num
   have h1 := (h (fun _ => 1 + Complex.I) (by simp [sqrtSqAbs])
     (by
-      simp [sqrtSqAbs, Interp.complex, Defined, eval, iv2C]
-      left
-      simpa using hm)).1
-  simp [sqrtSqAbs, Interp.complex, Defined] at h1
+      simp only [sqrtSqAbs, Interp.complex, Defined, eval, Int.cast_ofNat, iv2C, hs]
+      simp [hm])).2
+  simp only [sqrtSqAbs, Interp.complex, eval, Int.cast_ofNat, iv2C, hs] at h1
+  have h2 := congrArg (· ^ 2) h1
+  simp only [FnC.sqrt, Complex.cpow_ofNat_inv_pow, ← Complex.ofReal_pow] at h2
+  have h3 := congrArg Complex.im h2
+  rw [Complex.ofReal_im] at h3
+  norm_num at h3
 
 /-- `Real.sqrt a ^ 2 = a` for `0 ≤ a` (`Real.sq_sqrt`). -/
 theorem sqSqrt_real : sqSqrt.Holds .real := by
@@ -679,7 +684,7 @@ def catalog : List CatalogEntry := [
   { rule := sqrtSqAbs, ruleDecl := ``sqrtSqAbs,
     proofs := [(.real, ``sqrtSqAbs_real)],
     findings := ["authored: not in OSR v0.1 Algebra; the real principal square root of a square is the absolute value (Mathlib Real.sqrt_sq_eq_abs). The rule is unconditional, so the reference engine applies it.",
-      "complex: not stated; arith1#abs has no complex interpretation. With the principal complex square root the rule fails over ℂ (Lean theorem OSR.Algebra.sqrtSqAbs_not_complex: sqrt((1+i)^2) is defined, |1+i| is not), so the reference engine is proved sound over ℂ without it (OSR.Algebra.complexProfileRules)."] },
+      "complex: false. With the principal complex square root and the modulus the rule fails over ℂ (Lean theorem OSR.Algebra.sqrtSqAbs_not_complex: the square of sqrt((1+i)^2) is 2i, that of |1+i| is 2), so the reference engine is proved sound over ℂ without it (OSR.Algebra.complexProfileRules)."] },
   { rule := sqSqrt, ruleDecl := ``sqSqrt,
     proofs := [(.real, ``sqSqrt_real)],
     findings := ["authored: not in OSR v0.1 Algebra (Mathlib Real.sq_sqrt). The condition repeats the definedness of sqrt a over ℝ; it is kept so that engines see the guard.",

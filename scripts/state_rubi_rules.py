@@ -1422,7 +1422,6 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         "conditions_text": "; ".join(si.full_form_text(c) if hasattr(si, "full_form_text") else ff(c)
                                      for c in rubi_constraints if not (isinstance(c, list) and c[0] == "FreeQ")),
         "fractional": frac, "nint_exponents": nint_exp,
-        "complex_unsupported": sorted(o for o in ops if o in ("arccosh", "abs")),
         "uses_nint": any(lit[0] == "NotIntegerQ" for cl in clauses for lit in cl),
         "uses_rat": any(lit[0] == "RationalQ" for cl in clauses for lit in cl),
         "v2": v2, "heads": heads_used, "domains": domains,
@@ -1687,9 +1686,6 @@ def findings(rule: dict) -> list[str]:
         out.append("non-integer powers: " + " and ".join(why) + "; v1 interprets arith1#power at integer "
                    "exponents only, so the integrand is never defined under v1 and a v1 proof would be "
                    "vacuous. Prove the rule under fractional_powers/1.")
-    if rule["complex_unsupported"]:
-        syms = [{"arccosh": "transc1#arccosh", "abs": "arith1#abs"}[o] for o in rule["complex_unsupported"]]
-        out.append(f"complex: unsupported. The pinned registry has no complex interpretation for {and_list(syms)}.")
     if rule["optional"]:
         vs = [v + "." for v in rule["optional"]]
         out.append(f"matching: the optional wildcard{'s' if len(vs) > 1 else ''} "
@@ -2153,8 +2149,6 @@ def print_report(targets, stated, unsupported):
                 feats[k] += 1
         if d["fractional"] or d["nint_exponents"]:
             feats["non-integer powers"] += 1
-        if d["complex_unsupported"]:
-            feats["complex unsupported"] += 1
         feats["shape " + d["shape"]] += 1
         if d.get("v2"):
             feats["core v2"] += 1

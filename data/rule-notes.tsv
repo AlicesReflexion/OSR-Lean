@@ -556,7 +556,7 @@
 =555	matching: the optional wildcards d., e., m., a., b., c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 =556	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; ILtQ[m, 0]; GtQ[d, 0]; IGtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 =557	matching: the optional wildcards f., g., e., a., b., c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
-=558	complex: not proved; transc1#arccosh has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there.
+=558	complex: not proved; the proof was written before transc1#arccosh had a complex interpretation.
 =559	conditions: RUBI's EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[p, 0]; GtQ[m, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 =560	complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.
 =561	conditions: RUBI's NeQ[Add[Multiply[Power[c, 2], Power[d, 2]], Multiply[-1, Power[e, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
@@ -1219,7 +1219,7 @@
 =1218	matching: the optional wildcards c., d., m. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 =1219	conditions: RUBI's IntegersQ[m, n, Multiply[Add[m, n], Power[2, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 =1220	domain: proved over ℝ only; Mathlib has no derivative of the complex inverse tangent at this revision, so the complex domain is unproved.
-=1221	domain: proved over ℝ only; transc1#arccosh has no complex interpretation in the fragment, so the integrand is nowhere defined over ℂ and the statement is vacuous there; the complex domain is unproved.
+=1221	domain: proved over ℝ only; the complex domain is unproved.
 =1222	domain: proved over ℝ only; transc1#ln is interpreted over ℂ by the principal logarithm, which is not differentiable across the negative real axis, so the complex domain is unproved.
 =1223	vacuous: under the integer-exponent interpreter no assignment satisfying the conditions makes the integrand defined on a neighbourhood, so the proof holds trivially and gives no usable rewrite.
 =1224	corrected: the variant distributed earlier was false (a Lean counterexample gives an admissible assignment where the integrand is defined on a neighbourhood but a residual integrand or the result is not); the condition appended last excludes exactly that degenerate case and the corrected variant is proved.
@@ -1256,7 +1256,7 @@
 =1255	real: The source guard b² ≠ d² ensures that both frequency sum and difference are nonzero. Differentiating the two harmonics gives the original product by the trigonometric addition formulas.
 =1256	complex: The source guard b² ≠ d² ensures that both frequency sum and difference are nonzero. Differentiating the two harmonics gives the original product by the trigonometric addition formulas.
 =1257	vacuous: no real parameters satisfy the source guard (c − d)² = −1.
-=1258	complex: unsupported. The pinned registry has no complex interpretation for transc1#arccosh.
+=1258	complex: transc1#arccosh is the principal value off its branch cut (-∞, 1] (provisional mapping).
 =1259	real: The two residual denominators are nonzero on the artanh domain. Differentiating the exponential quotient and combining the two residual terms proves the identity. The source guard (c−d)² ≠ 1 selects this two-residual form; the analytic argument derives its two nonzero denominators directly from the source neighbourhood.
 =1260	independence: q must match explicit integers under the source integer guards, so their matches are independent of x.
 =1261	independence: m, n must match explicit integers under the source integer guards, so their matches are independent of x.
@@ -4195,8 +4195,8 @@ integration.rubi_5_3_4_r5	=608	=120	=13	conditions: RUBI's IGtQ[p, 0]; EqQ[Add[M
 integration.rubi_7_3_4_r95	=560	=191	=13	=609	=226
 integration.rubi_7_3_1_r115	=560	=191	=13	=609	=226
 integration.rubi_5_3_4_r95	=608	=191	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; IntegersQ[p, Multiply[2, q]]; LtQ[q, -1]; ILtQ[m, 0]; NeQ[p, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=226
-integration.rubi_7_2_3_r1	=558	=71	=13	=610	=611
-integration.rubi_7_2_4_r1	=558	=71	=13	=610	=612
+integration.rubi_7_2_3_r1	=1258	=71	=13	=610	=611
+integration.rubi_7_2_4_r1	=1258	=71	=13	=610	=612
 integration.rubi_6_7_9_r70	=13	=35
 integration.rubi_6_1_11_r7	=127	=13	=129	=130
 integration.rubi_6_1_11_r8	=127	=13	=129	=130
@@ -4238,11 +4238,11 @@ integration.rubi_6_7_7_r30	=104	=13	=342	=343
 integration.rubi_5_1_1_r1	=485	=77	=13	=626	=1
 integration.rubi_5_1_1_r2	=474	=77	=13	=626	=1
 integration.rubi_7_1_1_r1	=627	=77	=13	=626	=1
-integration.rubi_7_2_1_r1	=558	=77	=13	=626	=1
+integration.rubi_7_2_1_r1	=1258	=77	=13	=626	=1
 integration.rubi_5_1_2_r5	=485	=104	=13	=628	=476
 integration.rubi_5_1_2_r6	=474	=104	=13	=628	=476
 integration.rubi_7_1_2_r3	=627	=104	=13	=628	=476
-integration.rubi_7_2_2_r3	=558	=104	=13	=628	=476
+integration.rubi_7_2_2_r3	=1258	=104	=13	=628	=476
 integration.rubi_6_7_9_r86	=542	=13	=629	=279
 integration.rubi_6_7_9_r87	=546	=13	=629	=279
 integration.rubi_6_7_9_r88	=608	=13	=629	=279
@@ -5310,7 +5310,7 @@ integration.rubi_7_3_2_r2	=71	=13	=91	=1128
 integration.rubi_7_3_2_r17	=13	=1125	=1180
 integration.rubi_7_2_6_r2	=558	=13	=1163
 integration.rubi_5_3_7_r19	complex: unproved; arith1#root is interpreted over ℂ as the principal square root off its branch cut (provisional mapping); no complex proof is given yet.	=527	=37
-integration.rubi_1_1_1_2_r21	real: proved with the original conditions a + c = 0, b - d = 0 and a > 0; local definedness of the square-root product implies b*x > a and b ≠ 0.	complex: unproved; the fragment does not interpret arccosh over complex numbers, so the statement would be vacuous.	conditions: RUBI's EqQ[Add[a, c], 0]; EqQ[Add[b, Multiply[-1, d]], 0]; GtQ[a, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=24
+integration.rubi_1_1_1_2_r21	real: proved with the original conditions a + c = 0, b - d = 0 and a > 0; local definedness of the square-root product implies b*x > a and b ≠ 0.	complex: unproved.	conditions: RUBI's EqQ[Add[a, c], 0]; EqQ[Add[b, Multiply[-1, d]], 0]; GtQ[a, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=24
 integration.rubi_7_3_7_r19	=560	=590	=37
 integration.rubi_2_3_r1	exponent: the fragment interprets arith1#power for integer exponents only; the real counterexample uses integer-valued exponents throughout.	=1
 integration.rubi_4_1_1_1_r6_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_1_1_r6, which stays refuted.	=687
@@ -5453,16 +5453,16 @@ integration.rubi_7_1_3_r2_nondegenerate	strengthened: the condition b*c*(n + 1) 
 integration.rubi_7_1_4_r23_nondegenerate	strengthened: the condition 2*e*(p + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_4_r23, which stays refuted.	=13	=552	=553
 integration.rubi_7_1_5_r11_nondegenerate	strengthened: the condition b*c*Sqrt[d]*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_5_r11, which stays refuted.	=104	=13	=554	=481
 integration.rubi_7_1_6_r2_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_1_6_r2, which stays refuted.	=13	=1163
-integration.rubi_7_2_2_r2_nondegenerate	strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_2_r2, which stays refuted.	=1221	=77	=13	=477	=154
-integration.rubi_7_2_5_r2_nondegenerate	strengthened: the condition e*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_5_r2, which stays refuted.	=1221	=77	=13	=477	=555
-integration.rubi_7_2_6_r1_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_6_r1, which stays refuted.	=1221	=13	=1146
-integration.rubi_7_2_1_r2_nondegenerate	strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_1_r2, which stays refuted.	=1221	=77	=13	=473	=37
-integration.rubi_7_2_1_r3_nondegenerate	strengthened: the condition b*c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_1_r3, which stays refuted.	=1221	=13	=37
-integration.rubi_7_2_2_r6_nondegenerate	strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_2_r6, which stays refuted.	=1221	=85	=13	=86	=476
+integration.rubi_7_2_2_r2_nondegenerate	strengthened: the condition d*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_2_r2, which stays refuted.	=1258	=77	=13	=477	=154
+integration.rubi_7_2_5_r2_nondegenerate	strengthened: the condition e*(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_5_r2, which stays refuted.	=1258	=77	=13	=477	=555
+integration.rubi_7_2_6_r1_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_6_r1, which stays refuted.	=1258	=13	=1146
+integration.rubi_7_2_1_r2_nondegenerate	strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_1_r2, which stays refuted.	=1258	=77	=13	=473	=37
+integration.rubi_7_2_1_r3_nondegenerate	strengthened: the condition b*c ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_1_r3, which stays refuted.	=1258	=13	=37
+integration.rubi_7_2_2_r6_nondegenerate	strengthened: the condition b*c^(m + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_2_r6, which stays refuted.	=1258	=85	=13	=86	=476
 integration.rubi_7_2_2_r1_nondegenerate	strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_2_r1, which stays refuted.	=1221	=77	=13	=78	=1
-integration.rubi_7_2_6_r2_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_6_r2, which stays refuted.	=1221	=13	=1163
-integration.rubi_7_2_3_r4_nondegenerate	strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_3_r4, which stays refuted.	=1221	=747	=736
-integration.rubi_7_2_3_r5_nondegenerate	strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_3_r5, which stays refuted.	=1221	=741	=667
+integration.rubi_7_2_6_r2_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_6_r2, which stays refuted.	=1258	=13	=1163
+integration.rubi_7_2_3_r4_nondegenerate	strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_3_r4, which stays refuted.	=1258	=747	=736
+integration.rubi_7_2_3_r5_nondegenerate	strengthened: the condition b*c*(n + 1) ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_7_2_3_r5, which stays refuted.	=1258	=741	=667
 integration.rubi_4_1_2_1_r15_nondegenerate	strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_2_1_r15, which stays refuted.	=13	=766
 integration.rubi_4_1_4_1_r1_nondegenerate	strengthened: the condition b ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_1_4_1_r1, which stays refuted.	=13	=826
 integration.rubi_4_3_1_1_r5_nondegenerate	strengthened: the condition d ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_4_3_1_1_r5, which stays refuted.	=13	=130
@@ -9705,7 +9705,7 @@ integration.rubi_4_7_4_r46	=1650	=13	=2133	=117	=1654	=2129
 integration.rubi_4_7_4_r47	=1650	=13	=2134	=85	=1654	=2129
 integration.rubi_4_7_4_r48	=1650	=13	=2134	=85	=1654	=2129
 integration.rubi_4_7_4_r49	=1650	=13	=2123	=1654	=2125
-integration.rubi_4_7_4_r50	=1650	conditions: RUBI's EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], Abs[Add[m, 2]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	complex: unsupported. The pinned registry has no complex interpretation for arith1#abs.	matching: the optional wildcards e., a., b., m., c. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_4_7_4_r50	=1650	conditions: RUBI's EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], Abs[Add[m, 2]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards e., a., b., m., c. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_4_7_6_r14	=1650	=13	conditions: RUBI's IntegerQ[n]; RationalQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=109
 integration.rubi_4_7_7_r1	=1650	=2135	=323
 integration.rubi_4_7_7_r2	=1650	=2135	=323

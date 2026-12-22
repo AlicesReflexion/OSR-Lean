@@ -58,7 +58,7 @@ theorem holdsShape_rec {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 
     (body result : Expr) (ints : List (String × Expr)) (cs : List Cond) :
     (recRule id body result ints cs).HoldsShape I ↔
       AntiderivRecHolds I "x" cs body result ints := by
-  simp [CRule.HoldsShape, recRule]
+  simp [CRule.HoldsShape, CRule.HoldsShapeOf, recRule]
 
 /-! ## 1. Function metavariables: RUBI 9.1 #12 -/
 

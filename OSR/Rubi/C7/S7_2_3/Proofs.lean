@@ -13,6 +13,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
+public import OSR.FractionalPower.ComplexArccosh
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -866,6 +867,10 @@ theorem rubi723r1_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 theorem rule1_fractional_real : rule1.HoldsF .real :=
   rubi723r1_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
 
+theorem rule1_fractional_complex : rule1.HoldsF .complex :=
+  rubi723r1_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
+
 /-- 7.2.3 #4: closed form. -/
 theorem rubi723r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (chc : CoshCalc I) :
@@ -929,6 +934,10 @@ theorem rubi723r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule5_nondegenerate_fractional_real : rule5_nondegenerate.HoldsF .real :=
   rubi723r4Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
+
+theorem rule5_nondegenerate_fractional_complex : rule5_nondegenerate.HoldsF .complex :=
+  rubi723r4Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
 
 /-- 7.2.3 #5: closed form. -/
 theorem rubi723r5Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1016,6 +1025,10 @@ theorem rubi723r5Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 theorem rule6_nondegenerate_fractional_real : rule6_nondegenerate.HoldsF .real :=
   rubi723r5Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
 
+theorem rule6_nondegenerate_fractional_complex : rule6_nondegenerate.HoldsF .complex :=
+  rubi723r5Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
+
 end
 
 section
@@ -1068,6 +1081,10 @@ theorem rubi723r19_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 
 theorem rule23_fractional_real : rule23.HoldsF .real :=
   rubi723r19_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
+
+theorem rule23_fractional_complex : rule23.HoldsF .complex :=
+  rubi723r19_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
 
 omit [CharZero 𝕜] in
 /-- 7.2.3 #20: rewriting as the same integral. -/
