@@ -281,6 +281,14 @@ in `scripts/state_rubi_rules.py` lists those rules by hand, with the condition
 and the earlier rule (`earlier rule:` finding).  So 4.1.7 #12 has `a + b ≠ 0`,
 because 4.1.7 #7 takes the instances with `a + b = 0`.
 
+A rule that holds except at isolated points leaves these out in the open.
+`EXCLUDED_POINTS` in `scripts/state_rubi_rules.py` lists the expressions whose
+zeros are left out, and why; they become `CRule.excluded` (docs/core-v2.md,
+"Excluded points") and a `points left out:` finding.  So 8.4 #13 is stated where
+`c + d x ≠ 0`: integration by parts leaves `Sin[c + d x]/(c + d x)` in its
+residual integral.  An exclusion never covers a region: the statement also says
+that the points left out are isolated.
+
 ### Rules that cannot be stated
 
 A rule that uses a function OSR has no semantics for (hypergeometric

@@ -196,6 +196,29 @@ EARLIER_RULES = {
     "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:12": (
         "NeQ[Add[a, b], 0]", "4.1.7 #7", "a + b = 0", "a + b ≠ 0"),
 }
+# Rules that hold except at isolated points (`CRule.excluded`):
+# legacy id -> (the expressions whose zeros the rule leaves out, why it leaves them out).
+_ARGUMENT = "Add[c, Multiply[d, x]]"
+_LOGARITHM = "Add[a, Multiply[b, Log[Multiply[c, Power[x, n]]]]]"
+
+
+def _by_parts(section: str, function: str, factor: str) -> dict:
+    """The rules for `function` (SinIntegral, SinhIntegral) that integrate by parts."""
+    why = (f"RUBI integrates {function}[u] by parts, which leaves {factor}[u]/u in the residual "
+           "integral; it has no value where u = 0, although the integrand has one.")
+    at = {5: "Add[a, Multiply[b, x]]", **dict.fromkeys((13, 15, 17, 19, 21, 23), _ARGUMENT),
+          25: _LOGARITHM, 28: _LOGARITHM}
+    return {f"rubi:8 Special functions/{section}:{n}": ([e], why) for n, e in at.items()}
+
+
+EXCLUDED_POINTS = {
+    **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
+    **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
+    "rubi:8 Special functions/8.6 Gamma functions:18": (
+        [_LOGARITHM],
+        "RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it "
+        "has no value where u = 0, although Gamma[p, u] has one for p > 0."),
+}
 # Rubi helpers on one value, read as point heads.
 POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
                "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
@@ -1944,6 +1967,8 @@ def render_rule(r: Row, d: dict) -> str:
     if d["conditions"]:
         cs = ",\n    ".join(lean_cond(c) for c in d["conditions"])
         lines.append(f"  conditions := [{cs}]")
+    if d.get("excluded"):
+        lines.append(f"  excluded := [{', '.join(lean_expr(e) for e in d['excluded'])}]")
     lines.append(f"  priority := {PRIORITY_BASE + r.idx}")
     lines.append(f"  description := {lean_str(r.description)}")
     if r.name_loc[0] == "r":
@@ -2011,7 +2036,21 @@ def translate_rule(src, legacy: str) -> dict:
         # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
         raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
                           "form; read on values they contradict each other")
+    if legacy in EXCLUDED_POINTS:
+        exclude_points(d, *EXCLUDED_POINTS[legacy])
     return d
+
+
+def exclude_points(d: dict, terms: list, why: str) -> None:
+    """Leave out the zeros of `terms` (FullForm), in the statement and with a finding."""
+    ctx = Ctx(d["x"])
+    ctx.v2 = True
+    d["excluded"] = [conv(si.parse_full_form(t), ctx, False) for t in terms]
+    for e in d["excluded"]:
+        names = set(expr_vars(e))
+        if not d["v2"] or d["x"] not in names or not names - {d["x"]} <= set(d["independent"]):
+            raise ValueError(f"EXCLUDED_POINTS: {expr_text(e)} does not fit the rule {d['body']}")
+    d["shapes"] = d["shapes"] + [f"points left out: {why}"]
 
 
 def generate(export_dir: pathlib.Path):
