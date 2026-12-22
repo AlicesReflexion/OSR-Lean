@@ -63,6 +63,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import rubi_readings
 import rubi_shapes  # noqa: E402
 import rule_notes  # noqa: E402
 import status_inventory as si  # noqa: E402
@@ -74,7 +75,8 @@ STATEMENTS = ("", "fractional_", "v2_", "v2fractional_")
 LAYOUT = ROOT / "data" / "layout-v2.tsv"
 NOT_MIGRATED = ROOT / "data" / "not-migrated.tsv"
 PRIORITY_BASE = 200000
-MAX_CLAUSES = 16
+MAX_CLAUSES = 16  # a longer normal form is reduced first (`reduced`)
+MAX_REDUCED = 48
 
 
 class Unsupported(Exception):
@@ -192,6 +194,7 @@ HEADS = {
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 HEADS.update(rubi_shapes.HEADS)
+HEADS.update(rubi_readings.HEADS)
 # Conditions that a rule leaves to an earlier one, which takes the other instances:
 # legacy id -> (condition, earlier rule, the instances it takes, the condition in words).
 EARLIER_RULES = {
@@ -233,10 +236,10 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "ExpIntegralEi": "rubi1#ExpIntegralEi", "LogIntegral": "rubi1#LogIntegral",
                "ExpIntegralE": "rubi1#ExpIntegralE",
                "LogGamma": "rubi1#LogGamma", "PolyGamma": "rubi1#PolyGamma",
-               "Atan2": "rubi1#Atan2", "Zeta": "rubi1#Zeta", "BesselJ": "rubi1#BesselJ"}
+               "Binomial": "combinat1#binomial", "Atan2": "rubi1#Atan2", "Zeta": "rubi1#Zeta", "BesselJ": "rubi1#BesselJ"}
 # Point heads with more than one argument, and how many they take.
 POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2,
-               "PolyGamma": 2, "Atan2": 2, "Zeta": 2, "BesselJ": 2}
+               "PolyGamma": 2, "Binomial": 2, "Atan2": 2, "Zeta": 2, "BesselJ": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
@@ -306,6 +309,7 @@ class Ctx:
         # core v2
         self.v2 = False
         self.shapes = False  # rewritten by scripts/rubi_shapes.py
+        self.agree = False  # rewritten by scripts/rubi_readings.py: see `literal`
         self.funcs: set[str] = set()  # wildcards read as function metavariables
         self.expansions: set[str] = set()
         self.markers: dict[str, str] = {}  # local bound to a residual integral -> its hole
@@ -320,6 +324,7 @@ class Ctx:
         inner.freeq = self.freeq
         inner.v2 = self.v2
         inner.shapes = self.shapes
+        inner.agree = self.agree
         inner.funcs = self.funcs
         inner.expansions = self.expansions
         inner.markers = self.markers
@@ -691,7 +696,7 @@ def find_funcs(P, constraints, ctx: Ctx) -> set:
     st.v2 = True
     for clause in cnf(constraints, st):
         for h, *a in clause:
-            if h in ("PolyQ", "ConstQ"):
+            if h in ("PolyQ", "ConstQ") or h in rubi_readings.PREDICATES:
                 moving |= atoms(a, set())
                 continue
             if h in ("EqQ", "NeQ") and ctx.x in atoms(strip_binders(a, NUMBER_BINDERS), set()):
@@ -741,6 +746,26 @@ class CondState:
         self.inlined: list = []
 
 
+def reduced(clauses: list) -> list:
+    """The clauses without repeated literals, without those that hold for all numbers, and without
+    those another clause implies."""
+    def opposite(l):
+        if l[0] in ("GtQ", "LtQ", "GeQ", "LeQ", "RationalQ"):  # false, both of them, on some values
+            return None
+        return [NEGATE[l[0]], *l[1:]] if l[0] in NEGATE else None
+    sets_: list[dict] = []
+    for cl in clauses:
+        lits = {repr(l): l for l in cl}
+        if not any(repr(opposite(l)) in lits for l in cl):
+            sets_.append(lits)
+    out: list[dict] = []
+    for cl in sorted(sets_, key=len):
+        if not any(o.keys() <= cl.keys() for o in out):
+            out.append(cl)
+    keep = [cl for cl in sets_ if any(cl is o for o in out)]
+    return [list(cl.values()) for cl in keep]
+
+
 def cnf(constraints, st: CondState):
     """Constraints -> clauses of literals [head, args...] (conjunctive normal form)."""
 
@@ -780,6 +805,8 @@ def cnf(constraints, st: CondState):
         if st.v2 and h in INTEGRABILITY:
             st.integrability.append(c)
             return []  # a guard: read as satisfied, whatever its polarity
+        if st.v2 and h in rubi_readings.PREDICATES and not neg:
+            return [[c]]
         if st.v2 and h in ("PolyQ", "PolynomialQ"):
             if neg:
                 raise Unsupported(h, f"Not[{h}]")
@@ -838,6 +865,8 @@ def cnf(constraints, st: CondState):
             for z in a:
                 acc = [x + y for x in acc for y in norm(z, neg, False)]
                 if len(acc) > MAX_CLAUSES:
+                    acc = reduced(acc)
+                if len(acc) > MAX_REDUCED:
                     raise Unsupported("Or", "a condition whose normal form is too large")
             return acc
         if h in LITERALS and len(a) in (1, 2):
@@ -1019,11 +1048,16 @@ def literal(lit, ctx: Ctx) -> tuple:
         return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [])
     if h == "NotRationalQ":
         return ("nrat", c(a[0]))
+    if h in rubi_readings.PREDICATES:
+        fs = a[:-1] if h == "PiecewiseLinearQ" else a
+        return ("pred", rubi_readings.PREDICATES[h], ctx.x, [c(f) for f in fs], [])
     if h == "ConstQ":
         return ("pred", "osr1#constant", ctx.x, [c(a[0])], [])
     if ctx.v2 and h in ("EqQ", "NeQ"):
         l, r = c(a[0]), c(a[1])
         if ctx.x in expr_vars(l) + expr_vars(r):
+            if h == "EqQ" and ctx.agree and not (total(l, ctx.x, set()) and total(r, ctx.x, set())):
+                return ("pred", "osr1#agree", ctx.x, [l, r], [])
             if h == "EqQ":
                 return ("pred", "osr1#identity", ctx.x, [l, r], [])
             if ctx.linear:
@@ -1285,10 +1319,12 @@ def linear_variables(P, constraints: list, R, ctx: Ctx) -> list:
 
 
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
-              shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False) -> dict:
+              shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False,
+              readings: str = "") -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
-    tests (scripts/rubi_shapes.py).  Every rule gets the conditions of `rubi_shapes.nonzero`
+    tests (scripts/rubi_shapes.py), and with `readings`, the rule's legacy id, those of
+    scripts/rubi_readings.py.  Every rule gets the conditions of `rubi_shapes.nonzero`
     (`nonzero`, set here), and `earlier`, its entry of EARLIER_RULES.  (The older rules that were
     proved without these conditions keep their stronger statements: scripts/nonzero.)"""
     P = si.parse_full_form(pattern)
@@ -1304,7 +1340,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     st.v2 = v2
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
     rubi_constraints = constraints
-    shaped = rubi_shapes.apply(P, constraints, R, x, Unsupported) if shapes else None
+    shaped = (rubi_readings.apply(P, constraints, R, x, Unsupported, readings) if readings
+              else rubi_shapes.apply(P, constraints, R, x, Unsupported) if shapes else None)
+    ctx.agree = bool(readings)
     if shaped:
         ctx.shapes = True
         P, constraints, R = shaped.P, shaped.cs, shaped.R
@@ -1444,7 +1482,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     head_order = list(HEADS)
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
-        return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True)
+        return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
         raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))
@@ -1776,6 +1814,10 @@ def findings_v2(rule: dict) -> list[str]:
         out.append(
             "identity: RUBI's EqQ between terms that depend on x compares them as functions of x; "
             "it is stated as osr1#identity (both sides defined at every x, and equal).")
+    if any(c[0] == "pred" and c[1] == "osr1#agree" for c in rule["conditions"]):
+        out.append(
+            "agreement: RUBI's EqQ between terms that depend on x compares them as terms; it is stated as "
+            "osr1#agree (the two are equal wherever both are defined). At least as general as RUBI's test.")
     if rule.get("real_empty"):
         out.append(
             "conditions: over ℝ the rule has no instance (data/no-instance.tsv), so a proof there "
@@ -2048,6 +2090,13 @@ def translate_shapes(src, reason: Unsupported, earlier: tuple | None = None) -> 
         raise (u if reason.what in rubi_shapes.READ else reason) from None
 
 
+def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | None = None) -> dict:
+    """The rule with the readings of scripts/rubi_readings.py, or the reason why it has none."""
+    if reason.what in PROGRAMS or reason.what in SPECIAL_FUNCTIONS - {"Binomial", "Factorial"}:
+        raise reason
+    return translate(*src, v2=True, shapes=True, earlier=earlier, readings=legacy)
+
+
 def translate_rule(src, legacy: str) -> dict:
     """The rule (pattern, conditions, result) as rule data, with the first readings that state it."""
     try:
@@ -2057,10 +2106,15 @@ def translate_rule(src, legacy: str) -> dict:
         try:
             d = translate(*src, v2=True, earlier=earlier)
         except Unsupported as v2:
-            d = translate_shapes(src, v2, earlier)
-    rat = {c[1] for c in d["conditions"] if c[0] == "rat"}
+            try:
+                d = translate_shapes(src, v2, earlier)
+            except Unsupported as left:
+                d = translate_readings(src, legacy, left, earlier)
+    rat = [c[1] for c in d["conditions"] if c[0] == "rat"]
     if any(c[0] == "nrat" and c[1] in rat for c in d["conditions"]):
-        # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
+        # 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
+        d = translate_readings(src, legacy, Unsupported("RationalQ"), EARLIER_RULES.get(legacy))
+    if any(c[0] == "nrat" and ("rat", c[1]) in d["conditions"] for c in d["conditions"]):
         raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
                           "form; read on values they contradict each other")
     if legacy in EXCLUDED_POINTS:
