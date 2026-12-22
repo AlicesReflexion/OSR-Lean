@@ -805,6 +805,45 @@ theorem rule20_exponent_fractional_real : rule20_exponent.HoldsF .real := rule20
 
 theorem rule20_exponent_fractional_complex : rule20_exponent.HoldsF .complex := rule20_exponent_linear FunLaws.complex
 
+theorem rule5_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule5.conditions rule5.body rule5.result rule5.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule5, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a at *
+  obtain ⟨hq, ⟨k, hk⟩, -, hc0, -⟩ := hc
+  obtain ⟨h2, h3⟩ := hF
+  obtain rfl : n = ((2 * k + 1 : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hk
+  have hv := L.pow.ne_zero _ _ h2
+  obtain ⟨d1, d2, d3, h4⟩ := L.exp_arctanh_half ((2 * k + 1 : ℤ) : 𝕜) h3
+  have h11 : I.lt 0 (1 : 𝕜) := by simpa using L.lt_nat 1 one_ne_zero
+  have h12 := L.conj (1 + a * x) (1 + -(a * x)) 1 1 (((2 * k + 1 : ℤ) : 𝕜) * 2⁻¹)
+    (.inr ⟨h11, h11⟩) (by ring)
+  have h13 := h12.1.2 ⟨d1, d2⟩
+  have h14 : c + d * x = c * (1 + -(a * x)) := by linear_combination x * hq
+  have h15 : 1 + -(a * x) ≠ 0 := fun h => hv (by rw [h14, h, mul_zero])
+  have p1 := L.shift (e := p + -1 * ((2 * k + 1 : ℤ) : 𝕜)) 1 (-(2 * k + 1)) h2 rfl
+    (by push_cast; ring) rfl
+  have p2 := L.int_pow (e := ((2 * k + 1 : ℤ) : 𝕜)) (2 * k + 1) hc0 rfl rfl
+  have p3 := L.shift (e := ((2 * k + 1 : ℤ) : 𝕜)) 2 0 d2 rfl (by push_cast; ring) rfl
+  have p4 := L.int_pow (e := ((2 * k + 1 : ℤ) : 𝕜)) (2 * k + 1) h15 rfl rfl
+  have h16 := p4.2.symm.trans p3.2
+  rw [show 1 + -1 * a ^ 2 * x ^ 2 = (1 + a * x) * (1 + -(a * x)) by ring, h12.2 h13, h4, p1.2, p2.2]
+  refine ⟨⟨p1.1, h13⟩, p2.1, ?_⟩
+  have h17 : (c + d * x) ^ (-(2 * k + 1)) =
+      (c ^ (2 * k + 1))⁻¹ * (P.pow (1 + -(a * x)) (((2 * k + 1 : ℤ) : 𝕜) * 2⁻¹) ^ 2)⁻¹ := by
+    rw [h14, zpow_neg, mul_zpow, h16, zpow_zero, mul_one, mul_inv, zpow_ofNat]
+  have h18 : c ^ (2 * k + 1) ≠ 0 := zpow_ne_zero _ hc0
+  rw [h17, zpow_one]
+  field_simp
+
+theorem rule5_fractional_real : rule5.HoldsF .real := rule5_linear FunLaws.real
+
+theorem rule5_fractional_complex : rule5.HoldsF .complex := rule5_linear FunLaws.complex
+
 end
 
 end OSR.Rubi.S7_3_6

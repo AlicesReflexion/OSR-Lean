@@ -1143,6 +1143,33 @@ theorem rule48_fractional_real : rule48.HoldsF .real := rule48_linear NearLaws.r
 
 theorem rule48_fractional_complex : rule48.HoldsF .complex := rule48_linear NearLaws.complex
 
+theorem rule41_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule41.conditions rule41.body rule41.result rule41.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule41, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "c" = c, env "d" = d, env "a" = a, env "b" = b at *
+  obtain ⟨-, hq, -, -, hc0, hd, ha, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 : b * c ^ 3 + -1 * 28 * a * d ^ 3 ≠ 0 := fun h =>
+    mul_ne_zero (by norm_num : (216 : 𝕜) ≠ 0) (pow_ne_zero 2 (mul_ne_zero ha (pow_ne_zero 3 hd)))
+      (by linear_combination hq - (b * c ^ 3 + 8 * a * d ^ 3) * h)
+  have h4 := mul_ne_zero (mul_ne_zero hc0 hd) h3
+  obtain ⟨h5, h6⟩ := mul_ne_zero_iff.1 h2
+  refine ⟨⟨⟨h1, h6⟩, h1, h2⟩, ⟨h4, h4⟩, ?_⟩
+  generalize I.root (a + b * x ^ 3) 2 = X at *
+  generalize eA : c + d * x = A at *
+  generalize eB : b * c ^ 3 + -1 * 28 * a * d ^ 3 = B at *
+  field_simp
+  subst eA eB
+  ring
+
+theorem rule41_fractional_real : rule41.HoldsF .real := rule41_linear NearLaws.real
+
+theorem rule41_fractional_complex : rule41.HoldsF .complex := rule41_linear NearLaws.complex
+
 end
 
 end OSR.Rubi.S1_4_3

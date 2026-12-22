@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
@@ -123,6 +124,73 @@ theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
 
 theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
   ⟨by simp [Supported, rule1.heads, Heads.polyQ], fun E _ => rule1_linear (NearLaws.complexWith E)⟩
+
+theorem rule3_linear [CharZero 𝕜] (L : NearLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
+    (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
+    (hI : I.ext.Gives Heads.identity.sym Heads.identityMeaning) :
+    AntiderivRecHoldsF I P "x" rule3.conditions rule3.body rule3.result rule3.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule3, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n at *
+  obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
+  obtain ⟨⟨-, hD⟩, h4⟩ := hF
+  have h3 := L.pow.ne_zero _ _ hD
+  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => a + b * v, fun v => True⟩) h1 h2
+    (fun _ => rfl) (fun _ => rfl) ⟨.C a + .C b * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h3⟩ x
+  dsimp only [Heads.polynomialQuotient] at q
+  have p1 := L.shift (e := m + 1) 1 1 hD rfl (by push_cast; ring) rfl
+  rw [p1.2, zpow_one, zpow_one]
+  refine ⟨⟨⟨⟨⟨s1, x, trivial⟩, q.1⟩, p1.1⟩, h4⟩, ?_⟩
+  linear_combination P.pow (a + b * x) m * P.pow (c + d * x) n * q.2
+
+theorem rule3_v2fractional_real : CRule.HoldsFX rule3.heads rule3 .real :=
+  ⟨by simp [Supported, rule3.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule3_linear (NearLaws.realWith E) (hE Heads.polyQ (by simp [rule3.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule3.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule3.heads]) _ rfl) (hE Heads.identity (by simp [rule3.heads]) _ rfl)⟩
+
+theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
+  ⟨by simp [Supported, rule3.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule3_linear (NearLaws.complexWith E) (hE Heads.polyQ (by simp [rule3.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule3.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule3.heads]) _ rfl) (hE Heads.identity (by simp [rule3.heads]) _ rfl)⟩
+
+theorem listRule4_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" listRule4.conditions listRule4.body listRule4.result listRule4.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule4, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b at *
+  obtain ⟨-, ⟨k, hk⟩, -⟩ := hc
+  obtain ⟨⟨hX, h1⟩, h2⟩ := hF
+  have h3 := L.pow.ne_zero _ _ h1
+  have h4 := L.root_of_half _ _ k h1 (by rw [← hk]; ring)
+  have h5 := L.root_ne h4 h3
+  have p1 := L.half_pow (e := n) (k - 1) h1 (by push_cast; linear_combination hk) rfl
+  have p2 := L.int_pow (e := n + 1 * 2⁻¹) k h3 hk rfl
+  refine ⟨⟨⟨h4, h5⟩, ⟨hX, p2.1⟩, h2⟩, ?_⟩
+  rw [p1.2, p2.2, zpow_sub_one₀ h3]
+  have h6 := L.root_sq _ h4
+  generalize (c + d * x) ^ k = U
+  generalize I.root (c + d * x) 2 = r at *
+  generalize c + d * x = B at *
+  subst h6
+  field_simp
+
+theorem listRule4_v2fractional_real : CRule.HoldsFX listRule4.heads listRule4 .real :=
+  ⟨by simp [Supported, listRule4.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E _ => listRule4_linear (NearLaws.realWith E)⟩
+
+theorem listRule4_v2fractional_complex : CRule.HoldsFX listRule4.heads listRule4 .complex :=
+  ⟨by simp [Supported, listRule4.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E _ => listRule4_linear (NearLaws.complexWith E)⟩
 
 end
 

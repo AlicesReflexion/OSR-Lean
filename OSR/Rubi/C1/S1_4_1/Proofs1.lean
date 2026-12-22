@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
@@ -930,6 +931,30 @@ theorem rule13_linear [CharZero 𝕜] (L : NearLaws I P) :
 theorem rule13_fractional_real : rule13.HoldsF .real := rule13_linear NearLaws.real
 
 theorem rule13_fractional_complex : rule13.HoldsF .complex := rule13_linear NearLaws.complex
+
+theorem rule14_linear [CharZero 𝕜] (L : PolyLaws I P) :
+    AntiderivRecHoldsF I P "x" rule14.conditions rule14.body rule14.result rule14.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule14, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "a" = a, env "b" = b, env "v" = v, env "m" = m, env "c" = c,
+      env "d" = d, env "n" = n at *
+  obtain ⟨-, hm, hn, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := L.pow_of_nonint _ _ m hn h2
+  have p1 := L.alg.add (c + d * v) m n h3 h2
+  have h4 := L.pow_ne h3
+  refine ⟨p1.1, ⟨h1, h3, h4⟩, ?_⟩
+  rw [p1.2]
+  generalize P.pow (a + b * v) m = X
+  generalize P.pow (c + d * v) m = Y at *
+  generalize P.pow (c + d * v) n = Z
+  field_simp
+
+theorem rule14_fractional_complex : rule14.HoldsF .complex := rule14_linear PolyLaws.complex
 
 end
 

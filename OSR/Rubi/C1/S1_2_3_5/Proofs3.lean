@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Toolkit.LinearCombinationSums
 public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.Expr
@@ -122,6 +124,56 @@ theorem listRule10_v2fractional_real : CRule.HoldsFX listRule10.heads listRule10
 theorem listRule10_v2fractional_complex : CRule.HoldsFX listRule10.heads listRule10 .complex :=
   ⟨by simp [Supported, listRule10.heads, Heads.polyQ],
       fun E _ => listRule10_linear (Laws.complexWith E)⟩
+
+theorem rule16_linear [CharZero 𝕜] (L : PolyLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning)
+    (hX : I.ext.Gives Heads.exponent.sym Heads.exponMeaning)
+    (hS : I.ext.Gives Heads.finiteSum.sym Heads.finiteSumMeaning) :
+    AntiderivRecHoldsF I P "x" rule16.conditions rule16.body rule16.result rule16.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule16, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, true_and, and_true, Bool.and_false,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, zpow_neg, zpow_ofNat,
+    pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "c" = c, env "n2" = n2, env "p" = p at *
+  obtain ⟨rfl, ⟨s1, h1⟩, -, ⟨k, hk⟩, hk0, -, -, -, -, ⟨⟨hE, -⟩, -⟩⟩ := hc
+  obtain ⟨-, h2, h4⟩ := hF
+  have hf := (hP _ _).1 h1
+  have hN := expon_eq hX ⟨fun v => I.ext.fn "Pq" [v], fun v => I.ext.fnDefined "Pq" [v]⟩
+  dsimp only at hN
+  obtain ⟨K, hK, hn⟩ := L.pos_nat k hk hk0
+  have hK0 : (K : 𝕜) ≠ 0 := Nat.cast_ne_zero.2 hK.ne'
+  have hK1 : (K : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hK.ne'
+  have hn0 : n ≠ 0 := by rw [hn]; exact hK0
+  generalize hd : (Heads.toPoly fun v => I.ext.fn "Pq" [v]).natDegree = N at hN
+  refine sum_goal (E := I.ext) (Y := I.ext.fn "Pq" [x]) ?_ ?_ ?_
+  · exact ⟨h2, h4⟩
+  · ring
+  refine sum_classes hS hf x K hK (fun j => coeffSum I _ x (fun v => (j : 𝕜) + v * n) (fun v => v
+      * n))
+    (fun j => (I.ext.bind Heads.exponent.sym [fun v => I.ext.fn "Pq" [v]] [] + -1 * (j : 𝕜))
+        * n⁻¹ + 1)
+    (fun j => ((N : ℚ) - j) * (K : ℚ)⁻¹ + 1)
+    (fun j => by rw [hN, hn]; push_cast; field_simp; ring)
+    (fun j => by rw [hd]; field_simp; linarith)
+    (fun j k => coeff_term hC hf x (j + k * K) (k * K)
+      (by rw [hn]; push_cast; rfl) (by rw [hn]; push_cast; rfl))
+    (fun j r => ?_)
+    (by rw [hn]; ring)
+  exact ⟨⟨(intPow_nat I x j rfl).1, ⟨hE, ⟨-1, rfl, fun _ => hn0⟩⟩, r⟩,
+      congrArg₂ (· * ·) ((intPow_nat I x j rfl).2) rfl⟩
+
+theorem rule16_v2fractional_real : CRule.HoldsFX rule16.heads rule16 .real :=
+  ⟨by simp [Supported, rule16.heads, Heads.polyQ, Heads.coefficient, Heads.exponent,
+      Heads.finiteSum], fun E hE => rule16_linear (PolyLaws.realWith E) (hE Heads.polyQ (by simp [rule16.heads]) _ rfl) (hE Heads.coefficient (by simp [rule16.heads]) _ rfl) (hE Heads.exponent (by simp [rule16.heads]) _ rfl) (hE Heads.finiteSum (by simp [rule16.heads]) _ rfl)⟩
+
+theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex :=
+  ⟨by simp [Supported, rule16.heads, Heads.polyQ, Heads.coefficient, Heads.exponent,
+      Heads.finiteSum], fun E hE => rule16_linear (PolyLaws.complexWith E) (hE Heads.polyQ (by simp [rule16.heads]) _ rfl) (hE Heads.coefficient (by simp [rule16.heads]) _ rfl) (hE Heads.exponent (by simp [rule16.heads]) _ rfl) (hE Heads.finiteSum (by simp [rule16.heads]) _ rfl)⟩
 
 end
 

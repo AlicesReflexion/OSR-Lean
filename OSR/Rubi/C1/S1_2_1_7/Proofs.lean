@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
@@ -116,6 +118,149 @@ theorem rule17_nondegenerate_v2fractional_real : CRule.HoldsFX rule17_nondegener
 theorem rule17_nondegenerate_v2fractional_complex : CRule.HoldsFX rule17_nondegenerate.heads rule17_nondegenerate .complex :=
   ⟨by simp [Supported, rule17_nondegenerate.heads, rule17.heads, Heads.polyQ],
       fun E _ => rule17_nondegenerate_linear (Laws.complexWith E)⟩
+
+theorem rule1_linear [CharZero 𝕜] (L : NearLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
+    (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
+    (hI : I.ext.Gives Heads.identity.sym Heads.identityMeaning) :
+    AntiderivRecHoldsF I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule1, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_one, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -⟩ := hc
+  obtain ⟨⟨hD, -⟩, h4⟩ := hF
+  have h3 := L.pow.ne_zero _ _ hD
+  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => d + e * v, fun v => True⟩) h1 h2
+    (fun _ => rfl) (fun _ => rfl) ⟨.C d + .C e * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h3⟩ x
+  dsimp only [Heads.polynomialQuotient] at q
+  have p1 := L.shift (e := m + 1) 1 1 hD rfl (by push_cast; ring) rfl
+  rw [p1.2, zpow_one, zpow_one]
+  refine ⟨⟨⟨p1.1, ⟨⟨s1, x, trivial⟩, q.1⟩⟩, h4⟩, ?_⟩
+  linear_combination P.pow (d + e * x) m * P.pow (a + b * x + c * x ^ 2) p * q.2
+
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule1_linear (NearLaws.realWith E) (hE Heads.polyQ (by simp [rule1.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule1.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule1.heads]) _ rfl) (hE Heads.identity (by simp [rule1.heads]) _ rfl)⟩
+
+theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
+  ⟨by simp [Supported, rule1.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule1_linear (NearLaws.complexWith E) (hE Heads.polyQ (by simp [rule1.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule1.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule1.heads]) _ rfl) (hE Heads.identity (by simp [rule1.heads]) _ rfl)⟩
+
+theorem rule8_linear [CharZero 𝕜] (L : NearLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
+    (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
+    (hI : I.ext.Gives Heads.identity.sym Heads.identityMeaning) :
+    AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule8, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, zpow_ofNat, Int.cast_neg,
+    Int.cast_one, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, he, -⟩ := hc
+  obtain ⟨⟨hA, -⟩, hT⟩ := hF
+  have h3 := L.pow.ne_zero _ _ hA
+  have h4 := L.pow.ne_zero _ _ hT
+  have h5 : (e * x) * (b + c * x) = e * (b * x + c * x ^ 2) := by ring
+  have h6 : b + c * x ≠ 0 := right_ne_zero_of_mul (h5 ▸ mul_ne_zero he h4)
+  have h7 : e * ((e * x)⁻¹ * (b * x + c * x ^ 2)) = b + c * x := by
+    rw [← mul_assoc, mul_comm (e), mul_assoc, ← h5, inv_mul_cancel_left₀ h3]
+  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => b + c * v, fun v => True⟩) h1 h2
+    (fun _ => rfl) (fun _ => rfl) ⟨.C b + .C c * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x, h6⟩ x
+  dsimp only [Heads.polynomialQuotient] at q
+  have p1 := L.shift (e := m + -1 * 1) 1 (-1) hA rfl (by push_cast; ring) rfl
+  have p2 := L.shift (e := p + 1) 1 1 hT rfl (by push_cast; ring) rfl
+  rw [p1.2, p2.2, zpow_one, zpow_one, zpow_one, zpow_neg_one]
+  refine ⟨⟨⟨p1.1, ⟨⟨s1, x, trivial⟩, q.1⟩⟩, p2.1⟩, ?_⟩
+  linear_combination P.pow (e * x) m * P.pow (b * x + c * x ^ 2) p * (q.2 + I.ext.bind _ _ _ * h7)
+
+theorem rule8_v2fractional_real : CRule.HoldsFX rule8.heads rule8 .real :=
+  ⟨by simp [Supported, rule8.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule8_linear (NearLaws.realWith E) (hE Heads.polyQ (by simp [rule8.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule8.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule8.heads]) _ rfl) (hE Heads.identity (by simp [rule8.heads]) _ rfl)⟩
+
+theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex :=
+  ⟨by simp [Supported, rule8.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule8_linear (NearLaws.complexWith E) (hE Heads.polyQ (by simp [rule8.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule8.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule8.heads]) _ rfl) (hE Heads.identity (by simp [rule8.heads]) _ rfl)⟩
+
+theorem rule9_linear [CharZero 𝕜] (L : NearLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
+    (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
+    (hI : I.ext.Gives Heads.identity.sym Heads.identityMeaning) :
+    AntiderivRecHoldsF I P "x" rule9.conditions rule9.body rule9.result rule9.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule9, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, zpow_ofNat, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨s1, h1⟩, -, hq, ⟨-, h2⟩, hd, he, -⟩ := hc
+  obtain ⟨⟨hA, -⟩, hT⟩ := hF
+  have h3 := L.pow.ne_zero _ _ hA
+  have h4 := L.pow.ne_zero _ _ hT
+  have h5 : (d + e * x) * (a * e + c * d * x) = d * e * (a + b * x + c
+      * x ^ 2) := by linear_combination x * hq
+  have h6 : a * e + c * d * x ≠ 0 := right_ne_zero_of_mul (h5 ▸ mul_ne_zero (mul_ne_zero hd he) h4)
+  have h7 : d * e * ((d + e * x)⁻¹ * (a + b * x + c * x ^ 2)) = a * e + c * d * x := by
+    rw [← mul_assoc, mul_comm (d * e), mul_assoc, ← h5, inv_mul_cancel_left₀ h3]
+  have q := quotient_mul hP hQ hR hI (g := ⟨fun v => a * e + c * d * v, fun v => True⟩) h1 h2
+    (fun _ => rfl) (fun _ => rfl) ⟨.C (a * e) + .C (c * d) * .X, fun v => ⟨trivial, by simp⟩⟩ ⟨x,
+        h6⟩ x
+  dsimp only [Heads.polynomialQuotient] at q
+  have p1 := L.shift (e := m + -1 * 1) 1 (-1) hA rfl (by push_cast; ring) rfl
+  have p2 := L.shift (e := p + 1) 1 1 hT rfl (by push_cast; ring) rfl
+  rw [p1.2, p2.2, zpow_one, zpow_one, zpow_one, zpow_neg_one]
+  refine ⟨⟨⟨p1.1, ⟨⟨s1, x, trivial⟩, q.1⟩⟩, p2.1⟩, ?_⟩
+  linear_combination P.pow (d + e * x) m * P.pow (a + b * x + c * x ^ 2) p
+      * (q.2 + I.ext.bind _ _ _ * h7)
+
+theorem rule9_v2fractional_real : CRule.HoldsFX rule9.heads rule9 .real :=
+  ⟨by simp [Supported, rule9.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule9_linear (NearLaws.realWith E) (hE Heads.polyQ (by simp [rule9.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule9.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule9.heads]) _ rfl) (hE Heads.identity (by simp [rule9.heads]) _ rfl)⟩
+
+theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
+  ⟨by simp [Supported, rule9.heads, Heads.polyQ, Heads.polynomialQuotient,
+      Heads.polynomialRemainder, Heads.identity],
+      fun E hE => rule9_linear (NearLaws.complexWith E) (hE Heads.polyQ (by simp [rule9.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rule9.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rule9.heads]) _ rfl) (hE Heads.identity (by simp [rule9.heads]) _ rfl)⟩
+
+theorem rule13_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule13.conditions rule13.body rule13.result rule13.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule13, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, zpow_ofNat, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  exact ⟨⟨h3, h1, h2⟩, by ring⟩
+
+theorem rule13_v2fractional_real : CRule.HoldsFX rule13.heads rule13 .real :=
+  ⟨by simp [Supported, rule13.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E _ => rule13_linear (NearLaws.realWith E)⟩
+
+theorem rule13_v2fractional_complex : CRule.HoldsFX rule13.heads rule13 .complex :=
+  ⟨by simp [Supported, rule13.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E _ => rule13_linear (NearLaws.complexWith E)⟩
 
 end
 
