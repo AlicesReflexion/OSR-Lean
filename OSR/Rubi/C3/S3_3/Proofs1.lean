@@ -1735,6 +1735,7 @@ theorem OSR.Rubi.S3_3.rule7_linearPowerLogLinear_real : OSR.Rubi.S3_3.rule7_line
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_3.rule7_linearPowerLogLinearNondegenerate_real
@@ -1767,6 +1768,7 @@ theorem OSR.Rubi.S3_3.rule12_listRule12_fractional_real : OSR.Rubi.S3_3.rule12_l
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_3.rule12_nondegenerate_fractional_real
@@ -1784,6 +1786,7 @@ theorem OSR.Rubi.S3_3.rule12_listRule12_real : OSR.Rubi.S3_3.rule12_listRule12.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_3.rule12_nondegenerate_real
@@ -1841,6 +1844,7 @@ theorem OSR.Rubi.S3_3.rule25_listRule22_fractional_real : OSR.Rubi.S3_3.rule25_l
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_3.rule25_nondegenerate_fractional_real
@@ -1858,6 +1862,7 @@ theorem OSR.Rubi.S3_3.rule25_listRule22_real : OSR.Rubi.S3_3.rule25_listRule22.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_3.rule25_nondegenerate_real

@@ -41,6 +41,16 @@ theorem intValue?_neg_ofNat (n : ℕ) [n.AtLeastTwo] :
     intValue? (-(no_index (OfNat.ofNat n : 𝕜))) = some (-(OfNat.ofNat n)) :=
   (intValue?_eq _ _).2 (by push_cast; rfl)
 
+theorem intValue?_ofNat_mul (k : ℕ) [k.AtLeastTwo] (n : ℤ) :
+    intValue? (no_index (OfNat.ofNat k) * (n : 𝕜)) = some (OfNat.ofNat k * n) :=
+  (intValue?_eq _ _).2 (by push_cast; rfl)
+
+theorem ne_neg_one_of_nonint {p : 𝕜} (h : ∀ n : ℤ, ¬ intValue? p = some n) : ¬ p = -1 :=
+  fun e => h (-1) ((intValue?_eq _ _).2 (by push_cast; exact e))
+
+theorem exists_ofNat_mul (k : ℕ) [k.AtLeastTwo] (n : ℤ) :
+    ∃ a : ℤ, no_index (OfNat.ofNat k) * (n : 𝕜) = a := ⟨OfNat.ofNat k * n, by push_cast; rfl⟩
+
 theorem add_one_ne_zero_of_nonint {p : 𝕜} (h : ∀ n : ℤ, ¬ intValue? p = some n) : ¬ p + 1 = 0 :=
   fun e => h (-1) ((intValue?_eq _ _).2 (by push_cast; linear_combination e))
 
@@ -59,6 +69,14 @@ theorem rpow_intCast_add_one (x : ℝ) (n : ℤ) : x ^ ((n : ℝ) + 1) = x ^ (n 
   rw [← Real.rpow_intCast]; push_cast; rfl
 
 theorem cpow_intCast_add_one (x : ℂ) (n : ℤ) : x ^ ((n : ℂ) + 1) = x ^ (n + 1) := by
+  rw [← Complex.cpow_intCast]; push_cast; rfl
+
+theorem rpow_ofNat_mul (x : ℝ) (k : ℕ) [k.AtLeastTwo] (n : ℤ) :
+    x ^ (no_index (OfNat.ofNat k) * (n : ℝ)) = x ^ (OfNat.ofNat k * n : ℤ) := by
+  rw [← Real.rpow_intCast]; push_cast; rfl
+
+theorem cpow_ofNat_mul (x : ℂ) (k : ℕ) [k.AtLeastTwo] (n : ℤ) :
+    x ^ (no_index (OfNat.ofNat k) * (n : ℂ)) = x ^ (OfNat.ofNat k * n : ℤ) := by
   rw [← Complex.cpow_intCast]; push_cast; rfl
 
 theorem exists_intCast_add_one {𝕜 : Type} [NontriviallyNormedField 𝕜] (n : ℤ) :

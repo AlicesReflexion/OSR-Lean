@@ -2038,6 +2038,7 @@ theorem OSR.Rubi.S7_3_5.rule7_listRule7Section7_3_2_real : OSR.Rubi.S7_3_5.rule7
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_5.rule7_listRule7Section7_3_2_nondegenerate_real
@@ -2053,6 +2054,7 @@ theorem OSR.Rubi.S7_3_5.rule8_listRule8Section7_3_2_real : OSR.Rubi.S7_3_5.rule8
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_5.rule8_listRule8Section7_3_2_nondegenerate_real
@@ -2143,6 +2145,7 @@ theorem OSR.Rubi.S7_3_5.rule7_listRule7_real : OSR.Rubi.S7_3_5.rule7_listRule7.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_5.rule7_listRule7Section7_3_2_nondegenerate_real
@@ -2158,6 +2161,7 @@ theorem OSR.Rubi.S7_3_5.rule8_listRule8_real : OSR.Rubi.S7_3_5.rule8_listRule8.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_5.rule8_listRule8Section7_3_2_nondegenerate_real

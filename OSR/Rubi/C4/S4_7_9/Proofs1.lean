@@ -1914,6 +1914,7 @@ theorem OSR.Rubi.S4_7_9.rule11_listRule11_complex : OSR.Rubi.S4_7_9.rule11_listR
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1929,6 +1930,7 @@ theorem OSR.Rubi.S4_7_9.rule11_listRule11_real : OSR.Rubi.S4_7_9.rule11_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_7_9.rule11_nondegenerate_real
@@ -1943,6 +1945,7 @@ theorem OSR.Rubi.S4_7_9.rule12_listRule12_complex : OSR.Rubi.S4_7_9.rule12_listR
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1958,6 +1961,7 @@ theorem OSR.Rubi.S4_7_9.rule12_listRule12_real : OSR.Rubi.S4_7_9.rule12_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_7_9.rule12_nondegenerate_real

@@ -78,6 +78,7 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
     symbolic = any(symbolic_power(c) for c in new)
     integers = [k for k, c in enumerate(use) if symbolic and c.startswith("(.int ")]
     last = ["assumption", "exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)",
+            "exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)",
             "exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)", "grind"]
     if domain == "complex":
         last.append("(intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; "
@@ -93,11 +94,13 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
     if integers:
         ev += (", OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, "
                "OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, "
-               "OSR.Calculus.exists_intCast_add_one, Real.rpow_intCast, Complex.cpow_intCast, " + ", ".join(
+               "OSR.Calculus.exists_intCast_add_one, OSR.Calculus.intValue?_ofNat_mul, "
+               "OSR.Calculus.exists_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, " + ", ".join(
                    f"h{k}" for k in integers))
         at = " ".join(f"h{k}" for k in range(len(use)) if k not in integers)
         last.insert(1, "exact zpow_ne_zero _ (by assumption)")
-        last.insert(2, "exact ⟨_, rfl⟩")
+        last.insert(2, "exact zpow_ne_zero _ (by norm_num)")
+        last.insert(3, "exact ⟨_, rfl⟩")
     lines.append(f"      norm_num [{holds}, {ev}, OSR.Interp.{domain}] at {at} ⊢ <;>")
     lines.append("        (repeat' apply And.intro) <;> first" + "".join(f"\n        | {t}" for t in last) + ")")
     return "\n".join(lines) + f"\n    {theorem}\n"

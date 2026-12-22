@@ -707,6 +707,7 @@ theorem OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX_real : OSR.Rubi.S3_4.rule3
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverXNondegenerate_real

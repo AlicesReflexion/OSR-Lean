@@ -684,6 +684,7 @@ theorem OSR.Rubi.S4_5_2_1.rule34_source_real : OSR.Rubi.S4_5_2_1.rule34_source.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_5_2_1.rule34_sourceNondegenerate_real

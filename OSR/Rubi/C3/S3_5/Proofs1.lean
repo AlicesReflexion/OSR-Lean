@@ -711,6 +711,7 @@ theorem OSR.Rubi.S3_5.rule5_powerLogLog_real : OSR.Rubi.S3_5.rule5_powerLogLog.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_5.rule5_powerLogLogNondegenerate_real
@@ -729,6 +730,7 @@ theorem OSR.Rubi.S3_5.rule23_fractional_real : OSR.Rubi.S3_5.rule23.HoldsF .real
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_5.rule23_nondegenerate_fractional_real
@@ -747,6 +749,7 @@ theorem OSR.Rubi.S3_5.rule23_real : OSR.Rubi.S3_5.rule23.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_5.rule23_nondegenerate_real

@@ -206,6 +206,7 @@ theorem OSR.Rubi.S5_3_7.rule51_real : OSR.Rubi.S5_3_7.rule51.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S5_3_7.rule51_nondegenerate_real

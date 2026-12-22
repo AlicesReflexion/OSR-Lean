@@ -1674,6 +1674,7 @@ theorem OSR.Rubi.S4_5_2_1.rule24_real : OSR.Rubi.S4_5_2_1.rule24.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_5_2_1.rule24_nondegenerate_real
@@ -1691,6 +1692,7 @@ theorem OSR.Rubi.S4_5_2_1.rule14_source_real : OSR.Rubi.S4_5_2_1.rule14_source.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_5_2_1.rule14_sourceNondegenerate_real

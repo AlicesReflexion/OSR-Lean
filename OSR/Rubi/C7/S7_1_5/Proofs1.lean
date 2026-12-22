@@ -981,6 +981,7 @@ theorem OSR.Rubi.S7_1_5.rule17_listRule11_fractional_real : OSR.Rubi.S7_1_5.rule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_5.rule17_nondegenerate_fractional_real
@@ -998,6 +999,7 @@ theorem OSR.Rubi.S7_1_5.rule17_listRule11_real : OSR.Rubi.S7_1_5.rule17_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_5.rule17_nondegenerate_real
@@ -1013,6 +1015,7 @@ theorem OSR.Rubi.S7_1_5.rule2_listRule2_fractional_complex : OSR.Rubi.S7_1_5.rul
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1029,6 +1032,7 @@ theorem OSR.Rubi.S7_1_5.rule2_listRule2_fractional_real : OSR.Rubi.S7_1_5.rule2_
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_5.rule2_nondegenerate_fractional_real
@@ -1044,6 +1048,7 @@ theorem OSR.Rubi.S7_1_5.rule2_listRule2_real : OSR.Rubi.S7_1_5.rule2_listRule2.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_5.rule2_nondegenerate_real
@@ -1062,6 +1067,7 @@ theorem OSR.Rubi.S7_1_5.rule14_listRule8_real : OSR.Rubi.S7_1_5.rule14_listRule8
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_5.rule14_nondegenerate_real

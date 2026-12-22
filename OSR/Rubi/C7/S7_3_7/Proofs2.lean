@@ -2759,6 +2759,7 @@ theorem OSR.Rubi.S7_3_7.rule35_miscellaneous_real : OSR.Rubi.S7_3_7.rule35_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule35_miscellaneousNondegenerate_real
@@ -2774,6 +2775,7 @@ theorem OSR.Rubi.S7_3_7.rule36_miscellaneous_real : OSR.Rubi.S7_3_7.rule36_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule36_miscellaneousNondegenerate_real
@@ -2789,6 +2791,7 @@ theorem OSR.Rubi.S7_3_7.rule39_miscellaneous_real : OSR.Rubi.S7_3_7.rule39_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule39_miscellaneousNondegenerate_real
@@ -2804,6 +2807,7 @@ theorem OSR.Rubi.S7_3_7.rule40_miscellaneous_real : OSR.Rubi.S7_3_7.rule40_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule40_miscellaneousNondegenerate_real
@@ -2819,6 +2823,7 @@ theorem OSR.Rubi.S7_3_7.rule41_miscellaneous_real : OSR.Rubi.S7_3_7.rule41_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule41_miscellaneousNondegenerate_real
@@ -2834,6 +2839,7 @@ theorem OSR.Rubi.S7_3_7.rule42_miscellaneous_real : OSR.Rubi.S7_3_7.rule42_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule42_miscellaneousNondegenerate_real
@@ -2849,6 +2855,7 @@ theorem OSR.Rubi.S7_3_7.rule47_miscellaneous_real : OSR.Rubi.S7_3_7.rule47_misce
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule47_miscellaneousNondegenerate_real
@@ -2864,6 +2871,7 @@ theorem OSR.Rubi.S7_3_7.rule35_real : OSR.Rubi.S7_3_7.rule35.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule35_miscellaneousNondegenerate_real
@@ -2879,6 +2887,7 @@ theorem OSR.Rubi.S7_3_7.rule36_real : OSR.Rubi.S7_3_7.rule36.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule36_miscellaneousNondegenerate_real
@@ -2894,6 +2903,7 @@ theorem OSR.Rubi.S7_3_7.rule39_listRule37_real : OSR.Rubi.S7_3_7.rule39_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule39_miscellaneousNondegenerate_real
@@ -2909,6 +2919,7 @@ theorem OSR.Rubi.S7_3_7.rule40_listRule38_real : OSR.Rubi.S7_3_7.rule40_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule40_miscellaneousNondegenerate_real
@@ -2924,6 +2935,7 @@ theorem OSR.Rubi.S7_3_7.rule41_listRule39_real : OSR.Rubi.S7_3_7.rule41_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule41_miscellaneousNondegenerate_real
@@ -2939,6 +2951,7 @@ theorem OSR.Rubi.S7_3_7.rule42_listRule40_real : OSR.Rubi.S7_3_7.rule42_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule42_miscellaneousNondegenerate_real
@@ -2954,6 +2967,7 @@ theorem OSR.Rubi.S7_3_7.rule47_listRule45_real : OSR.Rubi.S7_3_7.rule47_listRule
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_7.rule47_miscellaneousNondegenerate_real

@@ -1034,6 +1034,7 @@ theorem OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_real : OSR.Rubi.S7_3_4.r
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate_real
@@ -1053,6 +1054,7 @@ theorem OSR.Rubi.S7_3_4.rule128_listRule116_real : OSR.Rubi.S7_3_4.rule128_listR
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate_real

@@ -1479,6 +1479,7 @@ theorem OSR.Rubi.S4_1_0_3.rule10_fractional_complex : OSR.Rubi.S4_1_0_3.rule10.H
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1496,6 +1497,7 @@ theorem OSR.Rubi.S4_1_0_3.rule10_fractional_real : OSR.Rubi.S4_1_0_3.rule10.Hold
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule10_nondegenerate_fractional_real
@@ -1512,6 +1514,7 @@ theorem OSR.Rubi.S4_1_0_3.rule10_real : OSR.Rubi.S4_1_0_3.rule10.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule10_nondegenerate_real
@@ -1538,6 +1541,7 @@ theorem OSR.Rubi.S4_1_0_3.rule7_fractional_complex : OSR.Rubi.S4_1_0_3.rule7.Hol
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1555,6 +1559,7 @@ theorem OSR.Rubi.S4_1_0_3.rule7_fractional_real : OSR.Rubi.S4_1_0_3.rule7.HoldsF
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule7_nondegenerate_fractional_real
@@ -1571,6 +1576,7 @@ theorem OSR.Rubi.S4_1_0_3.rule7_real : OSR.Rubi.S4_1_0_3.rule7.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule7_nondegenerate_real
@@ -1586,6 +1592,7 @@ theorem OSR.Rubi.S4_1_0_3.rule8_fractional_complex : OSR.Rubi.S4_1_0_3.rule8.Hol
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1602,6 +1609,7 @@ theorem OSR.Rubi.S4_1_0_3.rule8_fractional_real : OSR.Rubi.S4_1_0_3.rule8.HoldsF
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule8_nondegenerate_fractional_real
@@ -1617,6 +1625,7 @@ theorem OSR.Rubi.S4_1_0_3.rule8_real : OSR.Rubi.S4_1_0_3.rule8.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule8_nondegenerate_real
@@ -1633,6 +1642,7 @@ theorem OSR.Rubi.S4_1_0_3.rule9_fractional_complex : OSR.Rubi.S4_1_0_3.rule9.Hol
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
@@ -1650,6 +1660,7 @@ theorem OSR.Rubi.S4_1_0_3.rule9_fractional_real : OSR.Rubi.S4_1_0_3.rule9.HoldsF
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule9_nondegenerate_fractional_real
@@ -1666,6 +1677,7 @@ theorem OSR.Rubi.S4_1_0_3.rule9_real : OSR.Rubi.S4_1_0_3.rule9.Holds .real :=
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_0_3.rule9_nondegenerate_real

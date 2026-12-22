@@ -733,6 +733,7 @@ theorem OSR.Rubi.S3_4.rule10_powerLogBinomial_fractional_real : OSR.Rubi.S3_4.ru
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate_fractional_real
@@ -748,6 +749,7 @@ theorem OSR.Rubi.S3_4.rule10_powerLogBinomial_real : OSR.Rubi.S3_4.rule10_powerL
         (repeat' apply And.intro) <;> first
         | assumption
         | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate_real
