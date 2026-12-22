@@ -4416,6 +4416,7 @@
 =4416	points left out: RUBI substitutes y = Cosh[w]/d. Over ℝ, u may be defined on the values of Cosh alone; where Sinh[w] = 0 the new integrand u[d y] may then have no value on one side of the value of y, although the integrand has one. Over ℂ the rule also holds at these points, but the exclusion applies to the whole rule.
 =4417	points left out: RUBI substitutes y = Sin[w]/d. Over ℝ, u may be defined on the values of Sin alone; where Cos[w] = 0 the new integrand u[d y] may then have no value on one side of the value of y, although the integrand has one. Over ℂ the rule also holds at these points, but the exclusion applies to the whole rule.
 =4418	points left out: RUBI substitutes y = Cos[w]/d. Over ℝ, u may be defined on the values of Cos alone; where Sin[w] = 0 the new integrand u[d y] may then have no value on one side of the value of y, although the integrand has one. Over ℂ the rule also holds at these points, but the exclusion applies to the whole rule.
+=4419	points left out: RUBI substitutes y = tan[w]/d, and tan[w] has no value where cos[w] = 0, although the integrand can have one.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -13479,10 +13480,10 @@ integration.rubi_4_1_6_r55	=2397	=2398	free factor: RUBI's FreeFactors[Tan[(d + 
 integration.rubi_4_1_6_r56	=2397	=2398	free factor: RUBI's FreeFactors[Cot[(d + e x)/2 + Pi/4], x] is the product of its factors free of x, a constant that depends on how the term is written. It is stated as a constant f (a function metavariable of the term's parameters) with the condition f ≠ 0. More general than RUBI's: the statement is for every nonzero constant, RUBI's included. A counterexample refutes the rule as RUBI applies it only if its f is RUBI's: 1 for a function of a linear term, or the factor -1, i, or -i that Mathematica takes out of it, as in tan(-x) = -tan(x) and tan(i x) = i tanh(x).	=3245	=13	conditions: RUBI's EqQ[Add[a, Multiply[-1, c]], 0]; NeQ[Add[a, Multiply[-1, b]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1670	=791
 integration.rubi_4_1_6_r57	=2397	=2398	free factor: RUBI's FreeFactors[Tan[(d + e x)/2], x] is the product of its factors free of x, a constant that depends on how the term is written. It is stated as a constant f (a function metavariable of the term's parameters) with the condition f ≠ 0. More general than RUBI's: the statement is for every nonzero constant, RUBI's included. A counterexample refutes the rule as RUBI applies it only if its f is RUBI's: 1 for a function of a linear term, or the factor -1, i, or -i that Mathematica takes out of it, as in tan(-x) = -tan(x) and tan(i x) = i tanh(x).	=3245	=13	=2900	=1670	=791
 integration.rubi_4_1_7_r35	=2397	=2398	=3010	nonzero: RUBI's pattern cannot match with b = 0 or f = 0 or B = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, f ≠ 0, B ≠ 0, which RUBI's rule leaves to its pattern.	=13	=1653	=71	=1670	=1654	matching: the optional wildcards a., b., e., f., A. and B. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
-integration.rubi_4_1_7_r36	=2397	=2398	=3010	=3246	=13	=1670	=780
+integration.rubi_4_1_7_r36	=2397	=2398	=3010	=3246	=4419	=13	=1670	=780
 integration.rubi_4_1_7_r37	=2397	=2398	=3011	=3246	=13	=1653	=1670	=1654	=3013
 integration.rubi_4_1_7_r38	=2397	=2398	=3014	=3247	=13	=2898	=85	=1670	=2384
-integration.rubi_4_1_7_r39	=2397	=2398	=3010	=3247	=13	=3015	=120	=1670	=3016
+integration.rubi_4_1_7_r39	=2397	=2398	=3010	=3247	=4419	=13	=3015	=120	=1670	=3016
 integration.rubi_4_1_7_r40	=2397	=2398	=3011	=3248	=13	=3017	=85	=1670	=1654	=3016
 integration.rubi_4_1_7_r41	=2397	=2398	=3014	=3249	=3018	=13	=2019	=1670	=1746	=3019
 integration.rubi_4_1_7_r42	=2397	=2398	=3011	=3247	=13	=2898	=85	=1670	=2384
@@ -13501,13 +13502,13 @@ integration.rubi_4_1_7_r54	=2397	=2398	=3011	nonzero: RUBI's pattern cannot matc
 integration.rubi_4_1_7_r55	=2397	=2398	=3020	nonzero: RUBI's pattern cannot match with f = 0 or m = 0 or b = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, m ≠ 0, b ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=13	=3022	=104	=1670	=2384
 integration.rubi_4_1_7_r56	=2397	=2398	=3011	nonzero: RUBI's pattern cannot match with f = 0 or m = 0 or b = 0 or c = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, m ≠ 0, b ≠ 0, c ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=13	=3023	=85	=1670	=3024
 integration.rubi_4_1_7_r57	=2397	=2398	=2399	=3011	=3252	=2400	=2653	=2649	=13	=3025	=1670	=1654	=2651
-integration.rubi_4_1_7_r58	=2397	=2398	=3010	=3253	=13	=82	=71	=1670	=3013
+integration.rubi_4_1_7_r58	=2397	=2398	=3010	=3253	=4419	=13	=82	=71	=1670	=3013
 integration.rubi_4_1_7_r59	=2397	=2398	=3010	=3253	=13	=3026	=1670	=780
-integration.rubi_4_1_7_r60	=2397	=2398	=3010	nonzero: RUBI's pattern cannot match with a = 0 or b = 0 or f = 0 or n = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions a ≠ 0, b ≠ 0, f ≠ 0, n ≠ 0, which RUBI's rule leaves to its pattern.	=13	=3027	=127	=1670	=780
+integration.rubi_4_1_7_r60	=2397	=2398	=3010	nonzero: RUBI's pattern cannot match with a = 0 or b = 0 or f = 0 or n = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions a ≠ 0, b ≠ 0, f ≠ 0, n ≠ 0, which RUBI's rule leaves to its pattern.	=4419	=13	=3027	=127	=1670	=780
 integration.rubi_4_1_7_r61	=2397	=2398	=3014	=3247	=13	=2898	=85	=1670	=2384
 integration.rubi_4_1_7_r62	=2397	=2398	=3014	=3254	=13	=3022	=104	=1670	=2384
-integration.rubi_4_1_7_r63	=2397	=2398	=3010	=3247	=13	=3015	=120	=1670	=3016
-integration.rubi_4_1_7_r64	=2397	=2398	=3010	=3254	=13	=3021	=117	=1670	=3016
+integration.rubi_4_1_7_r63	=2397	=2398	=3010	=3247	=4419	=13	=3015	=120	=1670	=3016
+integration.rubi_4_1_7_r64	=2397	=2398	=3010	=3254	=4419	=13	=3021	=117	=1670	=3016
 integration.rubi_4_1_7_r65	=2397	=2398	=3010	=3247	=3028	=13	conditions: RUBI's IntegerQ[Multiply[m, Power[2, -1]]]; IntegerQ[Add[p, Multiply[-1, 1, Power[2, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1700	=1670	=908
 integration.rubi_4_1_7_r66	=2397	=2398	=3011	=3255	=13	conditions: RUBI's IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]; Or[Or[Or[EqQ[n, 4], GtQ[m, 0]], IGtQ[p, 0]], IntegersQ[m, p]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1670	=3024
 integration.rubi_4_1_7_r67	=2397	=2398	=3010	=3247	=13	=3015	=120	=1670	=3016

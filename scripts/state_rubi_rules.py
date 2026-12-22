@@ -235,6 +235,14 @@ def _by_parts(section: str, function: str, factor: str) -> dict:
     return {f"rubi:8 Special functions/{section}:{n}": ([e], why) for n, e in at.items()}
 
 
+def _tangents(section: str, argument: str, rules: tuple) -> dict:
+    """The rules with y = tan[w]/d whose integrands have values where cos[w] = 0."""
+    return {f"rubi:{section}:{n}": (
+        [f"Cos[{argument}]"],
+        "RUBI substitutes y = tan[w]/d, and tan[w] has no value where cos[w] = 0, although the "
+        "integrand can have one.") for n in rules}
+
+
 def _half_angles(section: str, inverse: str, factors: dict) -> dict:
     """The rules for powers of a + b `inverse`[c + d x^2]: factor of the result -> rules."""
     return {f"rubi:{section}:{n}": (
@@ -267,6 +275,9 @@ EXCLUDED_POINTS = {
     **_unknown_functions(
         "rubi@" + RELEASE + ":4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m:{}",
         "Add[e, Multiply[f, x]]", {("Sin", "Cos"): (59,), ("Cos", "Sin"): (60,)}),
+    **_tangents(
+        "4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p",
+        "Add[e, Multiply[f, x]]", (36, 39, 58, 60, 63, 64)),
     **_half_angles(
         "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
         "7.2.6 Miscellaneous inverse hyperbolic cosine", "ArcCosh",
