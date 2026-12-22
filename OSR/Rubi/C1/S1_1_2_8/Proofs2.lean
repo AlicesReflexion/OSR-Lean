@@ -307,22 +307,6 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem r1128c48_real_empty (env : String → ℝ) (gs : ∀ c ∈ rule48.conditions, c.Holds Interp.real env) (z : ℝ) :
-    ¬Defined Interp.real (Function.update env "x" z) rule48.body := by
-  intro src
-  have g := gs rule48.conditions[5] (by exact List.getElem_mem ..)
-  projectNum [rule48,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none] at g
-  rcases hn : intValue? (env "n") with _|k
-  · projectNum [rule48,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none,hn] at src
-  rcases hp : intValue? (env "p") with _|l
-  · projectNum [rule48,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none,hp] at src
-  rw [(intValue?_eq _ _).1 hn,(intValue?_eq _ _).1 hp,←Int.cast_add,Toolkit.splitInt] at g
-  simp at g
-
-theorem rule48_real : rule48.Holds .real := by
-  intro env gs t src
-  exact (r1128c48_real_empty env gs t src.self_of_nhds).elim
-
 end
 
 section

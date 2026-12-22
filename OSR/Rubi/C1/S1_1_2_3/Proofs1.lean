@@ -129,22 +129,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem r1123c16_real_empty (env : String → ℝ) (gs : ∀ c ∈ Toolkit.r1123c16.conditions, c.Holds Interp.real env) (z : ℝ) :
-    ¬ Defined Interp.real (Function.update env "x" z) Toolkit.r1123c16.body := Toolkit.empty _ env gs z
-
-theorem r1123c16_complex_empty (env : String → ℂ) (gs : ∀ c ∈ Toolkit.r1123c16.conditions, c.Holds Interp.complex env) (z : ℂ) :
-    ¬ Defined Interp.complex (Function.update env "x" z) Toolkit.r1123c16.body := Toolkit.empty _ env gs z
-
-theorem rule16_real : rule16.Holds .real := by
-  show Toolkit.r1123c16.Holds .real
-  intro env gs t source
-  exact (r1123c16_real_empty env gs t source.self_of_nhds).elim
-
-theorem rule16_complex : rule16.Holds .complex := by
-  show Toolkit.r1123c16.Holds .complex
-  intro env gs t source
-  exact (r1123c16_complex_empty env gs t source.self_of_nhds).elim
-
 /-- Native real powers admit a nonzero integrand near 1 for the given
 fractional exponent. The printed primitive divides by a*c=0. -/
 theorem r1123c16_native_fractional :

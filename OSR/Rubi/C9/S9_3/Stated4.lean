@@ -72,56 +72,6 @@ def rule2 : CRule where
 /-- The heads `rule2` uses, with their registered meanings. -/
 noncomputable def rule2.heads : List OSR.HeadSem := []
 
-/-- RUBI 9.4 #3 -/
-def rule3 : CRule where
-  id := "integration.rubi_9_4_r3"; legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:3"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))])))) (.var "n")) (.pow (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x"))) (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1))))
-  result := (.var "I1")
-  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))])))) (.var "n")) (.pow (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x"))) (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "n", "A", "B", "C"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "e")) (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "C")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))))) (.int 0),
-    .or (.nint (.var "n")) (.ge (.int 0) (.var "n")),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "B") (.int 0),
-    .ne (.var "C") (.int 0)]
-  priority := 208141
-  description := "RUBI 9.4 #3"
-  provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:3" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#3"
-
-/-- The heads `rule3` uses, with their registered meanings. -/
-noncomputable def rule3.heads : List OSR.HeadSem := []
-
-/-- RUBI 9.4 #4 -/
-def rule4 : CRule where
-  id := "integration.rubi_9_4_r4"; legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:4"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))])))) (.var "n")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1))))
-  result := (.var "I1")
-  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))])))) (.var "n")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "n", "A", "C"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
-    .or (.nint (.var "n")) (.ge (.int 0) (.var "n")),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "A") (.int 0),
-    .ne (.var "C") (.int 0)]
-  priority := 208142
-  description := "RUBI 9.4 #4"
-  provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:4" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#4"
-
-/-- The heads `rule4` uses, with their registered meanings. -/
-noncomputable def rule4.heads : List OSR.HeadSem := []
-
 /-- RUBI 9.3 #6 -/
 def rule5 : CRule where
   id := "integration.rubi_9_3_r6"; legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:6"
@@ -188,27 +138,6 @@ def rule8 : CRule where
 
 /-- The heads `rule8` uses, with their registered meanings. -/
 noncomputable def rule8.heads : List OSR.HeadSem := [OSR.Heads.derivative]
-
-/-- RUBI 9.4 #7 -/
-def rule12 : CRule where
-  id := "integration.rubi_9_4_r7"; legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.fn "u" (.args [(.var "x")])) (.var "n"))) (.fn "v" (.args [(.var "x")]))) (.var "p"))) (.fn "w" (.args [(.var "x")])))
-  result := (.var "I1")
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "p")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.app2 .mul (.int (-1)) (.var "n"))) (.fn "v" (.args [(.var "x")])))) (.var "p"))) (.fn "w" (.args [(.var "x")]))))]
-  independent := ["m", "a", "n", "p"]
-  conditions := [.int (.var "p"),
-    .ge (.int 0) (.var "n"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
-  priority := 208150
-  description := "RUBI 9.4 #7"
-  provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#7"
-
-/-- The heads `rule12` uses, with their registered meanings. -/
-noncomputable def rule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 9.3 #14 -/
 def rule13 : CRule where
@@ -869,28 +798,6 @@ def rule43 : CRule where
 /-- The heads `rule43` uses, with their registered meanings. -/
 noncomputable def rule43.heads : List OSR.HeadSem := []
 
-/-- RUBI 9.3 #42 -/
-def rule46 : CRule where
-  id := "integration.rubi_9_3_r42"; legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:42"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "r"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "s")))) (.var "m")))
-  result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "r"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "s")))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.var "r") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.var "m") (.var "r")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r")))))) (.var "m"))))]
-  independent := ["a", "r", "b", "s", "m"]
-  conditions := [.nint (.var "m"),
-    .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "r") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "s") (.int 0),
-    .int (.fn "k" (.args [(.var "m")]))]
-  priority := 208183
-  description := "RUBI 9.3 #42"
-  provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:42" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#42"
-
-/-- The heads `rule46` uses, with their registered meanings. -/
-noncomputable def rule46.heads : List OSR.HeadSem := []
-
 /-- RUBI 9.3 #43 -/
 def rule47 : CRule where
   id := "integration.rubi_9_3_r43"; legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:43"
@@ -1004,61 +911,6 @@ def rule55 : CRule where
 
 /-- The heads `rule55` uses, with their registered meanings. -/
 noncomputable def rule55.heads : List OSR.HeadSem := [OSR.Heads.denominator]
-
-/-- RUBI 9.3 #52 -/
-def rule56 : CRule where
-  id := "integration.rubi_9_3_r52"; legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52"
-  shape := .antiderivSubst; x := "x"
-  body := (.fn "f" (.args [(.var "x"), (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))]))
-  result := (.app2 .mul (.int 2) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "f" (.args [(.app2 .mul (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.var "a") (.int 2))) (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int (-1)))), (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.app2 .root (.var "a") (.int 2))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.var "x")))) (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int (-1))))])) (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.app2 .root (.var "a") (.int 2))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.var "x")))) (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.pow (.var "x") (.int 2))))) (.pow (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
-  substs := [("I1", (.app2 .mul (.app2 .add (.app2 .mul (.int (-1)) (.app2 .root (.var "a") (.int 2))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.var "x") (.int (-1)))))]
-  independent := ["a", "b", "c"]
-  conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 0),
-    .gt (.var "a") (.int 0)]
-  priority := 208193
-  description := "RUBI 9.3 #52"
-  provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#52"
-
-/-- The heads `rule56` uses, with their registered meanings. -/
-noncomputable def rule56.heads : List OSR.HeadSem := []
-
-/-- RUBI 9.3 #53 -/
-def rule57 : CRule where
-  id := "integration.rubi_9_3_r53"; legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:53"
-  shape := .antiderivSubst; x := "x"
-  body := (.fn "f" (.args [(.var "x"), (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))]))
-  result := (.app2 .mul (.int 2) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "f" (.args [(.app2 .mul (.app2 .add (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.var "c") (.int 2))) (.var "x"))) (.int (-1)))), (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.app2 .root (.var "c") (.int 2))) (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.app2 .root (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.var "c") (.int 2))) (.var "x"))) (.int (-1))))])) (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.app2 .root (.var "c") (.int 2))) (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.app2 .root (.var "c") (.int 2)) (.pow (.var "x") (.int 2))))) (.pow (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.var "c") (.int 2))) (.var "x"))) (.int 2)) (.int (-1)))))]
-  substs := [("I1", (.app2 .add (.app2 .mul (.app2 .root (.var "c") (.int 2)) (.var "x")) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))))]
-  independent := ["a", "b", "c"]
-  conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 0),
-    .gt (.var "c") (.int 0)]
-  priority := 208194
-  description := "RUBI 9.3 #53"
-  provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:53" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#53"
-
-/-- The heads `rule57` uses, with their registered meanings. -/
-noncomputable def rule57.heads : List OSR.HeadSem := []
-
-/-- RUBI 9.3 #54 -/
-def rule58 : CRule where
-  id := "integration.rubi_9_3_r54"; legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:54"
-  shape := .antiderivSubst; x := "x"
-  body := (.fn "f" (.args [(.var "x"), (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))]))
-  result := (.app2 .mul (.int 2) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.fn "f" (.args [(.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 2)))) (.app2 .mul (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 2))) (.pow (.var "x") (.int 2))))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2))))) (.int (-1)))), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 2))) (.var "x")) (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int (-1))))])) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 2))) (.var "x")) (.pow (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))))]
-  substs := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .add (.app2 .add (.var "b") (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 2)))) (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))) (.int (-1)))))]
-  independent := ["a", "b", "c"]
-  conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 0),
-    .gt (.int 0) (.var "a"),
-    .gt (.int 0) (.var "c")]
-  priority := 208195
-  description := "RUBI 9.3 #54"
-  provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:54" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#54"
-
-/-- The heads `rule58` uses, with their registered meanings. -/
-noncomputable def rule58.heads : List OSR.HeadSem := []
 
 /-- RUBI 9.3 #56 -/
 def rule60 : CRule where

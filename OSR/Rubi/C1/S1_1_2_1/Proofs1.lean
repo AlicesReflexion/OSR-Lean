@@ -42,14 +42,6 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem r1121c2_real_empty (env : String → ℝ) (_gs : ∀ c ∈ rule2.conditions, c.Holds Interp.real env) (z : ℝ) :
-    ¬Defined Interp.real (Function.update env "x" z) rule2.body := by
-  projectNum [rule2,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none]
-
-theorem rule2_real : rule2.Holds .real := by
-  intro env gs t src
-  exact (r1121c2_real_empty env gs t src.self_of_nhds).elim
-
 end
 
 section
@@ -58,23 +50,6 @@ open Lean.Parser.Tactic
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-theorem halfRaise_empty (env : String → ℝ)
-    (gs : ∀ g∈rule3.conditions, g.Holds .real env) (v : ℝ) :
-    ¬Defined Interp.real (Function.update env "x" v) rule3.body := by
-  intro src
-  obtain ⟨_,_,j,hj,_⟩ := src
-  have po : env "p" = (j:ℝ) := (intValue?_eq ..).1 hj
-  obtain ⟨_,k,hk⟩ := gs rule3.conditions[0] (by exact List.getElem_mem ..)
-  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using Toolkit.intValue_real_intCast (-1)
-  have h := (intValue?_eq ..).1 hk
-  projectNum [rule3,eval,Interp.real,neg,po] at h
-  have ee : (2*j+3:ℤ)=2*k := by exact_mod_cast (show 2*(j:ℝ)+3=2*(k:ℝ) by linarith)
-  omega
-
-theorem rule3_real : rule3.Holds .real := by
-  intro env gs t src
-  exact (halfRaise_empty env gs t src.self_of_nhds).elim
 
 theorem lower_active : Toolkit.lp54QuadraticBounds_Active Toolkit.lower := by
   have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2

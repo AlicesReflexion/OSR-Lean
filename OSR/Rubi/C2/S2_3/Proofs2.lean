@@ -50,19 +50,6 @@ macro_rules
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 variable {K : Type} [RCLike K]
 
-theorem quadratic_flat (sep : ∀ n : ℤ, n ≠ 0 → 1 ≤ ‖(n : K)‖) {a b c t : K}
-    (hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, a+b*w+c*w^2 = n) : c = 0 := by
-  have hd (w : K) : HasDerivAt (fun v => a+b*v+c*v^2) (b+c*(2*w)) w := by
-    convert ((((hasDerivAt_id w).const_mul b).const_add a).add
-      (((hasDerivAt_id w).pow 2).const_mul c)) using 1
-    · funext v; rfl
-    · simp
-  have zero := Toolkit.eventually_deriv_zero sep
-    (Filter.Eventually.of_forall hd) hi
-  obtain ⟨v, hvt, hv⟩ := Toolkit.exists_ne_of_eventually zero
-  have both : c*(v-t) = 0 := by linear_combination (hv-zero.self_of_nhds) / 2
-  exact (mul_eq_zero.mp both).resolve_right (sub_ne_zero.mpr hvt)
-
 end
 
 section
@@ -90,32 +77,6 @@ macro_rules
 | `(tactic| miscSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 variable {K : Type} [RCLike K]
-
-theorem rule41_nondegenerate_real : rule41_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule41_nondegenerate.conditions rule41_nondegenerate.body rule41_nondegenerate.result rule41_nondegenerate.integrals
-  intro env hc t hF
-  have i2 : Interp.real.toInt? (2 : ℝ) = some 2 := (Interp.real.toInt?_eq _ _).2 (by norm_num)
-  have hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, env "a" + env "b"*w + env "c"*w^2 = n := by
-    filter_upwards [hF] with w hw
-    miscSimp [rule41_nondegenerate, Defined, eval, i2] at hw
-    obtain ⟨k,hk,_⟩ := hw
-    exact ⟨k, (Interp.real.toInt?_eq _ _).mp hk⟩
-  have g0 := hc (.ne (.app2 .mul (.int 4) (.var "c")) (.int 0)) (by simp [rule41_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2] at g0
-  exact (g0 (quadratic_flat Toolkit.one_le_norm_intCast_real hi)).elim
-
-theorem rule41_nondegenerate_complex : rule41_nondegenerate.Holds .complex := by
-  show AntiderivRecHolds Interp.complex "x" rule41_nondegenerate.conditions rule41_nondegenerate.body rule41_nondegenerate.result rule41_nondegenerate.integrals
-  intro env hc t hF
-  have i2 : Interp.complex.toInt? (2 : ℂ) = some 2 := (Interp.complex.toInt?_eq _ _).2 (by norm_num)
-  have hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, env "a" + env "b"*w + env "c"*w^2 = n := by
-    filter_upwards [hF] with w hw
-    miscSimp [rule41_nondegenerate, Defined, eval, i2] at hw
-    obtain ⟨k,hk,_⟩ := hw
-    exact ⟨k, (Interp.complex.toInt?_eq _ _).mp hk⟩
-  have g0 := hc (.ne (.app2 .mul (.int 4) (.var "c")) (.int 0)) (by simp [rule41_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2] at g0
-  exact (g0 (quadratic_flat Toolkit.one_le_norm_intCast_complex hi)).elim
 
 end
 
@@ -1419,21 +1380,6 @@ theorem OSR.Rubi.S2_3.rule38_fractional_real : OSR.Rubi.S2_3.rule38.HoldsF .real
     (by simp [OSR.Rubi.S2_3.rule38, OSR.Rubi.S2_3.rule38_nondegenerate]) (by simp)
     OSR.Rubi.S2_3.rule38_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S2_3.rule41_complex : OSR.Rubi.S2_3.rule41.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S2_3.rule41_nondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
-    (by simp [OSR.Rubi.S2_3.rule41, OSR.Rubi.S2_3.rule41_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S2_3.rule41])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind
-        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    OSR.Rubi.S2_3.rule41_nondegenerate_complex
-
 theorem OSR.Rubi.S2_3.rule41_fractional_complex : OSR.Rubi.S2_3.rule41.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S2_3.rule41_nondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
     (by simp [OSR.Rubi.S2_3.rule41, OSR.Rubi.S2_3.rule41_nondegenerate]) (by
@@ -1462,17 +1408,3 @@ theorem OSR.Rubi.S2_3.rule41_fractional_real : OSR.Rubi.S2_3.rule41.HoldsF .real
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S2_3.rule41_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S2_3.rule41_real : OSR.Rubi.S2_3.rule41.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S2_3.rule41_nondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
-    (by simp [OSR.Rubi.S2_3.rule41, OSR.Rubi.S2_3.rule41_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S2_3.rule41])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S2_3.rule41_nondegenerate_real

@@ -60,50 +60,6 @@ macro_rules
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 variable {K : Type} [RCLike K]
 
-theorem rule5_nondegenerate_real : rule5_nondegenerate.Holds .real := by
-  show AntiderivHoldsUnder Interp.real "x" rule5_nondegenerate.conditions rule5_nondegenerate.body rule5_nondegenerate.result
-  intro env hc t hF
-  have i2 : Interp.real.toInt? (2 : ℝ) = some 2 := (Interp.real.toInt?_eq _ _).2 (by norm_num)
-  have i1 : Interp.real.toInt? (-1 : ℝ) = some (-1) := (Interp.real.toInt?_eq _ _).2 (by norm_num)
-  have hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, env "c"*(env "a"+env "b"*w) = n := by
-    filter_upwards [hF] with w hw
-    miscSimp [rule5_nondegenerate, Defined, eval, i2] at hw
-    obtain ⟨k,hk,_⟩ := hw.1
-    exact ⟨k, (Interp.real.toInt?_eq _ _).mp hk⟩
-  have g0 := hc (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g0
-  have g1 := hc (.ne (.var "n") (.int (-1))) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g1
-  have g2 := hc (.ne (.var "n") (.int (-2))) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g2
-  have g3 := hc (.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0)) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g3
-  have hz := Toolkit.affine_flat Toolkit.one_le_norm_intCast_real hi
-  rcases mul_eq_zero.mp hz with hz | hz <;>
-    simp [hz] at g0 <;> grind
-
-theorem rule5_nondegenerate_complex : rule5_nondegenerate.Holds .complex := by
-  show AntiderivHoldsUnder Interp.complex "x" rule5_nondegenerate.conditions rule5_nondegenerate.body rule5_nondegenerate.result
-  intro env hc t hF
-  have i2 : Interp.complex.toInt? (2 : ℂ) = some 2 := (Interp.complex.toInt?_eq _ _).2 (by norm_num)
-  have i1 : Interp.complex.toInt? (-1 : ℂ) = some (-1) := (Interp.complex.toInt?_eq _ _).2 (by norm_num)
-  have hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, env "c"*(env "a"+env "b"*w) = n := by
-    filter_upwards [hF] with w hw
-    miscSimp [rule5_nondegenerate, Defined, eval, i2] at hw
-    obtain ⟨k,hk,_⟩ := hw.1
-    exact ⟨k, (Interp.complex.toInt?_eq _ _).mp hk⟩
-  have g0 := hc (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g0
-  have g1 := hc (.ne (.var "n") (.int (-1))) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g1
-  have g2 := hc (.ne (.var "n") (.int (-2))) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g2
-  have g3 := hc (.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0)) (by simp [rule5_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g3
-  have hz := Toolkit.affine_flat Toolkit.one_le_norm_intCast_complex hi
-  rcases mul_eq_zero.mp hz with hz | hz <;>
-    simp [hz] at g0 <;> grind
-
 end
 
 section
@@ -133,50 +89,6 @@ macro_rules
 | `(tactic| miscSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 variable {K : Type} [RCLike K]
-
-theorem rule6_nondegenerate_real : rule6_nondegenerate.Holds .real := by
-  show AntiderivHoldsUnder Interp.real "x" rule6_nondegenerate.conditions rule6_nondegenerate.body rule6_nondegenerate.result
-  intro env hc t hF
-  have i2 : Interp.real.toInt? (2 : ℝ) = some 2 := (Interp.real.toInt?_eq _ _).2 (by norm_num)
-  have i1 : Interp.real.toInt? (-1 : ℝ) = some (-1) := (Interp.real.toInt?_eq _ _).2 (by norm_num)
-  have hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, env "c"*(env "a"+env "b"*w) = n := by
-    filter_upwards [hF] with w hw
-    miscSimp [rule6_nondegenerate, Defined, eval, i2] at hw
-    obtain ⟨k,hk,_⟩ := hw.1
-    exact ⟨k, (Interp.real.toInt?_eq _ _).mp hk⟩
-  have g0 := hc (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g0
-  have g1 := hc (.ne (.var "n") (.int (-1))) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g1
-  have g2 := hc (.ne (.var "n") (.int (-2))) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g2
-  have g3 := hc (.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0)) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g3
-  have hz := Toolkit.affine_flat Toolkit.one_le_norm_intCast_real hi
-  rcases mul_eq_zero.mp hz with hz | hz <;>
-    simp [hz] at g0 <;> grind
-
-theorem rule6_nondegenerate_complex : rule6_nondegenerate.Holds .complex := by
-  show AntiderivHoldsUnder Interp.complex "x" rule6_nondegenerate.conditions rule6_nondegenerate.body rule6_nondegenerate.result
-  intro env hc t hF
-  have i2 : Interp.complex.toInt? (2 : ℂ) = some 2 := (Interp.complex.toInt?_eq _ _).2 (by norm_num)
-  have i1 : Interp.complex.toInt? (-1 : ℂ) = some (-1) := (Interp.complex.toInt?_eq _ _).2 (by norm_num)
-  have hi : ∀ᶠ w in 𝓝 t, ∃ n : ℤ, env "c"*(env "a"+env "b"*w) = n := by
-    filter_upwards [hF] with w hw
-    miscSimp [rule6_nondegenerate, Defined, eval, i2] at hw
-    obtain ⟨k,hk,_⟩ := hw.1
-    exact ⟨k, (Interp.complex.toInt?_eq _ _).mp hk⟩
-  have g0 := hc (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g0
-  have g1 := hc (.ne (.var "n") (.int (-1))) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g1
-  have g2 := hc (.ne (.var "n") (.int (-2))) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g2
-  have g3 := hc (.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0)) (by simp [rule6_nondegenerate])
-  miscSimp [Cond.Holds, Defined, eval, i2, i1] at g3
-  have hz := Toolkit.affine_flat Toolkit.one_le_norm_intCast_complex hi
-  rcases mul_eq_zero.mp hz with hz | hz <;>
-    simp [hz] at g0 <;> grind
 
 end
 
@@ -2142,25 +2054,6 @@ theorem OSR.Rubi.S6_7_7.rule18_fractional_real : OSR.Rubi.S6_7_7.rule18.HoldsF .
     (by simp [OSR.Rubi.S6_7_7.rule18, OSR.Rubi.S6_7_7.rule18_nondegenerate]) (by simp)
     OSR.Rubi.S6_7_7.rule18_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S6_7_7.rule5_complex : OSR.Rubi.S6_7_7.rule5.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_7.rule5_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_7.rule5, OSR.Rubi.S6_7_7.rule5_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h1 := h (.ne (.var "n") (.int (-1))) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h2 := h (.ne (.var "n") (.int (-2))) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h3 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h4 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule5])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind
-        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    OSR.Rubi.S6_7_7.rule5_nondegenerate_complex
-
 theorem OSR.Rubi.S6_7_7.rule5_fractional_complex : OSR.Rubi.S6_7_7.rule5.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S6_7_7.rule5_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
     (by simp [OSR.Rubi.S6_7_7.rule5, OSR.Rubi.S6_7_7.rule5_nondegenerate]) (by
@@ -2198,43 +2091,6 @@ theorem OSR.Rubi.S6_7_7.rule5_fractional_real : OSR.Rubi.S6_7_7.rule5.HoldsF .re
         | grind)
     OSR.Rubi.S6_7_7.rule5_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S6_7_7.rule5_real : OSR.Rubi.S6_7_7.rule5.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_7.rule5_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_7.rule5, OSR.Rubi.S6_7_7.rule5_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h1 := h (.ne (.var "n") (.int (-1))) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h2 := h (.ne (.var "n") (.int (-2))) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h3 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule5])
-      have h4 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule5])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_7_7.rule5_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_7.rule6_complex : OSR.Rubi.S6_7_7.rule6.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_7.rule6_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_7.rule6, OSR.Rubi.S6_7_7.rule6_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h1 := h (.ne (.var "n") (.int (-1))) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h2 := h (.ne (.var "n") (.int (-2))) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h3 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h4 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule6])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind
-        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    OSR.Rubi.S6_7_7.rule6_nondegenerate_complex
-
 theorem OSR.Rubi.S6_7_7.rule6_fractional_complex : OSR.Rubi.S6_7_7.rule6.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S6_7_7.rule6_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
     (by simp [OSR.Rubi.S6_7_7.rule6, OSR.Rubi.S6_7_7.rule6_nondegenerate]) (by
@@ -2271,24 +2127,6 @@ theorem OSR.Rubi.S6_7_7.rule6_fractional_real : OSR.Rubi.S6_7_7.rule6.HoldsF .re
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S6_7_7.rule6_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S6_7_7.rule6_real : OSR.Rubi.S6_7_7.rule6.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_7.rule6_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_7.rule6, OSR.Rubi.S6_7_7.rule6_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h1 := h (.ne (.var "n") (.int (-1))) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h2 := h (.ne (.var "n") (.int (-2))) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h3 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule6])
-      have h4 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_7.rule6])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_7_7.rule6_nondegenerate_real
 
 theorem OSR.Rubi.S6_7_7.rule8_fractional_complex : OSR.Rubi.S6_7_7.rule8.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S6_7_7.rule8_nondegenerate) rfl []

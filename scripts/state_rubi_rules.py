@@ -801,6 +801,7 @@ class CondState:
         self.heuristics: list = []
         self.numeric_vars: set[str] = set()
         self.signs = False
+        self.undecided: list = []
         self.options: list = []
         self.form_tests: list = []
         self.v2 = False
@@ -935,6 +936,8 @@ def cnf(constraints, st: CondState):
         if h in LITERALS and len(a) in (1, 2):
             if h in ("PosQ", "NegQ"):
                 st.signs = True
+            if h in ("PosQ", "NegQ") or (neg and h in ("GtQ", "LtQ", "GeQ", "LeQ")):
+                st.undecided.append(["Not", c] if neg else c)
             if neg:
                 if h == "RationalQ":
                     if st.v2:
@@ -1596,7 +1599,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         "numeric_independent": [v for v in numeric_extra if v in body_vars],
         "eq_independent": eq_extra, "unbound": unbound, "optional": optional, "helpers": sorted(ctx.helpers),
         "roots": sorted(ctx.roots), "with": ctx.with_used,
-        "heuristics": st.heuristics, "signs": st.signs,
+        "heuristics": st.heuristics, "signs": st.signs, "undecided": st.undecided,
         "options": st.options, "form_tests": st.form_tests, "linear": dict(ctx.linear), "tied": tied,
         "features": sorted(ctx.features),
         "conditions_text": "; ".join(si.full_form_text(c) if hasattr(si, "full_form_text") else ff(c)
@@ -2274,6 +2277,8 @@ def generate(export_dir: pathlib.Path):
         src = rel_idx[(path, n)] if kind == "r" else list_idx[(path, n)]
         try:
             d = translate_rule(src[1:], r.legacy)
+            if d["undecided"]:
+                raise Unsupported("undecided test", undecided_reason(d["undecided"]))
             if d["v2"]:
                 d["real_empty"] = REAL_EMPTY.get(r.id)
             stated.append((r, d))
@@ -2281,6 +2286,14 @@ def generate(export_dir: pathlib.Path):
             program = rewriting_program(*(si.parse_full_form(t) for t in (src[1], src[3])))
             unsupported.append((r, Unsupported(program) if program else u))
     return targets, stated, unsupported, layout
+
+
+def undecided_reason(tests: list) -> str:
+    """Why a rule with these tests waits: RUBI also accepts them when it cannot decide them."""
+    names = sorted({f"Not[{c[1][0]}]" if c[0] == "Not" else c[0] for c in tests})
+    return (f"the conditions contain {and_list(names)}, which RUBI also accepts for a symbol whose sign it "
+            "does not know; a condition on values would be narrower than the rule, and how to state it is "
+            "not decided yet")
 
 
 def rewriting_program(P, R) -> str | None:

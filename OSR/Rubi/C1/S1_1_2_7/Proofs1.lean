@@ -275,14 +275,6 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem r1127c3_real_empty (env : String → ℝ) (_gs : ∀ c ∈ rule3.conditions, c.Holds Interp.real env) (z : ℝ) :
-    ¬Defined Interp.real (Function.update env "x" z) rule3.body := by
-  projectNum [rule3,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none]
-
-theorem rule3_real : rule3.Holds .real := by
-  intro env gs t src
-  exact (r1127c3_real_empty env gs t src.self_of_nhds).elim
-
 end
 
 section

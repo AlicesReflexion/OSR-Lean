@@ -2126,11 +2126,6 @@ theorem OSR.Rubi.S1_2_1_2.listRule77_real : OSR.Rubi.S1_2_1_2.listRule77.Holds .
         | grind)
     OSR.Rubi.S1_2_1_2.listRule77_nondegenerate_real
 
-theorem OSR.Rubi.S1_2_1_2.listRule90_real : OSR.Rubi.S1_2_1_2.listRule90.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_1_2.rule79) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule90, OSR.Rubi.S1_2_1_2.rule79]) (by simp)
-    OSR.Rubi.S1_2_1_2.rule79_real
-
 theorem OSR.Rubi.S1_2_1_2.listRule96_complex : OSR.Rubi.S1_2_1_2.listRule96.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_2.listRule96_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [OSR.Rubi.S1_2_1_2.listRule96, OSR.Rubi.S1_2_1_2.listRule96_nondegenerate]) (by

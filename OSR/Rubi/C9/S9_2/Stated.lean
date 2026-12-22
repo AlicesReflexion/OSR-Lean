@@ -218,68 +218,6 @@ def rule11 : CRule where
 /-- The heads `rule11` uses, with their registered meanings. -/
 noncomputable def rule11.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
 
-/-- RUBI 9.2 #12 -/
-def rule12 : CRule where
-  id := "integration.rubi_9_2_piec_r12"; legacyId := some "rubi:9 Miscellaneous/9.2 Piecewise linear functions:12"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "m")) (.pow (.fn "v" (.args [(.var "x")])) (.var "n")))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1))) (.pow (.fn "v" (.args [(.var "x")])) (.var "n"))) (.pow (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.var "n")) (.pow (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1"))))
-  integrals := [("I1", (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1))) (.pow (.fn "v" (.args [(.var "x")])) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))))]
-  independent := ["m", "n"]
-  conditions := [.pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
-    .pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "m") (.int (-1)),
-    .or (.or (.gt (.int (-1)) (.var "m")) (.int (.var "n"))) (.int (.var "m")),
-    .or (.or (.gt (.int (-1)) (.var "m")) (.int (.var "n"))) (.gt (.int 0) (.var "m")),
-    .or (.or (.or (.gt (.int (-1)) (.var "m")) (.gt (.var "m") (.int 0))) (.nint (.var "m"))) (.gt (.int 0) (.var "m")),
-    .or (.or (.or (.gt (.int (-1)) (.var "m")) (.gt (.var "m") (.int 0))) (.nint (.var "m"))) (.nint (.var "n")),
-    .or (.or (.or (.gt (.int (-1)) (.var "m")) (.ge (.var "m") (.var "n"))) (.nint (.var "m"))) (.gt (.int 0) (.var "m")),
-    .or (.or (.or (.gt (.int (-1)) (.var "m")) (.ge (.var "m") (.var "n"))) (.nint (.var "m"))) (.nint (.var "n")),
-    .or (.gt (.var "n") (.int 0)) (.int (.var "m")),
-    .or (.gt (.var "n") (.int 0)) (.gt (.int 0) (.var "m")),
-    .or (.gt (.var "n") (.int 0)) (.nint (.var "n")),
-    .or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.nrat (.var "m"))) (.int (.var "m"))) (.int (.var "n")),
-    .or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))) (.int (.var "n"))) (.int (.var "m")),
-    .or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))) (.int (.var "n"))) (.gt (.int 0) (.var "m")),
-    .or (.or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))) (.gt (.var "m") (.int 0))) (.nint (.var "m"))) (.gt (.int 0) (.var "m")),
-    .or (.or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))) (.gt (.var "m") (.int 0))) (.nint (.var "m"))) (.nint (.var "n")),
-    .or (.or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))) (.ge (.var "m") (.var "n"))) (.nint (.var "m"))) (.gt (.int 0) (.var "m")),
-    .or (.or (.or (.or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2)))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))) (.ge (.var "m") (.var "n"))) (.nint (.var "m"))) (.nint (.var "n")),
-    .pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))), (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")])))]) (.args []),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0)]
-  priority := 208131
-  description := "RUBI 9.2 #12"
-  provenance := migratedList "rubi:9 Miscellaneous/9.2 Piecewise linear functions:12" "9 Miscellaneous/9.2 Piecewise linear functions.m#12"
-
-/-- The heads `rule12` uses, with their registered meanings. -/
-noncomputable def rule12.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
-
-/-- RUBI 9.2 #13 -/
-def rule13 : CRule where
-  id := "integration.rubi_9_2_piec_r13"; legacyId := some "rubi:9 Miscellaneous/9.2 Piecewise linear functions:13"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "m")) (.pow (.fn "v" (.args [(.var "x")])) (.var "n")))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1))) (.pow (.fn "v" (.args [(.var "x")])) (.var "n"))) (.pow (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "v" (.args [(.var "x")]))))) (.pow (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I1"))))
-  integrals := [("I1", (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.var "m")) (.pow (.fn "v" (.args [(.var "x")])) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))))]
-  independent := ["m", "n"]
-  conditions := [.pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
-    .pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0),
-    .gt (.var "n") (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0),
-    .or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.int (.var "n")),
-    .or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.ge (.var "m") (.var "n")),
-    .or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int (-2))),
-    .pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "u" (.args [(.var "x")]))), (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")])))]) (.args []),
-    .ne (.var "m") (.int 0)]
-  priority := 208132
-  description := "RUBI 9.2 #13"
-  provenance := migratedList "rubi:9 Miscellaneous/9.2 Piecewise linear functions:13" "9 Miscellaneous/9.2 Piecewise linear functions.m#13"
-
-/-- The heads `rule13` uses, with their registered meanings. -/
-noncomputable def rule13.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.apart, OSR.Heads.piecewiseLinear]
-
 /-- RUBI 9.2 #14 -/
 def rule14 : CRule where
   id := "integration.rubi_9_2_piec_r14"; legacyId := some "rubi:9 Miscellaneous/9.2 Piecewise linear functions:14"

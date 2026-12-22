@@ -1122,9 +1122,6 @@ theorem rubi4311r6Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   clear hn1 hn2 hb20
   grind
 
-theorem rule8_nondegenerate_fractional_real : rule8_nondegenerate.HoldsF .real :=
-  rubi4311r6Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear
-
 theorem rule8_nondegenerate_fractional_complex : rule8_nondegenerate.HoldsF .complex :=
   rubi4311r6Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
 

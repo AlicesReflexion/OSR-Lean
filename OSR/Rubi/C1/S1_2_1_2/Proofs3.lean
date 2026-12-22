@@ -93,21 +93,6 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem r1212c79_real_empty (env : String → ℝ) (gs : ∀ c ∈ rule79.conditions, c.Holds Interp.real env) (z : ℝ) :
-    ¬Defined Interp.real (Function.update env "x" z) rule79.body := by
-  intro src
-  have g := gs rule79.conditions[0] (by exact List.getElem_mem ..)
-  projectNum [rule79,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none] at g
-  rcases hm : intValue? (env "m") with _|k
-  · projectNum [rule79,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none,hm] at src
-  rw [(intValue?_eq _ _).1 hm] at g
-  have h : (4:ℤ)*k^2=1 := by exact_mod_cast (show 4*(k:ℝ)^2=1 by linarith)
-  omega
-
-theorem rule79_real : rule79.Holds .real := by
-  intro env gs t src
-  exact (r1212c79_real_empty env gs t src.self_of_nhds).elim
-
 end
 
 section
