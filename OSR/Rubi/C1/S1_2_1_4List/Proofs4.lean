@@ -22,10 +22,11 @@ public import OSR.Rubi.C1.S1_2_1_4List.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 
@@ -1361,6 +1362,81 @@ theorem listRule87_fractional_real : listRule87.HoldsF .real := by
   · ring
   rw [key]
   field_simp
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem listRule88_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (E : RootEdge I) :
+    AntiderivRecHoldsF I P "x" listRule88.conditions listRule88.body listRule88.result
+        listRule88.integrals := by
+  refine L.reduction_near (derivative% listRule88) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [listRule88, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF hN ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "a" = a,
+      env "b" = b, env "c" = c at *
+  obtain ⟨H1, H2, H3, ⟨k1, hi1⟩, Ho1, H4, H5, H6, H7⟩ := hc
+  obtain rfl : m = (k1 : 𝕜) / 2 := by linear_combination (1 / 2) * hi1
+  obtain ⟨⟨H8, H9⟩, H10, H11⟩ := hF
+  have hp1 := L.shift (v := d + e * x) (e := (k1 : 𝕜) / 2 + -1 * 1) (r := P.pow (d + e
+      * x) ((k1 : 𝕜) / 2) * (d + e * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d + e * x) (e := (k1 : 𝕜) / 2 + -1 * 1 + -1) (r := P.pow (d + e
+      * x) ((k1 : 𝕜) / 2) * ((d + e * x) ^ 2)⁻¹) 1 (-2) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := d + e * x) (e := (k1 : 𝕜) / 2 + -1 * 2) (r := P.pow (d + e
+      * x) ((k1 : 𝕜) / 2) * ((d + e * x) ^ 2)⁻¹) 1 (-2) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2]
+  have hn1 : g ^ 2 - 4 * f * 0 ≠ 0 := by
+    rw [show g ^ 2 - 4 * f * 0 = g ^ 2 by ring]
+    exact pow_ne_zero _ H5
+  have hn2 : f + g * x ≠ 0 := fun h => E.quadratic f g 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (I.rootDefined · 2) (by ring)) hv.1.2) hn1
+          (by linear_combination 1 * h)
+  have hn3 : f + g * x ≠ 0 := fun h => hn2 (by linear_combination h)
+  have hn4 : I.root (f + g * x) 2 * I.root (a + b * x + c * x ^ 2) 2 ≠ 0 := by
+    rw [show I.root (f + g * x) 2 * I.root (a + b * x + c * x ^ 2) 2 = I.root (a + b * x + c
+        * x ^ 2) 2 * I.root (f + g * x) 2 by ring]
+    exact mul_ne_zero (H11) ((L.root_ne H9 hn3))
+  have hn5 : (k1 : 𝕜) + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 1 3 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination h)
+  have hn6 : c * (2 * ((k1 : 𝕜) / 2) + 1) ≠ 0 := by
+    rw [show c * (2 * ((k1 : 𝕜) / 2) + 1) = c * ((k1 : 𝕜) + 1) by (field_simp)]
+    exact mul_ne_zero (H7) (hn5)
+  have hn7 := L.of_root_ne H10 H11
+  have hn8 : a + b * x + c * x ^ 2 ≠ 0 := fun h => hn7 (by linear_combination h)
+  refine ⟨⟨hp3.1, ⟨H9, H10⟩, hn4⟩, ⟨⟨⟨⟨⟨hp1.1, H9⟩, H10⟩, hn6⟩, hn6⟩, fun _ => hn3, fun _ => hn8⟩,
+      ?_⟩
+  have hx1 : I.root (f + g * x) 2 ≠ 0 := (L.root_ne H9 hn3)
+  have hx2 : d + e * x ≠ 0 := (L.pow.ne_zero _ _ H8)
+  have hn9 : 2 * ((k1 : 𝕜) / 2) + 1 ≠ 0 := fun h => hn5 (by linear_combination h)
+  have hs1 := L.root_sq _ H9
+  have hs2 := L.root_sq _ H10
+  generalize P.pow (d + e * x) ((k1 : 𝕜) / 2) = X1 at *
+  generalize I.root (f + g * x) 2 = X2 at *
+  generalize I.root (a + b * x + c * x ^ 2) 2 = X3 at *
+  obtain rfl : f = -(g * x) + X2 ^ 2 := by linear_combination -hs1
+  obtain rfl : a = -(b * x) - c * x ^ 2 + X3 ^ 2 := by linear_combination -hs2
+  generalize eD1 : d + e * x = D1 at *
+  generalize eD2 : (-(g * x) + X2 ^ 2) + g * x = D2 at *
+  generalize eD3 : (-(b * x) - c * x ^ 2 + X3 ^ 2) + b * x + c * x ^ 2 = D3 at *
+  generalize eD4 : 2 * ((k1 : 𝕜) / 2) + 1 = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  field_simp
+  ring
+
+theorem listRule88_fractional_real : listRule88.HoldsF .real :=
+    listRule88_reduction Laws.real .real .real
+
+theorem listRule88_fractional_complex : listRule88.HoldsF .complex :=
+    listRule88_reduction Laws.complex .complex .complex
 
 end
 
