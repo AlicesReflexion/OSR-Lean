@@ -146,6 +146,13 @@ theorem rule5_no_real_instance : rule5.NoRealInstance [] := by
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
   nlinarith [sq_nonneg (env "c")]
 
+theorem rule5_nondegenerate_no_real_instance : rule5_nondegenerate.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  nlinarith [sq_nonneg (env "c")]
+
 theorem rule8_no_real_instance : rule8.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
   have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
@@ -153,7 +160,21 @@ theorem rule8_no_real_instance : rule8.NoRealInstance [] := by
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
   nlinarith [sq_nonneg (env "c")]
 
+theorem rule8_nondegenerate_no_real_instance : rule8_nondegenerate.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  nlinarith [sq_nonneg (env "c")]
+
 theorem rule9_no_real_instance : rule9.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  nlinarith [sq_nonneg (env "c")]
+
+theorem rule9_nondegenerate_no_real_instance : rule9_nondegenerate.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
   have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
