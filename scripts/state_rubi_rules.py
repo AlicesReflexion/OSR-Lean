@@ -235,7 +235,27 @@ def _by_parts(section: str, function: str, factor: str) -> dict:
     return {f"rubi:8 Special functions/{section}:{n}": ([e], why) for n, e in at.items()}
 
 
+def _half_angles(section: str, inverse: str, factors: dict) -> dict:
+    """The rules for powers of a + b `inverse`[c + d x^2]: factor of the result -> rules."""
+    return {f"rubi:{section}:{n}": (
+        ["x"],
+        f"RUBI's result has the factor {factor}, which has no value at x = 0, although a power of "
+        f"a + b {inverse}[c + d x^2] with c^2 = 1 can have one there.")
+        for factor, rules in factors.items() for n in rules}
+
+
 EXCLUDED_POINTS = {
+    **_half_angles(
+        "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
+        "7.2.6 Miscellaneous inverse hyperbolic cosine", "ArcCosh",
+        {"1/x": (5, 10, 12, 14), "x/Sqrt[d x^2]": (8,)}),
+    **_half_angles(
+        "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcSin",
+        {"x/(Cos[ArcSin[c + d x^2]/2] - c Sin[ArcSin[c + d x^2]/2])": (9, 14, 17, 20, 23)}),
+    **_half_angles(
+        "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcCos",
+        {"1/x": (10, 11, 18, 19, 21, 22, 24, 25), "x/Sqrt[-d x^2]": (15,),
+         "x/Sqrt[d x^2]": (16,)}),
     **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
     **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
     "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:10": (
