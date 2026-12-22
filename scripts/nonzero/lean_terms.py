@@ -77,7 +77,8 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
     # a power with a symbolic exponent: name the integers that the conditions give
     symbolic = any(symbolic_power(c) for c in new)
     integers = [k for k, c in enumerate(use) if symbolic and c.startswith("(.int ")]
-    last = ["assumption", "grind"]
+    last = ["assumption", "exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)",
+            "exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)", "grind"]
     if domain == "complex":
         last.append("(intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; "
                     "norm_num at e1 e2; grind)")

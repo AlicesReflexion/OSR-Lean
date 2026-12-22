@@ -130,7 +130,7 @@ class Library:
             at, text = todo.pop()
             for token in dict.fromkeys(IDENT.findall(re.sub(r'"[^"]*"', "", text))):
                 c = self.resolve(token, at)
-                if c is not None and c.name not in out and c.kind in ("def", "abbrev") and re.search(
+                if c is not None and len(token) > 1 and c.name not in out and c.kind in ("def", "abbrev") and re.search(
                         r"(?:def|abbrev) [^:]*(?:\([^)]*\)\s*)*:\s*(?:List )?(?:OSR\.)?(?:Cond|Expr)\b", c.text):
                     out[c.name] = c
                     todo.append((c, c.text.split(":=", 1)[-1]))

@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import edit  # noqa: E402
 import lean_terms  # noqa: E402
+import repairs  # noqa: E402
 import rule_notes  # noqa: E402
 from lean_files import IDENT, Block, Library  # noqa: E402
 
@@ -91,7 +92,7 @@ def references(b: Block, lib: Library) -> set[str]:
 
 
 def dead(lib: Library, roots: set[str]) -> set[str]:
-    """`roots` and the declarations that only they use."""
+    """`roots` and the declarations of the chapters that only they use.  The shared lemmas stay."""
     refs = {n: references(b, lib) for n, b in lib.by_name.items()}
     users = collections.defaultdict(set)
     for n, r in refs.items():
@@ -106,7 +107,7 @@ def dead(lib: Library, roots: set[str]) -> set[str]:
     while todo:
         for q in refs[todo.pop()]:
             b = lib.by_name[q]
-            if q in out or q in pinned or lib.is_rule(b) or re.search(r"^@\[", b.text, re.M):
+            if q in out or q in pinned or "Rubi" not in b.path.parts or lib.is_rule(b) or re.search(r"^@\[", b.text, re.M):
                 continue
             if users[q] <= out:
                 out.add(q)
@@ -165,12 +166,21 @@ def main() -> None:
     roots = {t for _, t, _ in plan.drop} | set(plan.broken)
     absent = sorted(t for t in roots if t not in lib.by_name)
     if absent:
-        print(f"not in the files, so not removed: {len(absent)} {absent[:5]}")
+        print("not in the files, so not removed (or a new proof that is left out):", *absent)
     gone = dead(lib, roots - set(absent))
     for n in gone:
         text[id(lib.by_name[n])] = ""
     count["counterexamples removed"] = len({t for _, t, _ in plan.drop} & gone)
     count["lemmas removed that only they used"] = len(gone) - len(roots & gone)
+
+    for n in repairs.EDITS:
+        b = lib.by_name[n]
+        text[id(b)] = repairs.edit(n, text[id(b)])
+    for n, short in repairs.BEFORE.items():
+        b = lib.by_name[n]
+        rule = lib.resolve(short, b)
+        text[id(b)] = repairs.before(n, text[id(b)], old[rule.name])
+    count["proofs repaired"] = len(repairs.EDITS) + len(repairs.BEFORE)
 
     # some of the others speak about a copy of the rule in OSR/Toolkit, which keeps the old conditions
     for _, t, _ in plan.keep:
@@ -252,6 +262,11 @@ def main() -> None:
         if write:
             layout_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     count["rules whose proofs module changed"] = len(moved)
+
+    # a test about a counterexample that is gone
+    test = ROOT / "OSRTest" / "Rubi23Counterexample.lean"
+    if write and "OSR.Rubi.S2_3.listRule1_counterexample_real" in gone:
+        test.unlink(missing_ok=True)
 
     # the notes
     notes = rule_notes.read()

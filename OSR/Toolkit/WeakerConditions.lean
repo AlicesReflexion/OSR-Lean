@@ -41,6 +41,18 @@ theorem intValue?_neg_ofNat (n : ℕ) [n.AtLeastTwo] :
     intValue? (-(no_index (OfNat.ofNat n : 𝕜))) = some (-(OfNat.ofNat n)) :=
   (intValue?_eq _ _).2 (by push_cast; rfl)
 
+theorem add_one_ne_zero_of_nonint {p : 𝕜} (h : ∀ n : ℤ, ¬ intValue? p = some n) : ¬ p + 1 = 0 :=
+  fun e => h (-1) ((intValue?_eq _ _).2 (by push_cast; linear_combination e))
+
+theorem add_one_ne_zero_of_half_int {m : 𝕜}
+    (h : ∃ n : ℤ, intValue? (m * (1 / 2)) = some n) : ¬ m + 1 = 0 := by
+  rintro e
+  obtain ⟨n, hn⟩ := h
+  have eq := (intValue?_eq _ _).1 hn
+  have two : ((2 * n : ℤ) : 𝕜) = ((-1 : ℤ) : 𝕜) := by push_cast; linear_combination e - 2 * eq
+  have := Int.cast_injective two
+  omega
+
 end Literals
 
 theorem rpow_intCast_add_one (x : ℝ) (n : ℤ) : x ^ ((n : ℝ) + 1) = x ^ (n + 1) := by
