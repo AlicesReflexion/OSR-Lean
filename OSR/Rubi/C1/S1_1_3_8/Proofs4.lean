@@ -9,6 +9,7 @@ public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.CarriedIntegrand
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerSuccSubstitution
+public import OSR.Toolkit.RootSubstitution
 
 @[expose] public section
 noncomputable section
@@ -95,6 +96,33 @@ theorem rule26_v2fractional_real : CRule.HoldsFX rule26.heads rule26 .real :=
 theorem rule26_v2fractional_complex : CRule.HoldsFX rule26.heads rule26 .complex :=
   ⟨by simp [Supported, rule26.heads, Heads.polyQ], fun E _ =>
     rule26_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)⟩
+
+end
+
+/-! Rules whose substitution is `y = u ^ (1/k)`, `k` the denominator of an exponent. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule24_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (L : PowerRoot P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule24.x rule24.conditions rule24.body rule24.result
+      rule24.integrals rule24.substs :=
+  antiderivSubstHoldsF_root K A D (.inl ⟨rfl, rfl⟩) (by decide) (fun _ hc => (hc _
+  (List.mem_of_getElem? (i := 1) rfl)).2)
+    fun env hc q v y w r => .mul_right (.mul_right (.root_any K L r) (.fn _ (.cons (.root_var K r)
+    .nil))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.root_pow K r))) (.var rfl) (by decide))
+
+theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
+  ⟨by simp [Supported, rule24.heads, Heads.polyQ, Heads.denominator], fun E hE => rule24_substF (PowerCalc.realWith E)
+    (Toolkit.PowerAlg.realWith E) (PowerRoot.realWith E)
+    (hE Heads.denominator (by simp [rule24.heads]) _ rfl)⟩
+
+theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
+  ⟨by simp [Supported, rule24.heads, Heads.polyQ, Heads.denominator], fun E hE => rule24_substF (PowerCalc.complexWith E)
+    (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
+    (hE Heads.denominator (by simp [rule24.heads]) _ rfl)⟩
 
 end
 
