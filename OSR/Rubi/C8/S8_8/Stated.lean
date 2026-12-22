@@ -234,6 +234,7 @@ def rule12 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "e") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 208026
   description := "RUBI 8.8 #11"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:11" "8 Special functions/8.8 Polylogarithm function.m#11"
@@ -273,6 +274,7 @@ def rule14 : CRule where
     .ne (.var "m") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 208028
   description := "RUBI 8.8 #13"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:13" "8 Special functions/8.8 Polylogarithm function.m#13"
@@ -302,6 +304,29 @@ def rule16 : CRule where
 /-- The heads `rule16` uses, with their registered meanings. -/
 noncomputable def rule16.heads : List OSR.HeadSem := [OSR.Heads.polyLog]
 
+/-- RUBI 8.8 #14 for `a ≠ 0`. -/
+def rule16_nondegenerate : CRule where
+  id := "integration.rubi_8_8_r14_nondegenerate"; legacyId := some "rubi:8 Special functions/8.8 Polylogarithm function:14"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.var "x") (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "n"), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))])))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.pow (.var "a") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "x") (.app2 .add (.var "m") (.int 1)))))) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "n"), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))]))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "p") (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "b") (.var "m"))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))])) (.app2 .mul (.app2 .add (.pow (.var "a") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "x") (.app2 .add (.var "m") (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1))))))]
+  independent := ["m", "n", "c", "a", "b", "p"]
+  conditions := [.gt (.var "n") (.int 0),
+    .int (.var "m"),
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a") (.int 0)]
+  priority := 208029
+  description := "RUBI 8.8 #14"
+  provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:14" "8 Special functions/8.8 Polylogarithm function.m#14"
+
+/-- The heads `rule16_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule16_nondegenerate.heads : List OSR.HeadSem := rule16.heads
+
 /-- RUBI 8.8 #15 -/
 def rule17 : CRule where
   id := "integration.rubi_8_8_r15"; legacyId := some "rubi:8 Special functions/8.8 Polylogarithm function:15"
@@ -317,6 +342,7 @@ def rule17 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 208030
   description := "RUBI 8.8 #15"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:15" "8 Special functions/8.8 Polylogarithm function.m#15"
@@ -380,6 +406,7 @@ def rule20 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 208033
   description := "RUBI 8.8 #18"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:18" "8 Special functions/8.8 Polylogarithm function.m#18"

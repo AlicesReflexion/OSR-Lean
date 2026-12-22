@@ -614,6 +614,25 @@ def rule33 : CRule where
 /-- The heads `rule33` uses, with their registered meanings. -/
 noncomputable def rule33.heads : List OSR.HeadSem := [OSR.Heads.productLog]
 
+/-- RUBI 8.9 #33 for `a > 0` and `n` that is not an integer. -/
+def rule33_nondegenerate : CRule where
+  id := "integration.rubi_8_9_r33_nondegenerate"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:33"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))))) (.int (-1))))
+  result := (.app2 .mul (.app1 .ln (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1))))
+  independent := ["d", "a", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .gt (.var "a") (.int 0),
+    .nint (.var "n")]
+  priority := 208074
+  description := "RUBI 8.9 #33"
+  provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:33" "8 Special functions/8.9 Product logarithm function.m#33"
+
+/-- The heads `rule33_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule33_nondegenerate.heads : List OSR.HeadSem := rule33.heads
+
 /-- RUBI 8.9 #34 -/
 def rule34 : CRule where
   id := "integration.rubi_8_9_r34"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:34"

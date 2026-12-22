@@ -34,6 +34,22 @@ def rule1 : CRule where
 /-- The heads `rule1` uses, with their registered meanings. -/
 noncomputable def rule1.heads : List OSR.HeadSem := [OSR.Heads.expIntegralE]
 
+/-- RUBI 8.3 #1 for `n ≠ 0`. -/
+def rule1_nondegenerate : CRule where
+  id := "integration.rubi_8_3_r1_nondegenerate"; legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:1"
+  shape := .antideriv; x := "x"
+  body := (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.var "n"), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
+  result := (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.app2 .add (.var "n") (.int 1)), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1))))
+  independent := ["n", "a", "b"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
+  priority := 207903
+  description := "RUBI 8.3 #1"
+  provenance := migrated "rubi:8 Special functions/8.3 Exponential integral functions:1" "8 Special functions/8.3 Exponential integral functions.m#1"
+
+/-- The heads `rule1_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule1_nondegenerate.heads : List OSR.HeadSem := rule1.heads
+
 /-- RUBI 8.3 #2 -/
 def rule2 : CRule where
   id := "integration.rubi_8_3_r2"; legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:2"
@@ -90,6 +106,25 @@ def rule6 : CRule where
 /-- The heads `rule6` uses, with their registered meanings. -/
 noncomputable def rule6.heads : List OSR.HeadSem := [OSR.Heads.expIntegralE]
 
+/-- RUBI 8.3 #6 for `n` that is not `0`, `-1`, `-2`, …. -/
+def rule6_nondegenerate : CRule where
+  id := "integration.rubi_8_3_r6_nondegenerate"; legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:6"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.var "n"), (.app2 .mul (.var "b") (.var "x"))])))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.var "n"), (.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.var "n"))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.app2 .mul (.int (-1)) (.var "m")), (.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.var "n"))) (.int (-1)))))
+  independent := ["d", "m", "n", "b"]
+  conditions := [.ne (.app2 .add (.var "m") (.var "n")) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .or (.gt (.var "n") (.int 0)) (.nint (.var "n"))]
+  priority := 207908
+  description := "RUBI 8.3 #6"
+  provenance := migrated "rubi:8 Special functions/8.3 Exponential integral functions:6" "8 Special functions/8.3 Exponential integral functions.m#6"
+
+/-- The heads `rule6_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule6_nondegenerate.heads : List OSR.HeadSem := rule6.heads
+
 /-- RUBI 8.3 #7 -/
 def rule7 : CRule where
   id := "integration.rubi_8_3_r7"; legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:7"
@@ -116,6 +151,34 @@ def rule7 : CRule where
 
 /-- The heads `rule7` uses, with their registered meanings. -/
 noncomputable def rule7.heads : List OSR.HeadSem := [OSR.Heads.expIntegralE]
+
+/-- RUBI 8.3 #7 for `n ≠ 0`. -/
+def rule7_nondegenerate : CRule where
+  id := "integration.rubi_8_3_r7_nondegenerate"; legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:7"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.var "n"), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m"))) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.app2 .add (.var "n") (.int 1)), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "m")) (.pow (.var "b") (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.app2 .add (.var "n") (.int 1)), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
+  independent := ["c", "d", "m", "n", "a", "b"]
+  conditions := [.or (.or (.int (.var "m")) (.int (.var "n"))) (.gt (.var "m") (.int 0)),
+    .or (.or (.int (.var "m")) (.int (.var "n"))) (.gt (.int (-1)) (.var "n")),
+    .or (.or (.int (.var "m")) (.gt (.int 0) (.var "n"))) (.gt (.var "m") (.int 0)),
+    .or (.or (.int (.var "m")) (.gt (.int 0) (.var "n"))) (.gt (.int (-1)) (.var "n")),
+    .or (.or (.gt (.var "m") (.int 0)) (.int (.var "n"))) (.gt (.var "m") (.int 0)),
+    .or (.or (.gt (.var "m") (.int 0)) (.int (.var "n"))) (.gt (.int (-1)) (.var "n")),
+    .or (.or (.gt (.var "m") (.int 0)) (.gt (.int 0) (.var "n"))) (.gt (.var "m") (.int 0)),
+    .or (.or (.gt (.var "m") (.int 0)) (.gt (.int 0) (.var "n"))) (.gt (.int (-1)) (.var "n")),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
+  priority := 207909
+  description := "RUBI 8.3 #7"
+  provenance := migrated "rubi:8 Special functions/8.3 Exponential integral functions:7" "8 Special functions/8.3 Exponential integral functions.m#7"
+
+/-- The heads `rule7_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule7_nondegenerate.heads : List OSR.HeadSem := rule7.heads
 
 /-- RUBI 8.3 #8 -/
 def rule8 : CRule where
@@ -396,6 +459,29 @@ def rule23 : CRule where
 
 /-- The heads `rule23` uses, with their registered meanings. -/
 noncomputable def rule23.heads : List OSR.HeadSem := [OSR.Heads.expIntegralEi]
+
+/-- RUBI 8.3 #22 for `m` that is not an integer. -/
+def rule23_nondegenerate : CRule where
+  id := "integration.rubi_8_3_r22_nondegenerate"; legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:22"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.head ⟨"rubi1", "ExpIntegralEi"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))])))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ExpIntegralEi"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.app1 .exp (.app2 .mul (.var "a") (.var "d")))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.var "d")))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int (-1)))))]
+  independent := ["e", "m", "d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .nint (.var "m")]
+  priority := 207924
+  description := "RUBI 8.3 #22"
+  provenance := migrated "rubi:8 Special functions/8.3 Exponential integral functions:22" "8 Special functions/8.3 Exponential integral functions.m#22"
+
+/-- The heads `rule23_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule23_nondegenerate.heads : List OSR.HeadSem := rule23.heads
 
 /-- RUBI 8.3 #23 -/
 def rule24 : CRule where

@@ -86,6 +86,25 @@ def rule7 : CRule where
 /-- The heads `rule7` uses, with their registered meanings. -/
 noncomputable def rule7.heads : List OSR.HeadSem := [OSR.Heads.incompleteGamma]
 
+/-- RUBI 8.6 #6 for `n` that is not `1`, `2`, …. -/
+def rule7_nondegenerate : CRule where
+  id := "integration.rubi_8_6_r6_nondegenerate"; legacyId := some "rubi:8 Special functions/8.6 Gamma functions:6"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.var "n"), (.app2 .mul (.var "b") (.var "x"))])))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.var "n"), (.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m"))) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)), (.app2 .mul (.var "b") (.var "x"))]))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .mul (.var "b") (.var "x")) (.var "m"))) (.int (-1)))))
+  independent := ["d", "m", "n", "b"]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .or (.nint (.var "n")) (.ge (.int 0) (.var "n"))]
+  priority := 207992
+  description := "RUBI 8.6 #6"
+  provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:6" "8 Special functions/8.6 Gamma functions.m#6"
+
+/-- The heads `rule7_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule7_nondegenerate.heads : List OSR.HeadSem := rule7.heads
+
 /-- RUBI 8.6 #7 -/
 def rule8 : CRule where
   id := "integration.rubi_8_6_r7"; legacyId := some "rubi:8 Special functions/8.6 Gamma functions:7"
@@ -121,6 +140,7 @@ def rule9 : CRule where
     .gt (.var "n") (.int 1),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 207994
   description := "RUBI 8.6 #8"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:8" "8 Special functions/8.6 Gamma functions.m#8"
@@ -205,6 +225,30 @@ def rule23 : CRule where
 
 /-- The heads `rule23` uses, with their registered meanings. -/
 noncomputable def rule23.heads : List OSR.HeadSem := [OSR.Heads.incompleteGamma]
+
+/-- RUBI 8.6 #20 for `m` that is not an integer and `p` that is not `1`, `2`, …. -/
+def rule23_nondegenerate : CRule where
+  id := "integration.rubi_8_6_r20_nondegenerate"; legacyId := some "rubi:8 Special functions/8.6 Gamma functions:20"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.var "p"), (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))])))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.var "p"), (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.var "d")))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))))]
+  independent := ["e", "m", "p", "d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .nint (.var "m"),
+    .or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  priority := 208008
+  description := "RUBI 8.6 #20"
+  provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:20" "8 Special functions/8.6 Gamma functions.m#20"
+
+/-- The heads `rule23_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule23_nondegenerate.heads : List OSR.HeadSem := rule23.heads
 
 /-- RUBI 8.6 #21 -/
 def rule24 : CRule where

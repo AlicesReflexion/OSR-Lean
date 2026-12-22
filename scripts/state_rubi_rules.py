@@ -220,6 +220,12 @@ _ARGUMENT = "Add[c, Multiply[d, x]]"
 _LOGARITHM = "Add[a, Multiply[b, Log[Multiply[c, Power[x, n]]]]]"
 
 
+_BY_PARTS_LINEAR = (
+    ["Add[a, Multiply[b, x]]"],
+    "RUBI integrates PolyLog[2, c (a + b x)] by parts, which leaves ln(1 - a c - b c x)/(a + b x) in "
+    "the residual integral; it has no value where a + b x = 0, although the integrand has one.")
+
+
 def _by_parts(section: str, function: str, factor: str) -> dict:
     """The rules for `function` (SinIntegral, SinhIntegral) that integrate by parts."""
     why = (f"RUBI integrates {function}[u] by parts, which leaves {factor}[u]/u in the residual "
@@ -240,6 +246,17 @@ EXCLUDED_POINTS = {
         ["Add[a, Multiply[b, x]]"],
         "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "
         "value here at base 0; BesselJ[n, a + b x] has one there for n = 0, 1, …."),
+    "rubi:8 Special functions/8.6 Gamma functions:8": (
+        ["Add[a, Multiply[b, x]]"],
+        "RUBI's residual integrals have (a + b x)^(n - 1), which has no value here where a + b x = 0, "
+        "although Gamma[n, a + b x] has one there."),
+    "rubi:8 Special functions/8.6 Gamma functions:23": (
+        ["Add[a, Multiply[b, x]]"],
+        "RUBI integrates Gamma[n, a + b x] by parts, which leaves (a + b x)^(n - 1) in the residual "
+        "integral; it has no value here where a + b x = 0, although Gamma[n, a + b x] has one there "
+        "for n = 1, 2, …."),
+    **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}": _BY_PARTS_LINEAR
+       for n in (11, 13, 15, 18)},
     "rubi:8 Special functions/8.6 Gamma functions:18": (
         [_LOGARITHM],
         "RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it "
