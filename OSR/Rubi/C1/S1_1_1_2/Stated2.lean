@@ -27,7 +27,12 @@ def rule12 : CRule where
   independent := ["a", "b", "m", "c", "d"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
     .nint (.app2 .mul (.int 2) (.var "m")),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200050
   description := "RUBI 1.1.1.2 #9"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:9" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#9"
@@ -47,7 +52,9 @@ def rule25 : CRule where
     .gt (.int (-1)) (.var "m"),
     .or (.nint (.var "n")) (.int (.var "m")),
     .or (.or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))) (.nrat (.var "m"))) (.int (.var "m")),
-    .or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))]
+    .or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1))),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200061
   description := "Rubi 4.17.3.0 1.1.1.2 #25"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#25"
@@ -67,7 +74,10 @@ def rule28 : CRule where
     .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0),
     .or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.int (.var "n")),
     .or (.or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.ge (.int 0) (.var "m"))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0)),
-    .or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.ge (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))]
+    .or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.ge (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200064
   description := "Rubi 4.17.3.0 1.1.1.2 #28"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#28"
@@ -85,7 +95,10 @@ def rule29 : CRule where
   independent := ["a", "b", "m", "c", "d", "n"]
   conditions := [.gt (.int (-1)) (.var "m"),
     .or (.ge (.var "n") (.int (-1))) (.ne (.var "a") (.int 0)),
-    .or (.or (.or (.ge (.var "n") (.int (-1))) (.eq (.var "c") (.int 0))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0))) (.nint (.var "n"))]
+    .or (.or (.or (.ge (.var "n") (.int (-1))) (.eq (.var "c") (.int 0))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0))) (.nint (.var "n")),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 200065
   description := "Rubi 4.17.3.0 1.1.1.2 #29"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#29"
@@ -106,7 +119,11 @@ def rule43 : CRule where
     .gt (.int 0) (.var "m"),
     .ge (.var "n") (.int (-1)),
     .ge (.int 0) (.var "n"),
-    .ge (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "n")]))]
+    .ge (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "n")])),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 200077
   description := "Rubi 4.17.3.0 1.1.1.2 #43"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#43"
@@ -128,7 +145,10 @@ def rule46 : CRule where
     .ge (.int 0) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.app2 .mul (.var "b") (.var "c")) (.int (-1)))),
     .or (.rat (.var "m")) (.nrat (.var "n")),
     .or (.or (.ne (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))) (.ne (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "d") (.int 2)))) (.int 0))) (.nrat (.var "n")),
-    .int (.fn "k" (.args [(.var "n")]))]
+    .int (.fn "k" (.args [(.var "n")])),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200080
   description := "RUBI 1.1.1.2 #28"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:28" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#28"
@@ -148,7 +168,10 @@ def rule47 : CRule where
     .nint (.var "n"),
     .ge (.int 0) (.var "c"),
     .ge (.int 0) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.app2 .mul (.var "b") (.var "c")) (.int (-1)))),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200081
   description := "RUBI 1.1.1.2 #29"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:29" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#29"
@@ -166,7 +189,11 @@ def rule50 : CRule where
   independent := ["a", "b", "m", "c", "d", "n"]
   conditions := [.nint (.var "m"),
     .nint (.var "n"),
-    .int (.fn "k" (.args [(.var "n")]))]
+    .int (.fn "k" (.args [(.var "n")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200084
   description := "Rubi 4.17.3.0 1.1.1.2 #50"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#50"
@@ -187,7 +214,9 @@ def listRule16 : CRule where
     .gt (.int (-1)) (.var "m"),
     .or (.nint (.var "n")) (.int (.var "m")),
     .or (.or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))) (.nrat (.var "m"))) (.int (.var "m")),
-    .or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1)))]
+    .or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))) (.gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.var "m")) (.int 1))),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200094
   description := "RUBI 1.1.1.2 #16"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:16" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#16"
@@ -208,7 +237,10 @@ def listRule19 : CRule where
     .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0),
     .or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.int (.var "n")),
     .or (.or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.ge (.int 0) (.var "m"))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0)),
-    .or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.ge (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0))]
+    .or (.nint (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.ge (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200095
   description := "RUBI 1.1.1.2 #19"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:19" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#19"
@@ -227,7 +259,10 @@ def listRule20 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .gt (.int (-1)) (.var "m"),
     .or (.ge (.var "n") (.int (-1))) (.ne (.var "a") (.int 0)),
-    .or (.or (.or (.ge (.var "n") (.int (-1))) (.eq (.var "c") (.int 0))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0))) (.nint (.var "n"))]
+    .or (.or (.or (.ge (.var "n") (.int (-1))) (.eq (.var "c") (.int 0))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0))) (.nint (.var "n")),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 200096
   description := "RUBI 1.1.1.2 #20"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:20" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#20"
@@ -247,7 +282,11 @@ def listRule25 : CRule where
     .gt (.var "m") (.int (-1)),
     .gt (.int 0) (.var "m"),
     .ge (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])) (.int 3),
-    .ge (.int 4) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")]))]
+    .ge (.int 4) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200101
   description := "RUBI 1.1.1.2 #25"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:25" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#25"
@@ -266,7 +305,11 @@ def listRule32 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .nint (.var "m"),
     .nint (.var "n"),
-    .int (.fn "k" (.args [(.var "n")]))]
+    .int (.fn "k" (.args [(.var "n")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 200104
   description := "RUBI 1.1.1.2 #32"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:32" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#32"
@@ -288,7 +331,11 @@ def listRule40 : CRule where
     .gt (.int 0) (.var "m"),
     .ge (.var "n") (.int (-1)),
     .ge (.int 0) (.var "n"),
-    .ge (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "n")]))]
+    .ge (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "n")])),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 200107
   description := "RUBI 1.1.1.2 #40"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:40" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#40"

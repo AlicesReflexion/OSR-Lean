@@ -29,7 +29,11 @@ def rule33 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app2 .root (.app2 .add (.app2 .root (.var "a") (.int 2)) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "b")) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["c", "d", "m", "b", "a", "e"]
   conditions := [.eq (.var "e") (.pow (.var "b") (.int 2)),
-    .gt (.var "a") (.int 0)]
+    .gt (.var "a") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 203261
   description := "RUBI 1.3.3 #26"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:26" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#26"
@@ -50,7 +54,13 @@ def rule56 : CRule where
     .gt (.int 0) (.var "q"),
     .int (.var "m"),
     .rat (.var "p"),
-    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3)]
+    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203283
   description := "RUBI 1.3.3 #42"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:42" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#42"
@@ -70,7 +80,12 @@ def rule57 : CRule where
     .int (.var "q"),
     .gt (.int 0) (.var "q"),
     .rat (.var "p"),
-    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3)]
+    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203284
   description := "RUBI 1.3.3 #43"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:43" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#43"
@@ -92,7 +107,14 @@ def rule58 : CRule where
     .gt (.int 0) (.var "q"),
     .int (.var "m"),
     .rat (.var "p"),
-    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3)]
+    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203285
   description := "RUBI 1.3.3 #44"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:44" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#44"
@@ -113,7 +135,13 @@ def rule59 : CRule where
     .int (.var "q"),
     .gt (.int 0) (.var "q"),
     .rat (.var "p"),
-    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3)]
+    .eq (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])) (.int 3),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203286
   description := "RUBI 1.3.3 #45"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:45" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#45"

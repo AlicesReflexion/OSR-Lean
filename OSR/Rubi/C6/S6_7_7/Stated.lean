@@ -33,7 +33,15 @@ def rule33 : CRule where
   conditions := [.eq (.app2 .add (.var "f") (.var "g")) (.int 0),
     .int (.var "m"),
     .int (.var "n"),
-    .eq (.app2 .add (.var "m") (.var "n")) (.int 0)]
+    .eq (.app2 .add (.var "m") (.var "n")) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 9826
   description := "RUBI 6.7.7 #31"
   provenance := Toolkit.Statements.Helpers.integrationRec123_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:31" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#31"
@@ -47,7 +55,12 @@ def rule5 : CRule where
   independent := ["F", "a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .ne (.var "n") (.int (-1)),
-    .ne (.var "n") (.int (-2))]
+    .ne (.var "n") (.int (-2)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 9827
   description := "RUBI 6.7.7 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec123_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:5" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#5"
@@ -61,7 +74,12 @@ def rule6 : CRule where
   independent := ["F", "a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .ne (.var "n") (.int (-1)),
-    .ne (.var "n") (.int (-2))]
+    .ne (.var "n") (.int (-2)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 9828
   description := "RUBI 6.7.7 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec123_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:6" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#6"
@@ -243,7 +261,11 @@ def rule8 : CRule where
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .gt (.int (-1)) (.var "n"),
-    .ne (.var "n") (.int (-2))]
+    .ne (.var "n") (.int (-2)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206804
   description := "RUBI 6.7.7 #8"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:8" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#8"
@@ -256,7 +278,11 @@ def rule9 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.var "n") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.pow (.app1 .sinh (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.pow (.app2 .add (.int (-1)) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int (-1)) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.var "n") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206805
   description := "RUBI 6.7.7 #9"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:9" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#9"
@@ -269,7 +295,11 @@ def rule10 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.var "n") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.pow (.app1 .cosh (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.var "n") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206806
   description := "RUBI 6.7.7 #10"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:10" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#10"
@@ -282,7 +312,12 @@ def rule11 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int (-1)) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.int (.var "n")]
+  conditions := [.int (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206807
   description := "RUBI 6.7.7 #11"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:11" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#11"
@@ -295,7 +330,12 @@ def rule12 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.pow (.app2 .add (.int (-1)) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.int (.var "n")]
+  conditions := [.int (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206808
   description := "RUBI 6.7.7 #12"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:12" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#12"
@@ -309,7 +349,11 @@ def rule13 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .sech (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.app2 .add (.var "n") (.int 2)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.var "n") (.int 2))) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206809
   description := "RUBI 6.7.7 #13"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:13" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#13"
@@ -323,7 +367,11 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .csch (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.app2 .add (.var "n") (.int 2)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.var "n") (.int 2))) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206810
   description := "RUBI 6.7.7 #14"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:14" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#14"
@@ -337,7 +385,12 @@ def rule15 : CRule where
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .ne (.var "n") (.int 1),
-    .ne (.var "n") (.int 2)]
+    .ne (.var "n") (.int 2),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206811
   description := "RUBI 6.7.7 #15"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:15" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#15"
@@ -351,7 +404,12 @@ def rule16 : CRule where
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .ne (.var "n") (.int 1),
-    .ne (.var "n") (.int 2)]
+    .ne (.var "n") (.int 2),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206812
   description := "RUBI 6.7.7 #16"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:16" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#16"
@@ -366,7 +424,11 @@ def rule17 : CRule where
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .gt (.var "n") (.int 1),
-    .ne (.var "n") (.int 2)]
+    .ne (.var "n") (.int 2),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206813
   description := "RUBI 6.7.7 #17"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:17" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#17"
@@ -381,7 +443,11 @@ def rule18 : CRule where
   independent := ["F", "c", "a", "b", "d", "e", "n"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0),
     .gt (.var "n") (.int 1),
-    .ne (.var "n") (.int 2)]
+    .ne (.var "n") (.int 2),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206814
   description := "RUBI 6.7.7 #18"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:18" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#18"
@@ -394,7 +460,11 @@ def rule23 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.pow (.app1 .sech (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.var "n") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app1 .exp (.app2 .mul (.var "n") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.pow (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.int 2) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206817
   description := "RUBI 6.7.7 #21"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:21" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#21"
@@ -407,7 +477,11 @@ def rule24 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.int (-2)) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))) (.var "n")) (.pow (.app1 .csch (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.int (-2)) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206818
   description := "RUBI 6.7.7 #22"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:22" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#22"
@@ -422,7 +496,13 @@ def rule25 : CRule where
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "f") (.int 2)) (.pow (.var "g") (.int 2))) (.int 0),
     .int (.var "n"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206819
   description := "RUBI 6.7.7 #23"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:23" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#23"
@@ -436,7 +516,13 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .cosh (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "g")) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "f") (.int 2)) (.pow (.var "g") (.int 2))) (.int 0),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206822
   description := "RUBI 6.7.7 #26"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:26" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#26"
@@ -450,7 +536,13 @@ def rule29 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .cosh (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.var "f") (.app2 .mul (.int (-1)) (.var "g"))) (.int 0),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206823
   description := "RUBI 6.7.7 #27"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:27" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#27"
@@ -464,7 +556,13 @@ def rule30 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .sinh (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.var "f") (.var "g")) (.int 0),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206824
   description := "RUBI 6.7.7 #28"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:28" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#28"
@@ -480,7 +578,15 @@ def rule31 : CRule where
   conditions := [.eq (.app2 .add (.pow (.var "f") (.int 2)) (.pow (.var "g") (.int 2))) (.int 0),
     .int (.var "m"),
     .int (.var "n"),
-    .eq (.app2 .add (.var "m") (.var "n")) (.int 0)]
+    .eq (.app2 .add (.var "m") (.var "n")) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206825
   description := "RUBI 6.7.7 #29"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:29" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#29"
@@ -510,6 +616,12 @@ def rule39 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app1 .cosh (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))),
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app1 .sinh (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]
   independent := ["f", "m", "F", "c", "a", "b", "d", "e"]
+  conditions := [.ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206833
   description := "RUBI 6.7.7 #35"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:35" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#35"
@@ -523,6 +635,12 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app1 .sinh (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))),
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app1 .cosh (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]
   independent := ["f", "m", "F", "c", "a", "b", "d", "e"]
+  conditions := [.ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 206834
   description := "RUBI 6.7.7 #36"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:36" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#36"

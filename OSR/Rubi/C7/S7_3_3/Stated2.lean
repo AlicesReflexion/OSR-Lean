@@ -27,7 +27,11 @@ def rule15 : CRule where
   substs := [("I1", (.pow (.var "x") (.app2 .mul (.int 1) (.pow (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "n")])) (.int (-1))))))]
   independent := ["a", "b", "c", "n", "d", "e"]
   conditions := [.rat (.var "n"),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 207327
   description := "RUBI 7.3.3 #21"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:21" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m#21"
@@ -45,7 +49,11 @@ def rule16 : CRule where
   substs := [("I1", (.pow (.var "x") (.app2 .mul (.int 1) (.pow (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "n")])) (.int (-1))))))]
   independent := ["a", "b", "c", "n", "d", "e"]
   conditions := [.rat (.var "n"),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 207328
   description := "RUBI 7.3.3 #22"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:22" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m#22"

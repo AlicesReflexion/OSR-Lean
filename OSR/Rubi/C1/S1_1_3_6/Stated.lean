@@ -50,7 +50,16 @@ def rule12 : CRule where
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "g") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1))))) (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int (1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int (1))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app2 .add (.var "p") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.pow (.var "g") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app2 .add (.var "p") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int (1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "q"))) (.int (1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.app2 .add (.app2 .mul (.var "c") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")))) (.app2 .add (.var "p") (.int (1))))) (.pow (.var "x") (.var "n"))))))]
-  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .gt (.int (-1)) (.var "p"), .gt (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1))) (.int (0))]
+  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .gt (.int (-1)) (.var "p"), .gt (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1))) (.int (0)),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "m", "n", "p", "q"]
   priority := 1085
   description := "Integrate the release rule as printed under its source conditions."
@@ -64,7 +73,17 @@ def rule16 : CRule where
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.pow (.var "g") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int (1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int (1))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int (1))))) (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.pow (.var "g") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int (1))))) (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.var "c")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "q"))) (.int (1)))) (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.var "c")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "p"))) (.int (1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int (1))))) (.int (1))))))) (.pow (.var "x") (.var "n"))))))]
-  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .gt (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1))))]
+  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .gt (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1)))),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "m", "n", "p", "q"]
   priority := 1089
   description := "Integrate the release rule as printed under its source conditions."
@@ -89,7 +108,17 @@ def rule16_listRule14 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "g", "p", "q", "m", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))]
+    .gt (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 12106
   description := "RUBI 1.1.3.6 #14"
   provenance := Toolkit.Statements.Helpers.integrationRec170_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:14" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#14"
@@ -104,7 +133,16 @@ def rule17 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "g", "p", "q", "m", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 12125
   description := "RUBI 1.1.3.6 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec170_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:15" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#15"
@@ -117,7 +155,17 @@ def rule29 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.var "n")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.var "n")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app2 .add (.var "p") (.int 1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 2)))) (.int 1))) (.pow (.var "x") (.var "n"))))))]
   independent := ["a", "b", "c", "d", "e", "f", "g", "m", "n", "q", "p"]
-  conditions := [.gt (.int (-1)) (.var "p")]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 12141
   description := "RUBI 1.1.3.6 #25"
   provenance := Toolkit.Statements.Helpers.integrationRec170_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:25" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#25"
@@ -132,7 +180,16 @@ def rule13 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "g", "m", "q", "n", "p"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "p")]
+    .gt (.int (-1)) (.var "p"),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 12161
   description := "RUBI 1.1.3.6 #11"
   provenance := Toolkit.Statements.Helpers.integrationRec170_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:11" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#11"
@@ -148,7 +205,16 @@ def rule12_listRule10 : CRule where
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
     .gt (.int (-1)) (.var "p"),
-    .gt (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.int 0)]
+    .gt (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 12182
   description := "RUBI 1.1.3.6 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec170_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:10" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#10"
@@ -171,7 +237,18 @@ def rule5 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "r"))))]
   substs := [("I1", (.pow (.var "x") (.var "n")))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p", "q", "r"]
-  conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 19076
   description := "RUBI 1.1.3.6 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:5" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#5"
@@ -194,6 +271,17 @@ def rule32 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q")))),
     ("I2", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))))]
   independent := ["a", "b", "c", "d", "e", "f", "g", "m", "n", "p", "q"]
+  conditions := [.ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 5120
   description := "RUBI 1.1.3.6 #28"
   provenance := Toolkit.Statements.Helpers.integrationRec29_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:28" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#28"
@@ -217,7 +305,17 @@ def rule19 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))))]
   independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p", "q", "n"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 840
   description := "RUBI 1.1.3.6 #17"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:17" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#17"
@@ -234,7 +332,17 @@ def rule20 : CRule where
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
     .int (.var "r"),
-    .gt (.var "r") (.int 0)]
+    .gt (.var "r") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 850
   description := "RUBI 1.1.3.6 #18"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:18" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#18"
@@ -301,7 +409,18 @@ def rule1 : CRule where
   substs := [("I1", (.pow (.var "x") (.var "n")))]
   independent := ["g", "m", "b", "n", "p", "c", "d", "q", "e", "f", "r"]
   conditions := [.or (.int (.var "m")) (.gt (.var "g") (.int 0)),
-    .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))]
+    .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 201291
   description := "RUBI 1.1.3.6 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:1" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#1"
@@ -335,7 +454,17 @@ def rule6 : CRule where
   conditions := [.int (.var "p"),
     .int (.var "q"),
     .int (.var "r"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 201296
   description := "RUBI 1.1.3.6 #6"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:6" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#6"
@@ -349,7 +478,18 @@ def rule7 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "r"))))]
   substs := [("I1", (.pow (.var "x") (.var "n")))]
   independent := ["m", "a", "b", "n", "p", "c", "d", "q", "e", "f", "r"]
-  conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))]
+  conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 201297
   description := "RUBI 1.1.3.6 #7"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:7" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#7"
@@ -365,7 +505,15 @@ def rule11 : CRule where
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
     .gt (.int (-1)) (.var "p"),
-    .gt (.var "q") (.int 0)]
+    .gt (.var "q") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 201301
   description := "RUBI 1.1.3.6 #9"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:9" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#9"
@@ -381,7 +529,15 @@ def rule14 : CRule where
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
     .gt (.var "q") (.int 0),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 201304
   description := "RUBI 1.1.3.6 #12"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:12" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#12"
@@ -396,7 +552,16 @@ def rule15 : CRule where
   independent := ["g", "m", "a", "b", "n", "p", "c", "d", "q", "e", "f"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.var "q") (.int 0)]
+    .gt (.var "q") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 201305
   description := "RUBI 1.1.3.6 #13"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:13" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#13"
@@ -426,7 +591,17 @@ def rule21 : CRule where
   independent := ["m", "a", "b", "n", "p", "c", "d", "q", "e", "f", "r"]
   conditions := [.int (.var "n"),
     .gt (.int 0) (.var "n"),
-    .int (.var "m")]
+    .int (.var "m"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 201311
   description := "RUBI 1.1.3.6 #19"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:19" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#19"
@@ -440,7 +615,18 @@ def rule26 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))))) (.var "r"))))]
   substs := [("I1", (.pow (.var "x") (.app2 .add (.var "m") (.int 1))))]
   independent := ["m", "a", "b", "n", "p", "c", "d", "q", "e", "f", "r"]
-  conditions := [.int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))]
+  conditions := [.int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 201316
   description := "RUBI 1.1.3.6 #22"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:22" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#22"
@@ -454,7 +640,16 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1))))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.app2 .add (.var "m") (.int 1))))) (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "q"))) (.int 1))))) (.pow (.var "x") (.var "n"))))))]
   independent := ["g", "m", "a", "b", "n", "p", "c", "d", "q", "e", "f"]
   conditions := [.gt (.int (-1)) (.var "p"),
-    .gt (.var "q") (.int 0)]
+    .gt (.var "q") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 201318
   description := "RUBI 1.1.3.6 #24"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:24" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#24"
@@ -467,7 +662,17 @@ def rule30 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "g")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 1)))) (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 1)))) (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1))))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 1))))) (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.var "n")) (.var "q")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "d")) (.var "n")) (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 1)))) (.pow (.var "x") (.var "n"))))))]
   independent := ["g", "m", "a", "b", "n", "p", "c", "d", "q", "e", "f"]
-  conditions := [.gt (.var "q") (.int 0)]
+  conditions := [.gt (.var "q") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 201320
   description := "RUBI 1.1.3.6 #26"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:26" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#26"

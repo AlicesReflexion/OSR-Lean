@@ -138,20 +138,6 @@ theorem rootPower_complex : Toolkit.RootPower Interp.complex PowerExt.complex :=
   change u ^ (2⁻¹ : ℂ) ≠ 0
   simp [Complex.cpow_eq_zero_iff, Complex.slitPlane_ne_zero hu]
 
-omit [CharZero 𝕜] in
-/-- With one residual, a result undefined where the integrand is defined refutes the rule. -/
-theorem undefinedResult (I : Interp 𝕜) (F G H : Expr) (cs : List Cond)
-    (env : String → 𝕜) (t : 𝕜) (hcs : ∀ c ∈ cs, c.Holds I env)
-    (hF : ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F)
-    (hG : ∀ Φ, ¬ Defined I (recEnv env ["I1"] Φ "x" t) G) :
-    ¬ AntiderivRecHolds I "x" cs F G [("I1", H)] := by
-  let k := eval I (Function.update env "x" t) H
-  apply not_antiderivRecHolds_result (ints := [("I1", H)]) env t hcs hF (fun _ z => k * z) _ (hG _)
-  intro i hi
-  simp only [List.mem_singleton] at hi
-  subst i
-  simpa [k] using (hasDerivAt_id' t).const_mul k
-
 theorem order_real : ∀ m p : ℝ, Interp.real.lt 0 p → Interp.real.lt (-1) m ∨ m = -1 →
     m + 2 * p + 1 ≠ 0 := by
   intro m p hp hm h

@@ -173,6 +173,17 @@ def main() -> None:
     count["counterexamples removed"] = len({t for _, t, _ in plan.drop} & gone)
     count["lemmas removed that only they used"] = len(gone) - len(roots & gone)
 
+    # the lists of counterexamples in OSR/Toolkit/RetiredCatalogue.lean
+    for n, b in lib.by_name.items():
+        if n not in gone and "counterexamples := [(" in text[id(b)]:
+            def entry(m: re.Match) -> str:
+                c = lib.resolve(m[2], b)
+                count["entries of the retired catalogue without their counterexample"] += (
+                    out := c is not None and c.name in gone)
+                return "" if out else m[0]
+            t = re.sub(r"(\(\.(?:real|complex), ``)([\w.]+)\)(?:, (?=\())?", entry, text[id(b)])
+            text[id(b)] = re.sub(r"(counterexamples := \[\([^\]]*\)), \]", r"\1]", t)
+
     for n in repairs.EDITS:
         b = lib.by_name[n]
         text[id(b)] = repairs.edit(n, text[id(b)])

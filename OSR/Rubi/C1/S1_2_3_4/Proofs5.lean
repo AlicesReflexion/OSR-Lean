@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Basic.Real.Sign
 public import OSR.Calculus
@@ -631,38 +632,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample: at b = 1, e = 1, f = 1, m = 1, n = 1, n2 = 2, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1234r17_counterexample_real and rubi1234r17_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule17_counterexample_real : ¬ listRule17.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" listRule17.conditions listRule17.body listRule17.result listRule17.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" ∨ s = "p" ∨ s = "q" then 1 else if s = "n2" then 2 else 0) (1 : ℝ) (by simp [listRule17, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule17, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num) ⟨listRule17.integrals[0]!, by simp [listRule17], ?_⟩
-  intro h
-  simp [listRule17, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at b = 1, e = 1, f = 1, m = 1, n = 1, n2 = 2, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1234r17_counterexample_real and rubi1234r17_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule17_counterexample_complex : ¬ listRule17.Holds .complex := by
-  show ¬ AntiderivRecHolds Interp.complex "x" listRule17.conditions listRule17.body listRule17.result listRule17.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" ∨ s = "p" ∨ s = "q" then 1 else if s = "n2" then 2 else 0) (1 : ℂ) (by simp [listRule17, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule17, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num) ⟨listRule17.integrals[0]!, by simp [listRule17], ?_⟩
-  intro h
-  simp [listRule17, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at e = 1, f = 1, m = 1, n = 1, n2 = 2, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1234r18_counterexample_real and rubi1234r18_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule18_counterexample_real : ¬ listRule18.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" listRule18.conditions listRule18.body listRule18.result listRule18.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" ∨ s = "p" ∨ s = "q" then 1 else if s = "n2" then 2 else 0) (1 : ℝ) (by simp [listRule18, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule18, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num) ⟨listRule18.integrals[0]!, by simp [listRule18], ?_⟩
-  intro h
-  simp [listRule18, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at e = 1, f = 1, m = 1, n = 1, n2 = 2, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1234r18_counterexample_real and rubi1234r18_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule18_counterexample_complex : ¬ listRule18.Holds .complex := by
-  show ¬ AntiderivRecHolds Interp.complex "x" listRule18.conditions listRule18.body listRule18.result listRule18.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" ∨ s = "p" ∨ s = "q" then 1 else if s = "n2" then 2 else 0) (1 : ℂ) (by simp [listRule18, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule18, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num) ⟨listRule18.integrals[0]!, by simp [listRule18], ?_⟩
-  intro h
-  simp [listRule18, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
-
 end
 
 section
@@ -948,3 +917,25 @@ theorem rule115_fractional_complex : rule115.HoldsF .complex :=
 end
 
 end OSR.Rubi.S1_2_3_4
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_2_3_4.listRule18_complex : OSR.Rubi.S1_2_3_4.listRule18.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_3_4.listRule18_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_3_4.listRule18, OSR.Rubi.S1_2_3_4.listRule18_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_3_4.listRule18_nondegenerate_complex
+
+theorem OSR.Rubi.S1_2_3_4.listRule18_fractional_complex : OSR.Rubi.S1_2_3_4.listRule18.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_3_4.listRule18_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_3_4.listRule18, OSR.Rubi.S1_2_3_4.listRule18_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_3_4.listRule18_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_3_4.listRule18_fractional_real : OSR.Rubi.S1_2_3_4.listRule18.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_3_4.listRule18_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_3_4.listRule18, OSR.Rubi.S1_2_3_4.listRule18_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_3_4.listRule18_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_3_4.listRule18_real : OSR.Rubi.S1_2_3_4.listRule18.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_3_4.listRule18_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_3_4.listRule18, OSR.Rubi.S1_2_3_4.listRule18_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_3_4.listRule18_nondegenerate_real

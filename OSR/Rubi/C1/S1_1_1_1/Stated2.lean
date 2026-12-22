@@ -24,6 +24,7 @@ def rule33 : CRule where
   result := (.app2 .mul (.var "a") (.var "I1"))
   integrals := [("I1", (.fn "Fx" (.args [(.var "x")])))]
   independent := ["a"]
+  conditions := [.ne (.var "a") (.int 0)]
   priority := 200026
   description := "Rubi 4.17.3.0 1.1.1.1 #33"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#33"
@@ -41,7 +42,11 @@ def rule36 : CRule where
   independent := ["a", "m", "b", "i", "p"]
   conditions := [.int (.var "i"),
     .nint (.var "p"),
-    .int (.fn "k" (.args [(.var "p")]))]
+    .int (.fn "k" (.args [(.var "p")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "i") (.int 0)]
   priority := 200029
   description := "Rubi 4.17.3.0 1.1.1.1 #36"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#36"
@@ -58,7 +63,13 @@ def rule39 : CRule where
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.app2 .mul (.var "n") (.var "q"))))))]
   independent := ["a", "m", "p", "b", "n", "q"]
   conditions := [.int (.fn "k" (.args [(.var "p")])),
-    .int (.fn "k1" (.args [(.var "q")]))]
+    .int (.fn "k1" (.args [(.var "q")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 200032
   description := "Rubi 4.17.3.0 1.1.1.1 #39"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#39"
@@ -75,7 +86,9 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.var "m") (.var "n")))))]
   independent := ["a", "n", "m"]
   conditions := [.nint (.var "m"),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 200033
   description := "RUBI 9.1 #14"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:14" "9 Miscellaneous/9.1 Integrand simplification rules.m#14"

@@ -26,7 +26,13 @@ def listRule46 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   independent := ["e", "m", "f", "g", "a", "c", "p"]
   conditions := [.nrat (.var "m"),
-    .or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+    .or (.nint (.var "p")) (.ge (.int 0) (.var "p")),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 201747
   description := "RUBI 1.2.1.3 #46"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:46" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#46"
@@ -45,7 +51,14 @@ def listRule47 : CRule where
   conditions := [.eq (.var "m") (.var "p"),
     .eq (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.var "a") (.var "e"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.var "b") (.var "e"))) (.int 0),
-    .int (.fn "k" (.args [(.var "p")]))]
+    .int (.fn "k" (.args [(.var "p")])),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 201748
   description := "RUBI 1.2.1.3 #47"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:47" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#47"
@@ -70,7 +83,13 @@ def listRule50 : CRule where
     .ne (.var "m") (.int (-1)),
     .or (.nint (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1))) (.ge (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)),
     .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p")))]
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 201751
   description := "RUBI 1.2.1.3 #50"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:50" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#50"
@@ -94,7 +113,13 @@ def listRule51 : CRule where
     .ne (.var "m") (.int (-1)),
     .or (.nint (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1))) (.ge (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)),
     .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p")))]
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 201752
   description := "RUBI 1.2.1.3 #51"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:51" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#51"
@@ -117,7 +142,12 @@ def listRule52 : CRule where
     .or (.or (.int (.var "p")) (.nrat (.var "m"))) (.gt (.int 0) (.var "m")),
     .or (.nint (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p")))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 0)),
     .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p")))]
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 201753
   description := "RUBI 1.2.1.3 #52"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:52" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#52"
@@ -139,7 +169,12 @@ def listRule53 : CRule where
     .or (.or (.int (.var "p")) (.nrat (.var "m"))) (.gt (.int 0) (.var "m")),
     .or (.nint (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p")))) (.ge (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 0)),
     .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p")))]
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.int (.app2 .mul (.int 2) (.var "p"))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 201754
   description := "RUBI 1.2.1.3 #53"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:53" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#53"
@@ -157,7 +192,11 @@ def listRule68 : CRule where
   independent := ["d", "e", "m", "f", "g", "a", "b", "c"]
   conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
     .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .nrat (.var "m")]
+    .nrat (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 201769
   description := "RUBI 1.2.1.3 #68"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:68" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#68"
@@ -174,7 +213,11 @@ def listRule69 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.app2 .mul (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int (-1))))))]
   independent := ["d", "e", "m", "f", "g", "a", "c"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .nrat (.var "m")]
+    .nrat (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 201770
   description := "RUBI 1.2.1.3 #69"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:69" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p.m#69"

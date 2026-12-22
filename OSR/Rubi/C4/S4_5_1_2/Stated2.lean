@@ -46,7 +46,12 @@ def rule42 : CRule where
   conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .nint (.var "m"),
     .ge (.int 0) (.var "a"),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205049
   description := "RUBI 4.5.1.2 #42"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:42" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#42"
@@ -64,7 +69,10 @@ def rule86 : CRule where
   independent := ["d", "e", "f", "m", "a", "b", "p"]
   conditions := [.nint (.var "m"),
     .nint (.var "p"),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205092
   description := "RUBI 4.5.1.2 #85"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:85" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#85"

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -71,7 +72,7 @@ open OSR OSR.Calculus
 
 def rule34_nondegenerate : CRule := { rule34 with
   id := rule34.id ++ "_nondegenerate"
-  conditions := rule34.conditions ++ [.ne (.var "d") (.int 0)] }
+  conditions := [(.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)), (.gt (.int (-1)) (.var "n")), (.int (.app2 .mul (.int 2) (.var "n")))] ++ [.ne (.var "d") (.int 0)] }
 
 end
 
@@ -147,27 +148,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem r4111c34_frequency_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (rule34.conditions ++ extra) rule34.body rule34.result rule34.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ rule34.conditions ++ extra, c.Holds .real env) (t : ℝ)
-    (source : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule34.body) :
-    env "d" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := Toolkit.residual_defined_of_holds rule34.body rule34.result rule34.integrals[0]!.2 _ valid env gs t source
-  norm_num [rule34, Defined, eval, Interp.real,recEnv] at h
-  tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule34_counterexample_real : ¬ rule34.Holds .real := by
-  let env : String → ℝ := fun s => if s = "c" then Real.pi/4 else if s = "d" then 0 else if s = "a" then 2 else if s = "n" then -2 else 1
-  intro valid
-  have gs : ∀ c ∈ rule34.conditions ++ [],c.Holds .real env := by norm_num [rule34,env,Cond.Holds, Defined, eval, Interp.real,Fn.sec,Real.sin_pi_div_four,Real.cos_pi_div_four,Real.tan_pi_div_four]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ),Defined .real (Function.update env "x" v) rule34.body := by
-    filter_upwards with v
-    norm_num [rule34,env,Cond.Holds, Defined, eval, Interp.real,Fn.sec,Real.sin_pi_div_four,Real.cos_pi_div_four,Real.tan_pi_div_four]
-    positivity
-  have bad := r4111c34_frequency_necessary [] valid env gs 0 src
-  simp [env] at bad
-
 end
 
 section
@@ -188,22 +168,6 @@ local macro "source_norm" r:ident e:ident : tactic =>
     Real.sqrt_pos, Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, neg_div, neg_neg, div_neg] )
 local macro "on_source" r:ident e:ident : tactic =>
   `(tactic| (source_norm $r:ident $e:ident <;> (repeat' constructor) <;> finish_source))
-
-noncomputable def env_rubi_4_1_1_1_r26 (s : String) : ℝ := if s = "b" then -1 else if s = "c" then -1 else 0
-
-/-- counterexample: over ℝ, at x=1 with a=0, b=-1, c=-1, d=0, other parameters 0. The source conditions hold and the integrand is defined near x=1. The result is undefined (Lean theorem OSR.SourceChecks.rubi_4_1_1_1_r26_refuted_real). -/
-theorem rule33_source_counterexample_real : ¬ rule33_source.Holds .real := by
-  apply Toolkit.badRec rule33_source rfl env_rubi_4_1_1_1_r26 1
-  · intro i hi
-    simp only [rule33_source, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    rfl
-  · source_norm rule33_source env_rubi_4_1_1_1_r26
-  · filter_upwards [Ioo_mem_nhds (show (1 : ℝ)-1/8 < 1 by norm_num) (show (1 : ℝ) < 1+1/8 by norm_num)] with w hw
-    obtain ⟨hl, hu⟩ := hw
-    on_source rule33_source env_rubi_4_1_1_1_r26
-  · intro Φ
-    source_norm rule33_source env_rubi_4_1_1_1_r26
 
 end
 
@@ -359,3 +323,20 @@ theorem rule36_fractional_complex : rule36.HoldsF .complex :=
 end
 
 end OSR.Rubi.S4_1_1_1
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S4_1_1_1.rule34_fractional_complex : OSR.Rubi.S4_1_1_1.rule34.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_1_1.rule34_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_1_1.rule34, OSR.Rubi.S4_1_1_1.rule34_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_1_1.rule34_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_1_1_1.rule34_fractional_real : OSR.Rubi.S4_1_1_1.rule34.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_1_1.rule34_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_1_1.rule34, OSR.Rubi.S4_1_1_1.rule34_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_1_1.rule34_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_1_1_1.rule34_real : OSR.Rubi.S4_1_1_1.rule34.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_1_1.rule34_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_1_1.rule34, OSR.Rubi.S4_1_1_1.rule34_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_1_1.rule34_nondegenerate_real

@@ -27,7 +27,9 @@ def rule86 : CRule where
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 206978
   description := "RUBI 6.7.9 #84"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.9 Active hyperbolic functions:84" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.9 Active hyperbolic functions.m#84"
@@ -46,7 +48,9 @@ def rule87 : CRule where
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 206979
   description := "RUBI 6.7.9 #85"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.9 Active hyperbolic functions:85" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.9 Active hyperbolic functions.m#85"

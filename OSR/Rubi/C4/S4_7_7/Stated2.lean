@@ -25,7 +25,11 @@ def rule9 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.pow (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.pow (.app2 .add (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205684
   description := "RUBI 4.7.7 #9"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:9" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#9"
@@ -41,7 +45,11 @@ def rule10 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.pow (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205685
   description := "RUBI 4.7.7 #10"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:10" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#10"
@@ -57,7 +65,12 @@ def rule11 : CRule where
   result := (.app2 .mul (.pow (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))) (.var "n"))) (.pow (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.int (.var "n")]
+  conditions := [.int (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205686
   description := "RUBI 4.7.7 #11"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:11" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#11"
@@ -73,7 +86,12 @@ def rule12 : CRule where
   result := (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.int (.var "n")]
+  conditions := [.int (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205687
   description := "RUBI 4.7.7 #12"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:12" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#12"
@@ -89,7 +107,11 @@ def rule25 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.pow (.app1 .sec (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.pow (.pow (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205698
   description := "RUBI 4.7.7 #23"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:23" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#23"
@@ -105,7 +127,11 @@ def rule26 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))) (.var "n")) (.pow (.app1 .csc (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.var "n"))) (.pow (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))) (.var "n")) (.int (-1)))))]
   independent := ["F", "c", "a", "b", "d", "e", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205699
   description := "RUBI 4.7.7 #24"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:24" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#24"
@@ -124,7 +150,12 @@ def rule39 : CRule where
   independent := ["f", "m", "F", "c", "a", "b", "d", "e", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205712
   description := "Rubi 4.17.3.0 4.7.7 #39"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#39"
@@ -143,7 +174,12 @@ def rule40 : CRule where
   independent := ["f", "m", "F", "c", "a", "b", "d", "e", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205713
   description := "Rubi 4.17.3.0 4.7.7 #40"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#40"
@@ -162,7 +198,12 @@ def rule45 : CRule where
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205716
   description := "RUBI 4.7.7 #39"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:39" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#39"
@@ -183,7 +224,12 @@ def rule46 : CRule where
     .int (.var "n"),
     .gt (.var "n") (.int 0),
     .int (.var "p"),
-    .gt (.var "p") (.int 0)]
+    .gt (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205717
   description := "RUBI 4.7.7 #40"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:40" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#40"
@@ -202,7 +248,12 @@ def listRule45 : CRule where
   independent := ["f", "m", "F", "c", "a", "b", "d", "e", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205722
   description := "RUBI 4.7.7 #45"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:45" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#45"
@@ -221,7 +272,12 @@ def listRule46 : CRule where
   independent := ["f", "m", "F", "c", "a", "b", "d", "e", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 205723
   description := "RUBI 4.7.7 #46"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:46" "4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n.m#46"

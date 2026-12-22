@@ -33,7 +33,11 @@ def rule22 : CRule where
     .gt (.var "p") (.int 1),
     .int (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))),
     .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))) (.int 0),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args [(.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))) (.app2 .mul (.int (-1)) (.int 1)))])) (.int 0)]
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args [(.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))) (.app2 .mul (.int (-1)) (.int 1)))])) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203152
   description := "RUBI 1.1.1.7 #2"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:2" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#2"
@@ -53,7 +57,9 @@ def rule23 : CRule where
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qx" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"osr1", "identity"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")])), (.fn "Qx" (.args [(.var "x")]))]) (.args [(.var "x")])), (.int 0)]) (.args []),
     .int (.var "p"),
-    .gt (.int 0) (.app2 .mul (.var "p") (.var "q"))]
+    .gt (.int 0) (.app2 .mul (.var "p") (.var "q")),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203153
   description := "RUBI 1.1.1.7 #5"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:5" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#5"
@@ -73,7 +79,11 @@ def rule28 : CRule where
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [])) (.app2 .add (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.app2 .mul (.int (-1)) (.int 1))),
-    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []))])) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.var "x")]))), (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))]))) (.fn "Qr" (.args [(.var "x")])))]) (.args [])]
+    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []))])) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.var "x")]))), (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))]))) (.fn "Qr" (.args [(.var "x")])))]) (.args []),
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []))])) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203158
   description := "RUBI 1.1.1.7 #26"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:26" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#26"
@@ -94,7 +104,12 @@ def rule29 : CRule where
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [])) (.app2 .add (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.app2 .mul (.int (-1)) (.int 1))),
-    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []))])) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.var "x")]))), (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))]))) (.fn "Qr" (.args [(.var "x")])))]) (.args [])]
+    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []))])) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.var "x")]))), (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))]))) (.fn "Qr" (.args [(.var "x")])))]) (.args []),
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qr" (.args [(.var "x")]))]) (.args []))])) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203159
   description := "RUBI 1.1.1.7 #27"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:27" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#27"
@@ -113,7 +128,9 @@ def rule40 : CRule where
   conditions := [.nint (.var "m"),
     .nint (.var "n"),
     .nint (.app2 .add (.var "m") (.var "n")),
-    .int (.fn "k" (.args [(.var "n")]))]
+    .int (.fn "k" (.args [(.var "n")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 203168
   description := "RUBI 9.1 #19"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:19" "9 Miscellaneous/9.1 Integrand simplification rules.m#19"
@@ -132,7 +149,17 @@ def rule44 : CRule where
   conditions := [.eq (.var "non2") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
     .or (.or (.ne (.var "n") (.int 2)) (.nint (.var "q"))) (.ge (.int 0) (.var "q")),
-    .int (.fn "k" (.args [(.var "p")]))]
+    .int (.fn "k" (.args [(.var "p")])),
+    .ne (.var "a1") (.int 0),
+    .ne (.var "b1") (.int 0),
+    .ne (.var "non2") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a2") (.int 0),
+    .ne (.var "b2") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203172
   description := "RUBI 1.1.3.4 #74"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:74" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#74"
@@ -151,7 +178,18 @@ def rule45 : CRule where
   conditions := [.eq (.var "non2") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
-    .int (.fn "k" (.args [(.var "p")]))]
+    .int (.fn "k" (.args [(.var "p")])),
+    .ne (.var "a1") (.int 0),
+    .ne (.var "b1") (.int 0),
+    .ne (.var "non2") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a2") (.int 0),
+    .ne (.var "b2") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203173
   description := "RUBI 1.1.3.4 #75"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:75" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#75"
@@ -169,7 +207,20 @@ def rule47 : CRule where
   independent := ["a", "b", "n", "p", "c", "d", "q", "e1", "f1", "n2", "r", "e2", "f2"]
   conditions := [.eq (.var "n2") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .eq (.app2 .add (.app2 .mul (.var "e2") (.var "f1")) (.app2 .mul (.var "e1") (.var "f2"))) (.int 0),
-    .int (.fn "k" (.args [(.var "r")]))]
+    .int (.fn "k" (.args [(.var "r")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "f1") (.int 0),
+    .ne (.var "n2") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "f2") (.int 0)]
   priority := 203175
   description := "RUBI 1.1.3.5 #45"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:45" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#45"
@@ -188,7 +239,12 @@ def rule60 : CRule where
   independent := ["e", "a", "b", "n", "c", "d", "p"]
   conditions := [.rat (.var "p"),
     .nint (.var "p"),
-    .int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1))))]
+    .int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 203185
   description := "RUBI 1.4.1 #104"
   provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:104" "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#104"
@@ -207,7 +263,12 @@ def rule61 : CRule where
   independent := ["m", "e", "a", "b", "c", "d", "p"]
   conditions := [.rat (.var "p"),
     .nint (.var "p"),
-    .int (.var "m")]
+    .int (.var "m"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 203186
   description := "RUBI 1.4.1 #105"
   provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:105" "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#105"

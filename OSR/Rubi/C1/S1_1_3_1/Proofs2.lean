@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -193,19 +194,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.1.3.1 #4 fails over `ℝ` at `a = 0`, `p = -3`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule41_fractional_counterexample_real : ¬rule41.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule41 h (by simp [rule41, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "p" then -3 else 1)
-    (by real_defined [rule41])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule41, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule41] at hΦ
-
 end
 
 section
@@ -313,7 +301,9 @@ open OSR OSR.Calculus
 def rule41_nondegenerate : CRule :=
   { rule41 with
     id := rule41.id ++ "_nondegenerate"
-    conditions := rule41.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.int (.app2 .add (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "p")) (.int 1)),
+    .gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "p")) (.int 1)),
+    .ne (.var "p") (.int (-1))] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -470,3 +460,30 @@ theorem rule56_fractional_complex : rule56.HoldsF .complex :=
 end
 
 end OSR.Rubi.S1_1_3_1
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_1_3_1.rule41_fractional_complex : OSR.Rubi.S1_1_3_1.rule41.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_3_1.rule41_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_3_1.rule41, OSR.Rubi.S1_1_3_1.rule41_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_3_1.rule41_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_3_1.rule41_fractional_real : OSR.Rubi.S1_1_3_1.rule41.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_3_1.rule41_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_3_1.rule41, OSR.Rubi.S1_1_3_1.rule41_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_3_1.rule41_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_3_1.listRule52_fractional_complex : OSR.Rubi.S1_1_3_1.listRule52.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_3_1.rule56) rfl []
+    (by simp [OSR.Rubi.S1_1_3_1.listRule52, OSR.Rubi.S1_1_3_1.rule56]) (by simp)
+    OSR.Rubi.S1_1_3_1.rule56_fractional_complex
+
+theorem OSR.Rubi.S1_1_3_1.listRule52_fractional_real : OSR.Rubi.S1_1_3_1.listRule52.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_3_1.rule56) rfl []
+    (by simp [OSR.Rubi.S1_1_3_1.listRule52, OSR.Rubi.S1_1_3_1.rule56]) (by simp)
+    OSR.Rubi.S1_1_3_1.rule56_fractional_real
+
+theorem OSR.Rubi.S1_1_3_1.listRule52_real : OSR.Rubi.S1_1_3_1.listRule52.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_3_1.rule56) rfl []
+    (by simp [OSR.Rubi.S1_1_3_1.listRule52, OSR.Rubi.S1_1_3_1.rule56]) (by simp)
+    OSR.Rubi.S1_1_3_1.rule56_real

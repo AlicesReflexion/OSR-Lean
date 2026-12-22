@@ -29,7 +29,14 @@ def rule9 : CRule where
     .int (.var "m"),
     .int (.var "n"),
     .ge (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))) (.int 0),
-    .gt (.app2 .mul (.var "m") (.var "n")) (.int 0)]
+    .gt (.app2 .mul (.var "m") (.var "n")) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205180
   description := "RUBI 4.5.2.2 #9"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n:9" "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#9"
@@ -50,7 +57,16 @@ def rule13 : CRule where
     .int (.var "m"),
     .int (.var "n"),
     .ge (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))) (.int 0),
-    .gt (.app2 .mul (.var "m") (.var "n")) (.int 0)]
+    .gt (.app2 .mul (.var "m") (.var "n")) (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205184
   description := "RUBI 4.5.2.2 #13"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n:13" "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#13"

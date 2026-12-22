@@ -25,47 +25,10 @@ namespace OSR.Rubi.S2_3
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- complex: counterexample at x=0 with F=2, c=1, n=1, other parameters 0. The source conditions hold and the integrand is defined near x=0. The result is undefined (Lean theorem OSR.SourceNestedPower.rubi23r1_counterexample_complex). -/
-theorem listRule1_counterexample_complex : ¬ listRule1.Holds .complex := by
-  show ¬ AntiderivHoldsUnder Interp.complex "x" listRule1.conditions listRule1.body listRule1.result
-  change ¬ AntiderivHoldsUnder Interp.complex "x" [] Toolkit.body (Toolkit.sourceNestedPower_mul Toolkit.body (Toolkit.inv (Toolkit.sourceNestedPower_mul (Toolkit.sourceNestedPower_mul (Toolkit.sourceNestedPower_mul (Toolkit.sourceNestedPower_v "b") (Toolkit.sourceNestedPower_v "c")) (Toolkit.sourceNestedPower_v "n")) (.app1 .ln (Toolkit.sourceNestedPower_v "F")))))
-  let env : String → ℂ := fun s => if s = "F" then 2 else if s = "c" ∨ s = "n" then 1 else 0
-  refine not_antiderivHoldsUnder env 0 ?_ ?_ ?_
-  · intro c hc
-    simp at hc
-  · filter_upwards with w
-    have h0 : intValue? (0 : ℂ) = some 0 := (intValue?_eq _ _).2 (by norm_num)
-    have h1 : intValue? (1 : ℂ) = some 1 := (intValue?_eq _ _).2 (by norm_num)
-    simp [Defined, eval, Interp.complex,
-      env, Function.update, h0, h1]
-  · have h0 : intValue? (0 : ℂ) = some 0 := (intValue?_eq _ _).2 (by norm_num)
-    have h1 : intValue? (1 : ℂ) = some 1 := (intValue?_eq _ _).2 (by norm_num)
-    have hm1 : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [Defined, eval, Interp.complex,
-      env, Function.update, h0, h1, hm1]
-
 end
 
 section
 open OSR OSR.Calculus Filter Topology
-
-/-- At F=2, a=b=0, c=n=1 the integrand is defined but the result divides by zero. -/
-theorem listRule1_counterexample_real : ¬ listRule1.Holds .real := by
-  show ¬ AntiderivHoldsUnder Interp.real "x" listRule1.conditions listRule1.body listRule1.result
-  let env : String → ℝ := fun s => if s = "F" then 2 else if s = "c" ∨ s = "n" then 1 else 0
-  refine not_antiderivHoldsUnder env 0 ?_ ?_ ?_
-  · intro c hc
-    simp [listRule1] at hc
-  · filter_upwards with w
-    have h0 : intValue? (0 : ℝ) = some 0 := (intValue?_eq _ _).2 (by norm_num)
-    have h1 : intValue? (1 : ℝ) = some 1 := (intValue?_eq _ _).2 (by norm_num)
-    simp [listRule1, Toolkit.Statements.Helpers.body, Toolkit.Statements.Helpers.integrationExpPower_pow, Toolkit.Statements.Helpers.integrationExpPower_mul, Toolkit.Statements.Helpers.integrationExpPower_add, Toolkit.Statements.Helpers.integrationExpPower_v, Defined, eval, Interp.real,
-      env, Function.update, h0, h1]
-  · have h0 : intValue? (0 : ℝ) = some 0 := (intValue?_eq _ _).2 (by norm_num)
-    have h1 : intValue? (1 : ℝ) = some 1 := (intValue?_eq _ _).2 (by norm_num)
-    have hm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-    simp [listRule1, Toolkit.Statements.Helpers.body, Toolkit.Statements.Helpers.integrationExpPower_pow, Toolkit.Statements.Helpers.integrationExpPower_inv, Toolkit.Statements.Helpers.integrationExpPower_mul, Toolkit.Statements.Helpers.integrationExpPower_add, Toolkit.Statements.Helpers.integrationExpPower_v, Defined, eval, Interp.real,
-      env, Function.update, h0, h1, hm1]
 
 end
 
@@ -209,32 +172,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-/-- 2.3 #86 fails over `ℝ` at `C = 0` and `e = 0`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule108_fractional_counterexample_real : ¬rule108.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule108 h (by simp [rule108, List.lookup])
-    (fun s => if s = "C" then 0 else if s = "e" then 0 else 1)
-    (by real_defined [rule108])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule108, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule108] at hΦ
-
-/-- 2.3 #87 fails over `ℝ` at `d = 0` and `e = 0`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule109_fractional_counterexample_real : ¬rule109.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule109 h (by simp [rule109, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "e" then 0 else 1)
-    (by real_defined [rule109])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule109, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule109] at hΦ
 
 end
 

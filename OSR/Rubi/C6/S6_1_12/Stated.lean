@@ -116,7 +116,10 @@ def rule33 : CRule where
     .int (.var "p"),
     .eq (.app2 .add (.var "m") (.var "n")) (.int 0),
     .gt (.var "p") (.int 1),
-    .ne (.var "n") (.int 1)]
+    .ne (.var "n") (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 9721
   description := "RUBI 6.1.12 #31"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:31" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#31"
@@ -133,7 +136,10 @@ def rule34 : CRule where
     .int (.var "p"),
     .eq (.app2 .add (.var "m") (.var "n")) (.int 0),
     .gt (.var "p") (.int 1),
-    .ne (.var "n") (.int 1)]
+    .ne (.var "n") (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 9722
   description := "RUBI 6.1.12 #32"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:32" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#32"
@@ -148,7 +154,10 @@ def rule45 : CRule where
   independent := ["a", "b", "m", "n", "p"]
   conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1)) (.int 0),
     .gt (.int (-1)) (.var "p"),
-    .ne (.var "p") (.int (-2))]
+    .ne (.var "p") (.int (-2)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 9727
   description := "RUBI 6.1.12 #41"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:41" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#41"
@@ -163,7 +172,10 @@ def rule46 : CRule where
   independent := ["a", "b", "m", "n", "p"]
   conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1)) (.int 0),
     .gt (.int (-1)) (.var "p"),
-    .ne (.var "p") (.int (-2))]
+    .ne (.var "p") (.int (-2)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 9728
   description := "RUBI 6.1.12 #42"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:42" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#42"
@@ -176,7 +188,11 @@ def rule73 : CRule where
   result := (.app2 .mul (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1))))
   independent := ["a", "b", "m", "n", "p"]
   conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
-    .ne (.var "p") (.int (-1))]
+    .ne (.var "p") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 9731
   description := "RUBI 6.1.12 #65"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:65" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#65"
@@ -189,7 +205,11 @@ def rule74 : CRule where
   result := (.app2 .mul (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1))))
   independent := ["a", "b", "m", "n", "p"]
   conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
-    .ne (.var "p") (.int (-1))]
+    .ne (.var "p") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 9732
   description := "RUBI 6.1.12 #66"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:66" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#66"
@@ -405,7 +425,12 @@ def rule23 : CRule where
   independent := ["m", "a", "b", "c", "d", "n", "p"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .or (.or (.eq (.var "p") (.int 1)) (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.int (.var "p")),
-    .or (.or (.eq (.var "p") (.int 1)) (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0))]
+    .or (.or (.eq (.var "p") (.int 1)) (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206640
   description := "RUBI 6.1.12 #21"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:21" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#21"
@@ -421,7 +446,12 @@ def rule24 : CRule where
   independent := ["m", "a", "b", "c", "d", "n", "p"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .or (.or (.eq (.var "p") (.int 1)) (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.int (.var "p")),
-    .or (.or (.eq (.var "p") (.int 1)) (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0))]
+    .or (.or (.eq (.var "p") (.int 1)) (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206641
   description := "RUBI 6.1.12 #22"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:22" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#22"
@@ -439,7 +469,11 @@ def rule59 : CRule where
     .ne (.var "m") (.int (-1)),
     .int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))),
     .gt (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.int 0),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206676
   description := "RUBI 6.1.12 #51"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:51" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#51"
@@ -457,7 +491,11 @@ def rule60 : CRule where
     .ne (.var "m") (.int (-1)),
     .int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))),
     .gt (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.int 0),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206677
   description := "RUBI 6.1.12 #52"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:52" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#52"
@@ -478,7 +516,11 @@ def rule13 : CRule where
   independent := ["a", "b", "c", "d", "u0", "u1", "n", "p"]
   conditions := [.int (.var "p"),
     .or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206630
   description := "RUBI 6.1.12 #11"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:11" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#11"
@@ -494,7 +536,11 @@ def rule14 : CRule where
   independent := ["a", "b", "c", "d", "u0", "u1", "n", "p"]
   conditions := [.int (.var "p"),
     .or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206631
   description := "RUBI 6.1.12 #12"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:12" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#12"
@@ -536,7 +582,12 @@ def rule67 : CRule where
   independent := ["m", "a", "b", "c", "d", "u0", "u1", "n", "p"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
     .int (.var "m"),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206684
   description := "RUBI 6.1.12 #59"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:59" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#59"
@@ -552,7 +603,12 @@ def rule68 : CRule where
   independent := ["m", "a", "b", "c", "d", "u0", "u1", "n", "p"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
     .int (.var "m"),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206685
   description := "RUBI 6.1.12 #60"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:60" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#60"

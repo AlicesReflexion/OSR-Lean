@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -29,28 +30,17 @@ section
 open Calculus
 
 def rule76 : CRule := { Toolkit.rubi6112r68 with
-  conditions := [(.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z 1)) (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.ne (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_z (-1)))] }
+  conditions := [(.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z 1)) (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.ne (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_z (-1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)] }
 
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-/-- counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r68_counterexample_real). -/
-theorem rule76_counterexample_real : ¬ rule76.Holds .real := by
-  apply badOutput rule76 rfl (sample 2)
-  · intro i hi
-    simp only [rule76, Toolkit.rubi6112r68, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl
-    all_goals rfl
-  · norm_num [rule76, Toolkit.rubi6112r68, Cond.Holds, Defined, eval, Interp.real, sample]
-  · apply Eventually.of_forall
-    intro w
-    norm_num [rule76, Toolkit.rubi6112r68, Defined, eval, Interp.real, sample,
-      Toolkit.real_sinh_one_ne_zero, (Real.cosh_pos (1:ℝ)).ne']
-  · intro Φ
-    norm_num [rule76, Toolkit.rubi6112r68, Defined, eval, Interp.real, recEnv, sample]
 
 end
 
@@ -176,9 +166,12 @@ macro_rules
          have d := _root_.OSR.HyperbolicRepair.solveLower (mul_ne_zero hb nR) qR q1 (by norm_num : (($sgn) : ℝ)^2=1) J.1 J.2 P Q
          convert d using 1 <;> first | (funext x; simp only [mul_inv_rev,mul_pow,inv_pow]; ring) | ring))))
 
-theorem r68_nonzeroB_real : (Toolkit.withNonzeroB rule76).Holds .real := by
-  repair 2 rule76 Real.cosh Real.sinh Real.hasDerivAt_cosh Real.hasDerivAt_sinh (-1:ℝ)
-    [rule76, Toolkit.rubi6112r68]
+/-- `rule76` without the conditions `v ≠ 0` that its pattern implies. -/
+def rule76Before : CRule := { rule76 with conditions := [(.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z 1)) (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.ne (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_z (-1)))] }
+
+theorem r68_nonzeroB_real : (Toolkit.withNonzeroB rule76Before).Holds .real := by
+  repair 2 rule76Before Real.cosh Real.sinh Real.hasDerivAt_cosh Real.hasDerivAt_sinh (-1:ℝ)
+    [rule76Before, rule76, Toolkit.rubi6112r68]
 
 end
 
@@ -188,7 +181,7 @@ open OSR OSR.Calculus
 def rule76_nondegenerate : CRule :=
   { rule76 with
     id := "integration.rubi_6_1_12_r68_nondegenerate"
-    conditions := rule76.conditions ++ [.ne (.var "b") (.int 0)] }
+    conditions := [(.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z 1)) (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.ne (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_z (-1)))] ++ [.ne (.var "b") (.int 0)] }
 
 theorem rule76_nondegenerate_real : rule76_nondegenerate.Holds .real := by
   intro env guards
@@ -287,3 +280,20 @@ theorem rule76_nondegenerate_fractional_complex : rule76_nondegenerate.HoldsF .c
 end
 
 end OSR.Rubi.S6_1_12
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S6_1_12.rule76_fractional_complex : OSR.Rubi.S6_1_12.rule76.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S6_1_12.rule76_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S6_1_12.rule76, OSR.Rubi.S6_1_12.rule76_nondegenerate, OSR.Toolkit.rubi6112r68, OSR.Toolkit.Statements.Helpers.integrationBounds_v, OSR.Toolkit.Statements.Helpers.integrationBounds_z, OSR.Toolkit.Statements.Helpers.integrationBounds_add]) (by simp)
+    OSR.Rubi.S6_1_12.rule76_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S6_1_12.rule76_fractional_real : OSR.Rubi.S6_1_12.rule76.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S6_1_12.rule76_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S6_1_12.rule76, OSR.Rubi.S6_1_12.rule76_nondegenerate, OSR.Toolkit.rubi6112r68, OSR.Toolkit.Statements.Helpers.integrationBounds_v, OSR.Toolkit.Statements.Helpers.integrationBounds_z, OSR.Toolkit.Statements.Helpers.integrationBounds_add]) (by simp)
+    OSR.Rubi.S6_1_12.rule76_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S6_1_12.rule76_real : OSR.Rubi.S6_1_12.rule76.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_1_12.rule76_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S6_1_12.rule76, OSR.Rubi.S6_1_12.rule76_nondegenerate, OSR.Toolkit.rubi6112r68, OSR.Toolkit.Statements.Helpers.integrationBounds_v, OSR.Toolkit.Statements.Helpers.integrationBounds_z, OSR.Toolkit.Statements.Helpers.integrationBounds_add]) (by simp)
+    OSR.Rubi.S6_1_12.rule76_nondegenerate_real

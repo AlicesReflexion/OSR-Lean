@@ -31,7 +31,11 @@ def rule2 : CRule where
   body := (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.var "n")) (.var "p")) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
-  conditions := []
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["c", "d", "e", "n", "p"]
   priority := 2981
   description := "Integrate the release rule as printed under its source conditions."
@@ -45,7 +49,13 @@ def rule4 : CRule where
   body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.var "q"))
   result := (.app2 .add (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.var "q"))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.var "p")) (.var "q")) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
-  conditions := [.int (.var "q"), .gt (.var "q") (.int (0)), .or (.eq (.var "q") (.int (1))) (.int (.var "n"))]
+  conditions := [.int (.var "q"), .gt (.var "q") (.int (0)), .or (.eq (.var "q") (.int (1))) (.int (.var "n")),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
   priority := 2983
   description := "Integrate the release rule as printed under its source conditions."
@@ -59,7 +69,15 @@ def rule10 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1))))) (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int (1))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
   priority := 2988
   description := "Integrate the release rule as printed under its source conditions."
@@ -73,7 +91,15 @@ def rule12 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.var "q")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.var "q"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.var "p")) (.var "q")) (.pow (.app2 .mul (.pow (.var "f") (.var "n")) (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
-  conditions := [.int (.var "q"), .gt (.var "q") (.int (1)), .int (.var "n"), .ne (.var "m") (.int (-1))]
+  conditions := [.int (.var "q"), .gt (.var "q") (.int (1)), .int (.var "n"), .ne (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p", "q"]
   priority := 2990
   description := "Integrate the release rule as printed under its source conditions."
@@ -114,7 +140,15 @@ def rule10_powerLogBinomial : CRule where
       (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1))))) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
   integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "n") (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (.int 1))))
     (.pow (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") Toolkit.Statements.Helpers.integrationRec_x) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1)))) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "d") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "e") (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "n"))))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]; conditions := [.ne (Toolkit.Statements.Helpers.integrationRec_v "m") (.int (-1))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]; conditions := [.ne (Toolkit.Statements.Helpers.integrationRec_v "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 470
   description := "Integration by parts of (f x)^m (a + b log(c (d + e x^n)^p))"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.logBin}:7" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#7"
@@ -138,7 +172,13 @@ def rule4_listRule3 : CRule where
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
   conditions := [.int (.var "q"),
     .gt (.var "q") (.int 0),
-    .or (.eq (.var "q") (.int 1)) (.int (.var "n"))]
+    .or (.eq (.var "q") (.int 1)) (.int (.var "n")),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 18300
   description := "RUBI 3.4 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec192_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:3" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#3"
@@ -163,7 +203,14 @@ def rule39 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "g", "n", "p", "q"]
   conditions := [.int (.var "q"),
     .gt (.var "q") (.int 0),
-    .or (.eq (.var "q") (.int 1)) (.int (.var "n"))]
+    .or (.eq (.var "q") (.int 1)) (.int (.var "n")),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19002
   description := "RUBI 3.4 #28"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:28" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#28"
@@ -182,7 +229,16 @@ def rule37_logPowerLogBinomialOverX : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app1 .ln (.app2 .mul (.var "f") (.pow (.var "x") (.var "q")))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))))) (.pow (.app2 .mul (.var "q") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "n")) (.var "p")) (.pow (.app2 .mul (.var "q") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .ln (.app2 .mul (.var "f") (.pow (.var "x") (.var "q")))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p", "q"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 560
   description := "integration.log_power_log_binomial_over_x"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:27" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#27"
@@ -205,7 +261,12 @@ def rule3 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (-1))))) (.var "p")))))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "p", "q"]
   conditions := [.int (.var "q"),
-    .gt (.var "q") (.int 0)]
+    .gt (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 1020
   description := "RUBI 3.4 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:2" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#2"
@@ -221,7 +282,15 @@ def rule12_listRule9 : CRule where
   conditions := [.int (.var "q"),
     .gt (.var "q") (.int 1),
     .int (.var "n"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 1030
   description := "RUBI 3.4 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:9" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#9"
@@ -255,7 +324,15 @@ def rule9 : CRule where
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.int (.var "q")),
     .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.gt (.var "q") (.int 0)),
-    .or (.or (.or (.or (.ne (.var "q") (.int 1)) (.nint (.var "n"))) (.ge (.var "n") (.int 0))) (.nint (.var "m"))) (.ge (.int 0) (.var "m"))]
+    .or (.or (.or (.or (.ne (.var "q") (.int 1)) (.nint (.var "n"))) (.ge (.var "n") (.int 0))) (.nint (.var "m"))) (.ge (.int 0) (.var "m")),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203687
   description := "RUBI 3.4 #6"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:6" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#6"
@@ -270,7 +347,16 @@ def rule11 : CRule where
   independent := ["f", "m", "a", "b", "c", "d", "e", "n", "p", "q"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.int (.var "q")),
-    .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.gt (.var "q") (.int 0))]
+    .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.gt (.var "q") (.int 0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203689
   description := "RUBI 3.4 #8"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:8" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#8"
@@ -284,7 +370,15 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.var "q"))))]
   independent := ["f", "m", "a", "b", "c", "d", "e", "n", "p", "q"]
   conditions := [.rat (.var "n"),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203692
   description := "RUBI 3.4 #10"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:10" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#10"
@@ -309,7 +403,14 @@ def rule17 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))))) (.pow (.var "g") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "n")) (.var "p")) (.pow (.var "g") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "n", "p", "f", "g"]
-  conditions := [.rat (.var "n")]
+  conditions := [.rat (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "g") (.int 0)]
   priority := 203695
   description := "RUBI 3.4 #13"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:13" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#13"
@@ -324,7 +425,15 @@ def rule18 : CRule where
   independent := ["f", "g", "r", "a", "b", "c", "d", "e", "n", "p"]
   conditions := [.or (.int (.var "r")) (.rat (.var "n")),
     .or (.gt (.var "r") (.int 0)) (.rat (.var "n")),
-    .ne (.var "r") (.int (-1))]
+    .ne (.var "r") (.int (-1)),
+    .ne (.var "g") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203696
   description := "RUBI 3.4 #14"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:14" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#14"
@@ -392,7 +501,19 @@ def rule30 : CRule where
     .int (.app2 .mul (.var "s") (.pow (.var "n") (.int (-1)))),
     .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.int (.var "q")),
-    .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.gt (.var "q") (.int 0))]
+    .or (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0)) (.gt (.var "q") (.int 0)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "s") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203708
   description := "RUBI 3.4 #22"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:22" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#22"
@@ -426,7 +547,18 @@ def rule33 : CRule where
   conditions := [.rat (.var "n"),
     .nint (.var "n"),
     .int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
-    .int (.app2 .mul (.var "s") (.pow (.var "n") (.int (-1))))]
+    .int (.app2 .mul (.var "s") (.pow (.var "n") (.int (-1)))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "s") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203710
   description := "RUBI 3.4 #24"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:24" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#24"

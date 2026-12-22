@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
@@ -59,32 +60,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.2.2.3 #23 fails over `ℝ` at `a = 0`, `b = 3`, `p = -2`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule30_fractional_counterexample_real : ¬rule30.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule30 h (by simp [rule30, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "b" then 3 else if s = "p" then -2 else 1)
-    (by real_defined [rule30])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule30, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule30] at hΦ
-
-/-- 1.2.2.3 #24 fails over `ℝ` at `a = 0`, `p = -2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule31_fractional_counterexample_real : ¬rule31.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule31 h (by simp [rule31, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "p" then -2 else 1)
-    (by real_defined [rule31])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule31, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule31] at hΦ
-
 end
 
 section
@@ -96,19 +71,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (real_root_ne (by nlinarith))
               | exact Or.inl (by nlinarith)
               | positivity))
-
-/-- 1.2.2.3 #21 fails over `ℝ` at `a = 0` and `c = 0`, `p = 3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule28_fractional_counterexample_real : ¬rule28.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule28 h (by simp [rule28, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "c" then 0 else if s = "p" then 3 / 2 else 1)
-    (by real_defined [rule28, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule28, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule28, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.3 #69 fails over `ℝ` at `q = 1 / 2`, with `1` for every other parameter: the integrand
 is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -122,19 +84,6 @@ theorem rule26_fractional_counterexample_real : ¬rule26.HoldsF .real := by
       have h0 : 0 < v := by linarith
       real_defined [rule26, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
   real_defined [rule26, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.3 #70 fails over `ℝ` at `c = 0`, `q = 3 / 2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule27_fractional_counterexample_real : ¬rule27.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule27 h (by simp [rule27, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "q" then 3 / 2 else 1)
-    (by real_defined [rule27, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule27, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule27, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -186,7 +135,10 @@ open OSR OSR.Calculus
 def rule30_nondegenerate : CRule :=
   { rule30 with
     id := rule30.id ++ "_nondegenerate"
-    conditions := rule30.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
+    .gt (.int (-1)) (.var "p"),
+    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -255,7 +207,9 @@ open OSR OSR.Calculus
 def rule31_nondegenerate : CRule :=
   { rule31 with
     id := rule31.id ++ "_nondegenerate"
-    conditions := rule31.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
+    .gt (.int (-1)) (.var "p"),
+    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -321,7 +275,12 @@ open OSR OSR.Calculus
 def rule28_nondegenerate : CRule :=
   { rule28 with
     id := rule28.id ++ "_nondegenerate"
-    conditions := rule28.conditions ++ [.ne (.var "c") (.int 0), .ne
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
+    .gt (.var "p") (.int 0),
+    .rat (.var "p"),
+    .nint (.var "p"),
+    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "c") (.int 0), .ne
       (.app2 .add (.app2 .mul (.int 4) (.var "p")) (.int 1)) (.int 0), .ne (.app2 .add (.app2 .mul
       (.int 4) (.var "p")) (.int 3)) (.int 0)] }
 
@@ -581,3 +540,58 @@ theorem rule41_fractional_real : rule41.HoldsF .real := by
 end
 
 end OSR.Rubi.S1_2_2_3
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_2_2_3.rule28_fractional_complex : OSR.Rubi.S1_2_2_3.rule28.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_3.rule28_nondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 4) (.var "p")) (.int 1)) (.int 0)), (.ne (.app2 .add (.app2 .mul (.int 4) (.var "p")) (.int 3)) (.int 0))]
+    (by simp [OSR.Rubi.S1_2_2_3.rule28, OSR.Rubi.S1_2_2_3.rule28_nondegenerate]) (by
+      intro env h
+      have h0 := h (.gt (.var "p") (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      have h1 := h (.rat (.var "p")) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      have h2 := h (.nint (.var "p")) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      have h3 := h (.int (.app2 .mul (.int 2) (.var "p"))) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.complex] at h0 h1 h2 h3 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S1_2_2_3.rule28_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_3.rule28_fractional_real : OSR.Rubi.S1_2_2_3.rule28.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_3.rule28_nondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 4) (.var "p")) (.int 1)) (.int 0)), (.ne (.app2 .add (.app2 .mul (.int 4) (.var "p")) (.int 3)) (.int 0))]
+    (by simp [OSR.Rubi.S1_2_2_3.rule28, OSR.Rubi.S1_2_2_3.rule28_nondegenerate]) (by
+      intro env h
+      have h0 := h (.gt (.var "p") (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      have h1 := h (.rat (.var "p")) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      have h2 := h (.nint (.var "p")) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      have h3 := h (.int (.app2 .mul (.int 2) (.var "p"))) (by simp [OSR.Rubi.S1_2_2_3.rule28])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S1_2_2_3.rule28_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_3.rule30_fractional_complex : OSR.Rubi.S1_2_2_3.rule30.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_3.rule30_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_3.rule30, OSR.Rubi.S1_2_2_3.rule30_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_3.rule30_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_3.rule30_fractional_real : OSR.Rubi.S1_2_2_3.rule30.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_3.rule30_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_3.rule30, OSR.Rubi.S1_2_2_3.rule30_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_3.rule30_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_3.rule31_fractional_complex : OSR.Rubi.S1_2_2_3.rule31.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_3.rule31_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_3.rule31, OSR.Rubi.S1_2_2_3.rule31_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_3.rule31_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_3.rule31_fractional_real : OSR.Rubi.S1_2_2_3.rule31.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_3.rule31_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_3.rule31, OSR.Rubi.S1_2_2_3.rule31_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_3.rule31_nondegenerate_fractional_real

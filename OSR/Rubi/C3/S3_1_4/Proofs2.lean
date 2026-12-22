@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -181,22 +182,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample: at b = 1, c = 1, d = 1, f = 1, g = 1, m = 1, p = 1, q = -3 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 0 (Lean theorems rubi314r22_counterexample_real and rubi314r22_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule32_counterexample_real : ¬ rule32.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" rule32.conditions rule32.body rule32.result rule32.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "q" then -3 else if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "p" then 1 else 0) (0 : ℝ) (by simp [rule32, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
-    (Eventually.of_forall fun w => by simp [rule32, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four]) ⟨rule32.integrals[0]!, by simp [rule32], ?_⟩
-  intro h
-  simp [rule32, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at b = 1, c = 1, d = 1, f = 1, g = 1, m = 1, p = 1, q = -3 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 0 (Lean theorems rubi314r22_counterexample_real and rubi314r22_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule32_counterexample_complex : ¬ rule32.Holds .complex := by
-  show ¬ AntiderivRecHolds Interp.complex "x" rule32.conditions rule32.body rule32.result rule32.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "q" then -3 else if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "p" then 1 else 0) (0 : ℂ) (by simp [rule32, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
-    (Eventually.of_forall fun w => by simp [rule32, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four]) ⟨rule32.integrals[0]!, by simp [rule32], ?_⟩
-  intro h
-  simp [rule32, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
 end
 
 section
@@ -308,3 +293,43 @@ theorem rule32_nondegenerate_fractional_real : rule32_nondegenerate.HoldsF .real
 end
 
 end OSR.Rubi.S3_1_4
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S3_1_4.rule32_fractional_real : OSR.Rubi.S3_1_4.rule32.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_4.rule32_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .add (.var "q") (.int 1)) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g")))) (.int 0))]
+    (by simp [OSR.Rubi.S3_1_4.rule32, OSR.Rubi.S3_1_4.rule32_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h1 := h (.eq (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)) (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h2 := h (.gt (.int (-1)) (.var "q")) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h3 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h4 := h (.ne (.var "g") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h5 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h6 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S3_1_4.rule32_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S3_1_4.rule32_real : OSR.Rubi.S3_1_4.rule32.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_4.rule32_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .add (.var "q") (.int 1)) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g")))) (.int 0))]
+    (by simp [OSR.Rubi.S3_1_4.rule32, OSR.Rubi.S3_1_4.rule32_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h1 := h (.eq (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)) (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h2 := h (.gt (.int (-1)) (.var "q")) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h3 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h4 := h (.ne (.var "g") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h5 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      have h6 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_1_4.rule32])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S3_1_4.rule32_nondegenerate_real

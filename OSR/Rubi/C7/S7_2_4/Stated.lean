@@ -31,7 +31,11 @@ def rule8 : CRule where
   result := (Toolkit.Statements.lp52HyperRules_add (Toolkit.Statements.lp52HyperRules_add (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_add (.var "d") (Toolkit.Statements.lp52HyperRules_mul (.var "e") (Toolkit.Statements.lp52HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (Toolkit.Statements.lp52HyperRules_add (.var "a") (Toolkit.Statements.lp52HyperRules_mul (.var "b") (acosh (Toolkit.Statements.lp52HyperRules_mul (.var "c") (.var "x")))))) (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_mul (.int (2)) (.var "p")) (.int (-1)))) (Toolkit.Statements.lp52HyperRules_mul (.int (-1)) (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (.var "b") (.var "c")) (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_mul (.int (-1)) (.var "d")) (.var "p"))) (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_mul (.int (2)) (.var "p")) (.int (-1)))) (.var "I1")))) (Toolkit.Statements.lp52HyperRules_mul (.var "d") (.var "I2")))
   integrals := [("I1",(Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_add (.int (1)) (Toolkit.Statements.lp52HyperRules_mul (.var "c") (.var "x"))) (Toolkit.Statements.lp52HyperRules_add (.var "p") (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (.int (-1)) (.int (1))) (Toolkit.Statements.lp52HyperRules_pow (.int (2)) (.int (-1)))))) (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_add (.int (-1)) (Toolkit.Statements.lp52HyperRules_mul (.var "c") (.var "x"))) (Toolkit.Statements.lp52HyperRules_add (.var "p") (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (.int (-1)) (.int (1))) (Toolkit.Statements.lp52HyperRules_pow (.int (2)) (.int (-1)))))))), ("I2",(Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_pow (Toolkit.Statements.lp52HyperRules_add (.var "d") (Toolkit.Statements.lp52HyperRules_mul (.var "e") (Toolkit.Statements.lp52HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp52HyperRules_add (.var "p") (Toolkit.Statements.lp52HyperRules_mul (.int (-1)) (.int (1))))) (Toolkit.Statements.lp52HyperRules_add (.var "a") (Toolkit.Statements.lp52HyperRules_mul (.var "b") (acosh (Toolkit.Statements.lp52HyperRules_mul (.var "c") (.var "x")))))) (Toolkit.Statements.lp52HyperRules_pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "p"]
-  conditions := [.eq (Toolkit.Statements.lp52HyperRules_add (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .int (.var "p"), .gt (.var "p") (.int (0))]
+  conditions := [.eq (Toolkit.Statements.lp52HyperRules_add (Toolkit.Statements.lp52HyperRules_mul (Toolkit.Statements.lp52HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .int (.var "p"), .gt (.var "p") (.int (0)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 6425
   description := "Rubi 7.2.4 cell 8 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp52HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#8", license := some "MIT"}]}
@@ -184,7 +188,13 @@ def rule49 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "m"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .ne (.var "m") (.int (-1)),
-    .ne (.var "m") (.int (-3))]
+    .ne (.var "m") (.int (-3)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 11978
   description := "RUBI 7.2.4 #42"
   provenance := Toolkit.Statements.Helpers.integrationRec166_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:42" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#42"
@@ -198,7 +208,12 @@ def rule50 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.var "c") (.var "x"))) (.int 2)) (.app2 .root (.app2 .add (.int (-1)) (.app2 .mul (.var "c") (.var "x"))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "p"]
   conditions := [.ne (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .ne (.var "p") (.int (-1))]
+    .ne (.var "p") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 11986
   description := "RUBI 7.2.4 #43"
   provenance := Toolkit.Statements.Helpers.integrationRec166_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:43" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#43"
@@ -225,7 +240,13 @@ def rule29 : CRule where
     .gt (.var "n") (.int 0),
     .int (.var "m"),
     .gt (.var "m") (.int 1),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12317
   description := "RUBI 7.2.4 #24"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:24" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#24"
@@ -240,7 +261,12 @@ def rule3 : CRule where
   independent := ["a", "b", "c", "d", "e", "p", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .gt (.var "n") (.int 0),
-    .ne (.var "p") (.int (-1))]
+    .ne (.var "p") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12326
   description := "RUBI 7.2.4 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:3" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#3"
@@ -257,7 +283,13 @@ def rule23 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .gt (.var "n") (.int 0),
     .int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12327
   description := "RUBI 7.2.4 #18"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:18" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#18"
@@ -276,7 +308,15 @@ def rule30 : CRule where
     .gt (.var "n") (.int 0),
     .int (.var "m"),
     .gt (.var "m") (.int 1),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12328
   description := "RUBI 7.2.4 #25"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:25" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#25"
@@ -292,7 +332,14 @@ def rule6 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .gt (.var "n") (.int 0),
     .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12337
   description := "RUBI 7.2.4 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:6" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#6"
@@ -308,7 +355,14 @@ def rule4 : CRule where
   conditions := [.eq (.var "e1") (.app2 .mul (.var "c") (.var "d1")),
     .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
     .gt (.var "n") (.int 0),
-    .ne (.var "p") (.int (-1))]
+    .ne (.var "p") (.int (-1)),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12348
   description := "RUBI 7.2.4 #4"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:4" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#4"
@@ -326,7 +380,15 @@ def rule24 : CRule where
     .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
     .gt (.var "n") (.int 0),
     .int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12349
   description := "RUBI 7.2.4 #19"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:19" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#19"
@@ -349,7 +411,13 @@ def rule43 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 16838
   description := "RUBI 7.2.4 #36"
   provenance := Toolkit.Statements.Helpers.integrationRec187_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:36" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#36"
@@ -373,7 +441,14 @@ def rule31 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "m", "p", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .gt (.int (-1)) (.var "n"),
-    .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)]
+    .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 17601
   description := "RUBI 7.2.4 #26"
   provenance := Toolkit.Statements.Helpers.integrationRec189_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:26" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#26"
@@ -389,7 +464,16 @@ def rule32 : CRule where
   conditions := [.eq (.var "e1") (.app2 .mul (.var "c") (.var "d1")),
     .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
     .gt (.int (-1)) (.var "n"),
-    .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)]
+    .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 17602
   description := "RUBI 7.2.4 #27"
   provenance := Toolkit.Statements.Helpers.integrationRec189_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:27" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#27"
@@ -416,7 +500,15 @@ def rule22 : CRule where
     .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
     .gt (.var "n") (.int 0),
     .gt (.var "p") (.int 0),
-    .ge (.var "m") (.int (-1))]
+    .ge (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 18009
   description := "RUBI 7.2.4 #17"
   provenance := Toolkit.Statements.Helpers.integrationRec191_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:17" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#17"
@@ -433,7 +525,13 @@ def rule21 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .gt (.var "n") (.int 0),
     .gt (.var "p") (.int 0),
-    .ge (.var "m") (.int (-1))]
+    .ge (.var "m") (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 18048
   description := "RUBI 7.2.4 #16"
   provenance := Toolkit.Statements.Helpers.integrationRec191_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:16" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#16"
@@ -460,7 +558,13 @@ def rule27 : CRule where
     .gt (.var "n") (.int 0),
     .gt (.int (-1)) (.var "p"),
     .ge (.int 1) (.var "m"),
-    .or (.or (.int (.var "m")) (.int (.var "p"))) (.eq (.var "n") (.int 1))]
+    .or (.or (.int (.var "m")) (.int (.var "p"))) (.eq (.var "n") (.int 1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 18658
   description := "RUBI 7.2.4 #22"
   provenance := Toolkit.Statements.Helpers.integrationRec193_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:22" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#22"
@@ -487,7 +591,13 @@ def rule45 : CRule where
     .int (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 2)),
     .gt (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 2)) (.int 0),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19387
   description := "RUBI 7.2.4 #38"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:38" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#38"
@@ -562,7 +672,13 @@ def rule15 : CRule where
     .int (.var "n"),
     .gt (.var "n") (.int 0),
     .or (.int (.var "m")) (.eq (.var "n") (.int 1)),
-    .or (.gt (.var "m") (.int (-2))) (.eq (.var "n") (.int 1))]
+    .or (.gt (.var "m") (.int (-2))) (.eq (.var "n") (.int 1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207158
   description := "RUBI 7.2.4 #12"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:12" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#12"
@@ -581,7 +697,15 @@ def rule16 : CRule where
     .int (.var "n"),
     .gt (.var "n") (.int 0),
     .or (.int (.var "m")) (.eq (.var "n") (.int 1)),
-    .or (.gt (.var "m") (.int (-2))) (.eq (.var "n") (.int 1))]
+    .or (.gt (.var "m") (.int (-2))) (.eq (.var "n") (.int 1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207159
   description := "RUBI 7.2.4 #13"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:13" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#13"
@@ -692,7 +816,14 @@ def rule33 : CRule where
     .gt (.app2 .mul (.int 2) (.var "p")) (.int 0),
     .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
     .int (.var "m"),
-    .gt (.var "m") (.int (-3))]
+    .gt (.var "m") (.int (-3)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207174
   description := "RUBI 7.2.4 #28"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:28" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#28"
@@ -713,7 +844,16 @@ def rule34 : CRule where
     .gt (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))) (.int 0),
     .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
     .int (.var "m"),
-    .gt (.var "m") (.int (-3))]
+    .gt (.var "m") (.int (-3)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207175
   description := "RUBI 7.2.4 #29"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:29" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#29"
@@ -763,7 +903,15 @@ def rule44 : CRule where
   independent := ["f", "m", "a", "b", "c", "n", "d1", "e1", "d2", "e2"]
   conditions := [.eq (.var "e1") (.app2 .mul (.var "c") (.var "d1")),
     .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0)]
   priority := 207183
   description := "RUBI 7.2.4 #37"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:37" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#37"
@@ -782,7 +930,15 @@ def rule46 : CRule where
     .int (.app2 .add (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))),
     .gt (.app2 .add (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))) (.int 0),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207185
   description := "RUBI 7.2.4 #39"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:39" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#39"
@@ -799,7 +955,15 @@ def rule47 : CRule where
     .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
     .gt (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))) (.int 0),
     .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))) (.ge (.int 0) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))),
-    .or (.eq (.var "m") (.int (-1))) (.eq (.var "m") (.int (-2)))]
+    .or (.eq (.var "m") (.int (-1))) (.eq (.var "m") (.int (-2))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207186
   description := "RUBI 7.2.4 #40"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:40" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#40"
@@ -819,7 +983,15 @@ def rule48 : CRule where
     .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
     .gt (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))) (.int 0),
     .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))) (.ge (.int 0) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))),
-    .or (.eq (.var "m") (.int (-1))) (.eq (.var "m") (.int (-2)))]
+    .or (.eq (.var "m") (.int (-1))) (.eq (.var "m") (.int (-2))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207187
   description := "RUBI 7.2.4 #41"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:41" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#41"

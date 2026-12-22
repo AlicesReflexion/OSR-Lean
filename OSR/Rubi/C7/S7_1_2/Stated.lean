@@ -32,7 +32,11 @@ def rule2 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "n")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .root (.app2 .add (.int (1)) (.app2 .mul (.pow (.var "c") (.int (2))) (.pow (.var "x") (.int (2))))) (.int (2))) (.int (-1)))))]
-  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .ne (.var "m") (.int (-1))]
+  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   independent := ["a", "b", "c", "d", "m", "n"]
   priority := 6282
   description := "Integrate the release rule as printed under its source conditions."
@@ -57,7 +61,11 @@ def rule2_listRule2 : CRule where
   independent := ["a", "b", "c", "d", "m", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 9923
   description := "RUBI 7.1.2 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec124_migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n:2" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n.m#2"
@@ -73,7 +81,9 @@ def rule5 : CRule where
   independent := ["a", "b", "c", "m", "n"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .gt (.int (-2)) (.var "n")]
+    .gt (.int (-2)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 9924
   description := "RUBI 7.1.2 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec124_migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n:5" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n.m#5"
@@ -121,7 +131,10 @@ def rule6 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["a", "b", "c", "n", "m"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19632
   description := "RUBI 7.1.2 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n:6" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n.m#6"
@@ -136,7 +149,9 @@ def rule1 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["a", "b", "c", "n"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 19696
   description := "RUBI 7.1.2 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n:1" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.2 (d x)^m (a+b arcsinh(c x))^n.m#1"

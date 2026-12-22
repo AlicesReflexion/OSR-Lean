@@ -25,7 +25,12 @@ def rule21 : CRule where
   independent := ["a", "r", "b", "s", "p", "Fx"]
   conditions := [.nint (.var "p"),
     .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .or (.ne (.var "p") (.int 1)) (.ne (.var "Fx") (.int 1))]
+    .or (.ne (.var "p") (.int 1)) (.ne (.var "Fx") (.int 1)),
+    .ne (.var "a") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "s") (.int 0),
+    .ne (.var "Fx") (.int 0)]
   priority := 203114
   description := "RUBI 1.3.3 #16"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p:16" "1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p.m#16"
@@ -41,7 +46,14 @@ def rule22 : CRule where
   conditions := [.nint (.var "p"),
     .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
     .gt (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .or (.ne (.var "p") (.int 1)) (.ne (.var "Fx") (.int 1))]
+    .or (.ne (.var "p") (.int 1)) (.ne (.var "Fx") (.int 1)),
+    .ne (.var "a") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "s") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "t") (.int 0),
+    .ne (.var "Fx") (.int 0)]
   priority := 203115
   description := "RUBI 1.3.3 #17"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p:17" "1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p.m#17"
@@ -58,7 +70,16 @@ def rule23 : CRule where
     .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
     .gt (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
     .gt (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .or (.ne (.var "p") (.int 1)) (.ne (.var "Fx") (.int 1))]
+    .or (.ne (.var "p") (.int 1)) (.ne (.var "Fx") (.int 1)),
+    .ne (.var "a") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "s") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "t") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "Fx") (.int 0)]
   priority := 203116
   description := "RUBI 1.3.3 #18"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p:18" "1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p.m#18"

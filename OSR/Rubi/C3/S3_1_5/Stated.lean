@@ -31,6 +31,12 @@ def rule1 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "B") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.int 2))) (.pow (.app2 .mul (.var "b") (.var "e")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "A")) (.var "b")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "B")) (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.var "b") (.var "n"))))) (.pow (.app2 .mul (.int 2) (.var "b")) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "A", "B", "n"]
+  conditions := [.ne (.var "B") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 9518
   description := "RUBI 3.1.5 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec120_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:1" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#1"
@@ -53,6 +59,12 @@ def rule37 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q"))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 19005
   description := "RUBI 3.1.5 #27"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#27"
@@ -76,7 +88,12 @@ def rule15 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
   conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0)]
+    .gt (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 950
   description := "RUBI 3.1.5 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:13" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#13"
@@ -94,7 +111,15 @@ def rule39 : CRule where
     .gt (.var "p") (.int 0),
     .int (.var "q"),
     .gt (.var "q") (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 970
   description := "RUBI 3.1.5 #28"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:28" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#28"
@@ -109,7 +134,15 @@ def rule47 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "r", "m", "n", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
-    .ne (.app2 .mul (.var "d") (.var "e")) (.int 1)]
+    .ne (.app2 .mul (.var "d") (.var "e")) (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 980
   description := "RUBI 3.1.5 #33"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:33" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#33"

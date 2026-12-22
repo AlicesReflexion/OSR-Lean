@@ -27,7 +27,11 @@ def rule14 : CRule where
   conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .nint (.app2 .mul (.int 2) (.var "n")),
     .ge (.int 0) (.var "a"),
-    .int (.fn "k" (.args [(.var "n")]))]
+    .int (.fn "k" (.args [(.var "n")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205000
   description := "RUBI 4.5.1.1 #13"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.1 (a+b sec)^n:13" "4 Trig functions/4.5 Secant/4.5.1.1 (a+b sec)^n.m#13"

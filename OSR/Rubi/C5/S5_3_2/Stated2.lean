@@ -27,6 +27,8 @@ def rule1 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "c")) (.var "x")))) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "c")) (.var "x")))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206127
   description := "RUBI 5.3.2 #1"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:1" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#1"
@@ -43,6 +45,8 @@ def rule2 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206128
   description := "RUBI 5.3.2 #2"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:2" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#2"
@@ -59,7 +63,9 @@ def rule3 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .arctanh (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "c")) (.var "x"))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p"]
   conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 1)]
+    .gt (.var "p") (.int 1),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206129
   description := "RUBI 5.3.2 #3"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:3" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#3"
@@ -76,7 +82,9 @@ def rule4 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .arctanh (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "c")) (.var "x"))) (.int (-1))))) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p"]
   conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 1)]
+    .gt (.var "p") (.int 1),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206130
   description := "RUBI 5.3.2 #4"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:4" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#4"
@@ -96,7 +104,10 @@ def rule11 : CRule where
     .gt (.var "p") (.int 1),
     .int (.var "n"),
     .gt (.var "n") (.int 0),
-    .int (.var "m")]
+    .int (.var "m"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206137
   description := "RUBI 5.3.2 #11"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:11" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#11"
@@ -116,7 +127,10 @@ def rule12 : CRule where
     .gt (.var "p") (.int 1),
     .int (.var "n"),
     .gt (.var "n") (.int 0),
-    .int (.var "m")]
+    .int (.var "m"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206138
   description := "RUBI 5.3.2 #12"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:12" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#12"
@@ -138,7 +152,9 @@ def rule13 : CRule where
     .int (.var "n"),
     .gt (.var "n") (.int 0),
     .rat (.var "m"),
-    .nint (.var "m")]
+    .nint (.var "m"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206139
   description := "RUBI 5.3.2 #21"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:21" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#21"
@@ -160,7 +176,9 @@ def rule14 : CRule where
     .int (.var "n"),
     .gt (.var "n") (.int 0),
     .rat (.var "m"),
-    .nint (.var "m")]
+    .nint (.var "m"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206140
   description := "RUBI 5.3.2 #22"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:22" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#22"
@@ -180,7 +198,12 @@ def rule21 : CRule where
     .gt (.var "p") (.int 0),
     .or (.eq (.var "p") (.int 1)) (.rat (.var "m")),
     .or (.eq (.var "p") (.int 1)) (.rat (.var "n")),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 206147
   description := "RUBI 5.3.2 #17"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:17" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#17"
@@ -200,7 +223,12 @@ def rule22 : CRule where
     .gt (.var "p") (.int 0),
     .or (.eq (.var "p") (.int 1)) (.rat (.var "m")),
     .or (.eq (.var "p") (.int 1)) (.rat (.var "n")),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 206148
   description := "RUBI 5.3.2 #18"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:18" "5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p.m#18"

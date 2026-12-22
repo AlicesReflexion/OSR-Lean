@@ -43,7 +43,15 @@ def rule19 : CRule where
   independent := ["a", "b", "n", "p", "c", "d", "mn", "q", "e", "f", "r"]
   conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
     .nint (.var "q"),
-    .int (.fn "k" (.args [(.var "q")]))]
+    .int (.fn "k" (.args [(.var "q")])),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 201290
   description := "RUBI 1.1.3.5 #43"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:43" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#43"

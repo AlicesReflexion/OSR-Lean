@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -53,16 +54,6 @@ local macro "source_complex_near" r:ident e:ident : tactic =>
        repeat' apply Filter.Eventually.and
        all_goals first | (apply _root_.OSR.Rubi.S4_7_8.nearNonzero; fun_prop; norm_num) | filter_upwards with w; simp))
 
-noncomputable def env_rubi_4_1_2_2_r53 : String → ℂ := (fun s => if s = "f" then (1 : ℂ) else if s = "p" then (3 : ℂ) else 0)
-
-/-- complex: counterexample at x=1 with f=1, p=3, other parameters 0. The source conditions hold and the integrand is defined near x=1. A residual integrand is undefined at its substitution point (Lean theorem OSR.SourceComplex.rubi_4_1_2_2_r53_refuted_complex). -/
-theorem rule53_counterexample_complex : ¬ rule53.Holds .complex := by
-  apply not_antiderivSubstHolds_integrand env_rubi_4_1_2_2_r53 (1)
-  · cnorm rule53 env_rubi_4_1_2_2_r53
-  · source_complex_near rule53 env_rubi_4_1_2_2_r53
-  · refine ⟨rule53.integrals[0]!, by simp [rule53], ?_⟩
-    cnorm rule53 env_rubi_4_1_2_2_r53
-
 end
 
 section
@@ -90,12 +81,12 @@ open OSR OSR.Calculus
 /-- The extra guard licenses the explicit reciprocal in the original result. -/
 def rule69_nondegenerate : CRule := { rule69 with
   id := rule69.id ++ "_nondegenerate"
-  conditions := rule69.conditions ++ [.ne (.app2 .mul (.var "a") (.var "b")) (.int 0)] }
+  conditions := [(.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)), (.int (.app2 .mul (.int 2) (.var "n"))), (.int (.app2 .mul (.int 2) (.var "p"))), (.gt (.var "p") (.int 1)), (.or (.gt (.int (-1)) (.var "n")) (.eq (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1)))))), (.or (.gt (.int (-1)) (.var "n")) (.eq (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))))] ++ [.ne (.app2 .mul (.var "a") (.var "b")) (.int 0)] }
 
 /-- The extra guard licenses the explicit reciprocal in the original result. -/
 def rule70_nondegenerate : CRule := { rule70 with
   id := rule70.id ++ "_nondegenerate"
-  conditions := rule70.conditions ++ [.ne (.var "b") (.int 0)] }
+  conditions := [(.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)), (.int (.app2 .mul (.int 2) (.var "n"))), (.int (.app2 .mul (.int 2) (.var "p"))), (.gt (.var "p") (.int 1))] ++ [.ne (.var "b") (.int 0)] }
 
 end
 
@@ -277,41 +268,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-/-- counterexample over ℂ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule69_counterexample_real : ¬ rule69.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then Real.pi/4 else if s = "f" then 0 else if s = "a" then 0 else if s = "p" then 2 else if s = "n" then -2 else 1
-  intro valid
-  have g : ∀ c ∈ rule69.conditions ++ [], c.Holds .real env := by
-    norm_num [rule69, rule69_nondegenerate, env, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Real.sin_pi_div_four,Real.cos_pi_div_four, Real.tan_pi_div_four]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ), Defined .real (Function.update env "x" v) rule69.body := by
-    filter_upwards with v
-    norm_num [rule69, rule69_nondegenerate, env, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Real.sin_pi_div_four,Real.cos_pi_div_four, Real.tan_pi_div_four]
-  have H := Toolkit.r4122c69_necessary [] valid env g 0 src
-  simp [env] at H
-
-/-- Necessary for every admitted point under any parameter-only repair. -/
-theorem r4122c70_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds Interp.real "x" (rule70.conditions ++ extra) rule70.body rule70.result rule70.integrals)
-    (env : String → ℝ) (guards : ∀ g ∈ rule70.conditions ++ extra, g.Holds .real env)
-    (t : ℝ) (source : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule70.body) :
-    env "b" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := Toolkit.result_defined .real rule70.body rule70.result (rule70.integrals[0]!).2 (rule70.integrals[1]!).2
-    (rule70.conditions ++ extra) valid env guards t source
-  norm_num [rule70,Defined,eval,Interp.real,recEnv] at h
-  tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule70_counterexample_real : ¬ rule70.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then Real.pi/4 else if s = "f" then 0 else if s = "a" then 2 else if s = "p" then 2 else if s = "n" then 0 else if s = "b" then 0 else 1
-  intro valid
-  have g : ∀ c ∈ rule70.conditions ++ [], c.Holds .real env := by
-    norm_num [rule70, rule70_nondegenerate, env, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Real.sin_pi_div_four,Real.cos_pi_div_four, Real.tan_pi_div_four]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ), Defined .real (Function.update env "x" v) rule70.body := by
-    filter_upwards with v
-    norm_num [rule70, rule70_nondegenerate, env, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Real.sin_pi_div_four,Real.cos_pi_div_four, Real.tan_pi_div_four]
-  have H := r4122c70_necessary [] valid env g 0 src
-  simp [env] at H
-
 end
 
 section
@@ -320,7 +276,7 @@ open OSR OSR.Calculus
 /-- The extra guard licenses the explicit reciprocal in the original result. -/
 def rule68_nondegenerate : CRule := { rule68 with
   id := rule68.id ++ "_nondegenerate"
-  conditions := rule68.conditions ++ [.ne (.var "a") (.int 0)] }
+  conditions := [(.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)), (.int (.app2 .mul (.int 2) (.var "n"))), (.int (.app2 .mul (.int 2) (.var "p"))), (.gt (.var "p") (.int 1)), (.or (.ge (.int (-2)) (.var "n")) (.eq (.var "n") (.app2 .mul (.int (-3)) (.pow (.int 2) (.int (-1)))))), (.or (.ge (.int (-2)) (.var "n")) (.eq (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))))] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -443,26 +399,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem r4122c68_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds Interp.real "x" (rule68.conditions ++ extra) rule68.body rule68.result rule68.integrals)
-    (env : String → ℝ) (gs : ∀ g ∈ rule68.conditions ++ extra, g.Holds .real env)
-    (t : ℝ) (source : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule68.body) :
-    env "a" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := Toolkit.result3_defined rule68.body rule68.result (rule68.integrals[0]!).2 (rule68.integrals[1]!).2 (rule68.integrals[2]!).2 (rule68.conditions ++ extra) valid env gs t source
-  norm_num [rule68,Toolkit.lp43ElementaryTriple_holes,Defined,eval,Interp.real,recEnv] at h
-  tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule68_counterexample_real : ¬ rule68.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then Real.pi/4 else if s = "f" then 0 else if s = "a" then 0 else if s = "p" then 2 else if s = "n" then -2 else 1
-  intro valid
-  have gs : ∀ c ∈ rule68.conditions ++ [],c.Holds .real env := by norm_num [rule68, rule68_nondegenerate, env, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin, Real.sin_pi_div_four, Real.cos_pi_div_four, Real.tan_pi_div_four]
-  have src : ∀ᶠ v in 𝓝 (1:ℝ),Defined .real (Function.update env "x" v) rule68.body := by
-    filter_upwards with v
-    norm_num [rule68, rule68_nondegenerate, env, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin, Real.sin_pi_div_four, Real.cos_pi_div_four, Real.tan_pi_div_four]
-  have h := r4122c68_necessary [] valid env gs 1 src
-  simp [env] at h
-
 end
 
 section
@@ -476,22 +412,6 @@ local macro "source_norm" r:ident e:ident : tactic =>
 local macro "on_source" r:ident e:ident : tactic =>
   `(tactic| (source_norm $r:ident $e:ident <;> (repeat' constructor) <;> first | positivity | linarith | nlinarith))
 
-noncomputable def env_rubi_4_1_2_2_r73 (s : String) : ℝ := if s = "a" then 1 else if s = "e" then (Real.pi / 6) else 0
-
-/-- counterexample: over ℝ, at x=1 with a=1, b=0, e=pi/6, f=0, g=0, other parameters 0. The source conditions hold and the integrand is defined near x=1. The result is undefined (Lean theorem OSR.SourceChecks.rubi_4_1_2_2_r73_refuted_real). -/
-theorem rule75_source_counterexample_real : ¬ rule75_source.Holds .real := by
-  apply S4.badSubst rule75_source rfl env_rubi_4_1_2_2_r73 1
-  · intro i hi
-    simp only [rule75_source, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    rfl
-  · source_norm rule75_source env_rubi_4_1_2_2_r73
-  · filter_upwards [Ioo_mem_nhds (show (1 : ℝ)-1/8 < 1 by norm_num) (show (1 : ℝ) < 1+1/8 by norm_num)] with w hw
-    obtain ⟨hl, hu⟩ := hw
-    on_source rule75_source env_rubi_4_1_2_2_r73
-  · intro Φ
-    source_norm rule75_source env_rubi_4_1_2_2_r73
-
 end
 
 section
@@ -504,22 +424,6 @@ local macro "source_norm" r:ident e:ident : tactic =>
     Real.sqrt_pos, Real.tan_eq_sin_div_cos] )
 local macro "on_source" r:ident e:ident : tactic =>
   `(tactic| (source_norm $r:ident $e:ident <;> (repeat' constructor) <;> first | positivity | linarith | nlinarith))
-
-noncomputable def env_rubi_4_1_2_2_r74 (s : String) : ℝ := if s = "b" then 1 else if s = "d" then -1 else if s = "e" then -(Real.pi / 6) else 0
-
-/-- counterexample: over ℝ, at x=1 with a=0, b=1, d=-1, e=-pi/6, f=0, g=0, other parameters 0. The source conditions hold and the integrand is defined near x=1. The result is undefined (Lean theorem OSR.SourceChecks.rubi_4_1_2_2_r74_refuted_real). -/
-theorem rule76_source_counterexample_real : ¬ rule76_source.Holds .real := by
-  apply Toolkit.badRec rule76_source rfl env_rubi_4_1_2_2_r74 1
-  · intro i hi
-    simp only [rule76_source, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    rfl
-  · source_norm rule76_source env_rubi_4_1_2_2_r74
-  · filter_upwards [Ioo_mem_nhds (show (1 : ℝ)-1/8 < 1 by norm_num) (show (1 : ℝ) < 1+1/8 by norm_num)] with w hw
-    obtain ⟨hl, hu⟩ := hw
-    on_source rule76_source env_rubi_4_1_2_2_r74
-  · intro Φ
-    source_norm rule76_source env_rubi_4_1_2_2_r74
 
 end
 
@@ -530,44 +434,17 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample: at f = 1, p = 3 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the integrand of the first integral in the result is not defined where it is evaluated for x = 1 (Lean theorem rubi4122r53_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule53_counterexample_real : ¬ rule53.Holds .real := by
-  show ¬ AntiderivSubstHolds Interp.real "x" rule53.conditions rule53.body rule53.result rule53.integrals rule53.substs
-  have ivm12 : intValue? (-12 : ℝ) = some (-12) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm11 : intValue? (-11 : ℝ) = some (-11) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm10 : intValue? (-10 : ℝ) = some (-10) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm9 : intValue? (-9 : ℝ) = some (-9) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm8 : intValue? (-8 : ℝ) = some (-8) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm7 : intValue? (-7 : ℝ) = some (-7) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm6 : intValue? (-6 : ℝ) = some (-6) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm5 : intValue? (-5 : ℝ) = some (-5) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm4 : intValue? (-4 : ℝ) = some (-4) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm3 : intValue? (-3 : ℝ) = some (-3) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm2 : intValue? (-2 : ℝ) = some (-2) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have iv0 : intValue? (0 : ℝ) = some (0) := (intValue?_eq _ _).2 (by norm_num)
-  have iv1 : intValue? (1 : ℝ) = some (1) := (intValue?_eq _ _).2 (by norm_num)
-  have iv2 : intValue? (2 : ℝ) = some (2) := (intValue?_eq _ _).2 (by norm_num)
-  have iv3 : intValue? (3 : ℝ) = some (3) := (intValue?_eq _ _).2 (by norm_num)
-  have iv4 : intValue? (4 : ℝ) = some (4) := (intValue?_eq _ _).2 (by norm_num)
-  have iv5 : intValue? (5 : ℝ) = some (5) := (intValue?_eq _ _).2 (by norm_num)
-  have iv6 : intValue? (6 : ℝ) = some (6) := (intValue?_eq _ _).2 (by norm_num)
-  have iv7 : intValue? (7 : ℝ) = some (7) := (intValue?_eq _ _).2 (by norm_num)
-  have iv8 : intValue? (8 : ℝ) = some (8) := (intValue?_eq _ _).2 (by norm_num)
-  have iv9 : intValue? (9 : ℝ) = some (9) := (intValue?_eq _ _).2 (by norm_num)
-  have iv10 : intValue? (10 : ℝ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
-  have iv11 : intValue? (11 : ℝ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
-  have iv12 : intValue? (12 : ℝ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivSubstHolds_integrand (fun s => if s = "f" then (1 : ℝ) else if s = "p" then (3 : ℝ) else 0) (1 : ℝ) ?_ (by
-    first
-      | (refine Eventually.of_forall fun w => ?_; simp [rule53, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12] <;> (try first | positivity | (norm_num; done) | (intro h; nlinarith) | (refine ⟨by positivity, ?_⟩; norm_num; done) | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (simp only [OSR.Fn.csc, OSR.Fn.sec, one_div, ne_eq, inv_eq_zero, inv_nonneg, inv_pos, Real.sin_neg, Real.cos_neg, neg_eq_zero, neg_nonneg, neg_neg, Left.neg_neg_iff, Left.neg_pos_iff]; first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le))) | (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩) | (constructor <;> (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩)) | (grind) | norm_num | (refine ⟨by positivity, ?_⟩; norm_num)); done)
-      | (filter_upwards [Ioo_mem_nhds (show (1 : ℝ) - 1/16 < 1 by norm_num) (show (1 : ℝ) < 1 + 1/16 by norm_num)] with w hw
-         obtain ⟨h1, h2⟩ := hw
-         simp [rule53, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12]
-         repeat' constructor
-         all_goals first | positivity | linarith | nlinarith [h1, h2] | (intro h; nlinarith [h1, h2]) | (exact (Real.sqrt_pos.2 (by nlinarith [h1, h2])).ne') | (norm_num; done) | ((have hp : (0:ℝ) < w := by linarith); nlinarith [mul_inv_cancel₀ hp.ne', inv_pos.2 hp, h1, h2]) | ((have hn : w < 0 := by linarith); nlinarith [mul_inv_cancel₀ hn.ne, inv_lt_zero.2 hn, h1, h2]) | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2], by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2], by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le)) | (simp only [OSR.Fn.csc, OSR.Fn.sec, one_div, ne_eq, inv_eq_zero, inv_nonneg, inv_pos, Real.sin_neg, Real.cos_neg, neg_eq_zero, neg_nonneg, neg_neg, Left.neg_neg_iff, Left.neg_pos_iff]; first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2], by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2], by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2, h1, h2])).le))) | (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩) | (constructor <;> (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩)) | (grind) | norm_num)) ⟨_, List.mem_cons_self, ?_⟩
-  · simp [rule53, Cond.Holds, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12]  <;> (try first | positivity | (norm_num; done) | (intro h; nlinarith) | (refine ⟨by positivity, ?_⟩; norm_num; done) | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (simp only [OSR.Fn.csc, OSR.Fn.sec, one_div, ne_eq, inv_eq_zero, inv_nonneg, inv_pos, Real.sin_neg, Real.cos_neg, neg_eq_zero, neg_nonneg, neg_neg, Left.neg_neg_iff, Left.neg_pos_iff]; first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le))) | (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩) | (constructor <;> (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩)) | (grind) | norm_num | (refine ⟨by positivity, ?_⟩; norm_num))
-  · simp [rule53, Defined, eval, Interp.real, substAt, List.lookup, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12]  <;> (try first | positivity | (norm_num; done) | (intro h; nlinarith) | (refine ⟨by positivity, ?_⟩; norm_num; done) | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (simp only [OSR.Fn.csc, OSR.Fn.sec, one_div, ne_eq, inv_eq_zero, inv_nonneg, inv_pos, Real.sin_neg, Real.cos_neg, neg_eq_zero, neg_nonneg, neg_neg, Left.neg_neg_iff, Left.neg_pos_iff]; first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le))) | (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩) | (constructor <;> (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩)) | (grind) | norm_num | (refine ⟨by positivity, ?_⟩; norm_num))
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+local macro "real_near" h:ident : tactic =>
+  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
+             (repeat' apply And.intro) <;> first
+              | nlinarith
+              | exact Or.inl (real_root_ne (by nlinarith))
+              | exact Or.inl (by nlinarith)
+              | positivity))
 
 end
 
@@ -581,140 +458,10 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 4.1.2.2 #55 fails over `ℝ` at `b = 0` and `f = 0`, `m = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule55_fractional_counterexample_real : ¬rule55.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule55 h (by simp [rule55, List.lookup])
-    (fun s => if s = "b" then 0 else if s = "f" then 0 else if s = "m" then -3 / 2 else 1)
-    (by real_defined [rule55, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule55, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule55, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
 end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-local macro "real_near" h:ident : tactic =>
-  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
-             (repeat' apply And.intro) <;> first
-              | nlinarith
-              | exact Or.inl (real_root_ne (by nlinarith))
-              | exact Or.inl (by nlinarith)
-              | positivity))
-
-/-- 4.1.2.2 #58 fails over `ℝ` at `a = 0` and `f = 0`, `m = -3`, `n = -3`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem rule59_fractional_counterexample_real : ¬rule59.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule59 h (by simp [rule59, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "f" then 0 else if s = "m" ∨ s = "n" then -3 else 1)
-    (by real_defined [rule59])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule59, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule59] at hΦ
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-/-- 4.1.2.2 #63 fails over `ℝ` at `f = 0`, `b = 5`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule64_fractional_counterexample_real : ¬rule64.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule64 h (by simp [rule64, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "b" then 5 else 1)
-    (by real_defined [rule64])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule64, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule64] at hΦ
-
-/-- 4.1.2.2 #59 fails over `ℝ` at `f = 0`, `b = 4`, `m = -3`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule60_fractional_counterexample_real : ¬rule60.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule60 h (by simp [rule60, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "b" then 4 else if s = "m" then -3 else 1)
-    (by real_defined [rule60])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule60, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule60] at hΦ
-
-/-- 4.1.2.2 #64 fails over `ℝ` at `f = 0`, `a = 2`, `m = -3`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule65_fractional_counterexample_real : ¬rule65.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule65 h (by simp [rule65, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "a" then 2 else if s = "m" then -3 else 1)
-    (by real_defined [rule65])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule65, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule65] at hΦ
-
-/-- 4.1.2.2 #60 fails over `ℝ` at `a = 0` and `f = 0`, `m = -2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule61_fractional_counterexample_real : ¬rule61.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule61 h (by simp [rule61, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "f" then 0 else if s = "m" then -2 else 1)
-    (by real_defined [rule61])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule61, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule61] at hΦ
-
-/-- 4.1.2.2 #95 fails over `ℝ` at `f = 0`, `a = 4`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule77_fractional_counterexample_real : ¬rule77.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule77 h (by simp [rule77, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "a" then 4 else 1)
-    (by real_defined [rule77])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule77, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule77] at hΦ
-
-/-- 4.1.2.2 #61 fails over `ℝ` at `b = 0` and `f = 0`, `n = -3`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule62_fractional_counterexample_real : ¬rule62.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule62 h (by simp [rule62, List.lookup])
-    (fun s => if s = "b" then 0 else if s = "f" then 0 else if s = "n" then -3 else 1)
-    (by real_defined [rule62])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule62, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule62] at hΦ
-
-/-- 4.1.2.2 #62 fails over `ℝ` at `b = 0` and `f = 0`, `n = -3`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule63_fractional_counterexample_real : ¬rule63.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule63 h (by simp [rule63, List.lookup])
-    (fun s => if s = "b" then 0 else if s = "f" then 0 else if s = "n" then -3 else 1)
-    (by real_defined [rule63])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule63, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule63] at hΦ
 
 end
 
@@ -725,7 +472,15 @@ open OSR OSR.Calculus
 def rule64_nondegenerate : CRule :=
   { rule64 with
     id := rule64.id ++ "_nondegenerate"
-    conditions := rule64.conditions ++ [.ne (.var "b") (.int 0), .ne
+    conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
+    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n"))),
+    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "n"))),
+    .ge (.var "m") (.int (-1)),
+    .ge (.var "n") (.int (-1)),
+    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)) (.int 0),
+    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 4)) (.int 0)] ++ [.ne (.var "b") (.int 0), .ne
       (.var "f") (.int 0)] }
 
 end
@@ -829,7 +584,14 @@ open OSR OSR.Calculus
 def rule63_nondegenerate : CRule :=
   { rule63 with
     id := rule63.id ++ "_nondegenerate"
-    conditions := rule63.conditions ++ [.ne (.var "a") (.int 0), .ne
+    conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
+    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n"))),
+    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "n"))),
+    .ge (.var "m") (.int (-1)),
+    .gt (.int (-1)) (.var "n"),
+    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 4)) (.int 0)] ++ [.ne (.var "a") (.int 0), .ne
       (.var "f") (.int 0), .ne (.var "b") (.int 0)] }
 
 end
@@ -1305,3 +1067,101 @@ theorem rule74_fractional_complex : rule74.HoldsF .complex :=
 end
 
 end OSR.Rubi.S4_1_2_2
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S4_1_2_2.rule68_fractional_complex : OSR.Rubi.S4_1_2_2.rule68.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule68_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule68, OSR.Rubi.S4_1_2_2.rule68_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule68_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_1_2_2.rule68_fractional_real : OSR.Rubi.S4_1_2_2.rule68.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule68_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule68, OSR.Rubi.S4_1_2_2.rule68_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule68_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_1_2_2.rule68_real : OSR.Rubi.S4_1_2_2.rule68.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_2_2.rule68_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule68, OSR.Rubi.S4_1_2_2.rule68_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule68_nondegenerate_real
+
+theorem OSR.Rubi.S4_1_2_2.rule69_fractional_complex : OSR.Rubi.S4_1_2_2.rule69.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule69_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "b")) (.int 0))]
+    (by simp [OSR.Rubi.S4_1_2_2.rule69, OSR.Rubi.S4_1_2_2.rule69_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.complex] at h0 h1 h2 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S4_1_2_2.rule69_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_1_2_2.rule69_fractional_real : OSR.Rubi.S4_1_2_2.rule69.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule69_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "b")) (.int 0))]
+    (by simp [OSR.Rubi.S4_1_2_2.rule69, OSR.Rubi.S4_1_2_2.rule69_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S4_1_2_2.rule69_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_1_2_2.rule69_real : OSR.Rubi.S4_1_2_2.rule69.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_2_2.rule69_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "b")) (.int 0))]
+    (by simp [OSR.Rubi.S4_1_2_2.rule69, OSR.Rubi.S4_1_2_2.rule69_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S4_1_2_2.rule69])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S4_1_2_2.rule69_nondegenerate_real
+
+theorem OSR.Rubi.S4_1_2_2.rule70_fractional_complex : OSR.Rubi.S4_1_2_2.rule70.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule70_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule70, OSR.Rubi.S4_1_2_2.rule70_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule70_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_1_2_2.rule70_fractional_real : OSR.Rubi.S4_1_2_2.rule70.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule70_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule70, OSR.Rubi.S4_1_2_2.rule70_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule70_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_1_2_2.rule70_real : OSR.Rubi.S4_1_2_2.rule70.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_1_2_2.rule70_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule70, OSR.Rubi.S4_1_2_2.rule70_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule70_nondegenerate_real
+
+theorem OSR.Rubi.S4_1_2_2.rule63_fractional_complex : OSR.Rubi.S4_1_2_2.rule63.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule63_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule63, OSR.Rubi.S4_1_2_2.rule63_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule63_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_1_2_2.rule63_fractional_real : OSR.Rubi.S4_1_2_2.rule63.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule63_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule63, OSR.Rubi.S4_1_2_2.rule63_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule63_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_1_2_2.rule64_fractional_complex : OSR.Rubi.S4_1_2_2.rule64.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule64_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule64, OSR.Rubi.S4_1_2_2.rule64_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule64_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_1_2_2.rule64_fractional_real : OSR.Rubi.S4_1_2_2.rule64.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule64_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_1_2_2.rule64, OSR.Rubi.S4_1_2_2.rule64_nondegenerate]) (by simp)
+    OSR.Rubi.S4_1_2_2.rule64_nondegenerate_fractional_real

@@ -38,7 +38,13 @@ def rule7 : CRule where
     .or (.int (.var "q")) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
     .or (.gt (.var "q") (.int 0)) (.int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
     .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
-    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q")))]
+    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207352
   description := "Rubi 4.17.3.0 7.3.4 #7"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#7"
@@ -68,7 +74,13 @@ def rule8 : CRule where
     .or (.int (.var "q")) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
     .or (.gt (.var "q") (.int 0)) (.int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
     .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
-    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q")))]
+    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207353
   description := "Rubi 4.17.3.0 7.3.4 #8"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#8"
@@ -94,7 +106,13 @@ def rule9 : CRule where
     .ne (.var "q") (.int (-1)),
     .int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
     .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
-    .gt (.int 0) (.app2 .mul (.var "m") (.var "q"))]
+    .gt (.int 0) (.app2 .mul (.var "m") (.var "q")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207354
   description := "Rubi 4.17.3.0 7.3.4 #9"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#9"
@@ -120,7 +138,13 @@ def rule10 : CRule where
     .ne (.var "q") (.int (-1)),
     .int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
     .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
-    .gt (.int 0) (.app2 .mul (.var "m") (.var "q"))]
+    .gt (.int 0) (.app2 .mul (.var "m") (.var "q")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207355
   description := "Rubi 4.17.3.0 7.3.4 #10"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#10"
@@ -138,7 +162,11 @@ def rule49 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["d", "e", "q", "a", "b", "c"]
   conditions := [.or (.int (.var "q")) (.int (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
-    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))]
+    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207392
   description := "Rubi 4.17.3.0 7.3.4 #49"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#49"
@@ -156,7 +184,11 @@ def rule50 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["d", "e", "q", "a", "b", "c"]
   conditions := [.or (.int (.var "q")) (.int (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
-    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))]
+    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207393
   description := "Rubi 4.17.3.0 7.3.4 #50"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#50"
@@ -175,7 +207,14 @@ def rule117 : CRule where
   conditions := [.int (.var "q"),
     .int (.var "p"),
     .gt (.var "p") (.int 0),
-    .or (.gt (.var "q") (.int 0)) (.int (.var "m"))]
+    .or (.gt (.var "q") (.int 0)) (.int (.var "m")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207460
   description := "RUBI 7.3.4 #156"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:156" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#156"
@@ -194,7 +233,14 @@ def rule118 : CRule where
   conditions := [.int (.var "q"),
     .int (.var "p"),
     .gt (.var "p") (.int 0),
-    .or (.gt (.var "q") (.int 0)) (.int (.var "m"))]
+    .or (.gt (.var "q") (.int 0)) (.int (.var "m")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207461
   description := "RUBI 7.3.4 #157"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:157" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#157"
@@ -212,7 +258,12 @@ def rule156 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207499
   description := "Rubi 4.17.3.0 7.3.4 #156"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#156"
@@ -230,7 +281,12 @@ def rule157 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207500
   description := "Rubi 4.17.3.0 7.3.4 #157"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#157"
@@ -248,7 +304,12 @@ def rule158 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.var "x") (.var "I1")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207501
   description := "Rubi 4.17.3.0 7.3.4 #158"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#158"
@@ -266,7 +327,12 @@ def rule159 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.var "x") (.var "I1")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207502
   description := "Rubi 4.17.3.0 7.3.4 #159"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#159"
@@ -326,7 +392,13 @@ def listRule148 : CRule where
     .or (.int (.var "q")) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
     .or (.gt (.var "q") (.int 0)) (.int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
     .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
-    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q")))]
+    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207507
   description := "RUBI 7.3.4 #148"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:148" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#148"
@@ -356,7 +428,13 @@ def listRule149 : CRule where
     .or (.int (.var "q")) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
     .or (.gt (.var "q") (.int 0)) (.int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
     .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))),
-    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q")))]
+    .or (.gt (.var "q") (.int 0)) (.gt (.int 0) (.app2 .mul (.var "m") (.var "q"))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207508
   description := "RUBI 7.3.4 #149"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:149" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#149"
@@ -382,7 +460,13 @@ def listRule150 : CRule where
     .ne (.var "q") (.int (-1)),
     .int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
     .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
-    .gt (.int 0) (.app2 .mul (.var "m") (.var "q"))]
+    .gt (.int 0) (.app2 .mul (.var "m") (.var "q")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207509
   description := "RUBI 7.3.4 #150"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:150" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#150"
@@ -408,7 +492,13 @@ def listRule151 : CRule where
     .ne (.var "q") (.int (-1)),
     .int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
     .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1)),
-    .gt (.int 0) (.app2 .mul (.var "m") (.var "q"))]
+    .gt (.int 0) (.app2 .mul (.var "m") (.var "q")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207510
   description := "RUBI 7.3.4 #151"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:151" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#151"
@@ -426,7 +516,11 @@ def listRule152 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["d", "e", "q", "a", "b", "c"]
   conditions := [.or (.int (.var "q")) (.int (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
-    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))]
+    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207511
   description := "RUBI 7.3.4 #152"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:152" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#152"
@@ -444,7 +538,11 @@ def listRule153 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["d", "e", "q", "a", "b", "c"]
   conditions := [.or (.int (.var "q")) (.int (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
-    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))]
+    .or (.int (.var "q")) (.gt (.int 0) (.app2 .add (.var "q") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207512
   description := "RUBI 7.3.4 #153"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:153" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#153"
@@ -462,7 +560,12 @@ def listRule158 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207515
   description := "RUBI 7.3.4 #158"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:158" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#158"
@@ -480,7 +583,12 @@ def listRule159 : CRule where
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207516
   description := "RUBI 7.3.4 #159"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:159" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#159"
@@ -498,7 +606,12 @@ def listRule160 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.var "x") (.var "I1")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207517
   description := "RUBI 7.3.4 #160"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:160" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#160"
@@ -516,7 +629,12 @@ def listRule161 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.var "x") (.var "I1")) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["m", "d", "e", "f", "g", "a", "b", "c"]
   conditions := [.int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207518
   description := "RUBI 7.3.4 #161"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:161" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#161"

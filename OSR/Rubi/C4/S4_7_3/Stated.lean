@@ -24,6 +24,11 @@ def rule1 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))))))]
   independent := ["c", "a", "b", "m", "d", "n"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205481
   description := "RUBI 4.7.3 #1"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:1" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#1"
@@ -39,6 +44,11 @@ def rule2 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))))))]
   independent := ["c", "a", "b", "m", "d", "n"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205482
   description := "RUBI 4.7.3 #2"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:2" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#2"
@@ -54,7 +64,11 @@ def rule3 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "m") (.var "n")))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m", "d", "n"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205483
   description := "RUBI 4.7.3 #3"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:3" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#3"
@@ -70,7 +84,11 @@ def rule4 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.int (-1)))))]
   independent := ["c", "a", "b", "m", "d", "n"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205484
   description := "RUBI 4.7.3 #4"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:4" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#4"
@@ -86,7 +104,11 @@ def rule5 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.int (-1)))))]
   independent := ["c", "a", "b", "m", "d", "n"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205485
   description := "RUBI 4.7.3 #5"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:5" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#5"
@@ -102,7 +124,11 @@ def rule6 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "m") (.var "n")))) (.pow (.pow (.app2 .mul (.var "d") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m", "d", "n"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205486
   description := "RUBI 4.7.3 #6"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:6" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#6"
@@ -118,7 +144,9 @@ def rule7 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205487
   description := "RUBI 4.7.3 #7"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:7" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#7"
@@ -134,7 +162,9 @@ def rule8 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205488
   description := "RUBI 4.7.3 #8"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:8" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#8"
@@ -150,7 +180,9 @@ def rule9 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205489
   description := "RUBI 4.7.3 #9"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:9" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#9"
@@ -166,7 +198,9 @@ def rule10 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.pow (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m")]
+  conditions := [.nint (.var "m"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205490
   description := "RUBI 4.7.3 #10"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:10" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#10"
@@ -182,6 +216,11 @@ def rule11 : CRule where
   result := (.app2 .mul (.var "c") (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.app2 .add (.var "B") (.app2 .mul (.var "A") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))))]
   independent := ["c", "a", "b", "n", "A", "B"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0)]
   priority := 205491
   description := "RUBI 4.7.3 #11"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:11" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#11"
@@ -197,6 +236,11 @@ def rule12 : CRule where
   result := (.app2 .mul (.var "c") (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.app2 .add (.var "B") (.app2 .mul (.var "A") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))))]
   independent := ["c", "a", "b", "n", "A", "B"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0)]
   priority := 205492
   description := "RUBI 4.7.3 #12"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:12" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#12"
@@ -212,6 +256,9 @@ def rule13 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "B") (.app2 .mul (.var "A") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))) (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1)))))]
   independent := ["A", "B", "a", "b"]
+  conditions := [.ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205493
   description := "RUBI 4.7.3 #13"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:13" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#13"
@@ -227,6 +274,9 @@ def rule14 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "B") (.app2 .mul (.var "A") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))) (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1)))))]
   independent := ["A", "B", "a", "b"]
+  conditions := [.ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205494
   description := "RUBI 4.7.3 #14"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:14" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#14"
@@ -242,6 +292,11 @@ def rule15 : CRule where
   result := (.app2 .mul (.pow (.var "c") (.int 2)) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))))) (.app2 .add (.app2 .add (.var "C") (.app2 .mul (.var "B") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "A") (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))))]
   independent := ["c", "a", "b", "n", "A", "B", "C"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "C") (.int 0)]
   priority := 205495
   description := "RUBI 4.7.3 #15"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:15" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#15"
@@ -257,6 +312,11 @@ def rule16 : CRule where
   result := (.app2 .mul (.pow (.var "c") (.int 2)) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))))) (.app2 .add (.app2 .add (.var "C") (.app2 .mul (.var "B") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "A") (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))))]
   independent := ["c", "a", "b", "n", "A", "B", "C"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "C") (.int 0)]
   priority := 205496
   description := "RUBI 4.7.3 #16"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:16" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#16"
@@ -272,6 +332,11 @@ def rule17 : CRule where
   result := (.app2 .mul (.pow (.var "c") (.int 2)) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))))) (.app2 .add (.var "C") (.app2 .mul (.var "A") (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))))]
   independent := ["c", "a", "b", "n", "A", "C"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "C") (.int 0)]
   priority := 205497
   description := "RUBI 4.7.3 #17"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:17" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#17"
@@ -287,6 +352,11 @@ def rule18 : CRule where
   result := (.app2 .mul (.pow (.var "c") (.int 2)) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))))) (.app2 .add (.var "C") (.app2 .mul (.var "A") (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))))]
   independent := ["c", "a", "b", "n", "A", "C"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "C") (.int 0)]
   priority := 205498
   description := "RUBI 4.7.3 #18"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:18" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#18"
@@ -302,6 +372,9 @@ def rule19 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.app2 .add (.var "C") (.app2 .mul (.var "B") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "A") (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))) (.pow (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)) (.int (-1)))))]
   independent := ["A", "B", "a", "b", "C"]
+  conditions := [.ne (.var "B") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "C") (.int 0)]
   priority := 205499
   description := "RUBI 4.7.3 #19"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:19" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#19"
@@ -317,6 +390,9 @@ def rule20 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.app2 .add (.var "C") (.app2 .mul (.var "B") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "A") (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))) (.pow (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)) (.int (-1)))))]
   independent := ["A", "B", "a", "b", "C"]
+  conditions := [.ne (.var "B") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "C") (.int 0)]
   priority := 205500
   description := "RUBI 4.7.3 #20"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:20" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#20"
@@ -332,6 +408,9 @@ def rule21 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "C") (.app2 .mul (.var "A") (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))) (.pow (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)) (.int (-1)))))]
   independent := ["A", "C", "a", "b"]
+  conditions := [.ne (.var "A") (.int 0),
+    .ne (.var "C") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205501
   description := "RUBI 4.7.3 #21"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:21" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#21"
@@ -347,6 +426,9 @@ def rule22 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "C") (.app2 .mul (.var "A") (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))) (.pow (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)) (.int (-1)))))]
   independent := ["A", "C", "a", "b"]
+  conditions := [.ne (.var "A") (.int 0),
+    .ne (.var "C") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205502
   description := "RUBI 4.7.3 #22"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:22" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#22"
@@ -363,7 +445,14 @@ def rule23 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n"))) (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "C") (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))))]
   independent := ["A", "a", "b", "n", "B", "n1", "C", "n2"]
   conditions := [.eq (.var "n1") (.app2 .add (.var "n") (.int 1)),
-    .eq (.var "n2") (.app2 .add (.var "n") (.int 2))]
+    .eq (.var "n2") (.app2 .add (.var "n") (.int 2)),
+    .ne (.var "A") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "n1") (.int 0),
+    .ne (.var "C") (.int 0),
+    .ne (.var "n2") (.int 0)]
   priority := 205503
   description := "RUBI 4.7.3 #23"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:23" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#23"
@@ -380,7 +469,14 @@ def rule24 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n"))) (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "C") (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2))))))]
   independent := ["A", "a", "b", "n", "B", "n1", "C", "n2"]
   conditions := [.eq (.var "n1") (.app2 .add (.var "n") (.int 1)),
-    .eq (.var "n2") (.app2 .add (.var "n") (.int 2))]
+    .eq (.var "n2") (.app2 .add (.var "n") (.int 2)),
+    .ne (.var "A") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "n1") (.int 0),
+    .ne (.var "C") (.int 0),
+    .ne (.var "n2") (.int 0)]
   priority := 205504
   description := "RUBI 4.7.3 #24"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:24" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#24"

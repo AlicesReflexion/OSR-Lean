@@ -31,7 +31,9 @@ def rule1 : CRule where
   body := (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n"))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1))))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.pow (.var "b") (.int (2))) (.var "I1"))))
   integrals := [("I1", (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (2))))))]
-  conditions := [.gt (.var "n") (.int (1))]
+  conditions := [.gt (.var "n") (.int (1)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   independent := ["b", "c", "d", "n"]
   priority := 4044
   description := "Integrate the release rule as printed under its source conditions."
@@ -54,7 +56,9 @@ def rule1_listRule1 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.var "I1")))
   integrals := [("I1", (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2)))))]
   independent := ["b", "c", "d", "n"]
-  conditions := [.gt (.var "n") (.int 1)]
+  conditions := [.gt (.var "n") (.int 1),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 12824
   description := "RUBI 4.3.1.1 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec174_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:1" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#1"
@@ -68,7 +72,10 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))))))]
   independent := ["a", "b", "c", "d", "n"]
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
-    .gt (.var "n") (.int 1)]
+    .gt (.var "n") (.int 1),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 12825
   description := "RUBI 4.3.1.1 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec174_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:10" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#10"
@@ -82,7 +89,10 @@ def rule8 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))))]
   independent := ["a", "b", "c", "d", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
-    .gt (.var "n") (.int 1)]
+    .gt (.var "n") (.int 1),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 12915
   description := "RUBI 4.3.1.1 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec174_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:6" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#6"
@@ -105,7 +115,10 @@ def rule13 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "n") (.int 1)))))]
   independent := ["a", "b", "c", "d", "n"]
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 13057
   description := "RUBI 4.3.1.1 #11"
   provenance := Toolkit.Statements.Helpers.integrationRec175_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:11" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#11"
@@ -118,6 +131,9 @@ def rule6 : CRule where
   result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.var "x")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.var "d") (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "I1")))
   integrals := [("I1", (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]
   independent := ["a", "b", "c", "d"]
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 13141
   description := "RUBI 4.3.1.1 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec175_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:5" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#5"
@@ -162,7 +178,11 @@ def rule15 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.var "x")) (.var "n")) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))]
   independent := ["a", "b", "c", "d", "n"]
-  conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)]
+  conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19300
   description := "RUBI 4.3.1.1 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:13" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#13"
@@ -176,7 +196,11 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.var "x")) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "x"))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))]
   independent := ["a", "b", "c", "d", "n"]
-  conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19365
   description := "RUBI 4.3.1.1 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:9" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#9"
@@ -199,7 +223,10 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   substs := [("I1", (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int 2)))]
   independent := ["a", "b", "c", "d"]
-  conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 19621
   description := "RUBI 4.3.1.1 #8"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:8" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#8"
@@ -217,7 +244,9 @@ def rule2 : CRule where
   result := (.app2 .add (.app2 .mul (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .add (.var "n") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.pow (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .add (.var "n") (.int 2))))]
   independent := ["b", "c", "d", "n"]
-  conditions := [.gt (.int (-1)) (.var "n")]
+  conditions := [.gt (.int (-1)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 204682
   description := "RUBI 4.3.1.1 #2"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:2" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#2"
@@ -231,7 +260,9 @@ def rule5 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))]
   independent := ["b", "c", "d", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 204684
   description := "RUBI 4.3.1.1 #4"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:4" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#4"
@@ -245,7 +276,10 @@ def rule9 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "n") (.int 1))))]
   independent := ["a", "b", "c", "d", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 204687
   description := "RUBI 4.3.1.1 #7"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:7" "4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n.m#7"

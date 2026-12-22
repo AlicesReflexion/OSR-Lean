@@ -32,7 +32,11 @@ def rule5 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "n")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .root (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int (2)))) (.pow (.var "x") (.int (2))))) (.int (2))) (.int (-1)))))]
-  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .ne (.var "m") (.int (-1))]
+  conditions := [.int (.var "n"), .gt (.var "n") (.int (0)), .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   independent := ["a", "b", "c", "d", "m", "n"]
   priority := 5229
   description := "Integrate the release rule as printed under its source conditions."
@@ -56,7 +60,9 @@ def rule4_source : CRule where
     "x"))))]
   substs := [("osrIntegral1", (.app1 .arccos (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0))]
+  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 105086
   description := "RUBI 5.1.2, source rule 2 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationBounds_source "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:2"
@@ -82,7 +88,9 @@ def rule12 : CRule where
   independent := ["a", "b", "c", "m", "n"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .gt (.int (-2)) (.var "n")]
+    .gt (.int (-2)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 9532
   description := "RUBI 5.1.2 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec120_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:10" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#10"
@@ -97,7 +105,11 @@ def rule5_listRule3 : CRule where
   independent := ["a", "b", "c", "d", "m", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 9533
   description := "RUBI 5.1.2 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec120_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:3" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#3"
@@ -112,7 +124,11 @@ def rule6 : CRule where
   independent := ["a", "b", "c", "d", "m", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 9534
   description := "RUBI 5.1.2 #4"
   provenance := Toolkit.Statements.Helpers.integrationRec120_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:4" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#4"
@@ -137,7 +153,9 @@ def rule11 : CRule where
   independent := ["a", "b", "c", "m", "n"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .gt (.int (-2)) (.var "n")]
+    .gt (.int (-2)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 9601
   description := "RUBI 5.1.2 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:9" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#9"
@@ -200,7 +218,9 @@ def rule3 : CRule where
   substs := [("I1", (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))]
   independent := ["a", "b", "c", "n"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 19023
   description := "RUBI 5.1.2 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:1" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#1"
@@ -224,7 +244,10 @@ def rule14 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["a", "b", "c", "n", "m"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19343
   description := "RUBI 5.1.2 #12"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:12" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#12"
@@ -248,7 +271,10 @@ def rule13 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["a", "b", "c", "n", "m"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19601
   description := "RUBI 5.1.2 #11"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:11" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#11"

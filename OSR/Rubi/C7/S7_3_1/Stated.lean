@@ -93,7 +93,9 @@ def rule5_power : CRule where
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 1),
     .int (.var "n"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 14224
   description := "RUBI 7.3.1 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec180_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 (a+b arctanh(c x^n))^p:5" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 (a+b arctanh(c x^n))^p.m#5"

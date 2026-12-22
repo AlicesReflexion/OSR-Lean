@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
+public import OSR.Rubi.C1.S1_2_2_4.Proofs6
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
@@ -29,99 +31,6 @@ namespace OSR.Rubi.S1_2_2_4
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.2.2.4 #89 fails over `ℝ` at `c = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule60_fractional_counterexample_real : ¬rule60.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule60 h (by simp [rule60, List.lookup])
-    (fun s => if s = "c" then 0 else 1)
-    (by real_defined [rule60])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule60, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule60] at hΦ
-
-/-- 1.2.2.4 #66 fails over `ℝ` at `d = 0`, `m = -2`, `p = 1 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule66_fractional_counterexample_real : ¬rule66.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule66 h (by simp [rule66, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "m" then -2 else if s = "p" then 1 / 2 else 1)
-    (by real_defined [rule66])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule66, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule66] at hΦ
-
-/-- 1.2.2.4 #61 fails over `ℝ` at `d = 0`, `m = 4`, `p = 3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule61_fractional_counterexample_real : ¬rule61.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule61 h (by simp [rule61, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "m" then 4 else if s = "p" then 3 / 2 else 1)
-    (by real_defined [rule61])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule61, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule61] at hΦ
-
-/-- 1.2.2.4 #88 fails over `ℝ` at `b = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule59_fractional_counterexample_real : ¬rule59.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule59 h (by simp [rule59, List.lookup])
-    (fun s => if s = "b" then 0 else 1)
-    (by real_defined [rule59])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule59, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule59] at hΦ
-
-/-- 1.2.2.4 #62 fails over `ℝ` at `d = 0`, `m = 2`, `p = 3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule62_fractional_counterexample_real : ¬rule62.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule62 h (by simp [rule62, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "m" then 2 else if s = "p" then 3 / 2 else 1)
-    (by real_defined [rule62])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule62, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule62] at hΦ
-
-/-- 1.2.2.4 #65 fails over `ℝ` at `b = 0` and `d = 0`, `m = -2`, `p = 1 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem rule65_fractional_counterexample_real : ¬rule65.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule65 h (by simp [rule65, List.lookup])
-    (fun s => if s = "b" then 0 else if s = "d" then 0 else if s = "m" then -2 else if s = "p" then
-      1 / 2 else 1)
-    (by real_defined [rule65])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule65, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule65] at hΦ
-
-/-- 1.2.2.4 #77 fails over `ℝ` at `d = 0`, `m = -3`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule77_fractional_counterexample_real : ¬rule77.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule77 h (by simp [rule77, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "m" then -3 else 1)
-    (by real_defined [rule77])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule77, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule77] at hΦ
-
 end
 
 section
@@ -134,40 +43,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.2.2.4 #63 fails over `ℝ` at `d = 0`, `b = 5`, `c = -1`, `m = 2`, `p = 3 / 2`, with `1` for
-every other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x
-= 1`. -/
-theorem rule63_fractional_counterexample_real : ¬rule63.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule63 h (by simp [rule63, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "b" then 5 else if s = "c" then -1 else if s = "m" then
-      2 else if s = "p" then 3 / 2 else 1)
-    (by real_defined [rule63])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule63, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
-      have hn := Toolkit.power_bounds_near_one h1 h2
-      real_near hn)
-  real_defined [rule63] at hΦ
-
-/-- 1.2.2.4 #67 fails over `ℝ` at `e = 0`, `b = 4`, `c = -1`, `m = -2`, `p = 1 / 2`, with `1` for
-every other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x
-= 1`. -/
-theorem rule67_fractional_counterexample_real : ¬rule67.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule67 h (by simp [rule67, List.lookup])
-    (fun s => if s = "e" then 0 else if s = "b" then 4 else if s = "c" then -1 else if s = "m" then
-      -2 else if s = "p" then 1 / 2 else 1)
-    (by real_defined [rule67])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule67, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
-      have hn := Toolkit.power_bounds_near_one h1 h2
-      real_near hn)
-  real_defined [rule67] at hΦ
-
 end
 
 section
@@ -179,99 +54,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (real_root_ne (by nlinarith))
               | exact Or.inl (by nlinarith)
               | positivity))
-
-/-- 1.2.2.4 #49 fails over `ℝ` at `c = 0`, `q = -3 / 2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule55_fractional_counterexample_real : ¬rule55.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule55 h (by simp [rule55, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "q" then -3 / 2 else 1)
-    (by real_defined [rule55, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule55, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule55, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #50 fails over `ℝ` at `c = 0` and `e = 0`, `q = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule56_fractional_counterexample_real : ¬rule56.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule56 h (by simp [rule56, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "q" then -3 / 2 else 1)
-    (by real_defined [rule56, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule56, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule56, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #54 fails over `ℝ` at `c = 0` and `e = 0`, `m = 3`, `q = -3 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule54 h (by simp [rule54, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 3 else if s = "q" then
-      -3 / 2 else 1)
-    (by real_defined [rule54, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule54, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule54, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #69 fails over `ℝ` at `d = 0`, `m = 2`, `p = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule69_fractional_counterexample_real : ¬rule69.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule69 h (by simp [rule69, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "m" then 2 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule69, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule69, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule69, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #70 fails over `ℝ` at `e = 0`, `m = 4`, `p = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule70_fractional_counterexample_real : ¬rule70.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule70 h (by simp [rule70, List.lookup])
-    (fun s => if s = "e" then 0 else if s = "m" then 4 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule70, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule70, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule70, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #73 fails over `ℝ` at `d = 0`, `m = -2`, `p = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule73_fractional_counterexample_real : ¬rule73.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule73 h (by simp [rule73, List.lookup])
-    (fun s => if s = "d" then 0 else if s = "m" then -2 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule73, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule73, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule73, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #74 fails over `ℝ` at `e = 0`, `m = -2`, `p = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule74_fractional_counterexample_real : ¬rule74.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule74 h (by simp [rule74, List.lookup])
-    (fun s => if s = "e" then 0 else if s = "m" then -2 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule74, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule74, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule74, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -368,7 +150,9 @@ open OSR OSR.Calculus
 def rule77_nondegenerate : CRule :=
   { rule77 with
     id := rule77.id ++ "_nondegenerate"
-    conditions := rule77.conditions ++ [.ne (.var "d") (.int 0)] }
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .gt (.var "p") (.int 0),
+    .gt (.int (-2)) (.var "m")] ++ [.ne (.var "d") (.int 0)] }
 
 end
 
@@ -451,7 +235,9 @@ open OSR OSR.Calculus
 def rule55_nondegenerate : CRule :=
   { rule55 with
     id := rule55.id ++ "_nondegenerate"
-    conditions := rule55.conditions ++ [.ne (.app2 .add (.app2 .add
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .nint (.var "q"),
+    .gt (.int (-1)) (.var "q")] ++ [.ne (.app2 .add (.app2 .add
       (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.int (-1)) (.app2 .mul
       (.app2 .mul (.var "b") (.var "d")) (.var "e")))) (.app2 .mul (.var "a") (.pow (.var "e")
       (.int 2)))) (.int 0)] }
@@ -528,7 +314,8 @@ open OSR OSR.Calculus
 def rule56_nondegenerate : CRule :=
   { rule56 with
     id := rule56.id ++ "_nondegenerate"
-    conditions := rule56.conditions ++ [.ne (.app2 .add (.app2 .mul (.var
+    conditions := [.nint (.var "q"),
+    .gt (.int (-1)) (.var "q")] ++ [.ne (.app2 .add (.app2 .mul (.var
       "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int
       0)] }
 
@@ -603,7 +390,10 @@ open OSR OSR.Calculus
 def rule54_nondegenerate : CRule :=
   { rule54 with
     id := rule54.id ++ "_nondegenerate"
-    conditions := rule54.conditions ++ [.ne (.app2 .add (.app2 .mul (.var
+    conditions := [.nint (.var "q"),
+    .gt (.int (-1)) (.var "q"),
+    .gt (.var "m") (.int 1),
+    .ge (.int 3) (.var "m")] ++ [.ne (.app2 .add (.app2 .mul (.var
       "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int
       0)] }
 
@@ -687,21 +477,47 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.2.2.4 #53 fails over `ℝ` at `a = 0` and `c = 0` and `e = 0`, `m = 2`, `q = -7 / 2`, with `1`
-for every other parameter: the integrand is defined near `x = 1`, and the result is not defined at
-`x = 1`. -/
-theorem rule53_fractional_counterexample_real : ¬rule53.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule53 h (by simp [rule53, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 2
-      else if s = "q" then -7 / 2 else 1)
-    (by real_defined [rule53, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule53, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule53, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
 end
 
 end OSR.Rubi.S1_2_2_4
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_2_2_4.rule77_complex : OSR.Rubi.S1_2_2_4.rule77.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_2_4.listRule55_nondegenerate) rfl [(.ne (.pow (.var "d") (.int 2)) (.int 0)), (.ne (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.var "f") (.int 4))) (.int 0))]
+    (by simp [OSR.Rubi.S1_2_2_4.rule77, OSR.Rubi.S1_2_2_4.listRule55_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S1_2_2_4.rule77])
+      have h1 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S1_2_2_4.rule77])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 h1 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S1_2_2_4.listRule55_nondegenerate_complex
+
+theorem OSR.Rubi.S1_2_2_4.rule77_fractional_complex : OSR.Rubi.S1_2_2_4.rule77.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.rule77_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.rule77, OSR.Rubi.S1_2_2_4.rule77_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.rule77_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.rule77_fractional_real : OSR.Rubi.S1_2_2_4.rule77.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.rule77_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.rule77, OSR.Rubi.S1_2_2_4.rule77_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.rule77_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.rule77_real : OSR.Rubi.S1_2_2_4.rule77.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_2_4.listRule55_nondegenerate) rfl [(.ne (.pow (.var "d") (.int 2)) (.int 0)), (.ne (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.var "f") (.int 4))) (.int 0))]
+    (by simp [OSR.Rubi.S1_2_2_4.rule77, OSR.Rubi.S1_2_2_4.listRule55_nondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S1_2_2_4.rule77])
+      have h1 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S1_2_2_4.rule77])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S1_2_2_4.listRule55_nondegenerate_real

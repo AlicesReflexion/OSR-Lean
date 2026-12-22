@@ -73,7 +73,9 @@ def rule11 : CRule where
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.int (2))))
   result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1)))) (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.app2 .mul (.int (-1)) (.var "I1"))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.var "I2"))))
   integrals := [("I1", (.pow (.var "x") (.var "m"))), ("I2", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))))))]
-  conditions := []
+  conditions := [.ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   independent := ["c", "d", "m", "n"]
   priority := 4326
   description := "Integrate the release rule as printed under its source conditions."
@@ -87,7 +89,11 @@ def rule23 : CRule where
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "q")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1)))) (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))))]
-  conditions := [.int (.var "n"), .ge (.var "m") (.var "n"), .eq (.var "q") (.int (1))]
+  conditions := [.int (.var "n"), .ge (.var "m") (.var "n"), .eq (.var "q") (.int (1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "b", "m", "n", "p", "q"]
   priority := 4334
   description := "Integrate the release rule as printed under its source conditions."
@@ -111,6 +117,9 @@ def rule12 : CRule where
   integrals := [("I1", (.pow (.var "x") (.var "m"))),
     ("I2", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))))))]
   independent := ["c", "d", "m", "n"]
+  conditions := [.ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 10602
   description := "RUBI 4.3.11 #12"
   provenance := Toolkit.Statements.Helpers.integrationRec130_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:12" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#12"
@@ -134,7 +143,11 @@ def rule23_listRule19 : CRule where
   independent := ["a", "b", "p", "m", "n", "q"]
   conditions := [.int (.var "n"),
     .ge (.var "m") (.var "n"),
-    .eq (.var "q") (.int 1)]
+    .eq (.var "q") (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 18025
   description := "RUBI 4.3.11 #19"
   provenance := Toolkit.Statements.Helpers.integrationRec191_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:19" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#19"
@@ -149,7 +162,11 @@ def rule24 : CRule where
   independent := ["a", "b", "p", "m", "n", "q"]
   conditions := [.int (.var "n"),
     .ge (.var "m") (.var "n"),
-    .eq (.var "q") (.int 1)]
+    .eq (.var "q") (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 18046
   description := "RUBI 4.3.11 #20"
   provenance := Toolkit.Statements.Helpers.integrationRec191_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:20" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#20"
@@ -169,6 +186,9 @@ def rule11_powerTanSquare : CRule where
   integrals := [("I1", (.pow (.var "x") (.var "m"))),
     ("I2", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))))))]
   independent := ["c", "d", "m", "n"]
+  conditions := [.ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 670
   description := "integration.power_tan_square"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:11" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#11"
@@ -213,7 +233,12 @@ def rule9 : CRule where
   independent := ["m", "a", "b", "c", "d", "n", "p"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204968
   description := "RUBI 4.3.11 #9"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:9" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#9"
@@ -229,7 +254,12 @@ def rule10 : CRule where
   independent := ["m", "a", "b", "c", "d", "n", "p"]
   conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
     .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204969
   description := "RUBI 4.3.11 #10"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:10" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#10"
@@ -273,7 +303,11 @@ def rule5 : CRule where
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
   independent := ["a", "b", "c", "d", "u0", "u1", "n", "p"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204964
   description := "RUBI 4.3.11 #5"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:5" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#5"
@@ -288,7 +322,11 @@ def rule6 : CRule where
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
   independent := ["a", "b", "c", "d", "u0", "u1", "n", "p"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204965
   description := "RUBI 4.3.11 #6"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p:6" "4 Trig functions/4.3 Tangent/4.3.11 (e x)^m (a+b tan(c+d x^n))^p.m#6"

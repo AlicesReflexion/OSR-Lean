@@ -27,7 +27,14 @@ def rule13 : CRule where
   independent := ["c", "d", "m", "a", "b", "F", "g", "e", "f", "n", "p"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .gt (.int (-1)) (.var "p")]
+    .gt (.int (-1)) (.var "p"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203301
   description := "Rubi 4.17.3.0 2.1 #13"
   provenance := release "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#13"
@@ -46,7 +53,14 @@ def listRule13 : CRule where
   independent := ["c", "d", "m", "a", "b", "F", "g", "e", "f", "n", "p"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .gt (.int (-1)) (.var "p")]
+    .gt (.int (-1)) (.var "p"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203305
   description := "RUBI 2.1 #13"
   provenance := migratedList "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:13" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#13"

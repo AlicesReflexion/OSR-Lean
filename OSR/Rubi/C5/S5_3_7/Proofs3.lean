@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -114,20 +115,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.tanh_one _root_.OSR.Toolkit.real_sinh_one_ne_zero _root_.OSR.Toolkit.sin_at _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.coth_one _root_.OSR.Toolkit.cot_at _root_.OSR.Toolkit.cos_at
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample over ℂ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule52_counterexample_real : ¬ rule52.Holds .real := by
-  apply Toolkit.badRec rule52 rfl (Toolkit.lp41HyperSamples_sample 1 0) 0
-  · intro i hi
-    simp only [rule52, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    rfl
-  · norm_num [rule52, Cond.Holds, Defined, eval, Interp.real, Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [rule52, Defined, eval, Interp.real, Toolkit.lp41HyperSamples_sample]
-  · intro Φ
-    norm_num [rule52, Defined, eval, recEnv, Interp.real, Toolkit.lp41HyperSamples_sample]
-
 end
 
 section
@@ -197,17 +184,28 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample: at a = 1, m = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi537r49_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule51_counterexample_real : ¬ rule51.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" rule51.conditions rule51.body rule51.result rule51.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "m" then 1 else 0) (1 : ℝ) (by simp [rule51, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule51, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (fun h w => w * (((rule51.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "a" ∨ s = "m" then 1 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
-  · simp only [rule51, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
-  · intro h
-    simp [rule51, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
-
 end
 
 end OSR.Rubi.S5_3_7
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S5_3_7.rule52_real : OSR.Rubi.S5_3_7.rule52.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule52_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S5_3_7.rule52, OSR.Rubi.S5_3_7.rule52_nondegenerate]) (by simp)
+    OSR.Rubi.S5_3_7.rule52_nondegenerate_real
+
+theorem OSR.Rubi.S5_3_7.rule51_real : OSR.Rubi.S5_3_7.rule51.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule51_nondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
+    (by simp [OSR.Rubi.S5_3_7.rule51, OSR.Rubi.S5_3_7.rule51_nondegenerate]) (by
+      intro env h
+      have h0 := h (.int (.var "m")) (by simp [OSR.Rubi.S5_3_7.rule51])
+      have h1 := h (.gt (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule51])
+      have h2 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule51])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S5_3_7.rule51_nondegenerate_real

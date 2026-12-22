@@ -28,7 +28,9 @@ def rule4 : CRule where
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
     .ge (.var "n") (.int (-2)),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207115
   description := "RUBI 7.2.2 #4"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.2 (d x)^m (a+b arccosh(c x))^n:4" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.2 (d x)^m (a+b arccosh(c x))^n.m#4"

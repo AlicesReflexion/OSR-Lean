@@ -56,7 +56,9 @@ def rule34 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .ln (.fn "u" (.args [(.var "x")])))) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.fn "u" (.args [(.var "x")])) (.int (-1)))))]
   independent := ["a", "b", "m"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 203752
   description := "RUBI 3.5 #27"
   provenance := migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:27" "3 Logarithms/3.5 Miscellaneous logarithms.m#27"
@@ -90,6 +92,7 @@ def rule36 : CRule where
   result := (.app2 .add (.app2 .mul (.pow (.fn "u" (.args [(.var "x")])) (.app2 .mul (.var "a") (.var "x"))) (.pow (.var "a") (.int (-1)))) (.app2 .mul (.int (-1)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.pow (.fn "u" (.args [(.var "x")])) (.app2 .add (.app2 .mul (.var "a") (.var "x")) (.app2 .mul (.int (-1)) (.int 1))))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))))]
   independent := ["a"]
+  conditions := [.ne (.var "a") (.int 0)]
   priority := 203754
   description := "RUBI 3.5 #28"
   provenance := migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:28" "3 Logarithms/3.5 Miscellaneous logarithms.m#28"

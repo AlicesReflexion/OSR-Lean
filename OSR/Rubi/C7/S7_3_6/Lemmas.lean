@@ -49,8 +49,6 @@ attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.intValue
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-def oddAt (k:String) : ℝ := if k="c" ∨ k="n" then 1 else 0
-
 end
 
 section

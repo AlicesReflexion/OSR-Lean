@@ -30,7 +30,16 @@ def rule1 : CRule where
     .int (.app2 .mul (.var "j") (.pow (.var "n") (.int (-1)))),
     .int (.app2 .mul (.var "k") (.pow (.var "n") (.int (-1)))),
     .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .ne (.pow (.var "n") (.int 2)) (.int 1)]
+    .ne (.pow (.var "n") (.int 2)) (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 201450
   description := "RUBI 1.1.4.3 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:1" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#1"
@@ -47,7 +56,16 @@ def rule3 : CRule where
     .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "j") (.var "p"))) (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.var "p") (.app2 .add (.var "j") (.var "n")))) (.int 1)))) (.int 0),
     .or (.gt (.var "e") (.int 0)) (.int (.var "j")),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "jn") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 201452
   description := "RUBI 1.1.4.3 #3"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:3" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#3"
@@ -66,7 +84,15 @@ def rule4 : CRule where
     .gt (.int (-1)) (.var "p"),
     .gt (.var "j") (.int 0),
     .ge (.var "m") (.var "j"),
-    .or (.gt (.var "e") (.int 0)) (.int (.var "j"))]
+    .or (.gt (.var "e") (.int 0)) (.int (.var "j")),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "jn") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 201453
   description := "RUBI 1.1.4.3 #4"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:4" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#4"
@@ -90,7 +116,15 @@ def rule5 : CRule where
     .or (.gt (.var "e") (.int 0)) (.int (.var "j")),
     .or (.gt (.var "e") (.int 0)) (.int (.var "n")),
     .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "jn") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 201454
   description := "RUBI 1.1.4.3 #5"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:5" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#5"
@@ -107,7 +141,16 @@ def rule6 : CRule where
     .nint (.var "p"),
     .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.var "p") (.app2 .add (.var "j") (.var "n")))) (.int 1)) (.int 0),
-    .or (.gt (.var "e") (.int 0)) (.int (.var "j"))]
+    .or (.gt (.var "e") (.int 0)) (.int (.var "j")),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "jn") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 201455
   description := "RUBI 1.1.4.3 #6"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:6" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#6"
@@ -127,7 +170,15 @@ def rule7 : CRule where
     .int (.app2 .mul (.var "k") (.pow (.var "n") (.int (-1)))),
     .ne (.var "m") (.int (-1)),
     .int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))),
-    .nint (.var "n")]
+    .nint (.var "n"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 201456
   description := "RUBI 1.1.4.3 #7"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:7" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#7"

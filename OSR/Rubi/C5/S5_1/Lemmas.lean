@@ -64,8 +64,6 @@ local syntax "normalise" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-def sample (s : String) : ℝ := if s = "n" ∨ s = "a" ∨ s = "d" then 1 else 0
-
 end
 
 end OSR.Rubi.S5_1

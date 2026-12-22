@@ -33,21 +33,6 @@ attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.intValue
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-def oddRecip (k:String) : ℝ := if k="d" then -1 else if k="a" ∨ k="c" ∨ k="n" then 1 else 0
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule61_counterexample_real : ¬ rule61.Holds .real := by
-  change ¬ AntiderivSubstHolds Interp.real "x" rule61.conditions rule61.body rule61.result rule61.integrals rule61.substs
-  apply not_antiderivSubstHolds_integrand (I:=Interp.real) oddRecip 2
-  · norm_num [rule61,Cond.Holds,Defined,eval,Interp.real,oddRecip]
-  · filter_upwards [eventually_gt_nhds (by norm_num : (1:ℝ)<2)] with z hz
-    have pos : 0<z := by linarith
-    have ilo : 0<z⁻¹ := inv_pos.mpr pos
-    have ihi : z⁻¹<1 := (inv_lt_one₀ pos).2 hz
-    norm_num [rule61,Defined,eval,Interp.real,oddRecip,pos.ne',ihi]; linarith
-  · refine ⟨rule61.integrals[0]!, by simp [rule61], ?_⟩
-    norm_num [rule61,Defined,eval,Interp.real,substAt,oddRecip]
-
 end
 
 section

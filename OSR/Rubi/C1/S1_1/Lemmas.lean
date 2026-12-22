@@ -53,22 +53,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem zero_slope {K : Type} [NontriviallyNormedField K] (I : Interp K) (r : CRule)
-    (pop : r=S1_1_1_1.rule23 ∨ r=S1_1_2_2.rule2) :
-    ¬ AntiderivHoldsUnder I "x" r.conditions r.body r.result := by
-  intro valid
-  have iz : I.toInt? (0:K)=some 0 := (I.toInt?_eq _ _).2 (by simp)
-  have io : I.toInt? (1:K)=some 1 := (I.toInt?_eq _ _).2 (by norm_num)
-  have it : I.toInt? (2:K)=some 2 := (I.toInt?_eq _ _).2 (by norm_num)
-  have im : I.toInt? (-1:K)=some (-1) := (I.toInt?_eq _ _).2 (by norm_num)
-  have guards : ∀ g∈r.conditions, g.Holds I Toolkit.lp39AlgebraFalse_env0 := by
-    rcases pop with rfl|rfl <;> norm_num [S1_1_1_1.rule23,S1_1_2_2.rule2,Toolkit.lp39AlgebraFalse_env0,Cond.Holds,Defined,eval]
-  have dom : ∀ᶠ z : K in 𝓝 1, Defined I (Function.update Toolkit.lp39AlgebraFalse_env0 "x" z) r.body := by
-    filter_upwards with z
-    rcases pop with rfl|rfl <;> norm_num [S1_1_1_1.rule23,S1_1_2_2.rule2,Toolkit.lp39AlgebraFalse_env0,Defined,eval,iz,it]
-  have impossible := (valid Toolkit.lp39AlgebraFalse_env0 guards (1:K) dom).1.self_of_nhds
-  rcases pop with rfl|rfl <;> norm_num [S1_1_1_1.rule23,S1_1_2_2.rule2,Toolkit.lp39AlgebraFalse_env0,Defined,eval,iz,io,it,im] at impossible
-
 end
 
 section

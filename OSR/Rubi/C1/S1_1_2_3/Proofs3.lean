@@ -32,21 +32,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.1.3.3 #48 fails over `ℝ` at `a = 0`, `c = 5`, `d = -1`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule54 h (by simp [rule54, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "c" then 5 else if s = "d" then -1 else 1)
-    (by real_defined [rule54])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule54, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
-      have hn := Toolkit.power_bounds_near_one h1 h2
-      real_near hn)
-  real_defined [rule54] at hΦ
-
 /-- 1.1.3.3 #49 fails over `ℝ` at `c = -1`, `d = 4`, with `1` for every other parameter: the
 integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
 theorem rule55_fractional_counterexample_real : ¬rule55.HoldsF .real := by

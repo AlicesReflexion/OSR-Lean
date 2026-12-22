@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
+public import OSR.Rubi.C1.S1_2_2_4.Proofs2
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -75,38 +77,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-/-- counterexample: at b = 1, e = 1, f = 1, m = 1, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1224r11_counterexample_real and rubi1224r11_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule11_counterexample_real : ¬ listRule11.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" listRule11.conditions listRule11.body listRule11.result listRule11.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "p" ∨ s = "q" then 1 else 0) (1 : ℝ) (by simp [listRule11, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule11, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ⟨listRule11.integrals[0]!, by simp [listRule11], ?_⟩
-  intro h
-  simp [listRule11, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at b = 1, e = 1, f = 1, m = 1, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1224r11_counterexample_real and rubi1224r11_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule11_counterexample_complex : ¬ listRule11.Holds .complex := by
-  show ¬ AntiderivRecHolds Interp.complex "x" listRule11.conditions listRule11.body listRule11.result listRule11.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "p" ∨ s = "q" then 1 else 0) (1 : ℂ) (by simp [listRule11, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule11, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ⟨listRule11.integrals[0]!, by simp [listRule11], ?_⟩
-  intro h
-  simp [listRule11, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at e = 1, f = 1, m = 1, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1224r12_counterexample_real and rubi1224r12_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule12_counterexample_real : ¬ listRule12.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" listRule12.conditions listRule12.body listRule12.result listRule12.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "p" ∨ s = "q" then 1 else 0) (1 : ℝ) (by simp [listRule12, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule12, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ⟨listRule12.integrals[0]!, by simp [listRule12], ?_⟩
-  intro h
-  simp [listRule12, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at e = 1, f = 1, m = 1, p = 1, q = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi1224r12_counterexample_real and rubi1224r12_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem listRule12_counterexample_complex : ¬ listRule12.Holds .complex := by
-  show ¬ AntiderivRecHolds Interp.complex "x" listRule12.conditions listRule12.body listRule12.result listRule12.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "p" ∨ s = "q" then 1 else 0) (1 : ℂ) (by simp [listRule12, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule12, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ⟨listRule12.integrals[0]!, by simp [listRule12], ?_⟩
-  intro h
-  simp [listRule12, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
 
 end
 
@@ -292,131 +262,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.2.2.4 #39 fails over `ℝ` at `c = 0`, `m = 4`, `q = 1 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem listRule39_fractional_counterexample_real : ¬listRule39.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule39 h (by simp [listRule39, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "m" then 4 else if s = "q" then 1 / 2 else 1)
-    (by real_defined [listRule39, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule39, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule39, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #40 fails over `ℝ` at `c = 0` and `e = 0`, `m = 5`, `q = -3 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem listRule40_fractional_counterexample_real : ¬listRule40.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule40 h (by simp [listRule40, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 5 else if s = "q" then
-      -3 / 2 else 1)
-    (by real_defined [listRule40, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule40, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule40, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #41 fails over `ℝ` at `c = 0`, `m = 5 / 2`, `q = 3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem listRule41_fractional_counterexample_real : ¬listRule41.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule41 h (by simp [listRule41, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "m" then 5 / 2 else if s = "q" then 3 / 2 else 1)
-    (by real_defined [listRule41, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule41, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule41, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #42 fails over `ℝ` at `c = 0`, `m = 2`, `q = 3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem listRule42_fractional_counterexample_real : ¬listRule42.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule42 h (by simp [listRule42, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "m" then 2 else if s = "q" then 3 / 2 else 1)
-    (by real_defined [listRule42, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule42, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule42, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #43 fails over `ℝ` at `a = 0` and `d = 0`, `m = -1`, `q = 1 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem listRule43_fractional_counterexample_real : ¬listRule43.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule43 h (by simp [listRule43, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "d" then 0 else if s = "m" then -1 else if s = "q" then
-      1 / 2 else 1)
-    (by real_defined [listRule43, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule43, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule43, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #44 fails over `ℝ` at `a = 0`, `m = -3`, `q = 1 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem listRule44_fractional_counterexample_real : ¬listRule44.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule44 h (by simp [listRule44, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "m" then -3 else if s = "q" then 1 / 2 else 1)
-    (by real_defined [listRule44, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule44, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule44, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #45 fails over `ℝ` at `c = 0`, `m = 4`, `q = -3 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem listRule45_fractional_counterexample_real : ¬listRule45.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule45 h (by simp [listRule45, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "m" then 4 else if s = "q" then -3 / 2 else 1)
-    (by real_defined [listRule45, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule45, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule45, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #46 fails over `ℝ` at `c = 0` and `e = 0`, `m = 5`, `q = -3 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem listRule46_fractional_counterexample_real : ¬listRule46.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule46 h (by simp [listRule46, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 5 else if s = "q" then
-      -3 / 2 else 1)
-    (by real_defined [listRule46, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule46, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule46, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.4 #48 fails over `ℝ` at `c = 0` and `e = 0`, `m = 3`, `q = -3 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem listRule48_fractional_counterexample_real : ¬listRule48.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule48 h (by simp [listRule48, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 3 else if s = "q" then
-      -3 / 2 else 1)
-    (by real_defined [listRule48, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule48, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule48, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
 end
 
 section
@@ -547,7 +392,10 @@ open OSR OSR.Calculus
 def listRule39_nondegenerate : CRule :=
   { listRule39 with
     id := listRule39.id ++ "_nondegenerate"
-    conditions := listRule39.conditions ++ [.ne (.var "c") (.int 0)] }
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .nint (.var "q"),
+    .gt (.var "q") (.int 0),
+    .gt (.var "m") (.int 3)] ++ [.ne (.var "c") (.int 0)] }
 
 end
 
@@ -627,7 +475,8 @@ open OSR OSR.Calculus
 def listRule40_nondegenerate : CRule :=
   { listRule40 with
     id := listRule40.id ++ "_nondegenerate"
-    conditions := listRule40.conditions ++ [.ne (.var "c") (.int 0)] }
+    conditions := [.nint (.var "q"),
+    .gt (.var "m") (.int 3)] ++ [.ne (.var "c") (.int 0)] }
 
 end
 
@@ -699,7 +548,11 @@ open OSR OSR.Calculus
 def listRule41_nondegenerate : CRule :=
   { listRule41 with
     id := listRule41.id ++ "_nondegenerate"
-    conditions := listRule41.conditions ++ [.ne (.var "c") (.int 0)] }
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .nint (.var "q"),
+    .gt (.var "q") (.int 0),
+    .gt (.var "m") (.int 1),
+    .ge (.int 3) (.var "m")] ++ [.ne (.var "c") (.int 0)] }
 
 end
 
@@ -782,7 +635,10 @@ open OSR OSR.Calculus
 def listRule42_nondegenerate : CRule :=
   { listRule42 with
     id := listRule42.id ++ "_nondegenerate"
-    conditions := listRule42.conditions ++ [.ne (.var "c") (.int 0)] }
+    conditions := [.nint (.var "q"),
+    .gt (.var "q") (.int 0),
+    .gt (.var "m") (.int 1),
+    .ge (.int 3) (.var "m")] ++ [.ne (.var "c") (.int 0)] }
 
 end
 
@@ -864,7 +720,10 @@ open OSR OSR.Calculus
 def listRule43_nondegenerate : CRule :=
   { listRule43 with
     id := listRule43.id ++ "_nondegenerate"
-    conditions := listRule43.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .nint (.var "q"),
+    .gt (.var "q") (.int 0),
+    .gt (.int 0) (.var "m")] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -945,7 +804,9 @@ open OSR OSR.Calculus
 def listRule44_nondegenerate : CRule :=
   { listRule44 with
     id := listRule44.id ++ "_nondegenerate"
-    conditions := listRule44.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.nint (.var "q"),
+    .gt (.var "q") (.int 0),
+    .gt (.int 0) (.var "m")] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -1025,7 +886,10 @@ open OSR OSR.Calculus
 def listRule45_nondegenerate : CRule :=
   { listRule45 with
     id := listRule45.id ++ "_nondegenerate"
-    conditions := listRule45.conditions ++ [.ne (.app2 .add (.app2 .add
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .nint (.var "q"),
+    .gt (.int (-1)) (.var "q"),
+    .gt (.var "m") (.int 3)] ++ [.ne (.app2 .add (.app2 .add
       (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.int (-1)) (.app2 .mul
       (.app2 .mul (.var "b") (.var "d")) (.var "e")))) (.app2 .mul (.var "a") (.pow (.var "e")
       (.int 2)))) (.int 0)] }
@@ -1111,7 +975,9 @@ open OSR OSR.Calculus
 def listRule46_nondegenerate : CRule :=
   { listRule46 with
     id := listRule46.id ++ "_nondegenerate"
-    conditions := listRule46.conditions ++ [.ne (.app2 .add (.app2 .mul (.var
+    conditions := [.nint (.var "q"),
+    .gt (.int (-1)) (.var "q"),
+    .gt (.var "m") (.int 3)] ++ [.ne (.app2 .add (.app2 .mul (.var
       "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int
       0)] }
 
@@ -1195,7 +1061,10 @@ open OSR OSR.Calculus
 def listRule48_nondegenerate : CRule :=
   { listRule48 with
     id := listRule48.id ++ "_nondegenerate"
-    conditions := listRule48.conditions ++ [.ne (.app2 .add (.app2 .mul (.var
+    conditions := [.nint (.var "q"),
+    .gt (.int (-1)) (.var "q"),
+    .gt (.var "m") (.int 1),
+    .ge (.int 3) (.var "m")] ++ [.ne (.app2 .add (.app2 .mul (.var
       "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int
       0)] }
 
@@ -1354,21 +1223,108 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.2.2.4 #47 fails over `ℝ` at `a = 0` and `c = 0` and `e = 0`, `m = 2`, `q = -7 / 2`, with `1`
-for every other parameter: the integrand is defined near `x = 1`, and the result is not defined at
-`x = 1`. -/
-theorem listRule47_fractional_counterexample_real : ¬listRule47.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule47 h (by simp [listRule47, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 2
-      else if s = "q" then -7 / 2 else 1)
-    (by real_defined [listRule47, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule47, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule47, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
 end
 
 end OSR.Rubi.S1_2_2_4
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_2_2_4.listRule11_complex : OSR.Rubi.S1_2_2_4.listRule11.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_2_4.listRule11_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule11, OSR.Rubi.S1_2_2_4.listRule11_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule11_nondegenerate_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule11_fractional_complex : OSR.Rubi.S1_2_2_4.listRule11.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule11_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule11, OSR.Rubi.S1_2_2_4.listRule11_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule11_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule11_fractional_real : OSR.Rubi.S1_2_2_4.listRule11.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule11_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule11, OSR.Rubi.S1_2_2_4.listRule11_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule11_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule11_real : OSR.Rubi.S1_2_2_4.listRule11.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_2_4.listRule11_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule11, OSR.Rubi.S1_2_2_4.listRule11_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule11_nondegenerate_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule12_complex : OSR.Rubi.S1_2_2_4.listRule12.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_2_4.listRule12_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule12, OSR.Rubi.S1_2_2_4.listRule12_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule12_nondegenerate_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule12_fractional_complex : OSR.Rubi.S1_2_2_4.listRule12.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule12_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule12, OSR.Rubi.S1_2_2_4.listRule12_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule12_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule12_fractional_real : OSR.Rubi.S1_2_2_4.listRule12.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule12_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule12, OSR.Rubi.S1_2_2_4.listRule12_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule12_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule12_real : OSR.Rubi.S1_2_2_4.listRule12.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_2_4.listRule12_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule12, OSR.Rubi.S1_2_2_4.listRule12_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule12_nondegenerate_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule39_fractional_complex : OSR.Rubi.S1_2_2_4.listRule39.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule39_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule39, OSR.Rubi.S1_2_2_4.listRule39_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule39_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule39_fractional_real : OSR.Rubi.S1_2_2_4.listRule39.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule39_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule39, OSR.Rubi.S1_2_2_4.listRule39_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule39_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule40_fractional_complex : OSR.Rubi.S1_2_2_4.listRule40.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule40_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule40, OSR.Rubi.S1_2_2_4.listRule40_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule40_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule40_fractional_real : OSR.Rubi.S1_2_2_4.listRule40.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule40_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule40, OSR.Rubi.S1_2_2_4.listRule40_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule40_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule41_fractional_complex : OSR.Rubi.S1_2_2_4.listRule41.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule41_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule41, OSR.Rubi.S1_2_2_4.listRule41_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule41_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule41_fractional_real : OSR.Rubi.S1_2_2_4.listRule41.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule41_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule41, OSR.Rubi.S1_2_2_4.listRule41_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule41_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule42_fractional_complex : OSR.Rubi.S1_2_2_4.listRule42.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule42_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule42, OSR.Rubi.S1_2_2_4.listRule42_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule42_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule42_fractional_real : OSR.Rubi.S1_2_2_4.listRule42.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule42_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule42, OSR.Rubi.S1_2_2_4.listRule42_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule42_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule43_fractional_complex : OSR.Rubi.S1_2_2_4.listRule43.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.listRule43_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule43, OSR.Rubi.S1_2_2_4.listRule43_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule43_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule43_fractional_real : OSR.Rubi.S1_2_2_4.listRule43.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.listRule43_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule43, OSR.Rubi.S1_2_2_4.listRule43_nondegenerate]) (by simp)
+    OSR.Rubi.S1_2_2_4.listRule43_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_2_2_4.listRule44_fractional_complex : OSR.Rubi.S1_2_2_4.listRule44.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_4.rule50_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule44, OSR.Rubi.S1_2_2_4.rule50_nondegenerate, OSR.Rubi.S1_2_2_4.rule50]) (by simp)
+    OSR.Rubi.S1_2_2_4.rule50_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_2_2_4.listRule44_fractional_real : OSR.Rubi.S1_2_2_4.listRule44.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_4.rule50_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_2_2_4.listRule44, OSR.Rubi.S1_2_2_4.rule50_nondegenerate, OSR.Rubi.S1_2_2_4.rule50]) (by simp)
+    OSR.Rubi.S1_2_2_4.rule50_nondegenerate_fractional_real

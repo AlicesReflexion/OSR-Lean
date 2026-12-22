@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -301,45 +302,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.1.3.2 #76 fails over `ℝ` at `a = 0`, `p = -2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule93_fractional_counterexample_real : ¬rule93.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule93 h (by simp [rule93, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "p" then -2 else 1)
-    (by real_defined [rule93])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule93, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule93] at hΦ
-
-/-- 1.1.3.2 #97 fails over `ℝ` at `a = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule97_fractional_counterexample_real : ¬rule97.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule97 h (by simp [rule97, List.lookup])
-    (fun s => if s = "a" then 0 else 1)
-    (by real_defined [rule97])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule97, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule97] at hΦ
-
-/-- 1.1.3.2 #77 fails over `ℝ` at `a1 = 0` and `a2 = 0`, `p = -3`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule94_fractional_counterexample_real : ¬rule94.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule94 h (by simp [rule94, List.lookup])
-    (fun s => if s = "a1" then 0 else if s = "a2" then 0 else if s = "p" then -3 else 1)
-    (by real_defined [rule94])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule94, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule94] at hΦ
-
 end
 
 section
@@ -415,7 +377,8 @@ open OSR OSR.Calculus
 def rule93_nondegenerate : CRule :=
   { rule93 with
     id := rule93.id ++ "_nondegenerate"
-    conditions := rule93.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
+    .gt (.int (-1)) (.var "p")] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -491,3 +454,15 @@ theorem rule93_nondegenerate_fractional_complex : rule93_nondegenerate.HoldsF
 end
 
 end OSR.Rubi.S1_1_3_2
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_1_3_2.rule93_fractional_complex : OSR.Rubi.S1_1_3_2.rule93.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_3_2.rule93_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_3_2.rule93, OSR.Rubi.S1_1_3_2.rule93_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_3_2.rule93_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_3_2.rule93_fractional_real : OSR.Rubi.S1_1_3_2.rule93.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_3_2.rule93_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_3_2.rule93, OSR.Rubi.S1_1_3_2.rule93_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_3_2.rule93_nondegenerate_fractional_real

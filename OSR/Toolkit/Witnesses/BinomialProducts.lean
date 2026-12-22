@@ -512,27 +512,6 @@ theorem r1126c13Nondeg_real_active : lp45AlgebraWitnesses_Active Interp.real Rub
 
 theorem r1126c13Nondeg_complex_active : lp45AlgebraWitnesses_Active Interp.complex Rubi.S1_1_2_6.rule13_nondegenerate := r1126c13Nondeg_sample _
 
-theorem r1126c13_zero [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x" (Rubi.S1_1_2_6.rule13.conditions ++ [.eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]) Rubi.S1_1_2_6.rule13.body Rubi.S1_1_2_6.rule13.result Rubi.S1_1_2_6.rule13.integrals := by
-  let sample := fun s:String => if s="e" ∨ s="f" then 0 else (1:K)
-  let first := eval I (Function.update sample "x" (1:K)) (Rubi.S1_1_2_6.rule13.integrals[0]).2
-  let second := eval I (Function.update sample "x" (1:K)) (Rubi.S1_1_2_6.rule13.integrals[1]).2
-  apply not_antiderivRecHolds_result sample (1:K) ?_ ?_ (fun hole v => (if hole="I1" then first else second)*v) ?_ ?_
-  · norm_num [Rubi.S1_1_2_6.rule13,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
-  ·
-    filter_upwards [] with z 
-    norm_num [Rubi.S1_1_2_6.rule13,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four] at *
-
-  · intro j mem
-    simp [Rubi.S1_1_2_6.rule13] at mem
-    rcases mem with rfl|rfl
-    · simpa [first,Rubi.S1_1_2_6.rule13] using (hasDerivAt_id (1:K)).const_mul first
-    · simpa [second,Rubi.S1_1_2_6.rule13] using (hasDerivAt_id (1:K)).const_mul second
-  · norm_num [Rubi.S1_1_2_6.rule13,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,recEnv]
-
-theorem r1126c13_real_zero : ¬ AntiderivRecHolds Interp.real "x" (Rubi.S1_1_2_6.rule13.conditions ++ [.eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]) Rubi.S1_1_2_6.rule13.body Rubi.S1_1_2_6.rule13.result Rubi.S1_1_2_6.rule13.integrals := r1126c13_zero _
-
-theorem r1126c13_complex_zero : ¬ AntiderivRecHolds Interp.complex "x" (Rubi.S1_1_2_6.rule13.conditions ++ [.eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]) Rubi.S1_1_2_6.rule13.body Rubi.S1_1_2_6.rule13.result Rubi.S1_1_2_6.rule13.integrals := r1126c13_zero _
-
 theorem r1126c14_sample  : lp45AlgebraWitnesses_Active Interp.real Rubi.S1_1_2_6.rule14 := by
   let sample := fun s:String => (1:ℝ)
   refine ⟨sample,?_,?_,?_⟩
@@ -556,25 +535,6 @@ theorem r1126c14Nondeg_sample  : lp45AlgebraWitnesses_Active Interp.real Rubi.S1
   · norm_num [Rubi.S1_1_2_6.rule14_nondegenerate,Rubi.S1_1_2_6.rule14,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero']
 
 theorem r1126c14Nondeg_real_active : lp45AlgebraWitnesses_Active Interp.real Rubi.S1_1_2_6.rule14_nondegenerate := r1126c14Nondeg_sample
-
-theorem r1126c14_zero  : ¬ AntiderivRecHolds Interp.real "x" (Rubi.S1_1_2_6.rule14.conditions ++ [.eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]) Rubi.S1_1_2_6.rule14.body Rubi.S1_1_2_6.rule14.result Rubi.S1_1_2_6.rule14.integrals := by
-  let sample := fun s:String => if s="e" ∨ s="f" then 0 else (1:ℝ)
-  let first := eval Interp.real (Function.update sample "x" (1:ℝ)) (Rubi.S1_1_2_6.rule14.integrals[0]).2
-  let second := eval Interp.real (Function.update sample "x" (1:ℝ)) (Rubi.S1_1_2_6.rule14.integrals[1]).2
-  apply not_antiderivRecHolds_result sample (1:ℝ) ?_ ?_ (fun hole v => (if hole="I1" then first else second)*v) ?_ ?_
-  · norm_num [Rubi.S1_1_2_6.rule14,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero']
-  ·
-    filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    norm_num [Rubi.S1_1_2_6.rule14,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero'] at *
-
-  · intro j mem
-    simp [Rubi.S1_1_2_6.rule14] at mem
-    rcases mem with rfl|rfl
-    · simpa [first,Rubi.S1_1_2_6.rule14] using (hasDerivAt_id (1:ℝ)).const_mul first
-    · simpa [second,Rubi.S1_1_2_6.rule14] using (hasDerivAt_id (1:ℝ)).const_mul second
-  · norm_num [Rubi.S1_1_2_6.rule14,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero',recEnv]
-
-theorem r1126c14_real_zero : ¬ AntiderivRecHolds Interp.real "x" (Rubi.S1_1_2_6.rule14.conditions ++ [.eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]) Rubi.S1_1_2_6.rule14.body Rubi.S1_1_2_6.rule14.result Rubi.S1_1_2_6.rule14.integrals := r1126c14_zero
 
 theorem r1128c43_sample [CharZero K] (I : Interp K) : lp45AlgebraWitnesses_Active I Rubi.S1_1_2_8.rule43 := by
   let sample := fun s:String => (1:K)
@@ -714,25 +674,6 @@ theorem r1128c106Nondeg_sample  : lp45AlgebraWitnesses_Active Interp.real Rubi.S
 
 theorem r1128c106Nondeg_real_active : lp45AlgebraWitnesses_Active Interp.real Rubi.S1_1_2_8.rule106_nondegenerate := r1128c106Nondeg_sample
 
-theorem r1128c106_dropd  : ¬ AntiderivRecHolds Interp.real "x" (Rubi.S1_1_2_8.rule106.conditions ++ [.ne (.var "e") (.int 0)]) Rubi.S1_1_2_8.rule106.body Rubi.S1_1_2_8.rule106.result Rubi.S1_1_2_8.rule106.integrals := by
-  let sample := fun s:String => if s="d" then 0 else (1:ℝ)
-  let first := eval Interp.real (Function.update sample "x" (1:ℝ)) (Rubi.S1_1_2_8.rule106.integrals[0]).2
-  let second := eval Interp.real (Function.update sample "x" (1:ℝ)) (Rubi.S1_1_2_8.rule106.integrals[1]).2
-  apply not_antiderivRecHolds_result sample (1:ℝ) ?_ ?_ (fun hole v => (if hole="I1" then first else second)*v) ?_ ?_
-  · norm_num [Rubi.S1_1_2_8.rule106,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero']
-  ·
-    filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    norm_num [Rubi.S1_1_2_8.rule106,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero'] at *
-    all_goals (repeat' constructor) <;> positivity
-  · intro j mem
-    simp [Rubi.S1_1_2_8.rule106] at mem
-    rcases mem with rfl|rfl
-    · simpa [first,Rubi.S1_1_2_8.rule106] using (hasDerivAt_id (1:ℝ)).const_mul first
-    · simpa [second,Rubi.S1_1_2_8.rule106] using (hasDerivAt_id (1:ℝ)).const_mul second
-  · norm_num [Rubi.S1_1_2_8.rule106,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero',recEnv]
-
-theorem r1128c106_real_dropd : ¬ AntiderivRecHolds Interp.real "x" (Rubi.S1_1_2_8.rule106.conditions ++ [.ne (.var "e") (.int 0)]) Rubi.S1_1_2_8.rule106.body Rubi.S1_1_2_8.rule106.result Rubi.S1_1_2_8.rule106.integrals := r1128c106_dropd
-
 theorem r1126c13_necessary (I : Interp K) (env : String → K) (ok : Defined I env Rubi.S1_1_2_6.rule13.result) :
     env "e" ≠ 0 := by
   intro zero
@@ -769,10 +710,6 @@ theorem r1126c13_complex_keep_denominator : ¬ AntiderivRecHolds Interp.complex 
 theorem r1126c14_real_keep_denominator : ¬ AntiderivRecHolds Interp.real "x"
     (Rubi.S1_1_2_6.rule14.conditions ++ [.ne (.var "e") (.int 0)]) Rubi.S1_1_2_6.rule14.body Rubi.S1_1_2_6.rule14.result Rubi.S1_1_2_6.rule14.integrals :=
   Rubi.S1_1_2_6.r1126c14_refute
-
-theorem r1128c106_real_keep_denominator : ¬ AntiderivRecHolds Interp.real "x"
-    (Rubi.S1_1_2_8.rule106.conditions ++ [.ne (.var "d") (.int 0)]) Rubi.S1_1_2_8.rule106.body Rubi.S1_1_2_8.rule106.result Rubi.S1_1_2_8.rule106.integrals :=
-  Rubi.S1_1_2_8.r1128c106_refute
 
 end
 

@@ -24,6 +24,7 @@ def listRule12 : CRule where
   result := (.app2 .mul (.var "a") (.var "I1"))
   integrals := [("I1", (.fn "u" (.args [(.var "x")])))]
   independent := ["a"]
+  conditions := [.ne (.var "a") (.int 0)]
   priority := 208098
   description := "RUBI 9.1 #12"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:12" "9 Miscellaneous/9.1 Integrand simplification rules.m#12"

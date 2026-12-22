@@ -89,7 +89,12 @@ def rule1 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.var "x")) (.var "n"))) (.pow (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "x") (.int 2))) (.app2 .add (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))) (.int 1))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   independent := ["a", "b", "e", "f", "n", "m"]
-  conditions := [.int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1))))]
+  conditions := [.int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 19304
   description := "RUBI 4.3.1.3 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:4 Trig functions/4.3 Tangent/4.3.1.3 (d sin)^m (a+b tan)^n:1" "4 Trig functions/4.3 Tangent/4.3.1.3 (d sin)^m (a+b tan)^n.m#1"

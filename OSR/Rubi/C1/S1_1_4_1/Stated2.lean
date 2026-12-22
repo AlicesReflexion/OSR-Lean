@@ -27,7 +27,11 @@ def rule14 : CRule where
   conditions := [.nint (.var "p"),
     .ne (.var "n") (.var "j"),
     .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "j"))) (.int 0),
-    .int (.fn "k" (.args [(.var "p")]))]
+    .int (.fn "k" (.args [(.var "p")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 201427
   description := "RUBI 1.1.4.1 #12"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.1 (a x^j+b x^n)^p:12" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.1 (a x^j+b x^n)^p.m#12"

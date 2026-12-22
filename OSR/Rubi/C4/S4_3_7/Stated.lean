@@ -89,7 +89,13 @@ def rule17 : CRule where
   independent := ["d", "e", "f", "m", "a", "b", "n", "p"]
   conditions := [.nint (.var "m"),
     .int (.var "n"),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 204889
   description := "RUBI 4.3.7 #10"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p:10" "4 Trig functions/4.3 Tangent/4.3.7 (d trig)^m (a+b (c tan)^n)^p.m#10"

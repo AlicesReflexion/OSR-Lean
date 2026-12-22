@@ -26,7 +26,10 @@ def rule15 : CRule where
   independent := ["a", "e", "f", "m", "b", "n"]
   conditions := [.nint (.var "m"),
     .nint (.var "n"),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 203807
   description := "RUBI 4.1.0.2 #13"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:13" "4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n.m#13"
@@ -44,7 +47,10 @@ def rule31 : CRule where
   independent := ["a", "e", "f", "m", "b", "n"]
   conditions := [.nint (.var "m"),
     .nint (.var "n"),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .int (.fn "k" (.args [(.var "m")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 203822
   description := "RUBI 4.1.0.2 #28"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:28" "4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n.m#28"

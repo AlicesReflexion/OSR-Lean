@@ -28,45 +28,6 @@ namespace OSR.Rubi.S1_2_2_3
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.2.2.3 #16 fails over `ℝ` at `c = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule12_fractional_counterexample_real : ¬rule12.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule12 h (by simp [rule12, List.lookup])
-    (fun s => if s = "c" then 0 else 1)
-    (by real_defined [rule12])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule12, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule12] at hΦ
-
-/-- 1.2.2.3 #63 fails over `ℝ` at `b = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule16_fractional_counterexample_real : ¬rule16.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule16 h (by simp [rule16, List.lookup])
-    (fun s => if s = "b" then 0 else 1)
-    (by real_defined [rule16])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule16, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule16] at hΦ
-
-/-- 1.2.2.3 #15 fails over `ℝ` at `e = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule11_fractional_counterexample_real : ¬rule11.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule11 h (by simp [rule11, List.lookup])
-    (fun s => if s = "e" then 0 else 1)
-    (by real_defined [rule11])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule11, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule11] at hΦ
-
 end
 
 section
@@ -78,32 +39,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (real_root_ne (by nlinarith))
               | exact Or.inl (by nlinarith)
               | positivity))
-
-/-- 1.2.2.3 #2 fails over `ℝ` at `c = 0`, `p = -1 / 2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule2_fractional_counterexample_real : ¬rule2.HoldsF .real := by
-  intro h
-  have hΦ := plain_defined
-    rule2 h
-    (fun s => if s = "c" then 0 else if s = "p" then -1 / 2 else 1)
-    (by real_defined [rule2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule2, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
-/-- 1.2.2.3 #3 fails over `ℝ` at `c = 0`, `p = 3 / 2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule3_fractional_counterexample_real : ¬rule3.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule3 h (by simp [rule3, List.lookup])
-    (fun s => if s = "c" then 0 else if s = "p" then 3 / 2 else 1)
-    (by real_defined [rule3, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule3, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule3, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -118,21 +53,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
-
-/-- 1.2.2.3 #1 fails over `ℝ` at `b = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule1_fractional_counterexample_real : ¬rule1.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined rule1 h
-    (by simp [rule1, List.lookup])
-    (fun s => if s = "b" then 0 else 1)
-    (by real_defined [rule1, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule1, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne,
-        Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-  real_defined [rule1, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
 
 end
 
@@ -362,51 +282,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-/-- If a rule holds, its new integrands are defined at `1` when its integrand is defined near
-`1`. -/
-theorem rec_integral_defined {I : Interp ℝ} {P : PowerExt I} (r : CRule)
-    (h : AntiderivRecHoldsF I P r.x r.conditions r.body r.result r.integrals) (env : String → ℝ)
-    (hcs : ∀ c ∈ r.conditions, CondF I P env c)
-    (hF : ∀ v, 1 / 2 < v → v < 2 →
-      DefinedF I P (Function.update env r.x v) r.body) :
-    ∀ i ∈ r.integrals, DefinedF I P (Function.update env r.x 1) i.2 :=
-  fun i hi => ((h env hcs 1 (near_one hF)).1 i hi).self_of_nhds
-
-/-- 1.2.2.3 #62 fails over `ℝ` at `c = 0` and `e = 0`, with `1` for every other parameter: the
-  integrand is
-defined near `x = 1`, and the new integrand divides by zero. -/
-theorem rule15_fractional_counterexample_real : ¬rule15.HoldsF .real := by
-  intro h
-  have r1 : Interp.real.root 1 2 = 1 := root_sq (by norm_num) (by norm_num)
-  have r2 : Interp.real.root (1 / 16) 2 = 1 / 4 := root_sq (by norm_num) (by norm_num)
-  have hΦ := rec_integral_defined rule15 h
-    (fun s => if s = "c" then 0 else if s = "e" then 0 else 1)
-    (by simp [rule15, CondF, DefinedF, evalF, real_lt, real_pow,
-      real_powDefined])
-    (fun v h1 h2 => by
-      obtain ⟨h0, k1, k2, k3, k4⟩ := pow_bounds h1 h2
-      have h3 : 0 < 1 + v ^ 2 := by positivity
-      simp [rule15, DefinedF, evalF, Toolkit.real_pow_four, real_pow, h3.ne', h0.ne'])
-  simp [rule15, DefinedF, evalF, real_rootDefined, real_powDefined,
-    real_pow, r1] at hΦ
-
-/-- 1.2.2.3 #65 fails over `ℝ` at `c = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the new integrand divides by zero. -/
-theorem rule18_fractional_counterexample_real : ¬rule18.HoldsF .real := by
-  intro h
-  have r1 : Interp.real.root 1 2 = 1 := root_sq (by norm_num) (by norm_num)
-  have r2 : Interp.real.root (1 / 16) 2 = 1 / 4 := root_sq (by norm_num) (by norm_num)
-  have hΦ := rec_integral_defined rule18 h
-    (fun s => if s = "c" then 0 else 1)
-    (by simp [rule18, CondF, DefinedF, evalF, real_lt, real_pow,
-      real_powDefined])
-    (fun v h1 h2 => by
-      obtain ⟨h0, k1, k2, k3, k4⟩ := pow_bounds h1 h2
-      have h3 : 0 < 1 + v ^ 2 := by positivity
-      simp [rule18, DefinedF, evalF, Toolkit.real_pow_four, real_pow, h3.ne', h0.ne'])
-  simp [rule18, DefinedF, evalF, real_rootDefined, real_powDefined,
-    real_pow, r1] at hΦ
 
 end
 

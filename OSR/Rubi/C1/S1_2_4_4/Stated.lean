@@ -27,7 +27,18 @@ def rule1 : CRule where
   conditions := [.eq (.var "r") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))),
     .eq (.var "j") (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.app2 .mul (.int (-1)) (.var "q"))),
     .int (.var "p"),
-    .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0)]
+    .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203038
   description := "RUBI 1.2.4.4 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:1" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#1"
@@ -51,7 +62,16 @@ def rule2 : CRule where
     .rat (.var "q"),
     .ge (.app2 .mul (.int (-1)) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q")))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))),
     .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.int 1)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203039
   description := "RUBI 1.2.4.4 #2"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:2" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#2"
@@ -74,7 +94,15 @@ def rule3 : CRule where
     .gt (.app2 .add (.var "q") (.var "r")) (.int 0),
     .ge (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q")))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))),
     .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.int 1)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203040
   description := "RUBI 1.2.4.4 #11"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:11" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#11"
@@ -96,7 +124,16 @@ def rule4 : CRule where
     .gt (.int (-1)) (.var "p"),
     .rat (.var "m"),
     .rat (.var "q"),
-    .gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1)))]
+    .gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203041
   description := "RUBI 1.2.4.4 #3"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:3" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#3"
@@ -116,7 +153,15 @@ def rule5 : CRule where
     .eq (.var "j") (.app2 .add (.app2 .mul (.int 2) (.app2 .add (.var "q") (.var "r"))) (.app2 .mul (.int (-1)) (.var "q"))),
     .int (.app2 .add (.var "q") (.var "r")),
     .gt (.app2 .add (.var "q") (.var "r")) (.int 0),
-    .gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1)))]
+    .gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203042
   description := "RUBI 1.2.4.4 #12"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:12" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#12"
@@ -140,7 +185,16 @@ def rule6 : CRule where
     .rat (.var "q"),
     .gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .mul (.int (-1)) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q")))) (.app2 .mul (.int (-1)) (.int 1))),
     .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.app2 .mul (.int (-1)) (.var "q"))))) (.int 1)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203043
   description := "RUBI 1.2.4.4 #4"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:4" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#4"
@@ -163,7 +217,15 @@ def rule7 : CRule where
     .gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q")))),
     .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .mul (.int 2) (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q")))) (.var "p"))) (.int 1)) (.int 0),
     .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0),
-    .ne (.app2 .add (.var "m") (.int 1)) (.app2 .add (.var "q") (.var "r"))]
+    .ne (.app2 .add (.var "m") (.int 1)) (.app2 .add (.var "q") (.var "r")),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203044
   description := "RUBI 1.2.4.4 #13"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:13" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#13"
@@ -185,7 +247,16 @@ def rule8 : CRule where
     .gt (.int (-1)) (.var "p"),
     .rat (.var "m"),
     .rat (.var "q"),
-    .gt (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q")))]
+    .gt (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203045
   description := "RUBI 1.2.4.4 #5"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:5" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#5"
@@ -205,7 +276,15 @@ def rule9 : CRule where
     .eq (.var "j") (.app2 .add (.app2 .mul (.int 2) (.app2 .add (.var "q") (.var "r"))) (.app2 .mul (.int (-1)) (.var "q"))),
     .int (.app2 .add (.var "q") (.var "r")),
     .gt (.app2 .add (.var "q") (.var "r")) (.int 0),
-    .gt (.app2 .add (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q")))]
+    .gt (.app2 .add (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203046
   description := "RUBI 1.2.4.4 #14"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:14" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#14"
@@ -229,7 +308,16 @@ def rule10 : CRule where
     .rat (.var "m"),
     .rat (.var "q"),
     .ge (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203047
   description := "RUBI 1.2.4.4 #6"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:6" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#6"
@@ -252,7 +340,15 @@ def rule11 : CRule where
     .int (.app2 .add (.var "q") (.var "r")),
     .gt (.app2 .add (.var "q") (.var "r")) (.int 0),
     .ge (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .add (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .mul (.int (-1)) (.int 1))),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203048
   description := "RUBI 1.2.4.4 #15"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:15" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#15"
@@ -277,7 +373,16 @@ def rule12 : CRule where
     .or (.ge (.var "p") (.int (-1))) (.eq (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)),
     .or (.gt (.int 0) (.var "p")) (.eq (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)),
     .ge (.app2 .mul (.int (-1)) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q")))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203049
   description := "RUBI 1.2.4.4 #7"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:7" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#7"
@@ -300,7 +405,15 @@ def rule13 : CRule where
     .or (.ge (.var "p") (.int (-1))) (.eq (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)),
     .or (.gt (.int 0) (.var "p")) (.eq (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.app2 .mul (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q"))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1)) (.int 0)),
     .ge (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "q") (.var "r")) (.app2 .mul (.int (-1)) (.var "q")))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "q"))) (.int 1)) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0)]
   priority := 203050
   description := "RUBI 1.2.4.4 #16"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:16" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#16"
@@ -318,7 +431,15 @@ def rule14 : CRule where
     .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
     .or (.eq (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))) (.eq (.var "m") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))),
     .eq (.var "n") (.int 3),
-    .eq (.var "q") (.int 1)]
+    .eq (.var "q") (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 203051
   description := "RUBI 1.2.4.4 #8"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:8" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#8"
@@ -334,7 +455,17 @@ def rule17 : CRule where
   conditions := [.eq (.var "q") (.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.var "j"))),
     .eq (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "k")) (.app2 .mul (.int (-1)) (.var "j"))),
     .nint (.var "p"),
-    .gt (.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.var "j"))) (.int 0)]
+    .gt (.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.var "j"))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203052
   description := "RUBI 1.2.4.4 #9"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:9" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#9"
@@ -356,7 +487,18 @@ def rule18 : CRule where
   conditions := [.eq (.var "j") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q"))),
     .eq (.var "r") (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.app2 .mul (.int (-1)) (.var "q"))),
     .or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203053
   description := "RUBI 1.2.4.4 #10"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p:10" "1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p.m#10"

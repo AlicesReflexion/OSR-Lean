@@ -67,7 +67,9 @@ def rule50 : CRule where
   result := (Toolkit.Statements.lp41HyperRules_add (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_add (.var "e") (Toolkit.Statements.lp41HyperRules_mul (.var "f") (.var "x"))) (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (lp41HyperRules_atan (Toolkit.Statements.lp41HyperRules_pow (tanh (Toolkit.Statements.lp41HyperRules_add (.var "a") (Toolkit.Statements.lp41HyperRules_mul (.var "b") (.var "x")))) (.int (-1))))) (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_mul (.var "f") (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (.int (-1)))) (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_mul (.var "b") (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_mul (.var "f") (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1")))
   integrals := [("I1",(Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_add (.var "e") (Toolkit.Statements.lp41HyperRules_mul (.var "f") (.var "x"))) (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (sech (Toolkit.Statements.lp41HyperRules_add (Toolkit.Statements.lp41HyperRules_mul (.int (2)) (.var "a")) (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_mul (.int (2)) (.var "b")) (.var "x"))))))]
   independent := ["a", "b", "e", "f", "m"]
-  conditions := [.int (.var "m"), .gt (.var "m") (.int (0))]
+  conditions := [.int (.var "m"), .gt (.var "m") (.int (0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 5798
   description := "Rubi 5.3.7 cell 50 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp41HyperRules_revision, locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#50", license := some "MIT"}]}
@@ -82,7 +84,9 @@ def rule52 : CRule where
   result := (Toolkit.Statements.lp41HyperRules_add (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_add (.var "e") (Toolkit.Statements.lp41HyperRules_mul (.var "f") (.var "x"))) (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (lp41HyperRules_atan (Toolkit.Statements.lp41HyperRules_pow (coth (Toolkit.Statements.lp41HyperRules_add (.var "a") (Toolkit.Statements.lp41HyperRules_mul (.var "b") (.var "x")))) (.int (-1))))) (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_mul (.var "f") (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (.int (-1)))) (Toolkit.Statements.lp41HyperRules_mul (.int (-1)) (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_mul (.var "b") (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_mul (.var "f") (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1",(Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_pow (Toolkit.Statements.lp41HyperRules_add (.var "e") (Toolkit.Statements.lp41HyperRules_mul (.var "f") (.var "x"))) (Toolkit.Statements.lp41HyperRules_add (.var "m") (.int (1)))) (sech (Toolkit.Statements.lp41HyperRules_add (Toolkit.Statements.lp41HyperRules_mul (.int (2)) (.var "a")) (Toolkit.Statements.lp41HyperRules_mul (Toolkit.Statements.lp41HyperRules_mul (.int (2)) (.var "b")) (.var "x"))))))]
   independent := ["a", "b", "e", "f", "m"]
-  conditions := [.int (.var "m"), .gt (.var "m") (.int (0))]
+  conditions := [.int (.var "m"), .gt (.var "m") (.int (0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 5800
   description := "Rubi 5.3.7 cell 52 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp41HyperRules_revision, locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#52", license := some "MIT"}]}
@@ -176,7 +180,11 @@ def rule11 : CRule where
   body := (.app2 .mul (.var "u") (.pow (.app1 .arctan (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))) (.var "m")))
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.var "u") (.pow (.app1 .arctan (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.pow (.var "c") (.int (-1))))) (.int (-1)))) (.var "m"))))]
-  conditions := []
+  conditions := [.ne (.var "u") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "m") (.int 0)]
   independent := ["a", "b", "c", "m", "n", "u"]
   priority := 5759
   description := "Integrate the release rule as printed under its source conditions."
@@ -190,7 +198,11 @@ def rule17 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.app1 .arctan (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int (2))))) (.int (2))) (.int (-1))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.app1 .arctan (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int (2))))) (.int (2))) (.int (-1)))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int (2))))) (.int (2))) (.int (-1)))))]
-  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int (2)))) (.int (0)), .ne (.var "m") (.int (-1))]
+  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int (2)))) (.int (0)), .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   independent := ["a", "b", "c", "d", "m"]
   priority := 5765
   description := "Integrate the release rule as printed under its source conditions."
@@ -204,7 +216,9 @@ def rule49 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.app1 .arctan (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.app1 .arctan (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.app1 .sech (.app2 .add (.app2 .mul (.int (2)) (.var "a")) (.app2 .mul (.app2 .mul (.int (2)) (.var "b")) (.var "x"))))))]
-  conditions := [.int (.var "m"), .gt (.var "m") (.int (0))]
+  conditions := [.int (.var "m"), .gt (.var "m") (.int (0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   independent := ["a", "b", "e", "f", "m"]
   priority := 5797
   description := "Integrate the release rule as printed under its source conditions."
@@ -293,7 +307,9 @@ def rule19 : CRule where
   body := Toolkit.Statements.Helpers.integrationCandidate_mul (.int 1) (Toolkit.Statements.Helpers.integrationCandidate_inv (Toolkit.Statements.Helpers.integrationCandidate_mul Toolkit.Statements.Helpers.integrationCandidate_rad Toolkit.Statements.Helpers.atan))
   result := Toolkit.Statements.Helpers.integrationCandidate_mul (Toolkit.Statements.Helpers.integrationCandidate_mul (.int 1) (Toolkit.Statements.Helpers.integrationCandidate_inv (Toolkit.Statements.Helpers.integrationCandidate_v "c"))) (.app1 .ln Toolkit.Statements.Helpers.atan)
   independent := ["a", "b", "c"]
-  conditions := [.eq (Toolkit.Statements.Helpers.integrationCandidate_add (Toolkit.Statements.Helpers.integrationCandidate_v "b") (Toolkit.Statements.Helpers.integrationCandidate_sq (Toolkit.Statements.Helpers.integrationCandidate_v "c"))) (.int 0)]
+  conditions := [.eq (Toolkit.Statements.Helpers.integrationCandidate_add (Toolkit.Statements.Helpers.integrationCandidate_v "b") (Toolkit.Statements.Helpers.integrationCandidate_sq (Toolkit.Statements.Helpers.integrationCandidate_v "c"))) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 73110
   description := "RUBI 5.3.7 #19: logarithm of arctangent"
   provenance := { method := .derived, sources := [
@@ -317,7 +333,9 @@ def rule15 : CRule where
   result := (.app2 .add (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.app1 .ln (.var "x"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .ln (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c"]
-  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)]
+  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 9712
   description := "RUBI 5.3.7 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:15" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#15"
@@ -331,7 +349,11 @@ def rule17_listRule17 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "m"]
   conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 9713
   description := "RUBI 5.3.7 #17"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:17" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#17"
@@ -344,7 +366,10 @@ def rule21 : CRule where
   result := (.app2 .mul (.pow (.app1 .arctan (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "m") (.int 1))) (.int (-1))))
   independent := ["a", "b", "c", "m"]
   conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 9714
   description := "RUBI 5.3.7 #21"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:21" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#21"
@@ -358,7 +383,9 @@ def rule49_listRule47 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .sech (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x"))))))]
   independent := ["a", "b", "e", "f", "m"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 9715
   description := "RUBI 5.3.7 #47"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:47" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#47"
@@ -372,7 +399,9 @@ def rule51 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .sech (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x"))))))]
   independent := ["a", "b", "e", "f", "m"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 9716
   description := "RUBI 5.3.7 #49"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:49" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#49"
@@ -500,7 +529,11 @@ def rule18 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "m"]
   conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 17269
   description := "RUBI 5.3.7 #18"
   provenance := Toolkit.Statements.Helpers.integrationRec188_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:18" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#18"
@@ -513,7 +546,9 @@ def rule16 : CRule where
   result := (.app2 .add (.app2 .mul (.app1 .arctan (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1)))) (.app1 .ln (.var "x"))) (.app2 .mul (.var "c") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .ln (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c"]
-  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)]
+  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 17271
   description := "RUBI 5.3.7 #16"
   provenance := Toolkit.Statements.Helpers.integrationRec188_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:16" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#16"
@@ -603,7 +638,9 @@ def rule20 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.app1 .arctan (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int (-1)))) (.app1 .ln (.app1 .arctan (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1))))))
   independent := ["a", "b", "c"]
-  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)]
+  conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 206462
   description := "RUBI 5.3.7 #20"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:20" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#20"
@@ -618,7 +655,10 @@ def rule25 : CRule where
     ("I2", (.app2 .mul (.var "u") (.app1 .arctan (.var "v"))))]
   independent := ["u", "v", "s", "w"]
   conditions := [.eq (.pow (.var "s") (.int 2)) (.int 1),
-    .eq (.var "w") (.app2 .add (.pow (.var "v") (.int 2)) (.int 1))]
+    .eq (.var "w") (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)),
+    .ne (.var "u") (.int 0),
+    .ne (.var "v") (.int 0),
+    .ne (.var "s") (.int 0)]
   priority := 206467
   description := "RUBI 5.3.7 #25"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:25" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#25"
@@ -633,7 +673,10 @@ def rule26 : CRule where
     ("I2", (.app2 .mul (.var "u") (.app1 .arctan (.var "v"))))]
   independent := ["u", "v", "s", "w"]
   conditions := [.eq (.pow (.var "s") (.int 2)) (.int 1),
-    .eq (.var "w") (.app2 .add (.pow (.var "v") (.int 2)) (.int 1))]
+    .eq (.var "w") (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)),
+    .ne (.var "u") (.int 0),
+    .ne (.var "v") (.int 0),
+    .ne (.var "s") (.int 0)]
   priority := 206468
   description := "RUBI 5.3.7 #26"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:26" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#26"
@@ -646,7 +689,9 @@ def rule54 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.int (-1))))) (.app2 .mul (.var "b") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.app2 .mul (.var "c") (.app1 .exp (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x")))))) (.int (-1)))))]
   independent := ["c", "d", "a", "b"]
-  conditions := [.eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1))]
+  conditions := [.eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 206496
   description := "RUBI 5.3.7 #52"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:52" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#52"
@@ -659,7 +704,9 @@ def rule56 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .coth (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.int (-1))))) (.app2 .mul (.var "b") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.app1 .exp (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x")))))) (.int (-1)))))]
   independent := ["c", "d", "a", "b"]
-  conditions := [.eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1))]
+  conditions := [.eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 206498
   description := "RUBI 5.3.7 #54"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:54" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#54"
@@ -674,7 +721,10 @@ def rule62 : CRule where
   independent := ["e", "f", "m", "c", "d", "a", "b"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1))]
+    .eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 206504
   description := "RUBI 5.3.7 #60"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:60" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#60"
@@ -689,7 +739,10 @@ def rule64 : CRule where
   independent := ["e", "f", "m", "c", "d", "a", "b"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1))]
+    .eq (.pow (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 2)) (.int (-1)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 206506
   description := "RUBI 5.3.7 #62"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:62" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#62"

@@ -50,45 +50,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.1.2.7 #66 fails over `ℝ` at `d = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule58_fractional_counterexample_real : ¬rule58.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule58 h (by simp [rule58, List.lookup])
-    (fun s => if s = "d" then 0 else 1)
-    (by real_defined [rule58])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule58, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule58] at hΦ
-
-/-- 1.1.2.7 #69 fails over `ℝ` at `d = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule61_fractional_counterexample_real : ¬rule61.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule61 h (by simp [rule61, List.lookup])
-    (fun s => if s = "d" then 0 else 1)
-    (by real_defined [rule61])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule61, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule61] at hΦ
-
-/-- 1.1.2.7 #73 fails over `ℝ` at `b = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule66_fractional_counterexample_real : ¬rule66.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := subst_defined
-    rule66 h (by simp [rule66, List.lookup])
-    (fun s => if s = "b" then 0 else 1)
-    (by real_defined [rule66])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule66, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule66] at hΦ
-
 end
 
 section

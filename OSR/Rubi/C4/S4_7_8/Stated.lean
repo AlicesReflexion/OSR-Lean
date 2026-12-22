@@ -96,7 +96,13 @@ def rule13_powerSinLog : CRule where
   result := Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.succ "m") Helpers.ex1) (Helpers.sin Helpers.trigArg)) (Toolkit.Statements.Helpers.integration_inv Helpers.powTrigDen))
     (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (.int (-1)) (Toolkit.Statements.Helpers.integration_v "b")) (Toolkit.Statements.Helpers.integration_v "d")) (Toolkit.Statements.Helpers.integration_v "n")) Helpers.ex1) (Helpers.cos Helpers.trigArg))
       (Toolkit.Statements.Helpers.integration_inv Helpers.powTrigDen))
-  independent := ["a", "b", "c", "d", "e", "m", "n"]; conditions := [Helpers.powTrigCond]; priority := 120
+  independent := ["a", "b", "c", "d", "e", "m", "n"]; conditions := [Helpers.powTrigCond,
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]; priority := 120
   description := "Antiderivative of (e x)^m sin(d (a + b log(c x^n)))"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.integration_trigLog}:11" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#11"
 
@@ -106,7 +112,13 @@ def rule14_powerCosLog : CRule where
   x := "x"; body := Toolkit.Statements.Helpers.integration_mul (.pow (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "e") Toolkit.Statements.Helpers.integration_x) (Toolkit.Statements.Helpers.integration_v "m")) (Helpers.cos Helpers.trigArg)
   result := Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.succ "m") Helpers.ex1) (Helpers.cos Helpers.trigArg)) (Toolkit.Statements.Helpers.integration_inv Helpers.powTrigDen))
     (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.integration_v "d")) (Toolkit.Statements.Helpers.integration_v "n")) Helpers.ex1) (Helpers.sin Helpers.trigArg)) (Toolkit.Statements.Helpers.integration_inv Helpers.powTrigDen))
-  independent := ["a", "b", "c", "d", "e", "m", "n"]; conditions := [Helpers.powTrigCond]; priority := 130
+  independent := ["a", "b", "c", "d", "e", "m", "n"]; conditions := [Helpers.powTrigCond,
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]; priority := 130
   description := "Antiderivative of (e x)^m cos(d (a + b log(c x^n)))"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.integration_trigLog}:12" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#12"
 
@@ -156,7 +168,11 @@ def rule51 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .cos (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app1 .ln (.app2 .mul (.var "b") (.var "x")))))) (.pow (.app2 .mul (.var "a") (.var "n")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.var "n") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .sin (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app1 .ln (.app2 .mul (.var "b") (.var "x")))))))]
   independent := ["a", "b", "m", "n"]
-  conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))]
+  conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 3510
   description := "RUBI 4.7.8 #47"
   provenance := Toolkit.Statements.Helpers.integrationRec15_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:47" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#47"
@@ -169,7 +185,11 @@ def rule52 : CRule where
   result := (.app2 .add (.app2 .mul (.app1 .sin (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app1 .ln (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .mul (.var "a") (.var "n")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.var "n") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .cos (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app1 .ln (.app2 .mul (.var "b") (.var "x")))))))]
   independent := ["a", "b", "m", "n"]
-  conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))]
+  conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 3520
   description := "RUBI 4.7.8 #48"
   provenance := Toolkit.Statements.Helpers.integrationRec15_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:48" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#48"
@@ -192,7 +212,14 @@ def rule24 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .cos (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19043
   description := "RUBI 4.7.8 #20"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:20" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#20"
@@ -206,7 +233,12 @@ def rule41 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .sec (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19044
   description := "RUBI 4.7.8 #37"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:37" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#37"
@@ -220,7 +252,14 @@ def rule23 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .sin (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19106
   description := "RUBI 4.7.8 #19"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:19" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#19"
@@ -243,7 +282,12 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .cos (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19362
   description := "RUBI 4.7.8 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:10" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#10"
@@ -257,7 +301,14 @@ def rule35 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .tan (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19363
   description := "RUBI 4.7.8 #31"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:31" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#31"
@@ -280,7 +331,12 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .sin (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19618
   description := "RUBI 4.7.8 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:9" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#9"
@@ -294,7 +350,12 @@ def rule32 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .cot (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19619
   description := "RUBI 4.7.8 #28"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:28" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#28"
@@ -308,7 +369,14 @@ def rule47 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .sec (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19620
   description := "RUBI 4.7.8 #43"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:43" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#43"
@@ -322,7 +390,12 @@ def rule31 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .tan (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19684
   description := "RUBI 4.7.8 #27"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:27" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#27"
@@ -336,7 +409,12 @@ def rule42 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .csc (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 19685
   description := "RUBI 4.7.8 #38"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:38" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#38"
@@ -360,7 +438,13 @@ def rule15 : CRule where
   independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 1),
-    .ne (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0)]
+    .ne (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 1160
   description := "RUBI 4.7.8 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:13" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#13"
@@ -375,7 +459,13 @@ def rule16 : CRule where
   independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 1),
-    .ne (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0)]
+    .ne (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 1170
   description := "RUBI 4.7.8 #14"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:14" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#14"
@@ -434,7 +524,9 @@ def rule5 : CRule where
   independent := ["d", "a", "b", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.int 1)) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.int 1)) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205728
   description := "RUBI 4.7.8 #5"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:5" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#5"
@@ -449,7 +541,9 @@ def rule6 : CRule where
   independent := ["d", "a", "b", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.int 1)) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.int 1)) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205729
   description := "RUBI 4.7.8 #6"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:6" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#6"
@@ -464,7 +558,11 @@ def rule17 : CRule where
   independent := ["e", "m", "d", "a", "b", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205738
   description := "RUBI 4.7.8 #15"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:15" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#15"
@@ -479,7 +577,11 @@ def rule18 : CRule where
   independent := ["e", "m", "d", "a", "b", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 205739
   description := "RUBI 4.7.8 #16"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:16" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#16"
@@ -493,7 +595,14 @@ def rule36 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .cot (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["e", "m", "d", "a", "b", "c", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205755
   description := "RUBI 4.7.8 #32"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:32" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#32"
@@ -507,7 +616,14 @@ def rule48 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .csc (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p"))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))]
   independent := ["e", "m", "d", "a", "b", "c", "n", "p"]
-  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1))]
+  conditions := [.or (.ne (.var "c") (.int 1)) (.ne (.var "n") (.int 1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205767
   description := "RUBI 4.7.8 #44"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p:44" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#44"

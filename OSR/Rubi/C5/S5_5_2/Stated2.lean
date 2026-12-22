@@ -26,6 +26,7 @@ def rule23 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.int 1))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206590
   description := "Rubi 4.17.3.0 5.5.2 #23"
   provenance := release "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#23"
@@ -42,6 +43,7 @@ def rule24 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.int 1))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206591
   description := "Rubi 4.17.3.0 5.5.2 #24"
   provenance := release "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#24"
@@ -58,6 +60,7 @@ def listRule23 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.int 1))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206592
   description := "RUBI 5.5.2 #23"
   provenance := migratedList "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:23" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#23"
@@ -74,6 +77,7 @@ def listRule24 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.int 1))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206593
   description := "RUBI 5.5.2 #24"
   provenance := migratedList "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:24" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#24"

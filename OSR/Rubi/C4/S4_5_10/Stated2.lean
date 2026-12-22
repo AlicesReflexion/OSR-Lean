@@ -28,7 +28,10 @@ def rule1 : CRule where
   independent := ["c", "d", "m", "e", "k", "f", "fz"]
   conditions := [.int (.app2 .mul (.int 2) (.var "k")),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 205402
   description := "RUBI 4.5.10 #1"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n:1" "4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n.m#1"
@@ -47,7 +50,10 @@ def rule2 : CRule where
   independent := ["c", "d", "m", "e", "k", "f"]
   conditions := [.int (.app2 .mul (.int 2) (.var "k")),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 205403
   description := "RUBI 4.5.10 #2"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n:2" "4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n.m#2"
@@ -65,7 +71,9 @@ def rule3 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app2 .add (.int 1) (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "e")) (.app2 .mul (.app2 .mul (.var "f") (.var "fz")) (.var "x"))))))))]
   independent := ["c", "d", "m", "e", "f", "fz"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 205404
   description := "RUBI 4.5.10 #3"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n:3" "4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n.m#3"
@@ -83,7 +91,9 @@ def rule4 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app2 .add (.int 1) (.app1 .exp (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))))]
   independent := ["c", "d", "m", "e", "f"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 205405
   description := "RUBI 4.5.10 #4"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n:4" "4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n.m#4"

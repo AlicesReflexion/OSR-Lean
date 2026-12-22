@@ -407,14 +407,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-theorem r4512c36_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule36 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "n" then 3 else if s = "m" then -2 else if s = "p" then 1 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_1_2.rule36,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule36]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_1_2.rule36,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule36]
-  · norm_num [Rubi.S4_5_1_2.rule36,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule36]
-
 theorem r4512c36Nondeg_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule36_nondegenerate env t := by
   let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 1 else if s = "n" then 3 else if s = "m" then -2 else if s = "p" then 1 else 1
   refine ⟨env,0,?_,?_,?_⟩
@@ -431,14 +423,6 @@ end
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-theorem r4512c37_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule37 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "n" then -2 else if s = "m" then -2 else if s = "p" then 1 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_1_2.rule37,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule37]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_1_2.rule37,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule37]
-  · norm_num [Rubi.S4_5_1_2.rule37,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule37]
 
 theorem r4512c37Nondeg_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule37_nondegenerate env t := by
   let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 1 else if s = "n" then -2 else if s = "m" then -2 else if s = "p" then 1 else 1
@@ -471,14 +455,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-theorem r4512c75_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule75 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 2 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "n" then 3 else if s = "m" then -2 else if s = "p" then 1 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_1_2.rule75,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule75]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_1_2.rule75,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule75]
-  · norm_num [Rubi.S4_5_1_2.rule75,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule75]
-
 theorem r4512c75Nondeg_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule75_nondegenerate env t := by
   let env : String → ℝ := fun s => if s = "a" then 2 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 1 else if s = "n" then 3 else if s = "m" then -2 else if s = "p" then 1 else 1
   refine ⟨env,0,?_,?_,?_⟩
@@ -510,14 +486,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-theorem r4512c78_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule78 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 2 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "n" then -2 else if s = "m" then -2 else if s = "p" then 1 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_1_2.rule78,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule78]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_1_2.rule78,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule78]
-  · norm_num [Rubi.S4_5_1_2.rule78,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_1_2.rule78]
-
 theorem r4512c78Nondeg_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_1_2.rule78_nondegenerate env t := by
   let env : String → ℝ := fun s => if s = "a" then 2 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 1 else if s = "n" then -2 else if s = "m" then -2 else if s = "p" then 1 else 1
   refine ⟨env,0,?_,?_,?_⟩
@@ -535,14 +503,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_four
 open OSR OSR.Calculus Filter Topology
 
-theorem r457c23_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_7.rule23 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/4 else if s = "f" then 0 else if s = "n" then 2 else if s = "m" then 2 else if s = "p" then 1 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_7.rule23,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_7.rule23]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_7.rule23,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_7.rule23]
-  · norm_num [Rubi.S4_5_7.rule23,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_7.rule23]
-
 theorem r457c23Nondeg_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_7.rule23_nondegenerate env t := by
   let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/4 else if s = "f" then 1 else if s = "n" then 2 else if s = "m" then 2 else if s = "p" then 1 else 1
   refine ⟨env,0,?_,?_,?_⟩
@@ -556,14 +516,6 @@ end
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_four
 open OSR OSR.Calculus Filter Topology
-
-theorem r457c24_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_7.rule24 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/4 else if s = "f" then 0 else if s = "n" then 2 else if s = "m" then -2 else if s = "p" then 1 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_7.rule24,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_7.rule24]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_7.rule24,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_7.rule24]
-  · norm_num [Rubi.S4_5_7.rule24,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec,Rubi.S4_5_7.rule24]
 
 theorem r457c24Nondeg_real_applies : ∃ env t,lp52ElementaryWitnesses_AdmitsNonzero Interp.real Rubi.S4_5_7.rule24_nondegenerate env t := by
   let env : String → ℝ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/4 else if s = "f" then 1 else if s = "n" then 2 else if s = "m" then -2 else if s = "p" then 1 else 1

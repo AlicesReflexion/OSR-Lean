@@ -28,7 +28,9 @@ def rule9 : CRule where
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
     .ge (.var "n") (.int (-2)),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 205888
   description := "RUBI 5.1.2 #7"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:7" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#7"
@@ -48,7 +50,9 @@ def rule10 : CRule where
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
     .ge (.var "n") (.int (-2)),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 205889
   description := "RUBI 5.1.2 #8"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:8" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#8"

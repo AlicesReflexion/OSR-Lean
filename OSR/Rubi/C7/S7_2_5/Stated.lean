@@ -82,7 +82,11 @@ def rule2 : CRule where
   independent := ["a", "b", "c", "d", "e", "m", "n"]
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 11970
   description := "RUBI 7.2.5 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec166_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:2" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#2"
@@ -115,7 +119,14 @@ def rule23 : CRule where
     .gt (.var "d1") (.int 0),
     .gt (.int 0) (.var "d2"),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "e2") (.int 0)]
   priority := 11998
   description := "RUBI 7.2.5 #17"
   provenance := Helpers.migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:17" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#17"
@@ -144,7 +155,13 @@ def rule16 : CRule where
     .gt (.var "d1") (.int 0),
     .gt (.int 0) (.var "d2"),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12119
   description := "RUBI 7.2.5 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec170_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:10" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#10"
@@ -247,7 +264,14 @@ def rule18 : CRule where
     .gt (.var "d1") (.int 0),
     .gt (.int 0) (.var "d2"),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207214
   description := "RUBI 7.2.5 #12"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:12" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#12"
@@ -266,7 +290,13 @@ def rule19 : CRule where
     .gt (.var "m") (.int 0),
     .gt (.var "d1") (.int 0),
     .gt (.int 0) (.var "d2"),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "e2") (.int 0)]
   priority := 207215
   description := "RUBI 7.2.5 #13"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:13" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#13"
@@ -287,7 +317,15 @@ def rule21 : CRule where
     .gt (.var "d1") (.int 0),
     .gt (.int 0) (.var "d2"),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e1") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "e2") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 207217
   description := "RUBI 7.2.5 #15"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:15" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#15"

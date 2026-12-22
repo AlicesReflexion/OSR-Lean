@@ -26,7 +26,11 @@ def rule48 : CRule where
   independent := ["a", "b", "n", "c", "n2", "p"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208185
   description := "RUBI 9.4 #15"
   provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:15" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#15"
@@ -44,7 +48,10 @@ def rule49 : CRule where
   independent := ["a", "b", "n", "c", "n2", "p"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .nint (.var "p")]
+    .nint (.var "p"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 208186
   description := "RUBI 9.4 #16"
   provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:16" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#16"

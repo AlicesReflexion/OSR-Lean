@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
+public import OSR.Rubi.C1.S1_2_2_1.Proofs1
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -49,24 +51,6 @@ namespace OSR.Rubi.S9_1List
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationRec172 OSR.IntegrationFindings Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-/-- **Counterexample.**  At `c = 0` the integrand `a (b + c x)` is defined
-everywhere, but `(2 c)^(-1)` is not. -/
-theorem constTimesLinear_not (I : Interp 𝕜) :
-    ¬ AntiderivHolds I "x" listRule9_constantTimesLinear.body listRule9_constantTimesLinear.result := by
-  refine not_antiderivHolds (fun _ => 0) 0 (Eventually.of_forall fun _ => ?_) ?_
-  · simp [listRule9_constantTimesLinear, Defined]
-  · intro h
-    simp only [listRule9_constantTimesLinear, Defined, eval, Interp.toInt?_cast] at h
-    simp at h
-
-/-- counterexample: at c = 0 the integrand a (b + c x) is defined everywhere, but (2 c)^(-1) is not (Lean theorems constTimesLinear_counterexample_real and constTimesLinear_counterexample_complex). The rule needs c ≠ 0, which this migration does not add. -/
-theorem listRule9_constantTimesLinear_counterexample_real : ¬ listRule9_constantTimesLinear.Holds .real :=
-  fun h => constTimesLinear_not Interp.real (antiderivHoldsUnder_nil.1 h)
-
-/-- counterexample: at c = 0 the integrand a (b + c x) is defined everywhere, but (2 c)^(-1) is not (Lean theorems constTimesLinear_counterexample_real and constTimesLinear_counterexample_complex). The rule needs c ≠ 0, which this migration does not add. -/
-theorem listRule9_constantTimesLinear_counterexample_complex : ¬ listRule9_constantTimesLinear.Holds .complex :=
-  fun h => constTimesLinear_not Interp.complex (antiderivHoldsUnder_nil.1 h)
 
 end
 
@@ -132,3 +116,65 @@ theorem listRule9_constantTimesLinearNondegenerate_complex : listRule9_constantT
 end
 
 end OSR.Rubi.S9_1List
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S9_1List.listRule9_constantTimesLinear_complex : OSR.Rubi.S9_1List.listRule9_constantTimesLinear.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S9_1List.listRule9_constantTimesLinearNondegenerate) rfl [(.ne (.app2 .mul (.int 2) (.var "c")) (.int 0))]
+    (by simp [OSR.Rubi.S9_1List.listRule9_constantTimesLinear, OSR.Rubi.S9_1List.listRule9_constantTimesLinearNondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule9_constantTimesLinear])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S9_1List.listRule9_constantTimesLinearNondegenerate_complex
+
+theorem OSR.Rubi.S9_1List.listRule9_constantTimesLinear_real : OSR.Rubi.S9_1List.listRule9_constantTimesLinear.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S9_1List.listRule9_constantTimesLinearNondegenerate) rfl [(.ne (.app2 .mul (.int 2) (.var "c")) (.int 0))]
+    (by simp [OSR.Rubi.S9_1List.listRule9_constantTimesLinear, OSR.Rubi.S9_1List.listRule9_constantTimesLinearNondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule9_constantTimesLinear])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S9_1List.listRule9_constantTimesLinearNondegenerate_real
+
+theorem OSR.Rubi.S9_1List.listRule27_complex : OSR.Rubi.S9_1List.listRule27.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_2_1.rule3_nondegenerate) rfl [(.or (.ne (.var "c") (.int 0)) (.eq (.var "p") (.int 0)))]
+    (by simp [OSR.Rubi.S9_1List.listRule27, OSR.Rubi.S1_2_2_1.rule3_nondegenerate, OSR.Rubi.S1_2_2_1.rule3]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule27])
+      have h1 := h (.int (.var "p")) (by simp [OSR.Rubi.S9_1List.listRule27])
+      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule27])
+      have h3 := h (.ne (.var "p") (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule27])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 h1 h2 h3 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S1_2_2_1.rule3_nondegenerate_complex
+
+theorem OSR.Rubi.S9_1List.listRule27_real : OSR.Rubi.S9_1List.listRule27.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_2_1.rule3_nondegenerate) rfl [(.or (.ne (.var "c") (.int 0)) (.eq (.var "p") (.int 0)))]
+    (by simp [OSR.Rubi.S9_1List.listRule27, OSR.Rubi.S1_2_2_1.rule3_nondegenerate, OSR.Rubi.S1_2_2_1.rule3]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule27])
+      have h1 := h (.int (.var "p")) (by simp [OSR.Rubi.S9_1List.listRule27])
+      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule27])
+      have h3 := h (.ne (.var "p") (.int 0)) (by simp [OSR.Rubi.S9_1List.listRule27])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S1_2_2_1.rule3_nondegenerate_real

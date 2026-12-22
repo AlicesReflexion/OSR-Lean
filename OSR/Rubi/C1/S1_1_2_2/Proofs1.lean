@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -103,12 +104,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule2_counterexample_real : ¬ rule2.Holds .real := S1_1.zero_slope Interp.real _ (Or.inr rfl)
-
-/-- counterexample over ℂ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule2_counterexample_complex : ¬ rule2.Holds .complex := S1_1.zero_slope Interp.complex _ (Or.inr rfl)
-
 end
 
 section
@@ -116,7 +111,7 @@ open OSR OSR.Calculus Filter Topology
 
 def rule2_nondegenerate : CRule := {rule2 with
   id := rule2.id++"_nondegenerate"
-  conditions := rule2.conditions++[.ne (.var "b") (.int 0)]}
+  conditions := [.ne (.var "p") (.int (-1))]++[.ne (.var "b") (.int 0)]}
 
 theorem oddQuadratic_proof {K : Type} [NontriviallyNormedField K] [CharZero K] (I : Interp K) :
     AntiderivHoldsUnder I "x" rule2_nondegenerate.conditions rule2_nondegenerate.body rule2_nondegenerate.result := by
@@ -172,22 +167,6 @@ open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 variable [CharZero K]
 
-theorem r1122c3_real_witness : Toolkit.Failure Interp.real rule3 :=  @Toolkit.r1122c3_failure ℝ _ _ Interp.real
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule3_counterexample_real : ¬ rule3.Holds .real := by
-  intro valid
-  obtain ⟨env,t,guards,src,_,invalid⟩ := r1122c3_real_witness
-  exact invalid (valid env guards t src).1.self_of_nhds
-
-theorem r1122c3_complex_witness : Toolkit.Failure Interp.complex rule3 :=  @Toolkit.r1122c3_failure ℂ _ _ Interp.complex
-
-/-- counterexample over ℂ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule3_counterexample_complex : ¬ rule3.Holds .complex := by
-  intro valid
-  obtain ⟨env,t,guards,src,_,invalid⟩ := r1122c3_complex_witness
-  exact invalid (valid env guards t src).1.self_of_nhds
-
 end
 
 section
@@ -204,7 +183,7 @@ variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
 def rule3_nondegenerate : CRule := {rule3 with
   id := rule3.id++"_nondegenerate"
-  conditions := rule3.conditions++[.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.int (1)))) (.int 0)]}
+  conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (2)) (.var "p"))) (.int (3))) (.int (0)), .ne (.var "m") (.int (-1))]++[.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.int (1)))) (.int 0)]}
 
 omit [CharZero K] in
 theorem r1122c3_proof (I : Interp K) : AntiderivHoldsUnder I "x" rule3_nondegenerate.conditions rule3_nondegenerate.body rule3_nondegenerate.result := by
@@ -368,50 +347,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample: at a = 3, b = -1/2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 0, but the result is not defined at x = 0 (Lean theorem rubi1132r45_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule22_counterexample_real : ¬ rule22.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" rule22.conditions rule22.body rule22.result rule22.integrals
-  have ivm12 : intValue? (-12 : ℝ) = some (-12) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm11 : intValue? (-11 : ℝ) = some (-11) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm10 : intValue? (-10 : ℝ) = some (-10) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm9 : intValue? (-9 : ℝ) = some (-9) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm8 : intValue? (-8 : ℝ) = some (-8) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm7 : intValue? (-7 : ℝ) = some (-7) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm6 : intValue? (-6 : ℝ) = some (-6) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm5 : intValue? (-5 : ℝ) = some (-5) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm4 : intValue? (-4 : ℝ) = some (-4) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm3 : intValue? (-3 : ℝ) = some (-3) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm2 : intValue? (-2 : ℝ) = some (-2) := (intValue?_eq _ _).2 (by norm_num)
-  have ivm1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have iv0 : intValue? (0 : ℝ) = some (0) := (intValue?_eq _ _).2 (by norm_num)
-  have iv1 : intValue? (1 : ℝ) = some (1) := (intValue?_eq _ _).2 (by norm_num)
-  have iv2 : intValue? (2 : ℝ) = some (2) := (intValue?_eq _ _).2 (by norm_num)
-  have iv3 : intValue? (3 : ℝ) = some (3) := (intValue?_eq _ _).2 (by norm_num)
-  have iv4 : intValue? (4 : ℝ) = some (4) := (intValue?_eq _ _).2 (by norm_num)
-  have iv5 : intValue? (5 : ℝ) = some (5) := (intValue?_eq _ _).2 (by norm_num)
-  have iv6 : intValue? (6 : ℝ) = some (6) := (intValue?_eq _ _).2 (by norm_num)
-  have iv7 : intValue? (7 : ℝ) = some (7) := (intValue?_eq _ _).2 (by norm_num)
-  have iv8 : intValue? (8 : ℝ) = some (8) := (intValue?_eq _ _).2 (by norm_num)
-  have iv9 : intValue? (9 : ℝ) = some (9) := (intValue?_eq _ _).2 (by norm_num)
-  have iv10 : intValue? (10 : ℝ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
-  have iv11 : intValue? (11 : ℝ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
-  have iv12 : intValue? (12 : ℝ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "a" then (3 : ℝ) else if s = "b" then ((-1 : ℝ) / 2) else 0) (0 : ℝ) ?_ (by
-    first
-      | (refine Eventually.of_forall fun w => ?_; simp [rule22, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12] <;> (try first | positivity | norm_num | (intro h; nlinarith) | (refine ⟨by positivity, ?_⟩; norm_num)); done)
-      | (filter_upwards [Ioo_mem_nhds (show (0 : ℝ) - 1/16 < 0 by norm_num) (show (0 : ℝ) < 0 + 1/16 by norm_num)] with w hw
-         obtain ⟨h1, h2⟩ := hw
-         simp [rule22, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12]
-         repeat' constructor
-         all_goals first | positivity | linarith | nlinarith [h1, h2] | (intro h; nlinarith [h1, h2]) | (exact (Real.sqrt_pos.2 (by nlinarith [h1, h2])).ne') | norm_num))
-    (fun h w => w * (((rule22.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "a" then (3 : ℝ) else if s = "b" then ((-1 : ℝ) / 2) else 0) "x" (0 : ℝ)))).getD 0)) ?_ ?_
-  · simp [rule22, Cond.Holds, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12] <;> (try first | positivity | norm_num | (intro h; nlinarith) | (refine ⟨by positivity, ?_⟩; norm_num))
-  · simp only [rule22, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    simp [List.lookup]
-    repeat' (first | exact hasDerivAt_mul_const _ | constructor)
-  · intro h
-    simp [rule22, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, recEnv] at h
-
 end
 
 section
@@ -465,32 +400,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.1.2.2 #8 fails over `ℝ` at `a = 0`, `p = -3`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule7_fractional_counterexample_real : ¬rule7.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule7 h (by simp [rule7, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "p" then -3 else 1)
-    (by real_defined [rule7])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule7, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule7] at hΦ
-
-/-- 1.1.2.2 #7 fails over `ℝ` at `a = 0`, `p = -3`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule6_fractional_counterexample_real : ¬rule6.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule6 h (by simp [rule6, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "p" then -3 else 1)
-    (by real_defined [rule6])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule6, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule6] at hΦ
-
 end
 
 section
@@ -504,23 +413,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
-
-/-- 1.1.3.2 #40 fails over `ℝ` at `c = 0`, `a = 5 / 2`, `b = -1 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the new integrand is not defined at `x = 1`.
--/
-theorem rule17_fractional_counterexample_real : ¬rule17.HoldsF .real := by
-  intro h
-  have hΦ := Toolkit.residual_integral_defined rule17 h
-    (fun s => if s = "c" then 0 else if s = "a" then 5 / 2 else if s = "b" then -1 / 2 else 1)
-    (by real_defined [rule17, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule17, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-        Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values, Toolkit.real_pow_four v]
-      have hn := Toolkit.power_bounds_near_one h1 h2
-      real_near hn)
-  real_defined [rule17, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
 
 end
 
@@ -633,7 +525,9 @@ open OSR OSR.Calculus
 def rule7_nondegenerate : CRule :=
   { rule7 with
     id := rule7.id ++ "_nondegenerate"
-    conditions := rule7.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.int (.app2 .add (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "p")) (.int 1)),
+    .gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "p")) (.int 1)),
+    .ne (.var "p") (.int (-1))] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -708,7 +602,9 @@ open OSR OSR.Calculus
 def rule6_nondegenerate : CRule :=
   { rule6 with
     id := rule6.id ++ "_nondegenerate"
-    conditions := rule6.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.int (.app2 .add (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "p")) (.int 1)),
+    .gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "p")) (.int 1)),
+    .ne (.var "m") (.int (-1))] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -846,3 +742,115 @@ theorem rule3_nondegenerate_fractional_complex : rule3_nondegenerate.HoldsF .com
 end
 
 end OSR.Rubi.S1_1_2_2
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_1_2_2.rule2_complex : OSR.Rubi.S1_1_2_2.rule2.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_1_2_2.rule2_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule2, OSR.Rubi.S1_1_2_2.rule2_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule2_nondegenerate_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule2_fractional_complex : OSR.Rubi.S1_1_2_2.rule2.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_2.rule2_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule2, OSR.Rubi.S1_1_2_2.rule2_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule2_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule2_fractional_real : OSR.Rubi.S1_1_2_2.rule2.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_2.rule2_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule2, OSR.Rubi.S1_1_2_2.rule2_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule2_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_2_2.rule2_real : OSR.Rubi.S1_1_2_2.rule2.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_2_2.rule2_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule2, OSR.Rubi.S1_1_2_2.rule2_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule2_nondegenerate_real
+
+theorem OSR.Rubi.S1_1_2_2.rule3_complex : OSR.Rubi.S1_1_2_2.rule3.Holds .complex :=
+  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_1_2_2.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+    (by simp [OSR.Rubi.S1_1_2_2.rule3, OSR.Rubi.S1_1_2_2.rule3_nondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h1 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0 h1 h2 h3 h4 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S1_1_2_2.rule3_nondegenerate_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule3_fractional_complex : OSR.Rubi.S1_1_2_2.rule3.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_2.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+    (by simp [OSR.Rubi.S1_1_2_2.rule3, OSR.Rubi.S1_1_2_2.rule3_nondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h1 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.complex] at h0 h1 h2 h3 h4 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    OSR.Rubi.S1_1_2_2.rule3_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule3_fractional_real : OSR.Rubi.S1_1_2_2.rule3.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_2.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+    (by simp [OSR.Rubi.S1_1_2_2.rule3, OSR.Rubi.S1_1_2_2.rule3_nondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h1 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S1_1_2_2.rule3_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_2_2.rule3_real : OSR.Rubi.S1_1_2_2.rule3.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_2_2.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+    (by simp [OSR.Rubi.S1_1_2_2.rule3, OSR.Rubi.S1_1_2_2.rule3_nondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h1 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S1_1_2_2.rule3])
+      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    OSR.Rubi.S1_1_2_2.rule3_nondegenerate_real
+
+theorem OSR.Rubi.S1_1_2_2.rule6_fractional_complex : OSR.Rubi.S1_1_2_2.rule6.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_2.rule6_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule6, OSR.Rubi.S1_1_2_2.rule6_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule6_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule6_fractional_real : OSR.Rubi.S1_1_2_2.rule6.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_2.rule6_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule6, OSR.Rubi.S1_1_2_2.rule6_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule6_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S1_1_2_2.rule7_fractional_complex : OSR.Rubi.S1_1_2_2.rule7.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_2.rule7_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule7, OSR.Rubi.S1_1_2_2.rule7_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule7_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule7_fractional_real : OSR.Rubi.S1_1_2_2.rule7.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_2.rule7_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule7, OSR.Rubi.S1_1_2_2.rule7_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule7_nondegenerate_fractional_real

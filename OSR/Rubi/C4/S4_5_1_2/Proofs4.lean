@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -44,9 +45,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_neg_two _root_.OSR.Toolkit.intValue_neg_one _root_.OSR.Toolkit.intValue_three _root_.OSR.Toolkit.intValue_two _root_.OSR.Toolkit.intValue_one _root_.OSR.Toolkit.intValue_zero
 open OSR OSR.Calculus Filter Topology
 
-noncomputable def cosecantEnv (s : String) : ℝ :=
-  if s = "e" then Real.pi / 2 else if s = "a" ∨ s = "d" ∨ s = "m" ∨ s = "n" then 1 else 0
-
 end
 
 section
@@ -56,7 +54,13 @@ def rule81 : CRule := { Toolkit.rubi4512r80 with
   conditions := [(.ne (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "a") (Toolkit.Statements.Helpers.integrationBounds_z 2)) (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "b") (Toolkit.Statements.Helpers.integrationBounds_z 2)))) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z
     0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 3) (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.ne (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_v "n")) (Toolkit.Statements.Helpers.integrationBounds_mul
     (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_z 1))) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")) (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "m")))), (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m"))
-    (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "n"))))] }
+    (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "n")))),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)] }
 
 end
 
@@ -66,20 +70,6 @@ open OSR OSR.Calculus Filter Topology
 local macro "defined_at" r:ident base:ident env:ident interp:ident : tactic =>
   `(tactic| norm_num [$r:ident, $base:ident, $env:ident, $interp:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval,
     recEnv, Real.sin_pi_div_two, Real.sqrt_pos])
-
-/-- counterexample: over ℝ, at x=1 with a=1, b=0, d=1, e=pi/2, f=0, m=1, n=1, other parameters 0. The source conditions hold and the integrand is defined near x=1. The result is undefined because f*(m+n-1) vanishes (Lean theorem OSR.BoundsBX.rubi_4_5_1_2_r80_refuted_real). -/
-theorem rule81_counterexample_real : ¬ rule81.Holds .real := by
-  apply S4_1_12.badOutput Interp.real rule81 cosecantEnv 1
-  · intro i hi
-    simp only [rule81, Toolkit.rubi4512r80, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    rfl
-  · defined_at rule81 Toolkit.rubi4512r80 cosecantEnv Interp.real
-  · apply Eventually.of_forall
-    intro w
-    defined_at rule81 Toolkit.rubi4512r80 cosecantEnv Interp.real
-  · intro Φ
-    defined_at rule81 Toolkit.rubi4512r80 cosecantEnv Interp.real
 
 end
 
@@ -143,7 +133,7 @@ open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
 
-def rule78_nondegenerate : CRule := { rule78 with id := rule78.id ++ "_nondegenerate",conditions := rule78.conditions ++ [(.ne (.var "f") (.int 0)), (.ne (.var "a") (.int 0))] }
+def rule78_nondegenerate : CRule := { rule78 with id := rule78.id ++ "_nondegenerate",conditions := [(.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)), (.gt (.int (-1)) (.var "n")), (.int (.app2 .mul (.int 2) (.var "n")))] ++ [(.ne (.var "f") (.int 0)), (.ne (.var "a") (.int 0))] }
 
 end
 
@@ -232,24 +222,6 @@ open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
 
-theorem r4512c78_f_necessary (extra:List Cond)
-    (valid : AntiderivRecHolds .real "x" (rule78.conditions++extra) rule78.body rule78.result rule78.integrals)
-    (env:String → ℝ) (gs : ∀ c ∈ rule78.conditions++extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ z in 𝓝 t,Defined .real (Function.update env "x" z) rule78.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule78.body rule78.result rule78.integrals[0]!.2 _ valid env gs t hs
-  norm_num [rule78,Defined,eval,Interp.real,recEnv] at H
-  tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule78_counterexample_real : ¬ rule78.Holds .real := by
-  let env : String → ℝ := fun s => if s = "a" then 2 else if s = "b" then 1 else if s = "c" then 1 else if s = "d" then 1 else if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "n" then -2 else if s = "m" then -2 else if s = "p" then 1 else 1
-  intro valid
-  have gs : ∀ c ∈ rule78.conditions++[],c.Holds .real env := by norm_num [rule78,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec]
-  have hs : ∀ᶠ z in 𝓝 (0:ℝ),Defined .real (Function.update env "x" z) rule78.body := by
-    filter_upwards with z
-    norm_num [rule78,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Fn.sec]
-  simpa [env] using r4512c78_f_necessary [] valid env gs 0 hs
-
 end
 
 section
@@ -263,21 +235,6 @@ local macro "source_norm" r:ident e:ident : tactic =>
 local macro "on_source" r:ident e:ident : tactic =>
   `(tactic| (source_norm $r:ident $e:ident <;> (repeat' constructor) <;> first | positivity | linarith | nlinarith))
 
-noncomputable def env_rubi_4_5_1_2_r76 (s : String) : ℝ := if s = "b" then -1 else if s = "d" then -1 else if s = "e" then -(Real.pi / 6) else 0
-
-/-- counterexample: over ℝ, at x=1 with a=0, b=-1, d=-1, e=-pi/6, f=0, other parameters 0. The source conditions hold and the integrand is defined near x=1. The result is undefined (Lean theorem OSR.SourceChecks.rubi_4_5_1_2_r76_refuted_real). -/
-theorem rule77_source_counterexample_real : ¬ rule77_source.Holds .real := by
-  apply Toolkit.badRec rule77_source rfl env_rubi_4_5_1_2_r76 1
-  · intro i hi
-    simp only [rule77_source, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;> rfl
-  · source_norm rule77_source env_rubi_4_5_1_2_r76
-  · filter_upwards [Ioo_mem_nhds (show (1 : ℝ)-1/8 < 1 by norm_num) (show (1 : ℝ) < 1+1/8 by norm_num)] with w hw
-    obtain ⟨hl, hu⟩ := hw
-    on_source rule77_source env_rubi_4_5_1_2_r76
-  · intro Φ
-    source_norm rule77_source env_rubi_4_5_1_2_r76
-
 end
 
 section
@@ -287,7 +244,13 @@ def rule82 : CRule := { Toolkit.rubi4512r81 with
   conditions := [(.ne (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "a") (Toolkit.Statements.Helpers.integrationBounds_z 2)) (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "b") (Toolkit.Statements.Helpers.integrationBounds_z 2)))) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z
     (-1))), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 1)), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 3) (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.ne (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_v "n"))
     (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_z 1))) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")) (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "m")))), (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v
-    "n")) (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "n"))))] }
+    "n")) (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "n")))),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)] }
 
 end
 
@@ -299,23 +262,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule82_counterexample_real : ¬ rule82.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" rule82.conditions rule82.body rule82.result rule82.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "a" then ((1 : ℝ) / 2) else if s = "f" then (-1 : ℝ) else if s = "n" then (2 : ℝ) else 0) (1 : ℝ) ?_ (by
-    filter_upwards [Ioo_mem_nhds (show (1 : ℝ) - 1/16 < 1 by norm_num) (show (1 : ℝ) < 1 + 1/16 by norm_num)] with w hw
-    obtain ⟨h1, h2⟩ := hw
-    try simp [rule82, Toolkit.rubi4512r81, Defined, eval, Interp.real]
-    repeat' constructor
-    all_goals first | positivity | linarith | nlinarith [h1, h2] | exact (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_gt_three])).ne' | norm_num)
-    (fun h w => w * (((rule82.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "a" then ((1 : ℝ) / 2) else if s = "f" then (-1 : ℝ) else if s = "n" then (2 : ℝ) else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
-  · simp [rule82, Toolkit.rubi4512r81, Cond.Holds, Defined, eval, Interp.real] <;> norm_num <;> positivity
-  · simp only [rule82, Toolkit.rubi4512r81, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    simp [List.lookup]
-    repeat' (first | exact hasDerivAt_mul_const _ | constructor)
-  · intro h
-    simp [rule82, Toolkit.rubi4512r81, Defined, eval, Interp.real, recEnv] at h
 
 end
 
@@ -348,19 +294,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 4.5.1.2 #79 fails over `ℝ` at `f = 0`, `b = 3`, `n = 5`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule80_fractional_counterexample_real : ¬rule80.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule80 h (by simp [rule80, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "b" then 3 else if s = "n" then 5 else 1)
-    (by real_defined [rule80])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule80, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule80] at hΦ
-
 end
 
 section
@@ -370,7 +303,11 @@ open OSR OSR.Calculus
 def rule80_nondegenerate : CRule :=
   { rule80 with
     id := rule80.id ++ "_nondegenerate"
-    conditions := rule80.conditions ++ [.ne (.var "b") (.int 0), .ne
+    conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
+    .gt (.var "n") (.int 3),
+    .or (.int (.var "n")) (.int (.app2 .mul (.int 2) (.var "m"))),
+    .or (.int (.var "n")) (.int (.app2 .mul (.int 2) (.var "n"))),
+    .or (.nint (.var "m")) (.ge (.int 2) (.var "m"))] ++ [.ne (.var "b") (.int 0), .ne
       (.var "f") (.int 0), .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int
       (-1)) (.int 1))) (.int 0)] }
 
@@ -699,21 +636,23 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
 
-/-- 4.5.1.2 #78 fails over `ℝ` at `f = 0`, `a = 5 / 2`, `n = -7 / 2`, with `1` for every other
-parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule79_fractional_counterexample_real : ¬rule79.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined rule79 h
-    (by simp [rule79, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "a" then 5 / 2 else if s = "n" then -7 / 2 else 1)
-    (by real_defined [rule79, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule79, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-        Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-  real_defined [rule79, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
-
 end
 
 end OSR.Rubi.S4_5_1_2
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S4_5_1_2.rule78_fractional_complex : OSR.Rubi.S4_5_1_2.rule78.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_5_1_2.rule78_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_5_1_2.rule78, OSR.Rubi.S4_5_1_2.rule78_nondegenerate]) (by simp)
+    OSR.Rubi.S4_5_1_2.rule78_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_5_1_2.rule78_fractional_real : OSR.Rubi.S4_5_1_2.rule78.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_5_1_2.rule78_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_5_1_2.rule78, OSR.Rubi.S4_5_1_2.rule78_nondegenerate]) (by simp)
+    OSR.Rubi.S4_5_1_2.rule78_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_5_1_2.rule78_real : OSR.Rubi.S4_5_1_2.rule78.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_5_1_2.rule78_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_5_1_2.rule78, OSR.Rubi.S4_5_1_2.rule78_nondegenerate]) (by simp)
+    OSR.Rubi.S4_5_1_2.rule78_nondegenerate_real

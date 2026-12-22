@@ -27,7 +27,10 @@ def rule3 : CRule where
   conditions := [.int (.var "n"),
     .gt (.var "n") (.int 0),
     .int (.var "p"),
-    .gt (.var "p") (.int 0)]
+    .gt (.var "p") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 206768
   description := "RUBI 6.7.6 #3"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:3" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#3"
@@ -46,7 +49,11 @@ def rule14 : CRule where
   independent := ["c", "d", "m", "a", "b", "n", "p"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))))]
+    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206779
   description := "Rubi 4.17.3.0 6.7.6 #14"
   provenance := release "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#14"
@@ -65,7 +72,11 @@ def rule15 : CRule where
   independent := ["c", "d", "m", "a", "b", "n", "p"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))))]
+    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206780
   description := "Rubi 4.17.3.0 6.7.6 #15"
   provenance := release "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#15"
@@ -85,7 +96,11 @@ def rule17 : CRule where
   conditions := [.int (.var "n"),
     .int (.var "p"),
     .gt (.var "m") (.int 0),
-    .ne (.var "n") (.var "p")]
+    .ne (.var "n") (.var "p"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206782
   description := "Rubi 4.17.3.0 6.7.6 #17"
   provenance := release "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#17"
@@ -105,7 +120,11 @@ def rule25 : CRule where
     .gt (.var "p") (.int 0),
     .int (.var "q"),
     .gt (.var "q") (.int 0),
-    .int (.var "m")]
+    .int (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 206790
   description := "RUBI 6.7.6 #22"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:22" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#22"
@@ -125,7 +144,11 @@ def rule26 : CRule where
     .gt (.var "p") (.int 0),
     .int (.var "q"),
     .gt (.var "q") (.int 0),
-    .int (.var "m")]
+    .int (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 206791
   description := "RUBI 6.7.6 #23"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:23" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#23"
@@ -144,7 +167,11 @@ def rule27 : CRule where
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
     .int (.var "q"),
-    .gt (.var "q") (.int 0)]
+    .gt (.var "q") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 206792
   description := "RUBI 6.7.6 #24"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:24" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#24"
@@ -163,7 +190,11 @@ def listRule26 : CRule where
   independent := ["c", "d", "m", "a", "b", "n", "p"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))))]
+    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206794
   description := "RUBI 6.7.6 #26"
   provenance := migratedList "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:26" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#26"
@@ -182,7 +213,11 @@ def listRule27 : CRule where
   independent := ["c", "d", "m", "a", "b", "n", "p"]
   conditions := [.int (.var "m"),
     .gt (.var "m") (.int 0),
-    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))))]
+    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.int (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206795
   description := "RUBI 6.7.6 #27"
   provenance := migratedList "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:27" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#27"
@@ -202,7 +237,11 @@ def listRule28 : CRule where
   conditions := [.int (.var "n"),
     .int (.var "p"),
     .gt (.var "m") (.int 0),
-    .ne (.var "n") (.var "p")]
+    .ne (.var "n") (.var "p"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 206796
   description := "RUBI 6.7.6 #28"
   provenance := migratedList "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p:28" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.6 (c+d x)^m hyper(a+b x)^n hyper(a+b x)^p.m#28"

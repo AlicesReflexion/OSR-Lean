@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -134,11 +135,11 @@ open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
 
-def rule46_nondegenerate : CRule := { rule46 with id := rule46.id ++ "_nondegenerate",conditions := rule46.conditions ++ [(.ne (.var "d") (.int 0)), (.ne (.var "f") (.int 0))] }
+def rule46_nondegenerate : CRule := { rule46 with id := rule46.id ++ "_nondegenerate",conditions := [(.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)), (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)), (.ne (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2))) (.int 0)), (.gt (.var "m") (.int 2)), (.gt (.int (-1)) (.var "n")), (.int (.app2 .mul (.int 2) (.var "m")))] ++ [(.ne (.var "d") (.int 0)), (.ne (.var "f") (.int 0))] }
 
-def rule49_nondegenerate : CRule := { rule49 with id := rule49.id ++ "_nondegenerate",conditions := rule49.conditions ++ [(.ne (.var "f") (.int 0))] }
+def rule49_nondegenerate : CRule := { rule49 with id := rule49.id ++ "_nondegenerate",conditions := [(.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)), (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)), (.ne (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2))) (.int 0)), (.gt (.int (-1)) (.var "m")), (.gt (.var "n") (.int 0)), (.int (.app2 .mul (.int 2) (.var "m")))] ++ [(.ne (.var "f") (.int 0))] }
 
-def rule51_nondegenerate : CRule := { rule51 with id := rule51.id ++ "_nondegenerate",conditions := rule51.conditions ++ [(.ne (.var "f") (.int 0))] }
+def rule51_nondegenerate : CRule := { rule51 with id := rule51.id ++ "_nondegenerate",conditions := [(.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)), (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)), (.ne (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2))) (.int 0)), (.gt (.var "m") (.int 1)), (.gt (.var "n") (.int 0)), (.int (.app2 .mul (.int 2) (.var "n")))] ++ [(.ne (.var "f") (.int 0))] }
 
 end
 
@@ -397,14 +398,6 @@ open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
 
-theorem r4321c46_f_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (rule46.conditions ++ extra) rule46.body rule46.result rule46.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ rule46.conditions ++ extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule46.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule46.body rule46.result rule46.integrals[0]!.2 _ valid env gs t hs
-  norm_num [rule46,Defined,eval,Interp.real,recEnv] at H
-  tauto
-
 theorem r4321c46_d_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (rule46.conditions ++ extra) rule46.body rule46.result rule46.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ rule46.conditions ++ extra,c.Holds .real env) (t:ℝ)
@@ -412,52 +405,6 @@ theorem r4321c46_d_necessary (extra : List Cond)
   obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule46.body rule46.result rule46.integrals[0]!.2 _ valid env gs t hs
   norm_num [rule46,Defined,eval,Interp.real,recEnv] at H
   tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule46_counterexample_real : ¬ rule46.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then 3 else if s = "n" then -2 else 1
-  intro H
-  have gs : ∀ c ∈ rule46.conditions ++ [],c.Holds .real env := by norm_num [rule46,env,Cond.Holds,Defined,eval,Interp.real]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ),Defined .real (Function.update env "x" v) rule46.body := by
-    filter_upwards with v
-    norm_num [rule46,env,Defined,eval,Interp.real]
-  simpa [env] using r4321c46_f_necessary [] H env gs 0 src
-
-theorem r4321c49_f_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (rule49.conditions ++ extra) rule49.body rule49.result rule49.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ rule49.conditions ++ extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule49.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule49.body rule49.result rule49.integrals[0]!.2 _ valid env gs t hs
-  norm_num [rule49,Defined,eval,Interp.real,recEnv] at H
-  tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule49_counterexample_real : ¬ rule49.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then -2 else if s = "n" then 1 else 1
-  intro H
-  have gs : ∀ c ∈ rule49.conditions ++ [],c.Holds .real env := by norm_num [rule49,env,Cond.Holds,Defined,eval,Interp.real]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ),Defined .real (Function.update env "x" v) rule49.body := by
-    filter_upwards with v
-    norm_num [rule49,env,Defined,eval,Interp.real]
-  simpa [env] using r4321c49_f_necessary [] H env gs 0 src
-
-theorem r4321c51_f_necessary (extra : List Cond)
-    (valid : AntiderivRecHolds .real "x" (rule51.conditions ++ extra) rule51.body rule51.result rule51.integrals)
-    (env : String → ℝ) (gs : ∀ c ∈ rule51.conditions ++ extra,c.Holds .real env) (t:ℝ)
-    (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule51.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule51.body rule51.result rule51.integrals[0]!.2 _ valid env gs t hs
-  norm_num [rule51,Defined,eval,Interp.real,recEnv] at H
-  tauto
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule51_counterexample_real : ¬ rule51.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "f" then 0 else if s = "c" then 2 else if s = "m" then 2 else if s = "n" then 1 else 1
-  intro H
-  have gs : ∀ c ∈ rule51.conditions ++ [],c.Holds .real env := by norm_num [rule51,env,Cond.Holds,Defined,eval,Interp.real]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ),Defined .real (Function.update env "x" v) rule51.body := by
-    filter_upwards with v
-    norm_num [rule51,env,Defined,eval,Interp.real]
-  simpa [env] using r4321c51_f_necessary [] H env gs 0 src
 
 theorem r4331c18_d_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (S4_3_3_1.rule18.conditions ++ extra) S4_3_3_1.rule18.body S4_3_3_1.rule18.result S4_3_3_1.rule18.integrals)
@@ -1087,51 +1034,10 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 4.3.2.1 #45 fails over `ℝ` at `f = 0`, `a = 5`, `m = -2`, `n = 3 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem rule48_fractional_counterexample_real : ¬rule48.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule48 h (by simp [rule48, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "a" then 5 else if s = "m" then -2 else if s = "n" then
-      3 / 2 else 1)
-    (by real_defined [rule48])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule48, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule48] at hΦ
-
 end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-/-- 4.3.2.1 #47 fails over `ℝ` at `f = 0`, `b = 4`, `m = -2`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule50_fractional_counterexample_real : ¬rule50.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule50 h (by simp [rule50, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "b" then 4 else if s = "m" then -2 else 1)
-    (by real_defined [rule50])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule50, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule50] at hΦ
-
-/-- 4.3.2.1 #44 fails over `ℝ` at `f = 0`, `b = 3`, `m = 3`, with `1` for every other parameter:
-the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule47_fractional_counterexample_real : ¬rule47.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule47 h (by simp [rule47, List.lookup])
-    (fun s => if s = "f" then 0 else if s = "b" ∨ s = "m" then 3 else 1)
-    (by real_defined [rule47])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule47, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule47] at hΦ
 
 end
 
@@ -2057,3 +1963,50 @@ theorem rule36_fractional_complex : rule36.HoldsF .complex :=
 end
 
 end OSR.Rubi.S4_3_2_1
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S4_3_2_1.rule46_fractional_complex : OSR.Rubi.S4_3_2_1.rule46.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_3_2_1.rule46_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule46, OSR.Rubi.S4_3_2_1.rule46_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule46_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_3_2_1.rule46_fractional_real : OSR.Rubi.S4_3_2_1.rule46.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_3_2_1.rule46_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule46, OSR.Rubi.S4_3_2_1.rule46_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule46_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_3_2_1.rule46_real : OSR.Rubi.S4_3_2_1.rule46.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_3_2_1.rule46_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule46, OSR.Rubi.S4_3_2_1.rule46_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule46_nondegenerate_real
+
+theorem OSR.Rubi.S4_3_2_1.rule49_fractional_complex : OSR.Rubi.S4_3_2_1.rule49.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_3_2_1.rule49_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule49, OSR.Rubi.S4_3_2_1.rule49_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule49_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_3_2_1.rule49_fractional_real : OSR.Rubi.S4_3_2_1.rule49.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_3_2_1.rule49_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule49, OSR.Rubi.S4_3_2_1.rule49_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule49_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_3_2_1.rule49_real : OSR.Rubi.S4_3_2_1.rule49.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_3_2_1.rule49_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule49, OSR.Rubi.S4_3_2_1.rule49_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule49_nondegenerate_real
+
+theorem OSR.Rubi.S4_3_2_1.rule51_fractional_complex : OSR.Rubi.S4_3_2_1.rule51.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_3_2_1.rule51_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule51, OSR.Rubi.S4_3_2_1.rule51_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule51_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S4_3_2_1.rule51_fractional_real : OSR.Rubi.S4_3_2_1.rule51.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_3_2_1.rule51_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule51, OSR.Rubi.S4_3_2_1.rule51_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule51_nondegenerate_fractional_real
+
+theorem OSR.Rubi.S4_3_2_1.rule51_real : OSR.Rubi.S4_3_2_1.rule51.Holds .real :=
+  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_3_2_1.rule51_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S4_3_2_1.rule51, OSR.Rubi.S4_3_2_1.rule51_nondegenerate]) (by simp)
+    OSR.Rubi.S4_3_2_1.rule51_nondegenerate_real

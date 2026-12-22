@@ -343,18 +343,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.1.1.2 #33 fails over `ℝ` at `c = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
-theorem rule33_fractional_counterexample_real : ¬rule33.HoldsF .real := by
-  intro h
-  have hΦ := Toolkit.substitution_integral_defined rule33 h
-    (fun s => if s = "c" then 0 else 1)
-    (by real_defined [rule33, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule33, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [rule33, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
 /-- 1.1.1.2 #34 fails over `ℝ` at , with `1` for every other parameter: the integrand is defined
 near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule34_fractional_counterexample_real : ¬rule34.HoldsF .real := by

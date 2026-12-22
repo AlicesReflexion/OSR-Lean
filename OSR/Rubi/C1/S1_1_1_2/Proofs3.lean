@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -194,21 +195,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (by nlinarith)
               | positivity))
 
-/-- 1.1.1.2 #10 fails over `ℝ` at `b = 0` and `c = 0`, `m = -3`, `n = 3 / 2`, with `1` for every
-other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
--/
-theorem listRule10_fractional_counterexample_real : ¬listRule10.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule10 h (by simp [listRule10, List.lookup])
-    (fun s => if s = "b" then 0 else if s = "c" then 0 else if s = "m" then -3 else if s = "n" then
-      3 / 2 else 1)
-    (by real_defined [listRule10, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule10, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
-  real_defined [listRule10, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
-
 end
 
 section
@@ -365,7 +351,11 @@ open OSR OSR.Calculus
 def listRule10_nondegenerate : CRule :=
   { listRule10 with
     id := listRule10.id ++ "_nondegenerate"
-    conditions := listRule10.conditions ++ [.ne (.var "b") (.int 0)] }
+    conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
+    .int (.var "m"),
+    .gt (.int (-1)) (.var "m"),
+    .nint (.var "n"),
+    .gt (.var "n") (.int 0)] ++ [.ne (.var "b") (.int 0)] }
 
 end
 
@@ -437,3 +427,15 @@ theorem listRule10_nondegenerate_fractional_complex : listRule10_nondegenerate.H
 end
 
 end OSR.Rubi.S1_1_1_2
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_1_1_2.listRule10_fractional_complex : OSR.Rubi.S1_1_1_2.listRule10.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_2.listRule10_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_2.listRule10, OSR.Rubi.S1_1_1_2.listRule10_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_2.listRule10_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_1_2.listRule10_fractional_real : OSR.Rubi.S1_1_1_2.listRule10.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_2.listRule10_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_1_2.listRule10, OSR.Rubi.S1_1_1_2.listRule10_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_1_2.listRule10_nondegenerate_fractional_real

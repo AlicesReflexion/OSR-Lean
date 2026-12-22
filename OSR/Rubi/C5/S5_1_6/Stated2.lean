@@ -26,6 +26,7 @@ def rule42 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206113
   description := "Rubi 4.17.3.0 5.1.6 #42"
   provenance := release "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#42"
@@ -42,6 +43,7 @@ def rule43 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206114
   description := "Rubi 4.17.3.0 5.1.6 #43"
   provenance := release "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#43"
@@ -58,6 +60,7 @@ def listRule42 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206115
   description := "RUBI 5.1.6 #42"
   provenance := migratedList "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:42" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#42"
@@ -74,6 +77,7 @@ def listRule43 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 206116
   description := "RUBI 5.1.6 #43"
   provenance := migratedList "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:43" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#43"

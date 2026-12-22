@@ -34,14 +34,26 @@ def listRule56 : CRule := { Toolkit.rubi736r56 with
     1))) (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1))))), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.or (.or (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "p")) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v
     "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))))) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))) (Toolkit.Statements.Helpers.integrationBounds_z 1)))) (.gt (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z
     (-5)))), (.or (.or (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "p")) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))))) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p")
-    (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))) (Toolkit.Statements.Helpers.integrationBounds_z 1)))) (.gt (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_v "m"))), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "p")))] }
+    (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))) (Toolkit.Statements.Helpers.integrationBounds_z 1)))) (.gt (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_v "m"))), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "p"))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "a") (.int 0)] }
 
 def listRule56_exponential : CRule := { Toolkit.rubi733er56 with
   conditions := [(.eq (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "a") (Toolkit.Statements.Helpers.integrationBounds_v "d"))) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_z
     1))) (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1))))), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.or (.or (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "p")) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v
     "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))))) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))) (Toolkit.Statements.Helpers.integrationBounds_z 1)))) (.gt (Toolkit.Statements.Helpers.integrationBounds_v "m") (Toolkit.Statements.Helpers.integrationBounds_z
     (-5)))), (.or (.or (.or (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "p")) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))))) (.eq (Toolkit.Statements.Helpers.integrationBounds_v "p")
-    (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))) (Toolkit.Statements.Helpers.integrationBounds_z 1)))) (.gt (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_v "m"))), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "p")))] }
+    (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))) (Toolkit.Statements.Helpers.integrationBounds_z 1)))) (.gt (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_v "m"))), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z 2) (Toolkit.Statements.Helpers.integrationBounds_v "p"))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "a") (.int 0)] }
 
 end
 
@@ -53,40 +65,6 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem listRule56_exponential_counterexample_real : ¬ listRule56_exponential.Holds .real := by
-  show ¬ AntiderivSubstHolds Interp.real "x" listRule56_exponential.conditions listRule56_exponential.body listRule56_exponential.result listRule56_exponential.integrals listRule56_exponential.substs
-  refine not_antiderivSubstHolds_integrand (fun s => if s = "a" then (4 : ℝ) else if s = "n" then (1 : ℝ) else 0) (1 : ℝ) ?_ (by
-    filter_upwards [Ioo_mem_nhds (show (1 : ℝ) - 1/16 < 1 by norm_num) (show (1 : ℝ) < 1 + 1/16 by norm_num)] with w hw
-    obtain ⟨h1, h2⟩ := hw
-    have hwpos : 0 < w := by linarith
-    have hinv := inv_pos.mpr hwpos
-    have hinv_lt : w⁻¹ < 2 := by
-      rw [inv_eq_one_div, div_lt_iff₀ hwpos]
-      linarith
-    try simp [listRule56_exponential, Toolkit.rubi733er56, Defined, eval, Interp.real]
-    repeat' constructor
-    all_goals first | positivity | linarith | nlinarith [h1, h2] | exact (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_gt_three])).ne' | norm_num) ⟨_, List.mem_cons_self, ?_⟩
-  · simp [listRule56_exponential, Toolkit.rubi733er56, Cond.Holds, Defined, eval, Interp.real] <;> norm_num <;> positivity
-  · simp [listRule56_exponential, Toolkit.rubi733er56, Defined, eval, Interp.real, substAt, List.lookup] <;> norm_num <;> positivity
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem listRule56_counterexample_real : ¬ listRule56.Holds .real := by
-  show ¬ AntiderivSubstHolds Interp.real "x" listRule56.conditions listRule56.body listRule56.result listRule56.integrals listRule56.substs
-  refine not_antiderivSubstHolds_integrand (fun s => if s = "a" then (4 : ℝ) else if s = "n" then (1 : ℝ) else 0) (1 : ℝ) ?_ (by
-    filter_upwards [Ioo_mem_nhds (show (1 : ℝ) - 1/16 < 1 by norm_num) (show (1 : ℝ) < 1 + 1/16 by norm_num)] with w hw
-    obtain ⟨h1, h2⟩ := hw
-    have hwpos : 0 < w := by linarith
-    have hinv := inv_pos.mpr hwpos
-    have hinv_lt : w⁻¹ < 2 := by
-      rw [inv_eq_one_div, div_lt_iff₀ hwpos]
-      linarith
-    try simp [listRule56, Toolkit.rubi736r56, Defined, eval, Interp.real]
-    repeat' constructor
-    all_goals first | positivity | linarith | nlinarith [h1, h2] | exact (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_gt_three])).ne' | norm_num) ⟨_, List.mem_cons_self, ?_⟩
-  · simp [listRule56, Toolkit.rubi736r56, Cond.Holds, Defined, eval, Interp.real] <;> norm_num <;> positivity
-  · simp [listRule56, Toolkit.rubi736r56, Defined, eval, Interp.real, substAt, List.lookup] <;> norm_num <;> positivity
 
 end
 

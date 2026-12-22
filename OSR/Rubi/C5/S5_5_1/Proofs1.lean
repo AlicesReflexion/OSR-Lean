@@ -26,36 +26,6 @@ namespace OSR.Rubi.S5_5_1
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 5.5.1 #13 fails over `ℝ` at `e = 0`, with `c = 2`, with `1` for every other parameter: the
-  integrand is
-defined near `x = 1`, and the result divides by zero. -/
-theorem rule13_fractional_counterexample_real : ¬rule13.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined rule13 h
-    (by simp [rule13, List.lookup])
-    (fun s => if s = "e" then 0 else if s = "c" then 2 else 1)
-    (by real_defined [rule13, Toolkit.int_one])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule13, h0, h0.ne', pow_pos h0 2, Toolkit.arccosh_one,
-        Toolkit.arcsinh_one, Toolkit.arc_one, Toolkit.arc_def h1, Toolkit.arcsinh_def])
-  real_defined [rule13] at hΦ
-
-/-- 5.5.1 #14 fails over `ℝ` at `e = 0`, with `c = 2`, with `1` for every other parameter: the
-  integrand is
-defined near `x = 1`, and the result divides by zero. -/
-theorem rule14_fractional_counterexample_real : ¬rule14.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined rule14 h
-    (by simp [rule14, List.lookup])
-    (fun s => if s = "e" then 0 else if s = "c" then 2 else 1)
-    (by real_defined [rule14, Toolkit.int_one])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule14, h0, h0.ne', pow_pos h0 2, Toolkit.arccosh_one,
-        Toolkit.arcsinh_one, Toolkit.arc_one, Toolkit.arc_def h1, Toolkit.arcsinh_def])
-  real_defined [rule14] at hΦ
-
 end
 
 section

@@ -27,6 +27,7 @@ def rule24 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.int (-1)) (.fn "u" (.args [(.var "x")]))) (.int 2)) (.app2 .root (.app2 .add (.int 1) (.fn "u" (.args [(.var "x")]))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207261
   description := "Rubi 4.17.3.0 7.2.6 #24"
   provenance := release "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#24"
@@ -43,7 +44,8 @@ def rule25 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.fn "u" (.args [(.var "x")])) (.app2 .mul (.app2 .root (.app2 .add (.int (-1)) (.fn "u" (.args [(.var "x")]))) (.int 2)) (.app2 .root (.app2 .add (.int 1) (.fn "u" (.args [(.var "x")]))) (.int 2)))) (.var "n")))]
   independent := ["n"]
   conditions := [.int (.var "n"),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])]
+    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
+    .ne (.var "n") (.int 0)]
   priority := 207262
   description := "RUBI 7.2.6 #24"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:24" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#24"
@@ -61,7 +63,9 @@ def rule26 : CRule where
   independent := ["m", "n"]
   conditions := [.rat (.var "m"),
     .int (.var "n"),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])]
+    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
+    .ne (.var "m") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207263
   description := "RUBI 7.2.6 #25"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:25" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#25"
@@ -78,6 +82,7 @@ def listRule26 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.int (-1)) (.fn "u" (.args [(.var "x")]))) (.int 2)) (.app2 .root (.app2 .add (.int 1) (.fn "u" (.args [(.var "x")]))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207264
   description := "RUBI 7.2.6 #26"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:26" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#26"

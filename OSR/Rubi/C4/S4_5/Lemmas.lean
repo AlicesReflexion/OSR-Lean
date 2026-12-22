@@ -39,10 +39,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-noncomputable def sample (s : String) : ℝ :=
-  if s = "e" then Real.pi / 6 else if s = "a" then -2
-  else if s = "b" ∨ s = "c" ∨ s = "d" then 1 else 0
-
 end
 
 section

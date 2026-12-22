@@ -51,7 +51,7 @@ def rule15 : CRule where
   body := .app2 .mul (.var "a") (.pow (.var "x") (.int (-1)))
   result := .app2 .mul (.var "a") (.app1 .ln (.var "x"))
   independent := ["a"]
-  conditions := []
+  conditions := [.ne (.var "a") (.int 0)]
   priority := 14
   description := "Constant-weight reciprocal primitive."
   provenance := { method := .derived, sources := [{ name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#15", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT" }] }
@@ -77,7 +77,10 @@ def rule23 : CRule where
   body := .app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m"))
   result := .app2 .mul (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int (1))))) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))
   independent := ["a", "b", "c", "m"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 17
   description := "Constant-weight affine power primitive."
   provenance := { method := .derived, sources := [{ name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#23", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT" }] }
@@ -170,7 +173,11 @@ def rule9 : CRule where
   body := .app2 .mul (.app2 .mul (.var "u") (.pow (.var "x") (.var "m"))) (.pow (.app2 .mul (.var "a") (.var "x")) (.var "p"))
   result := .app2 .mul (.app2 .mul (.int (1)) (.pow (.pow (.var "a") (.var "m")) (.int (-1)))) (.var "I1")
   integrals := [("I1",.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .add (.var "m") (.var "p"))))]
-  conditions := [.int (.var "m")]
+  conditions := [.int (.var "m"),
+    .ne (.var "u") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "m", "p", "u"]
   priority := 8
   description := "Shift powers and cancel correlated affine factors in a residual integral."
@@ -184,7 +191,17 @@ def rule14 : CRule where
   body := .app2 .mul (.var "u") (.pow (.app2 .mul (.app2 .mul (.var "v") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "mm"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n2")))) (.var "m"))) (.var "p"))
   result := .var "I1"
   integrals := [("I1",.app2 .mul (.var "u") (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "v") (.pow (.var "c") (.var "m"))) (.pow (.pow (.var "a") (.app2 .mul (.int (2)) (.var "m"))) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.var "n")))) (.var "m"))) (.var "p")))]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int (2)) (.var "n")), .eq (.app2 .add (.app2 .mul (.pow (.var "b") (.int (2))) (.var "c")) (.app2 .mul (.pow (.var "a") (.int (2))) (.var "d"))) (.int (0)), .int (.var "m"), .int (.var "mm"), .eq (.app2 .add (.var "m") (.var "mm")) (.int (0))]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int (2)) (.var "n")), .eq (.app2 .add (.app2 .mul (.pow (.var "b") (.int (2))) (.var "c")) (.app2 .mul (.pow (.var "a") (.int (2))) (.var "d"))) (.int (0)), .int (.var "m"), .int (.var "mm"), .eq (.app2 .add (.var "m") (.var "mm")) (.int (0)),
+    .ne (.var "u") (.int 0),
+    .ne (.var "v") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "mm") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "m", "mm", "n", "n2", "p", "u", "v"]
   priority := 13
   description := "Shift powers and cancel correlated affine factors in a residual integral."
@@ -207,7 +224,10 @@ def rule29 : CRule where
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.var "p")) (.pow (.pow (.var "x") (.app2 .mul (.var "n") (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "p")))))]
-  conditions := []
+  conditions := [.ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "m", "n", "p"]
   priority := 200022
   description := "Rubi 4.17.3.0 1.1.1.1 #29"
@@ -221,7 +241,18 @@ def rule34 : CRule where
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.var "x")) (.var "m"))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "i"))) (.var "p"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "j"))) (.var "q"))) (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.var "k"))) (.var "r")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "i"))) (.var "p")) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "j"))) (.var "q"))) (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.var "k"))) (.var "r"))) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .add (.app2 .add (.app2 .mul (.var "i") (.var "p")) (.app2 .mul (.var "j") (.var "q"))) (.app2 .mul (.var "k") (.var "r")))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .add (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "i") (.var "p"))) (.app2 .mul (.var "j") (.var "q"))) (.app2 .mul (.var "k") (.var "r"))))))]
-  conditions := []
+  conditions := [.ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "i") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "r") (.int 0)]
   independent := ["a", "b", "c", "d", "i", "j", "k", "m", "p", "q", "r", "u"]
   priority := 28
   description := "Integrate the release rule as printed under its source conditions."
@@ -235,7 +266,15 @@ def rule35 : CRule where
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.var "x")) (.var "m"))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "i"))) (.var "p"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "j"))) (.var "q")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "i"))) (.var "p")) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "j"))) (.var "q"))) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .add (.app2 .mul (.var "i") (.var "p")) (.app2 .mul (.var "j") (.var "q")))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "i") (.var "p"))) (.app2 .mul (.var "j") (.var "q"))))))]
-  conditions := []
+  conditions := [.ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "i") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "q") (.int 0)]
   independent := ["a", "b", "c", "i", "j", "m", "p", "q", "u"]
   priority := 200028
   description := "Rubi 4.17.3.0 1.1.1.1 #35"
@@ -249,7 +288,16 @@ def rule38 : CRule where
   body := (.app2 .mul (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.var "p"))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "q"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "k"))) (.var "r")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.var "p")) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "q"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "k"))) (.var "r"))) (.pow (.pow (.var "x") (.app2 .add (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.app2 .mul (.var "n") (.var "q"))) (.app2 .mul (.var "k") (.var "r")))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.var "u") (.pow (.var "x") (.app2 .add (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.app2 .mul (.var "n") (.var "q"))) (.app2 .mul (.var "k") (.var "r"))))))]
-  conditions := []
+  conditions := [.ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "r") (.int 0)]
   independent := ["a", "b", "c", "k", "m", "n", "p", "q", "r", "u"]
   priority := 200031
   description := "Rubi 4.17.3.0 1.1.1.1 #38"
@@ -331,7 +379,9 @@ def listRule4_linearPower : CRule where
   id := "integration.linear_power"; legacyId := some s!"{Helpers.linear}:4"; shape := .antideriv
   x := "x"; body := .pow (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") Toolkit.Statements.Helpers.integration_x)) (Toolkit.Statements.Helpers.integration_v "m")
   result := Toolkit.Statements.Helpers.integration_mul (.pow (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") Toolkit.Statements.Helpers.integration_x)) (Toolkit.Statements.Helpers.succ "m")) (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.succ "m")))
-  independent := ["a", "b", "m"]; conditions := [Toolkit.Statements.Helpers.neMinusOne "m"]; priority := 80
+  independent := ["a", "b", "m"]; conditions := [Toolkit.Statements.Helpers.neMinusOne "m",
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0)]; priority := 80
   description := "Antiderivative of a power of a linear function"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.linear}:4" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#4"
 
@@ -408,7 +458,9 @@ def rule26 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.var "p")) (.pow (.pow (.var "x") (.app2 .mul (.var "n") (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.pow (.var "x") (.app2 .mul (.var "n") (.var "p"))))]
   independent := ["a", "n", "p"]
-  conditions := [.nint (.var "p")]
+  conditions := [.nint (.var "p"),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 200019
   description := "Rubi 4.17.3.0 1.1.1.1 #26"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#26"
@@ -449,7 +501,12 @@ def rule37 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "i"))) (.var "p")) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .mul (.var "i") (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.var "i") (.var "p"))))))]
   independent := ["u", "a", "m", "b", "i", "p"]
-  conditions := [.nint (.var "p")]
+  conditions := [.nint (.var "p"),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "i") (.int 0)]
   priority := 200030
   description := "Rubi 4.17.3.0 1.1.1.1 #37"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#37"
@@ -469,7 +526,10 @@ def rule24 : CRule where
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
   independent := ["c", "a", "b", "u0", "u1", "m"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 200017
   description := "Rubi 4.17.3.0 1.1.1.1 #24"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#24"
@@ -484,7 +544,9 @@ def listRule5 : CRule where
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
   independent := ["a", "b", "u0", "u1", "m"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 200038
   description := "RUBI 1.1.1.1 #5"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m:5" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#5"

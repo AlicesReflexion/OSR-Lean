@@ -26,7 +26,10 @@ def rule30 : CRule where
   independent := ["a", "e", "f", "m", "b", "n"]
   conditions := [.nint (.var "m"),
     .nint (.var "n"),
-    .int (.fn "k" (.args [(.var "n")]))]
+    .int (.fn "k" (.args [(.var "n")])),
+    .ne (.var "a") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 203792
   description := "RUBI 4.1.0.1 #24"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:24" "4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n.m#24"

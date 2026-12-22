@@ -28,7 +28,13 @@ def rule2 : CRule where
   conditions := [.int (.var "q"),
     .gt (.var "q") (.int 0),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203473
   description := "RUBI 3.1.4 #23"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:23" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#23"
@@ -48,7 +54,14 @@ def rule3 : CRule where
   conditions := [.int (.var "q"),
     .gt (.var "q") (.int 0),
     .int (.var "m"),
-    .or (.ne (.var "q") (.int 1)) (.ne (.var "m") (.int (-1)))]
+    .or (.ne (.var "q") (.int 1)) (.ne (.var "m") (.int (-1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203474
   description := "Rubi 4.17.3.0 3.1.4 #3"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#3"
@@ -68,7 +81,13 @@ def rule16 : CRule where
   conditions := [.int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)),
     .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203484
   description := "Rubi 4.17.3.0 3.1.4 #16"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#16"
@@ -88,7 +107,14 @@ def rule20 : CRule where
     .int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
     .ge (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "q"))) (.int (-2)),
     .ge (.int 0) (.var "d"),
-    .int (.fn "k" (.args [(.var "q")]))]
+    .int (.fn "k" (.args [(.var "q")])),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203488
   description := "RUBI 3.1.4 #14"
   provenance := migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:14" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#14"
@@ -105,7 +131,14 @@ def rule24 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q")) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))) (.var "I1")))]
   independent := ["d", "e", "r", "q", "a", "b", "c", "n"]
-  conditions := [.int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))]
+  conditions := [.int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203492
   description := "Rubi 4.17.3.0 3.1.4 #24"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#24"
@@ -126,7 +159,16 @@ def rule26 : CRule where
     .or (.int (.var "m")) (.int (.var "q")),
     .or (.int (.var "m")) (.gt (.var "q") (.int 0)),
     .or (.int (.var "r")) (.int (.var "q")),
-    .or (.int (.var "r")) (.gt (.var "q") (.int 0))]
+    .or (.int (.var "r")) (.gt (.var "q") (.int 0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203494
   description := "Rubi 4.17.3.0 3.1.4 #26"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#26"
@@ -144,7 +186,16 @@ def rule27 : CRule where
   independent := ["f", "m", "d", "e", "r", "q", "a", "b", "c", "n"]
   conditions := [.int (.var "q"),
     .or (.gt (.var "q") (.int 0)) (.int (.var "m")),
-    .or (.gt (.var "q") (.int 0)) (.int (.var "r"))]
+    .or (.gt (.var "q") (.int 0)) (.int (.var "r")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203495
   description := "RUBI 3.1.4 #28"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:28" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#28"
@@ -164,7 +215,17 @@ def rule29 : CRule where
     .or (.gt (.var "q") (.int 0)) (.int (.var "p")),
     .or (.gt (.var "q") (.int 0)) (.gt (.var "p") (.int 0)),
     .or (.gt (.var "q") (.int 0)) (.int (.var "m")),
-    .or (.gt (.var "q") (.int 0)) (.int (.var "r"))]
+    .or (.gt (.var "q") (.int 0)) (.int (.var "r")),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203497
   description := "RUBI 3.1.4 #29"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:29" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#29"
@@ -184,7 +245,14 @@ def listRule24 : CRule where
   conditions := [.int (.var "q"),
     .gt (.var "q") (.int 0),
     .int (.var "m"),
-    .or (.ne (.var "q") (.int 1)) (.ne (.var "m") (.int (-1)))]
+    .or (.ne (.var "q") (.int 1)) (.ne (.var "m") (.int (-1))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203501
   description := "RUBI 3.1.4 #24"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:24" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#24"
@@ -204,7 +272,13 @@ def listRule25 : CRule where
   conditions := [.int (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)),
     .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)),
     .int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203502
   description := "RUBI 3.1.4 #25"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:25" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#25"
@@ -221,7 +295,14 @@ def listRule26 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q")) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))) (.var "I1")))]
   independent := ["d", "e", "r", "q", "a", "b", "c", "n"]
-  conditions := [.int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))]
+  conditions := [.int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203503
   description := "RUBI 3.1.4 #26"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:26" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#26"
@@ -242,7 +323,16 @@ def listRule27 : CRule where
     .or (.int (.var "m")) (.int (.var "q")),
     .or (.int (.var "m")) (.gt (.var "q") (.int 0)),
     .or (.int (.var "r")) (.int (.var "q")),
-    .or (.int (.var "r")) (.gt (.var "q") (.int 0))]
+    .or (.int (.var "r")) (.gt (.var "q") (.int 0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203504
   description := "RUBI 3.1.4 #27"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:27" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#27"

@@ -71,7 +71,12 @@ def listRule25 : CRule where
     .eq (.var "p") (.app2 .mul (.int (-1)) (.var "m")),
     .eq (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0),
     .gt (.var "a") (.int 0),
-    .gt (.int 0) (.var "d")]
+    .gt (.int 0) (.var "d"),
+    .ne (.var "u") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 208099
   description := "RUBI 9.1 #25"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:25" "9 Miscellaneous/9.1 Integrand simplification rules.m#25"
@@ -85,7 +90,12 @@ def listRule26 : CRule where
   integrals := [("I1", (.app2 .mul (.var "u") (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "b") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.var "c") (.var "x"))) (.app2 .mul (.int 2) (.var "p"))) (.pow (.pow (.var "c") (.var "p")) (.int (-1))))))]
   independent := ["u", "a", "b", "c", "p"]
   conditions := [.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208100
   description := "RUBI 9.1 #26"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:26" "9 Miscellaneous/9.1 Integrand simplification rules.m#26"
@@ -100,7 +110,13 @@ def listRule27 : CRule where
   independent := ["u", "a", "b", "n", "c", "n2", "p"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208101
   description := "RUBI 9.1 #27"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:27" "9 Miscellaneous/9.1 Integrand simplification rules.m#27"

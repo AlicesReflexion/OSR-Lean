@@ -63,7 +63,11 @@ def rule11 : CRule where
   result := (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "x") (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p"))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (asin (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n"))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (1))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "d")) (.var "p")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (1))) (.int (-1)))) (.var "I1"))) (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "b") (.var "c")) (.var "n")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (1))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (.int (-1))))) (.var "I2"))))
   integrals := [("I1",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (asin (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n")))), ("I2",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "x") (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1))) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1))))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (asin (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (Toolkit.Statements.lp51HyperRules_add (.var "n") (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1)))))))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
-  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.var "p") (.int (0))]
+  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.var "p") (.int (0)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 5249
   description := "Rubi 5.1.3 cell 11 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp51HyperRules_revision, locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#11", license := some "MIT"}]}
@@ -78,7 +82,11 @@ def rule12 : CRule where
   result := (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "x") (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p"))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (acos (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n"))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (1))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "d")) (.var "p")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (1))) (.int (-1)))) (.var "I1"))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "b") (.var "c")) (.var "n")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (1))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (.int (-1))))) (.var "I2")))
   integrals := [("I1",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (acos (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n")))), ("I2",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "x") (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1))) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1))))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (acos (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (Toolkit.Statements.lp51HyperRules_add (.var "n") (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1)))))))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
-  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.var "p") (.int (0))]
+  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.var "p") (.int (0)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 5250
   description := "Rubi 5.1.3 cell 12 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp51HyperRules_revision, locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#12", license := some "MIT"}]}
@@ -93,7 +101,11 @@ def rule15 : CRule where
   result := (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.var "x")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (asin (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n"))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "d")) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (3))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "d")) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (.int (-1)))) (.var "I1"))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "b") (.var "c")) (.var "n")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (.int (-1))))) (.var "I2")))
   integrals := [("I1",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (asin (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n")))), ("I2",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "x") (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (1)) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1))))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (asin (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (Toolkit.Statements.lp51HyperRules_add (.var "n") (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1)))))))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
-  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.int (-1)) (.var "p"), .ne (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (-3)) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1))))]
+  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.int (-1)) (.var "p"), .ne (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (-3)) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1)))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 5253
   description := "Rubi 5.1.3 cell 15 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp51HyperRules_revision, locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#15", license := some "MIT"}]}
@@ -108,7 +120,11 @@ def rule16 : CRule where
   result := (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.var "x")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (acos (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n"))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "d")) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "p")) (.int (3))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (.var "d")) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (.int (-1)))) (.var "I1"))) (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "b") (.var "c")) (.var "n")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_mul (.int (2)) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (.int (-1)))) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (.var "p")) (.int (-1))))) (.var "I2"))))
   integrals := [("I1",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "d") (Toolkit.Statements.lp51HyperRules_mul (.var "e") (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (.int (1)))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (acos (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (.var "n")))), ("I2",(Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.var "x") (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.int (1)) (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2)))) (Toolkit.Statements.lp51HyperRules_pow (.var "x") (.int (2))))) (Toolkit.Statements.lp51HyperRules_add (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (1)) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1))))))) (Toolkit.Statements.lp51HyperRules_pow (Toolkit.Statements.lp51HyperRules_add (.var "a") (Toolkit.Statements.lp51HyperRules_mul (.var "b") (acos (Toolkit.Statements.lp51HyperRules_mul (.var "c") (.var "x"))))) (Toolkit.Statements.lp51HyperRules_add (.var "n") (Toolkit.Statements.lp51HyperRules_mul (.int (-1)) (.int (1)))))))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
-  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.int (-1)) (.var "p"), .ne (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (-3)) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1))))]
+  conditions := [.eq (Toolkit.Statements.lp51HyperRules_add (Toolkit.Statements.lp51HyperRules_mul (Toolkit.Statements.lp51HyperRules_pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.var "n") (.int (0)), .gt (.int (-1)) (.var "p"), .ne (.var "p") (Toolkit.Statements.lp51HyperRules_mul (.int (-3)) (Toolkit.Statements.lp51HyperRules_pow (.int (2)) (.int (-1)))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 5254
   description := "Rubi 5.1.3 cell 16 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp51HyperRules_revision, locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#16", license := some "MIT"}]}
@@ -130,7 +146,12 @@ def rule22 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (2))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int (2)))) (.pow (.var "x") (.int (2))))) (.int (2)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (2))))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int (1))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.int (2)) (.var "p")) (.int (1)))) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "n") (.int (1)))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (2))))) (.var "p")) (.pow (.pow (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int (2)))) (.pow (.var "x") (.int (2))))) (.var "p")) (.int (-1))))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int (2)))) (.pow (.var "x") (.int (2))))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int (1))) (.pow (.int (2)) (.int (-1))))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int (1))))))]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.int (-1)) (.var "n")]
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int (2))) (.var "d")) (.var "e")) (.int (0)), .gt (.int (-1)) (.var "n"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
   priority := 5258
   description := "Integrate the release rule as printed under its source conditions."
@@ -152,7 +173,11 @@ def rule3 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x")))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "b") (.var "c")) (.int (-1)))) (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x")))))))
   independent := ["a", "b", "c", "d", "e"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12308
   description := "RUBI 5.1.3 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:1" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#1"
@@ -166,7 +191,12 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))))]
   independent := ["a", "b", "c", "d", "e", "p", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12309
   description := "RUBI 5.1.3 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:15" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#15"
@@ -178,7 +208,11 @@ def rule4 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x")))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "b") (.var "c")) (.int (-1)))) (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .root (.var "d") (.int 2))) (.int (-1))))
   independent := ["a", "b", "c", "d", "e"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12318
   description := "RUBI 5.1.3 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:2" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#2"
@@ -192,7 +226,12 @@ def rule22_listRule16 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))))]
   independent := ["a", "b", "c", "d", "e", "p", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .gt (.int (-1)) (.var "n")]
+    .gt (.int (-1)) (.var "n"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 12319
   description := "RUBI 5.1.3 #16"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:16" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#16"
@@ -205,7 +244,12 @@ def rule6 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1))))
   independent := ["a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .ne (.var "n") (.int (-1))]
+    .ne (.var "n") (.int (-1)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 12329
   description := "RUBI 5.1.3 #4"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:4" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#4"
@@ -218,7 +262,12 @@ def rule5 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1))))
   independent := ["a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .ne (.var "n") (.int (-1))]
+    .ne (.var "n") (.int (-1)),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 12339
   description := "RUBI 5.1.3 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec171_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:3" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#3"
@@ -243,7 +292,11 @@ def rule18 : CRule where
   independent := ["a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 19087
   description := "RUBI 5.1.3 #14"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:14" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#14"
@@ -268,7 +321,11 @@ def rule17 : CRule where
   independent := ["a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 19340
   description := "RUBI 5.1.3 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:13" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#13"
@@ -317,7 +374,13 @@ def rule23 : CRule where
   independent := ["d", "e", "p", "a", "b", "c", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .int (.app2 .mul (.int 2) (.var "p")),
-    .gt (.app2 .mul (.int 2) (.var "p")) (.int 0)]
+    .gt (.app2 .mul (.int 2) (.var "p")) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205914
   description := "RUBI 5.1.3 #17"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:17" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#17"
@@ -333,7 +396,13 @@ def rule24 : CRule where
   independent := ["d", "e", "p", "a", "b", "c", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
     .int (.app2 .mul (.int 2) (.var "p")),
-    .gt (.app2 .mul (.int 2) (.var "p")) (.int 0)]
+    .gt (.app2 .mul (.int 2) (.var "p")) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205915
   description := "RUBI 5.1.3 #18"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:18" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#18"
@@ -410,7 +479,15 @@ def rule31 : CRule where
     .nint (.var "q"),
     .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
     .gt (.var "d") (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "g") (.pow (.var "e") (.int (-1))))]
+    .gt (.int 0) (.app2 .mul (.var "g") (.pow (.var "e") (.int (-1)))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205922
   description := "RUBI 5.1.3 #23"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:23" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#23"
@@ -431,7 +508,15 @@ def rule32 : CRule where
     .nint (.var "q"),
     .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
     .gt (.var "d") (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "g") (.pow (.var "e") (.int (-1))))]
+    .gt (.int 0) (.app2 .mul (.var "g") (.pow (.var "e") (.int (-1)))),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205923
   description := "RUBI 5.1.3 #24"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:24" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#24"
@@ -450,7 +535,16 @@ def rule33 : CRule where
     .nint (.var "p"),
     .int (.app2 .mul (.int 2) (.var "q")),
     .nint (.var "q"),
-    .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0)]
+    .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205924
   description := "RUBI 5.1.3 #25"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:25" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#25"
@@ -469,7 +563,16 @@ def rule34 : CRule where
     .nint (.var "p"),
     .int (.app2 .mul (.int 2) (.var "q")),
     .nint (.var "q"),
-    .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0)]
+    .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 205925
   description := "RUBI 5.1.3 #26"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:26" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#26"

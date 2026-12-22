@@ -38,34 +38,6 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
 
-/-- 1.1.3.2 #32 fails over `ℝ` at `a = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
-theorem rule32_fractional_counterexample_real : ¬rule32.HoldsF .real := by
-  intro h
-  have hΦ := Toolkit.residual_integral_defined rule32 h
-    (fun s => if s = "a" then 0 else 1)
-    (by real_defined [rule32, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule32, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-        Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-  real_defined [rule32, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
-
-/-- 1.1.3.2 #34 fails over `ℝ` at `a = 0`, with `1` for every other parameter: the integrand is
-defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
-theorem rule52_fractional_counterexample_real : ¬rule52.HoldsF .real := by
-  intro h
-  have hΦ := Toolkit.residual_integral_defined rule52 h
-    (fun s => if s = "a" then 0 else 1)
-    (by real_defined [rule52, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule52, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-        Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
-  real_defined [rule52, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
-    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
-
 end
 
 section

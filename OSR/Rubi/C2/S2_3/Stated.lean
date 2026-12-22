@@ -27,7 +27,13 @@ def rule98 : CRule where
   shape := .antideriv
   body := Toolkit.Statements.lp47NestedExponential_input
   result := Toolkit.Statements.lp47NestedExponential_mul (Toolkit.Statements.lp47NestedExponential_mul Toolkit.Statements.u Toolkit.Statements.lp47NestedExponential_input) (.pow Toolkit.Statements.lp47NestedExponential_den (.int (-1)))
-  conditions := [.eq (Toolkit.Statements.lp47NestedExponential_mul (Toolkit.Statements.lp47NestedExponential_v "m") (Toolkit.Statements.lp47NestedExponential_v "n")) (.int 1)]
+  conditions := [.eq (Toolkit.Statements.lp47NestedExponential_mul (Toolkit.Statements.lp47NestedExponential_v "m") (Toolkit.Statements.lp47NestedExponential_v "n")) (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F","a","b","c","d","m","n"]
   priority := 2778
   description := "Integrate an exponential whose two nested powers have reciprocal exponents."
@@ -47,7 +53,10 @@ def rule83 : CRule where
   result := Toolkit.Statements.lp49ExpSplit_v "I1"
   integrals := [("I1",Toolkit.Statements.lp49ExpSplit_residual)]
   independent := ["F","a","b","u","v","z"]
-  conditions := []
+  conditions := [.ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 2764
   description := "Split an exponential whose exponent contains a logarithm."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4",locator := "2 Exponentials/2.3 Miscellaneous exponentials.m#83",license := some "MIT"}]}
@@ -69,7 +78,10 @@ def rule12 : CRule where
   body := (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.var "d") (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app1 .ln (.var "F"))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))))]
-  conditions := [.int (.app2 .mul (.int (2)) (.pow (.var "n") (.int (-1)))), .int (.var "n"), .gt (.int (0)) (.var "n")]
+  conditions := [.int (.app2 .mul (.int (2)) (.pow (.var "n") (.int (-1)))), .int (.var "n"), .gt (.int (0)) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "n"]
   priority := 2695
   description := "Integrate the release rule as printed under its source conditions."
@@ -83,7 +95,11 @@ def rule27 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (2)))))))
   result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1))))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (2))))))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int (1))) (.pow (.var "f") (.int (2)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (2)) (.var "b")) (.var "d")) (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")))) (.app1 .ln (.var "F"))) (.pow (.app2 .mul (.pow (.var "f") (.int (2))) (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (2)) (.var "b")) (.pow (.var "d") (.int (2)))) (.app1 .ln (.var "F"))) (.pow (.app2 .mul (.pow (.var "f") (.int (2))) (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I2"))))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (2)))))))), ("I2", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (2)))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (2))))))))]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int (0)), .gt (.int (-1)) (.var "m")]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int (0)), .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "f", "m"]
   priority := 2710
   description := "Integrate the release rule as printed under its source conditions."
@@ -97,7 +113,11 @@ def rule28 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")) (.app1 .ln (.var "F"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))))]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int (0)), .int (.var "n"), .gt (.var "n") (.int (2)), .gt (.int (-1)) (.var "m")]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int (0)), .int (.var "n"), .gt (.var "n") (.int (2)), .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "f", "m", "n"]
   priority := 2711
   description := "Integrate the release rule as printed under its source conditions."
@@ -111,7 +131,11 @@ def rule44 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2)))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))))) (.pow (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.app1 .ln (.var "F"))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int (1)))) (.pow (.var "e") (.int (2)))) (.pow (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.app1 .ln (.var "F"))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int (2))))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))))))]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (2))) (.var "c")) (.var "d"))) (.int (0)), .gt (.var "m") (.int (1))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (2))) (.var "c")) (.var "d"))) (.int (0)), .gt (.var "m") (.int (1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "m"]
   priority := 2727
   description := "Integrate the release rule as printed under its source conditions."
@@ -125,7 +149,11 @@ def rule46 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2)))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.app1 .ln (.var "F"))) (.pow (.app2 .mul (.pow (.var "e") (.int (2))) (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int (2)))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))))))]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (2))) (.var "c")) (.var "d"))) (.int (0)), .gt (.int (-1)) (.var "m")]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (2))) (.var "c")) (.var "d"))) (.int (0)), .gt (.int (-1)) (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "m"]
   priority := 2729
   description := "Integrate the release rule as printed under its source conditions."
@@ -139,7 +167,14 @@ def rule70 : CRule where
   body := (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.app2 .add (.var "p") (.int (1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "e")) (.app2 .add (.var "p") (.int (1)))) (.app1 .ln (.var "F"))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "e")) (.app1 .ln (.var "F"))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int (1))))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p"))))]
-  conditions := [.ne (.var "p") (.int (-1))]
+  conditions := [.ne (.var "p") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "n", "p"]
   priority := 2751
   description := "Integrate the release rule as printed under its source conditions."
@@ -153,7 +188,15 @@ def rule71 : CRule where
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.app2 .add (.var "p") (.int (1))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "e")) (.app2 .add (.var "p") (.int (1)))) (.app1 .ln (.var "F"))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "e")) (.app1 .ln (.var "F"))) (.int (-1)))) (.var "I1")))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "m") (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "e")) (.app2 .add (.var "p") (.int (1)))) (.app1 .ln (.var "F"))) (.int (-1)))) (.var "I2"))))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int (-1)) (.int (1))))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p")))), ("I2", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int (1))))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.app2 .add (.var "p") (.int (1))))))]
-  conditions := [.ne (.var "p") (.int (-1))]
+  conditions := [.ne (.var "p") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "m", "n", "p"]
   priority := 2752
   description := "Integrate the release rule as printed under its source conditions."
@@ -167,7 +210,13 @@ def rule95 : CRule where
   body := (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))))
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "e")) (.var "n")) (.app1 .ln (.var "F"))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))) (.int (-1)))))]
-  conditions := [.ge (.int (0)) (.var "a")]
+  conditions := [.ge (.int (0)) (.var "a"),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "n"]
   priority := 2776
   description := "Integrate the release rule as printed under its source conditions."
@@ -186,6 +235,10 @@ def listRule1 : CRule where
   body := Toolkit.Statements.Helpers.body
   result := Toolkit.Statements.Helpers.integrationExpPower_mul Toolkit.Statements.Helpers.body (Toolkit.Statements.Helpers.integrationExpPower_inv (Toolkit.Statements.Helpers.integrationExpPower_mul (Toolkit.Statements.Helpers.integrationExpPower_mul (Toolkit.Statements.Helpers.integrationExpPower_mul (Toolkit.Statements.Helpers.integrationExpPower_v "b") (Toolkit.Statements.Helpers.integrationExpPower_v "c")) (Toolkit.Statements.Helpers.integrationExpPower_v "n")) (.app1 .ln (Toolkit.Statements.Helpers.integrationExpPower_v "F"))))
   independent := ["F", "a", "b", "c", "n"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 810
   description := "RUBI 2.3 #1: nested exponential with linear exponent"
   provenance := { method := .derived, sources := [
@@ -208,7 +261,13 @@ def rule36 : CRule where
   result := (.app2 .mul (.pow (.var "F") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.var "f") (.var "b")) (.pow (.var "d") (.int (-1)))))) (.var "I1"))
   integrals := [("I1", (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "m")))]
   independent := ["F", "a", "b", "c", "d", "e", "f", "g", "h", "m"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 3620
   description := "RUBI 2.3 #32"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:32" "2 Exponentials/2.3 Miscellaneous exponentials.m#32"
@@ -221,7 +280,13 @@ def rule37 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.var "b") (.var "f"))) (.pow (.var "d") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int (-1))))))))]
   independent := ["F", "a", "b", "c", "d", "e", "f", "g", "h", "m"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 3630
   description := "RUBI 2.3 #33"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:33" "2 Exponentials/2.3 Miscellaneous exponentials.m#33"
@@ -232,7 +297,11 @@ def rule43 : CRule where
   body := (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))))
   result := (.app2 .mul (.app2 .mul (.var "e") (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app1 .ln (.var "F"))) (.int (-1))))
   independent := ["F", "a", "b", "c", "d", "e"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 3640
   description := "RUBI 2.3 #39"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:39" "2 Exponentials/2.3 Miscellaneous exponentials.m#39"
@@ -245,7 +314,11 @@ def rule44_listRule40 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2)))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))))]
   independent := ["F", "a", "b", "c", "d", "e", "m"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 3650
   description := "RUBI 2.3 #40"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:40" "2 Exponentials/2.3 Miscellaneous exponentials.m#40"
@@ -258,7 +331,11 @@ def rule46_listRule42 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 2))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))))]
   independent := ["F", "a", "b", "c", "d", "e", "m"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 3660
   description := "RUBI 2.3 #42"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:42" "2 Exponentials/2.3 Miscellaneous exponentials.m#42"
@@ -271,7 +348,19 @@ def rule65 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "H") (.app2 .mul (.var "t") (.app2 .add (.var "r") (.app2 .mul (.var "s") (.var "x"))))) (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.var "F") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p"))))]
   independent := ["F", "G", "H", "a", "b", "c", "d", "e", "f", "g", "h", "r", "s", "t", "p"]
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "p")) (.app1 .ln (.var "F"))) (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app1 .ln (.var "G")))) (.int 0),
-    .int (.var "p")]
+    .int (.var "p"),
+    .ne (.var "h") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "t") (.int 0),
+    .ne (.var "s") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "G") (.int 1),
+    .ne (.var "H") (.int 1),
+    .ne (.var "F") (.int 1)]
   priority := 3680
   description := "RUBI 2.3 #54"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:54" "2 Exponentials/2.3 Miscellaneous exponentials.m#54"
@@ -283,7 +372,15 @@ def rule91 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "m")) (.pow (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))))) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.var "n")) (.app1 .ln (.var "F"))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.var "n")) (.app1 .ln (.var "F"))))) (.pow (.var "F") (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "f")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "f")) (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))) (.int 2)))))))]
   independent := ["F", "a", "b", "c", "d", "e", "f", "g", "h", "m", "n"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 3690
   description := "RUBI 2.3 #76"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:76" "2 Exponentials/2.3 Miscellaneous exponentials.m#76"
@@ -305,7 +402,13 @@ def rule15 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n")) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "f")) (.var "n")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))) (.app1 .ln (.var "F"))) (.int (-1))))
   independent := ["F", "a", "b", "c", "d", "e", "f", "n", "m"]
   conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
-    .eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 5490
   description := "RUBI 2.3 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec29_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:13" "2 Exponentials/2.3 Miscellaneous exponentials.m#13"
@@ -318,6 +421,9 @@ def rule41 : CRule where
   result := (.app2 .mul (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.app2 .mul (.int 4) (.var "c")) (.int (-1)))))) (.var "I1"))
   integrals := [("I1", (.pow (.var "F") (.app2 .mul (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))) (.int 2)) (.pow (.app2 .mul (.int 4) (.var "c")) (.int (-1))))))]
   independent := ["F", "a", "b", "c"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 5500
   description := "RUBI 2.3 #37"
   provenance := Toolkit.Statements.Helpers.integrationRec29_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:37" "2 Exponentials/2.3 Miscellaneous exponentials.m#37"
@@ -341,7 +447,10 @@ def rule12_listRule11 : CRule where
   independent := ["F", "a", "b", "c", "d", "n"]
   conditions := [.int (.app2 .mul (.int 2) (.pow (.var "n") (.int (-1)))),
     .int (.var "n"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 910
   description := "RUBI 2.3 #11"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:11" "2 Exponentials/2.3 Miscellaneous exponentials.m#11"
@@ -366,7 +475,11 @@ def rule28_listRule24 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
     .int (.var "n"),
     .gt (.var "n") (.int 2),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 1660
   description := "RUBI 2.3 #24"
   provenance := Toolkit.Statements.Helpers.integrationRec5_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:24" "2 Exponentials/2.3 Miscellaneous exponentials.m#24"
@@ -390,7 +503,11 @@ def rule27_listRule23 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 2))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))))))]
   independent := ["F", "a", "b", "c", "d", "e", "f", "m"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 2200
   description := "RUBI 2.3 #23"
   provenance := Toolkit.Statements.Helpers.integrationRec6_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:23" "2 Exponentials/2.3 Miscellaneous exponentials.m#23"
@@ -405,7 +522,11 @@ def rule30 : CRule where
   independent := ["F", "a", "b", "c", "d", "e", "f", "m"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
     .int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 2210
   description := "RUBI 2.3 #26"
   provenance := Toolkit.Statements.Helpers.integrationRec6_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:26" "2 Exponentials/2.3 Miscellaneous exponentials.m#26"
@@ -421,7 +542,12 @@ def rule39 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0),
     .int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "h") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 2220
   description := "RUBI 2.3 #35"
   provenance := Toolkit.Statements.Helpers.integrationRec6_migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:35" "2 Exponentials/2.3 Miscellaneous exponentials.m#35"
@@ -438,6 +564,9 @@ def rule9 : CRule where
   body := (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))
   result := (.app2 .mul (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app1 .ln (.var "F"))) (.int (-1))))
   independent := ["F", "a", "b", "c", "d"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203319
   description := "RUBI 2.3 #8"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:8" "2 Exponentials/2.3 Miscellaneous exponentials.m#8"
@@ -451,7 +580,12 @@ def rule17 : CRule where
   integrals := [("I1", (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))))]
   substs := [("I1", (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))))]
   independent := ["c", "d", "m", "F", "a", "b", "n"]
-  conditions := [.eq (.var "n") (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1)))]
+  conditions := [.eq (.var "n") (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203327
   description := "RUBI 2.3 #15"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:15" "2 Exponentials/2.3 Miscellaneous exponentials.m#15"
@@ -471,7 +605,12 @@ def rule18 : CRule where
     .or (.gt (.var "n") (.int 0)) (.gt (.var "n") (.var "m")),
     .or (.gt (.var "n") (.int 0)) (.gt (.int 0) (.var "n")),
     .or (.gt (.app2 .add (.var "m") (.int 1)) (.var "n")) (.gt (.var "n") (.var "m")),
-    .or (.gt (.app2 .add (.var "m") (.int 1)) (.var "n")) (.gt (.int 0) (.var "n"))]
+    .or (.gt (.app2 .add (.var "m") (.int 1)) (.var "n")) (.gt (.int 0) (.var "n")),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203328
   description := "RUBI 2.3 #16"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:16" "2 Exponentials/2.3 Miscellaneous exponentials.m#16"
@@ -491,7 +630,12 @@ def rule20 : CRule where
     .or (.gt (.var "n") (.int 0)) (.gt (.app2 .mul (.int (-1)) (.var "n")) (.int 0)),
     .or (.gt (.var "n") (.int 0)) (.ge (.app2 .add (.var "m") (.int 1)) (.app2 .mul (.int (-1)) (.var "n"))),
     .or (.gt (.int (-1)) (.var "m")) (.gt (.app2 .mul (.int (-1)) (.var "n")) (.int 0)),
-    .or (.gt (.int (-1)) (.var "m")) (.ge (.app2 .add (.var "m") (.int 1)) (.app2 .mul (.int (-1)) (.var "n")))]
+    .or (.gt (.int (-1)) (.var "m")) (.ge (.app2 .add (.var "m") (.int 1)) (.app2 .mul (.int (-1)) (.var "n"))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203330
   description := "RUBI 2.3 #18"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:18" "2 Exponentials/2.3 Miscellaneous exponentials.m#18"
@@ -508,7 +652,12 @@ def rule23 : CRule where
     .int (.app2 .mul (.int 2) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
     .nint (.var "m"),
     .ne (.var "f") (.var "d"),
-    .ne (.app2 .mul (.var "c") (.var "e")) (.int 0)]
+    .ne (.app2 .mul (.var "c") (.var "e")) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203333
   description := "RUBI 2.3 #20"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:20" "2 Exponentials/2.3 Miscellaneous exponentials.m#20"
@@ -525,7 +674,11 @@ def rule26 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
     .rat (.var "m"),
     .nint (.var "m"),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203336
   description := "RUBI 2.3 #22"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:22" "2 Exponentials/2.3 Miscellaneous exponentials.m#22"
@@ -539,7 +692,11 @@ def rule29 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))),
     ("I2", (.app2 .mul (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.pow (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int (-1)))))]
   independent := ["F", "a", "b", "c", "d", "e", "f"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0)]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203339
   description := "RUBI 2.3 #25"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:25" "2 Exponentials/2.3 Miscellaneous exponentials.m#25"
@@ -566,7 +723,12 @@ def rule35 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "h")) (.pow (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "b")) (.var "x")) (.pow (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int (-1)))))) (.pow (.var "x") (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["F", "a", "b", "c", "d", "e", "f", "g", "h"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203345
   description := "RUBI 2.3 #31"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:31" "2 Exponentials/2.3 Miscellaneous exponentials.m#31"
@@ -581,7 +743,12 @@ def rule38 : CRule where
     ("I2", (.app2 .mul (.pow (.var "F") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.var "f") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.pow (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x")))) (.int (-1)))))]
   independent := ["F", "e", "f", "a", "b", "c", "d", "g", "h"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0)]
+    .ne (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203348
   description := "RUBI 2.3 #34"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:34" "2 Exponentials/2.3 Miscellaneous exponentials.m#34"
@@ -595,7 +762,13 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .add (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.var "f") (.app2 .add (.app2 .mul (.var "b") (.var "i")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "j")))) (.pow (.app2 .add (.app2 .mul (.var "d") (.var "i")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "j"))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.var "f")) (.var "x")) (.pow (.app2 .add (.app2 .mul (.var "d") (.var "i")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "j"))) (.int (-1)))))) (.pow (.var "x") (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["F", "e", "f", "a", "b", "c", "d", "g", "h", "i", "j"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203350
   description := "RUBI 2.3 #36"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:36" "2 Exponentials/2.3 Miscellaneous exponentials.m#36"
@@ -608,7 +781,11 @@ def rule47 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.var "e") (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app1 .ln (.var "F"))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d")))) (.pow (.app2 .mul (.int 2) (.var "c")) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))))]
   independent := ["d", "e", "F", "a", "b", "c"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0)]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203357
   description := "RUBI 2.3 #43"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:43" "2 Exponentials/2.3 Miscellaneous exponentials.m#43"
@@ -623,7 +800,11 @@ def rule48 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2)))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))))]
   independent := ["d", "e", "m", "F", "a", "b", "c"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0),
-    .gt (.var "m") (.int 1)]
+    .gt (.var "m") (.int 1),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203358
   description := "RUBI 2.3 #44"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:44" "2 Exponentials/2.3 Miscellaneous exponentials.m#44"
@@ -638,7 +819,11 @@ def rule49 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 2))) (.pow (.var "F") (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))))]
   independent := ["d", "e", "m", "F", "a", "b", "c"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "c")) (.var "d"))) (.int 0),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203359
   description := "RUBI 2.3 #45"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:45" "2 Exponentials/2.3 Miscellaneous exponentials.m#45"
@@ -664,6 +849,13 @@ def rule53 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))]
   substs := [("I1", (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))]
   independent := ["F", "e", "c", "d", "n", "a", "b", "p"]
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203363
   description := "RUBI 2.3 #48"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:48" "2 Exponentials/2.3 Miscellaneous exponentials.m#48"
@@ -676,7 +868,18 @@ def rule54 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.pow (.var "G") (.app2 .mul (.var "h") (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.var "m")) (.pow (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))) (.var "p"))))]
   independent := ["G", "h", "f", "g", "m", "a", "b", "F", "e", "c", "d", "n", "p"]
-  conditions := [.eq (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "n")) (.app1 .ln (.var "F"))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.var "m")) (.app1 .ln (.var "G")))]
+  conditions := [.eq (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "n")) (.app1 .ln (.var "F"))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.var "m")) (.app1 .ln (.var "G"))),
+    .ne (.var "h") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "G") (.int 1),
+    .ne (.var "F") (.int 1)]
   priority := 203364
   description := "RUBI 2.3 #49"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:49" "2 Exponentials/2.3 Miscellaneous exponentials.m#49"
@@ -704,7 +907,16 @@ def rule59 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "G") (.app2 .mul (.var "h") (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))) (.var "p"))))]
   independent := ["G", "h", "f", "g", "a", "b", "F", "e", "c", "d", "p"]
   conditions := [.or (.nint (.var "p")) (.ge (.var "p") (.int 0)),
-    .ge (.int 0) (.var "a")]
+    .ge (.int 0) (.var "a"),
+    .ne (.var "h") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "G") (.int 1),
+    .ne (.var "F") (.int 1)]
   priority := 203369
   description := "RUBI 2.3 #52"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:52" "2 Exponentials/2.3 Miscellaneous exponentials.m#52"
@@ -774,6 +986,12 @@ def rule84 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app1 .ln (.var "F"))) (.app2 .mul (.var "x") (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "f")) (.app1 .ln (.var "F"))) (.pow (.var "x") (.int 2))))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))]
   independent := ["F", "f", "a", "b", "c", "d", "e", "n"]
+  conditions := [.ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203392
   description := "RUBI 2.3 #69"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:69" "2 Exponentials/2.3 Miscellaneous exponentials.m#69"
@@ -787,7 +1005,15 @@ def rule85 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app1 .ln (.var "F"))) (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.var "x")) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "f")) (.app1 .ln (.var "F"))) (.pow (.var "x") (.int 2))))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))]
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203393
   description := "RUBI 2.3 #70"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:70" "2 Exponentials/2.3 Miscellaneous exponentials.m#70"
@@ -802,7 +1028,14 @@ def rule86 : CRule where
   substs := [("I1", (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))]
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203394
   description := "RUBI 2.3 #71"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:71" "2 Exponentials/2.3 Miscellaneous exponentials.m#71"
@@ -827,7 +1060,13 @@ def rule88 : CRule where
   result := (.app2 .mul (.pow (.var "c") (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F")))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.var "n")) (.app1 .ln (.var "F")))) (.pow (.var "F") (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "f")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "f")) (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))) (.int 2)))))))]
   independent := ["F", "f", "a", "b", "c", "d", "e", "n"]
-  conditions := [.int (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F")))]
+  conditions := [.int (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203396
   description := "RUBI 2.3 #73"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:73" "2 Exponentials/2.3 Miscellaneous exponentials.m#73"
@@ -840,7 +1079,13 @@ def rule89 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F")))) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.var "n")) (.app1 .ln (.var "F")))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.var "n")) (.app1 .ln (.var "F")))) (.pow (.var "F") (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "f")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "f")) (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))) (.int 2)))))))]
   independent := ["F", "f", "a", "b", "c", "d", "e", "n"]
-  conditions := [.nint (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F")))]
+  conditions := [.nint (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203397
   description := "RUBI 2.3 #74"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:74" "2 Exponentials/2.3 Miscellaneous exponentials.m#74"
@@ -855,7 +1100,15 @@ def rule90 : CRule where
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0),
     .int (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))),
-    .or (.int (.var "m")) (.eq (.var "h") (.var "e"))]
+    .or (.int (.var "m")) (.eq (.var "h") (.var "e")),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203398
   description := "RUBI 2.3 #75"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:75" "2 Exponentials/2.3 Miscellaneous exponentials.m#75"
@@ -870,7 +1123,14 @@ def rule92 : CRule where
   substs := [("I1", (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))]
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203400
   description := "RUBI 2.3 #77"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:77" "2 Exponentials/2.3 Miscellaneous exponentials.m#77"
@@ -896,7 +1156,12 @@ def rule94 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.pow (.var "x") (.int (-1)))))]
   substs := [("I1", (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))]
   independent := ["a", "b", "F", "e", "c", "d", "n"]
-  conditions := [.gt (.var "a") (.int 0)]
+  conditions := [.gt (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203402
   description := "RUBI 2.3 #79"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:79" "2 Exponentials/2.3 Miscellaneous exponentials.m#79"
@@ -909,7 +1174,11 @@ def rule97 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a") (.pow (.var "F") (.var "v"))) (.var "n")) (.pow (.pow (.var "F") (.app2 .mul (.var "n") (.var "v"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.var "u") (.pow (.var "F") (.app2 .mul (.var "n") (.var "v")))))]
   independent := ["u", "a", "F", "v", "n"]
-  conditions := [.nint (.var "n")]
+  conditions := [.nint (.var "n"),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "v") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203404
   description := "RUBI 2.3 #81"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:81" "2 Exponentials/2.3 Miscellaneous exponentials.m#81"
@@ -926,7 +1195,14 @@ def rule108 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "e")) (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "C")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))))) (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "C") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203415
   description := "RUBI 2.3 #86"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:86" "2 Exponentials/2.3 Miscellaneous exponentials.m#86"
@@ -943,7 +1219,14 @@ def rule109 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+    .gt (.var "n") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "C") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203416
   description := "RUBI 2.3 #87"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:87" "2 Exponentials/2.3 Miscellaneous exponentials.m#87"
@@ -1018,7 +1301,9 @@ def rule1 : CRule where
   body := (.pow (.pow (.var "F") (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x")))) (.var "n"))
   result := (.app2 .mul (.pow (.pow (.var "F") (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x")))) (.var "n")) (.pow (.app2 .mul (.app2 .mul (.var "n") (.app1 .ln (.var "F"))) (.var "v1")) (.int (-1))))
   independent := ["F", "v0", "v1", "n"]
-  conditions := [.ne (.var "v1") (.int 0)]
+  conditions := [.ne (.var "v1") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203311
   description := "Rubi 4.17.3.0 2.3 #1"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#1"
@@ -1031,7 +1316,11 @@ def rule4 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.var "g") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.var "F") (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))))) (.pow (.app2 .mul (.app2 .mul (.var "v1") (.var "e")) (.app1 .ln (.var "F"))) (.int (-1))))
   independent := ["d", "e", "m", "f", "g", "F", "v0", "v1"]
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "e") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "v1")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g")))) (.app1 .ln (.var "F")))) (.int 0),
-    .ne (.var "v1") (.int 0)]
+    .ne (.var "v1") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203314
   description := "Rubi 4.17.3.0 2.3 #4"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#4"
@@ -1046,7 +1335,13 @@ def rule7 : CRule where
   conditions := [.eq (.var "e") (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.app2 .add (.var "n") (.int 1))),
     .eq (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.var "v1") (.var "e")) (.app1 .ln (.var "F"))),
     .ne (.var "n") (.int (-1)),
-    .ne (.var "v1") (.int 0)]
+    .ne (.var "v1") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203317
   description := "Rubi 4.17.3.0 2.3 #7"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#7"
@@ -1061,7 +1356,14 @@ def rule8 : CRule where
   conditions := [.eq (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.app2 .add (.var "n") (.int 1))),
     .eq (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.var "v1") (.var "e")) (.app1 .ln (.var "F"))),
     .ne (.var "n") (.int (-1)),
-    .ne (.var "v1") (.int 0)]
+    .ne (.var "v1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203318
   description := "Rubi 4.17.3.0 2.3 #8"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#8"
@@ -1138,7 +1440,11 @@ def rule72 : CRule where
     .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
     .int (.var "m"),
     .gt (.var "m") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203380
   description := "RUBI 2.3 #99"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:99" "2 Exponentials/2.3 Miscellaneous exponentials.m#99"
@@ -1157,7 +1463,11 @@ def rule73 : CRule where
     .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
     .int (.var "m"),
     .gt (.var "m") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203381
   description := "RUBI 2.3 #100"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:100" "2 Exponentials/2.3 Miscellaneous exponentials.m#100"
@@ -1176,7 +1486,13 @@ def rule74 : CRule where
     .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
     .int (.var "m"),
     .gt (.var "m") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "i") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203382
   description := "RUBI 2.3 #101"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:101" "2 Exponentials/2.3 Miscellaneous exponentials.m#101"
@@ -1191,7 +1507,12 @@ def rule76 : CRule where
   independent := ["u", "a", "b", "F", "v0", "v1", "c", "w"]
   conditions := [.eq (.var "w") (.app2 .mul (.int (-1)) (.var "v0")),
     .eq (.int 0) (.app2 .mul (.int (-1)) (.var "v1")),
-    .ne (.var "v1") (.int 0)]
+    .ne (.var "v1") (.int 0),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203384
   description := "Rubi 4.17.3.0 2.3 #76"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#76"
@@ -1207,7 +1528,11 @@ def rule101 : CRule where
   conditions := [.int (.var "n"),
     .gt (.int 0) (.var "n"),
     .ne (.var "v1") (.int 0),
-    .ne (.var "w1") (.int 0)]
+    .ne (.var "w1") (.int 0),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203408
   description := "RUBI 2.3 #82"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:82" "2 Exponentials/2.3 Miscellaneous exponentials.m#82"
@@ -1223,7 +1548,12 @@ def rule102 : CRule where
   conditions := [.int (.var "n"),
     .gt (.int 0) (.var "n"),
     .ne (.var "v1") (.int 0),
-    .ne (.var "w1") (.int 0)]
+    .ne (.var "w1") (.int 0),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "F") (.int 1),
+    .ne (.var "G") (.int 1)]
   priority := 203409
   description := "RUBI 2.3 #83"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:83" "2 Exponentials/2.3 Miscellaneous exponentials.m#83"
@@ -1238,7 +1568,11 @@ def rule103 : CRule where
   independent := ["u", "a", "F", "v0", "v1", "b", "w0", "w1", "n"]
   conditions := [.nint (.var "n"),
     .ne (.var "v1") (.int 0),
-    .ne (.var "w1") (.int 0)]
+    .ne (.var "w1") (.int 0),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203410
   description := "RUBI 2.3 #84"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:84" "2 Exponentials/2.3 Miscellaneous exponentials.m#84"
@@ -1253,7 +1587,12 @@ def rule104 : CRule where
   independent := ["u", "a", "F", "v0", "v1", "b", "G", "w0", "w1", "n"]
   conditions := [.nint (.var "n"),
     .ne (.var "v1") (.int 0),
-    .ne (.var "w1") (.int 0)]
+    .ne (.var "w1") (.int 0),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "F") (.int 1),
+    .ne (.var "G") (.int 1)]
   priority := 203411
   description := "RUBI 2.3 #85"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:85" "2 Exponentials/2.3 Miscellaneous exponentials.m#85"
@@ -1268,7 +1607,12 @@ def listRule61 : CRule where
   independent := ["u", "a", "b", "F", "v0", "v1", "c", "w"]
   conditions := [.eq (.var "w") (.app2 .mul (.int (-1)) (.var "v0")),
     .eq (.int 0) (.app2 .mul (.int (-1)) (.var "v1")),
-    .ne (.var "v1") (.int 0)]
+    .ne (.var "v1") (.int 0),
+    .ne (.var "u") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203428
   description := "RUBI 2.3 #61"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:61" "2 Exponentials/2.3 Miscellaneous exponentials.m#61"
@@ -1283,7 +1627,10 @@ def listRule90 : CRule where
   conditions := [.ne (.var "u1") (.int 0),
     .ne (.var "v1") (.int 0),
     .ne (.var "w1") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "u1") (.var "w1")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "v1")) (.var "c")) (.app2 .add (.app2 .mul (.var "u1") (.var "w0")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "u0")) (.var "w1")))) (.app1 .ln (.var "F")))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "u1") (.var "w1")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "v1")) (.var "c")) (.app2 .add (.app2 .mul (.var "u1") (.var "w0")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "u0")) (.var "w1")))) (.app1 .ln (.var "F")))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203429
   description := "RUBI 2.3 #90"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:90" "2 Exponentials/2.3 Miscellaneous exponentials.m#90"

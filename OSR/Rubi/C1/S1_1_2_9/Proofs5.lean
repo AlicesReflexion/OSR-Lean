@@ -28,20 +28,6 @@ namespace OSR.Rubi.S1_1_2_9
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.1.2.9 #179 fails over `ℝ` at `e = 0`, `n = 3`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule114_fractional_counterexample_real : ¬rule114.HoldsF .real :=
-  by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule114 h (by simp [rule114, List.lookup])
-    (fun s => if s = "e" then 0 else if s = "n" then 3 else 1)
-    (by real_defined [rule114])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule114, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule114] at hΦ
-
 end
 
 section

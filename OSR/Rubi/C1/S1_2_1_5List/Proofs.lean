@@ -59,7 +59,10 @@ open OSR OSR.Calculus
 def listRule7_nondegenerate : CRule :=
   { listRule7 with
     id := listRule7.id ++ "_nondegenerate"
-    conditions := listRule7.conditions ++ [.ne (.var "a") (.int 0), .ne
+    conditions := [.ne (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "d")) (.var "f"))) (.int 0),
+    .gt (.int (-1)) (.var "p"),
+    .gt (.var "q") (.int 0),
+    .or (.nint (.var "q")) (.ge (.int 0) (.var "q"))] ++ [.ne (.var "a") (.int 0), .ne
       (.var "c") (.int 0)] }
 
 end

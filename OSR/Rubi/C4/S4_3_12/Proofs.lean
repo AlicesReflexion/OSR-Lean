@@ -47,15 +47,6 @@ local macro "source_complex_near" r:ident e:ident : tactic =>
        repeat' apply And.intro
        all_goals first | (apply _root_.OSR.Rubi.S4_3_9.nearNonzero; fun_prop; norm_num) | assumption | (filter_upwards with w; simp)))
 
-noncomputable def env_rubi_4_3_12_r4 : String → ℂ := (fun s => if s = "a" ∨ s = "e" then 1 else 0)
-
-/-- complex: counterexample at x=1 with a=1, e=1, other parameters 0. The source conditions hold and the integrand is defined near x=1. The proposed primitive is undefined (Lean theorem OSR.SourceComplex.rubi_4_3_12_r4_refuted_complex). -/
-theorem rule4_counterexample_complex : ¬ rule4.Holds .complex := by
-  apply not_antiderivHoldsUnder env_rubi_4_3_12_r4 (1)
-  · cnorm rule4 env_rubi_4_3_12_r4
-  · source_complex_near rule4 env_rubi_4_3_12_r4
-  · cnorm rule4 env_rubi_4_3_12_r4
-
 end
 
 section
@@ -64,7 +55,7 @@ open OSR OSR.Calculus Filter Topology
 
 def rule6_sourceNondegenerate : CRule := { rule6_source with
   id := "integration.source_4_3_12_r6_nondegenerate"
-  conditions := rule6_source.conditions ++ [.eq (.var "e") (.int 0)] }
+  conditions := [(.ne (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_z 2) (Toolkit.Statements.Helpers.integrationRecovered_v "c")) (Toolkit.Statements.Helpers.integrationRecovered_v "d")) (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_z (-1)) (Toolkit.Statements.Helpers.integrationRecovered_v "b")) (Toolkit.Statements.Helpers.integrationRecovered_v "e"))) (Toolkit.Statements.Helpers.integrationRecovered_z 0))] ++ [.eq (.var "e") (.int 0)] }
 
 theorem rule6_sourceNondegenerate_complex : rule6_sourceNondegenerate.Holds .complex := by
   show AntiderivRecHolds Interp.complex "x" rule6_sourceNondegenerate.conditions rule6_sourceNondegenerate.body rule6_sourceNondegenerate.result rule6_sourceNondegenerate.integrals
@@ -96,20 +87,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.i
 open OSR OSR.Calculus Filter Topology
 
 def cot (s : String) : ℂ := if s = "b" ∨ s = "e" then 1 else 0
-
-/-- counterexample: over ℝ, at x=0 with a=-1, b=0, c=1, d=-1, e=0, other parameters 0. The source conditions hold and the integrand is defined near x=0. The result is undefined (Lean theorem OSR.SourceChecks.rubi_4_3_12_r6_refuted_real). counterexample: The cotangent source is defined near π/2 and the result divides by c=0. -/
-theorem rule6_source_counterexample_complex : ¬ rule6_source.Holds .complex := by
-  apply SourceComplex.badRec rule6_source rfl cot (Real.pi/2 : ℂ)
-  · intro j hj
-    simp only [rule6_source, List.mem_cons, List.not_mem_nil, or_false] at hj
-    subst j
-    rfl
-  · norm_num [rule6_source, cot, Cond.Holds, Defined, eval, Interp.complex, Complex.I_sq]
-  · have near := (Complex.continuous_sin.continuousAt (x := (Real.pi/2:ℂ))).eventually_ne (by rw [Complex.sin_pi_div_two]; norm_num : Complex.sin (Real.pi/2:ℂ) ≠ 0)
-    filter_upwards [near] with w hw
-    norm_num [rule6_source, cot, Cond.Holds, Defined, eval, Interp.complex, Complex.I_sq, hw]
-  · intro Φ
-    norm_num [rule6_source, cot, Cond.Holds, Defined, eval, Interp.complex, Complex.I_sq, recEnv]
 
 end
 
@@ -159,28 +136,6 @@ local macro "source_norm" r:ident e:ident : tactic =>
 local macro "on_source" r:ident e:ident : tactic =>
   `(tactic| (source_norm $r:ident $e:ident <;> (repeat' constructor) <;> finish_source))
 
-noncomputable def env_rubi_4_3_12_r6 (s : String) : ℝ := if s = "a" then -1 else if s = "c" then 1 else if s = "d" then -1 else 0
-
-/-- counterexample: over ℝ, at x=0 with a=-1, b=0, c=1, d=-1, e=0, other parameters 0. The source conditions hold and the integrand is defined near x=0. The result is undefined (Lean theorem OSR.SourceChecks.rubi_4_3_12_r6_refuted_real). -/
-theorem rule6_source_counterexample_real : ¬ rule6_source.Holds .real := by
-  apply Toolkit.badRec rule6_source rfl env_rubi_4_3_12_r6 0
-  · intro i hi
-    simp only [rule6_source, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    rfl
-  · source_norm rule6_source env_rubi_4_3_12_r6
-  · filter_upwards [Ioo_mem_nhds (show (0 : ℝ)-1/8 < 0 by norm_num) (show (0 : ℝ) < 0+1/8 by norm_num)] with w hw
-    obtain ⟨hl, hu⟩ := hw
-    have negSin : Real.sin (-1 + w^2) ≠ 0 := by
-      have small : w^2 < 1 := by nlinarith [mul_pos (sub_pos.mpr hl) (sub_pos.mpr hu)]
-      have pos := Real.sin_pos_of_pos_of_lt_pi (show 0 < 1-w^2 by linarith) (show 1-w^2 < Real.pi by nlinarith [Real.pi_gt_three, sq_nonneg w])
-      rw [show -1+w^2 = -(1-w^2) by ring, Real.sin_neg]
-      exact neg_ne_zero.mpr pos.ne'
-    on_source rule6_source env_rubi_4_3_12_r6
-  · intro Φ
-    source_norm rule6_source env_rubi_4_3_12_r6
-    exact Toolkit.real_sin_one_pos.le
-
 end
 
 section
@@ -190,14 +145,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- counterexample: at a = 1, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi4312r4_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule4_counterexample_real : ¬ rule4.Holds .real := by
-  show ¬ AntiderivHoldsUnder Interp.real "x" rule4.conditions rule4.body rule4.result
-  refine not_antiderivHoldsUnder (fun s => if s = "a" ∨ s = "e" then 1 else 0) (1 : ℝ) (by simp [rule4, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | (norm_num [Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat]; done) | (intro h; have := Real.sin_pos_of_pos_of_lt_pi (by norm_num : (0:ℝ) < 1) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.sin_pos_of_pos_of_lt_pi (by norm_num : (0:ℝ) < 2) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.sin_pos_of_pos_of_lt_pi (by norm_num : (0:ℝ) < 3) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.sinh_pos_iff.2 (by norm_num : (0:ℝ) < 1); linarith) | (intro h; have := Real.sinh_pos_iff.2 (by norm_num : (0:ℝ) < 2); linarith) | (intro h; have := Real.sinh_pos_iff.2 (by norm_num : (0:ℝ) < 3); linarith) | (intro h; have := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩ (x := 1); linarith) | (intro h; have := Real.cos_neg_of_pi_div_two_lt_of_lt (x := 2) (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.cos_neg_of_pi_div_two_lt_of_lt (x := 3) (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three]); linarith) | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule4, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | (norm_num [Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat]; done) | (intro h; have := Real.sin_pos_of_pos_of_lt_pi (by norm_num : (0:ℝ) < 1) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.sin_pos_of_pos_of_lt_pi (by norm_num : (0:ℝ) < 2) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.sin_pos_of_pos_of_lt_pi (by norm_num : (0:ℝ) < 3) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.sinh_pos_iff.2 (by norm_num : (0:ℝ) < 1); linarith) | (intro h; have := Real.sinh_pos_iff.2 (by norm_num : (0:ℝ) < 2); linarith) | (intro h; have := Real.sinh_pos_iff.2 (by norm_num : (0:ℝ) < 3); linarith) | (intro h; have := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩ (x := 1); linarith) | (intro h; have := Real.cos_neg_of_pi_div_two_lt_of_lt (x := 2) (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three]); linarith) | (intro h; have := Real.cos_neg_of_pi_div_two_lt_of_lt (x := 3) (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three]); linarith) | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) ?_
-  intro h
-  simp [rule4, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
 end
 
 section
@@ -206,22 +153,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-/-- counterexample: at d = 1, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi4312r3_counterexample_real and rubi4312r3_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule3_counterexample_real : ¬ rule3.Holds .real := by
-  show ¬ AntiderivHoldsUnder Interp.real "x" rule3.conditions rule3.body rule3.result
-  refine not_antiderivHoldsUnder (fun s => if s = "d" ∨ s = "e" then 1 else 0) (1 : ℝ) (by simp [rule3, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [rule3, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ?_
-  intro h
-  simp [rule3, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
-
-/-- counterexample: at d = 1, e = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi4312r3_counterexample_real and rubi4312r3_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule3_counterexample_complex : ¬ rule3.Holds .complex := by
-  show ¬ AntiderivHoldsUnder Interp.complex "x" rule3.conditions rule3.body rule3.result
-  refine not_antiderivHoldsUnder (fun s => if s = "d" ∨ s = "e" then 1 else 0) (1 : ℂ) (by simp [rule3, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [rule3, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ?_
-  intro h
-  simp [rule3, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
 
 end
 
@@ -229,25 +160,6 @@ section
 set_option linter.unusedSimpArgs false
 open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-/-- **Counterexample** to `rule5`: at b = e = 1 and the other metavariables 0 the condition 2 c d - b e ≠ 0 holds and the integrand is defined near x = 0, but (2 c)^(-1) is not. -/
-theorem linTanTrinom_not (I : Interp 𝕜) (hnear : ∀ᶠ w in 𝓝 (0 : 𝕜), I.tanDefined w) :
-    ¬ AntiderivRecHolds I "x" rule5.conditions rule5.body rule5.result rule5.integrals := by
-  refine not_antiderivRecHolds_result (fun s => if s = "b" ∨ s = "e" then 1 else 0) 0 (by simp [rule5, Cond.Holds, Defined, eval, Toolkit.toInt_zero, Toolkit.toInt_one, Toolkit.toInt_two, Toolkit.toInt_neg_one]) (by filter_upwards [hnear] with w hw; simpa [rule5, Defined, eval, Toolkit.toInt_zero, Toolkit.toInt_one, Toolkit.toInt_two, Toolkit.toInt_neg_one] using hw)
-    (fun _ w => w * eval I (Function.update (fun s => if s = "b" ∨ s = "e" then 1 else 0) "x" 0) (rule5.integrals.head!.2)) ?_ ?_
-  · simp only [rule5, List.mem_cons, List.not_mem_nil, or_false, forall_eq]
-    exact hasDerivAt_mul_const _
-  · intro h
-    simp only [rule5, Defined, eval, Interp.toInt?_cast] at h
-    simp [recEnv, Toolkit.toInt_zero, Toolkit.toInt_one, Toolkit.toInt_two, Toolkit.toInt_neg_one] at h
-
-/-- counterexample: at b = e = 1 and the other metavariables 0 the condition 2 c d - b e ≠ 0 holds and the integrand is defined near x = 0, but (2 c)^(-1) is not (Lean theorems linTanTrinom_counterexample_real and linTanTrinom_counterexample_complex). The rule needs c ≠ 0, which this migration does not add. -/
-theorem rule5_counterexample_real : ¬ rule5.Holds .real :=
-  linTanTrinom_not Interp.real (by simpa [Interp.real] using Real.continuous_cos.continuousAt.eventually_ne (by simp : Real.cos 0 ≠ 0))
-
-/-- counterexample: at b = e = 1 and the other metavariables 0 the condition 2 c d - b e ≠ 0 holds and the integrand is defined near x = 0, but (2 c)^(-1) is not (Lean theorems linTanTrinom_counterexample_real and linTanTrinom_counterexample_complex). The rule needs c ≠ 0, which this migration does not add. -/
-theorem rule5_counterexample_complex : ¬ rule5.Holds .complex :=
-  linTanTrinom_not Interp.complex (by simpa [Interp.complex] using Complex.continuous_cos.continuousAt.eventually_ne (by simp : Complex.cos 0 ≠ 0))
 
 end
 

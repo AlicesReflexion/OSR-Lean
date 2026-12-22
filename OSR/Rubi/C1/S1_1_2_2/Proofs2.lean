@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.WeakerConditions
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
@@ -109,19 +110,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
-/-- 1.1.2.2 #36 fails over `ℝ` at `a = 0`, `p = -2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rule35_fractional_counterexample_real : ¬rule35.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    rule35 h (by simp [rule35, List.lookup])
-    (fun s => if s = "a" then 0 else if s = "p" then -2 else 1)
-    (by real_defined [rule35])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [rule35, h0, h0.ne', pow_pos h0 2])
-  real_defined [rule35] at hΦ
-
 end
 
 section
@@ -192,7 +180,8 @@ open OSR OSR.Calculus
 def rule35_nondegenerate : CRule :=
   { rule35 with
     id := rule35.id ++ "_nondegenerate"
-    conditions := rule35.conditions ++ [.ne (.var "a") (.int 0)] }
+    conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))),
+    .gt (.int (-1)) (.var "p")] ++ [.ne (.var "a") (.int 0)] }
 
 end
 
@@ -307,3 +296,15 @@ theorem rule30_fractional_complex : rule30.HoldsF .complex :=
 end
 
 end OSR.Rubi.S1_1_2_2
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.S1_1_2_2.rule35_fractional_complex : OSR.Rubi.S1_1_2_2.rule35.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_2.rule35_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule35, OSR.Rubi.S1_1_2_2.rule35_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule35_nondegenerate_fractional_complex
+
+theorem OSR.Rubi.S1_1_2_2.rule35_fractional_real : OSR.Rubi.S1_1_2_2.rule35.HoldsF .real :=
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_2.rule35_nondegenerate) rfl []
+    (by simp [OSR.Rubi.S1_1_2_2.rule35, OSR.Rubi.S1_1_2_2.rule35_nondegenerate]) (by simp)
+    OSR.Rubi.S1_1_2_2.rule35_nondegenerate_fractional_real

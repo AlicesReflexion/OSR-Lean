@@ -43,7 +43,7 @@ set_option linter.unusedSimpArgs false
 
 def rule5_nondegenerate : CRule := { rule5 with
   id := rule5.id ++ "_nondegenerate"
-  conditions := rule5.conditions ++ [(.eq (.pow (.var "g") (.var "n")) (.pow (.var "g") (.var "n"))), (.eq (.pow (.var "g") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "g") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "n")))))] }
+  conditions := [(.int (.var "n"))] ++ [(.eq (.pow (.var "g") (.var "n")) (.pow (.var "g") (.var "n"))), (.eq (.pow (.var "g") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "g") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "n")))))] }
 
 end
 
@@ -160,44 +160,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
-
-/-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule5_counterexample_real : ¬ rule5.Holds .real := by
-  let env : String → ℝ := fun s => if s = "e" then Real.pi/4 else if s = "f" then 0 else if s = "m" then 0 else if s = "p" then 0 else if s = "n" then -1 else if s = "c" then 1 else if s = "d" then 0 else if s = "g" then 0 else 1
-  intro valid
-  have gs : ∀ c ∈ rule5.conditions,c.Holds .real env := by norm_num [rule5,env,Cond.Holds, Defined, eval, Interp.real,Fn.sec,Fn.csc,Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,Real.sin_pi_div_four,Real.cos_pi_div_four]
-  have src : ∀ᶠ v in 𝓝 (0:ℝ),Defined .real (Function.update env "x" v) rule5.body := by
-    filter_upwards with y
-    norm_num [rule5,env,Cond.Holds, Defined, eval, Interp.real,Fn.sec,Fn.csc,Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,Real.sin_pi_div_four,Real.cos_pi_div_four]
-  let H := rule5.integrals[0]!.2
-  let k := eval .real (Function.update env "x" 0) H
-  have slope : ∀ i ∈ rule5.integrals,HasDerivAt (fun v:ℝ => k*v) (eval .real (Function.update env "x" 0) i.2) 0 := by
-    intro i hi
-    simp only [rule5,List.mem_singleton] at hi
-    subst i
-    simpa [k,H,rule5] using (hasDerivAt_id' 0).const_mul k
-  have bad := ((valid env gs 0 src).2 (fun _ x => k*x) slope).1.self_of_nhds
-  norm_num [rule5,env,Cond.Holds, Defined, eval, Interp.real,Fn.sec,Fn.csc,Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,Real.sin_pi_div_four,Real.cos_pi_div_four,recEnv] at bad
-
-/-- counterexample over ℂ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rule5_counterexample_complex : ¬ rule5.Holds .complex := by
-  let env : String → ℂ := fun s => if s = "e" then (Real.pi/4:ℝ) else if s = "f" then 0 else if s = "m" then 0 else if s = "p" then 0 else if s = "n" then -1 else if s = "c" then 1 else if s = "d" then 0 else if s = "g" then 0 else 1
-  intro valid
-  have gs : ∀ c ∈ rule5.conditions,c.Holds .complex env := by norm_num [rule5,env,Cond.Holds, Defined, eval, Interp.complex,Fn.sec,Fn.csc,Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,Real.sin_pi_div_four,Real.cos_pi_div_four,← Complex.ofReal_sin,← Complex.ofReal_cos,Complex.tan_eq_sin_div_cos]
-  have src : ∀ᶠ v in 𝓝 (0:ℂ),Defined .complex (Function.update env "x" v) rule5.body := by
-    filter_upwards with y
-    norm_num [rule5,env,Cond.Holds, Defined, eval, Interp.complex,Fn.sec,Fn.csc,Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,Real.sin_pi_div_four,Real.cos_pi_div_four,← Complex.ofReal_sin,← Complex.ofReal_cos,Complex.tan_eq_sin_div_cos]
-    rw [← Complex.ofReal_ofNat 4, ← Complex.ofReal_div, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-    norm_num [Real.sin_pi_div_four,Real.cos_pi_div_four]
-  let H := rule5.integrals[0]!.2
-  let k := eval .complex (Function.update env "x" 0) H
-  have slope : ∀ i ∈ rule5.integrals,HasDerivAt (fun v:ℂ => k*v) (eval .complex (Function.update env "x" 0) i.2) 0 := by
-    intro i hi
-    simp only [rule5,List.mem_singleton] at hi
-    subst i
-    simpa [k,H,rule5] using (hasDerivAt_id' 0).const_mul k
-  have bad := ((valid env gs 0 src).2 (fun _ x => k*x) slope).1.self_of_nhds
-  norm_num [rule5,env,Cond.Holds, Defined, eval, Interp.complex,Fn.sec,Fn.csc,Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,Real.sin_pi_div_four,Real.cos_pi_div_four,← Complex.ofReal_sin,← Complex.ofReal_cos,Complex.tan_eq_sin_div_cos,recEnv] at bad
 
 end
 
