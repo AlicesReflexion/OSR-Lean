@@ -36,6 +36,7 @@ def listRule46 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "nn") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "x") (.var "n"))))]
   priority := 203095
   description := "RUBI 1.3.3 #46"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:46" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#46"

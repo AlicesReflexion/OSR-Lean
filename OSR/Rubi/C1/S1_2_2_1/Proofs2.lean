@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -414,3 +416,62 @@ theorem OSR.Rubi.S1_2_2_1.rule30_real : OSR.Rubi.S1_2_2_1.rule30.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_2_1.rule30_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_2_1
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule33_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule33.conditions rule33.body rule33.result rule33.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule33, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hQ, hc0, -⟩ := hc
+  obtain ⟨h1, h0⟩ := hF
+  have hY := L.of_root_ne h1 h0
+  have hQ1 := L.root_lt _ hQ
+  have hQ2 := L.root_sq _ (L.root_of_pos _ hQ).1
+  have hs : I.lt 0 (-1 * c) := by
+    rw [neg_one_mul]
+    exact L.lt_neg _ hc0
+  have hS1 := L.root_lt _ hs
+  have hS2 := L.root_sq _ (L.root_of_pos _ hs).1
+  have hS3 := (L.root_of_pos _ hs).1
+  have hQ3 := (L.root_of_pos _ hQ).1
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = Q at *
+  generalize I.root (-1 * c) 2 = S at *
+  have h2S : I.lt 0 (2 * S) := L.lt_mul _ _ (L.lt_ofNat 2) hS1
+  have h4 : (b + Q + 2 * c * x ^ 2) * (-1 * b + Q + -1 * 2 * c * x ^ 2) =
+      2 * S * (2 * S) * (a + b * x ^ 2 + c * x ^ 4) := by
+    linear_combination hQ2 - 4 * (a + b * x ^ 2 + c * x ^ 4) * hS2
+  have hE := L.lt_mul _ _ h2S h2S
+  have hE0 := (L.root_of_pos _ hE).2
+  have h5 := L.scale_mul _ _ 2⁻¹ (.inr hE) hE0 (L.root_pow _ 2⁻¹ h1 hY)
+  have h6 := L.root_of_half _ _ 1 h5 (by norm_num [← two_mul])
+  obtain ⟨-, h7⟩ := L.root_scale _ _ hE h6
+  rw [L.root_mul_self h2S] at h7
+  rw [← h4] at h6 h7
+  have h8 := L.root_conj (b + Q + 2 * c * x ^ 2) (-1 * b + Q + -1 * 2 * c * x ^ 2) Q Q hQ1 hQ1
+    (by ring)
+  obtain ⟨h9, h10⟩ := h8.1.1 h6
+  rw [h8.2 h6] at h7
+  have h11 := (L.root_of_pos _ h2S).2
+  have h13 := (L.root_of_pos _ hS1).2
+  have h12 := mul_ne_zero h11 h0
+  rw [h7]
+  exact ⟨⟨⟨⟨hQ3, h9⟩, hQ3, h10⟩, h12⟩, hS3, by field_simp⟩
+
+theorem rule33_fractional_real : rule33.HoldsF .real := rule33_linear NearLaws.real
+
+theorem rule33_fractional_complex : rule33.HoldsF .complex := rule33_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_2_2_1

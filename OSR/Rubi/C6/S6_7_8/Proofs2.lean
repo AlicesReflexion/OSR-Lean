@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -1029,3 +1031,271 @@ theorem OSR.Rubi.S6_7_8.rule54_real : OSR.Rubi.S6_7_8.rule54.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S6_7_8.rule54_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S6_7_8
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule31_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule31.conditions rule31.body rule31.result rule31.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule31, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨⟨h1, -⟩, h2⟩ := hF
+  have p1 := L.exp_ln_mul (2 * b * d) h1
+  have h3 : I.exp (2 * a * d) * P.pow x (2 * b * d) =
+      I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x)) := by
+    rw [p1.2, ← L.fn.exp_add, ← L.fn.exp_add]; exact congrArg I.exp (by ring)
+  have h4 := L.one_add_pos _ (L.lt_mul _ _ (L.exp_pos (d * (a + b * I.ln x)))
+    (L.exp_pos (d * (a + b * I.ln x))))
+  have h5 := (L.root_of_pos _ h4).2
+  have h6 : -1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x)) =
+      (1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x))) *
+        I.fn .tanh (d * (a + b * I.ln x)) := by
+    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
+    rw [L.fn.tanh_eq, L.fn.sinh_exp, L.fn.cosh_exp]
+    generalize I.exp (d * (a + b * I.ln x)) = X at *
+    rw [show (X + X⁻¹) * 2⁻¹ = (1 + X * X) * (X⁻¹ * 2⁻¹) by field_simp; ring, mul_inv]
+    have h8 : 1 + X ^ 2 ≠ 0 := by rwa [pow_two]
+    field_simp
+    ring
+  have h7 := L.scale_mul _ _ p (.inr h4) h5 h2
+  obtain ⟨h8, -, h9⟩ := L.scale _ _ p (.inr h4) h7
+  have h10 := L.pow_ne h8
+  rw [h3, h6, h9]
+  refine ⟨⟨⟨p1.1, h7⟩, ⟨p1.1, h8⟩, h10⟩, ?_⟩
+  generalize P.pow (1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x))) p = D at *
+  field_simp
+
+theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear LnLaws.real
+
+theorem rule35_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule35.conditions rule35.body rule35.result rule35.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule35, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨h0, ⟨h1, -⟩, h2⟩ := hF
+  have p1 := L.exp_ln_mul (2 * b * d) h1
+  have h3 : I.exp (2 * a * d) * P.pow x (2 * b * d) =
+      I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x)) := by
+    rw [p1.2, ← L.fn.exp_add, ← L.fn.exp_add]; exact congrArg I.exp (by ring)
+  have h4 := L.one_add_pos _ (L.lt_mul _ _ (L.exp_pos (d * (a + b * I.ln x)))
+    (L.exp_pos (d * (a + b * I.ln x))))
+  have h5 := (L.root_of_pos _ h4).2
+  have h6 : -1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x)) =
+      (1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x))) *
+        I.fn .tanh (d * (a + b * I.ln x)) := by
+    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
+    rw [L.fn.tanh_eq, L.fn.sinh_exp, L.fn.cosh_exp]
+    generalize I.exp (d * (a + b * I.ln x)) = X at *
+    rw [show (X + X⁻¹) * 2⁻¹ = (1 + X * X) * (X⁻¹ * 2⁻¹) by field_simp; ring, mul_inv]
+    have h8 : 1 + X ^ 2 ≠ 0 := by rwa [pow_two]
+    field_simp
+    ring
+  have h7 := L.scale_mul _ _ p (.inr h4) h5 h2
+  obtain ⟨h8, -, h9⟩ := L.scale _ _ p (.inr h4) h7
+  have h10 := L.pow_ne h8
+  rw [h3, h6, h9]
+  refine ⟨⟨⟨h0, p1.1, h7⟩, ⟨p1.1, h8⟩, h10⟩, ?_⟩
+  generalize P.pow (1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x))) p = D at *
+  field_simp
+
+theorem rule35_fractional_real : rule35.HoldsF .real := rule35_linear LnLaws.real
+
+theorem rule39_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule39.conditions rule39.body rule39.result rule39.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule39, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨⟨h1, -⟩, h2⟩ := hF
+  have hw := L.pow.ne_zero _ _ h2
+  rw [L.fn.sech_eq] at hw h2 ⊢
+  have hv := inv_ne_zero hw
+  rw [inv_inv] at hv
+  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
+  have p2 := L.exp_ln_mul (-2 * b * d) h1
+  have h3 : 1 + I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
+      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x)) := by
+    rw [p2.2, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
+      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
+      L.fn.cosh_exp]
+    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
+    field_simp
+  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
+      I.exp (-(d * (a + b * I.ln x))) ^ k := by
+    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
+  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
+  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
+  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
+  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
+  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
+  rw [h3, q1.2, q2.2, q3.2]
+  refine ⟨⟨p1.1, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
+  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
+      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x))) ^ k)⁻¹ =
+        (I.fn .cosh (d * (a + b * I.ln x)))⁻¹ ^ k := by
+    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
+    congr 1
+    field_simp
+  rw [← h4] at e1
+  linear_combination e1
+
+theorem rule39_fractional_real : rule39.HoldsF .real := rule39_linear LnLaws.real
+
+theorem rule40_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule40.conditions rule40.body rule40.result rule40.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule40, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨⟨h1, -⟩, h2⟩ := hF
+  have hw := L.pow.ne_zero _ _ h2
+  rw [L.fn.csch_eq] at hw h2 ⊢
+  have hv := inv_ne_zero hw
+  rw [inv_inv] at hv
+  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
+  have p2 := L.exp_ln_mul (-2 * b * d) h1
+  have h3 : 1 + -1 * I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
+      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x)) := by
+    rw [p2.2, mul_assoc, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
+      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
+      L.fn.sinh_exp]
+    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
+    field_simp
+    ring
+  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
+      I.exp (-(d * (a + b * I.ln x))) ^ k := by
+    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
+  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
+  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
+  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
+  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
+  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
+  rw [h3, q1.2, q2.2, q3.2]
+  refine ⟨⟨p1.1, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
+  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
+      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x))) ^ k)⁻¹ =
+        (I.fn .sinh (d * (a + b * I.ln x)))⁻¹ ^ k := by
+    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
+    congr 1
+    field_simp
+  rw [← h4] at e1
+  linear_combination e1
+
+theorem rule40_fractional_real : rule40.HoldsF .real := rule40_linear LnLaws.real
+
+theorem rule45_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule45.conditions rule45.body rule45.result rule45.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule45, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨h0, ⟨h1, -⟩, h2⟩ := hF
+  have hw := L.pow.ne_zero _ _ h2
+  rw [L.fn.sech_eq] at hw h2 ⊢
+  have hv := inv_ne_zero hw
+  rw [inv_inv] at hv
+  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
+  have p2 := L.exp_ln_mul (-2 * b * d) h1
+  have h3 : 1 + I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
+      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x)) := by
+    rw [p2.2, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
+      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
+      L.fn.cosh_exp]
+    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
+    field_simp
+  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
+      I.exp (-(d * (a + b * I.ln x))) ^ k := by
+    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
+  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
+  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
+  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
+  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
+  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
+  rw [h3, q1.2, q2.2, q3.2]
+  refine ⟨⟨⟨h0, p1.1⟩, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
+  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
+      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x))) ^ k)⁻¹ =
+        (I.fn .cosh (d * (a + b * I.ln x)))⁻¹ ^ k := by
+    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
+    congr 1
+    field_simp
+  rw [← h4] at e1
+  linear_combination P.pow (e * x) m * e1
+
+theorem rule45_fractional_real : rule45.HoldsF .real := rule45_linear LnLaws.real
+
+theorem rule46_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule46.conditions rule46.body rule46.result rule46.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule46, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨h0, ⟨h1, -⟩, h2⟩ := hF
+  have hw := L.pow.ne_zero _ _ h2
+  rw [L.fn.csch_eq] at hw h2 ⊢
+  have hv := inv_ne_zero hw
+  rw [inv_inv] at hv
+  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
+  have p2 := L.exp_ln_mul (-2 * b * d) h1
+  have h3 : 1 + -1 * I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
+      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x)) := by
+    rw [p2.2, mul_assoc, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
+      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
+      L.fn.sinh_exp]
+    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
+    field_simp
+    ring
+  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
+      I.exp (-(d * (a + b * I.ln x))) ^ k := by
+    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
+  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
+  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
+  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
+  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
+  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
+  rw [h3, q1.2, q2.2, q3.2]
+  refine ⟨⟨⟨h0, p1.1⟩, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
+  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
+      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x))) ^ k)⁻¹ =
+        (I.fn .sinh (d * (a + b * I.ln x)))⁻¹ ^ k := by
+    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
+    congr 1
+    field_simp
+  rw [← h4] at e1
+  linear_combination P.pow (e * x) m * e1
+
+theorem rule46_fractional_real : rule46.HoldsF .real := rule46_linear LnLaws.real
+
+end
+
+end OSR.Rubi.S6_7_8

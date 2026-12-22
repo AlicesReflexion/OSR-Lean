@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -3135,9 +3136,13 @@ def listRule119 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 201695
   description := "RUBI 1.2.1.2 #119"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:119" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#119"
+
+/-- The heads `listRule119` uses, with their registered meanings. -/
+noncomputable def listRule119.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.1.2 #120 -/
 def listRule120 : CRule where
@@ -3153,9 +3158,13 @@ def listRule120 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 201696
   description := "RUBI 1.2.1.2 #120"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:120" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#120"
+
+/-- The heads `listRule120` uses, with their registered meanings. -/
+noncomputable def listRule120.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.1.2 #125 -/
 def listRule125 : CRule where
@@ -3192,9 +3201,13 @@ def listRule126 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 201698
   description := "RUBI 1.2.1.2 #126"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:126" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#126"
+
+/-- The heads `listRule126` uses, with their registered meanings. -/
+noncomputable def listRule126.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.1.2 #129 -/
 def listRule129 : CRule where

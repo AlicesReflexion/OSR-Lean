@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -794,6 +795,39 @@ theorem rule1_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule1_fractional_real : rule1.HoldsF .real := rule1_linear Laws.real
 
 theorem rule1_fractional_complex : rule1.HoldsF .complex := rule1_linear Laws.complex
+
+theorem rule2_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule2.conditions rule2.body rule2.result rule2.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule2, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d,
+      env "n" = n at *
+  obtain ⟨hq1, ⟨H1, Hg1⟩, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain rfl : b = a * d / c := (eq_div_iff (H6)).2 (by linear_combination hq1)
+  obtain ⟨H9, H10⟩ := hF
+  have hc_1 : (∃ k : ℤ, m = k) ∨ (I.lt 0 (a * d / c * d⁻¹)) := by
+    refine Or.inr ?_
+    · rw [show a * d / c * d⁻¹ = (a * d / c * d⁻¹) by (field_simp)]
+      exact Hg1
+  have hs_1 : a + a * d / c * x = (a * d / c * d⁻¹) * ((c + d * x)) := by field_simp
+  have hk1 := L.scale (a * d / c * d⁻¹) ((c + d * x)) m hc_1 (by rw [← hs_1]; exact H9)
+  have hp1 : P.powDefined (a + a * d / c * x) m ∧ P.pow (a + a * d / c * x) m = P.pow (a * d / c
+      * d⁻¹) m * P.pow (c + d * x) m :=
+      ⟨H9, by rw [hs_1, hk1.2.2]⟩
+  have hp2 := L.shift₂ (v := c + d * x) (e := m + n) (r := P.pow (c + d * x) m * P.pow (c + d
+      * x) n) 1 1 0 hk1.2.1 H10
+      rfl (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  refine ⟨hp2.1, ⟨H7, hk1.1⟩, ?_⟩
+  ring
+
+theorem rule2_fractional_real : rule2.HoldsF .real := rule2_linear NearLaws.real
+
+theorem rule2_fractional_complex : rule2.HoldsF .complex := rule2_linear NearLaws.complex
 
 end
 

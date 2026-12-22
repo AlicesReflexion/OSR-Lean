@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.IntegrationFindings
@@ -46,6 +48,96 @@ theorem rule62_fractional_real : CRule.HoldsF rule62 .real :=
 
 theorem rule62_fractional_complex : CRule.HoldsF rule62 .complex :=
   rule62_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+end OSR.Rubi.S1_4_3
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_4_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule63_isolated [CharZero 𝕜] (L : NearLaws I P) :
+    ExcludedIsolatedF I P "x" rule63.conditions rule63.body rule63.excluded := by
+  refine L.isolated fun env hc x hN => ?_
+  simp only [rule63, Conds, CondVal, Dom, val, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_ofNat,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "u" = u, env "c" = c, env "d" = d, env "n" = n, env "e" = e, env "a" = a,
+      env "b" = b at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : b = a * d / c := (eq_div_iff (H2)).2 (by linear_combination hq1)
+  have hn1 : c * d ≠ 0 := by
+    rw [show c * d = c * d by ring]
+    exact mul_ne_zero (H2) (H3)
+  have hd : ∀ᶠ y in 𝓝 x, P.powDefined y n := hN.mono fun y hy => by
+    obtain ⟨⟨H, _, _⟩, _⟩ := hy
+    exact H
+  have hp := hd.self_of_nhds
+  filter_upwards [hd.filter_mono nhdsWithin_le_nhds,
+      L.eventually_ne_zero_pow (-(a * e ^ 2) + c ^ 2) (b := c * d) hn1 H4 hp] with y hy h
+  exact ⟨hy, fun h0 => h (by linear_combination h0)⟩
+
+theorem rule63_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule63.conditions (away rule63.body rule63.excluded) rule63.result rule63.integrals := by
+  refine L.linear_near rule63.excluded (by decide) fun env hc x hN => ?_
+  simp only [rule63, Away, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "u" = u, env "c" = c, env "d" = d, env "n" = n, env "e" = e, env "a" = a,
+      env "b" = b at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : b = a * d / c := (eq_div_iff (H2)).2 (by linear_combination hq1)
+  have hF := hN.self_of_nhds
+  obtain ⟨⟨⟨H8, H9, H10⟩, H11⟩, _, Hx⟩ := hF
+  have hr0 : a + a * d / c * P.pow x n ≠ 0 := fun h => H11 (by
+    have h1 := L.root_sq _ H10
+    rw [h] at h1
+    have h2 : a * (c + d * P.pow x n) = c * (a + a * d / c * P.pow x n) := by field_simp
+    have h3 := (mul_eq_zero.1 (h2.trans (by rw [h, mul_zero]))).resolve_left H6
+    rw [h, h3, pow_eq_zero_iff two_ne_zero |>.1 h1, mul_zero, add_zero])
+  have hn1 : -(P.pow x n * c * d) + a
+      * e ^ 2 - c ^ 2 ≠ 0 := fun h => Hx (by linear_combination -1 * h)
+  have hn2 : (c ^ 2 + -1 * a * e ^ 2 + c * d * P.pow x n) * I.root (a + a * d / c
+      * P.pow x n) 2 ≠ 0 := by
+    rw [show (c ^ 2 + -1 * a * e ^ 2 + c * d * P.pow x n) * I.root (a + a * d / c
+        * P.pow x n) 2 = (-1) * I.root (a + a * d / c * P.pow x n) 2 * (-(P.pow x n * c * d) + a
+        * e ^ 2 - c ^ 2) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne H10 hr0))) (hn1)
+  refine ⟨⟨⟨H8, Hx⟩, ⟨H8, H8, H10⟩, hn2⟩, ?_⟩
+  have hx1 : P.pow x n ≠ 0 := (L.pow_ne H8)
+  have hx2 : I.root (a + a * d / c * P.pow x n) 2 ≠ 0 := (L.root_ne H10 hr0)
+  have hs1 : c * I.root (a + a * d / c * P.pow x n) 2 ^ 2 = a * (P.pow x n * d + c) := by
+    rw [L.root_sq _ H10]; field_simp; ring
+  have hn3 : P.pow x n * d + c ≠ 0 := fun h => hr0 (by
+    rw [show a + a * d / c * P.pow x n = (P.pow x n * d + c)
+        * (a / c) by (generalize P.pow x n = X1 at *; field_simp; ring), h, zero_mul])
+  have hd1 : (P.pow x n * d + c) ≠ 0 := hn3
+  generalize P.pow x n = X1 at *
+  generalize I.root (a + a * d / c * X1) 2 = X2 at *
+  obtain rfl : a = c * X2 ^ 2 / (X1 * d + c) := (eq_div_iff hd1).2 (by linear_combination -hs1)
+  have hv_hs1 := (div_ne_zero_iff.1 H6).1
+  generalize eD1 : c ^ 2 + -1 * (c * X2 ^ 2 / (X1 * d + c)) * e ^ 2 + c * d * X1 = D1 at *
+  generalize eD2 : c + d * X1 + e * X2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem rule63_v2fractional_real : CRule.HoldsFX rule63.heads rule63 .real :=
+  ⟨by simp [Supported, rule63.heads], fun E _ => ⟨rule63_isolated (NearLaws.realWith E),
+      rule63_linear (NearLaws.realWith E)⟩⟩
+
+theorem rule63_v2fractional_complex : CRule.HoldsFX rule63.heads rule63 .complex :=
+  ⟨by simp [Supported, rule63.heads], fun E _ => ⟨rule63_isolated (NearLaws.complexWith E),
+      rule63_linear (NearLaws.complexWith E)⟩⟩
 
 end
 

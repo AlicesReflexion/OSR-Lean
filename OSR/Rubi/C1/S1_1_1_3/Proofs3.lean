@@ -205,7 +205,7 @@ theorem OSR.Rubi.S1_1_1_3.listRule53_fractional_real : OSR.Rubi.S1_1_1_3.listRul
 namespace OSR.Rubi.S1_1_1_3
 
 section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 theorem rule62_linear [CharZero 𝕜] (L : Laws I P) :
@@ -331,6 +331,73 @@ theorem rule63_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule63_fractional_real : rule63.HoldsF .real := rule63_linear Laws.real
 
 theorem rule63_fractional_complex : rule63.HoldsF .complex := rule63_linear Laws.complex
+
+/-- Rubi 4.17.3.0 1.1.1.3 #66, with c f - d e ≠ 0. -/
+def rule66_nondegenerate : CRule where
+  id := "integration.release4173_1_1_1_3_r66_nondegenerate"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m:66"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "c") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e"))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.pow (.pow (.var "f") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "f") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m")) (.pow (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int (-1))))),
+    ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m")) (.pow (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .add (.app2 .mul (.pow (.var "f") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)))) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.app2 .mul (.var "c") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e"))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.int (-1))))))]
+  independent := ["a", "b", "m", "c", "d", "n", "e", "f"]
+  conditions := [.int (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)),
+    .gt (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "c") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e"))) (.int 0)]
+  priority := 200169
+  description := "Rubi 4.17.3.0 1.1.1.3 #66"
+  provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#66"
+
+theorem rule66_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule66_nondegenerate.conditions rule66_nondegenerate.body rule66_nondegenerate.result rule66_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule66_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n,
+      env "e" = e, env "f" = f at *
+  obtain ⟨⟨k1, hi1⟩, Hg1, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain rfl : m = -n + (k1 : 𝕜) - 1 := by linear_combination hi1
+  obtain ⟨⟨H7, H8⟩, H9⟩ := hF
+  have hn1 : c * f - d * e ≠ 0 := fun h => H6 (by linear_combination h)
+  have hp1 := L.int_pow (v := c * f + -1 * d * e) (e := -n + (k1 : 𝕜) - 1 + n + 1) (r := (c
+      * f - d * e) ^ k1) k1 (H6)
+      (by ring) (by
+      rw [show c * f + -1 * d * e = (c * f - d * e) by ring, ])
+  have hp2 := L.int_pow (v := f) (e := -n + (k1 : 𝕜) - 1 + n + 1) (r := f ^ k1) k1 (H5)
+      (by ring) (rfl)
+  have hb1 : (c + d * x) ^ k1 = (c + d * x) ^ k1 := rfl
+  have hp3 := L.shift (v := c + d * x) (e := -n + (k1 : 𝕜) - 1 + 1) (r := (P.pow (c + d * x) n)⁻¹
+      * (c + d * x) ^ k1) (-1) k1 H8 rfl
+      (by push_cast; ring) (by rw [hb1]; simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.int_pow (v := c + d * x) (e := -n + (k1 : 𝕜) - 1 + n + 1) (r := (c + d
+      * x) ^ k1) k1 ((L.pow.ne_zero _ _ H8))
+      (by ring) (rfl)
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  refine ⟨⟨⟨H7, hp3.1, mul_ne_zero (mul_ne_zero (inv_ne_zero ((L.pow_ne H8))) ((zpow_ne_zero k1 (L.pow.ne_zero _ _ H8)))) (H9)⟩, ⟨H7, hp3.1, mul_ne_zero (inv_ne_zero ((L.pow_ne H8))) ((zpow_ne_zero k1 (L.pow.ne_zero _ _ H8)))⟩, ⟨⟨hp2.1, hp4.1⟩, hp1.1⟩, H9⟩, ⟨⟨hp1.1, hp2.1, (zpow_ne_zero k1 H5)⟩, hp2.1, (zpow_ne_zero k1 H5)⟩, ?_⟩
+  have hx1 : P.pow (c + d * x) n ≠ 0 := (L.pow_ne H8)
+  have hx2 : (c + d * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow.ne_zero _ _ H8))
+  have hx3 : f ^ k1 ≠ 0 := (zpow_ne_zero k1 H5)
+  generalize P.pow (c + d * x) n = X1 at *
+  generalize P.pow (a + b * x) (-n + (k1 : 𝕜) - 1) = X2 at *
+  generalize (c * f - d * e) ^ k1 = X3 at *
+  generalize f ^ k1 = X4 at *
+  generalize (c + d * x) ^ k1 = X5 at *
+  generalize eD1 : e + f * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule66_nondegenerate_fractional_real : rule66_nondegenerate.HoldsF .real := rule66_nondegenerate_linear Laws.real
+
+theorem rule66_nondegenerate_fractional_complex : rule66_nondegenerate.HoldsF .complex := rule66_nondegenerate_linear Laws.complex
 
 end
 

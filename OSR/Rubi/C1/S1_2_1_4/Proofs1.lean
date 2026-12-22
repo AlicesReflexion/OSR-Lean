@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -698,3 +700,52 @@ theorem OSR.Rubi.S1_2_1_4.rule19_fractional_real : OSR.Rubi.S1_2_1_4.rule19.Hold
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_4.rule19_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_1_4.rule19, OSR.Rubi.S1_2_1_4.rule19_nondegenerate]) (by simp)
     OSR.Rubi.S1_2_1_4.rule19_nondegenerate_fractional_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_1_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule2_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule2.conditions rule2.body rule2.result rule2.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule2, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e,
+      env "f" = f, env "q" = q at *
+  obtain ⟨hq1, hq2, Ho1, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain rfl : c = a * f / d := (eq_div_iff (H5)).2 (by linear_combination hq1)
+  obtain rfl : b = a * e / d := (eq_div_iff (H5)).2 (by linear_combination hq2)
+  obtain ⟨H9, H10⟩ := hF
+  have hc_1 : (∃ k : ℤ, p = k) ∨ (I.lt 0 (a * f / d * f⁻¹)) := by
+    rcases Ho1 with h | ⟨-, hHo1⟩
+    · exact Or.inl h
+    refine Or.inr ?_
+    · rw [show a * f / d * f⁻¹ = (a * f / d * f⁻¹) by (field_simp)]
+      exact hHo1
+  have hs_1 : a + a * e / d * x + a * f / d * x ^ 2 = (a * f / d * f⁻¹) * ((d + e * x + f
+      * x ^ 2)) := by field_simp
+  have hk1 := L.scale (a * f / d * f⁻¹) ((d + e * x + f * x ^ 2)) p hc_1 (by rw [← hs_1]; exact H9)
+  have hp1 : P.powDefined (a + a * e / d * x + a * f / d * x ^ 2) p ∧ P.pow (a + a * e / d
+      * x + a * f / d * x ^ 2) p = P.pow (a * f / d * f⁻¹) p * P.pow (d + e * x + f * x ^ 2) p :=
+      ⟨H9, by rw [hs_1, hk1.2.2]⟩
+  have hp2 := L.shift₂ (v := d + e * x + f * x ^ 2) (e := p + q) (r := P.pow (d + e * x + f
+      * x ^ 2) p * P.pow (d + e * x + f * x ^ 2) q) 1 1 0 hk1.2.1 H10
+      rfl (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  refine ⟨hp2.1, ⟨H7, hk1.1⟩, ?_⟩
+  ring
+
+theorem rule2_fractional_real : rule2.HoldsF .real := rule2_linear NearLaws.real
+
+theorem rule2_fractional_complex : rule2.HoldsF .complex := rule2_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_2_1_4

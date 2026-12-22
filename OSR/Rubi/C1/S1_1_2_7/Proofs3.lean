@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
@@ -131,6 +133,49 @@ theorem rule67_fractional_real : CRule.HoldsF rule67 .real :=
 
 theorem rule67_fractional_complex : CRule.HoldsF rule67 .complex :=
   antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+end
+
+end OSR.Rubi.S1_1_2_7
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_2_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule64_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule64.conditions rule64.body rule64.result rule64.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule64, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const,
+    zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨ha, ⟨ha0, hb⟩, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 : I.lt 0 (-1 * b * a⁻¹) := by
+    rw [show -1 * b * a⁻¹ = -(b * a⁻¹) by ring]
+    exact L.lt_neg _ hb
+  have h4 := (L.root_of_pos _ h3).1
+  have h5 := L.root_sq _ h4
+  generalize I.root (-1 * b * a⁻¹) 2 = r at *
+  have h6 : a + b * x ^ 2 = a * ((1 + r * x) * (1 + -1 * r * x)) := by
+    have h7 : a * r ^ 2 = -b := by rw [h5]; field_simp
+    linear_combination x ^ 2 * h7
+  rw [h6] at h2 ⊢
+  obtain ⟨h8, h9, h10⟩ := L.scale _ _ p (.inr ha) h2
+  have h11 : I.lt 0 (1 : 𝕜) := by simpa using L.lt_nat 1 one_ne_zero
+  have h12 := L.conj (1 + r * x) (1 + -1 * r * x) 1 1 p (.inr ⟨h11, h11⟩) (by ring)
+  obtain ⟨h13, h14⟩ := h12.1.1 h9
+  exact ⟨⟨⟨h1, ⟨ha0, h4⟩, h13⟩, ⟨ha0, h4⟩, h14⟩, h8, by rw [h10, h12.2 h9]; ring⟩
+
+theorem rule64_fractional_real : rule64.HoldsF .real := rule64_linear NearLaws.real
+
+theorem rule64_fractional_complex : rule64.HoldsF .complex := rule64_linear NearLaws.complex
 
 end
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import OSR.Rubi.C1.S1_1_1_4.Proofs2
@@ -321,7 +322,7 @@ theorem OSR.Rubi.S1_1_1_4.listRule39_fractional_real : OSR.Rubi.S1_1_1_4.listRul
 namespace OSR.Rubi.S1_1_1_4
 
 section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 theorem listRule41_linear [CharZero 𝕜] (L : Laws I P) :
@@ -362,6 +363,118 @@ theorem listRule41_linear [CharZero 𝕜] (L : Laws I P) :
 theorem listRule41_fractional_real : listRule41.HoldsF .real := listRule41_linear Laws.real
 
 theorem listRule41_fractional_complex : listRule41.HoldsF .complex := listRule41_linear Laws.complex
+
+theorem listRule35_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" listRule35.conditions listRule35.body listRule35.result listRule35.integrals := by
+  refine L.linear_near [] (by decide) fun env hc x hN => ?_
+  simp only [listRule35, Away, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hN ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b, env "e" = e, env "f" = f,
+      env "g" = g, env "h" = h₀ at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  have hF := hN.self_of_nhds
+  obtain ⟨H5, ⟨H6, H7⟩, H8⟩ := hF
+  have hr1 : c + d * x ≠ 0 := L.radicand_linear (a := c) (b := d) (f := fun y => c + d * y)
+      (hN.mono fun y hy => by
+      obtain ⟨H, ⟨_, _⟩, _⟩ := hy
+      exact H) (fun y => by ring) H1
+  have hr2 : e + f * x ≠ 0 := L.radicand_linear (a := e) (b := f) (f := fun y => e + f * y)
+      (hN.mono fun y hy => by
+      obtain ⟨_, ⟨H, _⟩, _⟩ := hy
+      exact H) (fun y => by ring) H3
+  have hr3 : g + h₀ * x ≠ 0 := L.radicand_linear (a := g) (b := h₀) (f := fun y => g + h₀ * y)
+      (hN.mono fun y hy => by
+      obtain ⟨_, ⟨_, H⟩, _⟩ := hy
+      exact H) (fun y => by ring) H4
+  have hn1 : I.root (c + d * x) 2 * I.root (e + f * x) 2 * I.root (g + h₀ * x) 2 ≠ 0 := by
+    rw [show I.root (c + d * x) 2 * I.root (e + f * x) 2 * I.root (g + h₀ * x) 2 = I.root (c + d
+        * x) 2 * I.root (e + f * x) 2 * I.root (g + h₀ * x) 2 by ring]
+    exact mul_ne_zero (mul_ne_zero ((L.root_ne H5 hr1)) ((L.root_ne H6 hr2))) ((L.root_ne H7 hr3))
+  have hn2 : a + b * x ≠ 0 := fun h => H8 (by linear_combination (I.root (e + f * x) 2 * I.root (g + h₀ * x) 2) * h)
+  have hn3 : (a + b * x) * I.root (c + d * x) 2 * I.root (e + f * x) 2 * I.root (g + h₀
+      * x) 2 ≠ 0 := by
+    rw [show (a + b * x) * I.root (c + d * x) 2 * I.root (e + f * x) 2 * I.root (g + h₀
+        * x) 2 = I.root (c + d * x) 2 * I.root (e + f * x) 2 * I.root (g + h₀ * x) 2 * (a + b
+        * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero ((L.root_ne H5 hr1)) ((L.root_ne H6 hr2))) ((L.root_ne H7 hr3))) (hn2)
+  refine ⟨⟨⟨⟨⟨H5, H6⟩, H7⟩, hn1⟩, ⟨⟨H5, H6⟩, H7⟩, hn3⟩, ⟨H2, H2⟩, ?_⟩
+  have hx1 : I.root (c + d * x) 2 ≠ 0 := (L.root_ne H5 hr1)
+  have hx2 : I.root (e + f * x) 2 ≠ 0 := (L.root_ne H6 hr2)
+  have hx3 : I.root (g + h₀ * x) 2 ≠ 0 := (L.root_ne H7 hr3)
+  have hn4 : a + b * x ≠ 0 := fun h => hn2 (by linear_combination h)
+  have hs1 := L.root_sq _ H5
+  generalize I.root (c + d * x) 2 = X1 at *
+  generalize I.root (e + f * x) 2 = X2 at *
+  generalize I.root (g + h₀ * x) 2 = X3 at *
+  obtain rfl : c = -(d * x) + X1 ^ 2 := by linear_combination -hs1
+  generalize eD1 : a + b * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem listRule35_fractional_real : listRule35.HoldsF .real := listRule35_linear NearLaws.real
+
+theorem listRule35_fractional_complex : listRule35.HoldsF .complex := listRule35_linear NearLaws.complex
+
+/-- RUBI 1.1.1.4 #38, with b c - a d ≠ 0. -/
+def listRule38_nondegenerate : CRule where
+  id := "integration.rubi_1_1_1_4_r38_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:38"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "p")) (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "q"))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1))))),
+    ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
+  independent := ["e", "f", "p", "g", "h", "q", "a", "b", "c", "d"]
+  conditions := [.gt (.var "p") (.int 0),
+    .gt (.int 1) (.var "p"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  priority := 200343
+  description := "RUBI 1.1.1.4 #38"
+  provenance := OSR.Rubi.Stated.Common.migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:38" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#38"
+
+theorem listRule38_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule38_nondegenerate.conditions listRule38_nondegenerate.body listRule38_nondegenerate.result listRule38_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule38_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "p" = p, env "g" = g, env "h" = h, env "q" = q,
+      env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨Hg1, -, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := e + f * x) (e := p + -1 * 1) (r := P.pow (e + f * x) p * (e + f
+      * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2]
+  have hn1 : a + b * x ≠ 0 := fun h => H10 (by linear_combination (c + d * x) * h)
+  have hn2 : a + b * x ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn3 : c + d * x ≠ 0 := fun h => H10 (by linear_combination (a + b * x) * h)
+  have hn4 : c + d * x ≠ 0 := fun h => hn3 (by linear_combination h)
+  refine ⟨⟨⟨⟨hp1.1, H9⟩, hn2⟩, ⟨hp1.1, H9⟩, hn4⟩, ⟨H7, H7⟩, ?_⟩
+  have hx1 : e + f * x ≠ 0 := (L.pow.ne_zero _ _ H8)
+  generalize P.pow (e + f * x) p = X1 at *
+  generalize P.pow (g + h * x) q = X2 at *
+  generalize eD1 : b * c + -1 * a * d = D1 at *
+  generalize eD2 : e + f * x = D2 at *
+  generalize eD3 : a + b * x = D3 at *
+  generalize eD4 : c + d * x = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  ring
+
+theorem listRule38_nondegenerate_fractional_real : listRule38_nondegenerate.HoldsF .real := listRule38_nondegenerate_linear Laws.real
+
+theorem listRule38_nondegenerate_fractional_complex : listRule38_nondegenerate.HoldsF .complex := listRule38_nondegenerate_linear Laws.complex
 
 end
 

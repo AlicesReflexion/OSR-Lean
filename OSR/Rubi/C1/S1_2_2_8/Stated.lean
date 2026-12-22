@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -97,9 +98,13 @@ def rule1 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 11897
   description := "RUBI 1.2.2.8 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec162_migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p:1" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p.m#1"
+
+/-- The heads `rule1` uses, with their registered meanings. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.2.8 #2 -/
 def rule2 : CRule where
@@ -114,9 +119,13 @@ def rule2 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 11898
   description := "RUBI 1.2.2.8 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec162_migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p:2" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p.m#2"
+
+/-- The heads `rule2` uses, with their registered meanings. -/
+noncomputable def rule2.heads : List OSR.HeadSem := []
 
 end
 
@@ -172,9 +181,13 @@ def rule5 : CRule where
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 202667
   description := "RUBI 1.2.2.8 #5"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p:5" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p.m#5"
+
+/-- The heads `rule5` uses, with their registered meanings. -/
+noncomputable def rule5.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.2.8 #6 -/
 def rule6 : CRule where
@@ -191,9 +204,13 @@ def rule6 : CRule where
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")))]
   priority := 202668
   description := "RUBI 1.2.2.8 #6"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p:6" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p.m#6"
+
+/-- The heads `rule6` uses, with their registered meanings. -/
+noncomputable def rule6.heads : List OSR.HeadSem := []
 
 end
 

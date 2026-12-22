@@ -560,6 +560,44 @@ theorem rule93_fractional_real : rule93.HoldsF .real := rule93_linear Laws.real
 
 theorem rule93_fractional_complex : rule93.HoldsF .complex := rule93_linear Laws.complex
 
+theorem rule81_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule81.conditions rule81.body rule81.result rule81.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule81, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨Hg1, H1, Hg2, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨H7, H8⟩ := hF
+  have hn1 : I.root (a + b * x ^ 2 + c
+      * x ^ 4) 2 ≠ 0 := fun h => H8 (by linear_combination (d + e * x ^ 2) * h)
+  have hn3 : a * e ^ 2 - b * d * e + c * d ^ 2 ≠ 0 := fun h => H1 (by linear_combination h)
+  have hn4 : 4 * c * (a * e ^ 2 - b * d * e + c * d ^ 2) ≠ 0 := by
+    rw [show 4 * c * (a * e ^ 2 - b * d * e + c * d ^ 2) = 4 * c * (a * e ^ 2 - b * d * e + c
+        * d ^ 2) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (H6)) (hn3)
+  have hn5 : b * e - 2 * c * d - e * I.root (b ^ 2 + -1 * 4 * a * c) 2 ≠ 0 := fun h => hn4 (by
+    linear_combination (b * e - 2 * c * d + e * I.root (b ^ 2 + -1 * 4 * a * c) 2) * h + e ^ 2
+        * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+  have hn6 : 2 * c * d + -1 * e * (b + -1 * I.root (b ^ 2 + -1 * 4 * a
+      * c) 2) ≠ 0 := fun h => hn5 (by linear_combination -h)
+  refine ⟨⟨⟨H7, hn1⟩, (L.root_of_pos _ Hg1).1, H7, H8⟩, ⟨⟨(L.root_of_pos _ Hg1).1, hn6⟩,
+      (L.root_of_pos _ Hg1).1, hn6⟩, ?_⟩
+  have hn7 : d + e * x ^ 2 ≠ 0 := fun h => H8 (by linear_combination I.root (a + b * x ^ 2 + c * x ^ 4) 2 * h)
+  have hn8 : d + e * x ^ 2 ≠ 0 := fun h => hn7 (by linear_combination h)
+  generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = X1 at *
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = X2 at *
+  generalize eD1 : 2 * c * d + -1 * e * (b + -1 * X2) = D1 at *
+  generalize eD2 : d + e * x ^ 2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule81_fractional_real : rule81.HoldsF .real := rule81_linear Laws.real
+
+theorem rule81_fractional_complex : rule81.HoldsF .complex := rule81_linear Laws.complex
+
 end
 
 end OSR.Rubi.S1_2_2_3

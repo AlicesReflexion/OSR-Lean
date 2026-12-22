@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -950,3 +952,70 @@ theorem OSR.Rubi.S1_1_2_5.rule31_real : OSR.Rubi.S1_1_2_5.rule31.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_2_5.rule31_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_2_5.rule31, OSR.Rubi.S1_1_2_5.rule31_nondegenerate]) (by simp)
     OSR.Rubi.S1_1_2_5.rule31_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_2_5
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule38_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule38.conditions rule38.body rule38.result rule38.integrals := by
+  refine L.linear_near [] (by decide) fun env hc x hN => ?_
+  simp only [rule38, Away, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hN ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
+  obtain ⟨H1, H2, H3, H4, H5, H6⟩ := hc
+  have hF := hN.self_of_nhds
+  obtain ⟨⟨H7, H8⟩, H9, H10⟩ := hF
+  replace H9 := H9.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hr1 := L.root_of_half _ _ 2 H9 (by push_cast; ring)
+  have hp1 := L.half_pow (v := e + f * x ^ 2) (e := 3 * 2⁻¹) (r := I.root (e + f * x ^ 2) 2
+      * (e + f * x ^ 2)) 1 H9
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  simp only [hp1.2] at H10 ⊢
+  have hr2 : a + b * x ^ 2 ≠ 0 := L.radicand_pow (a := a) (b := b) 1 (f := fun y => a + b * y ^ 2)
+      (hN.mono fun y hy => by
+      obtain ⟨⟨H, _⟩, _, _⟩ := hy
+      exact H) (fun y => by ring) H1 H2
+  have hn1 : I.root (a + b * x ^ 2) 2 * I.root (e + f * x ^ 2) 2 ≠ 0 := by
+    rw [show I.root (a + b * x ^ 2) 2 * I.root (e + f * x ^ 2) 2 = I.root (a + b * x ^ 2) 2
+        * I.root (e + f * x ^ 2) 2 by ring]
+    exact mul_ne_zero ((L.root_ne H7 hr2)) ((L.root_ne hr1 (L.pow.ne_zero _ _ H9)))
+  have hn2 : I.root (a + b * x ^ 2) 2 * (I.root (e + f * x ^ 2) 2 * (e + f * x ^ 2)) ≠ 0 := by
+    rw [show I.root (a + b * x ^ 2) 2 * (I.root (e + f * x ^ 2) 2 * (e + f
+        * x ^ 2)) = I.root (a + b * x ^ 2) 2 * I.root (e + f * x ^ 2) 2 * (e + f * x ^ 2) by ring]
+    exact mul_ne_zero (mul_ne_zero ((L.root_ne H7 hr2)) ((L.root_ne hr1 (L.pow.ne_zero _ _ H9)))) ((L.pow.ne_zero _ _ H9))
+  refine ⟨⟨⟨H8, ⟨H7, hr1⟩, hn1⟩, H8, ⟨H7, Or.inr hp1.1⟩, hn2⟩, ⟨H6, H6⟩, ?_⟩
+  have hr3 : c + d * x ^ 2 ≠ 0 := L.radicand_pow (a := c) (b := d) 1 (f := fun y => c + d * y ^ 2)
+      (hN.mono fun y hy => by
+      obtain ⟨⟨_, H⟩, _, _⟩ := hy
+      exact H) (fun y => by ring) H3 H4
+  have hx1 : I.root (c + d * x ^ 2) 2 ≠ 0 := (L.root_ne H8 hr3)
+  have hx2 : I.root (a + b * x ^ 2) 2 ≠ 0 := (L.root_ne H7 hr2)
+  have hx3 : I.root (e + f * x ^ 2) 2 ≠ 0 := (L.root_ne hr1 (L.pow.ne_zero _ _ H9))
+  have hx4 : e + f * x ^ 2 ≠ 0 := (L.pow.ne_zero _ _ H9)
+  have hs1 := L.root_sq _ hr1
+  have hs2 := L.root_sq _ H7
+  generalize I.root (e + f * x ^ 2) 2 = X1 at *
+  generalize I.root (a + b * x ^ 2) 2 = X2 at *
+  generalize I.root (c + d * x ^ 2) 2 = X3 at *
+  obtain rfl : e = -(f * x ^ 2) + X1 ^ 2 := by linear_combination -hs1
+  obtain rfl : a = -(b * x ^ 2) + X2 ^ 2 := by linear_combination -hs2
+  generalize eD1 : (-(f * x ^ 2) + X1 ^ 2) + f * x ^ 2 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule38_fractional_real : rule38.HoldsF .real := rule38_linear NearLaws.real
+
+theorem rule38_fractional_complex : rule38.HoldsF .complex := rule38_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_1_2_5

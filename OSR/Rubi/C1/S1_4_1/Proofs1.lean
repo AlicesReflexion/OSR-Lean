@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -861,6 +862,74 @@ theorem rule17_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule17_fractional_real : rule17.HoldsF .real := rule17_linear Laws.real
 
 theorem rule17_fractional_complex : rule17.HoldsF .complex := rule17_linear Laws.complex
+
+theorem rule1_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule1, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "u" = u, env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b,
+      env "p" = p at *
+  obtain ⟨hq1, Ho1, Ho2, -, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H3
+  obtain rfl : a = -(b * c ^ 2) / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H8, H9⟩ := hF
+  have hs_1 : -(b * c ^ 2) / d ^ 2 + b * x ^ 2 = (-(b * c ^ 2) / d ^ 2 * c⁻¹ + b * d⁻¹ * x)
+      * (c + d * x) := by field_simp; ring
+  have hc_1 : (∃ k : ℤ, p = k) ∨ (I.lt 0 (-(b * c) / d ^ 2) ∧ I.lt 0 c) := by
+    rcases Ho1 with h | hHo1
+    · exact Or.inl h
+    rcases Ho2 with h | hHo2
+    · exact Or.inl h
+    refine Or.inr ⟨?_, ?_⟩
+    · rw [show -(b * c) / d ^ 2 = (-(b * c ^ 2) / d ^ 2) * c⁻¹ by (field_simp)]
+      exact (L.lt_mul _ _ hHo1 (L.lt_inv _ hHo2))
+    · exact hHo2
+  have hj1 := L.conj (-(b * c ^ 2) / d ^ 2 * c⁻¹ + b * d⁻¹ * x) (c + d * x) (-(b
+      * c) / d ^ 2) c p hc_1 (by field_simp; ring)
+  have hj1d := hj1.1.1 (by rw [← hs_1]; exact H9)
+  have hp1 : P.powDefined (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p ∧ P.pow (-(b * c ^ 2) / d ^ 2 + b
+      * x ^ 2) p = P.pow (-(b * c ^ 2) / d ^ 2 * c⁻¹ + b * d⁻¹ * x) p * P.pow (c + d * x) p :=
+      ⟨H9, by rw [hs_1, hj1.2 (by rw [← hs_1]; exact H9)]⟩
+  have hp2 := L.shift₂ (v := c + d * x) (e := n + p) (r := P.pow (c + d * x) n * P.pow (c + d
+      * x) p) 1 1 0 H8 hj1d.2
+      rfl (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  refine ⟨⟨hp2.1, ⟨H2, H3⟩, hj1d.1⟩, ?_⟩
+  ring
+
+theorem rule1_fractional_real : rule1.HoldsF .real := rule1_linear NearLaws.real
+
+theorem rule1_fractional_complex : rule1.HoldsF .complex := rule1_linear NearLaws.complex
+
+theorem rule13_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule13.conditions rule13.body rule13.result rule13.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule13, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "a" = a, env "b" = b, env "v" = v, env "m" = m, env "c" = c,
+      env "d" = d, env "n" = n at *
+  obtain ⟨hq, ⟨hd, hb⟩, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 : a + b * v = b * d⁻¹ * (c + d * v) := by
+    field_simp
+    linear_combination -hq
+  rw [h3] at h1 ⊢
+  obtain ⟨h4, h5, h6⟩ := L.scale _ _ m (.inr hb) h1
+  have p1 := L.shift₂ (e := m + n) 1 1 0 h5 h2 rfl (by push_cast; ring) rfl
+  rw [h6, p1.2, zpow_one, zpow_one, zpow_zero]
+  exact ⟨p1.1, ⟨hd, h4⟩, by ring⟩
+
+theorem rule13_fractional_real : rule13.HoldsF .real := rule13_linear NearLaws.real
+
+theorem rule13_fractional_complex : rule13.HoldsF .complex := rule13_linear NearLaws.complex
 
 end
 

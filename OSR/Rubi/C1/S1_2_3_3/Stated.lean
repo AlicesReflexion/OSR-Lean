@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -1056,9 +1057,13 @@ def rule42 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
+  excluded := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "x") (.var "n"))))]
   priority := 202780
   description := "RUBI 1.2.3.3 #34"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:34" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#34"
+
+/-- The heads `rule42` uses, with their registered meanings. -/
+noncomputable def rule42.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.3.3 #35 -/
 def rule43 : CRule where

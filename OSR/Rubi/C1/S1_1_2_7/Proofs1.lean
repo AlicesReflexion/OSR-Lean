@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -2097,6 +2098,48 @@ theorem rule14_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule14_fractional_real : rule14.HoldsF .real := rule14_linear Laws.real
 
 theorem rule14_fractional_complex : rule14.HoldsF .complex := rule14_linear Laws.complex
+
+theorem rule6_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule6.conditions rule6.body rule6.result rule6.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule6, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨hq1, Ho1, Ho2, -, H1, H2, H3, H4, H5, H6⟩ := hc
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H2
+  obtain rfl : a = -(b * c ^ 2) / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H7, H8⟩ := hF
+  have hs_1 : -(b * c ^ 2) / d ^ 2 + b * x ^ 2 = (-(b * c ^ 2) / d ^ 2 * c⁻¹ + b * d⁻¹ * x)
+      * (c + d * x) := by field_simp; ring
+  have hc_1 : (∃ k : ℤ, p = k) ∨ (I.lt 0 (-(b * c) / d ^ 2) ∧ I.lt 0 c) := by
+    rcases Ho1 with h | hHo1
+    · exact Or.inl h
+    rcases Ho2 with h | hHo2
+    · exact Or.inl h
+    refine Or.inr ⟨?_, ?_⟩
+    · rw [show -(b * c) / d ^ 2 = (-(b * c ^ 2) / d ^ 2) * c⁻¹ by (field_simp)]
+      exact (L.lt_mul _ _ hHo1 (L.lt_inv _ hHo2))
+    · exact hHo2
+  have hj1 := L.conj (-(b * c ^ 2) / d ^ 2 * c⁻¹ + b * d⁻¹ * x) (c + d * x) (-(b
+      * c) / d ^ 2) c p hc_1 (by field_simp; ring)
+  have hj1d := hj1.1.1 (by rw [← hs_1]; exact H8)
+  have hp1 : P.powDefined (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p ∧ P.pow (-(b * c ^ 2) / d ^ 2 + b
+      * x ^ 2) p = P.pow (-(b * c ^ 2) / d ^ 2 * c⁻¹ + b * d⁻¹ * x) p * P.pow (c + d * x) p :=
+      ⟨H8, by rw [hs_1, hj1.2 (by rw [← hs_1]; exact H8)]⟩
+  have hp2 := L.shift₂ (v := c + d * x) (e := n + p) (r := P.pow (c + d * x) n * P.pow (c + d
+      * x) p) 1 1 0 H7 hj1d.2
+      rfl (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  refine ⟨⟨hp2.1, ⟨H1, H2⟩, hj1d.1⟩, ?_⟩
+  ring
+
+theorem rule6_fractional_real : rule6.HoldsF .real := rule6_linear NearLaws.real
+
+theorem rule6_fractional_complex : rule6.HoldsF .complex := rule6_linear NearLaws.complex
 
 end
 
