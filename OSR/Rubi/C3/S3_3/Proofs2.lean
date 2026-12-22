@@ -1303,6 +1303,56 @@ theorem rule47_nondegenerate_fractional_real : rule47_nondegenerate.HoldsF .real
 
 end
 
+section
+
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-- `rule43` with the condition `e g - d h = 0` for the list's `e f - d g = 0`. -/
+def rule43_corrected : CRule := { rule43 with
+  id := rule43.id ++ "_corrected"
+  conditions := .eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul
+    (.int (-1)) (.var "d")) (.var "h"))) (.int 0) :: rule43.conditions.tail }
+
+/-- RUBI 3.3 #33: `g + h x = g (d + e x)/d` if `e g = d h`. -/
+theorem shiftedLogProduct_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivSubstHoldsF I P "x" rule43_corrected.conditions rule43_corrected.body
+      rule43_corrected.result rule43_corrected.integrals rule43_corrected.substs := by
+  intro env hcs t hF
+  simp [rule43_corrected, rule43, CondF, DefinedF, evalF, substEnvF, substAtF] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
+    env "g" = g, env "h" = h, env "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨hg, -, -, -, -, -, hd, he, -⟩ := hcs
+  have key : ∀ v, g + h * v = g * (d + e * v) * d⁻¹ := fun v => by
+    field_simp
+    linear_combination -v * hg
+  have hu : HasDerivAt (fun v => d + e * v) e t := by
+    simpa using ((hasDerivAt_id t).const_mul e).const_add d
+  have tr : ∀ {Q : 𝕜 → Prop}, (∀ᶠ v in 𝓝 t, Q (d + e * v)) → ∀ᶠ u in 𝓝 (d + e * t), Q u := by
+    intro Q h
+    have hc : Tendsto (fun u => (u - d) * e⁻¹) (𝓝 (d + e * t)) (𝓝 t) := by
+      have : ContinuousAt (fun u => (u - d) * e⁻¹) (d + e * t) := by fun_prop
+      have e1 : (d + e * t - d) * e⁻¹ = t := by field_simp; ring
+      simpa only [ContinuousAt, e1] using this
+    refine (hc.eventually h).mono fun u hu => ?_
+    rwa [show d + e * ((u - d) * e⁻¹) = u by field_simp; ring] at hu
+  simp only [key] at *
+  casesm* _ ∧ _
+  refine ⟨?_, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  · repeat' apply And.intro
+    all_goals first | exact tr (by assumption) | tauto
+  · refine ((h1.comp t hu).const_mul e⁻¹).congr_deriv ?_
+    field_simp
+
+theorem rule43_corrected_fractional_real : rule43_corrected.HoldsF .real :=
+  shiftedLogProduct_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule43_corrected_fractional_complex : rule43_corrected.HoldsF .complex :=
+  shiftedLogProduct_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
 end OSR.Rubi.S3_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

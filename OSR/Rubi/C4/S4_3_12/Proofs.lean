@@ -9,6 +9,7 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
+public import OSR.Rubi.C1.S1_1_1_1.Proofs1
 public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_3_12.Stated
 public import OSR.Rubi.C4.S4_3_9.Proofs1
@@ -234,6 +235,59 @@ theorem rule10_fractional_real : rule10.HoldsF .real :=
 
 theorem rule10_fractional_complex : rule10.HoldsF .complex :=
   antiderivRecHoldsF_self (by decide)
+
+end
+
+section
+
+open OSR OSR.Calculus Filter Topology
+
+/-- RUBI 4.3.12 #6 over ℂ: with a = -1 and the other parameters 1 the logarithm of the result jumps
+at x = 0, where `sin (a + b x + c x ^ 2)` crosses the negative real axis. -/
+theorem rule6_source_counterexample_complex : ¬ rule6_source.Holds .complex := by
+  intro rule
+  change AntiderivRecHolds Interp.complex "x" _ _ _ _ at rule
+  let env : String → ℂ := fun s => if s = "a" then -1 else 1
+  have im : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+  have i2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+  have hre : Complex.sin (-1) = ((Real.sin (-1) : ℝ) : ℂ) := by push_cast; rfl
+  have hs : Real.sin (-1) < 0 := by
+    rw [Real.sin_neg]
+    linarith [Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])]
+  have hu : HasStrictDerivAt (fun v : ℂ => Complex.sin (-1 + v + v ^ 2)) (Complex.cos (-1)) 0 := by
+    have h1 : HasStrictDerivAt (fun v : ℂ => -1 + v + v ^ 2) 1 0 := by
+      have h := ((hasStrictDerivAt_id (0 : ℂ)).const_add (-1)).add
+        ((hasStrictDerivAt_id (0 : ℂ)).pow 2)
+      exact h.congr_deriv (by simp)
+    simpa using h1.csin
+  have hcos : Complex.cos (-1) ≠ 0 := by
+    have : Complex.cos (-1) = ((Real.cos (-1) : ℝ) : ℂ) := by push_cast; rfl
+    rw [this, Real.cos_neg]
+    exact_mod_cast (Real.cos_pos_of_mem_Ioo
+      ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩).ne'
+  have h0 : Complex.sin (-1) ≠ 0 := by rw [hre]; exact_mod_cast hs.ne
+  have hc := ((rule env (by
+    norm_num [rule6_source, Cond.Holds, Defined, eval, Interp.complex, env]) 0 (by
+      filter_upwards [hu.hasDerivAt.continuousAt.eventually_ne (y := 0) (by
+        show Complex.sin (-1 + 0 + 0 ^ 2) ≠ 0
+        rw [show (-1 + 0 + 0 ^ 2 : ℂ) = -1 by ring]; exact h0)] with w hw
+      simpa [rule6_source, Defined, eval, Interp.complex, env, im, i2]
+        using hw)).2 (fun _ x => Complex.cot (-1) * x) (by
+      intro i hi
+      simp only [rule6_source, List.mem_singleton] at hi
+      subst hi
+      simpa [eval, Interp.complex, env, im, i2] using
+        (hasDerivAt_id (0 : ℂ)).const_mul (Complex.cot (-1)))).2.continuousAt
+  refine OSR.Rubi.S1_1_1_1.cut_of_open_argument hu hcos ?_ ?_ ?_
+  · show (Complex.sin (-1 + 0 + 0 ^ 2)).re < 0
+    rw [show (-1 + 0 + 0 ^ 2 : ℂ) = -1 by ring, hre]; exact hs
+  · show (Complex.sin (-1 + 0 + 0 ^ 2)).im = 0
+    rw [show (-1 + 0 + 0 ^ 2 : ℂ) = -1 by ring, hre]; rfl
+  · have h3 : ContinuousAt (fun v : ℂ => 2⁻¹ * (Complex.cot (-1) * v)) 0 := by fun_prop
+    have h4 := (hc.sub h3).const_mul 2
+    refine h4.congr (Eventually.of_forall fun v => ?_)
+    norm_num [rule6_source, eval, recEnv, Interp.complex, env, im, i2]
+    ring
 
 end
 
