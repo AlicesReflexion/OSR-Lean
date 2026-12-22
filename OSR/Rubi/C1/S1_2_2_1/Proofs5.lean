@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C1.S1_2_2_1.Stated3
 public import OSR.Toolkit.EllipticReal
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section
@@ -534,5 +535,92 @@ theorem rule18_v2fractional_real :
     rw [q1, q2, q4, he]; ring
 
 end
+
+section slit
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+  {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
+
+/-- RUBI 1.2.2.1 #15 for `a > 0` and `c < 0`, in any interpretation with these laws. -/
+theorem rule40_nondegenerate_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P)
+    (R : EllipticRoot I P)
+    (C : EllipticCalc I F E DF DE) (S : PosCalc I) (T : SlitCalc I) (rd : ReadsF I F DF) :
+    AntiderivHoldsUnderF I P "x" rule40_nondegenerate.conditions rule40_nondegenerate.body
+      rule40_nondegenerate.result := by
+  intro env hcs t hF
+  have pow4 : ∀ x, P.pow x 4 = x ^ 4 := fun x => by
+    have := K.pow_int x 4
+    push_cast at this
+    exact this.trans (by norm_cast)
+  simp [rule40_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom,
+      K.pow_neg_one, K.pow_two, pow4]
+    at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hd, a0, b0, c0, ⟨-, hs⟩, ha, hc⟩ := hcs
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨n, p, hn, hp, e1, e2, e3, e4, eA⟩ := T.quartic R S hd hs ha hc
+  have hD := (R.pos _ hd).1
+  have n0 := (R.pos _ hn).2
+  have p0 := (R.pos _ hp).2
+  have h : ∀ᶠ v in 𝓝 t, RootOK I (1 - n * v ^ 2) ∧ RootOK I (1 + p * v ^ 2) ∧
+      I.root (a + b * v ^ 2 + c * v ^ 4) 2 =
+        I.root a 2 * (I.root (1 - n * v ^ 2) 2 * I.root (1 + p * v ^ 2) 2) := by
+    filter_upwards [h1, h2] with v g1 g2
+    obtain ⟨g3, g4⟩ := RootOK.of_mul R ha (eA v)
+      (.of_ne R g1 (K.ne_of_closed_neg_one (by simpa using g2)))
+    obtain ⟨g5, g6, g7⟩ := T.mul n p _ hn hp g3
+    exact ⟨g5, g6, by rw [g4, g7]⟩
+  generalize I.root (b ^ 2 + -(4 * a * c)) 2 = r at *
+  have e5 : 2 * a * n * (a⁻¹ * 2⁻¹) = n := by field_simp
+  have e6 : ∀ v, 1 + -(2 * a * n) * v ^ 2 * (a⁻¹ * 2⁻¹) = 1 - n * v ^ 2 := fun v => by
+    field_simp; ring
+  have e7 : ∀ v, 1 + 2 * a * p * v ^ 2 * (a⁻¹ * 2⁻¹) = 1 + p * v ^ 2 := fun v => by field_simp
+  have e8 : 2 * a * n ≠ 0 := by simp [a0, n0]
+  simp only [e1, e2, e3, e5, e6, e7]
+  have hq := R.sq _ (R.pos _ hn).1
+  have k1 := (RootOK.of_pos R hn).ne R
+  have k2 := (RootOK.of_pos R ha).ne R
+  have w1 : ∀ v, 1 - (I.root n 2 * v) ^ 2 = 1 - n * v ^ 2 := fun v => by rw [mul_pow, hq]
+  have w2 : ∀ v, 1 - 2 * a * p * (-(2 * a * n))⁻¹ * (I.root n 2 * v) ^ 2 = 1 + p * v ^ 2 := fun v =>
+      by
+    rw [mul_pow, hq]; field_simp; ring
+  obtain ⟨g1, g2, g3⟩ := C.arcsinF (w := fun v => I.root n 2 * v) (t := t)
+    (m := 2 * a * p * (-(2 * a * n))⁻¹) (h.mono fun v hv => by rw [w1]; exact hv.1)
+    (h.mono fun v hv => by rw [w2]; exact hv.2.1)
+    ((hasDerivAt_id' t).const_mul (I.root n 2))
+  rw [w1, w2] at g3
+  obtain ⟨o1, o2, o3⟩ := h.self_of_nhds
+  have m1 := o1.ne R
+  have m2 := o2.ne R
+  have h1' := h.mono fun v hv => hv.1.1
+  have h2' := h.mono fun v hv => hv.2.1.1
+  have hn1 := (R.pos _ hn).1
+  have h3 : ∀ᶠ v in 𝓝 t, I.root (a + b * v ^ 2 + c * v ^ 4) 2 ≠ 0 := h.mono fun v hv => by
+    rw [hv.2.2]; exact mul_ne_zero k2 (mul_ne_zero (hv.1.ne R) (hv.2.1.ne R))
+  refine ⟨⟨⟨⟨⟨⟨hD, .inl a0⟩, h1'⟩, ⟨hD, .inl a0⟩, h2'⟩, ⟨⟨⟨hD, .inl a0⟩, hn1⟩, h1⟩,
+    h3.mono fun v hv => .inl ⟨k1, hv⟩⟩, ⟨⟨⟨⟨hD, .inl a0⟩, hn1⟩, g1⟩, hD, .inl (neg_ne_zero.2 e8)⟩,
+      g2⟩,
+    ((g3.const_mul ((I.root a 2)⁻¹ * (I.root n 2)⁻¹)).congr_of_eventuallyEq
+      (h.mono fun v hv => ?_)).congr_deriv ?_⟩
+  · have := hv.1.ne R
+    have := hv.2.1.ne R
+    dsimp only
+    rw [hv.2.2]
+    generalize I.root (1 - n * v ^ 2) 2 = X at *
+    generalize I.root (1 + p * v ^ 2) 2 = Y at *
+    field_simp
+  · rw [o3]; field_simp
+
+/-- RUBI 1.2.2.1 #15 for `a > 0` and `c < 0`, over ℂ. -/
+theorem rule40_nondegenerate_v2fractional_complex : CRule.HoldsFX rule40_nondegenerate.heads
+    rule40_nondegenerate .complex :=
+  ⟨ellipticF_supported_complex, fun E hE => rule40_nondegenerate_slit_holdsF
+    (PowerCalc.complexWith E)
+    (EllipticRoot.complex E) (EllipticCalc.complex E) (PosCalc.complex E) (SlitCalc.complex E)
+    (ReadsF.complex hE)⟩
+
+end slit
 
 end OSR.Rubi.S1_2_2_1

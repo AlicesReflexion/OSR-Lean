@@ -2398,11 +2398,20 @@ def unsupported_reason(u: Unsupported) -> str:
     return f"unsupported ({GENERATOR}): {why}; missing symbol: {what}"
 
 
+def variants_without_row(layout_ids) -> list[str]:
+    """The variants (`<rule id>_<suffix>`) of a rule with a real row in data/no-instance.tsv that
+    have no such row themselves: the status page would call them unproved over ℝ."""
+    return sorted(i for i in layout_ids if i not in REAL_EMPTY
+                  and any(i.startswith(base + "_") for base in REAL_EMPTY))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("export", nargs="?", type=pathlib.Path, default=ROOT / "generated")
     ap.add_argument("--write", action="store_true", help="add the rules to the sources")
-    ap.add_argument("--check", action="store_true", help="fail if --write would change a file")
+    ap.add_argument("--check", action="store_true",
+                    help="fail if --write would change a file, or if a variant of a rule "
+                         "with no instance over ℝ has no row in data/no-instance.tsv")
     ap.add_argument("--report", action="store_true", help="print counts per category")
     a = ap.parse_args(argv)
     targets, stated, unsupported, layout = generate(a.export)
@@ -2413,7 +2422,12 @@ def main(argv=None) -> int:
     if a.check:
         for p in files:
             print(f"differs: {p.relative_to(ROOT)}")
-        if files:
+        ids = [line.split("\t")[0] for line in
+               (ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()]
+        missing = variants_without_row(ids)
+        for i in missing:
+            print(f"no row in data/no-instance.tsv: {i}, but its rule has one for the real domain")
+        if files or missing:
             return 1
         print("up to date")
     if a.write:

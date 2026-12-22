@@ -4,6 +4,7 @@ public import OSR.Rubi.C1.S1_1_2_3.Stated3
 public import OSR.Rubi.C1.S1_1_2_3.Stated4
 public import OSR.Toolkit.EllipticReal
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section
@@ -328,5 +329,209 @@ theorem rule8_nondegenerate_v2fractional_real :
   field_simp
 
 end
+
+section slit
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+  {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
+
+/-- RUBI 1.1.2.3 #25 for `c > 0`, in any interpretation with these laws. -/
+theorem rule8_nondegenerate_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P)
+    (R : EllipticRoot I P)
+    (C : EllipticCalc I F E DF DE) (S : PosCalc I) (T : SlitCalc I) (rd : ReadsF I F DF)
+    (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 →
+      HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u) :
+    AntiderivHoldsUnderF I P "x" rule8_nondegenerate.conditions rule8_nondegenerate.body
+      rule8_nondegenerate.result := by
+  intro env hcs t hF
+  simp [rule8_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom,
+      K.pow_neg_one, K.pow_two]
+    at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hbc, ha, hd, b0, c0, hc⟩ := hcs
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  have d0 := (R.pos _ hd).2
+  have a0 := (R.pos _ ha).2
+  have hac := S.mul _ _ ha (S.inv _ hc)
+  have h2d := S.mul _ _ T.two_pos hd
+  have q2 := R.sq _ (R.pos _ h2d).1
+  have qc := R.sq _ (R.pos _ hc).1
+  have k1 := (RootOK.of_pos R h2d).ne R
+  have k2 := (RootOK.of_pos R hc).ne R
+  have k3 := (RootOK.of_pos R ha).ne R
+  have e1 : I.root (2 * a * d) 2 = I.root (2 * d) 2 * I.root a 2 := by
+    rw [show 2 * a * d = 2 * d * a by ring]; exact root_mul_pos R S h2d ha
+  have e2 : I.root a 2 = I.root (a * c⁻¹) 2 * I.root c 2 := by
+    rw [← root_mul_pos R S hac hc]; congr 1; field_simp
+  have eA : ∀ v, a + b * v ^ 2 = a * c⁻¹ * (c - d * v ^ 2) := fun v => by
+    field_simp; linear_combination v ^ 2 * hbc
+  have h : ∀ᶠ v in 𝓝 t, RootOK I (c + d * v ^ 2) ∧ RootOK I (c - d * v ^ 2) ∧
+      I.root (a + b * v ^ 2) 2 = I.root (a * c⁻¹) 2 * I.root (c - d * v ^ 2) 2 := by
+    filter_upwards [h1, h2, h3] with v g1 g2 g3
+    have g3 : I.root (a + b * v ^ 2) 2 * I.root (c + d * v ^ 2) 2 ≠ 0 :=
+      K.ne_of_closed_neg_one (by simpa using g3)
+    exact ⟨.of_ne R g2 (right_ne_zero_of_mul g3),
+      RootOK.of_mul R hac (eA v) (.of_ne R g1 (left_ne_zero_of_mul g3))⟩
+  have hw : ∀ v, RootOK I (c + d * v ^ 2) →
+      (I.root (2 * d) 2 * v * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 = 2 * d * v ^ 2 *
+        (c + d * v ^ 2)⁻¹ :=
+    fun v hv => by rw [mul_pow, mul_pow, inv_pow, q2, R.sq _ hv.1]
+  have w1 : ∀ v, RootOK I (c + d * v ^ 2) →
+      1 - (I.root (2 * d) 2 * v * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 =
+        (c - d * v ^ 2) * (c + d * v ^ 2)⁻¹ := fun v hv => by
+    rw [hw v hv]; have := hv.2; field_simp; ring
+  have w2 : ∀ v, RootOK I (c + d * v ^ 2) →
+      1 - 2⁻¹ * (I.root (2 * d) 2 * v * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 =
+        c * (c + d * v ^ 2)⁻¹ := fun v hv => by
+    rw [hw v hv]; have := hv.2; field_simp; ring
+  have o1 := h.mono fun v hv => T.div c (d * v ^ 2) hc hv.2.1 hv.1
+  have o2 := h.mono fun v hv => RootOK.mul R S hc (T.inv _ hv.1).1
+  obtain ⟨hV, hU, hA⟩ := h.self_of_nhds
+  have dV : HasDerivAt (fun v => c + d * v ^ 2) (2 * d * t) t :=
+    ((((hasDerivAt_id' t).fun_pow 2).const_mul d).const_add c).congr_deriv (by simp; ring)
+  have n1 := hV.ne R
+  have n2 := hU.ne R
+  have hVs := R.sq _ hV.1
+  have rV : HasDerivAt (fun v => I.root (c + d * v ^ 2) 2)
+      (2⁻¹ * (I.root (c + d * t ^ 2) 2)⁻¹ * (2 * d * t)) t := by
+    have := (Rt _ hV.1 hV.2).comp t dV
+    exact this
+  have dw := ((hasDerivAt_id' t).const_mul (I.root (2 * d) 2)).fun_mul (rV.fun_inv n1)
+  obtain ⟨g1, g2, g3⟩ := C.arcsinF (m := 2⁻¹) ((h.and o1).mono fun v hv => by
+    rw [w1 v hv.1.1]; exact hv.2.1) ((h.and o2).mono fun v hv => by
+    rw [w2 v hv.1.1]; exact hv.2.1) dw
+  refine ⟨⟨⟨(R.pos _ (S.mul _ _ (S.mul _ _ T.two_pos ha) hd)).1,
+    .inl ((RootOK.of_pos R (S.mul _ _ (S.mul _ _ T.two_pos ha) hd)).ne R)⟩,
+    ⟨⟨(R.pos _ h2d).1, h2, h.mono fun v hv => .inl (hv.1.ne R)⟩, g1⟩, g2⟩,
+    (g3.const_mul _).congr_deriv ?_⟩
+  rw [w1 t hV, w2 t hV, o1.self_of_nhds.2, o2.self_of_nhds.2, (T.inv _ hV).2, hA, e1, e2]
+  have n3 := (RootOK.of_pos R hac).ne R
+  generalize I.root (c + d * t ^ 2) 2 = X at *
+  generalize I.root (a * c⁻¹) 2 = k at *
+  field_simp
+  linear_combination hVs - qc
+
+/-- RUBI 1.1.2.3 #25 for `c > 0`, over ℂ. -/
+theorem rule8_nondegenerate_v2fractional_complex : CRule.HoldsFX rule8_nondegenerate.heads
+    rule8_nondegenerate .complex :=
+  ⟨ellipticF_supported_complex, fun E hE => rule8_nondegenerate_slit_holdsF
+    (PowerCalc.complexWith E)
+    (EllipticRoot.complex E) (EllipticCalc.complex E) (PosCalc.complex E) (SlitCalc.complex E)
+    (ReadsF.complex hE) InvCalc.complex.root⟩
+
+/-- RUBI 1.1.2.3 #61, in any interpretation with these laws. -/
+theorem rule49_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P) (R : EllipticRoot I P)
+    (C : EllipticCalc I F E DF DE) (S : PosCalc I) (T : SlitCalc I) (rd : ReadsE I E DE)
+      (Rs : RootSub I)
+    (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 →
+      HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u) :
+    AntiderivHoldsUnderF I P "x" rule49.conditions rule49.body rule49.result := by
+  intro env hcs t hF
+  -- `d/c > 0` is not used
+  simp [rule49, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom, K.pow_neg_one,
+      K.pow_two]
+    at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨-, hab, ha, hc, b0, d0⟩ := hcs
+  obtain ⟨h1, h2, h3⟩ := hF
+  have c0 := (R.pos _ hc).2
+  have two := (R.pos 2 T.two_pos).2
+  have na := R.neg_pos _ ha
+  have a0 : a ≠ 0 := neg_ne_zero.1 (R.pos _ na).2
+  have hac := S.mul _ _ na (S.inv _ hc)
+  have h2c := S.mul _ _ T.two_pos hc
+  have eA : ∀ v, a + b * v ^ 2 = -a * c⁻¹ * (c + d * v ^ 2 - 2 * c) := fun v => by
+    field_simp; linear_combination v ^ 2 * hab
+  have h : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧ RootOK I (c + d * v ^ 2) ∧ RootOK I (d * v ^ 2) ∧
+      RootOK I (c + d * v ^ 2 - 2 * c) ∧ I.root (a + b * v ^ 2) 2 =
+        I.root (-a * c⁻¹) 2 * I.root (c + d * v ^ 2 - 2 * c) 2 := by
+    filter_upwards [h1.eventually_nhds, h2, h3] with v g1 g2 g3
+    have v0 : v ≠ 0 := by
+      rintro rfl
+      exact T.neg _ ha (by simpa using g1.self_of_nhds)
+    have gA : RootOK I (a + b * v ^ 2) := ⟨g1.self_of_nhds,
+      R.radicand_ne (f := fun v => a + b * v ^ 2) (f' := b * (2 * v))
+        ((((hasStrictDerivAt_id v).fun_pow 2).const_mul b).const_add a |>.congr_deriv (by simp))
+        (mul_ne_zero b0 (mul_ne_zero two v0)) g1⟩
+    obtain ⟨g4, g5⟩ := RootOK.of_mul R hac (eA v) gA
+    refine ⟨v0, .of_ne R g2 (K.ne_of_closed_neg_one (by simpa using g3)), ?_, g4, g5⟩
+    have := T.add _ _ hc g4
+    rwa [show c + d * v ^ 2 - 2 * c + c = d * v ^ 2 by ring] at this
+  have qc := R.sq _ (R.pos _ h2c).1
+  have hw : ∀ v, RootOK I (c + d * v ^ 2) →
+      (I.root (2 * c) 2 * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 = 2 * c * (c + d * v ^ 2)⁻¹ :=
+    fun v hv => by rw [mul_pow, inv_pow, qc, R.sq _ hv.1]
+  have o1 := h.mono fun v hv => Rs _ _ h2c hv.2.1 hv.2.2.2.1
+  have o2 := h.mono fun v hv => Rs _ c hc hv.2.1 (by rw [add_sub_cancel_left]; exact hv.2.2.1)
+  obtain ⟨t0, hC, hD, hU, hA⟩ := h.self_of_nhds
+  have dC : HasDerivAt (fun v => c + d * v ^ 2) (2 * d * t) t :=
+    ((((hasDerivAt_id' t).fun_pow 2).const_mul d).const_add c).congr_deriv (by simp; ring)
+  have dA : HasDerivAt (fun v => a + b * v ^ 2) (2 * b * t) t :=
+    ((((hasDerivAt_id' t).fun_pow 2).const_mul b).const_add a).congr_deriv (by simp; ring)
+  have dD : HasDerivAt (fun v => d * v ^ 2) (2 * d * t) t :=
+    (((hasDerivAt_id' t).fun_pow 2).const_mul d).congr_deriv (by simp; ring)
+  have n1 := hC.ne R
+  have n2 := hU.ne R
+  have n3 := hD.ne R
+  have n4 := (RootOK.of_pos R hac).ne R
+  have hA' : RootOK I (a + b * t ^ 2) := by rw [eA]; exact (RootOK.mul R S hac hU).1
+  have rC : HasDerivAt (fun v => I.root (c + d * v ^ 2) 2)
+      (2⁻¹ * (I.root (c + d * t ^ 2) 2)⁻¹ * (2 * d * t)) t := by
+    have := (Rt _ hC.1 hC.2).comp t dC
+    exact this
+  have rA : HasDerivAt (fun v => I.root (a + b * v ^ 2) 2)
+      (2⁻¹ * (I.root (a + b * t ^ 2) 2)⁻¹ * (2 * b * t)) t := by
+    have := (Rt _ hA'.1 hA'.2).comp t dA
+    exact this
+  have rD : HasDerivAt (fun v => I.root (d * v ^ 2) 2)
+      (2⁻¹ * (I.root (d * t ^ 2) 2)⁻¹ * (2 * d * t)) t := by
+    have := (Rt _ hD.1 hD.2).comp t dD
+    exact this
+  have e2 : ∀ v, 1 - 2⁻¹ * (2 * c * (c + d * v ^ 2)⁻¹) = 1 - c * (c + d * v ^ 2)⁻¹ := fun v => by
+    rw [mul_assoc, inv_mul_cancel_left₀ two]
+  obtain ⟨g1, g2, g3⟩ := C.arcsinE (m := 2⁻¹) ((h.and o1).mono fun v hv => by
+    rw [hw v hv.1.2.1]; exact hv.2.1) ((h.and o2).mono fun v hv => by
+    rw [hw v hv.1.2.1, e2]; exact hv.2.1) ((rC.fun_inv n1).const_mul (I.root (2 * c) 2))
+  have h2a : I.lt 0 (-(2 * a)) := by
+    rw [show -(2 * a) = 2 * -a by ring]; exact S.mul _ _ T.two_pos na
+  refine ⟨⟨⟨h1, h2, h3⟩, ⟨(R.pos _ h2a).1, h.mono fun v hv => hv.2.2.1.1,
+    h.mono fun v hv => .inl (hv.2.2.1.ne R)⟩, ⟨⟨(R.pos _ h2c).1, h2, h3⟩, g1⟩, g2⟩,
+    ((((hasDerivAt_id' t).fun_mul rA).fun_mul (rC.fun_inv n1)).fun_add
+      ((((hasDerivAt_id' t).const_mul (I.root (-(2 * a)) 2)).fun_mul (rD.fun_inv n3)).fun_mul
+        g3)).congr_deriv ?_⟩
+  have e3 : I.root (-(2 * a)) 2 = I.root (-a * c⁻¹) 2 * I.root (2 * c) 2 := by
+    rw [← root_mul_pos R S hac h2c]; congr 1; field_simp
+  rw [hw t hC, e2, o1.self_of_nhds.2, o2.self_of_nhds.2, add_sub_cancel_left, e3]
+  have sC := R.sq _ hC.1
+  have sD := R.sq _ hD.1
+  have sA := R.sq _ hA'.1
+  have sU := R.sq _ hU.1
+  have sa := R.sq _ (R.pos _ hac).1
+  rw [hA] at sA ⊢
+  generalize I.root (c + d * t ^ 2) 2 = X at *
+  generalize I.root (d * t ^ 2) 2 = Y at *
+  generalize I.root (c + d * t ^ 2 - 2 * c) 2 = U at *
+  generalize I.root (-a * c⁻¹) 2 = k at *
+  generalize I.root (2 * c) 2 = l at *
+  have sa' : k ^ 2 * c = -a := by rw [sa]; field_simp
+  have hb : b = k ^ 2 * d := by
+    have : c * (b - k ^ 2 * d) = 0 := by linear_combination hab - d * sa'
+    exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_left c0)
+  have eE : k * l * 1 * Y⁻¹ + k * l * t * (-(2⁻¹ * Y⁻¹ * (2 * d * t)) / Y ^ 2) = 0 := by
+    field_simp
+    linear_combination k * l * sD
+  rw [eE, zero_mul, zero_add, hb]
+  field_simp
+  linear_combination d * t ^ 2 * (sC - sU - qc)
+
+/-- RUBI 1.1.2.3 #61, over ℂ. -/
+theorem rule49_v2fractional_complex : CRule.HoldsFX rule49.heads rule49 .complex :=
+  ⟨ellipticE_supported_complex, fun E hE => rule49_slit_holdsF (PowerCalc.complexWith E)
+    (EllipticRoot.complex E) (EllipticCalc.complex E) (PosCalc.complex E) (SlitCalc.complex E)
+    (ReadsE.complex hE) (RootSub.complex E) InvCalc.complex.root⟩
+
+end slit
 
 end OSR.Rubi.S1_1_2_3

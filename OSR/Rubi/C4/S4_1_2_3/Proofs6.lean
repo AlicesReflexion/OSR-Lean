@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C4.S4_1_2_3.Stated3
 public import OSR.Toolkit.EllipticReal
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section
@@ -199,5 +200,90 @@ theorem rule5_nondegenerate_v2fractional_real :
     field_simp
 
 end
+
+section slit
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+  {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
+
+/-- RUBI 4.1.2.3 #4 for real `a`, over ℝ. -/
+theorem rule4_nondegenerate_v2fractional_real :
+    CRule.HoldsFX rule4_nondegenerate.heads rule4_nondegenerate .real :=
+  ⟨rule4_v2fractional_real.1, fun E hE env hcs => rule4_v2fractional_real.2 E hE env fun _ m =>
+    hcs _ (List.mem_append_left [_] m)⟩
+
+/-- RUBI 4.1.2.3 #4 for real `a`, in any interpretation with these laws. -/
+theorem rule4_nondegenerate_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P)
+    (R : EllipticRoot I P)
+    (C : EllipticCalc I F E DF DE) (S : PosCalc I) (T : SlitCalc I) (rd : ReadsE I E DE)
+      (Rs : RootSub I)
+    (Sn : ∀ z, HasStrictDerivAt I.sin (I.cos z) z) :
+    AntiderivHoldsUnderF I P "x" rule4_nondegenerate.conditions rule4_nondegenerate.body
+      rule4_nondegenerate.result := by
+  intro env hcs t hF
+  simp [rule4_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom,
+      K.pow_neg_one, K.pow_two]
+    at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
+  obtain ⟨rfl, hab, hβ, a0, f0, c0, -, ha⟩ := hcs
+  obtain ⟨h1, h2, h3⟩ := hF
+  have b0 := (R.pos _ hβ).2
+  obtain ⟨p1, p2⟩ := T.abs a b ha hβ (by rwa [sub_eq_add_neg])
+  have h : ∀ᶠ v in 𝓝 t, RootOK I (1 * I.sin (e + f * v)) ∧
+      RootOK I (a + b * (1 * I.sin (e + f * v))) := by
+    filter_upwards [h1.eventually_nhds, h2, h3] with v g1 g2 g3
+    have g3 : I.root (I.sin (e + f * v)) 2 * (d + d * I.sin (e + f * v)) ≠ 0 :=
+      K.ne_of_closed_neg_one (by simpa using g3)
+    simp only [one_mul]
+    refine ⟨.of_ne R g2 (left_ne_zero_of_mul g3), g1.self_of_nhds, fun hA => ?_⟩
+    have du : HasStrictDerivAt (fun v => e + f * v) f v := by
+      simpa using ((hasStrictDerivAt_id v).const_mul f).const_add e
+    refine R.radicand_ne (f := fun v => a + b * I.sin (e + f * v))
+      ((((Sn _).comp v du).const_mul b).const_add a) (mul_ne_zero b0 (mul_ne_zero ?_ f0)) g1 hA
+    -- where the cosine is zero, the radicand is `a + b` or `a - b`
+    intro hc
+    have hq := C.sq (e + f * v)
+    rw [hc] at hq
+    have : (I.sin (e + f * v) - 1) * (I.sin (e + f * v) + 1) = 0 := by linear_combination hq
+    rcases mul_eq_zero.1 this with h | h
+    · exact (R.pos _ p1).2 (by linear_combination hA - b * h)
+    · exact (R.pos _ p2).2 (by linear_combination -hA + b * h)
+  have g := h.mono fun v hv => T.sine_data (β := b) (f := f) (e := e) (d := 1) C R S Rs (one_pow 2)
+    hβ p1 p2 hv.1 hv.2
+  simp only [one_mul, mul_one] at g h
+  obtain ⟨g1, g2, g3⟩ := C.arcsinE (g.mono fun v hv => hv.2.1.1) (g.mono fun v hv => hv.2.2.1.1)
+    g.self_of_nhds.2.2.2
+  obtain ⟨q1, ⟨-, q2⟩, ⟨-, q3⟩, -⟩ := g.self_of_nhds
+  rw [q2, q3] at g3
+  have k0 := (RootOK.of_pos R p1).ne R
+  refine ⟨⟨⟨(R.pos _ p1).1, .inl ⟨c0, f0⟩⟩, ⟨⟨g.mono fun v hv => .inl hv.1.2, g1⟩,
+    .inl (R.pos _ p1).2⟩, g2⟩, ((g3.const_mul (-(I.root (a + b) 2 * (f⁻¹ * d⁻¹)))).congr_deriv
+      ?_).congr_of_eventuallyEq (.of_forall fun v => by dsimp only; ring)⟩
+  have k1 := q1.ne R
+  have k2 := h.self_of_nhds.1.ne R
+  have k3 := h.self_of_nhds.2.ne R
+  have k4 := q1.2
+  have k6 := (RootOK.of_pos R T.two_pos).ne R
+  rw [show d + d * I.sin (e + f * t) = d * (1 + I.sin (e + f * t)) by ring]
+  generalize 1 + I.sin (e + f * t) = z at *
+  generalize I.root z 2 = Z at *
+  generalize I.root (I.sin (e + f * t)) 2 = X at *
+  generalize I.root (a + b * I.sin (e + f * t)) 2 = Y at *
+  generalize I.root (a + b) 2 = W at *
+  generalize I.root 2 2 = q at *
+  field_simp
+
+/-- RUBI 4.1.2.3 #4 for real `a`, over ℂ. -/
+theorem rule4_nondegenerate_v2fractional_complex : CRule.HoldsFX rule4_nondegenerate.heads
+    rule4_nondegenerate .complex :=
+  ⟨ellipticE_supported_complex, fun E hE => rule4_nondegenerate_slit_holdsF
+    (PowerCalc.complexWith E)
+    (EllipticRoot.complex E) (EllipticCalc.complex E) (PosCalc.complex E) (SlitCalc.complex E)
+    (ReadsE.complex hE) (RootSub.complex E)
+    fun z => Complex.hasStrictDerivAt_sin z⟩
+
+end slit
 
 end OSR.Rubi.S4_1_2_3

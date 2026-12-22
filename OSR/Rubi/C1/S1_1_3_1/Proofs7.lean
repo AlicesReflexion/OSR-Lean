@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C1.S1_1_3_1.Stated3
 public import OSR.Toolkit.EllipticReal
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section
@@ -162,5 +163,66 @@ theorem listRule22_v2fractional_real :
   field_simp
 
 end
+
+section slit
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+  {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
+
+/-- Rubi 4.17.3.0 1.1.3.1 #24, in any interpretation with these laws. -/
+theorem rule24_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P) (R : EllipticRoot I P)
+    (C : EllipticCalc I F E DF DE) (T : SlitCalc I) (rd : ReadsF I F DF)
+    (A : PowerAlg I P) :
+    AntiderivHoldsUnderF I P "x" rule24.conditions rule24.body rule24.result := by
+  intro env hcs t hF
+  have pow4 : ∀ x, P.pow x 4 = x ^ 4 := fun x => by
+    have := K.pow_int x 4
+    push_cast at this
+    exact this.trans (by norm_cast)
+  simp [rule24, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom, K.pow_neg_one,
+      pow4]
+    at hcs hF ⊢
+  generalize env "a" = a, env "b" = b at *
+  obtain ⟨⟨-, hba⟩, ha, b0⟩ := hcs
+  obtain ⟨h1, h2⟩ := hF
+  have a0 := (R.pos _ ha).2
+  -- the only use of `b/a < 0`: the fourth root of `-b/a` is defined
+  have hr : RootOK I (-(b * a⁻¹)) := RootOK.of_pos R (R.neg_pos _ hba)
+  obtain ⟨q, q0, -, -, -, hq, hn⟩ := R.quarters A hr.1 hr.2
+  have hq1 := hn 1
+  have hd := R.defined _ 4⁻¹ hr.1 hr.2
+  simp only [Int.cast_one, one_mul, zpow_one] at hq1
+  simp only [hq1]
+  have hb : b = -(a * q ^ 4) := by rw [← hq]; field_simp
+  have k2 := (RootOK.of_pos R ha).ne R
+  have h : ∀ᶠ v in 𝓝 t, RootOK I (1 - (q * v) ^ 2) ∧ RootOK I (1 - -1 * (q * v) ^ 2) ∧
+      I.root (a + b * v ^ 4) 2 =
+        I.root a 2 * (I.root (1 - (q * v) ^ 2) 2 * I.root (1 - -1 * (q * v) ^ 2) 2) := by
+    filter_upwards [h1, h2] with v g1 g2
+    obtain ⟨g3, g4⟩ := RootOK.of_mul R ha
+      (show a + b * v ^ 4 = a * ((1 - 1 * (q * v) ^ 2) * (1 + 1 * (q * v) ^ 2)) by rw [hb]; ring)
+      (.of_ne R g1 (K.ne_of_closed_neg_one (by simpa using g2)))
+    obtain ⟨g5, g6, g7⟩ := T.mul 1 1 _ R.one_pos R.one_pos g3
+    rw [g4, g7]
+    simp only [one_mul, neg_mul, sub_neg_eq_add] at g5 g6 ⊢
+    exact ⟨g5, g6, trivial⟩
+  obtain ⟨g1, g2, g3⟩ := C.arcsinF (w := fun v => q * v) (t := t) (h.mono fun v hv => hv.1)
+    (h.mono fun v hv => hv.2.1) ((hasDerivAt_id' t).const_mul q)
+  obtain ⟨o1, o2, o3⟩ := h.self_of_nhds
+  have m1 := o1.ne R
+  have m2 := o2.ne R
+  refine ⟨⟨⟨⟨(R.pos _ ha).1, .inl a0, .inr hd⟩, .inl ⟨k2, q0⟩⟩, ⟨⟨.inl a0, .inr hd⟩, g1⟩, g2⟩,
+    (g3.const_mul _).congr_deriv ?_⟩
+  rw [o3]; field_simp
+
+/-- Rubi 4.17.3.0 1.1.3.1 #24, over ℂ. -/
+theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
+  ⟨ellipticF_supported_complex, fun E hE => rule24_slit_holdsF (PowerCalc.complexWith E)
+    (EllipticRoot.complex E) (EllipticCalc.complex E) (SlitCalc.complex E)
+    (ReadsF.complex hE) (PowerAlg.complexWith E)⟩
+
+end slit
 
 end OSR.Rubi.S1_1_3_1
