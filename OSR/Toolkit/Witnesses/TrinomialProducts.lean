@@ -110,11 +110,11 @@ theorem rubi1212r40Nondeg_holds [CharZero 𝕜] (I : Interp 𝕜) (hlt : ∀ q r
     filter_upwards [hF] with w hw
     obtain ⟨-, hQ⟩ := hBody w hw
     simp [Defined, eval, hk_m, hk_p, em1, em1', em2, em2', em3, ep1, toInt_neg_one, toInt_two, hk1]
-    first | exact fun _ => hQ (by omega) | (trace_state; sorry)
+    first | exact fun _ => hQ (by omega)
   · filter_upwards [hF] with w hw
     obtain ⟨-, hQ⟩ := hBody w hw
     simp [rubi1212r40Nondeg, Defined, eval, recEnv, hk_m, hk_p, em1, em1', em2, em2', em3, ep1, toInt_neg_one, toInt_two, hk0, hA0, hA1]
-    first | exact fun _ => hQ (by omega) | (trace_state; sorry)
+    first | exact fun _ => hQ (by omega)
   · simp only [rubi1212r40Nondeg, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hQ0 : (env "a" + env "c" * t ^ 2) ≠ 0 := (hBody t hF.self_of_nhds).2 (by omega)
     have hΦ' : HasDerivAt (Φ "I1") ((env "d" + env "e" * t) ^ (k - 1) * (env "a" + env "c" * t ^ 2) ^ (q + 1)) t := by
@@ -337,7 +337,7 @@ theorem rubi1212r39Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     filter_upwards [hF] with w hw
     have h := hD w hw
     simp [Defined, eval, e1, e1', e2, toInt_two]
-    first | exact ⟨fun h' => absurd h' (by omega), fun _ => h⟩ | (trace_state; sorry)
+    first | exact ⟨fun h' => absurd h' (by omega), fun _ => h⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
     have hW1' := hW1

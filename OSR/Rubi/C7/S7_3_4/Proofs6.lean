@@ -608,7 +608,7 @@ theorem rule148_listRule136_real : rule148_listRule136.Holds .real := by
     refine HasDerivAt.congr_of_eventuallyEq ?_ hev
     refine ((((hΦ1.const_mul (Real.log (env "f"))).sub (hΦ2.const_mul (1 / 2))).add (hΦ3.const_mul (1 / 2)))).congr_deriv ?_
     simp [rule148_listRule136, eval, Interp.real, i2, im1]
-    first | (rw [hlog t hf h1 h2, Toolkit.artanh_eq_half_log_sub_half_log _ h1 h2]; ring_nf) | (trace_state; sorry)
+    first | (rw [hlog t hf h1 h2, Toolkit.artanh_eq_half_log_sub_half_log _ h1 h2]; ring_nf)
 
 theorem rule148_listRule156Section7_3_1_real : rule148_listRule156Section7_3_1.Holds .real := by
   show AntiderivRecHolds Interp.real "x" rule148_listRule156Section7_3_1.conditions rule148_listRule156Section7_3_1.body rule148_listRule156Section7_3_1.result rule148_listRule156Section7_3_1.integrals
@@ -658,7 +658,7 @@ theorem rule148_listRule156Section7_3_1_real : rule148_listRule156Section7_3_1.H
     refine HasDerivAt.congr_of_eventuallyEq ?_ hev
     refine ((((hΦ1.const_mul (Real.log (env "f"))).sub (hΦ2.const_mul (1 / 2))).add (hΦ3.const_mul (1 / 2)))).congr_deriv ?_
     simp [rule148_listRule156Section7_3_1, eval, Interp.real, i2, im1]
-    first | (rw [hlog t hf h1 h2, Toolkit.artanh_eq_half_log_sub_half_log _ h1 h2]; ring_nf) | (trace_state; sorry)
+    first | (rw [hlog t hf h1 h2, Toolkit.artanh_eq_half_log_sub_half_log _ h1 h2]; ring_nf)
 
 end
 
