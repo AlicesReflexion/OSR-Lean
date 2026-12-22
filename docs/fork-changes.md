@@ -284,6 +284,11 @@ in `scripts/state_rubi_rules.py` lists those rules by hand, with the condition
 and the earlier rule (`earlier rule:` finding).  So 4.1.7 #12 has `a + b ≠ 0`,
 because 4.1.7 #7 takes the instances with `a + b = 0`.
 
+Mathematica can also rewrite the integrand before Rubi sees it.  `EVALUATED_FIRST`
+in the same script lists the condition this leaves to a rule (`evaluation:`
+finding).  So 8.10 #3 has `n ∉ ℤ or n ≥ 0`, because Mathematica writes
+`BesselJ[-2, x]` as `BesselJ[2, x]`.
+
 A rule that holds except at isolated points leaves these out in the open.
 `EXCLUDED_POINTS` in `scripts/state_rubi_rules.py` lists the expressions whose
 zeros are left out, and why; they become `CRule.excluded` (docs/core-v2.md,

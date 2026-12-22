@@ -198,6 +198,15 @@ EARLIER_RULES = {
     "rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:12": (
         "NeQ[Add[a, b], 0]", "4.1.7 #7", "a + b = 0", "a + b ≠ 0"),
 }
+# Instances that a rule's pattern never sees, because Mathematica evaluates the integrand first:
+# legacy id -> (condition, the evaluation, the condition in words).
+EVALUATED_FIRST = {
+    "rubi:8 Special functions/8.10 Bessel functions:3": (
+        "Or[Not[IntegerQ[n]], GeQ[n, 0]]",
+        "Mathematica evaluates BesselJ[-1, x] to -BesselJ[1, x], BesselJ[-2, x] to BesselJ[2, x], and "
+        "so on, so RUBI's pattern never matches a negative integer n",
+        "n ∉ ℤ or n ≥ 0"),
+}
 # Rules that hold except at isolated points (`CRule.excluded`):
 # legacy id -> (the expressions whose zeros the rule leaves out, why it leaves them out).
 _ARGUMENT = "Add[c, Multiply[d, x]]"
@@ -216,6 +225,10 @@ def _by_parts(section: str, function: str, factor: str) -> dict:
 EXCLUDED_POINTS = {
     **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
     **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
+    "rubi:8 Special functions/8.10 Bessel functions:3": (
+        ["Add[a, Multiply[b, x]]"],
+        "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "
+        "value here at base 0; BesselJ[n, a + b x] has one there for n = 0, 1, …."),
     "rubi:8 Special functions/8.6 Gamma functions:18": (
         [_LOGARITHM],
         "RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it "
@@ -1289,7 +1302,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
     tests (scripts/rubi_shapes.py).  Every rule gets the conditions of `rubi_shapes.nonzero`
-    (`nonzero`, set here), and `earlier`, its entry of EARLIER_RULES.  (The older rules that were
+    (`nonzero`, set here), and `earlier`, its `case_condition`.  (The older rules that were
     proved without these conditions keep their stronger statements: scripts/nonzero.)"""
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
@@ -1471,9 +1484,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         "uses_rat": any(lit[0] == "RationalQ" for cl in clauses for lit in cl),
         "v2": v2, "heads": heads_used, "domains": domains,
         "funcs": [f for f in funcs_used if not (shaped and f in shaped.witnesses)],
-        "shapes": (shaped.notes if shaped else []) + nonzero_notes + ([
-            f"earlier rule: RUBI tries {earlier[1]} first, and it takes the instances with "
-            f"{earlier[2]}; so the statement has the condition {earlier[3]}."] if earlier else []),
+        "shapes": (shaped.notes if shaped else []) + nonzero_notes + ([earlier[1]] if earlier else []),
         "integer_parts": list(ctx.integer_parts.values()),
         "syntactic": st.syntactic, "integrability": st.integrability, "inlined": st.inlined, "expansions": sorted(ctx.expansions), "shared": shared,
     }
@@ -2053,7 +2064,7 @@ def translate_rule(src, legacy: str) -> dict:
     try:
         return translate(*src)
     except Unsupported:
-        earlier = EARLIER_RULES.get(legacy)
+        earlier = case_condition(legacy)
         try:
             d = translate(*src, v2=True, earlier=earlier)
         except Unsupported as v2:
@@ -2066,6 +2077,18 @@ def translate_rule(src, legacy: str) -> dict:
     if legacy in EXCLUDED_POINTS:
         exclude_points(d, *EXCLUDED_POINTS[legacy])
     return d
+
+
+def case_condition(legacy: str) -> tuple | None:
+    """The condition of EARLIER_RULES or EVALUATED_FIRST, with its finding."""
+    if legacy in EARLIER_RULES:
+        cond, rule, instances, words = EARLIER_RULES[legacy]
+        return cond, (f"earlier rule: RUBI tries {rule} first, and it takes the instances with "
+                      f"{instances}; so the statement has the condition {words}.")
+    if legacy in EVALUATED_FIRST:
+        cond, why, words = EVALUATED_FIRST[legacy]
+        return cond, f"evaluation: {why}; so the statement has the condition {words}."
+    return None
 
 
 def exclude_points(d: dict, terms: list, why: str) -> None:

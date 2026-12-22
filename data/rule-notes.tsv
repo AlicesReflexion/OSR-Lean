@@ -13521,8 +13521,7 @@ integration.rubi_8_6_r2	=2397	v2: the rule uses core v2 constructs; it is stated
 integration.rubi_8_6_r2_nondegenerate	=3999
 integration.rubi_8_6_r5	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma, rubi1#Gamma, and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=2027	=128
 integration.rubi_8_6_r5_nondegenerate	=3999
-integration.rubi_8_10_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma, rubi1#BesselJ, and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=6
-integration.rubi_8_10_r3_nondegenerate	strengthened: adds the condition that n is not an integer.  For n = -1, -2, … the lower parameter n + 1 and Gamma[n + 2] are at poles (Mathematica: ComplexInfinity), and the result has no value; for n = 0, 1, … the result's (a + b x)^(n + 1) has no value here at a + b x = 0, one point.
+integration.rubi_8_10_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma, rubi1#BesselJ, and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	evaluation: Mathematica evaluates BesselJ[-1, x] to -BesselJ[1, x], BesselJ[-2, x] to BesselJ[2, x], and so on, so RUBI's pattern never matches a negative integer n; so the statement has the condition n ∉ ℤ or n ≥ 0.	points left out: RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no value here at base 0; BesselJ[n, a + b x] has one there for n = 0, 1, ….	=6
 integration.release4173_1_1_1_2_r15	=3158
 integration.release4173_1_1_1_2_r16	=3714
 integration.release4173_1_1_1_2_r18	=3990
