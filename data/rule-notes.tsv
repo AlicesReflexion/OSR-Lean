@@ -3103,6 +3103,33 @@
 =3102	unevaluated integral: RUBI's Integral[u, x] is the integral of u left as it is, and is read as the residual integral of u.
 =3103	function metavariables: RUBI's f, g, and u may depend on x; they are stated as function metavariables (Expr.fn) applied to their arguments, so the statement covers every function, with every domain.
 =3104	function metavariables: RUBI's f and g may depend on x; they are stated as function metavariables (Expr.fn) applied to their arguments, so the statement covers every function, with every domain.
+=3105	conditions: RUBI's GtQ[a, 0]; PosQ[Multiply[b, Power[a, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3106	heuristic: RUBI's SimplerSqrtQ[Multiply[b, Power[a, -1]], Multiply[d, Power[c, -1]]] only steer its choice between rules by the form of terms and have no fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the rule as RUBI applies it only if it also passes it.
+=3107	conditions: RUBI's PosQ[Multiply[b, Power[a, -1]]]; PosQ[Multiply[d, Power[c, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3108	conditions: RUBI's GtQ[a, 0]; NegQ[Multiply[b, Power[a, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3109	conditions: RUBI's LtQ[a, 0]; GtQ[b, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3110	conditions: RUBI's LtQ[a, 0]; GtQ[c, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3111	conditions: RUBI's PosQ[Multiply[c, Power[a, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3112	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#EllipticE). CRule.Holds and CRule.HoldsF do not apply to it.
+=3113	conditions: RUBI's GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], 0]; GtQ[Multiply[b, Power[Add[Multiply[b, e], Multiply[-1, a, f]], -1]], 0]; Not[LtQ[Multiply[-1, Add[Multiply[b, c], Multiply[-1, a, d]], Power[d, -1]], 0]]; Not[And[And[And[SimplerQ[Add[c, Multiply[d, x]], Add[a, Multiply[b, x]]], GtQ[Multiply[-1, d, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], 0]], GtQ[Multiply[d, Power[Add[Multiply[d, e], Multiply[-1, c, f]], -1]], 0]], Not[LtQ[Multiply[Add[Multiply[b, c], Multiply[-1, a, d]], Power[b, -1]], 0]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3114	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#EllipticF). CRule.Holds and CRule.HoldsF do not apply to it.
+=3115	conditions: RUBI's GtQ[c, 0]; GtQ[e, 0]; Or[GtQ[Multiply[-1, b, Power[d, -1]], 0], LtQ[Multiply[-1, b, Power[f, -1]], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3116	conditions: RUBI's GtQ[c, 0]; GtQ[e, 0]; Or[PosQ[Multiply[-1, b, Power[d, -1]]], NegQ[Multiply[-1, b, Power[f, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3117	conditions: RUBI's GtQ[Multiply[d, Power[b, -1]], 0]; GtQ[Multiply[f, Power[b, -1]], 0]; LeQ[c, Multiply[a, d, Power[b, -1]]]; LeQ[e, Multiply[a, f, Power[b, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3118	conditions: RUBI's GtQ[Multiply[Add[Multiply[b, c], Multiply[-1, a, d]], Power[b, -1]], 0]; GtQ[Multiply[Add[Multiply[b, e], Multiply[-1, a, f]], Power[b, -1]], 0]; PosQ[Multiply[-1, b, Power[d, -1]]]; Not[And[And[SimplerQ[Add[c, Multiply[d, x]], Add[a, Multiply[b, x]]], GtQ[Multiply[Add[Multiply[d, e], Multiply[-1, c, f]], Power[d, -1]], 0]], GtQ[Multiply[-1, d, Power[b, -1]], 0]]]; Not[And[And[SimplerQ[Add[c, Multiply[d, x]], Add[a, Multiply[b, x]]], GtQ[Multiply[Add[Multiply[-1, b, e], Multiply[a, f]], Power[f, -1]], 0]], GtQ[Multiply[-1, f, Power[b, -1]], 0]]]; Not[And[And[And[SimplerQ[Add[e, Multiply[f, x]], Add[a, Multiply[b, x]]], GtQ[Multiply[Add[Multiply[-1, d, e], Multiply[c, f]], Power[f, -1]], 0]], GtQ[Multiply[Add[Multiply[-1, b, e], Multiply[a, f]], Power[f, -1]], 0]], Or[PosQ[Multiply[-1, f, Power[d, -1]]], PosQ[Multiply[-1, f, Power[b, -1]]]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3119	heuristic: RUBI's SimplerQ[Add[c, Multiply[d, x]], Add[a, Multiply[b, x]]], SimplerQ[Add[c, Multiply[d, x]], Add[a, Multiply[b, x]]], and SimplerQ[Add[e, Multiply[f, x]], Add[a, Multiply[b, x]]] only steer its choice between rules by the form of terms and have no fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the rule as RUBI applies it only if it also passes them.
+=3120	conditions: RUBI's GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], 0]; GtQ[Multiply[b, Power[Add[Multiply[b, e], Multiply[-1, a, f]], -1]], 0]; SimplerQ[Add[a, Multiply[b, x]], Add[c, Multiply[d, x]]]; SimplerQ[Add[a, Multiply[b, x]], Add[e, Multiply[f, x]]]; Or[PosQ[Multiply[-1, Add[Multiply[b, c], Multiply[-1, a, d]], Power[d, -1]]], NegQ[Multiply[-1, Add[Multiply[b, e], Multiply[-1, a, f]], Power[f, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3121	conditions: RUBI's NegQ[Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3122	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#EllipticF and rubi1#EllipticE). CRule.Holds and CRule.HoldsF do not apply to it.
+=3123	conditions: RUBI's EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; LtQ[a, 0]; GtQ[c, 0]; PosQ[Multiply[e, Power[d, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3124	conditions: RUBI's EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; LtQ[a, 0]; GtQ[c, 0]; NegQ[Multiply[e, Power[d, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3125	heuristic: RUBI's SimplerSqrtQ[Multiply[Add[b, Multiply[-1, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], Power[Multiply[2, a], -1]], Multiply[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], Power[Multiply[2, a], -1]]] only steer its choice between rules by the form of terms and have no fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the rule as RUBI applies it only if it also passes it.
+=3126	conditions: RUBI's EqQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0]; GtQ[a, 0]; GtQ[d, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3127	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[Add[a, b], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3128	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; GtQ[Add[a, Multiply[-1, b]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3129	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3130	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; EqQ[A, B] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3131	matching: the optional wildcards e., f., B., b. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -7617,7 +7644,7 @@ integration.rubi_1_1_3_1_r17	=1650	conditions: RUBI's NegQ[Multiply[a, Power[b, 
 integration.rubi_1_1_3_1_r18	=1650	conditions: RUBI's NegQ[Multiply[a, Power[b, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=128
 integration.rubi_1_1_3_1_r19	=1650	conditions: RUBI's GtQ[a, 0]; PosQ[b] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=128
 integration.rubi_1_1_3_1_r20	=1650	conditions: RUBI's GtQ[a, 0]; NegQ[b] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=128
-integration.rubi_1_1_3_1_r25	=1650	=13	conditions: RUBI's GtQ[a, 0]; PosQ[Multiply[b, Power[a, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1689	=128
+integration.rubi_1_1_3_1_r25	=1650	=13	=3105	=1652	=1689	=128
 integration.rubi_1_1_3_1_r27	=1650	=13	=1736	=1652	=1689	=128
 integration.rubi_1_1_3_1_r28	=1650	=13	=1737	=1652	=1689	=128
 integration.rubi_1_1_3_1_r31	=1650	=13	=1736	=1652	=1691	=128
@@ -7682,13 +7709,13 @@ integration.rubi_1_1_2_4_r43	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c]
 integration.rubi_1_1_3_4_r20	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; LtQ[p, -1]; IGtQ[Multiply[m, Power[2, -1]], 0]; Or[IntegerQ[p], EqQ[Add[m, Multiply[2, p], 1], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=120	=1755	=24
 integration.rubi_1_1_3_4_r21	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; LtQ[p, -1]; ILtQ[Multiply[m, Power[2, -1]], 0]; Or[IntegerQ[p], EqQ[Add[m, Multiply[2, p], 1], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=120	=1755	=24
 integration.rubi_1_1_2_4_r49	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; LtQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1682	=440
-integration.rubi_1_1_3_4_r50	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; PosQ[Multiply[b, Power[a, -1]]]; PosQ[Multiply[d, Power[c, -1]]]; Not[SimplerSqrtQ[Multiply[b, Power[a, -1]], Multiply[d, Power[c, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	heuristic: RUBI's SimplerSqrtQ[Multiply[b, Power[a, -1]], Multiply[d, Power[c, -1]]] only steer its choice between rules by the form of terms and have no fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the rule as RUBI applies it only if it also passes it.	=1652	=24
+integration.rubi_1_1_3_4_r50	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; PosQ[Multiply[b, Power[a, -1]]]; PosQ[Multiply[d, Power[c, -1]]]; Not[SimplerSqrtQ[Multiply[b, Power[a, -1]], Multiply[d, Power[c, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=3106	=1652	=24
 integration.rubi_1_1_2_4_r73	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; Not[SimplerSqrtQ[Multiply[-1, b, Power[a, -1]], Multiply[-1, d, Power[c, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1756	=24
 integration.rubi_1_1_2_4_r82	=1650	=13	=1757	=93	=1664	=34
 integration.rubi_1_1_2_4_r83	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[Simplify[Add[m, Multiply[2, p]]]]; Not[IntegerQ[m]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1657	=1746	=1754
 integration.rubi_1_1_2_5_r1	=1650	=13	=1758	=1759	=1664	=1760
 integration.rubi_1_1_2_5_r4	=1650	=13	conditions: RUBI's Not[Or[And[PosQ[Multiply[b, Power[a, -1]]], PosQ[Multiply[d, Power[c, -1]]]], And[NegQ[Multiply[b, Power[a, -1]]], Or[PosQ[Multiply[d, Power[c, -1]]], And[GtQ[a, 0], Or[Not[GtQ[c, 0]], SimplerSqrtQ[Multiply[-1, b, Power[a, -1]], Multiply[-1, d, Power[c, -1]]]]]]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1756	=1652	=454
-integration.rubi_1_1_3_5_r5	=1650	=13	conditions: RUBI's PosQ[Multiply[b, Power[a, -1]]]; PosQ[Multiply[d, Power[c, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1663	=454
+integration.rubi_1_1_3_5_r5	=1650	=13	=3107	=1652	=1663	=454
 integration.rubi_1_1_3_5_r9	=1650	=13	=1691	=454
 integration.rubi_1_1_3_5_r14	=1650	=13	=1761	=1762	=76
 integration.rubi_1_1_3_5_r15	=1650	=13	conditions: RUBI's Not[SimplerSqrtQ[Multiply[-1, f, Power[e, -1]], Multiply[-1, d, Power[c, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	heuristic: RUBI's SimplerSqrtQ[Multiply[-1, f, Power[e, -1]], Multiply[-1, d, Power[c, -1]]] only steer its choice between rules by the form of terms and have no fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the rule as RUBI applies it only if it also passes it.	=76
@@ -7740,7 +7767,7 @@ integration.rubi_1_1_2_7_r68	=1650	=13	=1777	=1652	=39
 integration.rubi_1_1_2_7_r69	=1650	=13	=1740	=1652	=39
 integration.rubi_1_1_2_7_r70	=1650	=13	=1776	=1652	=1670	=1671	=39
 integration.rubi_1_1_2_7_r71	=1650	=13	=1777	=1652	=39
-integration.rubi_1_1_2_7_r72	=1650	=13	conditions: RUBI's GtQ[a, 0]; NegQ[Multiply[b, Power[a, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=39
+integration.rubi_1_1_2_7_r72	=1650	=13	=3108	=1652	=1671	=39
 integration.rubi_1_1_2_7_r73	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1682	=1670	=1671	=39
 integration.rubi_1_1_2_8_r1	=1650	=13	=1773	=1666	=1778
 integration.rubi_1_1_2_8_r73	=1650	=13	conditions: RUBI's IGtQ[p, 0]; ILtQ[m, 0]; IntegerQ[Add[n, Multiply[1, Power[2, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=117	=1779
@@ -7908,7 +7935,7 @@ integration.rubi_1_1_3_2_r22	=1650	=13	conditions: RUBI's PosQ[Multiply[b, Power
 integration.rubi_1_1_3_2_r23	=1650	=13	conditions: RUBI's PosQ[Multiply[b, Power[a, -1]]]; ILtQ[Multiply[Add[m, Multiply[-1, 2]], Power[4, -1]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1652	=1735	=128
 integration.rubi_1_1_3_2_r32	=1650	=13	=1671	=128
 integration.rubi_1_1_3_2_r96	=1650	=13	=1740	=1652	=1670	=1671	=128
-integration.rubi_1_1_3_2_r97	=1650	=13	conditions: RUBI's LtQ[a, 0]; GtQ[b, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1670	=1671	=128
+integration.rubi_1_1_3_2_r97	=1650	=13	=3109	=1670	=1671	=128
 integration.rubi_1_1_3_2_r98	=1650	=13	=1742	=1652	=1670	=1671	=128
 integration.rubi_1_1_3_2_r34	=1650	=13	=1671	=128
 integration.rubi_1_1_3_2_r35	=1650	=13	=1740	=1652	=1689	=128
@@ -8472,12 +8499,12 @@ integration.rubi_1_2_2_3_r71	=1650	=13	=1902	=1670	=1671	=383
 integration.rubi_1_2_2_3_r72	=1650	=13	=1919	=1670	=1671	=32
 integration.rubi_1_2_2_3_r74	=1650	=13	=1913	=1670	=1671	=383
 integration.rubi_1_2_2_3_r78	=1650	=13	=1914	=1670	=1671	=383
-integration.rubi_1_2_2_3_r79	=1650	=13	conditions: RUBI's LtQ[a, 0]; GtQ[c, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1670	=1671	=32
+integration.rubi_1_2_2_3_r79	=1650	=13	=3110	=1670	=1671	=32
 integration.rubi_1_2_2_3_r80	=1650	=13	=1915	=1652	=1670	=1671	=383
 integration.rubi_1_2_2_3_r82	=1650	=13	=1915	=1916	=1652	=1670	=1671	=383
 integration.rubi_1_2_2_3_r84	=1650	=13	=1915	=1652	=1670	=1671	=383
 integration.rubi_1_2_2_3_r87	=1650	=13	=1917	=1652	=1670	=1671	=383
-integration.rubi_1_2_2_3_r88	=1650	=13	conditions: RUBI's PosQ[Multiply[c, Power[a, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1670	=1671	=32
+integration.rubi_1_2_2_3_r88	=1650	=13	=3111	=1652	=1670	=1671	=32
 integration.rubi_1_2_2_3_r89	=1650	=13	conditions: RUBI's NegQ[Multiply[c, Power[a, -1]]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1670	=1671	=32
 integration.rubi_1_2_2_3_r90	=1650	=13	=1903	=1652	=1670	=1671	=383
 integration.rubi_1_2_2_3_r28	=1650	=13	=641	=1850	=1664	=383
@@ -12370,3 +12397,82 @@ integration.rubi_9_1_deri_r6	=2397	=2574	=3104	=2282
 integration.rubi_9_4_r8	=2397	=2398	=2399	function of a term: RUBI's FunctionOfQ[x^(m + 1), u, x] says that u is a function of x^(m + 1). u is stated as u[x^(m + 1)], u being a function metavariable, and RUBI's SubstFor, which writes the variable for that term, as u at the variable. More general than RUBI's test, which accepts only the functions it can rewrite: here it is any function, with any domain. A counterexample refutes the rule as RUBI applies it only if RUBI's test accepts its function.	=13	conditions: RUBI's NeQ[m, -1]; FunctionOfQ[Power[x, Add[m, 1]], u, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=5
 integration.rubi_9_4_r13	=2397	=2398	=2399	=2987	syntactic: RUBI's Not[LinearQ[v0 + v1 x^vn, x]] only chooses this rule over others, and the identity does not rely on it; read as satisfied. More general than RUBI's rule: a counterexample refutes the rule as RUBI applies it only if it also passes it.	=2400	=13	conditions: RUBI's Not[IntegerQ[p]]; ILtQ[n, 0]; BinomialQ[v, x]; Not[LinearQ[v, x]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=1654	=2017
 integration.rubi_9_4_r14	=2397	=2398	=2399	=2987	=2400	=13	conditions: RUBI's Not[IntegerQ[p]]; ILtQ[n, 0]; BinomialQ[v, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=1654	matching: the optional wildcards u., a., b. and m. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.release4173_1_1_1_3_r39	=2397	=3112	conditions: RUBI's GtQ[c, 0]; GtQ[e, 0]; Not[LtQ[Multiply[-1, b, Power[d, -1]], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1671	=454
+integration.release4173_1_1_1_3_r44	=2397	=3112	=3113	=2016	=1671	=784
+integration.release4173_1_1_1_3_r46	=2397	=3114	=3115	=1671	=31
+integration.release4173_1_1_1_3_r47	=2397	=3114	=3116	=1652	=1671	=31
+integration.release4173_1_1_1_3_r49	=2397	=3114	=3117	=1671	=31
+integration.release4173_1_1_1_3_r51	=2397	=3114	=3118	=3119	=1652	=1671	=31
+integration.release4173_1_1_1_3_r52	=2397	=3114	=3120	=1693	=1652	=1671	=31
+integration.rubi_1_1_1_3_r36	=2397	=3112	conditions: RUBI's NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; GtQ[c, 0]; GtQ[e, 0]; Not[LtQ[Multiply[-1, b, Power[d, -1]], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1671	=454
+integration.rubi_1_1_1_3_r39	=2397	=3112	=3113	=2016	=1671	=784
+integration.rubi_1_1_1_3_r41	=2397	=3114	=3115	=1671	=31
+integration.rubi_1_1_1_3_r42	=2397	=3114	=3116	=1652	=1671	=31
+integration.rubi_1_1_1_3_r44	=2397	=3114	=3117	=1671	=31
+integration.rubi_1_1_1_3_r45	=2397	=3114	=3118	=3119	=1652	=1671	=31
+integration.rubi_1_1_1_3_r46	=2397	=3114	=3120	=1693	=1652	=1671	=31
+integration.rubi_1_1_3_1_r8	=2397	=3112	=3105	=1652	=1671	=1735	=128
+integration.rubi_1_1_3_1_r26	=2397	=3112	=3108	=1652	=1671	=1689	=128
+integration.rubi_1_1_3_1_r29	=2397	=3114	=3105	=1652	=1671	=1691	=128
+integration.rubi_1_1_3_1_r30	=2397	=3114	=3108	=1652	=1671	=1691	=128
+integration.rubi_1_1_2_3_r25	=2397	=3114	conditions: RUBI's EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; GtQ[a, 0]; GtQ[d, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=24
+integration.rubi_1_1_3_3_r33	=2397	=3112	=3107	=1652	=1671	=1663	=24
+integration.rubi_1_1_3_3_r40	=2397	=3114	conditions: RUBI's PosQ[Multiply[d, Power[c, -1]]]; PosQ[Multiply[b, Power[a, -1]]]; Not[SimplerSqrtQ[Multiply[b, Power[a, -1]], Multiply[d, Power[c, -1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=3106	=1652	=1671	=24
+integration.rubi_1_1_3_3_r41	=2397	=3114	conditions: RUBI's NegQ[Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[a, 0]; Not[And[NegQ[Multiply[b, Power[a, -1]]], SimplerSqrtQ[Multiply[-1, b, Power[a, -1]], Multiply[-1, d, Power[c, -1]]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1756	=1652	=1671	=24
+integration.rubi_1_1_3_3_r42	=2397	=3114	=3121	=1652	=1671	=24
+integration.rubi_1_1_2_3_r61	=2397	=3112	conditions: RUBI's PosQ[Multiply[d, Power[c, -1]]]; EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; LtQ[a, 0]; GtQ[c, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=24
+integration.rubi_1_1_3_3_r46	=2397	=3112	conditions: RUBI's NegQ[Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[a, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=24
+integration.rubi_1_1_3_3_r47	=2397	=3112	=3121	=1652	=1671	=24
+integration.rubi_1_1_3_1_r59	=2397	=3114	=1740	=1652	=1670	=1671	=128
+integration.release4173_1_1_3_1_r24	=2397	=3114	=1776	=1652	=1671	=128
+integration.rubi_1_1_3_1_r60	=2397	=3114	=3109	=1670	=1671	=128
+integration.rubi_1_1_3_1_r61	=2397	=3114	=3109	=1670	=1671	=128
+integration.rubi_1_1_3_1_r22	=2397	=3114	=1776	=1652	=1671	=128
+integration.rubi_1_1_3_7_r6	=2397	=3114	conditions: RUBI's EqQ[Add[Multiply[b, Power[c, 4]], Multiply[-1, a, Power[d, 4]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=39
+integration.release4173_1_2_2_1_r14	=2397	=3122	=3123	=1652	=1671	=32
+integration.release4173_1_2_2_1_r16	=2397	=3112	=3124	=1652	=32
+integration.release4173_1_2_2_1_r17	=2397	=3112	=3123	=1652	=1671	=32
+integration.release4173_1_2_2_1_r18	=2397	=3122	=3124	=1652	=32
+integration.rubi_1_2_2_1_r9	=2397	=3114	=1913	=1670	=1671	=166
+integration.rubi_1_2_2_1_r10	=2397	=3114	=1914	=1670	=1671	=166
+integration.rubi_1_2_2_1_r11	=2397	=3114	=1914	=1670	=1671	=166
+integration.rubi_1_2_2_1_r12	=2397	=3114	=1915	=3125	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_1_r13	=2397	=3114	=1915	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_1_r14	=2397	=3114	=1915	=1916	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_1_r15	=2397	=3114	=1915	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_1_r16	=2397	=3114	=1917	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_2_r31	=2397	=3112	=1915	=3125	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_2_r32	=2397	=3112	=1915	=1652	=1670	=1671	=166
+integration.rubi_1_2_2_3_r73	=2397	=3112	=1913	=1670	=1671	=383
+integration.rubi_1_2_2_3_r75	=2397	=3112	=1914	=1670	=1671	=383
+integration.rubi_1_2_2_3_r76	=2397	=3112	=3110	=1670	=1671	=32
+integration.rubi_1_2_2_3_r77	=2397	=3112	=3110	=1670	=1671	=32
+integration.rubi_1_2_2_3_r81	=2397	=3112	=1915	=1916	=1652	=1670	=1671	=383
+integration.rubi_1_2_2_3_r83	=2397	=3112	=1915	=1652	=1670	=1671	=383
+integration.rubi_1_2_2_3_r85	=2397	=3112	=1917	=1652	=1670	=1671	=383
+integration.rubi_1_2_2_3_r86	=2397	=3112	=3111	=1652	=1670	=1671	=32
+integration.rubi_1_2_2_3_r100	=2397	=3112	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; PosQ[Multiply[e, Power[d, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1670	=1671	=642
+integration.rubi_1_2_2_3_r45	=2397	=3114	=3126	=1671	=383
+integration.rubi_1_2_2_3_r49	=2397	=3112	=3126	=1671	=642
+integration.rubi_4_1_1_1_r7	=2397	=3112	=687
+integration.rubi_4_1_1_1_r8	=2397	=3114	=687
+integration.rubi_4_1_1_1_r20	=2397	=3112	=3127	=130
+integration.rubi_4_1_1_1_r21	=2397	=3112	=3128	=130
+integration.rubi_4_1_1_1_r24	=2397	=3114	=3127	=130
+integration.rubi_4_1_1_1_r25	=2397	=3114	=3128	=130
+integration.rubi_4_1_2_1_r80	=2397	=3114	conditions: RUBI's LtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Power[d, 2], 1]; GtQ[Multiply[b, d], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=766
+integration.rubi_4_1_2_1_r82	=2397	=3114	conditions: RUBI's GtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; PosQ[Multiply[Add[a, b], Power[d, -1]]]; GtQ[Power[a, 2], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766
+integration.rubi_4_1_2_1_r83	=2397	=3114	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; PosQ[Multiply[Add[a, b], Power[d, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766
+integration.rubi_4_1_2_1_r85	=2397	=3114	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; PosQ[Multiply[Add[c, d], Power[Add[a, b], -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=766
+integration.rubi_4_1_2_3_r4	=2397	=3112	conditions: RUBI's EqQ[d, c]; GtQ[Add[Power[b, 2], Multiply[-1, Power[a, 2]]], 0]; GtQ[b, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=766
+integration.rubi_4_1_2_3_r5	=2397	=3112	=3129	matching: the optional wildcards b., e., f., g. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_4_1_3_1_r29	=2397	=3112	conditions: RUBI's NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; EqQ[A, B]; PosQ[Multiply[Add[c, d], Power[b, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=1663	=2062
+integration.rubi_4_1_3_1_r31	=2397	=3112	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; EqQ[A, B]; PosQ[Multiply[Add[a, b], Power[Add[c, d], -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=1663	=2062
+integration.rubi_4_1_7_r8	=2397	=3112	=1790	=780
+integration.rubi_4_1_7_r12	=2397	=3114	=1790	=780
+integration.rubi_4_5_1_2_r46	=2397	=3114	=812	=1671	=908
+integration.rubi_4_5_2_2_r19	=2397	=3112	=3129	=784
+integration.rubi_4_5_2_2_r35	=2397	=3114	=763	=1671	=784
+integration.rubi_4_5_2_2_r45	=2397	=3112	=3130	=1671	=1663	=3131
+integration.rubi_4_5_2_2_r46	=2397	=3112	=3130	=1671	=1663	=3131
+integration.rubi_4_5_3_1_r9	=2397	=3112	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[Power[A, 2], Multiply[-1, Power[B, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1671	=960
