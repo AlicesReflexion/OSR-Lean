@@ -1129,6 +1129,80 @@ def entryOf (d : Discovery.Discovered) : Calculus.CEntry :=
     findings := (excludedFinding d.rule ++ d.row.notes ++ d.found.toList.filterMap fun f =>
       f.finding.map (findingTag f.claim.kind ++ ·)).eraseDups }
 
+/-! ### Symbol table entries of the heads
+
+A reader rejects a rule set if a rule uses a symbol its table lacks, so the table lists the heads
+(`OSR/Heads/`) next to the registry's symbols. -/
+
+/-- The most arguments each symbol has in an OpenMath JSON object, added to `m`. -/
+partial def addArities (m : Std.HashMap OMSymbol Nat) (j : Json) : Std.HashMap OMSymbol Nat :=
+  let sym? (j : Json) : Option OMSymbol :=
+    match j.getObjValAs? String "kind", j.getObjValAs? String "cd", j.getObjValAs? String "name" with
+    | .ok "OMS", .ok cd, .ok name => some ⟨cd, name⟩
+    | _, _, _ => none
+  let add (m : Std.HashMap OMSymbol Nat) (s : OMSymbol) (n : Nat) := m.insert s (max n (m.getD s 0))
+  match j with
+  | .arr js => js.foldl addArities m
+  | .obj fields =>
+    match sym? j with
+    | some s => add m s 0
+    | none =>
+      let m := match j.getObjVal? "applicant", j.getObjValAs? (Array Json) "arguments" with
+        | .ok a, .ok args => match sym? a with
+          | some s => add m s args.size
+          | none => m
+        | _, _ => m
+      fields.foldl (fun m _ v => addArities m v) m
+  | _ => m
+
+/-- The declared heads (constants of type `HeadSem` in `OSR.Heads`) with their symbols. -/
+def headDecls : MetaM (List (OMSymbol × Name)) := do
+  let env ← getEnv
+  let decls := env.constants.fold (init := []) fun ds n info =>
+    if info.type.isConstOf ``HeadSem && (`OSR.Heads).isPrefixOf n then n :: ds else ds
+  decls.filterMapM fun n => do
+    let s ← whnf (mkApp (mkConst ``HeadSem.sym) (mkConst n))
+    unless s.isAppOfArity ``OMSymbol.mk 2 do return none
+    let .lit (.strVal cd) ← whnf (s.getArg! 0) | return none
+    let .lit (.strVal name) ← whnf (s.getArg! 1) | return none
+    return some (⟨cd, name⟩, n)
+
+/-- The table entry of a head: its declaration, its documentation as the definition, and in each
+domain where it has a meaning the assurance `provisional` (`Discovered.assurance`). -/
+def headEntry (s : OMSymbol) (decl : Name) (arity : Nat) : MetaM SymbolEntry := do
+  let env ← getEnv
+  let some mod := OSRExport.Discovery.moduleOf env decl | throwError "{decl} is not in a module"
+  let doc := OSRExport.Discovery.strip ((← findDocString? env decl).getD "")
+  let about := ((getModuleDoc? env mod).getD #[]).toList.map (OSRExport.Discovery.strip ·.doc)
+  let text := "\n\n".intercalate ((doc :: about).filter (!·.isEmpty))
+  if text.isEmpty then throwError "{decl}: a head needs a docstring; it is exported as its definition"
+  let mut out := []
+  for (dom, field) in [(Domain.complex, ``HeadSem.complex), (.real, ``HeadSem.real)] do
+    let m ← whnf (mkApp (mkConst field) (mkConst decl))
+    if m.isAppOf ``Option.some then
+      out := { domain := dom, leanConst := decl, assurance := .provisional,
+               definedness := s!"the domain given in {decl} ({mod})",
+               justification := text } :: out
+  return { symbol := s, arity,
+           fragment := "a symbol with an OSR meaning of its own; the arity is the largest number \
+             of arguments in this rule set", interpretations := out }
+
+/-- The symbol table of the Integration set: an entry for each of `syms`.  A symbol that neither the
+registry nor a head explains is an error. -/
+def symbolTable (rules : List Calculus.CRule) (syms : List OMSymbol) : MetaM (List SymbolEntry) := do
+  let heads ← headDecls
+  let mut arities : Std.HashMap OMSymbol Nat := {}
+  for r in rules do
+    unless r.headSymbols.isEmpty do
+      arities := addArities arities (Json.arr
+        (#[r.patternOM.toJson, r.replacementOM.toJson] ++ (r.conditions.map condJson).toArray))
+  syms.mapM fun s => do
+    if let some e := tableEntry? s then return e
+    match heads.filter (·.1 == s) with
+    | [(_, decl)] => headEntry s decl (arities.getD s 0)
+    | [] => throwError "{s.uri} is used by a rule but is neither in the registry nor a head of OSR/Heads"
+    | ds => throwError "{s.uri} is the symbol of several heads: {ds.map (·.2)}"
+
 /-- The symbols of a rule that must be in the registry: all but its head symbols (core v2 heads
 have their meaning in `OSR/Heads/`, not in the registry). -/
 def registrySymbols (r : Calculus.CRule) : List OMSymbol :=
@@ -1809,7 +1883,8 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
     let f := ints[k]
     if lastIdx == some k then ruleTexts := ruleTexts ++ f.rules.pop.push f.lastRule
     else ruleTexts := ruleTexts ++ f.rules
-  let syms := ((ints.toList.map (·.symbols)).flatten.eraseDups).filterMap tableEntry?
+  let syms ← withCurrHeartbeats <|
+    symbolTable (all.map (·.rule)) (ints.toList.map (·.symbols)).flatten.eraseDups
   let docText ← spliceArray (calcDocJson cs build ids syms placeholderArray).pretty ruleTexts
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json")
     (replaceAll docText (token pbuild.sourceDigest) (token build.sourceDigest) ++ "\n")

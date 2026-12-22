@@ -107,7 +107,8 @@ SPECIAL_FUNCTIONS = {
     "Erf", "Erfc", "Erfi", "FresnelS", "FresnelC", "SinIntegral", "CosIntegral", "SinhIntegral",
     "CoshIntegral", "ExpIntegralEi", "ExpIntegralE", "LogIntegral", "PolyLog", "Gamma", "LogGamma",
     "PolyGamma", "Zeta", "EllipticF", "EllipticE", "EllipticPi", "Hypergeometric2F1",
-    "HypergeometricPFQ", "AppellF1", "ProductLog", "BesselJ", "EulerGamma", "Binomial", "Factorial",
+    "HypergeometricPFQ", "AppellF1", "ProductLog", "Atan2", "BesselJ", "EulerGamma", "Binomial",
+    "Factorial",
 }
 HEURISTIC = {"SimplerQ", "SumSimplerQ", "SimplerSqrtQ", "NiceSqrtQ", "SimplerIntegrandQ"}
 # Second batch: form tests that only ask whether a term is already written in a normal form
@@ -182,6 +183,9 @@ HEADS = {
     "rubi1#ExpIntegralE": ("OSR.Heads.expIntegralE", "OSR.Heads.ExpIntegralE", ("real", "complex")),
     "rubi1#LogGamma": ("OSR.Heads.logGamma", "OSR.Heads.LogGamma", ("real", "complex")),
     "rubi1#PolyGamma": ("OSR.Heads.polyGamma", "OSR.Heads.PolyGamma", ("real", "complex")),
+    "rubi1#Atan2": ("OSR.Heads.atan2", "OSR.Heads.Atan2", ("real", "complex")),
+    "rubi1#Zeta": ("OSR.Heads.zeta", "OSR.Heads.Zeta", ("real", "complex")),
+    "rubi1#BesselJ": ("OSR.Heads.besselJ", "OSR.Heads.BesselJ", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 # The heads core v2 began with.  A rule with any other head gets the nonzero conditions
@@ -207,10 +211,11 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "SinhIntegral": "rubi1#SinhIntegral", "CoshIntegral": "rubi1#CoshIntegral",
                "ExpIntegralEi": "rubi1#ExpIntegralEi", "LogIntegral": "rubi1#LogIntegral",
                "ExpIntegralE": "rubi1#ExpIntegralE",
-               "LogGamma": "rubi1#LogGamma", "PolyGamma": "rubi1#PolyGamma"}
+               "LogGamma": "rubi1#LogGamma", "PolyGamma": "rubi1#PolyGamma",
+               "Atan2": "rubi1#Atan2", "Zeta": "rubi1#Zeta", "BesselJ": "rubi1#BesselJ"}
 # Point heads with more than one argument, and how many they take.
 POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2,
-               "PolyGamma": 2}
+               "PolyGamma": 2, "Atan2": 2, "Zeta": 2, "BesselJ": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
@@ -1338,6 +1343,14 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     indep |= set(numeric_extra)
     eq_extra = sorted(v for v in body_vars if v != x and v not in indep)
     indep |= set(eq_extra)
+    # A name of the FreeQ list that the pattern does not bind is left out if nothing uses it (C in
+    # 1.2.1.7 #34, #37); if something does, the rule has no reading.
+    unbound = sorted(v for v in indep if v not in body_vars)
+    holes_vars = {v for _, e in ctx.holes + ctx.substs for v in expr_vars(e)}
+    for v in unbound:
+        if v in expr_vars(res) or v in holes_vars or any(v in cond_vars(c) for c in conds):
+            raise Unsupported("unbound symbol", f"the rule uses {v}, which the pattern does not bind")
+    indep -= set(unbound)
     for c in conds:
         for v in cond_vars(c):
             if v not in indep:
@@ -1408,13 +1421,12 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     frac = sorted(set(fractional_exponents(body, [])))
     nint_exp = sorted({v for cl in clauses for lit in cl if lit[0] == "NotIntegerQ"
                        for v in expr_vars(conv(lit[1], ctx.sub(), False))} & exponent_vars(body, set()))
-    independent = [v for v in body_vars if v in indep and v != x] + sorted(
-        v for v in indep if v not in body_vars)
+    independent = [v for v in body_vars if v in indep and v != x]
     return {
         "x": x, "body": body, "result": res, "integrals": ctx.holes, "substs": ctx.substs,
         "conditions": conds, "independent": independent, "shape": shape,
         "numeric_independent": [v for v in numeric_extra if v in body_vars],
-        "eq_independent": eq_extra, "optional": optional, "helpers": sorted(ctx.helpers),
+        "eq_independent": eq_extra, "unbound": unbound, "optional": optional, "helpers": sorted(ctx.helpers),
         "roots": sorted(ctx.roots), "with": ctx.with_used,
         "heuristics": st.heuristics, "signs": st.signs,
         "options": st.options, "form_tests": st.form_tests, "linear": dict(ctx.linear),
@@ -1615,6 +1627,11 @@ def findings(rule: dict) -> list[str]:
             f"no condition constrains {'it' if len(vs) == 1 else 'them'}; the v1 rule declares "
             f"{'it' if len(vs) == 1 else 'them'} independent of x, so it states only the instances where "
             f"{'it does' if len(vs) == 1 else 'they do'} not depend on x.")
+    if rule["unbound"]:
+        vs = rule["unbound"]
+        out.append(
+            f"independence: RUBI's FreeQ list also names {and_list(vs)}, which neither the pattern nor the "
+            f"rest of the rule uses; the statement leaves {'it' if len(vs) == 1 else 'them'} out.")
     if rule["heuristics"]:
         tests = [ff(h) for h in rule["heuristics"]]
         out.append(HEURISTIC_FINDING.format(tests=and_list(tests),

@@ -257,7 +257,8 @@ def main(argv: list[str]) -> int:
     digest = os.environ.get("OSR_SOURCE_DIGEST") or subprocess.run(
         ["bash", str(ROOT / "scripts" / "source-digest.sh")], check=True, capture_output=True,
         text=True).stdout.strip()
-    if not built and subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT).returncode != 0:
+    if not built and subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT,
+                                    env={**os.environ, "LAKE_RESTORE_ARTIFACTS": "true"}).returncode != 0:
         print("could not build the OSRExport library", file=sys.stderr)
         return 1
     if not restore():

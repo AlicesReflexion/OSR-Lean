@@ -6,6 +6,9 @@
 
     uv run --script scripts/validate.py SCHEMA FILE...
 
+Also checks that every OpenMath symbol a rule uses is in the file's symbol table, without which a
+reader must reject the file.
+
 Uses jsonschema-rs, a Rust validator (seconds where check-jsonschema took minutes), with format
 checking.  Prints the first errors of each invalid file and exits 1 if any file is invalid or
 is not JSON.
@@ -15,6 +18,23 @@ import sys
 import time
 
 import jsonschema_rs
+
+
+def missing_symbols(doc: dict) -> dict[str, str]:
+    """The symbols a rule uses that the symbol table lacks, each with one rule that uses it."""
+    table = {(s["cd"], s["name"]) for s in doc.get("symbols", [])}
+    missing: dict[str, str] = {}
+    for rule in doc.get("rules", []):
+        stack = [rule["pattern"], rule["replacement"], rule["conditions"]]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                if x.get("kind") == "OMS" and (x["cd"], x["name"]) not in table:
+                    missing.setdefault(f"{x['cd']}#{x['name']}", rule["id"])
+                stack.extend(x.values())
+    return missing
 
 
 def main(argv: list[str]) -> int:
@@ -40,8 +60,11 @@ def main(argv: list[str]) -> int:
             print(f"{path}: at {where}: {e.message}")
         if len(errors) > 5:
             print(f"{path}: ... and {len(errors) - 5} more errors")
-        bad += bool(errors)
-        print(f"{path}: {'INVALID' if errors else 'ok'} ({time.monotonic() - start:.2f} s)")
+        missing = {} if errors else missing_symbols(doc)
+        for s, rule in sorted(missing.items()):
+            print(f"{path}: {s}, used by {rule}, is not in the symbol table")
+        bad += bool(errors or missing)
+        print(f"{path}: {'INVALID' if errors or missing else 'ok'} ({time.monotonic() - start:.2f} s)")
     return 1 if bad else 0
 
 
