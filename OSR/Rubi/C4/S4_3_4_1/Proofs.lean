@@ -748,7 +748,7 @@ theorem rule8_real : rule8.Holds .real := by
   · simp only [rule8, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule8, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (env "B")).add (hΦ1.const_mul (env "A"))).add (hΦ2.const_mul (env "C")))
     convert hD using 1
     · funext v
@@ -782,7 +782,7 @@ theorem rule8_complex : rule8.Holds .complex := by
   · simp only [rule8, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule8, eval, recEnv, Interp.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (env "B")).add (hΦ1.const_mul (env "A"))).add (hΦ2.const_mul (env "C")))
     convert hD using 1
     · funext v
@@ -825,7 +825,7 @@ theorem rule7_real : rule7.Holds .real := by
   · simp only [rule7, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rule7, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1
     have hD := (((hasDerivAt_id t).const_mul (((env "a" * env "A") + (env "b" * env "B") + ((-1 : ℝ) * env "a" * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)).add (hΦ1.const_mul (((env "A" * (env "b" ^ 2)) + ((-1 : ℝ) * env "a" * env "b" * env "B") + ((env "a" ^ 2) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)))
     convert hD using 1
     · funext v
@@ -867,7 +867,7 @@ theorem rule7_complex : rule7.Holds .complex := by
   · simp only [rule7, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rule7, eval, recEnv, Interp.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1
     have hD := (((hasDerivAt_id t).const_mul (((env "a" * env "A") + (env "b" * env "B") + ((-1 : ℂ) * env "a" * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)).add (hΦ1.const_mul (((env "A" * (env "b" ^ 2)) + ((-1 : ℂ) * env "a" * env "b" * env "B") + ((env "a" ^ 2) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)))
     convert hD using 1
     · funext v
@@ -909,7 +909,7 @@ theorem rule10_real : rule10.Holds .real := by
   · simp only [rule10, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule10, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (((env "a" * env "A") + (env "b" * env "B") + ((-1 : ℝ) * env "a" * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)).add (hΦ1.const_mul ((-1 : ℝ) * ((env "A" * env "b") + ((-1 : ℝ) * env "a" * env "B") + ((-1 : ℝ) * env "b" * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹))).add (hΦ2.const_mul (((env "A" * (env "b" ^ 2)) + ((-1 : ℝ) * env "a" * env "b" * env "B") + ((env "a" ^ 2) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)))
     convert hD using 1
     · funext v
@@ -951,7 +951,7 @@ theorem rule10_complex : rule10.Holds .complex := by
   · simp only [rule10, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule10, eval, recEnv, Interp.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (((env "a" * env "A") + (env "b" * env "B") + ((-1 : ℂ) * env "a" * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)).add (hΦ1.const_mul ((-1 : ℂ) * ((env "A" * env "b") + ((-1 : ℂ) * env "a" * env "B") + ((-1 : ℂ) * env "b" * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹))).add (hΦ2.const_mul (((env "A" * (env "b" ^ 2)) + ((-1 : ℂ) * env "a" * env "b" * env "B") + ((env "a" ^ 2) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)))
     convert hD using 1
     · funext v
@@ -993,7 +993,7 @@ theorem rule11_real : rule11.Holds .real := by
   · simp only [rule11, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule11, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (env "a" * (env "A" + ((-1 : ℝ) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)).add (hΦ1.const_mul ((-1 : ℝ) * env "b" * (env "A" + ((-1 : ℝ) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹))).add (hΦ2.const_mul ((((env "a" ^ 2) * env "C") + (env "A" * (env "b" ^ 2))) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)))
     convert hD using 1
     · funext v
@@ -1035,7 +1035,7 @@ theorem rule11_complex : rule11.Holds .complex := by
   · simp only [rule11, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule11, eval, recEnv, Interp.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (env "a" * (env "A" + ((-1 : ℂ) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)).add (hΦ1.const_mul ((-1 : ℂ) * env "b" * (env "A" + ((-1 : ℂ) * env "C")) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹))).add (hΦ2.const_mul ((((env "a" ^ 2) * env "C") + (env "A" * (env "b" ^ 2))) * (((env "a" ^ 2) + (env "b" ^ 2)))⁻¹)))
     convert hD using 1
     · funext v

@@ -1763,7 +1763,7 @@ theorem rule10_real : rule10.Holds .real := by
   · simp only [rule10, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule10, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((hΦ1.const_mul ((env "A" + ((-1 : ℝ) * env "B")))).add (hΦ2.const_mul (env "B")))
     convert hD using 1
     · funext v

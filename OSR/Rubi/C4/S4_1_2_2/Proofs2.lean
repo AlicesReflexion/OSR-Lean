@@ -1597,7 +1597,7 @@ theorem rule45_nondegenerate_real : rule45_nondegenerate.Holds .real := by
     simp only [stepp9] at *
     generalize ((env "a" + (env "b" * Interp.real.sin ((env "e" + (env "f" * t))))))^(m - 1) = M8 at ⊢
     generalize ((env "g" * Interp.real.cos ((env "e" + (env "f" * t)))))^p = P9 at ⊢
-    have hDen : env "m"*2+env "p"+1 ≠ 0 := by rw [mul_comm (env "m") 2]; assumption
+    have hDen : env "m"*2+env "p"+1 ≠ 0 := by rwa [mul_comm (env "m") 2]
     field_simp
     field_simp [hDen]
     grobner

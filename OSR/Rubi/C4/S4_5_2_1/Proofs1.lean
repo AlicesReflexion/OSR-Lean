@@ -1476,7 +1476,7 @@ theorem rule12_real : rule12.Holds .real := by
   · simp only [rule12, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rule12, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1 hΦ2
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1 hΦ2
     have hD := ((((hasDerivAt_id t).const_mul (env "a" * env "c")).add (hΦ1.const_mul (((env "b" * env "c") + (env "a" * env "d"))))).add (hΦ2.const_mul (env "b" * env "d")))
     convert hD using 1
     · funext v
@@ -1519,7 +1519,7 @@ theorem rule11_real : rule11.Holds .real := by
   · simp only [rule11, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rule11, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1
     have hD := (((hasDerivAt_id t).const_mul (env "a" * env "c")).add (hΦ1.const_mul (env "b" * env "d")))
     convert hD using 1
     · funext v

@@ -1071,7 +1071,7 @@ theorem rule45_real : rule45.Holds .real := by
   · simp only [rule45, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rule45, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1
     have hD := (hΦ1.const_mul (1))
     convert hD using 1
     · funext v
@@ -1113,7 +1113,7 @@ theorem rule48_real : rule48.Holds .real := by
   · simp only [rule48, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rule48, eval, recEnv, Interp.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
-      Function.update, if_pos, if_neg] at hΦ1
+      Function.update, ite_eq_left, ite_eq_right] at hΦ1
     have hD := (hΦ1.const_mul (1))
     convert hD using 1
     · funext v
