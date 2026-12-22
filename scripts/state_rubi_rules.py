@@ -1341,6 +1341,14 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     indep |= set(numeric_extra)
     eq_extra = sorted(v for v in body_vars if v != x and v not in indep)
     indep |= set(eq_extra)
+    # A name of the FreeQ list that the pattern does not bind is left out if nothing uses it (C in
+    # 1.2.1.7 #34, #37); if something does, the rule has no reading.
+    unbound = sorted(v for v in indep if v not in body_vars)
+    holes_vars = {v for _, e in ctx.holes + ctx.substs for v in expr_vars(e)}
+    for v in unbound:
+        if v in expr_vars(res) or v in holes_vars or any(v in cond_vars(c) for c in conds):
+            raise Unsupported("unbound symbol", f"the rule uses {v}, which the pattern does not bind")
+    indep -= set(unbound)
     for c in conds:
         for v in cond_vars(c):
             if v not in indep:
@@ -1411,13 +1419,12 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     frac = sorted(set(fractional_exponents(body, [])))
     nint_exp = sorted({v for cl in clauses for lit in cl if lit[0] == "NotIntegerQ"
                        for v in expr_vars(conv(lit[1], ctx.sub(), False))} & exponent_vars(body, set()))
-    independent = [v for v in body_vars if v in indep and v != x] + sorted(
-        v for v in indep if v not in body_vars)
+    independent = [v for v in body_vars if v in indep and v != x]
     return {
         "x": x, "body": body, "result": res, "integrals": ctx.holes, "substs": ctx.substs,
         "conditions": conds, "independent": independent, "shape": shape,
         "numeric_independent": [v for v in numeric_extra if v in body_vars],
-        "eq_independent": eq_extra, "optional": optional, "helpers": sorted(ctx.helpers),
+        "eq_independent": eq_extra, "unbound": unbound, "optional": optional, "helpers": sorted(ctx.helpers),
         "roots": sorted(ctx.roots), "with": ctx.with_used,
         "heuristics": st.heuristics, "signs": st.signs,
         "options": st.options, "form_tests": st.form_tests, "linear": dict(ctx.linear),
@@ -1619,6 +1626,11 @@ def findings(rule: dict) -> list[str]:
             f"no condition constrains {'it' if len(vs) == 1 else 'them'}; the v1 rule declares "
             f"{'it' if len(vs) == 1 else 'them'} independent of x, so it states only the instances where "
             f"{'it does' if len(vs) == 1 else 'they do'} not depend on x.")
+    if rule["unbound"]:
+        vs = rule["unbound"]
+        out.append(
+            f"independence: RUBI's FreeQ list also names {and_list(vs)}, which neither the pattern nor the "
+            f"rest of the rule uses; the statement leaves {'it' if len(vs) == 1 else 'them'} out.")
     if rule["heuristics"]:
         tests = [ff(h) for h in rule["heuristics"]]
         out.append(HEURISTIC_FINDING.format(tests=and_list(tests),

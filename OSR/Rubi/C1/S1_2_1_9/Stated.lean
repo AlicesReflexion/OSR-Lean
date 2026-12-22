@@ -39,7 +39,7 @@ def rule22 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "u1") (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x")))))]
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
-  independent := ["a", "b", "u0", "u1", "c", "p", "d", "e", "f", "q", "A", "B", "C"]
+  independent := ["a", "b", "u0", "u1", "c", "p", "d", "e", "f", "q", "A", "B"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
     .ne (.var "u1") (.int 0)]
   priority := 202169
@@ -84,7 +84,7 @@ def rule25 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "u1") (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x")))))]
   substs := [("I1", (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))))]
-  independent := ["a", "c", "u0", "u1", "p", "d", "e", "f", "q", "A", "B", "C"]
+  independent := ["a", "c", "u0", "u1", "p", "d", "e", "f", "q", "A", "B"]
   conditions := [.or (.ne (.var "u0") (.int 0)) (.ne (.var "u1") (.int 1)),
     .ne (.var "u1") (.int 0)]
   priority := 202172
