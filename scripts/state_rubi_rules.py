@@ -159,12 +159,14 @@ HEADS = {
     "rubi1#Erfi": ("OSR.Heads.erfi", "OSR.Heads.Erfi", ("real", "complex")),
     "rubi1#FresnelS": ("OSR.Heads.fresnelS", "OSR.Heads.FresnelS", ("real", "complex")),
     "rubi1#FresnelC": ("OSR.Heads.fresnelC", "OSR.Heads.FresnelC", ("real", "complex")),
+    "rubi1#ProductLog": ("OSR.Heads.productLog", "OSR.Heads.ProductLog", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 # Rubi helpers on one value, read as point heads.
 POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
                "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
-               "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC"}
+               "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC",
+               "ProductLog": "rubi1#ProductLog"}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.

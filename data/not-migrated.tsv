@@ -1243,49 +1243,12 @@ rubi:8 Special functions/8.8 Polylogarithm function:21	unsupported (scripts/stat
 rubi:8 Special functions/8.8 Polylogarithm function:22	unsupported (scripts/state_rubi_rules.py): uses PolyLog, a function OSR has no semantics for; missing symbol: PolyLog
 rubi:8 Special functions/8.8 Polylogarithm function:25	unsupported (scripts/state_rubi_rules.py): uses PolyLog, a function OSR has no semantics for; missing symbol: PolyLog
 rubi:8 Special functions/8.8 Polylogarithm function:26	unsupported (scripts/state_rubi_rules.py): uses PolyLog, a function OSR has no semantics for; missing symbol: PolyLog
-rubi:8 Special functions/8.9 Product logarithm function:1	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:2	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:3	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:4	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:5	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:6	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:7	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:8	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:9	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:10	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:11	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:12	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:13	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:14	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:15	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:16	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:17	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:18	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:19	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:20	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:21	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:22	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:23	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:24	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:25	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:26	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:27	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:28	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:29	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:30	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:31	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:32	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:33	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:34	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:35	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:36	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:37	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:38	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:39	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:40	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:41	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:42	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
-rubi:8 Special functions/8.9 Product logarithm function:43	unsupported (scripts/state_rubi_rules.py): uses ProductLog, a function OSR has no semantics for; missing symbol: ProductLog
+rubi:8 Special functions/8.9 Product logarithm function:14	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for; missing symbol: ExpIntegralEi
+rubi:8 Special functions/8.9 Product logarithm function:18	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
+rubi:8 Special functions/8.9 Product logarithm function:23	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for; missing symbol: ExpIntegralEi
+rubi:8 Special functions/8.9 Product logarithm function:32	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
+rubi:8 Special functions/8.9 Product logarithm function:37	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for; missing symbol: ExpIntegralEi
+rubi:8 Special functions/8.9 Product logarithm function:42	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
 rubi:8 Special functions/8.9 Product logarithm function:44	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfQ; missing symbol: FunctionOfQ
 rubi:8 Special functions/8.10 Bessel functions:1	unsupported (scripts/state_rubi_rules.py): uses BesselJ, a function OSR has no semantics for; missing symbol: BesselJ
 rubi:8 Special functions/8.10 Bessel functions:2	unsupported (scripts/state_rubi_rules.py): uses BesselJ, a function OSR has no semantics for; missing symbol: BesselJ
