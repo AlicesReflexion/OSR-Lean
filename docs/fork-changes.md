@@ -346,6 +346,13 @@ it is an integral along the segment from 0 to `z`, continued to all `z` off the
 cut `[1, ∞)` (`OSR/Toolkit/Hypergeometric2F1.lean`).  In the same way
 `AppellF1[a, b₁, b₂, c, x, y]` has a meaning for `c = a + 1`
 (`OSR/Toolkit/AppellF1.lean`).
+
+A rule whose conditions contain `PosQ`, `NegQ`, or a negated comparison such as
+`Not[GtQ[a, 0]]` waits.  Rubi also accepts these tests for a symbol whose sign it
+does not know, so a condition on the values would be narrower than the rule.  How
+to state them is not decided yet; the reason in `data/not-migrated.tsv` names
+`undecided test`.  Rules stated earlier with such a test keep their conditions.
+
 A rule that is not stated is listed in
 `data/not-migrated.tsv`, with a reason starting `unsupported` that names
 the missing symbol, and the status inventory gives it the status
