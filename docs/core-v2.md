@@ -463,6 +463,7 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 `OSR/Heads/Denominator` (`rubi1#Denominator`, `rubi1#Numerator`),
 `OSR/Heads/ImaginaryUnit` (`nums1#i`), `OSR/Heads/Derivative`
 (`calculus1#diff` as a binder), `OSR/Heads/Sum` (`arith1#sum`),
+`OSR/Heads/GCD` (`arith1#gcd`),
 `OSR/Heads/Gamma` (`hypergeo0#gamma`). The `rubi1` and `osr1` names are
 new content dictionaries for Rubi's helpers and OSR's predicates; OpenMath
 has no standard symbol for them.

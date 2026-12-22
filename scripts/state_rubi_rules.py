@@ -63,6 +63,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import rubi_shapes  # noqa: E402
 import rule_notes  # noqa: E402
 import status_inventory as si  # noqa: E402
 
@@ -118,6 +119,16 @@ POLY_TESTS = {"LinearQ": 1, "QuadraticQ": 2}
 # Second batch: Rubi's user options, which choose between equivalent forms of a result.
 OPTIONS = {"$UseGamma"}
 # Constructs left unsupported, and why (the reason in data/not-migrated.tsv).
+# Rules that match any integrand (u_) and hand it to one of Rubi's programs, which returns the same
+# function written differently: they say nothing about particular functions, so there is no claim to
+# prove.  Program -> what it does.
+PROGRAMS = {
+    "IntSum": "integrates a sum term by term",
+    "DeactivateTrig": "renames sin, cos, and the other trigonometric functions to Rubi's inert copies "
+                      "of them",
+    "TrigSimplify": "simplifies a trigonometric expression",
+    "NormalizeIntegrand": "writes an expression in Rubi's normal form",
+}
 UNSUPPORTED_WHY = {
     "PolynomialQ": "PolynomialQ[u, x] lets u stand for a polynomial of any degree in x, which a v1 "
                    "metavariable (a value, not a function of x) cannot represent",
@@ -163,6 +174,7 @@ HEADS = {
     "rubi1#PolyLog": ("OSR.Heads.polyLog", "OSR.Heads.PolyLog", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
+HEADS.update(rubi_shapes.HEADS)
 # Rubi helpers on one value, read as point heads.
 POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
                "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
@@ -185,7 +197,7 @@ INTEGRABILITY = {"IntBinomialQ", "IntQuadraticQ", "IntLinearQ"}
 # Rubi's expansion helpers: each computes a term with the value of its arguments (u, or u v);
 # read as that value and recorded in an `expansion:` finding (docs/core-v2.md, section 5).
 EXPANSIONS = {"ExpandTrig", "ExpandTrigReduce", "ExpandTrigToExp", "TrigExpand", "ActivateTrig",
-              "DeactivateTrig", "Factor", "NormalizePowerOfLinear", "ExpandLinearProduct"}
+              "DeactivateTrig", "Factor", "Apart", "NormalizePowerOfLinear", "ExpandLinearProduct"}
 # Rules with no instance over ℝ and the argument (the exporter makes the domain unsupported).
 REAL_EMPTY = {row[0]: row[2] for row in (
     line.split("\t") for line in
@@ -238,6 +250,7 @@ class Ctx:
         self.freeq: set[str] = set()
         # core v2
         self.v2 = False
+        self.shapes = False  # rewritten by scripts/rubi_shapes.py
         self.funcs: set[str] = set()  # wildcards read as function metavariables
         self.expansions: set[str] = set()
         self.markers: dict[str, str] = {}  # local bound to a residual integral -> its hole
@@ -251,6 +264,7 @@ class Ctx:
         inner.features = self.features
         inner.freeq = self.freeq
         inner.v2 = self.v2
+        inner.shapes = self.shapes
         inner.funcs = self.funcs
         inner.expansions = self.expansions
         inner.markers = self.markers
@@ -529,7 +543,7 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         elif len(vals) != 1:
             raise Unsupported(head, f"{head} with {len(args)} arguments")
         return chain("mul", [c(a) for a in vals])
-    return None
+    return rubi_shapes.convert(head, args, c) if ctx.shapes else None
 
 
 def flatten_locals(R, ctx: Ctx, extra: list, pending: list):
@@ -881,7 +895,7 @@ def polynomial(e, x: str, natural, polys: set) -> bool:
     if x not in expr_vars(e) or e == ("var", x):
         return True
     if e[0] == "fn":
-        return e[1] in polys and e[2] == [("var", x)]
+        return e[1] in polys and len(e[2]) == 1 and polynomial(e[2][0], x, natural, polys)
     if e[0] == "app2":
         return e[1] in ("add", "sub", "mul") and all(polynomial(z, x, natural, polys) for z in e[2:4])
     if e[0] == "pow":
@@ -1202,9 +1216,11 @@ def linear_variables(P, constraints: list, R, ctx: Ctx) -> list:
     return out + extra
 
 
-def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> dict:
+def translate(pattern: str, conditions: str, result: str, v2: bool = False,
+              shapes: bool = False) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
-    readings (docs/core-v2.md) are used as well."""
+    readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
+    tests (scripts/rubi_shapes.py)."""
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
     R = si.parse_full_form(result)
@@ -1218,12 +1234,20 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
     st.v2 = v2
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
     rubi_constraints = constraints
+    shaped = rubi_shapes.apply(P, constraints, R, x, Unsupported) if shapes else None
+    if shaped:
+        ctx.shapes = True
+        P, constraints, R = shaped.P, shaped.cs, shaped.R
+        ctx.with_used = shaped.with_used
+        ctx.used |= shaped.used
     constraints = linear_variables(P, constraints, R, ctx)
     # With[{q = e, …}, body] and Condition[body, c] in the result
     extra = []
     pending: list = []
     if v2:
         ctx.funcs = find_funcs(P, constraints, ctx)
+        if shaped:
+            ctx.funcs |= shaped.functions | shaped.witnesses
         R = flatten_locals(R, ctx, extra, pending)
     while not v2 and isinstance(R, list) and R and R[0] in ("With", "Condition"):
         if R[0] == "Condition":
@@ -1307,7 +1331,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
         check_total(conds, x)
         check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
         for h, _ in ctx.substs:
-            if fn_at(dict(ctx.holes)[h], x):
+            if fn_at(dict(ctx.holes)[h], x, shaped.functions if shaped else ()):
                 raise Unsupported("Subst", "a wildcard that may depend on x inside a substituted "
                                   "integral (RUBI's rule has no FreeQ test for it)")
         check_rational(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs])
@@ -1359,7 +1383,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False) -> d
         "complex_unsupported": sorted(o for o in ops if o in ("arccosh", "abs")),
         "uses_nint": any(lit[0] == "NotIntegerQ" for cl in clauses for lit in cl),
         "uses_rat": any(lit[0] == "RationalQ" for cl in clauses for lit in cl),
-        "v2": v2, "heads": heads_used, "domains": domains, "funcs": funcs_used,
+        "v2": v2, "heads": heads_used, "domains": domains,
+        "funcs": [f for f in funcs_used if not (shaped and f in shaped.witnesses)],
+        "shapes": shaped.notes if shaped else [],
         "integer_parts": list(ctx.integer_parts.values()),
         "syntactic": st.syntactic, "integrability": st.integrability, "inlined": st.inlined, "expansions": sorted(ctx.expansions), "shared": shared,
     }
@@ -1373,13 +1399,15 @@ def subterms(e):
         yield from subterms(z)
 
 
-def fn_at(e, x: str) -> bool:
-    """Whether e applies a function metavariable to a term with x free in it."""
-    if e[0] == "fn" and x in expr_vars(e):
+def fn_at(e, x: str, known=()) -> bool:
+    """Whether e applies a function metavariable (other than the `known` ones) to a term with x
+    free in it."""
+    if e[0] == "fn" and x in expr_vars(e) and e[1] not in known:
         return True
     if e[0] == "bind":
-        return any(fn_at(z, x) for z in e[4]) or (e[2] != x and any(fn_at(z, x) for z in e[3]))
-    return any(fn_at(z, x) for z in children(e) + (
+        return any(fn_at(z, x, known) for z in e[4]) or (
+            e[2] != x and any(fn_at(z, x, known) for z in e[3]))
+    return any(fn_at(z, x, known) for z in children(e) + (
         [e[2]] if e[0] == "app1" else [e[2], e[3]] if e[0] == "app2"
         else [e[1], e[2]] if e[0] == "pow" else []))
 
@@ -1645,6 +1673,7 @@ def findings_v2(rule: dict) -> list[str]:
             f"{'it is' if len(fs) == 1 else 'they are'} stated as function metavariables "
             f"(Expr.fn) applied to {'its' if len(fs) == 1 else 'their'} arguments, so the "
             "statement covers every function, with every domain.")
+    out += rule["shapes"]
     for name, arg in rule["integer_parts"]:
         out.append(
             f"integer parts: RUBI's IntPart[u] and FracPart[u] = u - IntPart[u] (of {expr_text(arg)}) "
@@ -1801,10 +1830,10 @@ def plan(export_dir: pathlib.Path):
         nums[si.split_section(path)[0]].add(path)
     dup_numbers = {n for n, ps in nums.items() if len(ps) > 1}
     data, rows = build_rows(export, report, rules, release_rules, extensions)
-    own = re.compile(r"^unsupported \(" + re.escape(GENERATOR))
+    own = re.compile(r"^(unsupported|not applicable) \(" + re.escape(GENERATOR))
     targets = [r for r, d in zip(rows, data["rows"]) if not r.recs and (
         all(x in ("ns", "nm") for x in r.status)
-        or (r.status == ("x", "x") and own.match(d.get("why", ""))))]
+        or (r.status in (("x", "x"), ("na", "na")) and own.match(d.get("why", ""))))]
     layout = load_layout()
     plan_names(targets, dup_numbers, {r["id"] for r in export["rules"]}, layout)
     # Stated since the export was written: the layout has the rule.
@@ -1919,6 +1948,14 @@ def layout_row(r: Row, stated: str, proofs: str) -> list[str]:
     return [r.id, r.section, stated, proofs, decl, " ".join(names)]
 
 
+def translate_shapes(src, reason: Unsupported) -> dict:
+    """The rule with Rubi's structural tests read as properties, or `reason` if it has none."""
+    try:
+        return translate(*src, v2=True, shapes=True)
+    except Unsupported as u:
+        raise (u if reason.what in rubi_shapes.READ else reason) from None
+
+
 def generate(export_dir: pathlib.Path):
     targets, layout = plan(export_dir)
     list_idx = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
@@ -1932,7 +1969,10 @@ def generate(export_dir: pathlib.Path):
             stated.append((r, d))
         except Unsupported:
             try:
-                d = translate(*src[1:], v2=True)
+                try:
+                    d = translate(*src[1:], v2=True)
+                except Unsupported as v2:
+                    d = translate_shapes(src[1:], v2)
                 rat = {c[1] for c in d["conditions"] if c[0] == "rat"}
                 if any(c[0] == "nrat" and c[1] in rat for c in d["conditions"]):
                     # e.g. 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
@@ -1941,12 +1981,30 @@ def generate(export_dir: pathlib.Path):
                 d["real_empty"] = REAL_EMPTY.get(r.id)
                 stated.append((r, d))
             except Unsupported as u:
-                unsupported.append((r, u))
+                program = rewriting_program(*(si.parse_full_form(t) for t in (src[1], src[3])))
+                unsupported.append((r, Unsupported(program) if program else u))
     return targets, stated, unsupported, layout
+
+
+def rewriting_program(P, R) -> str | None:
+    """The program of a rule that only rewrites an arbitrary integrand, or None."""
+    if P[1] != "u_":
+        return None
+    def programs(t):
+        if isinstance(t, list):
+            if t[0] in PROGRAMS:
+                yield t[0]
+            for a in t[1:]:
+                yield from programs(a)
+    return next(programs(R), None)
 
 
 def unsupported_reason(u: Unsupported) -> str:
     what = u.what
+    if what in PROGRAMS:
+        return (f"not applicable ({GENERATOR}): the rule matches any integrand and only rewrites it with "
+                f"RUBI's {what}, which {PROGRAMS[what]}; it makes no claim about particular functions, "
+                "so there is nothing to prove")
     if what in UNSUPPORTED_WHY:
         why = UNSUPPORTED_WHY[what]
     elif what in SPECIAL_FUNCTIONS:

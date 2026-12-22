@@ -225,14 +225,40 @@ value, so the statement covers every instance Rubi applies the rule to.  A
 `LinearQ` on anything but a plain wildcard (a compound term, a wildcard with a
 default or head, one also in `FreeQ`) stays unsupported.
 
+### Structural tests
+
+`scripts/rubi_shapes.py` reads Rubi's tests of the form of an integrand as the
+mathematical property the rule relies on.  A rule is read this way only if it
+cannot be stated otherwise, so rules stated before are unchanged.
+
+| Rubi | OSR | Compared with Rubi |
+|---|---|---|
+| `FreeFactors[v, x]`, `NonfreeFactors[v, x]` | a constant `c` (a function metavariable of the term's parameters) with `c ≠ 0`, and `v/c`; `free factor:` finding | more general: every nonzero constant, not only the factor Rubi takes out |
+| `PolyQ[Pq, x^n]` and `SubstFor[x^n, Pq, x]` | `Pq` is `p(x^n)` with `rubi1#PolyQ[p]`, and the second term is `p(x)`; `polynomial in a power:` finding | the same where `x^n` is defined |
+| `BinomialQ[u, x]`, `TrinomialQ`, `GeneralizedTrinomialQ` | `u` is `u0 + u1 x^un` (`+ u2 x^(2 un)`, …) with new parameters; `shape:` finding | more general: exponents and coefficients may be zero |
+| `FunctionOfQ[v, u, x]` and `SubstFor[w, v, u, x]` | `u` is `g(v)`, `g` a function metavariable, and the second term is `w g(x)`; `function of a term:` finding | more general: any function `g` with any domain |
+| `FunctionOfTrig[u, x]` | the linear term `e + f x` with `f ≠ 0`; `linear argument:` finding | the same over ℂ |
+| `PolyQ`, `LinearQ`, `…MatchQ`, `FunctionOfExponentialQ` where the identity does not need them | dropped; `syntactic:` finding | more general |
+| `ReplaceAll[u, x -> t]` | `u` with `t` for `x`; `replacement:` finding | the same |
+| `Sum[t, {k, a, b}]`, `GCD[m, n]` | the heads `arith1#sum` (`OSR/Heads/Sum`) and `arith1#gcd` (`OSR/Heads/GCD`) | the same |
+| `Integral[u, x]` | the residual integral of `u`, as for `Unintegrable` | the same |
+
+Where a reading is more general, a counterexample refutes Rubi's rule only if
+it also passes Rubi's test; the finding of each rule says so.
+
+A rule that matches any integrand and only rewrites it with one of Rubi's
+programs (`IntSum`, `DeactivateTrig`, `TrigSimplify`, `NormalizeIntegrand`)
+makes no claim about particular functions.  `data/not-migrated.tsv` gives it a
+reason starting `not applicable`, and it has that status in both domains.
+
 ### Rules that cannot be stated
 
 A rule that uses a function OSR has no semantics for (elliptic integrals,
 polylogarithms, hypergeometric functions, `Erf`, Fresnel integrals, `Si`,
 `Ci`, `Gamma`, `ProductLog`, …), the imaginary unit, a Rubi construct with no
-fixed value (`IntPart`, `FracPart`, `Coeff`, `Expon`, `Module`, `FreeFactors`,
-…), a wildcard that stands for a function of `x` other than the second batch's
-(`u_`, `Pq_` with `PolyQ` or `PolynomialQ`, …), or a condition with no v1
+fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
+has no value, …), a wildcard that stands for a function of `x` in a way that the
+readings above do not cover, or a condition with no v1
 counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
 clauses) is not stated.  For the special functions: Mathlib has the complete
 Gamma function and the hypergeometric series inside its disc of convergence,
