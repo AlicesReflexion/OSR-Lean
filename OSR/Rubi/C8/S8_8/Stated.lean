@@ -431,6 +431,7 @@ def rule21 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 208034
   description := "RUBI 8.8 #23"
   provenance := migratedList "rubi:8 Special functions/8.8 Polylogarithm function:23" "8 Special functions/8.8 Polylogarithm function.m#23"
@@ -481,6 +482,7 @@ def rule23 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 208036
   description := "RUBI 8.8 #24"
   provenance := migratedList "rubi:8 Special functions/8.8 Polylogarithm function:24" "8 Special functions/8.8 Polylogarithm function.m#24"
