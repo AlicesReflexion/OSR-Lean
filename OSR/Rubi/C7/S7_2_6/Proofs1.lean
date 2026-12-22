@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
@@ -703,3 +704,38 @@ theorem OSR.Rubi.S7_2_6.rule2_real : OSR.Rubi.S7_2_6.rule2.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_2_6.rule2_nondegenerate) rfl []
     (by simp [OSR.Rubi.S7_2_6.rule2, OSR.Rubi.S7_2_6.rule2_nondegenerate]) (by simp)
     OSR.Rubi.S7_2_6.rule2_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S7_2_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule18_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule18, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "m" = m at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨⟨⟨H6, H7⟩, H8⟩, H9⟩ := hF
+  have hn1 : P.pow x n * b + a ≠ 0 := fun h => H7 (by linear_combination h)
+  have ha1 : (a * c⁻¹ + b * P.pow x n * c⁻¹)⁻¹ = c * (a + b * P.pow x n)⁻¹ := by field_simp
+  simp only [ha1]
+  have hn2 : a * c⁻¹ + b * P.pow x n * c⁻¹ ≠ 0 := by
+    rw [show a * c⁻¹ + b * P.pow x n * c⁻¹ = ((P.pow x n
+        * b + a)) / (c) by (generalize P.pow x n = X1 at *; field_simp; ring)]
+    exact div_ne_zero (hn1) (H2)
+  exact ⟨⟨⟨⟨⟨H2, H6, H2⟩, hn2⟩, H8⟩, H9⟩, trivial⟩
+
+theorem rule18_fractional_real : rule18.HoldsF .real := rule18_linear Laws.real
+
+theorem rule18_fractional_complex : rule18.HoldsF .complex := rule18_linear Laws.complex
+
+end
+
+end OSR.Rubi.S7_2_6

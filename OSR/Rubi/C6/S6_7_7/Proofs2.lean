@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -499,6 +501,66 @@ theorem rubi677r32_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 
 theorem rule34_fractional_complex : rule34.HoldsF .complex :=
   rubi677r32_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
+
+end
+
+end OSR.Rubi.S6_7_7
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S6_7_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule33_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule33.conditions rule33.body rule33.result rule33.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule33, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "F" = F, env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
+      env "m" = m, env "f" = f, env "g" = g, env "n" = n at *
+  obtain ⟨hf, ⟨k, rfl⟩, -, hn, -, -, -, -, -, hg, -⟩ := hc
+  obtain ⟨⟨h1, -, h2⟩, -, h3⟩ := hF
+  obtain rfl : n = ((-k : ℤ) : 𝕜) := by push_cast; linear_combination hn
+  obtain rfl : f = -g := by linear_combination hf
+  have hy : d + e * x = d * 2⁻¹ + e * x * 2⁻¹ + (d * 2⁻¹ + e * x * 2⁻¹) := by ring
+  have hs2 := L.sinh_add (d * 2⁻¹ + e * x * 2⁻¹) (d * 2⁻¹ + e * x * 2⁻¹)
+  have hc2 := L.cosh_add (d * 2⁻¹ + e * x * 2⁻¹) (d * 2⁻¹ + e * x * 2⁻¹)
+  have h4 := L.fn.hsq (d * 2⁻¹ + e * x * 2⁻¹)
+  rw [← hy] at hs2 hc2
+  have hv := L.pow.ne_zero _ _ h2
+  have hw := L.pow.ne_zero _ _ h3
+  have hcoth := L.fn.coth_of (d * 2⁻¹ + e * x * 2⁻¹)
+  rw [L.fn.coth_eq]
+  generalize I.fn .sinh (d * 2⁻¹ + e * x * 2⁻¹) = s at *
+  generalize I.fn .cosh (d * 2⁻¹ + e * x * 2⁻¹) = c' at *
+  have e1 : -g + g * I.fn .cosh (d + e * x) = 2 * g * s ^ 2 := by
+    rw [hc2]; linear_combination g * h4
+  have e2 : I.fn .sinh (d + e * x) = 2 * s * c' := by rw [hs2]; ring
+  rw [e1] at hw ⊢
+  rw [e2] at hv ⊢
+  have hs : s ≠ 0 := fun h => hv (by rw [h]; ring)
+  have hc' : c' ≠ 0 := fun h => hv (by rw [h]; ring)
+  have p1 := L.int_pow (e := (k : 𝕜)) k (mul_ne_zero hc' (inv_ne_zero hs)) rfl rfl
+  have p2 := L.int_pow (e := ((-k : ℤ) : 𝕜)) (-k) hg rfl rfl
+  have p3 := L.int_pow (e := (k : 𝕜)) k hv rfl rfl
+  have p4 := L.int_pow (e := ((-k : ℤ) : 𝕜)) (-k) hw rfl rfl
+  rw [p1.2, p2.2, p3.2, p4.2]
+  refine ⟨⟨h1, hcoth hs, p1.1⟩, p2.1, ?_⟩
+  have e3 : (2 * s * c') ^ k * (2 * g * s ^ 2) ^ (-k) = g ^ (-k) * (c' * s⁻¹) ^ k := by
+    rw [zpow_neg, zpow_neg, ← inv_zpow, ← inv_zpow, ← mul_zpow, ← mul_zpow]
+    congr 1
+    field_simp
+  linear_combination -P.pow F (c * (a + b * x)) * e3
+
+theorem rule33_fractional_real : rule33.HoldsF .real := rule33_linear FunLaws.real
+
+theorem rule33_fractional_complex : rule33.HoldsF .complex := rule33_linear FunLaws.complex
 
 end
 

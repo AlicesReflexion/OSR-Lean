@@ -149,6 +149,28 @@ theorem listRule19_v2fractional_real : CRule.HoldsFX listRule19.heads listRule19
 theorem listRule19_v2fractional_complex : CRule.HoldsFX listRule19.heads listRule19 .complex :=
   ⟨by simp [Supported, listRule19.heads], fun E _ => listRule19_linear (Laws.complexWith E)⟩
 
+theorem listRule11_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule11.conditions listRule11.body listRule11.result listRule11.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule11, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "n" = n, env "a" = a, env "b" = b, env "c" = c,
+      env "n2" = n2 at *
+  obtain ⟨rfl, H1, ⟨k1, rfl⟩, Hg1, -, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨⟨H7, H8, H9⟩, ⟨H10, H11⟩, H12⟩ := hF
+  exact ⟨⟨⟨H7, H8, H9⟩, ⟨H8, H11⟩, H12⟩, rfl⟩
+
+theorem listRule11_v2fractional_real : CRule.HoldsFX listRule11.heads listRule11 .real :=
+  ⟨by simp [Supported, listRule11.heads, Heads.polyQ],
+      fun E _ => listRule11_linear (Laws.realWith E)⟩
+
+theorem listRule11_v2fractional_complex : CRule.HoldsFX listRule11.heads listRule11 .complex :=
+  ⟨by simp [Supported, listRule11.heads, Heads.polyQ],
+      fun E _ => listRule11_linear (Laws.complexWith E)⟩
+
 end
 
 end OSR.Rubi.S1_2_3_6

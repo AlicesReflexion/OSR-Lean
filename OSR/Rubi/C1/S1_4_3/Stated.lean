@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -59,9 +60,13 @@ def rule63 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "n", "u"]
+  excluded := [(.app2 .add (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "x") (.var "n"))))]
   priority := 2647
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions.m#63", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule63` uses, with their registered meanings. -/
+noncomputable def rule63.heads : List OSR.HeadSem := []
 
 end
 
@@ -122,9 +127,13 @@ def rule5 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.app2 .mul (.var "a") (.pow (.var "c") (.int 2))) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int 2))) (.app2 .mul (.int (-1)) (.pow (.var "d") (.int 2)))) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n")))))]
   priority := 9516
   description := "RUBI 1.3.3 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec120_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:5" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#5"
+
+/-- The heads `rule5` uses, with their registered meanings. -/
+noncomputable def rule5.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.3.3 #7 -/
 def rule12 : CRule where
@@ -168,9 +177,13 @@ def rule11 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "f") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "x")))]
   priority := 11899
   description := "RUBI 1.3.3 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec162_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:6" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#6"
+
+/-- The heads `rule11` uses, with their registered meanings. -/
+noncomputable def rule11.heads : List OSR.HeadSem := []
 
 end
 
@@ -560,9 +573,13 @@ def rule1 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 203231
   description := "RUBI 1.3.3 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:1" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#1"
+
+/-- The heads `rule1` uses, with their registered meanings. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.3.3 #2 -/
 def rule2 : CRule where
@@ -600,9 +617,13 @@ def rule3 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.app2 .add (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "f") (.int 2)))) (.var "x")))]
   priority := 203233
   description := "RUBI 1.3.3 #3"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:3" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#3"
+
+/-- The heads `rule3` uses, with their registered meanings. -/
+noncomputable def rule3.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.3.3 #16 -/
 def rule23_miscellaneous : CRule where

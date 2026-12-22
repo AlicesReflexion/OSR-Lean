@@ -102,6 +102,27 @@ theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real :=
 theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
   ⟨by simp [Supported, rule23.heads], fun E _ => rule23_linear (Laws.complexWith E)⟩
 
+theorem listRule10_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule10.conditions listRule10.body listRule10.result listRule10.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule10, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "n" = n, env "a" = a, env "b" = b, env "c" = c, env "n2" = n2 at *
+  obtain ⟨rfl, H1, ⟨k1, rfl⟩, Hg1, -, H2, H3, H4⟩ := hc
+  obtain ⟨⟨H5, H6⟩, ⟨H7, H8⟩, H9⟩ := hF
+  exact ⟨⟨⟨H5, H6⟩, ⟨H5, H8⟩, H9⟩, rfl⟩
+
+theorem listRule10_v2fractional_real : CRule.HoldsFX listRule10.heads listRule10 .real :=
+  ⟨by simp [Supported, listRule10.heads, Heads.polyQ],
+      fun E _ => listRule10_linear (Laws.realWith E)⟩
+
+theorem listRule10_v2fractional_complex : CRule.HoldsFX listRule10.heads listRule10 .complex :=
+  ⟨by simp [Supported, listRule10.heads, Heads.polyQ],
+      fun E _ => listRule10_linear (Laws.complexWith E)⟩
+
 end
 
 end OSR.Rubi.S1_2_3_5

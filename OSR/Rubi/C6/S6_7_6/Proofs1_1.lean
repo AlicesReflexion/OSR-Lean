@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -580,3 +582,74 @@ theorem OSR.Rubi.S6_7_6.rule2_listRule2_real : OSR.Rubi.S6_7_6.rule2_listRule2.H
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S6_7_6.rule2_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S6_7_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule4_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule4, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "n" = n,
+      env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, ⟨k2, rfl⟩, Hg2, H1, H2, H3⟩ := hc
+  simp only [L.fn.tanh_eq] at hF ⊢
+  obtain ⟨⟨H4, H5, H6⟩, H7, H8⟩ := hF
+  have hp1 := L.int_pow (v := I.fn .sinh (a + b * x)) (e := (k1 : 𝕜)) (r := I.fn .sinh (a + b
+      * x) ^ k1) k1 (L.pow.ne_zero _ _ H6)
+      (by ring) (rfl)
+  have hx1 : I.fn .cosh (a + b * x) ≠ 0 := (L.fn.tanh_ne _ H7)
+  have hz1 : I.fn .cosh (a + b * x) ^ (-k2) = (I.fn .cosh (a + b
+      * x) ^ k2)⁻¹ := zpow_shift (n := k2) (L.fn.tanh_ne _ H7) (-1) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp2 := L.int_pow (v := I.fn .sinh (a + b * x) * (I.fn .cosh (a + b
+      * x))⁻¹) (e := (k2 : 𝕜)) (r := I.fn .sinh (a + b * x) ^ k2 * (I.fn .cosh (a + b
+      * x) ^ k2)⁻¹) k2 (L.pow.ne_zero _ _ H8)
+      (by ring) (by
+      rw [show I.fn .sinh (a + b * x) * (I.fn .cosh (a + b * x))⁻¹ = I.fn .sinh (a + b * x)
+          * I.fn .cosh (a + b * x) ^ (-1 : ℤ) by (generalize I.fn .sinh (a + b * x) = X2 at *; generalize I.fn .cosh (a + b * x) = X1 at *; field_simp), mul_zpow, ← zpow_mul (I.fn .cosh (a + b * x)), show (-1 : ℤ) * k2 = -k2 by ring, hz1])
+  have hz2 : I.fn .sinh (a + b * x) ^ (k2 - 2) = I.fn .sinh (a + b * x) ^ k2 * (I.fn .sinh (a + b
+      * x) ^ 2)⁻¹ := zpow_shift (n := k2) (L.pow.ne_zero _ _ H6) 1 (-2) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hz3 : I.fn .cosh (a + b * x) ^ (2 - k2) = (I.fn .cosh (a + b * x) ^ k2)⁻¹
+      * I.fn .cosh (a + b * x) ^ 2 := zpow_shift (n := k2) (L.fn.tanh_ne _ H7) (-1) 2 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.int_pow (v := I.fn .sinh (a + b * x) * (I.fn .cosh (a + b
+      * x))⁻¹) (e := (k2 : 𝕜) + -1 * 2) (r := I.fn .sinh (a + b * x) ^ k2 * (I.fn .sinh (a + b
+      * x) ^ 2)⁻¹ * ((I.fn .cosh (a + b * x) ^ k2)⁻¹ * I.fn .cosh (a + b
+      * x) ^ 2)) (k2 - 2) ((L.pow.ne_zero _ _ H8))
+      (by push_cast; ring) (by
+      rw [show I.fn .sinh (a + b * x) * (I.fn .cosh (a + b * x))⁻¹ = I.fn .sinh (a + b * x)
+          * I.fn .cosh (a + b * x) ^ (-1 : ℤ) by (generalize I.fn .sinh (a + b * x) = X2 at *; generalize I.fn .cosh (a + b * x) = X1 at *; field_simp), mul_zpow, ← zpow_mul (I.fn .cosh (a + b * x)), show (-1 : ℤ) * (k2 - 2) = 2 - k2 by ring, hz2, hz3])
+  have hz4 : I.fn .sinh (a + b * x) ^ (k1 - 2) = I.fn .sinh (a + b * x) ^ k1 * (I.fn .sinh (a + b
+      * x) ^ 2)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H6) 1 (-2) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.int_pow (v := I.fn .sinh (a + b * x)) (e := (k1 : 𝕜) + -1
+      * 2) (r := I.fn .sinh (a + b * x) ^ k1 * (I.fn .sinh (a + b
+      * x) ^ 2)⁻¹) (k1 - 2) ((L.pow.ne_zero _ _ H6))
+      (by push_cast; ring) (hz4)
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  refine ⟨⟨⟨⟨H4, L.sinh_defined _, hp1.1⟩, H7, hp3.1⟩, ⟨H4, L.sinh_defined _, hp4.1⟩, H7, hp2.1⟩,
+      ?_⟩
+  have hx2 : I.fn .cosh (a + b * x) ^ k2 ≠ 0 := (zpow_ne_zero k2 (L.fn.tanh_ne _ H7))
+  have hx3 : I.fn .sinh (a + b * x) ≠ 0 := (L.pow.ne_zero _ _ H6)
+  have hw0 := L.fn.hsq (a + b * x)
+  generalize I.fn .cosh (a + b * x) ^ k2 = Y1 at *
+  generalize I.fn .sinh (a + b * x) ^ k1 = Y2 at *
+  generalize I.fn .sinh (a + b * x) ^ k2 = Y3 at *
+  generalize I.fn .cosh (a + b * x) = Y4 at *
+  generalize I.fn .sinh (a + b * x) = Y5 at *
+  linear_combination (norm := (field_simp; ring))
+      (P.pow (c + d * x) m * Y2 * Y3 / (Y1 * Y5 ^ 2)) * hw0
+
+theorem rule4_fractional_real : rule4.HoldsF .real := rule4_linear NearLaws.real
+
+theorem rule4_fractional_complex : rule4.HoldsF .complex := rule4_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S6_7_6

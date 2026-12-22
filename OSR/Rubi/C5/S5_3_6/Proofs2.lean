@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.IntegrationFindings
@@ -74,6 +75,39 @@ end
 
 section
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
+
+end
+
+end OSR.Rubi.S5_3_6
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S5_3_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule42_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule42.conditions rule42.body rule42.result rule42.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule42, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "n" = n, env "c" = c, env "a" = a, env "b" = b at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  obtain ⟨H5, H6⟩ := hF
+  have ha1 : (a * c⁻¹ + b * x * c⁻¹)⁻¹ = c * (a + b * x)⁻¹ := by field_simp
+  simp only [ha1]
+  have hn1 : a * c⁻¹ + b * x * c⁻¹ ≠ 0 := by
+    rw [show a * c⁻¹ + b * x * c⁻¹ = ((a + b * x)) / (c) by (field_simp)]
+    exact div_ne_zero (H5) (H3)
+  exact ⟨⟨⟨⟨H3, H3⟩, hn1⟩, H6⟩, trivial⟩
+
+theorem rule42_fractional_real : rule42.HoldsF .real := rule42_linear Laws.real
+
+theorem rule42_fractional_complex : rule42.HoldsF .complex := rule42_linear Laws.complex
 
 end
 

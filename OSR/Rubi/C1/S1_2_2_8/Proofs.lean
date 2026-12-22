@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.IntegrationFindings
@@ -161,6 +163,249 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
+
+end
+
+end OSR.Rubi.S1_2_2_8
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_2_8
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule1_isolated [CharZero 𝕜] (L : NearLaws I P) :
+    ExcludedIsolatedF I P "x" rule1.conditions rule1.body rule1.excluded := by
+  refine L.isolated fun env hc x hN => ?_
+  simp only [rule1, Conds, CondVal, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_ofNat, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  have hn1 : -e ≠ 0 := fun h => H2 (by linear_combination -h)
+  refine (eventually_ne_zero_linear (d) (b := -e) hn1 x).mono fun y h => ?_
+  exact fun h0 => h (by linear_combination h0)
+
+theorem rule1_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule1.conditions (away rule1.body rule1.excluded) rule1.result rule1.integrals := by
+  refine L.linear_near rule1.excluded (by decide) fun env hc x hN => ?_
+  simp only [rule1, Away, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  have hF := hN.self_of_nhds
+  obtain ⟨⟨H6, H7⟩, Hx⟩ := hF
+  have hn1 : I.root (a + b * x ^ 2 + c
+      * x ^ 4) 2 ≠ 0 := fun h => H7 (by linear_combination (d + e * x) * h)
+  have hn2 := L.of_root_ne H6 hn1
+  have hn3 : -a - b * x ^ 2 - c * x ^ 4 ≠ 0 := fun h => hn2 (by linear_combination -h)
+  have hn4 : I.root (a + b * x ^ 2 + c * x ^ 4) 2 ≠ 0 := fun h => hn3 (by
+    linear_combination -I.root (a + b * x ^ 2 + c * x ^ 4) 2 * h + 1 * L.root_sq _ H6)
+  have hn5 : -d + e * x ≠ 0 := fun h => Hx (by linear_combination -1 * h)
+  have hn6 : d + e * x ≠ 0 := fun h => H7 (by linear_combination I.root (a + b * x ^ 2 + c * x ^ 4) 2 * h)
+  have hn7 : (d ^ 2 + -1 * e ^ 2 * x ^ 2) * I.root (a + b * x ^ 2 + c * x ^ 4) 2 ≠ 0 := by
+    rw [show (d ^ 2 + -1 * e ^ 2 * x ^ 2) * I.root (a + b * x ^ 2 + c * x ^ 4) 2 = (-1)
+        * I.root (a + b * x ^ 2 + c * x ^ 4) 2 * (-d + e * x) * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (hn4)) (hn5)) (hn6)
+  refine ⟨⟨⟨H6, hn7⟩, H6, hn7⟩, ?_⟩
+  have hn8 : d ^ 2 + -1 * e ^ 2 * x ^ 2 ≠ 0 := by
+    rw [show d ^ 2 + -1 * e ^ 2 * x ^ 2 = (-1) * (-d + e * x) * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn5)) (hn6)
+  have hn9 : d + e * x ≠ 0 := fun h => hn6 (by linear_combination h)
+  generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = X1 at *
+  generalize eD1 : d ^ 2 + -1 * e ^ 2 * x ^ 2 = D1 at *
+  generalize eD2 : d + e * x = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => ⟨rule1_isolated (NearLaws.realWith E),
+      rule1_linear (NearLaws.realWith E)⟩⟩
+
+theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => ⟨rule1_isolated (NearLaws.complexWith E),
+      rule1_linear (NearLaws.complexWith E)⟩⟩
+
+theorem rule2_isolated [CharZero 𝕜] (L : NearLaws I P) :
+    ExcludedIsolatedF I P "x" rule2.conditions rule2.body rule2.excluded := by
+  refine L.isolated fun env hc x hN => ?_
+  simp only [rule2, Conds, CondVal, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_ofNat, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  have hn1 : -e ≠ 0 := fun h => H2 (by linear_combination -h)
+  refine (eventually_ne_zero_linear (d) (b := -e) hn1 x).mono fun y h => ?_
+  exact fun h0 => h (by linear_combination h0)
+
+theorem rule2_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule2.conditions (away rule2.body rule2.excluded) rule2.result rule2.integrals := by
+  refine L.linear_near rule2.excluded (by decide) fun env hc x hN => ?_
+  simp only [rule2, Away, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  have hF := hN.self_of_nhds
+  obtain ⟨⟨H5, H6⟩, Hx⟩ := hF
+  have hr1 : a + c * x ^ 4 ≠ 0 := L.radicand_pow (a := a) (b := c) 3 (f := fun y => a + c * y ^ 4)
+      (hN.mono fun y hy => by
+      obtain ⟨⟨H, _⟩, _⟩ := hy
+      exact H) (fun y => by ring) H3 H4
+  have hn1 : -d + e * x ≠ 0 := fun h => Hx (by linear_combination -1 * h)
+  have hn2 : d + e * x ≠ 0 := fun h => H6 (by linear_combination I.root (a + c * x ^ 4) 2 * h)
+  have hn3 : (d ^ 2 + -1 * e ^ 2 * x ^ 2) * I.root (a + c * x ^ 4) 2 ≠ 0 := by
+    rw [show (d ^ 2 + -1 * e ^ 2 * x ^ 2) * I.root (a + c * x ^ 4) 2 = (-1) * I.root (a + c
+        * x ^ 4) 2 * (-d + e * x) * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne H5 hr1))) (hn1)) (hn2)
+  refine ⟨⟨⟨H5, hn3⟩, H5, hn3⟩, ?_⟩
+  have hx1 : I.root (a + c * x ^ 4) 2 ≠ 0 := (L.root_ne H5 hr1)
+  have hn4 : d ^ 2 + -1 * e ^ 2 * x ^ 2 ≠ 0 := by
+    rw [show d ^ 2 + -1 * e ^ 2 * x ^ 2 = (-1) * (-d + e * x) * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hn5 : d + e * x ≠ 0 := fun h => hn2 (by linear_combination h)
+  generalize I.root (a + c * x ^ 4) 2 = X1 at *
+  generalize eD1 : d ^ 2 + -1 * e ^ 2 * x ^ 2 = D1 at *
+  generalize eD2 : d + e * x = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule2_v2fractional_real : CRule.HoldsFX rule2.heads rule2 .real :=
+  ⟨by simp [Supported, rule2.heads], fun E _ => ⟨rule2_isolated (NearLaws.realWith E),
+      rule2_linear (NearLaws.realWith E)⟩⟩
+
+theorem rule2_v2fractional_complex : CRule.HoldsFX rule2.heads rule2 .complex :=
+  ⟨by simp [Supported, rule2.heads], fun E _ => ⟨rule2_isolated (NearLaws.complexWith E),
+      rule2_linear (NearLaws.complexWith E)⟩⟩
+
+theorem rule5_isolated [CharZero 𝕜] (L : NearLaws I P) :
+    ExcludedIsolatedF I P "x" rule5.conditions rule5.body rule5.excluded := by
+  refine L.isolated fun env hc x hN => ?_
+  simp only [rule5, Conds, CondVal, Dom, val, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hN ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, hi1⟩, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
+  have hn1 : -e ≠ 0 := fun h => H6 (by linear_combination -h)
+  refine (eventually_ne_zero_linear (d) (b := -e) hn1 x).mono fun y h => ?_
+  exact fun h0 => h (by linear_combination h0)
+
+theorem rule5_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule5.conditions (away rule5.body rule5.excluded) rule5.result rule5.integrals := by
+  refine L.linear_near rule5.excluded (by decide) fun env hc x hN => ?_
+  simp only [rule5, Away, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hN ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, hi1⟩, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
+  have hF := hN.self_of_nhds
+  obtain ⟨⟨H7, H8⟩, Hx⟩ := hF
+  have hr1 := L.root_of_half _ _ k1 H7 (by ring)
+  have hz1 : (a + b * x ^ 2 + c * x ^ 4) ^ (k1 - 1) = (a + b * x ^ 2 + c * x ^ 4) ^ k1 * (a + b
+      * x ^ 2 + c * x ^ 4)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H7) 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hb1 : (a + b * x ^ 2 + c * x ^ 4) ^ (k1 - 1) = (a + b * x ^ 2 + c * x ^ 4) ^ k1 * (a + b
+      * x ^ 2 + c * x ^ 4)⁻¹ := hz1
+  have hp1 := L.half_pow (v := a + b * x ^ 2 + c
+      * x ^ 4) (e := (k1 : 𝕜) - 1 / 2) (r := I.root (a + b * x ^ 2 + c * x ^ 4) 2 * ((a + b
+      * x ^ 2 + c * x ^ 4) ^ k1 * (a + b * x ^ 2 + c * x ^ 4)⁻¹)) (k1 - 1) H7
+      (by push_cast; ring) (by rw [hb1])
+  simp only [hp1.2]
+  have hn1 : -d + e * x ≠ 0 := fun h => Hx (by linear_combination -1 * h)
+  have hn2 : d ^ 2 + -1 * e ^ 2 * x ^ 2 ≠ 0 := by
+    rw [show d ^ 2 + -1 * e ^ 2 * x ^ 2 = (-1) * (-d + e * x) * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (H8)
+  refine ⟨⟨⟨hp1.1, hn2⟩, hp1.1, hn2⟩, ?_⟩
+  have hx1 : a + b * x ^ 2 + c * x ^ 4 ≠ 0 := (L.pow.ne_zero _ _ H7)
+  generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = X1 at *
+  generalize (a + b * x ^ 2 + c * x ^ 4) ^ k1 = X2 at *
+  generalize eD1 : a + b * x ^ 2 + c * x ^ 4 = D1 at *
+  generalize eD2 : d ^ 2 + -1 * e ^ 2 * x ^ 2 = D2 at *
+  generalize eD3 : d + e * x = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
+  ⟨by simp [Supported, rule5.heads], fun E _ => ⟨rule5_isolated (NearLaws.realWith E),
+      rule5_linear (NearLaws.realWith E)⟩⟩
+
+theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
+  ⟨by simp [Supported, rule5.heads], fun E _ => ⟨rule5_isolated (NearLaws.complexWith E),
+      rule5_linear (NearLaws.complexWith E)⟩⟩
+
+theorem rule6_isolated [CharZero 𝕜] (L : NearLaws I P) :
+    ExcludedIsolatedF I P "x" rule6.conditions rule6.body rule6.excluded := by
+  refine L.isolated fun env hc x hN => ?_
+  simp only [rule6, Conds, CondVal, Dom, val, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hN ⊢
+  generalize env "a" = a, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, hi1⟩, H1, H2, H3, H4, H5⟩ := hc
+  obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
+  have hn1 : -e ≠ 0 := fun h => H5 (by linear_combination -h)
+  refine (eventually_ne_zero_linear (d) (b := -e) hn1 x).mono fun y h => ?_
+  exact fun h0 => h (by linear_combination h0)
+
+theorem rule6_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule6.conditions (away rule6.body rule6.excluded) rule6.result rule6.integrals := by
+  refine L.linear_near rule6.excluded (by decide) fun env hc x hN => ?_
+  simp only [rule6, Away, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hN ⊢
+  generalize env "a" = a, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, hi1⟩, H1, H2, H3, H4, H5⟩ := hc
+  obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
+  have hF := hN.self_of_nhds
+  obtain ⟨⟨H6, H7⟩, Hx⟩ := hF
+  have hr1 := L.root_of_half _ _ k1 H6 (by ring)
+  have hz1 : (a + c * x ^ 4) ^ (k1 - 1) = (a + c * x ^ 4) ^ k1 * (a + c
+      * x ^ 4)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H6) 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hb1 : (a + c * x ^ 4) ^ (k1 - 1) = (a + c * x ^ 4) ^ k1 * (a + c * x ^ 4)⁻¹ := hz1
+  have hp1 := L.half_pow (v := a + c * x ^ 4) (e := (k1 : 𝕜) - 1 / 2) (r := I.root (a + c
+      * x ^ 4) 2 * ((a + c * x ^ 4) ^ k1 * (a + c * x ^ 4)⁻¹)) (k1 - 1) H6
+      (by push_cast; ring) (by rw [hb1])
+  simp only [hp1.2]
+  have hn1 : -d + e * x ≠ 0 := fun h => Hx (by linear_combination -1 * h)
+  have hn2 : d ^ 2 + -1 * e ^ 2 * x ^ 2 ≠ 0 := by
+    rw [show d ^ 2 + -1 * e ^ 2 * x ^ 2 = (-1) * (-d + e * x) * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (H7)
+  refine ⟨⟨⟨hp1.1, hn2⟩, hp1.1, hn2⟩, ?_⟩
+  have hx1 : a + c * x ^ 4 ≠ 0 := (L.pow.ne_zero _ _ H6)
+  generalize I.root (a + c * x ^ 4) 2 = X1 at *
+  generalize (a + c * x ^ 4) ^ k1 = X2 at *
+  generalize eD1 : a + c * x ^ 4 = D1 at *
+  generalize eD2 : d ^ 2 + -1 * e ^ 2 * x ^ 2 = D2 at *
+  generalize eD3 : d + e * x = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule6_v2fractional_real : CRule.HoldsFX rule6.heads rule6 .real :=
+  ⟨by simp [Supported, rule6.heads], fun E _ => ⟨rule6_isolated (NearLaws.realWith E),
+      rule6_linear (NearLaws.realWith E)⟩⟩
+
+theorem rule6_v2fractional_complex : CRule.HoldsFX rule6.heads rule6 .complex :=
+  ⟨by simp [Supported, rule6.heads], fun E _ => ⟨rule6_isolated (NearLaws.complexWith E),
+      rule6_linear (NearLaws.complexWith E)⟩⟩
 
 end
 

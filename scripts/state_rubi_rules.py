@@ -278,7 +278,48 @@ def _unknown_functions(rule: str, argument: str, functions: dict) -> dict:
         for (function, cofactor), rules in functions.items() for n in rules}
 
 
+def _new_denominators(rules: dict) -> dict:
+    """The rules that rewrite the integrand with a denominator that has further zeros:
+    (section, denominator, the terms left out) -> rules."""
+    return {f"{section}:{n}": (
+        [term],
+        f"RUBI's new integrals have a denominator that contains the factor {factor}; where it is 0 "
+        "they have no value, although the integrand has one.")
+        for (section, factor, term), ns in rules.items() for n in ns}
+
+
+_ALGEBRAIC = "rubi:1 Algebraic functions/"
+_TRINOMIAL = _ALGEBRAIC + "1.2 Trinomial products/"
+_MISCELLANEOUS = _ALGEBRAIC + "1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions"
+_D_MINUS_E_X = ("d - e x", "Add[d, Multiply[-1, e, x]]")
+_A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
+
+
 EXCLUDED_POINTS = {
+    **_new_denominators({
+        (_TRINOMIAL + "1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", *_D_MINUS_E_X):
+            (119, 120, 126),
+        (_TRINOMIAL + "1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p", *_D_MINUS_E_X):
+            (1, 2, 5, 6, 12, 13),
+        (_TRINOMIAL + "1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p",
+         "d - e x^n", "Add[d, Multiply[-1, e, Power[x, n]]]"): (34,),
+        ("rubi@" + RELEASE + ":1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/"
+         "1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m",
+         "Sqrt[a + b x + c x^2]", "Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"): (97,),
+        (_ALGEBRAIC + "1.3 Polynomial products/1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p",
+         *_A_MINUS_B_X): (8, 9),
+        (_MISCELLANEOUS, "x", "x"): (1,),
+        (_MISCELLANEOUS, "a e^2 - c f^2 + (b e^2 - d f^2) x",
+         "Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[f, 2]], Multiply[Add[Multiply[b, "
+         "Power[e, 2]], Multiply[-1, d, Power[f, 2]]], x]]"): (3,),
+        (_MISCELLANEOUS, "a c^2 + (b c^2 - d^2) x^(2 n)",
+         "Add[Multiply[a, Power[c, 2]], Multiply[Add[Multiply[b, Power[c, 2]], Multiply[-1, "
+         "Power[d, 2]]], Power[x, Multiply[2, n]]]]"): (5,),
+        (_MISCELLANEOUS, *_A_MINUS_B_X): (6,),
+        (_MISCELLANEOUS, "c - d x^n", "Add[c, Multiply[-1, d, Power[x, n]]]"): (46,),
+        ("rubi@" + RELEASE + ":1 Algebraic functions/1.4 Miscellaneous/"
+         "1.4.3 Miscellaneous algebraic functions.m", "c^2 - a e^2 + c d x^n",
+         "Add[Power[c, 2], Multiply[-1, a, Power[e, 2]], Multiply[c, d, Power[x, n]]]"): (63,)}),
     **_unknown_functions(
         "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:{}",
         "Multiply[c, Add[a, Multiply[b, x]]]",
@@ -2000,7 +2041,9 @@ def findings_v2(rule: dict) -> list[str]:
     heads = rule["heads"]
     stmt = ("v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX "
             "under fractional_powers/1) with the head list `<rule>.heads`")
-    stmt += (" (" + and_list(heads) + ")" if heads else " (empty: only function metavariables)")
+    stmt += (" (" + and_list(heads) + ")" if heads else
+             " (empty: only function metavariables)" if rule["funcs"] or not rule.get("excluded") else
+             " (empty: the rule only leaves out points)")
     if rule["domains"] != ["real", "complex"]:
         stmt += f", over {and_list(['ℝ' if d == 'real' else 'ℂ' for d in rule['domains']])} only: " \
                 "a head it uses has no meaning in the other domain"
@@ -2368,10 +2411,12 @@ def exclude_points(d: dict, terms: list, why: str) -> None:
     """Leave out the zeros of `terms` (FullForm), in the statement and with a finding."""
     ctx = Ctx(d["x"])
     ctx.v2 = True
+    if not d["v2"]:  # excluded points are themselves a core v2 construct
+        d["v2"], d["heads"] = True, []
     d["excluded"] = [conv(si.parse_full_form(t), ctx, False) for t in terms]
     for e in d["excluded"]:
         names = set(expr_vars(e))
-        if not d["v2"] or d["x"] not in names or not names - {d["x"]} <= set(d["independent"]):
+        if d["x"] not in names or not names - {d["x"]} <= set(d["independent"]):
             raise ValueError(f"EXCLUDED_POINTS: {expr_text(e)} does not fit the rule {d['body']}")
     d["shapes"] = d["shapes"] + [f"points left out: {why}"]
 

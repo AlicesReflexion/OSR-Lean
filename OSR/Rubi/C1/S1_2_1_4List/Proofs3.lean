@@ -1,5 +1,9 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeakerConditions
+public import OSR.Rubi.C1.S1_1_2_9.Proofs1
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -15,7 +19,6 @@ public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1_1_4.Stated
-public import OSR.Rubi.C1.S1_1_2_9.Proofs1
 public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_1_4.Proofs2
 public import OSR.Rubi.C1.S1_2_1_4List.Stated
@@ -28,13 +31,11 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
-public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1900,7 +1901,7 @@ theorem OSR.Rubi.S1_2_1_4List.listRule74_real : OSR.Rubi.S1_2_1_4List.listRule74
 namespace OSR.Rubi.S1_2_1_4List
 
 section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 theorem listRule55_linear [CharZero 𝕜] (L : Laws I P) :
@@ -1972,6 +1973,51 @@ theorem listRule57_linear [CharZero 𝕜] (L : Laws I P) :
 theorem listRule57_fractional_real : listRule57.HoldsF .real := listRule57_linear Laws.real
 
 theorem listRule57_fractional_complex : listRule57.HoldsF .complex := listRule57_linear Laws.complex
+
+theorem listRule75_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" listRule75.conditions listRule75.body listRule75.result listRule75.integrals := by
+  refine L.linear_near [] (by decide) fun env hc x hN => ?_
+  simp only [listRule75, Away, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g at *
+  obtain ⟨H1, H2, H3, H4, H5, H6⟩ := hc
+  have hF := hN.self_of_nhds
+  obtain ⟨H7, H8, H9⟩ := hF
+  have hr1 : a + c * x ^ 2 ≠ 0 := L.radicand_pow (a := a) (b := c) 1 (f := fun y => a + c * y ^ 2)
+      (hN.mono fun y hy => by
+      obtain ⟨H, _, _⟩ := hy
+      exact H) (fun y => by ring) H3 H4
+  have hr2 : f + g * x ≠ 0 := L.radicand_linear (a := f) (b := g) (f := fun y => f + g * y)
+      (hN.mono fun y hy => by
+      obtain ⟨_, H, _⟩ := hy
+      exact H) (fun y => by ring) H6
+  have hn1 : d + e * x ≠ 0 := fun h => H9 (by linear_combination I.root (f + g * x) 2 * h)
+  have hn2 : (d + e * x) * I.root (f + g * x) 2 * I.root (a + c * x ^ 2) 2 ≠ 0 := by
+    rw [show (d + e * x) * I.root (f + g * x) 2 * I.root (a + c * x ^ 2) 2 = I.root (a + c
+        * x ^ 2) 2 * I.root (f + g * x) 2 * (d + e * x) by ring]
+    exact mul_ne_zero (mul_ne_zero ((L.root_ne H7 hr1)) ((L.root_ne H8 hr2))) (hn1)
+  have hn3 : I.root (f + g * x) 2 * I.root (a + c * x ^ 2) 2 ≠ 0 := by
+    rw [show I.root (f + g * x) 2 * I.root (a + c * x ^ 2) 2 = I.root (a + c * x ^ 2) 2
+        * I.root (f + g * x) 2 by ring]
+    exact mul_ne_zero ((L.root_ne H7 hr1)) ((L.root_ne H8 hr2))
+  refine ⟨⟨⟨⟨H8, H7⟩, hn2⟩, ⟨H8, H7⟩, hn3⟩, ⟨pow_ne_zero _ (H5), pow_ne_zero _ (H5)⟩, ?_⟩
+  have hx1 : I.root (a + c * x ^ 2) 2 ≠ 0 := (L.root_ne H7 hr1)
+  have hx2 : I.root (f + g * x) 2 ≠ 0 := (L.root_ne H8 hr2)
+  have hn4 : d + e * x ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hs1 := L.root_sq _ H7
+  generalize I.root (a + c * x ^ 2) 2 = X1 at *
+  generalize I.root (f + g * x) 2 = X2 at *
+  obtain rfl : a = -(c * x ^ 2) + X1 ^ 2 := by linear_combination -hs1
+  generalize eD1 : d + e * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem listRule75_fractional_real : listRule75.HoldsF .real := listRule75_linear NearLaws.real
+
+theorem listRule75_fractional_complex : listRule75.HoldsF .complex := listRule75_linear NearLaws.complex
 
 end
 

@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
@@ -608,3 +610,201 @@ theorem OSR.Rubi.S7_3_6.rule9_real : OSR.Rubi.S7_3_6.rule9.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_3_6.rule9_nondegenerate) rfl []
     (by simp [OSR.Rubi.S7_3_6.rule9, OSR.Rubi.S7_3_6.rule9_nondegenerate]) (by simp)
     OSR.Rubi.S7_3_6.rule9_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S7_3_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule6_exponential_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule6_exponential.conditions rule6_exponential.body rule6_exponential.result rule6_exponential.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule6_exponential, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p,
+      env "n" = n, env "a" = a at *
+  obtain ⟨hq, ⟨k, hk⟩, -, -, -, -, hc0, -⟩ := hc
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  obtain rfl : n = ((2 * k + 1 : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hk
+  have hv := L.pow.ne_zero _ _ h2
+  obtain ⟨d1, d2, d3, h4⟩ := L.exp_arctanh_half ((2 * k + 1 : ℤ) : 𝕜) h3
+  have h11 : I.lt 0 (1 : 𝕜) := by simpa using L.lt_nat 1 one_ne_zero
+  have h12 := L.conj (1 + a * x) (1 + -(a * x)) 1 1 (((2 * k + 1 : ℤ) : 𝕜) * 2⁻¹)
+    (.inr ⟨h11, h11⟩) (by ring)
+  have h13 := h12.1.2 ⟨d1, d2⟩
+  have h14 : c + d * x = c * (1 + -(a * x)) := by linear_combination x * hq
+  have h15 : 1 + -(a * x) ≠ 0 := fun h => hv (by rw [h14, h, mul_zero])
+  have p1 := L.shift (e := p + -1 * ((2 * k + 1 : ℤ) : 𝕜)) 1 (-(2 * k + 1)) h2 rfl
+    (by push_cast; ring) rfl
+  have p2 := L.int_pow (e := ((2 * k + 1 : ℤ) : 𝕜)) (2 * k + 1) hc0 rfl rfl
+  have p3 := L.shift (e := ((2 * k + 1 : ℤ) : 𝕜)) 2 0 d2 rfl (by push_cast; ring) rfl
+  have p4 := L.int_pow (e := ((2 * k + 1 : ℤ) : 𝕜)) (2 * k + 1) h15 rfl rfl
+  have h16 := p4.2.symm.trans p3.2
+  rw [show 1 + -1 * a ^ 2 * x ^ 2 = (1 + a * x) * (1 + -(a * x)) by ring, h12.2 h13, h4, p1.2, p2.2]
+  refine ⟨⟨⟨h1, p1.1⟩, h13⟩, p2.1, ?_⟩
+  have h17 : (c + d * x) ^ (-(2 * k + 1)) =
+      (c ^ (2 * k + 1))⁻¹ * (P.pow (1 + -(a * x)) (((2 * k + 1 : ℤ) : 𝕜) * 2⁻¹) ^ 2)⁻¹ := by
+    rw [h14, zpow_neg, mul_zpow, h16, zpow_zero, mul_one, mul_inv, zpow_ofNat]
+  have h18 : c ^ (2 * k + 1) ≠ 0 := zpow_ne_zero _ hc0
+  rw [h17, zpow_one]
+  field_simp
+
+theorem rule6_exponential_fractional_real : rule6_exponential.HoldsF .real := rule6_exponential_linear FunLaws.real
+
+theorem rule6_exponential_fractional_complex : rule6_exponential.HoldsF .complex := rule6_exponential_linear FunLaws.complex
+
+theorem rule6_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule6.conditions rule6.body rule6.result rule6.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule6, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p,
+      env "n" = n, env "a" = a at *
+  obtain ⟨hq, ⟨k, hk⟩, -, -, -, -, hc0, -⟩ := hc
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  obtain rfl : n = ((2 * k + 1 : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hk
+  have hv := L.pow.ne_zero _ _ h2
+  obtain ⟨d1, d2, d3, h4⟩ := L.exp_arctanh_half ((2 * k + 1 : ℤ) : 𝕜) h3
+  have h11 : I.lt 0 (1 : 𝕜) := by simpa using L.lt_nat 1 one_ne_zero
+  have h12 := L.conj (1 + a * x) (1 + -(a * x)) 1 1 (((2 * k + 1 : ℤ) : 𝕜) * 2⁻¹)
+    (.inr ⟨h11, h11⟩) (by ring)
+  have h13 := h12.1.2 ⟨d1, d2⟩
+  have h14 : c + d * x = c * (1 + -(a * x)) := by linear_combination x * hq
+  have h15 : 1 + -(a * x) ≠ 0 := fun h => hv (by rw [h14, h, mul_zero])
+  have p1 := L.shift (e := p + -1 * ((2 * k + 1 : ℤ) : 𝕜)) 1 (-(2 * k + 1)) h2 rfl
+    (by push_cast; ring) rfl
+  have p2 := L.int_pow (e := ((2 * k + 1 : ℤ) : 𝕜)) (2 * k + 1) hc0 rfl rfl
+  have p3 := L.shift (e := ((2 * k + 1 : ℤ) : 𝕜)) 2 0 d2 rfl (by push_cast; ring) rfl
+  have p4 := L.int_pow (e := ((2 * k + 1 : ℤ) : 𝕜)) (2 * k + 1) h15 rfl rfl
+  have h16 := p4.2.symm.trans p3.2
+  rw [show 1 + -1 * a ^ 2 * x ^ 2 = (1 + a * x) * (1 + -(a * x)) by ring, h12.2 h13, h4, p1.2, p2.2]
+  refine ⟨⟨⟨h1, p1.1⟩, h13⟩, p2.1, ?_⟩
+  have h17 : (c + d * x) ^ (-(2 * k + 1)) =
+      (c ^ (2 * k + 1))⁻¹ * (P.pow (1 + -(a * x)) (((2 * k + 1 : ℤ) : 𝕜) * 2⁻¹) ^ 2)⁻¹ := by
+    rw [h14, zpow_neg, mul_zpow, h16, zpow_zero, mul_one, mul_inv, zpow_ofNat]
+  have h18 : c ^ (2 * k + 1) ≠ 0 := zpow_ne_zero _ hc0
+  rw [h17, zpow_one]
+  field_simp
+
+theorem rule6_fractional_real : rule6.HoldsF .real := rule6_linear FunLaws.real
+
+theorem rule6_fractional_complex : rule6.HoldsF .complex := rule6_linear FunLaws.complex
+
+theorem rule7_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule7, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "u" = u, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a at *
+  obtain ⟨-, hc0, H1, H2, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨d1, d2, d3, h3⟩ := L.exp_arctanh_half n h2
+  rw [show c + d * x = c * (1 + d * x * c⁻¹) by field_simp] at h1 ⊢
+  obtain ⟨e1, e2, e3⟩ := L.scale c _ p hc0 h1
+  rw [show -1 * a * x = -(a * x) by ring, h3, e3]
+  exact ⟨⟨⟨⟨H2, e2⟩, d1⟩, d2, d3⟩, e1, by ring⟩
+
+theorem rule7_fractional_real : rule7.HoldsF .real := rule7_linear FunLaws.real
+
+theorem rule7_fractional_complex : rule7.HoldsF .complex := rule7_linear FunLaws.complex
+
+theorem rule8_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule8, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "u" = u, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a at *
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨d1, d2, d3, h3⟩ := L.exp_arctanh_half n h2
+  rw [show -1 * a * x = -(a * x) by ring, h3]
+  exact ⟨⟨⟨h1, d1⟩, d2, d3⟩, by ring⟩
+
+theorem rule8_fractional_real : rule8.HoldsF .real := rule8_linear FunLaws.real
+
+theorem rule8_fractional_complex : rule8.HoldsF .complex := rule8_linear FunLaws.complex
+
+theorem rule19_exponent_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule19_exponent.conditions rule19_exponent.body rule19_exponent.result rule19_exponent.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule19_exponent, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a at *
+  obtain ⟨hq, -, -, ⟨k, hk⟩, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  obtain rfl : n = 2 * (k : 𝕜) := by linear_combination 2 * hk
+  obtain ⟨h3, h4, h5⟩ := L.exp_arctanh k h2
+  have h6 : c + d * x ^ 2 = c * ((1 + a * x) * (1 + -(a * x))) := by
+    linear_combination x ^ 2 * hq
+  have hv := L.pow.ne_zero _ _ h1
+  have hc0 : c ≠ 0 := fun h => hv (by rw [h6, h, zero_mul])
+  have p1 := L.shift (e := p + -1 * (2 * (k : 𝕜)) * 2⁻¹) 1 (-k) h1 rfl (by push_cast; ring) rfl
+  have p2 := L.int_pow (e := 2 * (k : 𝕜) * 2⁻¹) k hc0 (by ring) rfl
+  have p3 := L.int_pow (e := 2 * (k : 𝕜)) (k + k) h3 (by push_cast; ring) rfl
+  rw [h5, p1.2, p2.2, p3.2]
+  refine ⟨⟨p1.1, p3.1⟩, p2.1, ?_⟩
+  have h7 : c ^ k ≠ 0 := zpow_ne_zero k hc0
+  have h8 : (1 + a * x) ^ k ≠ 0 := zpow_ne_zero k h3
+  have h9 : (1 + -(a * x)) ^ k ≠ 0 := zpow_ne_zero k h4
+  rw [zpow_neg, h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h3, zpow_one]
+  field_simp
+
+theorem rule19_exponent_fractional_real : rule19_exponent.HoldsF .real := rule19_exponent_linear FunLaws.real
+
+theorem rule19_exponent_fractional_complex : rule19_exponent.HoldsF .complex := rule19_exponent_linear FunLaws.complex
+
+theorem rule20_exponent_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule20_exponent.conditions rule20_exponent.body rule20_exponent.result rule20_exponent.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule20_exponent, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a at *
+  obtain ⟨hq, -, -, ⟨k, hk⟩, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  obtain rfl : n = 2 * (k : 𝕜) := by linear_combination 2 * hk
+  obtain ⟨h3, h4, h5⟩ := L.exp_arctanh k h2
+  have h6 : c + d * x ^ 2 = c * ((1 + a * x) * (1 + -(a * x))) := by
+    linear_combination x ^ 2 * hq
+  have hv := L.pow.ne_zero _ _ h1
+  have hc0 : c ≠ 0 := fun h => hv (by rw [h6, h, zero_mul])
+  have p1 := L.shift (e := p + 2 * (k : 𝕜) * 2⁻¹) 1 k h1 rfl (by push_cast; ring) rfl
+  have p2 := L.int_pow (e := 2 * (k : 𝕜) * 2⁻¹) k hc0 (by ring) rfl
+  have p3 := L.int_pow (e := 2 * (k : 𝕜)) (k + k) h4 (by push_cast; ring) rfl
+  have h7 : c ^ k ≠ 0 := zpow_ne_zero k hc0
+  have h8 : (1 + a * x) ^ k ≠ 0 := zpow_ne_zero k h3
+  have h9 : (1 + -(a * x)) ^ k ≠ 0 := zpow_ne_zero k h4
+  rw [show 1 + -1 * a * x = 1 + -(a * x) by ring, h5, p1.2, p2.2, p3.2]
+  refine ⟨⟨p1.1, p3.1, zpow_ne_zero _ h4⟩, ⟨p2.1, h7⟩, ?_⟩
+  rw [h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h4, zpow_one]
+  field_simp
+
+theorem rule20_exponent_fractional_real : rule20_exponent.HoldsF .real := rule20_exponent_linear FunLaws.real
+
+theorem rule20_exponent_fractional_complex : rule20_exponent.HoldsF .complex := rule20_exponent_linear FunLaws.complex
+
+end
+
+end OSR.Rubi.S7_3_6
