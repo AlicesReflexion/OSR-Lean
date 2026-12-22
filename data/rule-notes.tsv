@@ -13042,7 +13042,7 @@ integration.rubi_8_1_r6	=2397	=2841	=3155	=13	=6
 integration.rubi_8_1_r7	=2397	=2842	=3159	=13	=2850	=1765	=6
 integration.rubi_8_1_r8	=2397	=2849	=3159	=13	=2850	=1765	=6
 integration.rubi_8_1_r9	=2397	=2841	=3159	=13	=2850	=1765	=6
-integration.rubi_8_1_r11	=2397	=2851	=3155	=13	=128
+integration.rubi_8_1_r11	=2397	=2851	=3155	=13	=128	unproved: over ℝ the result has ln x, which has no value for x < 0, where the integrand has one; over ℂ the principal logarithm is not differentiable on the negative real axis.
 integration.rubi_8_1_r13	=2397	=2842	=3160	=13	=58	=621
 integration.rubi_8_1_r14	=2397	=2849	=3160	=13	=58	=621
 integration.rubi_8_1_r15	=2397	=2841	=3160	=13	=58	=621
@@ -13075,12 +13075,12 @@ integration.rubi_8_1_r45	=2397	=2841	=3165	=13	=695	=85	=778
 integration.rubi_8_1_r46	=2397	=2842	=3166	=13	=1765	=2856
 integration.rubi_8_1_r47	=2397	=2849	=3166	=13	=1765	=2856
 integration.rubi_8_1_r48	=2397	=2841	=3166	=13	=1765	=2856
-integration.rubi_8_1_r49	=2397	=2842	=3167	=13	=187
-integration.rubi_8_1_r50	=2397	=2849	=3167	=13	=187
-integration.rubi_8_1_r51	=2397	=2841	=3167	=13	=187
-integration.rubi_8_1_r53	=2397	=2842	=3168	=13	=58	=112
-integration.rubi_8_1_r54	=2397	=2849	=3168	=13	=58	=112
-integration.rubi_8_1_r55	=2397	=2841	=3168	=13	=58	=112
+integration.rubi_8_1_r49	=2397	=2842	=3167	=13	=187	=1222
+integration.rubi_8_1_r50	=2397	=2849	=3167	=13	=187	=1222
+integration.rubi_8_1_r51	=2397	=2841	=3167	=13	=187	=1222
+integration.rubi_8_1_r53	=2397	=2842	=3168	=13	=58	=112	=1222
+integration.rubi_8_1_r54	=2397	=2849	=3168	=13	=58	=112	=1222
+integration.rubi_8_1_r55	=2397	=2841	=3168	=13	=58	=112	=1222
 integration.rubi_8_1_r56	=2397	=2857	=3165	=13	=2858	=1187
 integration.rubi_8_1_r57	=2397	=2859	=3165	=13	=2858	=1187
 integration.rubi_8_1_r58	=2397	=2860	=3165	=13	=2858	=1187
@@ -13116,7 +13116,8 @@ integration.rubi_8_2_r20	=2397	=2863	=3165	=13	=2865	=1187
 integration.rubi_8_2_r21	=2397	=2843	=3164	=13	=1765	=2839
 integration.rubi_8_2_r22	=2397	=2844	=3164	=13	=1765	=2839
 integration.rubi_8_2_r23	=2397	=2843	=3164	=13	=2866	=2867
-integration.rubi_8_2_r24	=2397	=2844	=3164	=13	=2866	=2867
+integration.rubi_8_2_r24	=2397	=2844	=3164	=13	=2866	=2867	unproved: the condition d^2 = π^2 b^4/4 also allows d = -π b^2/2, and there the result has the wrong sign, since cos(d x^2) is even in d; the variant takes d = π b^2/2.
+integration.rubi_8_2_r24_nondegenerate	strengthened: adds the condition d = π b^2/2.  RUBI's condition d^2 = π^2 b^4/4 also allows d = -π b^2/2, and there the result has the wrong sign, since cos(d x^2) is even in d.
 integration.rubi_8_2_r25	=2397	=2843	=3169	=13	=2866	=39
 integration.rubi_8_2_r26	=2397	=2844	=3169	=13	=2866	=39
 integration.rubi_8_2_r27	=2397	=2843	=3164	=13	=1765	=2839
@@ -13141,10 +13142,10 @@ integration.rubi_8_2_r47	=2397	=2843	=3165	=13	=2870	=85	=39
 integration.rubi_8_2_r48	=2397	=2844	=3165	=13	=2870	=85	=39
 integration.rubi_8_2_r49	=2397	=2843	=3166	=13	=1765	=2856
 integration.rubi_8_2_r50	=2397	=2844	=3166	=13	=1765	=2856
-integration.rubi_8_2_r51	=2397	=2843	=3167	=13	=187
-integration.rubi_8_2_r52	=2397	=2844	=3167	=13	=187
-integration.rubi_8_2_r54	=2397	=2843	=3168	=13	=58	=112
-integration.rubi_8_2_r55	=2397	=2844	=3168	=13	=58	=112
+integration.rubi_8_2_r51	=2397	=2843	=3167	=13	=187	=1222
+integration.rubi_8_2_r52	=2397	=2844	=3167	=13	=187	=1222
+integration.rubi_8_2_r54	=2397	=2843	=3168	=13	=58	=112	=1222
+integration.rubi_8_2_r55	=2397	=2844	=3168	=13	=58	=112	=1222
 integration.rubi_8_9_r1	=2397	=2871	=3170	=13	=132	=71	=528
 integration.rubi_8_9_r2	=2397	=2871	=3171	=13	conditions: RUBI's Not[LtQ[p, -1]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	=2884
 integration.rubi_8_9_r3	=2397	=2871	nonzero: RUBI's pattern cannot match with f = 0 or c = 0 or a = 0 or b = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, c ≠ 0, a ≠ 0, b ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=13	=86	=85	=1664	matching: the optional wildcards e., f., m., c., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.

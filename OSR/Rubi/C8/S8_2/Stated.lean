@@ -462,6 +462,27 @@ def rule24 : CRule where
 /-- The heads `rule24` uses, with their registered meanings. -/
 noncomputable def rule24.heads : List OSR.HeadSem := [OSR.Heads.fresnelC]
 
+/-- RUBI 8.2 #24 for `d = π b^2/2`. -/
+def rule24_nondegenerate : CRule where
+  id := "integration.rubi_8_2_r24_nondegenerate"; legacyId := some "rubi:8 Special functions/8.2 Fresnel integral functions:24"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.pow (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])) (.var "n")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.const .pi) (.var "b")) (.pow (.app2 .mul (.int 2) (.var "d")) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.pow (.var "x") (.var "n")))]
+  substs := [("I1", (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])))]
+  independent := ["d", "b", "n"]
+  conditions := [.eq (.pow (.var "d") (.int 2)) (.app2 .mul (.app2 .mul (.pow (.const .pi) (.int 2)) (.pow (.int 4) (.int (-1)))) (.pow (.var "b") (.int 4))),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .eq (.var "d") (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.var "b") (.int 2)))]
+  priority := 207871
+  description := "RUBI 8.2 #24"
+  provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:24" "8 Special functions/8.2 Fresnel integral functions.m#24"
+
+/-- The heads `rule24_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule24_nondegenerate.heads : List OSR.HeadSem := rule24.heads
+
 /-- RUBI 8.2 #25 -/
 def rule25 : CRule where
   id := "integration.rubi_8_2_r25"; legacyId := some "rubi:8 Special functions/8.2 Fresnel integral functions:25"
