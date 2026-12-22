@@ -22,12 +22,14 @@ globs = ["OSR.+"]
 # omega, typeclass inference, …) and steps over 500 ms; read it with scripts/build_profile.py.
 # Per-declaration times need "-Dtrace.profiler=true" "-Dtrace.profiler.threshold=1000" as well,
 # which cost 26% (71.85 s user): add them for a profiling build only.
-weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500"]
+# The unused-simp-argument linter is off: its warnings were 343 MB of a 366 MB build log.  To see
+# them for one file: lake env lean -Dlinter.unusedSimpArgs=true OSR/Rubi/C1/S1_1_1_1/Proofs1.lean
+weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500", "-Dlinter.unusedSimpArgs=false"]
 
 [[lean_lib]]
 name = "OSRTest"
 globs = ["OSRTest.+"]
-weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500"]
+weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500", "-Dlinter.unusedSimpArgs=false"]
 
 # Phase 1 prototype of core v2 (docs/core-v2.md); not part of the library.
 [[lean_lib]]
