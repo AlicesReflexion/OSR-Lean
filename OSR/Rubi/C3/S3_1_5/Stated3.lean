@@ -153,6 +153,32 @@ def rule57 : CRule where
 /-- The heads `rule57` uses, with their registered meanings. -/
 noncomputable def rule57.heads : List OSR.HeadSem := [OSR.Heads.polyLog]
 
+/-- RUBI 3.1.5 #40 for `m ≠ -1`. -/
+def rule57_nondegenerate : CRule where
+  id := "integration.rubi_3_1_5_r40_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:40"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "k"), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))]))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))
+  result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "k"), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))]))) (.pow (.app2 .mul (.var "d") (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "k"), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))]))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "q")) (.pow (.pow (.app2 .add (.var "m") (.int 1)) (.int 2)) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "q")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])))),
+    ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))]))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
+  independent := ["d", "m", "k", "e", "q", "a", "b", "c", "n"]
+  conditions := [.int (.var "k"),
+    .gt (.var "k") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0)]
+  priority := 203538
+  description := "RUBI 3.1.5 #40"
+  provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:40" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#40"
+
+/-- The heads `rule57_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule57_nondegenerate.heads : List OSR.HeadSem := rule57.heads
+
 /-- RUBI 3.1.5 #41 -/
 def rule58 : CRule where
   id := "integration.rubi_3_1_5_r41"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:41"
