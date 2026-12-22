@@ -173,5 +173,6 @@ just validate     # validate against schemas/ruleset.schema.json
 
 ## License
 
-[MIT](LICENSE.md).  OpenMath content dictionaries are referenced by
+[MIT](LICENSE.md), except `OSR/ThirdParty/`, whose folders carry their own license
+and notice (`LeanDLMF`: Apache-2.0).  OpenMath content dictionaries are referenced by
 identifier; snapshots live in `OpenSymbolicRules/OpenMath`.

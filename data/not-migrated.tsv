@@ -6,8 +6,6 @@ rubi:2 Exponentials/2.3 Miscellaneous exponentials:60	the integrand contains F^(
 rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:11	RUBI's condition IntegerQ[Add[q, Multiply[-1, 1, Power[2, -1]]]] forces a half-integer exponent; the fragment interprets arith1#power for integer exponents only, so the integrand is nowhere defined
 rubi:3 Logarithms/3.5 Miscellaneous logarithms:7	unsupported (scripts/state_rubi_rules.py): uses PolyLog, a function OSR has no semantics for; missing symbol: PolyLog
 rubi:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p:4	unsupported (scripts/state_rubi_rules.py): NeQ between functions of x (its negation of an identity is not a condition core v2 has); missing symbol: NeQ
-rubi:2 Exponentials/2.3 Miscellaneous exponentials:9	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:2 Exponentials/2.3 Miscellaneous exponentials:10	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:12	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:14	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for; missing symbol: ExpIntegralEi
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:21	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
@@ -15,7 +13,6 @@ rubi:2 Exponentials/2.3 Miscellaneous exponentials:41	unsupported (scripts/state
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:51	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:56	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:57	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
-rubi:2 Exponentials/2.3 Miscellaneous exponentials:66	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:80	the integrand contains F^(…), a power with a non-constant exponent; the fragment interprets arith1#power for integer exponents only
 rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:3	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for; missing symbol: ExpIntegralEi
 rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:4	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
@@ -29,9 +26,6 @@ rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)
 rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:29	unsupported (scripts/state_rubi_rules.py): uses EllipticF, a function OSR has no semantics for; missing symbol: EllipticF
 rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:30	unsupported (scripts/state_rubi_rules.py): uses EllipticF, a function OSR has no semantics for; missing symbol: EllipticF
 rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:33	unsupported (scripts/state_rubi_rules.py): uses EllipticE, a function OSR has no semantics for; missing symbol: EllipticE
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:20	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:21	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:22	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:34	unsupported (scripts/state_rubi_rules.py): uses RUBI's ReplaceAll, which OSR has no semantics for; missing symbol: ReplaceAll
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:35	unsupported (scripts/state_rubi_rules.py): uses RUBI's ReplaceAll, which OSR has no semantics for; missing symbol: ReplaceAll
 rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:17	unsupported (scripts/state_rubi_rules.py): uses RUBI's ReplaceAll, which OSR has no semantics for; missing symbol: ReplaceAll
@@ -48,15 +42,12 @@ rubi:4 Trig functions/4.7 Miscellaneous/4.7.7 F^(c (a+b x)) trig(d+e x)^n:41	uns
 rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:19	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:20	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:39	unsupported (scripts/state_rubi_rules.py): the predicate HyperbolicQ; missing symbol: HyperbolicQ
-rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:9	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:8	the integrand contains f^(…), a power with a non-constant exponent; the fragment interprets arith1#power for integer exponents only
 rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:10	the integrand contains f^(…), a power with a non-constant exponent; the fragment interprets arith1#power for integer exponents only
 rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:25	the integrand has an exponent with denominator 2; the fragment interprets arith1#power for integer exponents only, so the integrand is nowhere defined
 rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:26	the integrand has an exponent with denominator 2; the fragment interprets arith1#power for integer exponents only, so the integrand is nowhere defined
 rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:29	the integrand has an exponent with denominator 2; the fragment interprets arith1#power for integer exponents only, so the integrand is nowhere defined
 rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:30	the integrand has an exponent with denominator 2; the fragment interprets arith1#power for integer exponents only, so the integrand is nowhere defined
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:12	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:13	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
 rubi:9 Miscellaneous/9.1 Integrand simplification rules:6	unsupported (scripts/state_rubi_rules.py): FreeQ under Or or Not; missing symbol: FreeQ
 rubi:9 Miscellaneous/9.1 Integrand simplification rules:7	unsupported (scripts/state_rubi_rules.py): the conditions tell a term from its simplified form; read on values they contradict each other (RationalQ); missing symbol: RationalQ
 rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:10	unsupported (scripts/state_rubi_rules.py): the predicate MonomialQ; missing symbol: MonomialQ
@@ -521,8 +512,6 @@ rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:6	unsupported (scrip
 rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:11	unsupported (scripts/state_rubi_rules.py): the predicate PowerOfLinearQ; missing symbol: PowerOfLinearQ
 rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:14	unsupported (scripts/state_rubi_rules.py): the predicate PowerOfLinearQ; missing symbol: PowerOfLinearQ
 rubi:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p:4	unsupported (scripts/state_rubi_rules.py): a condition on x, which is not a free parameter; missing symbol: condition
-rubi:2 Exponentials/2.3 Miscellaneous exponentials:9	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:2 Exponentials/2.3 Miscellaneous exponentials:10	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:12	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:14	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for; missing symbol: ExpIntegralEi
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:92	unsupported (scripts/state_rubi_rules.py): Denominator[m] is the least k > 0 with k m an integer; v1 conditions cannot express that minimality (coprimality); missing symbol: Denominator
@@ -536,7 +525,6 @@ rubi:2 Exponentials/2.3 Miscellaneous exponentials:51	unsupported (scripts/state
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:97	unsupported (scripts/state_rubi_rules.py): a condition on x, which is not a free parameter; missing symbol: condition
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:56	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:57	unsupported (scripts/state_rubi_rules.py): uses Hypergeometric2F1; Mathlib has its power series (convergent for |z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it; missing symbol: Hypergeometric2F1
-rubi:2 Exponentials/2.3 Miscellaneous exponentials:66	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
 rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:2 Exponentials/2.3 Miscellaneous exponentials.m:99	unsupported (scripts/state_rubi_rules.py): uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either; missing symbol: Gamma
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:103	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfExponentialQ; missing symbol: FunctionOfExponentialQ
 rubi:2 Exponentials/2.3 Miscellaneous exponentials:104	unsupported (scripts/state_rubi_rules.py): the predicate BinomialQ; missing symbol: BinomialQ
@@ -735,8 +723,6 @@ rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:4	unsupported (scrip
 rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:5	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:6	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:7	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:1	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:2	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:21	unsupported (scripts/state_rubi_rules.py): the predicate BinomialQ; missing symbol: BinomialQ
 rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:22	unsupported (scripts/state_rubi_rules.py): the predicate BinomialQ; missing symbol: BinomialQ
 rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:23	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
@@ -933,18 +919,9 @@ rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:61	un
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:62	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:37	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:38	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:9	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:10	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:11	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:14	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:15	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:16	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:17	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:18	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:19	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:20	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:21	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:22	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:23	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:24	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:25	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
@@ -1059,10 +1036,7 @@ rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arc
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:18	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:31	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:19	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
-rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:5	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:7	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
-rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:8	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:9	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:10	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:17	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfExponentialQ; missing symbol: FunctionOfExponentialQ
 rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:18	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfQ; missing symbol: FunctionOfQ
@@ -1072,14 +1046,8 @@ rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b a
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:20	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:33	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:21	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:5	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:6	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:8	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:9	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:10	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:11	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:12	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:13	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:14	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:15	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:22	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfExponentialQ; missing symbol: FunctionOfExponentialQ
@@ -1124,130 +1092,18 @@ rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscella
 rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:32	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfExponentialQ; missing symbol: FunctionOfExponentialQ
 rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:33	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfQ; missing symbol: FunctionOfQ
 rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:34	unsupported (scripts/state_rubi_rules.py): the predicate FunctionOfQ; missing symbol: FunctionOfQ
-rubi:8 Special functions/8.1 Error functions:1	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:2	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:3	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:4	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:5	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:6	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:7	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:8	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:9	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:10	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:11	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:12	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:13	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:14	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:15	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:16	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:17	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:18	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:19	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:20	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:21	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:22	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:23	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:24	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:25	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:26	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:27	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:28	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:29	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:30	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:31	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:32	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:33	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:34	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:35	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:36	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:37	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:38	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:39	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:40	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:41	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:42	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:43	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:44	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:45	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:46	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:47	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:48	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:49	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:50	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:51	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
+rubi:8 Special functions/8.1 Error functions:10	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.1 Error functions:12	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.1 Error functions:28	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.1 Error functions:30	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.1 Error functions:40	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.1 Error functions:42	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.1 Error functions:52	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.1 Error functions:53	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:54	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:55	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:56	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:57	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:58	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:59	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:60	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:61	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:62	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:63	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:64	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
-rubi:8 Special functions/8.1 Error functions:65	unsupported (scripts/state_rubi_rules.py): uses Erf, which Mathlib does not define and v1 has no symbol for; missing symbol: Erf
-rubi:8 Special functions/8.1 Error functions:66	unsupported (scripts/state_rubi_rules.py): uses Erfc, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfc
-rubi:8 Special functions/8.1 Error functions:67	unsupported (scripts/state_rubi_rules.py): uses Erfi, which Mathlib does not define and v1 has no symbol for; missing symbol: Erfi
 rubi:8 Special functions/8.1 Error functions:68	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
 rubi:8 Special functions/8.1 Error functions:69	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.2 Fresnel integral functions:1	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:2	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:3	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:4	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:5	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:6	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:7	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:8	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:9	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:10	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:11	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:12	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:13	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:14	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:15	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:16	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:17	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:18	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:19	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:20	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:21	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:22	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:23	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:24	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:25	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:26	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:27	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:28	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:29	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:30	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:31	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:32	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:33	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:34	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:35	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:36	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:37	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:38	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:39	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:40	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:41	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:42	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:43	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:44	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:45	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:46	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:47	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:48	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:49	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:50	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
-rubi:8 Special functions/8.2 Fresnel integral functions:51	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:52	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
+rubi:8 Special functions/8.2 Fresnel integral functions:29	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.2 Fresnel integral functions:30	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.2 Fresnel integral functions:53	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.2 Fresnel integral functions:54	unsupported (scripts/state_rubi_rules.py): uses FresnelS, a function OSR has no semantics for; missing symbol: FresnelS
-rubi:8 Special functions/8.2 Fresnel integral functions:55	unsupported (scripts/state_rubi_rules.py): uses FresnelC, a function OSR has no semantics for; missing symbol: FresnelC
 rubi:8 Special functions/8.3 Exponential integral functions:1	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralE, a function OSR has no semantics for; missing symbol: ExpIntegralE
 rubi:8 Special functions/8.3 Exponential integral functions:2	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralE, a function OSR has no semantics for; missing symbol: ExpIntegralE
 rubi:8 Special functions/8.3 Exponential integral functions:3	unsupported (scripts/state_rubi_rules.py): uses ExpIntegralE, a function OSR has no semantics for; missing symbol: ExpIntegralE

@@ -134,9 +134,6 @@ UNSUPPORTED_WHY = {
     "Gamma": "uses Gamma; the complete Gamma function is in Mathlib, but Rubi's two-argument "
              "Gamma[a, z] (the upper incomplete Gamma function) is not, and v1 has no symbol for either",
     "ExpIntegralEi": "uses ExpIntegralEi, which Mathlib does not define and v1 has no symbol for",
-    "Erf": "uses Erf, which Mathlib does not define and v1 has no symbol for",
-    "Erfc": "uses Erfc, which Mathlib does not define and v1 has no symbol for",
-    "Erfi": "uses Erfi, which Mathlib does not define and v1 has no symbol for",
     "PiecewiseLinearQ": "PiecewiseLinearQ[u, x] says that the derivative of u is constant between "
                         "jumps, which the rule needs and OSR has no condition for",
     "Hypergeometric2F1": "uses Hypergeometric2F1; Mathlib has its power series (convergent for "
@@ -157,11 +154,17 @@ HEADS = {
     "rubi1#Numerator": ("OSR.Heads.numerator", "OSR.Heads.Rational", ("real", "complex")),
     "nums1#i": ("OSR.Heads.imaginaryUnit", "OSR.Heads.ImaginaryUnit", ("complex",)),
     "hypergeo0#gamma": ("OSR.Heads.gamma", "OSR.Heads.Gamma", ("real", "complex")),
+    "rubi1#Erf": ("OSR.Heads.erf", "OSR.Heads.Erf", ("real", "complex")),
+    "rubi1#Erfc": ("OSR.Heads.erfc", "OSR.Heads.Erfc", ("real", "complex")),
+    "rubi1#Erfi": ("OSR.Heads.erfi", "OSR.Heads.Erfi", ("real", "complex")),
+    "rubi1#FresnelS": ("OSR.Heads.fresnelS", "OSR.Heads.FresnelS", ("real", "complex")),
+    "rubi1#FresnelC": ("OSR.Heads.fresnelC", "OSR.Heads.FresnelC", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 # Rubi helpers on one value, read as point heads.
 POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
-               "Gamma": "hypergeo0#gamma"}
+               "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
+               "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC"}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.

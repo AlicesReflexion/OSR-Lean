@@ -2837,6 +2837,38 @@
 =2836	conditions: RUBI's InverseFunctionFreeQ[u, x]; Not[MatchQ[v, Condition[Power[Add[c., Multiply[d., x]], m.], FreeQ[{c, d, m}, x]]]]; FalseQ[FunctionOfLinear[Multiply[v, Add[a, Multiply[b, Atanh[u]]]], x]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 =2837	syntactic: RUBI's InverseFunctionFreeQ[u, x], MatchQ[v, Condition[Power[Add[c., Multiply[d., x]], m.], FreeQ[{c, d, m}, x]]], FalseQ[FunctionOfLinear[Multiply[v, Add[a, Multiply[b, Acoth[u]]]], x]], and InverseFunctionFreeQ[L1, x] only test how terms are written, to steer RUBI between rules, and imply nothing about values; read as satisfied (a stronger statement). A counterexample refutes the rule as RUBI applies it only if it also passes them.
 =2838	conditions: RUBI's InverseFunctionFreeQ[u, x]; Not[MatchQ[v, Condition[Power[Add[c., Multiply[d., x]], m.], FreeQ[{c, d, m}, x]]]]; FalseQ[FunctionOfLinear[Multiply[v, Add[a, Multiply[b, Acoth[u]]]], x]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2839	matching: the optional wildcards c., d., a., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2840	conditions: RUBI's IGtQ[m, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2841	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erfi). CRule.Holds and CRule.HoldsF do not apply to it.
+=2842	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erf). CRule.Holds and CRule.HoldsF do not apply to it.
+=2843	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#FresnelS). CRule.Holds and CRule.HoldsF do not apply to it.
+=2844	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#FresnelC). CRule.Holds and CRule.HoldsF do not apply to it.
+=2845	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#FresnelS and rubi1#FresnelC). CRule.Holds and CRule.HoldsF do not apply to it.
+=2846	conditions: RUBI's EqQ[Power[c, 2], 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2847	conditions: RUBI's EqQ[Power[c, 2], -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2848	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erf and rubi1#Erfi). CRule.Holds and CRule.HoldsF do not apply to it.
+=2849	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erfc). CRule.Holds and CRule.HoldsF do not apply to it.
+=2850	conditions: RUBI's NeQ[n, 1]; NeQ[n, 2] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2851	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erf and rubi1#Erfc). CRule.Holds and CRule.HoldsF do not apply to it.
+=2852	conditions: RUBI's Or[IGtQ[m, 0], ILtQ[Multiply[Add[m, 1], Power[2, -1]], 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2853	conditions: RUBI's EqQ[d, Multiply[-1, Power[b, 2]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2854	matching: the optional wildcards c., d., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2855	conditions: RUBI's EqQ[d, Power[b, 2]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2856	matching: the optional wildcards e., m., c., d., a., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2857	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i and rubi1#Erf), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=2858	conditions: RUBI's EqQ[Power[d, 2], Multiply[-1, Power[b, 4]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2859	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i and rubi1#Erfc), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=2860	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i and rubi1#Erfi), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=2861	conditions: RUBI's EqQ[Power[d, 2], Power[b, 4]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2862	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i, rubi1#Erf, and rubi1#FresnelS), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=2863	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i, rubi1#Erf, and rubi1#FresnelC), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=2864	matching: the optional wildcards d., m. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2865	conditions: RUBI's EqQ[Power[d, 2], Multiply[-1, Power[Pi, 2], Power[4, -1], Power[b, 4]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2866	conditions: RUBI's EqQ[Power[d, 2], Multiply[Power[Pi, 2], Power[4, -1], Power[b, 4]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2867	matching: the optional wildcards d., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2868	conditions: RUBI's EqQ[Power[d, 2], Multiply[Power[Pi, 2], Power[4, -1], Power[b, 4]]]; IGtQ[m, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2869	conditions: RUBI's EqQ[Power[d, 2], Multiply[Power[Pi, 2], Power[4, -1], Power[b, 4]]]; ILtQ[m, -2] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2870	conditions: RUBI's EqQ[Power[d, 2], Multiply[Power[Pi, 2], Power[4, -1], Power[b, 4]]]; ILtQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -4145,7 +4177,7 @@ integration.rubi_4_1_2_1_r89	=85	=13	=888	=844
 integration.rubi_4_1_10_r8	=13	=452	=889
 integration.rubi_4_1_3_1_r15	=77	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; LtQ[n, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=772
 integration.rubi_4_1_5_r6	=77	=13	=890	=776
-integration.rubi_4_1_5_r15	=104	=13	conditions: RUBI's EqQ[Add[m, n], 0]; IntegerQ[n]; NeQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards c., d., a., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_4_1_5_r15	=104	=13	conditions: RUBI's EqQ[Add[m, n], 0]; IntegerQ[n]; NeQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2839
 integration.rubi_4_1_5_r24	=77	=13	=857	=776
 integration.rubi_4_1_5_r29	=85	=13	=891	=778
 integration.rubi_4_1_5_r34	=85	=13	=892	=778
@@ -7784,7 +7816,7 @@ integration.release4173_1_2_1_2_r37	=1650	=13	conditions: RUBI's EqQ[Add[Multipl
 integration.release4173_1_2_1_2_r40	=1650	=13	=1849	=33
 integration.release4173_1_2_1_2_r41	=1650	=13	=1850	=383
 integration.release4173_1_2_1_2_r44	=1650	=13	=91	=71	=1664	=258
-integration.release4173_1_2_1_2_r47	=1650	=13	conditions: RUBI's IGtQ[m, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1664	=1851
+integration.release4173_1_2_1_2_r47	=1650	=13	=2840	=85	=1664	=1851
 integration.release4173_1_2_1_2_r54	=1650	=13	=33
 integration.release4173_1_2_1_2_r57	=1650	=13	=33
 integration.release4173_1_2_1_2_r58	=1650	=13	conditions: RUBI's Not[IntegerQ[Multiply[2, m]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1664	=1746	=33
@@ -11457,3 +11489,139 @@ integration.rubi_9_1_r12	=2397	=2398	=2399	syntactic: RUBI's MatchQ[u, Condition
 integration.rubi_9_4_r15	=2397	=2398	=2399	=2627	=13	conditions: RUBI's EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[p]; Not[AlgebraicFunctionQ[u, x]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=371	=2582
 integration.rubi_9_4_r16	=2397	=2398	=2399	=2627	=13	conditions: RUBI's EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; Not[IntegerQ[p]]; Not[AlgebraicFunctionQ[u, x]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=360	=1654	matching: the optional wildcards a., b., n., c. and n2. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_9_3_r59	=2397	=2398	=2399	syntactic: RUBI's SumQ[ExpandIntegrand[u, x]] only tests how terms are written, to steer RUBI between rules, and implies nothing about values; read as satisfied (a stronger statement). A counterexample refutes the rule as RUBI applies it only if it also passes it.	=13	=1664	=1670
+integration.rubi_2_3_r9	=2397	=2841	conditions: RUBI's PosQ[b] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=23
+integration.rubi_2_3_r9_nondegenerate	strengthened: the conditions b*ln(F) > 0 and d ≠ 0 are appended. They exclude the cases b*ln(F) < 0 (over the reals, the counterexample to integration.rubi_2_3_r9; over the complex numbers, the branch cut of the square root, where OSR leaves it undefined) and d = 0.
+integration.rubi_2_3_r10	=2397	=2842	conditions: RUBI's NegQ[b] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=23
+integration.rubi_2_3_r66	=2397	=2842	=6
+integration.rubi_4_1_12_r1	=2397	=2843	=1671	=14
+integration.rubi_4_1_12_r2	=2397	=2844	=1671	=14
+integration.rubi_5_1_6_r9	=2397	=2845	=2846	=279
+integration.rubi_5_1_6_r10	=2397	=2845	=279
+integration.rubi_5_1_6_r11	=2397	=2845	=279
+integration.rubi_5_1_6_r17	=2397	=2845	=2846	=279
+integration.rubi_5_1_6_r18	=2397	=2845	=279
+integration.rubi_5_1_6_r19	=2397	=2845	=279
+integration.rubi_5_1_6_r20	=2397	=2845	=2846	=1663	=279
+integration.rubi_5_1_6_r21	=2397	=2845	=1663	=279
+integration.rubi_5_1_6_r22	=2397	=2845	=1663	=279
+integration.rubi_7_1_6_r5	=2397	=2845	=2847	=279
+integration.rubi_7_1_6_r8	=2397	=2848	=2847	=279
+integration.rubi_7_1_6_r9	=2397	=2845	=2847	=1663	=279
+integration.rubi_7_2_6_r5	=2397	=2848	=1258	=279
+integration.rubi_7_2_6_r6	=2397	=2848	=1258	=279
+integration.rubi_7_2_6_r10	=2397	=2848	=1258	=279
+integration.rubi_7_2_6_r11	=2397	=2848	=1258	=279
+integration.rubi_7_2_6_r12	=2397	=2848	=1663	=1258	=279
+integration.rubi_7_2_6_r13	=2397	=2848	=1663	=1258	=279
+integration.rubi_8_1_r1	=2397	=2842	=6
+integration.rubi_8_1_r2	=2397	=2849	=6
+integration.rubi_8_1_r3	=2397	=2841	=6
+integration.rubi_8_1_r4	=2397	=2842	=13	=6
+integration.rubi_8_1_r5	=2397	=2849	=13	=6
+integration.rubi_8_1_r6	=2397	=2841	=13	=6
+integration.rubi_8_1_r7	=2397	=2842	=13	=2850	=1765	=6
+integration.rubi_8_1_r8	=2397	=2849	=13	=2850	=1765	=6
+integration.rubi_8_1_r9	=2397	=2841	=13	=2850	=1765	=6
+integration.rubi_8_1_r11	=2397	=2851	=13	=128
+integration.rubi_8_1_r13	=2397	=2842	=13	=58	=621
+integration.rubi_8_1_r14	=2397	=2849	=13	=58	=621
+integration.rubi_8_1_r15	=2397	=2841	=13	=58	=621
+integration.rubi_8_1_r16	=2397	=2842	=13	=2852	=85	=204
+integration.rubi_8_1_r17	=2397	=2849	=13	=2852	=85	=204
+integration.rubi_8_1_r18	=2397	=2841	=13	=2852	=85	=204
+integration.rubi_8_1_r19	=2397	=2842	=13	=86	=85	=1664	=1218
+integration.rubi_8_1_r20	=2397	=2849	=13	=86	=85	=1664	=1218
+integration.rubi_8_1_r21	=2397	=2841	=13	=86	=85	=1664	=1218
+integration.rubi_8_1_r22	=2397	=2842	=13	=1765	=109
+integration.rubi_8_1_r23	=2397	=2849	=13	=1765	=109
+integration.rubi_8_1_r24	=2397	=2841	=13	=1765	=109
+integration.rubi_8_1_r25	=2397	=2842	=13	=2853	=2854
+integration.rubi_8_1_r26	=2397	=2849	=13	=2853	=2854
+integration.rubi_8_1_r27	=2397	=2841	=13	=2855	=2854
+integration.rubi_8_1_r29	=2397	=2851	=13	=2855	=1187
+integration.rubi_8_1_r31	=2397	=2842	=13	=1765	=2839
+integration.rubi_8_1_r32	=2397	=2849	=13	=1765	=2839
+integration.rubi_8_1_r33	=2397	=2841	=13	=1765	=2839
+integration.rubi_8_1_r34	=2397	=2842	=13	=778
+integration.rubi_8_1_r35	=2397	=2849	=13	=778
+integration.rubi_8_1_r36	=2397	=2841	=13	=778
+integration.rubi_8_1_r37	=2397	=2842	=13	=2840	=85	=778
+integration.rubi_8_1_r38	=2397	=2849	=13	=2840	=85	=778
+integration.rubi_8_1_r39	=2397	=2841	=13	=2840	=85	=778
+integration.rubi_8_1_r41	=2397	=2851	=13	=2855	=1187
+integration.rubi_8_1_r43	=2397	=2842	=13	=695	=85	=778
+integration.rubi_8_1_r44	=2397	=2849	=13	=695	=85	=778
+integration.rubi_8_1_r45	=2397	=2841	=13	=695	=85	=778
+integration.rubi_8_1_r46	=2397	=2842	=13	=1765	=2856
+integration.rubi_8_1_r47	=2397	=2849	=13	=1765	=2856
+integration.rubi_8_1_r48	=2397	=2841	=13	=1765	=2856
+integration.rubi_8_1_r49	=2397	=2842	=13	=187
+integration.rubi_8_1_r50	=2397	=2849	=13	=187
+integration.rubi_8_1_r51	=2397	=2841	=13	=187
+integration.rubi_8_1_r53	=2397	=2842	=13	=58	=112
+integration.rubi_8_1_r54	=2397	=2849	=13	=58	=112
+integration.rubi_8_1_r55	=2397	=2841	=13	=58	=112
+integration.rubi_8_1_r56	=2397	=2857	=13	=2858	=1187
+integration.rubi_8_1_r57	=2397	=2859	=13	=2858	=1187
+integration.rubi_8_1_r58	=2397	=2860	=13	=2858	=1187
+integration.rubi_8_1_r59	=2397	=2857	=13	=2858	=1187
+integration.rubi_8_1_r60	=2397	=2859	=13	=2858	=1187
+integration.rubi_8_1_r61	=2397	=2860	=13	=2858	=1187
+integration.rubi_8_1_r62	=2397	=2842	=13	=2861	=1187
+integration.rubi_8_1_r63	=2397	=2849	=13	=2861	=1187
+integration.rubi_8_1_r64	=2397	=2841	=13	=2861	=1187
+integration.rubi_8_1_r65	=2397	=2842	=13	=2861	=1187
+integration.rubi_8_1_r66	=2397	=2849	=13	=2861	=1187
+integration.rubi_8_1_r67	=2397	=2841	=13	=2861	=1187
+integration.rubi_8_2_r1	=2397	=2843	=6
+integration.rubi_8_2_r2	=2397	=2844	=6
+integration.rubi_8_2_r3	=2397	=2843	=13	=6
+integration.rubi_8_2_r4	=2397	=2844	=13	=6
+integration.rubi_8_2_r5	=2397	=2843	=13	=2850	=1765	=6
+integration.rubi_8_2_r6	=2397	=2844	=13	=2850	=1765	=6
+integration.rubi_8_2_r7	=2397	=2862	=13	=128
+integration.rubi_8_2_r8	=2397	=2863	=13	=128
+integration.rubi_8_2_r9	=2397	=2843	=13	=58	=2864
+integration.rubi_8_2_r10	=2397	=2844	=13	=58	=2864
+integration.rubi_8_2_r11	=2397	=2843	=13	=86	=85	=621
+integration.rubi_8_2_r12	=2397	=2844	=13	=86	=85	=621
+integration.rubi_8_2_r13	=2397	=2843	=13	=2769	=85	=204
+integration.rubi_8_2_r14	=2397	=2844	=13	=2769	=85	=204
+integration.rubi_8_2_r15	=2397	=2843	=13	=86	=85	=1664	=1218
+integration.rubi_8_2_r16	=2397	=2844	=13	=86	=85	=1664	=1218
+integration.rubi_8_2_r17	=2397	=2843	=13	=1765	=109
+integration.rubi_8_2_r18	=2397	=2844	=13	=1765	=109
+integration.rubi_8_2_r19	=2397	=2862	=13	=2865	=1187
+integration.rubi_8_2_r20	=2397	=2863	=13	=2865	=1187
+integration.rubi_8_2_r21	=2397	=2843	=13	=1765	=2839
+integration.rubi_8_2_r22	=2397	=2844	=13	=1765	=2839
+integration.rubi_8_2_r23	=2397	=2843	=13	=2866	=2867
+integration.rubi_8_2_r24	=2397	=2844	=13	=2866	=2867
+integration.rubi_8_2_r25	=2397	=2843	=13	=2866	=39
+integration.rubi_8_2_r26	=2397	=2844	=13	=2866	=39
+integration.rubi_8_2_r27	=2397	=2843	=13	=1765	=2839
+integration.rubi_8_2_r28	=2397	=2844	=13	=1765	=2839
+integration.rubi_8_2_r31	=2397	=2843	=13	=2866	=39
+integration.rubi_8_2_r32	=2397	=2844	=13	=2866	=39
+integration.rubi_8_2_r33	=2397	=2843	=13	=1765	=2839
+integration.rubi_8_2_r34	=2397	=2844	=13	=1765	=2839
+integration.rubi_8_2_r35	=2397	=2843	=13	=2866	=39
+integration.rubi_8_2_r36	=2397	=2844	=13	=2866	=39
+integration.rubi_8_2_r37	=2397	=2843	=13	=2868	=85	=39
+integration.rubi_8_2_r38	=2397	=2844	=13	=2868	=85	=39
+integration.rubi_8_2_r39	=2397	=2843	=13	=2869	=85	=39
+integration.rubi_8_2_r40	=2397	=2844	=13	=2869	=85	=39
+integration.rubi_8_2_r41	=2397	=2843	=13	=1765	=2856
+integration.rubi_8_2_r42	=2397	=2844	=13	=1765	=2856
+integration.rubi_8_2_r43	=2397	=2843	=13	=2866	=39
+integration.rubi_8_2_r44	=2397	=2844	=13	=2866	=39
+integration.rubi_8_2_r45	=2397	=2843	=13	=2868	=85	=39
+integration.rubi_8_2_r46	=2397	=2844	=13	=2868	=85	=39
+integration.rubi_8_2_r47	=2397	=2843	=13	=2870	=85	=39
+integration.rubi_8_2_r48	=2397	=2844	=13	=2870	=85	=39
+integration.rubi_8_2_r49	=2397	=2843	=13	=1765	=2856
+integration.rubi_8_2_r50	=2397	=2844	=13	=1765	=2856
+integration.rubi_8_2_r51	=2397	=2843	=13	=187
+integration.rubi_8_2_r52	=2397	=2844	=13	=187
+integration.rubi_8_2_r54	=2397	=2843	=13	=58	=112
+integration.rubi_8_2_r55	=2397	=2844	=13	=58	=112
