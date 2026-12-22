@@ -54,6 +54,7 @@ unsafe def tests : MetaM Unit := do
   mustFail (row "test.no_doc" `noDoc) "has no docstring"
   mustFail (row "test.empty_doc" `emptyDoc) "has no docstring"
   mustFail (row "test.vacuous" `vacuous) "not v1"
+  mustFail (row "test.excluded" `excluded) "not v1"
   mustFail { row "test.good" `good with noInstance := [.real] } "no instance"
   mustFail (row "test.other_id" `good) "has the identifier test.good"
   mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_v3_real] }

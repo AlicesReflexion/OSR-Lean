@@ -34,6 +34,19 @@ def emptyDoc.heads : List HeadSem := []
 /-- Not v1 (a function metavariable), with a v1 `Holds` theorem `vacuous_real`. -/
 def vacuous : CRule := { OSRTest.CoreV2.r91n12 with id := "test.vacuous", independent := ["a", "u"] }
 
+/-- Not v1 (excluded points), with a true v1 `Holds` theorem `excluded_real`, which says nothing
+about the excluded points. -/
+def excluded : CRule where
+  id := "test.excluded"
+  shape := .antideriv
+  x := "x"
+  body := .int 1
+  result := .var "x"
+  excluded := [.var "x"]
+  priority := 0
+  description := "excluded points test"
+  provenance := Helpers.migrated "excluded-points-test"
+
 end OSRTest.Discovery.Fix
 
 -- The fixture rules pass the exporter's checks of a rule's value.

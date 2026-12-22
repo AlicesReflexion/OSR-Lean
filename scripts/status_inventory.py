@@ -478,6 +478,14 @@ def load_special_points(path: pathlib.Path = ROOT / "data" / "complex-special-po
     return {tuple(x.split("\t")[:2]) for x in lines if x and not x.startswith("#")}
 
 
+def excluded_points(rule: dict) -> str:
+    """`where c + d x ≠ 0` for a rule that leaves out points (written by scripts/Export.lean)."""
+    for f in rule.get("findings") or []:
+        if m := re.match(r"excluded points: stated (where .*?);", f):
+            return m[1]
+    return ""
+
+
 def first_finding(rule: dict) -> str:
     f = rule.get("findings") or ""
     if isinstance(f, list):
@@ -573,6 +581,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
         })
+        if where := excluded_points(rule):
+            recs_of[node][-1]["w"] = where
     # Extension records: proofs of v1 catalogue rules under the non-integer
     # power extension, which covers every exponent.
     ext_names = []

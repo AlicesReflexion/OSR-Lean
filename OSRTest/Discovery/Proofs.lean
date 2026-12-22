@@ -26,4 +26,9 @@ theorem emptyDoc_v2_counterexample_real : ¬ CRule.HoldsX emptyDoc.heads emptyDo
 /-- Must fail: a v1 statement of a rule that is not v1. -/
 theorem vacuous_real : True := trivial
 
+/-- Must fail: a v1 statement of a rule with excluded points. -/
+theorem excluded_real : excluded.Holds .real := by
+  intro env _ t _
+  exact ⟨.of_forall fun _ => trivial, by simpa [excluded, eval] using hasDerivAt_id' t⟩
+
 end OSRTest.Discovery.Fix
