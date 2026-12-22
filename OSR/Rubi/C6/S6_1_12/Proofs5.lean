@@ -8,6 +8,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.HeadFree
 
 @[expose] public section
 noncomputable section
@@ -195,6 +196,96 @@ theorem rule56_v2fractional_complex : CRule.HoldsFX rule56.heads rule56 .complex
   ⟨by simp [Supported, rule56.heads, Heads.denominator], fun E hE => rule56_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [rule56.heads]) _ rfl)⟩
+
+end
+
+/-! Substitutions with one more condition over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule53_nondegenerate_v2fractional_real : CRule.HoldsFX rule53_nondegenerate.heads rule53_nondegenerate .real :=
+  ⟨by simp [Supported, rule53_nondegenerate.heads, rule53.heads], fun E _ => antiderivSubstHoldsF_withExt E (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    (antiderivSubstHoldsF_const (by decide) fun env H₀ => by
+      have hm : ¬ ∃ k : ℤ, env "m" = k := fun ⟨k, h⟩ =>
+        (show CondF Interp.real PowerExt.real env (.nrat (.var "m")) from (H₀ _ (List.mem_of_getElem?
+          (i := 3) rfl))).2 ⟨k, by simpa [evalF] using h⟩
+      have he : 0 < env "e" := by
+        simpa [CondF, evalF, DefinedF, Interp.real] using (H₀ _ (List.mem_of_getElem? (i := 8) rfl))
+      refine ⟨-(env "e") ^ env "m", fun v => v⁻¹, fun v hF => ?_⟩
+      dsimp only [rule53_nondegenerate] at hF ⊢
+      simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+        RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+        RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+        RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+        Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true] at hF ⊢
+      have k₁ := RealRule.pos_of_not_int hm hF.1
+      have hv := (mul_pos_iff_of_pos_left he).1 k₁
+      have i₁ : v⁻¹ ^ (-1 * env "n") = v ^ env "n" := by
+        rw [neg_one_mul, Real.inv_rpow hv.le, Real.rpow_neg hv.le, inv_inv]
+      have k₂ := Real.rpow_pos_of_pos hv (env "m")
+      rw [i₁, RealRule.inv_rpow_add_two hv]
+      refine ⟨hv.ne', fun E hE hx => ?_, by
+          (try casesm* _ ∧ _)
+          constructorm* _ ∧ _ <;>
+            first | assumption | exact .inl (by assumption) | exact .inl (by positivity) |
+              positivity | (change _ ≠ _; positivity), _, RealRule.hasStrictDerivAt_inv hv.ne',
+        neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 hv.ne')), ?_⟩
+      · rw [hx, hE "e" (by decide) (by decide), hE "m" (by decide) (by decide)]
+        refine ⟨by
+          casesm* _ ∧ _
+          constructorm* _ ∧ _ <;>
+            first | assumption | exact .inl (by assumption) | exact .inl (by positivity) |
+              positivity | (change _ ≠ _; positivity), ?_⟩
+        rw [Real.mul_rpow he.le hv.le, mul_assoc, mul_assoc, RealRule.rpow_mul_inv_rpow hv, mul_one,
+          neg_one_mul]
+      · rw [Real.mul_rpow he.le hv.le]
+        generalize v ^ env "m" = V at *
+        field_simp)⟩
+
+theorem rule54_nondegenerate_v2fractional_real : CRule.HoldsFX rule54_nondegenerate.heads rule54_nondegenerate .real :=
+  ⟨by simp [Supported, rule54_nondegenerate.heads, rule54.heads], fun E _ => antiderivSubstHoldsF_withExt E (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    (antiderivSubstHoldsF_const (by decide) fun env H₀ => by
+      have hm : ¬ ∃ k : ℤ, env "m" = k := fun ⟨k, h⟩ =>
+        (show CondF Interp.real PowerExt.real env (.nrat (.var "m")) from (H₀ _ (List.mem_of_getElem?
+          (i := 3) rfl))).2 ⟨k, by simpa [evalF] using h⟩
+      have he : 0 < env "e" := by
+        simpa [CondF, evalF, DefinedF, Interp.real] using (H₀ _ (List.mem_of_getElem? (i := 8) rfl))
+      refine ⟨-(env "e") ^ env "m", fun v => v⁻¹, fun v hF => ?_⟩
+      dsimp only [rule54_nondegenerate] at hF ⊢
+      simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+        RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+        RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+        RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+        Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true] at hF ⊢
+      have k₁ := RealRule.pos_of_not_int hm hF.1
+      have hv := (mul_pos_iff_of_pos_left he).1 k₁
+      have i₁ : v⁻¹ ^ (-1 * env "n") = v ^ env "n" := by
+        rw [neg_one_mul, Real.inv_rpow hv.le, Real.rpow_neg hv.le, inv_inv]
+      have k₂ := Real.rpow_pos_of_pos hv (env "m")
+      rw [i₁, RealRule.inv_rpow_add_two hv]
+      refine ⟨hv.ne', fun E hE hx => ?_, by
+          (try casesm* _ ∧ _)
+          constructorm* _ ∧ _ <;>
+            first | assumption | exact .inl (by assumption) | exact .inl (by positivity) |
+              positivity | (change _ ≠ _; positivity), _, RealRule.hasStrictDerivAt_inv hv.ne',
+        neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 hv.ne')), ?_⟩
+      · rw [hx, hE "e" (by decide) (by decide), hE "m" (by decide) (by decide)]
+        refine ⟨by
+          casesm* _ ∧ _
+          constructorm* _ ∧ _ <;>
+            first | assumption | exact .inl (by assumption) | exact .inl (by positivity) |
+              positivity | (change _ ≠ _; positivity), ?_⟩
+        rw [Real.mul_rpow he.le hv.le, mul_assoc, mul_assoc, RealRule.rpow_mul_inv_rpow hv, mul_one,
+          neg_one_mul]
+      · rw [Real.mul_rpow he.le hv.le]
+        generalize v ^ env "m" = V at *
+        field_simp)⟩
 
 end
 

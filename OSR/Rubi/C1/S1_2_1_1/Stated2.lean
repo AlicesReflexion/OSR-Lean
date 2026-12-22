@@ -118,6 +118,7 @@ def listRule18 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "p") (.int 0)]
+  excluded := [(.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x")))]
   priority := 201503
   description := "RUBI 1.2.1.1 #18"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:18" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#18"

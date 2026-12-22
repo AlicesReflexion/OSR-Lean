@@ -464,6 +464,31 @@ def rule63 : CRule where
 /-- The heads `rule63` uses, with their registered meanings. -/
 noncomputable def rule63.heads : List OSR.HeadSem := []
 
+/-- RUBI 4.1.12 #57 for a positive `e`. -/
+def rule63_nondegenerate : CRule where
+  id := "integration.rubi_4_1_12_r57_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:57"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.pow (.var "x") (.int (-1))) (.var "m"))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
+  independent := ["e", "m", "a", "b", "c", "d", "n", "p"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .int (.var "n"),
+    .gt (.int 0) (.var "n"),
+    .nrat (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .gt (.var "e") (.int 0)]
+  priority := 204621
+  description := "RUBI 4.1.12 #57"
+  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:57" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#57"
+
+/-- The heads `rule63_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule63_nondegenerate.heads : List OSR.HeadSem := rule63.heads
+
 /-- RUBI 4.1.12 #58 -/
 def rule64 : CRule where
   id := "integration.rubi_4_1_12_r58"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:58"
@@ -487,6 +512,31 @@ def rule64 : CRule where
 
 /-- The heads `rule64` uses, with their registered meanings. -/
 noncomputable def rule64.heads : List OSR.HeadSem := []
+
+/-- RUBI 4.1.12 #58 for a positive `e`. -/
+def rule64_nondegenerate : CRule where
+  id := "integration.rubi_4_1_12_r58_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:58"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.pow (.var "x") (.int (-1))) (.var "m"))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
+  independent := ["e", "m", "a", "b", "c", "d", "n", "p"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .int (.var "n"),
+    .gt (.int 0) (.var "n"),
+    .nrat (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .gt (.var "e") (.int 0)]
+  priority := 204622
+  description := "RUBI 4.1.12 #58"
+  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:58" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#58"
+
+/-- The heads `rule64_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule64_nondegenerate.heads : List OSR.HeadSem := rule64.heads
 
 /-- RUBI 4.1.12 #91 -/
 def rule65 : CRule where

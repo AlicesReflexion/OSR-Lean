@@ -341,6 +341,31 @@ def rule53 : CRule where
 /-- The heads `rule53` uses, with their registered meanings. -/
 noncomputable def rule53.heads : List OSR.HeadSem := []
 
+/-- RUBI 6.1.12 #47 for a positive `e`. -/
+def rule53_nondegenerate : CRule where
+  id := "integration.rubi_6_1_12_r47_nondegenerate"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:47"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.pow (.var "x") (.int (-1))) (.var "m"))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
+  independent := ["e", "m", "a", "b", "c", "d", "n", "p"]
+  conditions := [.int (.var "p"),
+    .int (.var "n"),
+    .gt (.int 0) (.var "n"),
+    .nrat (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .gt (.var "e") (.int 0)]
+  priority := 206670
+  description := "RUBI 6.1.12 #47"
+  provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:47" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#47"
+
+/-- The heads `rule53_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule53_nondegenerate.heads : List OSR.HeadSem := rule53.heads
+
 /-- RUBI 6.1.12 #48 -/
 def rule54 : CRule where
   id := "integration.rubi_6_1_12_r48"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:48"
@@ -364,6 +389,31 @@ def rule54 : CRule where
 
 /-- The heads `rule54` uses, with their registered meanings. -/
 noncomputable def rule54.heads : List OSR.HeadSem := []
+
+/-- RUBI 6.1.12 #48 for a positive `e`. -/
+def rule54_nondegenerate : CRule where
+  id := "integration.rubi_6_1_12_r48_nondegenerate"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:48"
+  shape := .antiderivSubst; x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cosh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.pow (.var "x") (.int (-1))) (.var "m"))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cosh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
+  substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
+  independent := ["e", "m", "a", "b", "c", "d", "n", "p"]
+  conditions := [.int (.var "p"),
+    .int (.var "n"),
+    .gt (.int 0) (.var "n"),
+    .nrat (.var "m"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .gt (.var "e") (.int 0)]
+  priority := 206671
+  description := "RUBI 6.1.12 #48"
+  provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:48" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#48"
+
+/-- The heads `rule54_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule54_nondegenerate.heads : List OSR.HeadSem := rule54.heads
 
 /-- RUBI 6.1.12 #75 -/
 def rule55 : CRule where
