@@ -284,8 +284,7 @@ because 4.1.7 #7 takes the instances with `a + b = 0`.
 ### Rules that cannot be stated
 
 A rule that uses a function OSR has no semantics for (hypergeometric
-functions, `Zeta`, `BesselJ`, …; the functions that have one are in
-`OSR/Heads/`), the imaginary unit, a Rubi construct with no
+functions, …; the functions that have one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
 has no value, …), a wildcard that stands for a function of `x` in a way that the
 readings above do not cover, or a condition with no v1

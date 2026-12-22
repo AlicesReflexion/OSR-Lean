@@ -537,16 +537,9 @@ rubi:8 Special functions/8.6 Gamma functions:2	unsupported (scripts/state_rubi_r
 rubi:8 Special functions/8.6 Gamma functions:5	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.6 Gamma functions:23	unsupported (scripts/state_rubi_rules.py): uses RUBI's Block, which OSR has no semantics for; missing symbol: Block
 rubi:8 Special functions/8.6 Gamma functions:24	unsupported (scripts/state_rubi_rules.py): uses Factorial, a function OSR has no semantics for; missing symbol: Factorial
-rubi:8 Special functions/8.7 Zeta function:1	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta
-rubi:8 Special functions/8.7 Zeta function:2	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta
-rubi:8 Special functions/8.7 Zeta function:3	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta
-rubi:8 Special functions/8.7 Zeta function:4	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta
-rubi:8 Special functions/8.7 Zeta function:5	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta
 rubi:8 Special functions/8.8 Polylogarithm function:25	unsupported (scripts/state_rubi_rules.py): uses RUBI's DerivativeDivides, which OSR has no semantics for; missing symbol: DerivativeDivides
 rubi:8 Special functions/8.8 Polylogarithm function:26	unsupported (scripts/state_rubi_rules.py): uses RUBI's DerivativeDivides, which OSR has no semantics for; missing symbol: DerivativeDivides
-rubi:8 Special functions/8.10 Bessel functions:1	unsupported (scripts/state_rubi_rules.py): uses BesselJ, a function OSR has no semantics for; missing symbol: BesselJ
-rubi:8 Special functions/8.10 Bessel functions:2	unsupported (scripts/state_rubi_rules.py): uses BesselJ, a function OSR has no semantics for; missing symbol: BesselJ
-rubi:8 Special functions/8.10 Bessel functions:3	unsupported (scripts/state_rubi_rules.py): uses BesselJ, a function OSR has no semantics for; missing symbol: BesselJ
+rubi:8 Special functions/8.10 Bessel functions:3	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:9 Miscellaneous/9.1 Derivative integration rules:1	unsupported (scripts/state_rubi_rules.py): uses RUBI's Apply, which OSR has no semantics for; missing symbol: Apply
 rubi:9 Miscellaneous/9.1 Derivative integration rules:2	unsupported (scripts/state_rubi_rules.py): uses RUBI's Apply, which OSR has no semantics for; missing symbol: Apply
 rubi:9 Miscellaneous/9.1 Derivative integration rules:3	unsupported (scripts/state_rubi_rules.py): uses RUBI's Apply, which OSR has no semantics for; missing symbol: Apply

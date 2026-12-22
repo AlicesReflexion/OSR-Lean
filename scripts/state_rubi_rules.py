@@ -184,6 +184,8 @@ HEADS = {
     "rubi1#LogGamma": ("OSR.Heads.logGamma", "OSR.Heads.LogGamma", ("real", "complex")),
     "rubi1#PolyGamma": ("OSR.Heads.polyGamma", "OSR.Heads.PolyGamma", ("real", "complex")),
     "rubi1#Atan2": ("OSR.Heads.atan2", "OSR.Heads.Atan2", ("real", "complex")),
+    "rubi1#Zeta": ("OSR.Heads.zeta", "OSR.Heads.Zeta", ("real", "complex")),
+    "rubi1#BesselJ": ("OSR.Heads.besselJ", "OSR.Heads.BesselJ", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 # The heads core v2 began with.  A rule with any other head gets the nonzero conditions
@@ -210,10 +212,10 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "ExpIntegralEi": "rubi1#ExpIntegralEi", "LogIntegral": "rubi1#LogIntegral",
                "ExpIntegralE": "rubi1#ExpIntegralE",
                "LogGamma": "rubi1#LogGamma", "PolyGamma": "rubi1#PolyGamma",
-               "Atan2": "rubi1#Atan2"}
+               "Atan2": "rubi1#Atan2", "Zeta": "rubi1#Zeta", "BesselJ": "rubi1#BesselJ"}
 # Point heads with more than one argument, and how many they take.
 POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2,
-               "PolyGamma": 2, "Atan2": 2}
+               "PolyGamma": 2, "Atan2": 2, "Zeta": 2, "BesselJ": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
