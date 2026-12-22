@@ -37,6 +37,26 @@ def rule8 : CRule where
 /-- The heads `rule8` uses, with their registered meanings. -/
 noncomputable def rule8.heads : List OSR.HeadSem := [OSR.Heads.ellipticF]
 
+/-- RUBI 1.1.2.3 #25 for `c > 0`. -/
+def rule8_nondegenerate : CRule where
+  id := "integration.rubi_1_1_2_3_r25_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:25"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d")) (.int 2)) (.int (-1)))) (.head ⟨"rubi1", "EllipticF"⟩ (.args [(.app1 .arcsin (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int 2) (.var "d")) (.int 2)) (.var "x")) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))), (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))])))
+  independent := ["a", "b", "c", "d"]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
+    .gt (.var "a") (.int 0),
+    .gt (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .gt (.var "c") (.int 0)]
+  priority := 200468
+  description := "RUBI 1.1.2.3 #25"
+  provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:25" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q.m#25"
+
+/-- The heads `rule8_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule8_nondegenerate.heads : List OSR.HeadSem := rule8.heads
+
 /-- RUBI 1.1.3.3 #33 -/
 def rule35 : CRule where
   id := "integration.rubi_1_1_3_3_r33"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:33"
