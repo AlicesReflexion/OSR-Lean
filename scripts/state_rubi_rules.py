@@ -180,6 +180,8 @@ HEADS = {
     "rubi1#LogIntegral": ("OSR.Heads.logIntegral", "OSR.Heads.LogIntegral", ("real", "complex")),
     "rubi1#Gamma": ("OSR.Heads.incompleteGamma", "OSR.Heads.IncompleteGamma", ("real", "complex")),
     "rubi1#ExpIntegralE": ("OSR.Heads.expIntegralE", "OSR.Heads.ExpIntegralE", ("real", "complex")),
+    "rubi1#LogGamma": ("OSR.Heads.logGamma", "OSR.Heads.LogGamma", ("real", "complex")),
+    "rubi1#PolyGamma": ("OSR.Heads.polyGamma", "OSR.Heads.PolyGamma", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 HEADS.update(rubi_shapes.HEADS)
@@ -193,9 +195,11 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "SinIntegral": "rubi1#SinIntegral", "CosIntegral": "rubi1#CosIntegral",
                "SinhIntegral": "rubi1#SinhIntegral", "CoshIntegral": "rubi1#CoshIntegral",
                "ExpIntegralEi": "rubi1#ExpIntegralEi", "LogIntegral": "rubi1#LogIntegral",
-               "ExpIntegralE": "rubi1#ExpIntegralE"}
+               "ExpIntegralE": "rubi1#ExpIntegralE",
+               "LogGamma": "rubi1#LogGamma", "PolyGamma": "rubi1#PolyGamma"}
 # Point heads with more than one argument, and how many they take.
-POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2}
+POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3, "ExpIntegralE": 2,
+               "PolyGamma": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.

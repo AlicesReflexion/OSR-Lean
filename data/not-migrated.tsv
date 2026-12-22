@@ -310,7 +310,6 @@ rubi:3 Logarithms/3.5 Miscellaneous logarithms:25	unsupported (scripts/state_rub
 rubi:3 Logarithms/3.5 Miscellaneous logarithms:26	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.5 Miscellaneous logarithms.m:38	unsupported (scripts/state_rubi_rules.py): the predicate ProductQ; missing symbol: ProductQ
 rubi:3 Logarithms/3.5 Miscellaneous logarithms:44	unsupported (scripts/state_rubi_rules.py): uses RUBI's Part, which OSR has no semantics for; missing symbol: Part
-rubi:3 Logarithms/3.5 Miscellaneous logarithms:31	unsupported (scripts/state_rubi_rules.py): uses LogGamma, a function OSR has no semantics for; missing symbol: LogGamma
 rubi:3 Logarithms/3.5 Miscellaneous logarithms:42	unsupported (scripts/state_rubi_rules.py): the predicate ProductQ; missing symbol: ProductQ
 rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:25	not applicable (scripts/state_rubi_rules.py): the rule matches any integrand and only rewrites it with RUBI's DeactivateTrig, which renames sin, cos, and the other trigonometric functions to Rubi's inert copies of them; it makes no claim about particular functions, so there is nothing to prove
 rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:26	unsupported (scripts/state_rubi_rules.py): Denominator[m] is the least k > 0 with k m an integer; v1 conditions cannot express that minimality (coprimality); missing symbol: Denominator
@@ -545,14 +544,6 @@ rubi:8 Special functions/8.5 Hyperbolic integral functions:27	unsupported (scrip
 rubi:8 Special functions/8.6 Gamma functions:2	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.6 Gamma functions:5	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.6 Gamma functions:23	unsupported (scripts/state_rubi_rules.py): uses RUBI's Block, which OSR has no semantics for; missing symbol: Block
-rubi:8 Special functions/8.6 Gamma functions:10	unsupported (scripts/state_rubi_rules.py): uses LogGamma, a function OSR has no semantics for; missing symbol: LogGamma
-rubi:8 Special functions/8.6 Gamma functions:11	unsupported (scripts/state_rubi_rules.py): uses LogGamma, a function OSR has no semantics for; missing symbol: LogGamma
-rubi:8 Special functions/8.6 Gamma functions:12	unsupported (scripts/state_rubi_rules.py): uses LogGamma, a function OSR has no semantics for; missing symbol: LogGamma
-rubi:8 Special functions/8.6 Gamma functions:13	unsupported (scripts/state_rubi_rules.py): uses PolyGamma, a function OSR has no semantics for; missing symbol: PolyGamma
-rubi:8 Special functions/8.6 Gamma functions:14	unsupported (scripts/state_rubi_rules.py): uses PolyGamma, a function OSR has no semantics for; missing symbol: PolyGamma
-rubi:8 Special functions/8.6 Gamma functions:15	unsupported (scripts/state_rubi_rules.py): uses PolyGamma, a function OSR has no semantics for; missing symbol: PolyGamma
-rubi:8 Special functions/8.6 Gamma functions:16	unsupported (scripts/state_rubi_rules.py): uses PolyGamma, a function OSR has no semantics for; missing symbol: PolyGamma
-rubi:8 Special functions/8.6 Gamma functions:17	unsupported (scripts/state_rubi_rules.py): uses PolyGamma, a function OSR has no semantics for; missing symbol: PolyGamma
 rubi:8 Special functions/8.6 Gamma functions:24	unsupported (scripts/state_rubi_rules.py): uses Factorial, a function OSR has no semantics for; missing symbol: Factorial
 rubi:8 Special functions/8.7 Zeta function:1	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta
 rubi:8 Special functions/8.7 Zeta function:2	unsupported (scripts/state_rubi_rules.py): uses Zeta, a function OSR has no semantics for; missing symbol: Zeta

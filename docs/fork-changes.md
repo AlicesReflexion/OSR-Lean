@@ -253,18 +253,16 @@ reason starting `not applicable`, and it has that status in both domains.
 
 ### Rules that cannot be stated
 
-A rule that uses a function OSR has no semantics for (elliptic integrals,
-polylogarithms, hypergeometric functions, `Erf`, Fresnel integrals, `Si`,
-`Ci`, `Gamma`, `ProductLog`, …), the imaginary unit, a Rubi construct with no
+A rule that uses a function OSR has no semantics for (hypergeometric
+functions, `Zeta`, `BesselJ`, …; the functions that have one are in
+`OSR/Heads/`), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
 has no value, …), a wildcard that stands for a function of `x` in a way that the
 readings above do not cover, or a condition with no v1
 counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
-clauses) is not stated.  For the special functions: Mathlib has the complete
-Gamma function and the hypergeometric series inside its disc of convergence,
-but not the incomplete Gamma function, `Erf`, `Erfi`, `ExpIntegralEi`, or the
-analytic continuation of `Hypergeometric2F1`, and adding a v1 symbol changes
-the core expression type; `Not[RationalQ]` needs a new core condition.  An
+clauses) is not stated.  For the hypergeometric functions: Mathlib has the
+series inside its disc of convergence, but not the analytic continuation;
+`Not[RationalQ]` needs a new core condition.  An
 antiderivative bound by `With` (`IntHide`) and used more than once would need
 a residual integral inside another one.  It is listed in
 `data/not-migrated.tsv`, with a reason starting `unsupported` that names

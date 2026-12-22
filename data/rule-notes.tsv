@@ -3149,6 +3149,8 @@
 =3148	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralE). CRule.Holds and CRule.HoldsF do not apply to it.
 =3149	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ProductLog and rubi1#ExpIntegralEi). CRule.Holds and CRule.HoldsF do not apply to it.
 =3150	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ProductLog and rubi1#Gamma). CRule.Holds and CRule.HoldsF do not apply to it.
+=3151	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#LogGamma and rubi1#PolyGamma). CRule.Holds and CRule.HoldsF do not apply to it.
+=3152	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#PolyGamma). CRule.Holds and CRule.HoldsF do not apply to it.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -12643,3 +12645,12 @@ integration.rubi_8_9_r23	=2397	=3149	conditions: RUBI's IntegerQ[p]; EqQ[Multipl
 integration.rubi_8_9_r32	=2397	=3150	=2019	=1746	=2785
 integration.rubi_8_9_r37	=2397	=3149	conditions: RUBI's IntegerQ[p]; EqQ[Add[m, Multiply[n, p]], -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards m., a., n., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_8_9_r42	=2397	=3150	=58	matching: the optional wildcards m., c., a., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_5_r31	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma and rubi1#LogGamma). CRule.Holds and CRule.HoldsF do not apply to it.	=2583	=13	=2566
+integration.rubi_8_6_r10	=2397	=3151	=6
+integration.rubi_8_6_r11	=2397	=3151	=13	=86	=85	=621
+integration.rubi_8_6_r12	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#LogGamma). CRule.Holds and CRule.HoldsF do not apply to it.	=13	=1765	=621
+integration.rubi_8_6_r13	=2397	=3152	=6
+integration.rubi_8_6_r14	=2397	=3152	=13	=767	=85	=621
+integration.rubi_8_6_r15	=2397	=3152	=13	=817	=85	=621
+integration.rubi_8_6_r16	=2397	=3152	=13	=1765	=621
+integration.rubi_8_6_r17	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma and rubi1#PolyGamma). CRule.Holds and CRule.HoldsF do not apply to it.	=606
