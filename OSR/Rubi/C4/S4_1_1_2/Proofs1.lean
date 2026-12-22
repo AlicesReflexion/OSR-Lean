@@ -1580,6 +1580,8 @@ theorem rule23_fractional_real : CRule.HoldsF rule23 .real :=
       field_simp
       linear_combination -M * s₂
 
+end
+
 section
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
