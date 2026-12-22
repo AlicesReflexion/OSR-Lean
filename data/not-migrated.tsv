@@ -357,12 +357,8 @@ rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:18	unsupported
 rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:3	unsupported (scripts/state_rubi_rules.py): a residual integrand names u (unbound symbol); missing symbol: unbound symbol
 rubi:4 Trig functions/4.1 Sine/4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p:4	unsupported (scripts/state_rubi_rules.py): a residual integrand names u (unbound symbol); missing symbol: unbound symbol
 rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:3	unsupported (scripts/state_rubi_rules.py): uses SinhIntegral, a function OSR has no semantics for; missing symbol: SinhIntegral
-rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:4	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
 rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:5	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:6	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
-rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:7	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:23	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:24	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:93	unsupported (scripts/state_rubi_rules.py): uses RUBI's If, which OSR has no semantics for; missing symbol: If
 rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:94	unsupported (scripts/state_rubi_rules.py): uses RUBI's If, which OSR has no semantics for; missing symbol: If
 rubi:4 Trig functions/4.3 Tangent/4.3.1.1 (a+b tan)^n:3	unsupported (scripts/state_rubi_rules.py): uses RUBI's RemoveContent, which OSR has no semantics for; missing symbol: RemoveContent
@@ -453,12 +449,6 @@ rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:61	un
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:62	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:37	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:38	unsupported (scripts/state_rubi_rules.py): the predicate RationalFunctionQ; missing symbol: RationalFunctionQ
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:14	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:15	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:16	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:23	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:24	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:25	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:34	unsupported (scripts/state_rubi_rules.py): uses RUBI's ReplaceAll, which OSR has no semantics for; missing symbol: ReplaceAll
 rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:35	unsupported (scripts/state_rubi_rules.py): uses RUBI's ReplaceAll, which OSR has no semantics for; missing symbol: ReplaceAll
 rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.2 (d x)^m (a+b arctan(c x^n))^p:23	unsupported (scripts/state_rubi_rules.py): a wildcard that may depend on x inside a substituted integral (RUBI's rule has no FreeQ test for it) (Subst); missing symbol: Subst
@@ -597,35 +587,9 @@ rubi:8 Special functions/8.3 Exponential integral functions:23	unsupported (scri
 rubi:8 Special functions/8.3 Exponential integral functions:24	unsupported (scripts/state_rubi_rules.py): uses LogIntegral, a function OSR has no semantics for; missing symbol: LogIntegral
 rubi:8 Special functions/8.3 Exponential integral functions:25	unsupported (scripts/state_rubi_rules.py): uses LogIntegral, a function OSR has no semantics for; missing symbol: LogIntegral
 rubi:8 Special functions/8.3 Exponential integral functions:26	unsupported (scripts/state_rubi_rules.py): uses LogIntegral, a function OSR has no semantics for; missing symbol: LogIntegral
-rubi:8 Special functions/8.4 Trig integral functions:1	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:2	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:3	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:4	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:5	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:6	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:7	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:8	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:9	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:10	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:11	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:12	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:13	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:14	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:15	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:16	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:17	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:18	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:19	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:20	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:21	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:22	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:23	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:24	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
-rubi:8 Special functions/8.4 Trig integral functions:25	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:26	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
+rubi:8 Special functions/8.4 Trig integral functions:3	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
+rubi:8 Special functions/8.4 Trig integral functions:4	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.4 Trig integral functions:27	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.4 Trig integral functions:28	unsupported (scripts/state_rubi_rules.py): uses SinIntegral, a function OSR has no semantics for; missing symbol: SinIntegral
-rubi:8 Special functions/8.4 Trig integral functions:29	unsupported (scripts/state_rubi_rules.py): uses CosIntegral, a function OSR has no semantics for; missing symbol: CosIntegral
 rubi:8 Special functions/8.5 Hyperbolic integral functions:1	unsupported (scripts/state_rubi_rules.py): uses SinhIntegral, a function OSR has no semantics for; missing symbol: SinhIntegral
 rubi:8 Special functions/8.5 Hyperbolic integral functions:2	unsupported (scripts/state_rubi_rules.py): uses CoshIntegral, a function OSR has no semantics for; missing symbol: CoshIntegral
 rubi:8 Special functions/8.5 Hyperbolic integral functions:3	unsupported (scripts/state_rubi_rules.py): uses SinhIntegral, a function OSR has no semantics for; missing symbol: SinhIntegral

@@ -3133,6 +3133,10 @@
 =3132	heuristic: RUBI's SimplerSqrtQ[Multiply[-1, f, Power[e, -1]], Multiply[-1, d, Power[c, -1]]] only steer its choice between rules by the form of terms and have no fixed mathematical meaning; they are not stated (read as satisfied). A counterexample refutes the rule as RUBI applies it only if it also passes it.
 =3133	helpers: RUBI's Cancel are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).
 =3134	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#EllipticPi), over ℝ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=3135	conditions: RUBI's EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=3136	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#SinIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
+=3137	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#CosIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
+=3138	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#SinIntegral and rubi1#CosIntegral). CRule.Holds and CRule.HoldsF do not apply to it.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -8918,7 +8922,7 @@ integration.rubi_2_3_r20	=1650	=13	conditions: RUBI's EqQ[Add[Multiply[d, e], Mu
 integration.rubi_2_3_r22	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; FractionQ[m]; GtQ[m, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1746	=73
 integration.rubi_2_3_r25	=1650	=13	=452	=198
 integration.rubi_2_3_r27	=1650	=13	=452	=1765	=198
-integration.rubi_2_3_r31	=1650	=13	conditions: RUBI's EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	independence: g, h are not in the v0.1 FreeQ list and no condition constrains them; the v1 rule declares them independent of x, so it states only the instances where they do not depend on x.	=650
+integration.rubi_2_3_r31	=1650	=13	=3135	independence: g, h are not in the v0.1 FreeQ list and no condition constrains them; the v1 rule declares them independent of x, so it states only the instances where they do not depend on x.	=650
 integration.rubi_2_3_r34	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Multiply[d, g], Multiply[-1, c, h]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards e., f., a., b., c., d., g. and h. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_2_3_r36	=1650	=13	conditions: RUBI's EqQ[Add[Multiply[d, g], Multiply[-1, c, h]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	independence: i, j are not in the v0.1 FreeQ list and no condition constrains them; the v1 rule declares them independent of x, so it states only the instances where they do not depend on x.	matching: the optional wildcards e., f., a., b., c., d., g., h., i. and j. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_2_3_r43	=1650	=13	=537	=33
@@ -12503,3 +12507,39 @@ integration.rubi_4_5_1_1_r18	=2397	=3134	=812	=1671	=130
 integration.rubi_4_5_2_1_r34	=2397	=3134	=763	=1671	=766
 integration.rubi_4_5_2_2_r24	=2397	=3134	=763	=784
 integration.rubi_4_5_2_2_r33	=2397	=3134	=763	=784
+integration.rubi_4_1_10_r4	=2397	=3136	=3135	=889
+integration.rubi_4_1_10_r7	=2397	=3137	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
+integration.rubi_4_1_12_r23	=2397	=3136	=16
+integration.rubi_4_1_12_r24	=2397	=3137	=16
+integration.rubi_5_1_6_r14	=2397	=3138	=2846	=279
+integration.rubi_5_1_6_r15	=2397	=3138	=279
+integration.rubi_5_1_6_r16	=2397	=3138	=279
+integration.rubi_5_1_6_r23	=2397	=3138	=2846	=279
+integration.rubi_5_1_6_r24	=2397	=3138	=279
+integration.rubi_5_1_6_r25	=2397	=3138	=279
+integration.rubi_8_4_r1	=2397	=3136	=6
+integration.rubi_8_4_r2	=2397	=3137	=6
+integration.rubi_8_4_r5	=2397	=3136	=13	=58	=621
+integration.rubi_8_4_r6	=2397	=3137	=13	=58	=621
+integration.rubi_8_4_r7	=2397	=3136	=13	=6
+integration.rubi_8_4_r8	=2397	=3137	=13	=6
+integration.rubi_8_4_r9	=2397	=3136	=13	=86	=85	=204
+integration.rubi_8_4_r10	=2397	=3137	=13	=86	=85	=204
+integration.rubi_8_4_r11	=2397	=3136	=13	=86	=85	=1218
+integration.rubi_8_4_r12	=2397	=3137	=13	=86	=85	=1218
+integration.rubi_8_4_r13	=2397	=3136	=13	=23
+integration.rubi_8_4_r14	=2397	=3137	=13	=23
+integration.rubi_8_4_r15	=2397	=3136	=13	=86	=85	=398
+integration.rubi_8_4_r16	=2397	=3137	=13	=86	=85	=398
+integration.rubi_8_4_r17	=2397	=3136	=13	=695	=85	=73
+integration.rubi_8_4_r18	=2397	=3137	=13	=695	=85	=398
+integration.rubi_8_4_r19	=2397	=3136	=13	=23
+integration.rubi_8_4_r20	=2397	=3137	=13	=23
+integration.rubi_8_4_r21	=2397	=3136	=13	=86	=85	=398
+integration.rubi_8_4_r22	=2397	=3137	=13	=86	=85	=398
+integration.rubi_8_4_r23	=2397	=3136	=13	=695	=85	=398
+integration.rubi_8_4_r24	=2397	=3137	=13	=695	=85	=73
+integration.rubi_8_4_r25	=2397	=3136	=13	=187
+integration.rubi_8_4_r26	=2397	=3137	=13	=187	=445
+integration.rubi_8_4_r28	=2397	=3136	=13	=58	=112
+integration.rubi_8_4_r29	=2397	=3137	=13	=58	=112	=445

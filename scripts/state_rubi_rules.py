@@ -175,6 +175,8 @@ HEADS = {
     "rubi1#EllipticF": ("OSR.Heads.ellipticF", "OSR.Heads.EllipticF", ("real", "complex")),
     "rubi1#EllipticE": ("OSR.Heads.ellipticE", "OSR.Heads.EllipticE", ("real", "complex")),
     "rubi1#EllipticPi": ("OSR.Heads.ellipticPi", "OSR.Heads.EllipticPi", ("real",)),
+    "rubi1#SinIntegral": ("OSR.Heads.sinIntegral", "OSR.Heads.SinIntegral", ("real", "complex")),
+    "rubi1#CosIntegral": ("OSR.Heads.cosIntegral", "OSR.Heads.CosIntegral", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 HEADS.update(rubi_shapes.HEADS)
@@ -184,7 +186,8 @@ POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator
                "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC",
                "ProductLog": "rubi1#ProductLog", "PolyLog": "rubi1#PolyLog",
                "EllipticF": "rubi1#EllipticF", "EllipticE": "rubi1#EllipticE",
-               "EllipticPi": "rubi1#EllipticPi"}
+               "EllipticPi": "rubi1#EllipticPi",
+               "SinIntegral": "rubi1#SinIntegral", "CosIntegral": "rubi1#CosIntegral"}
 # Point heads with more than one argument, and how many they take.
 POINT_ARITY = {"PolyLog": 2, "EllipticF": 2, "EllipticE": 2, "EllipticPi": 3}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
