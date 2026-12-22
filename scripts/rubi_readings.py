@@ -114,13 +114,18 @@ class Readings(Shapes):
         return v
 
     def constant(self, wanted: str, of, *conditions) -> list:
-        """A constant that depends on the parameters of the terms `of` (of the rule, if they have none)."""
-        v = self.fresh(wanted)
+        """A constant that depends on the parameters of the terms `of` (of the rule, if they have none);
+        of the leading coefficient of `of`, a polynomial, if the rule has no parameters."""
         pattern = names(self.P) - self.functions - {self.x}
         own = [n for n in dict.fromkeys(name(s) for s in walk(of) if isinstance(s, str))
                if n in pattern and not self.function_wildcard(n)]
         own = own or [n for n in dict.fromkeys(name(s) for s in walk(self.P) if isinstance(s, str))
                       if n in pattern and not self.function_wildcard(n)]
+        if not own:
+            if ["PolyQ", of, self.x] not in self.cs:
+                raise ValueError(f"no parameters for a constant: {self.key}")
+            own = [["Coeff", of, self.x, ["Expon", of, self.x]]]
+        v = self.fresh(wanted)
         self.witnesses.add(v)
         self.cs += [c([v, *own]) for c in conditions]
         return [v, *own]
@@ -833,9 +838,11 @@ class Readings(Shapes):
         for t in found.values():
             k = self.constant("k", t[1], lambda c: ["NeQ", c, 0])
             self.result(lambda z: ["Multiply", k, t[1]] if z == t else z)
+            of = "a function metavariable of the " + (
+                "parameters" if isinstance(k[1], str) else "leading coefficient of the term")
             self.note(f"constant factor: RUBI's RemoveContent[{infix(t[1])}, x] is the term divided by a constant "
                       f"factor, which depends on how it is written. It is stated as {k[0]} times the term, {k[0]} "
-                      "being any constant other than 0 (a function metavariable of the parameters). More general "
+                      f"being any constant other than 0 ({of}). More general "
                       "than RUBI's rule; the factor does not change the derivative of the logarithm. A "
                       "counterexample refutes the rule as RUBI applies it only if its constant is RUBI's.")
 
