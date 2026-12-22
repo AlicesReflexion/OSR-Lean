@@ -251,6 +251,41 @@ programs (`IntSum`, `DeactivateTrig`, `TrigSimplify`, `NormalizeIntegrand`)
 makes no claim about particular functions.  `data/not-migrated.tsv` gives it a
 reason starting `not applicable`, and it has that status in both domains.
 
+#### Further readings
+
+`scripts/rubi_readings.py` reads more of Rubi's tests and programs, again only
+for rules that cannot be stated otherwise.  Conditions on functions of `x` are
+the predicate heads of `OSR/Heads/Comparison`; they speak about every point
+where the functions are defined.
+
+| Rubi | OSR | Compared with Rubi |
+|---|---|---|
+| `EqQ[u, w]`, `NeQ[u, w]` between functions | `osr1#agree`, `osr1#apart`: equal, or different, wherever both are defined | `EqQ`: at least as general. `NeQ`: Rubi compares the terms; where the difference is 0 on an interval Rubi's result divides by 0, so the condition is a correction |
+| `PiecewiseLinearQ[u, x]` | `osr1#piecewiseLinear`: one nonzero constant is the derivative | the same |
+| `PosQ[c]`, `NegQ[c]` for a piecewise constant `c` | `osr1#above` | sign on values |
+| `DerivativeDivides[y, u, x]`, a quotient tested with `FreeQ` | `u = q y'` with a constant `q`; the integrand contains `D[y, x]` | the same |
+| `RemoveContent[u, x]` in `Log` | `Log[k u]`, `k` any nonzero constant | more general |
+| `RationalFunctionQ[u, x]` | `u` is a quotient of two polynomial metavariables | the same |
+| `F_` with `TrigQ[F]`, `MemberQ[{…}, F]`, … | a function metavariable | more general: any function |
+| `Rt[u, n]` with a symbolic `n` | a constant `r` with `r^n = u` | more general: any root |
+| `Numerator`, `Denominator` of `Rt[a/b, n]` | constants `r`, `s` with `s ≠ 0` and `r/s` that root | more general: any way to write the quotient |
+| `Denominator[p]` of a parameter | a constant `k ≠ 0`, which is `rubi1#Denominator[p]` if `p` is rational | more general |
+| `IntPart[p]`, `FracPart[p]` | an integer `k` and `p - k` | more general: any integer |
+| `Mod[m, n]` | an integer `r` with `0 ≤ r < n` and `(m - r)/n` an integer | the same |
+| `Sum[Int[f, x], {k, a, b}]` | the residual integral of the sum | the same: the sum is finite |
+| `(-1)^z` | `exp(i π z)` | the same, over ℂ |
+| `Sign[b]` | `b/abs(b)` | the same for `b ≠ 0` |
+| `Binomial[n, k]` | `combinat1#binomial` (`OSR/Heads/Binomial`) for natural numbers | the same where it occurs |
+| `PolynomialQuotient` and `PolynomialRemainder` of a function that is not a polynomial | the remainder as constants or a polynomial `S`, the quotient as `(u - S)/v` | more general: any `S` of that degree |
+| `Or` with many cases | its normal form without repeated and implied clauses, up to 48 clauses | the same |
+
+Some forms are lost in the converted list (`UnknownHead` for a derivative) or
+hidden in a program of a rule.  `scripts/rubi_restated.py` writes those rules
+out by hand from Rubi's source, each with a reason (`restated:` finding).  Where
+Rubi's rule has a slip and the correct rule is clear (a missing `FreeQ`, a
+symbol the pattern does not bind), the correct rule is stated, with a
+`correction:` finding.
+
 #### Nonzero conditions
 
 Mathematica evaluates `0 u` to `0`, `u^0` to `1`, and `0 + u` to `u` before Rubi
@@ -295,18 +330,14 @@ that the points left out are isolated.
 ### Rules that cannot be stated
 
 A rule that uses a function OSR has no semantics for (`Hypergeometric2F1`,
-`AppellF1`, …; the functions that have one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
-fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
-has no value, …), a wildcard that stands for a function of `x` in a way that the
-readings above do not cover, or a condition with no v1
-counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
-clauses) is not stated.  `HypergeometricPFQ` has a meaning if it has no
+`AppellF1`; the functions that have one are in `OSR/Heads/`), or that replaces a
+term inside a finished antiderivative (`Subst` for another term than `x`, in
+3.2.2 #15 and 3.3 #50) is not stated.  `HypergeometricPFQ` has a meaning if it has no
 more upper than lower parameters, where its series converges everywhere; for
 the others Mathlib has the series inside its disc of convergence, but not the
 analytic continuation.
-`Not[RationalQ]` needs a new core condition.  An
-antiderivative bound by `With` (`IntHide`) and used more than once would need
-a residual integral inside another one.  It is listed in
+A rule that
+is not stated is listed in
 `data/not-migrated.tsv`, with a reason starting `unsupported` that names
 the missing symbol, and the status inventory gives it the status
 "unsupported" in both domains.
