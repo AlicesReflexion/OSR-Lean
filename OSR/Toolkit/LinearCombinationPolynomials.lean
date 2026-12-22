@@ -14,7 +14,7 @@ Rules on a polynomial `P(x)` write it as a quotient times a divisor (`Polynomial
 coefficients (`Coeff`, `Expon`).  In each case the new integrand is the old one because of one
 identity between values:
 
-* `quotient_mul`, `quotient_mul_of_coeff`: `Q(t) D(t) = P(t)` if the remainder is `0`;
+* `poly_quotient_mul`, `quotient_mul_of_coeff`: `Q(t) D(t) = P(t)` if the remainder is `0`;
 * `quotient_mul_left`: the quotient of a product by one of its factors;
 * `eval_two`, `eval_three`: `P(t) = c₀ + c₁ t + c₂ t² (+ c₃ t³)` if the degree is at most 2 (3).
 
@@ -94,7 +94,7 @@ theorem quotient_mul_aux {f g : PFun α} (hf : IsPoly f) (hg : IsPoly g)
 
 /-- **`PolynomialQuotient` with remainder `0`**: the quotient is defined, and times the divisor it
 is the polynomial. -/
-theorem quotient_mul (hP : E.Gives polyQ.sym polyQMeaning)
+theorem poly_quotient_mul (hP : E.Gives polyQ.sym polyQMeaning)
     (hQ : E.Gives polynomialQuotient.sym quotientMeaning)
     (hR : E.Gives polynomialRemainder.sym remainderMeaning)
     (hI : E.Gives identity.sym identityMeaning) {f g : PFun α} {r z : PFun α}
