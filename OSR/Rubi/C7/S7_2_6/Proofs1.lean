@@ -27,6 +27,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.InverseHyperbolicCosine
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.AffineSubstitution
+public import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section
@@ -614,6 +615,63 @@ theorem rule4_fractional_real : CRule.HoldsF rule4 .real :=
 
 theorem rule4_fractional_complex : CRule.HoldsF rule4 .complex :=
   rule4_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule19_fractional_real : CRule.HoldsF rule19 .real :=
+  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
+    have hb : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 0)
+      rfl))
+    refine ⟨√(env "b") / env "b", fun v => √(1 + env "b" * v ^ 2), fun v hF => ?_⟩
+    dsimp only [rule19] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨⟨⟨-, h₂⟩, k⟩, h₃, h₄⟩ := hF₀
+    have hU : 0 < 1 + env "b" * v ^ 2 := lt_of_le_of_ne h₃ fun h => h₄ (by rw [← h, Real.sqrt_zero])
+    have hUv := Real.sq_sqrt hU.le
+    have hy := Real.sqrt_pos.2 hU
+    have hy₁ : √(1 + env "b" * v ^ 2) ≠ 1 := fun h => by
+      rw [h, (Real.arcosh_eq_zero_iff le_rfl).2 rfl] at k
+      simp at k
+    have h₅ := lt_of_le_of_ne h₂ hy₁.symm
+    have h₆ : 0 < -1 + √(1 + env "b" * v ^ 2) := by linarith
+    have h₇ : 0 < 1 + √(1 + env "b" * v ^ 2) := by linarith
+    have hw : 0 < env "b" * v ^ 2 := by nlinarith
+    have hv : v ≠ 0 := by
+      rintro rfl
+      norm_num at hw
+    have hb' : 0 < env "b" := (mul_pos_iff_of_pos_right (by positivity)).1 hw
+    have e : √(-1 + √(1 + env "b" * v ^ 2)) * √(1 + √(1 + env "b" * v ^ 2)) = √(env "b") * |v| := by
+      rw [← Real.sqrt_mul h₆.le, ← Real.sqrt_sq_eq_abs, ← Real.sqrt_mul hb'.le]
+      congr 1
+      linear_combination hUv
+    have s := Real.sqrt_pos.2 hb'
+    have hv' := abs_ne_zero.2 hv
+    have hd := (((hasStrictDerivAt_pow 2 v).const_mul (env "b")).const_add 1).sqrt hU.ne'
+    rw [e]
+    refine ⟨hv, hU.le, fun E hE hx => ?_, ⟨⟨h₂, k⟩, ⟨h₆.le, h₇.le⟩, mul_ne_zero s.ne' hv'⟩, _, hd,
+      ?_,
+      ?_⟩
+    · rw [hx, hE "b" (by decide) (by decide), e]
+      exact ⟨⟨⟨⟨hU.le, h₆.le⟩, hU.le, h₇.le⟩, mul_ne_zero hb hv⟩, by ring⟩
+    · simp [hb, hv, hy.ne']
+    · generalize Real.arcosh √(1 + env "b" * v ^ 2) ^ env "n" = T
+      generalize √(1 + env "b" * v ^ 2) = Y at *
+      generalize √(env "b") = S at *
+      field_simp
+      norm_num
+      ring
 
 end
 

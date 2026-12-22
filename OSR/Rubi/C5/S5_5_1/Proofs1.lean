@@ -16,6 +16,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.InverseTrigonometric
 public import OSRTest.Calculus
 public import OSR.Toolkit.ReciprocalSubstitution
+public import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section
@@ -287,6 +288,118 @@ theorem rule6_fractional_real : CRule.HoldsF rule6 .real :=
 
 theorem rule6_fractional_complex : CRule.HoldsF rule6 .complex :=
   rule6_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
+
+end
+
+/-! Substitutions with a factor that is constant over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule19_fractional_real : CRule.HoldsF rule19 .real :=
+  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
+    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 8)
+      rfl))
+    have hp₁ : ∃ k : ℤ, env "p" + 2⁻¹ = k := by
+      simpa [evalF, RealRule.pow_eq, Real.rpow_neg_one] using RealRule.int (H₀ _
+        (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨-1, fun v => v⁻¹, fun v hF => ?_⟩
+    dsimp only [rule19] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨k₁, ⟨hcv, w⟩, k⟩ := hF₀
+    have hv : v ≠ 0 := right_ne_zero_of_mul hcv
+    have hp := RealRule.half_not_int hp₁
+    have hU := RealRule.pos_of_not_int hp k₁
+    have hv' := abs_pos.2 hv
+    have eU : env "d" + env "e" * v ^ 2 = v ^ 2 * (env "e" + env "d" * (v ^ 2)⁻¹) := by
+      field_simp
+      ring
+    have hB : 0 < env "e" + env "d" * (v ^ 2)⁻¹ := by
+      rw [eU] at hU
+      exact (mul_pos_iff_of_pos_left (by positivity)).1 hU
+    have hk : ∃ k : ℤ, 2 * (env "p" + 1) = k := by
+      obtain ⟨j, hj⟩ := hp₁
+      exact ⟨2 * j + 1, by push_cast; rw [← hj]; ring⟩
+    have e₁ : (env "d" + env "e" * v ^ 2) ^ env "p" = (v ^ 2) ^ env "p" * (env "e" + env "d" * (v⁻¹)
+      ^ 2) ^ env "p" := by
+      rw [eU, Real.mul_rpow (by positivity) hB.le, inv_pow]
+    have e₂ : (v⁻¹) ^ (2 * (env "p" + 1)) = ((v ^ 2) ^ env "p")⁻¹ * (v⁻¹ * |v|⁻¹) := by
+      rw [RealRule.rpow_odd (inv_ne_zero hv) hk hp, inv_pow, Real.inv_rpow (by positivity), abs_inv]
+    have e₃ : v⁻¹ * (env "c")⁻¹ = (env "c" * v)⁻¹ := by rw [mul_inv, mul_comm]
+    have p₁ := Real.rpow_pos_of_pos (show 0 < v ^ 2 by positivity) (env "p")
+    have hB' : 0 < env "e" + env "d" * (v⁻¹) ^ 2 := by rwa [inv_pow]
+    rw [e₁, e₂, e₃]
+    refine ⟨hv, hv, fun E hE hx => ?_, ⟨⟨.inl hB', ⟨hc, w⟩, k⟩, .inr ⟨inv_ne_zero hv, hk⟩, by
+      positivity⟩, _,
+      RealRule.hasStrictDerivAt_inv hv, by simp [hv], ?_⟩
+    · rw [hx, Real.sqrt_sq_eq_abs]
+      exact ⟨⟨sq_nonneg v, hv⟩, by ring⟩
+    · generalize (v ^ 2) ^ env "p" = Q at *
+      generalize (env "e" + env "d" * (v⁻¹) ^ 2) ^ env "p" = B
+      generalize (env "a" + env "b" * Real.arccos (env "c" * v)⁻¹) ^ env "n" = T
+      have a₁ := abs_mul_abs_self v
+      generalize |v| = a at *
+      field_simp
+      linear_combination -(B * T) * a₁
+
+theorem rule20_fractional_real : CRule.HoldsF rule20 .real :=
+  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
+    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 8)
+      rfl))
+    have hp₁ : ∃ k : ℤ, env "p" + 2⁻¹ = k := by
+      simpa [evalF, RealRule.pow_eq, Real.rpow_neg_one] using RealRule.int (H₀ _
+        (List.mem_of_getElem? (i := 3) rfl))
+    refine ⟨-1, fun v => v⁻¹, fun v hF => ?_⟩
+    dsimp only [rule20] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    obtain ⟨k₁, ⟨hcv, w⟩, k⟩ := hF₀
+    have hv : v ≠ 0 := right_ne_zero_of_mul hcv
+    have hp := RealRule.half_not_int hp₁
+    have hU := RealRule.pos_of_not_int hp k₁
+    have hv' := abs_pos.2 hv
+    have eU : env "d" + env "e" * v ^ 2 = v ^ 2 * (env "e" + env "d" * (v ^ 2)⁻¹) := by
+      field_simp
+      ring
+    have hB : 0 < env "e" + env "d" * (v ^ 2)⁻¹ := by
+      rw [eU] at hU
+      exact (mul_pos_iff_of_pos_left (by positivity)).1 hU
+    have hk : ∃ k : ℤ, 2 * (env "p" + 1) = k := by
+      obtain ⟨j, hj⟩ := hp₁
+      exact ⟨2 * j + 1, by push_cast; rw [← hj]; ring⟩
+    have e₁ : (env "d" + env "e" * v ^ 2) ^ env "p" = (v ^ 2) ^ env "p" * (env "e" + env "d" * (v⁻¹)
+      ^ 2) ^ env "p" := by
+      rw [eU, Real.mul_rpow (by positivity) hB.le, inv_pow]
+    have e₂ : (v⁻¹) ^ (2 * (env "p" + 1)) = ((v ^ 2) ^ env "p")⁻¹ * (v⁻¹ * |v|⁻¹) := by
+      rw [RealRule.rpow_odd (inv_ne_zero hv) hk hp, inv_pow, Real.inv_rpow (by positivity), abs_inv]
+    have e₃ : v⁻¹ * (env "c")⁻¹ = (env "c" * v)⁻¹ := by rw [mul_inv, mul_comm]
+    have p₁ := Real.rpow_pos_of_pos (show 0 < v ^ 2 by positivity) (env "p")
+    have hB' : 0 < env "e" + env "d" * (v⁻¹) ^ 2 := by rwa [inv_pow]
+    rw [e₁, e₂, e₃]
+    refine ⟨hv, hv, fun E hE hx => ?_, ⟨⟨.inl hB', ⟨hc, w⟩, k⟩, .inr ⟨inv_ne_zero hv, hk⟩, by
+      positivity⟩, _,
+      RealRule.hasStrictDerivAt_inv hv, by simp [hv], ?_⟩
+    · rw [hx, Real.sqrt_sq_eq_abs]
+      exact ⟨⟨sq_nonneg v, hv⟩, by ring⟩
+    · generalize (v ^ 2) ^ env "p" = Q at *
+      generalize (env "e" + env "d" * (v⁻¹) ^ 2) ^ env "p" = B
+      generalize (env "a" + env "b" * Real.arcsin (env "c" * v)⁻¹) ^ env "n" = T
+      have a₁ := abs_mul_abs_self v
+      generalize |v| = a at *
+      field_simp
+      linear_combination -(B * T) * a₁
 
 end
 
