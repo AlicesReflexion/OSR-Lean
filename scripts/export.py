@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the proofs and export the interchange JSON (`just export`).
 
-    python3 scripts/export.py [OUT] [--full]
+    python3 scripts/export.py [OUT] [--full] [--built]
 
 OUT defaults to `generated`.  The Integration rules and the fractional-power records are not
 listed anywhere: the exporter reads `data/layout-v2.tsv` (one row per rule, variants included)
@@ -14,7 +14,8 @@ layout rows did not change since an earlier export is taken from the cache in
 (`just determinism` compares the two).  The cheap checks (which theorems exist, and where) run on
 every rule every time, so a proof in the wrong module is refused even when no key changed.
 
-The exporter's discovery code is the `OSRExport` library; this script builds it first.
+The exporter's discovery code is the `OSRExport` library; this script builds it first, unless
+`--built` says that the caller just did (starting Lake to find nothing to do takes 5 s).
 
 This script hands the exporter the parts of the cache keys that need no Lean: a SHA-256 over
 `scripts/Export.lean`, `OSRExport/Discovery.lean`, this script, the toolchain, the Lake manifest
@@ -33,6 +34,7 @@ Lean's own page-by-page reads of them took twice as long.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -189,7 +191,9 @@ def request(digest: str) -> dict:
     sources = source_modules()
     graph = {m: sorted({i for i in imports_of(p) if is_osr(i)}) for m, p in sources.items()}
     hasher = Hasher(CACHE / "hashes.json")
-    own = {m: hasher.module(m) for m in sources}
+    # Read and hash with a few threads (hashlib releases the interpreter lock).
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        own = dict(zip(sources, pool.map(hasher.module, sources)))
     keys: dict[str, str] = {}
 
     def key(m: str) -> str:
@@ -241,7 +245,8 @@ def restore() -> bool:
 
 def main(argv: list[str]) -> int:
     full = "--full" in argv
-    rest = [a for a in argv if a != "--full"]
+    built = "--built" in argv
+    rest = [a for a in argv if a not in ("--full", "--built")]
     if len(rest) > 1 or any(a.startswith("-") for a in rest):
         print(__doc__, file=sys.stderr)
         return 2
@@ -252,7 +257,7 @@ def main(argv: list[str]) -> int:
     digest = os.environ.get("OSR_SOURCE_DIGEST") or subprocess.run(
         ["bash", str(ROOT / "scripts" / "source-digest.sh")], check=True, capture_output=True,
         text=True).stdout.strip()
-    if subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT).returncode != 0:
+    if not built and subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT).returncode != 0:
         print("could not build the OSRExport library", file=sys.stderr)
         return 1
     if not restore():

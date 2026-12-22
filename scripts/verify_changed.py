@@ -9,7 +9,7 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
 
 1. scan the added lines of changed Lean files for `sorry`, `admit`, `axiom`, `native_decide`,
    `implemented_by`, `extern` and `unsafe`;
-2. write the generated module lists (`scripts/aggregate.py`) and build `OSR` and `OSRTest`
+2. write the generated module lists (`scripts/aggregate.py`) and build `OSR`, `OSRTest`, and `OSRExport`
    (the tests run at elaboration); Lake rebuilds only modules whose inputs changed;
 3. only with `--replay`: replay the changed OSR modules with `leanchecker`, `OSR_CHECK_JOBS` at
    a time (default 1; each replay needs about 3 GB), plus the generated module list when
@@ -157,7 +157,7 @@ def main(argv: list[str]) -> int:
     if Path(ROOT / out).exists():
         shutil.rmtree(ROOT / out)
     export = subprocess.Popen(
-        [sys.executable, "scripts/export.py", out] + (["--full"] if a.full_export else []),
+        [sys.executable, "scripts/export.py", out, "--built"] + (["--full"] if a.full_export else []),
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
     def replay(m: str) -> tuple[str, int, str]:

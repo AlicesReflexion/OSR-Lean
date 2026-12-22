@@ -8,6 +8,4 @@ cd "$(dirname "$0")/.."
   find OSR -name '*.lean' -print
   printf '%s\n' OSR.lean lakefile.toml lake-manifest.json lean-toolchain scripts/Export.lean \
     OSRExport/Discovery.lean data/layout-v2.tsv data/no-instance.tsv data/not-migrated.tsv data/rule-notes.tsv
-} | LC_ALL=C sort | while read -r f; do
-  printf '%s  %s\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$f"
-done | sha256sum | cut -d' ' -f1
+} | LC_ALL=C sort | tr '\n' '\0' | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
