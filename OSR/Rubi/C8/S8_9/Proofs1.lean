@@ -470,6 +470,88 @@ theorem rule9_v2fractional_complex :
   ⟨supported_complex, fun E hE => rule9_holdsF
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)⟩
 
+/-- RUBI 8.9 #11, corrected: the result is `e^{W(a+b x)}/(b d)`, which equals RUBI's `(a+b x)/(b d W(a+b x))`
+where `W(a+b x) ≠ 0`; and `b ≠ 0` is appended. -/
+def rule11_corrected : CRule where
+  id := "integration.rubi_8_9_r11_corrected"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:11"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))) (.int (-1))))
+  result := (.app2 .mul (.app1 .exp (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.app2 .mul (.var "b") (.var "d")) (.int (-1))))
+  independent := ["d", "a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
+  priority := 208052
+  description := "RUBI 8.9 #11"
+  provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:11" "8 Special functions/8.9 Product logarithm function.m#11"
+
+/-- The heads `rule11_corrected` uses, with their registered meanings. -/
+noncomputable def rule11_corrected.heads : List OSR.HeadSem := rule11.heads
+
+/-- `hexp` and `hW` are the derivatives of the exponential and of the product logarithm. -/
+theorem rule11_corrected_holdsF (K : PowerCalc I P) (wc : ProductLogCalc I W D)
+    (hexp : ∀ u, HasDerivAt I.exp (I.exp u) u ∧ I.exp u ≠ 0)
+    (hW : ∀ z ∈ D, HasDerivAt W (1 / (I.exp (W z) * (1 + W z))) z) :
+    AntiderivHoldsUnderF I P "x" rule11_corrected.conditions
+      rule11_corrected.body
+      rule11_corrected.result := by
+  intro env hcs t hF
+  simp [rule11_corrected, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom,
+    K.pow_neg_one] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d at *
+  obtain ⟨hD, hQ⟩ := hF
+  have hq := K.ne_of_closed_neg_one hQ.self_of_nhds
+  have hd : d ≠ 0 := fun h => hq (by rw [h]; ring)
+  have hw1 := wc.one_add_ne _ hD.self_of_nhds
+  have he := (hexp (W (a + b * t))).2
+  refine ⟨by tauto, ?_⟩
+  have hf : HasDerivAt (fun v => a + b * v) b t := by
+    simpa using ((hasDerivAt_id t).const_mul b).const_add a
+  have H := (chain (f := fun v => W (a + b * v)) (hexp _).1
+    (chain (f := fun v => a + b * v) (hW _ hD.self_of_nhds) hf)).mul_const (d⁻¹ * b⁻¹)
+  refine H.congr_deriv ?_
+  rw [show d + d * W (a + b * t) = d * (1 + W (a + b * t)) by ring]
+  field_simp
+
+theorem rule11_corrected_v2fractional_real :
+    CRule.HoldsFX rule11_corrected.heads rule11_corrected .real :=
+  ⟨supported_real, fun E hE => rule11_corrected_holdsF
+    (PowerCalc.realWith E) (ProductLogCalc.real hE)
+    (fun u => ⟨Real.hasDerivAt_exp u, (Real.exp_pos u).ne'⟩)
+    (fun _ hz => Heads.hasDerivAt_realProductLog hz)⟩
+
+theorem rule11_corrected_v2fractional_complex :
+    CRule.HoldsFX rule11_corrected.heads rule11_corrected .complex :=
+  ⟨supported_complex, fun E hE => rule11_corrected_holdsF
+    (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
+    (fun u => ⟨Complex.hasDerivAt_exp u, Complex.exp_ne_zero u⟩)
+    (fun _ hz => Heads.hasDerivAt_complexProductLog hz)⟩
+
+theorem rule11_fails (K : PowerCalc I P) (wc : ProductLogCalc I W D) (h0 : D ∈ 𝓝 0)
+    (hW : W 0 = 0) : ¬ AntiderivHoldsUnderF I P "x" rule11.conditions
+      rule11.body rule11.result := by
+  have h3 : ∀ p, ¬ P.powDefined 0 p := fun p h => K.ne_zero _ _ h rfl
+  refine not_antiderivHoldsUnderF_result (fun s => if s = "a" then 0 else 1) 0 ?_ ?_ ?_
+  · simp [rule11]
+  · filter_upwards [h0] with v hv
+    simp [rule11, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom, hv, wc.one_add_ne v hv]
+  · simp [rule11, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom, hW, h3]
+
+/-- 8.9 #11 fails over `ℝ` at `a = 0`, `b = d = 1`, at `x = 0`: the integrand
+`1/(1 + W(x))` is defined there, and the result `x/W(x)` is `0/0`. -/
+theorem rule11_v2fractional_counterexample_real : ¬ CRule.HoldsFX rule11.heads rule11 .real := by
+  rintro ⟨hsup, h⟩
+  obtain ⟨E, hE⟩ := admits_nonempty HeadSem.real rule11.heads hsup
+  exact rule11_fails (PowerCalc.realWith E) (ProductLogCalc.real hE)
+    (Ioi_mem_nhds (neg_lt_zero.2 (Real.exp_pos (-1)))) realProductLog_zero (h E hE)
+
+/-- 8.9 #11 fails over `ℂ` at `a = 0`, `b = d = 1`, at `x = 0`: the integrand
+`1/(1 + W(x))` is defined there, and the result `x/W(x)` is `0/0`. -/
+theorem rule11_v2fractional_counterexample_complex : ¬ CRule.HoldsFX rule11.heads rule11 .complex := by
+  rintro ⟨hsup, h⟩
+  obtain ⟨E, hE⟩ := admits_nonempty HeadSem.complex rule11.heads hsup
+  exact rule11_fails (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
+    (((isOpen_lt continuous_const Complex.continuous_re).union
+      (isOpen_ne_fun Complex.continuous_im continuous_const)).mem_nhds zero_mem_complex) complexProductLog_zero (h E hE)
+
 /-- RUBI 8.9 #12, corrected: the first term is `x / d`; RUBI has `d x`. -/
 def rule12_corrected : CRule where
   id := "integration.rubi_8_9_r12_corrected"; legacyId := some "rubi:8 Special functions/8.9 Product logarithm function:12"

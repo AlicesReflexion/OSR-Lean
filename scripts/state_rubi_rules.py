@@ -160,13 +160,16 @@ HEADS = {
     "rubi1#FresnelS": ("OSR.Heads.fresnelS", "OSR.Heads.FresnelS", ("real", "complex")),
     "rubi1#FresnelC": ("OSR.Heads.fresnelC", "OSR.Heads.FresnelC", ("real", "complex")),
     "rubi1#ProductLog": ("OSR.Heads.productLog", "OSR.Heads.ProductLog", ("real", "complex")),
+    "rubi1#PolyLog": ("OSR.Heads.polyLog", "OSR.Heads.PolyLog", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 # Rubi helpers on one value, read as point heads.
 POINT_HEADS = {"Denominator": "rubi1#Denominator", "Numerator": "rubi1#Numerator",
                "Gamma": "hypergeo0#gamma", "Erf": "rubi1#Erf", "Erfc": "rubi1#Erfc",
                "Erfi": "rubi1#Erfi", "FresnelS": "rubi1#FresnelS", "FresnelC": "rubi1#FresnelC",
-               "ProductLog": "rubi1#ProductLog"}
+               "ProductLog": "rubi1#ProductLog", "PolyLog": "rubi1#PolyLog"}
+# Point heads with more than one argument, and how many they take.
+POINT_ARITY = {"PolyLog": 2}
 # Guards: tests that only steer Rubi between rules by the form of terms and imply nothing about
 # values (docs/core-v2.md, section 1); read as satisfied, whatever their polarity, and recorded
 # in a `syntactic:` finding.
@@ -507,8 +510,8 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
                               "FreeQ test for it)")
         k = ctx.integer_part(arg)
         return k if head == "IntPart" else _add(arg, _mul(("int", -1), k))
-    if head in POINT_HEADS and len(args) == 1:
-        return ("head", POINT_HEADS[head], [c(args[0])])
+    if head in POINT_HEADS and len(args) == POINT_ARITY.get(head, 1):
+        return ("head", POINT_HEADS[head], [c(a) for a in args])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
         return ("bind", "rubi1#" + head, ctx.x, [c(args[0]), c(args[1])], [("var", ctx.x)])
     if head in ("Coeff", "Coefficient") and len(args) == 3 and is_x(args[1], ctx) and not (

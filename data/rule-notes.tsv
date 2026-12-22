@@ -2880,6 +2880,21 @@
 =2879	matching: the optional wildcards c., a., n. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 =2880	matching: the optional wildcards m., c., a., n., p. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 =2881	matching: the optional wildcards m., c., a., n. and d. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2882	matching: the optional wildcards f., g., m., e., c., a., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2883	independence: k is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.
+=2884	matching: the optional wildcards c., a., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2885	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#PolyLog). CRule.Holds and CRule.HoldsF do not apply to it.
+=2886	conditions: RUBI's IGtQ[k, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2887	function metavariables: RUBI's k may depend on x; it is stated as function metavariables (Expr.fn) applied to its arguments, so the statement covers every function, with every domain.
+=2888	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i and rubi1#PolyLog), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=2889	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; GtQ[d, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2890	conditions: RUBI's EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[d, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2891	matching: the optional wildcards a., b., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2892	matching: the optional wildcards d., m., a., b., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2893	matching: the optional wildcards g., h., f., d., e., n., c., a. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2894	conditions: RUBI's EqQ[Add[c, e], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=2895	matching: the optional wildcards m., g., h., f., d., e., n., c., a. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=2896	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#PolyQ and rubi1#PolyLog). CRule.Holds and CRule.HoldsF do not apply to it.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -3230,7 +3245,7 @@ integration.rubi_3_1_2_r11	=13	=399
 integration.rubi_3_2_1_r12	=400	=13	conditions: RUBI's EqQ[Add[n, mn], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=401
 integration.rubi_3_2_1_r2	=402	=13	=403	=404
 integration.rubi_3_2_2_r17	=405	=13	=406	=407
-integration.rubi_3_5_r8	=408	=85	=13	conditions: RUBI's GtQ[m, 0]; NeQ[d, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards f., g., m., e., c., a., b. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_5_r8	=408	=85	=13	conditions: RUBI's GtQ[m, 0]; NeQ[d, 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2882
 integration.rubi_1_2_3_4_r34	=409	=13	=410	=411
 integration.rubi_1_2_3_4_r40	=377	=13	=412	=389
 integration.rubi_1_2_3_4_r61	=409	=13	=413	=414
@@ -10771,7 +10786,7 @@ integration.rubi_4_1_9_r34	=2397	=2398	=2640	=13	=2661	=77	=2660
 integration.rubi_4_1_10_r9	=2397	=2398	=2662	=13	=2663	=889
 integration.rubi_4_1_10_r10	=2397	=2398	=2662	=13	=2663	=889
 integration.rubi_4_1_10_r11	=2397	=2398	=2662	=13	conditions: RUBI's ComplexFreeQ[f]; NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
-integration.rubi_4_1_10_r12	=2397	=2584	=13	conditions: RUBI's IntegerQ[Multiply[2, k]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	independence: k is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.	=2664
+integration.rubi_4_1_10_r12	=2397	=2584	=13	conditions: RUBI's IntegerQ[Multiply[2, k]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2883	=2664
 integration.rubi_4_1_10_r13	=2397	=2584	=13	=768
 integration.rubi_4_1_10_r17	=2397	=2398	=2665	=13	conditions: RUBI's IGtQ[n, 1]; Or[Not[RationalQ[m]], And[GeQ[m, -1], LtQ[m, 1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=818
 integration.rubi_4_1_10_r18	=2397	=2398	=2665	=13	conditions: RUBI's IGtQ[n, 1]; GeQ[m, -2]; LtQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=818
@@ -11638,7 +11653,7 @@ integration.rubi_8_2_r54	=2397	=2843	=13	=58	=112
 integration.rubi_8_2_r55	=2397	=2844	=13	=58	=112
 integration.rubi_8_9_r1	=2397	=2871	=13	=132	=71	=528
 integration.rubi_8_9_r1_nondegenerate	strengthened: the condition b ≠ 0 is appended. It excludes the degenerate case of the counterexample to integration.rubi_8_9_r1, which stays refuted.
-integration.rubi_8_9_r2	=2397	=2871	=13	conditions: RUBI's Not[LtQ[p, -1]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards c., a., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_9_r2	=2397	=2871	=13	conditions: RUBI's Not[LtQ[p, -1]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	=2884
 integration.rubi_8_9_r2_nondegenerate	strengthened: the condition b ≠ 0 is appended. It excludes the degenerate case of the counterexample to integration.rubi_8_9_r2, which stays refuted.
 integration.rubi_8_9_r3	=2397	=2871	=13	=86	=85	=1664	matching: the optional wildcards e., f., m., c., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_8_9_r4	=2397	=2871	=13	conditions: RUBI's Or[EqQ[Multiply[n, Add[p, Multiply[-1, 1]]], -1], And[IntegerQ[Add[p, Multiply[-1, 1, Power[2, -1]]]], EqQ[Multiply[n, Add[p, Multiply[-1, 1, Power[2, -1]]]], -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2872
@@ -11650,6 +11665,7 @@ integration.rubi_8_9_r8_nondegenerate	strengthened: the condition m + n*p + 1 �
 integration.rubi_8_9_r9	=2397	=2871	=2445	=13	=2874
 integration.rubi_8_9_r10	=2397	=2871	=13	conditions: RUBI's ILtQ[n, 0]; IntegerQ[m]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=104	=2874
 integration.rubi_8_9_r11	=2397	=2871	=2225
+integration.rubi_8_9_r11_corrected	corrected: the result is E^ProductLog[a + b*x]/(b*d), which equals RUBI's (a + b*x)/(b*d*ProductLog[a + b*x]) where ProductLog[a + b*x] is not 0 and is also defined where a + b*x = 0; the condition NeQ[b, 0] (relation1#neq) is appended. RUBI's rule stays refuted.
 integration.rubi_8_9_r12	=2397	=2871	=13	=279
 integration.rubi_8_9_r12_corrected	corrected: the first term of the result is x/d, since ProductLog/(d + d ProductLog) = 1/d - 1/(d + d ProductLog); RUBI has d*x, and that rule stays refuted.
 integration.rubi_8_9_r13	=2397	=2871	=13	=46	=71	=2875
@@ -11683,3 +11699,67 @@ integration.rubi_8_9_r39	=2397	=2876	conditions: RUBI's NeQ[m, -1]; IntegerQ[Add
 integration.rubi_8_9_r40	=2397	=2871	=13	conditions: RUBI's NeQ[m, -1]; GtQ[Simplify[Add[p, Multiply[Add[m, 1], Power[n, -1]]]], 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1657	=2880
 integration.rubi_8_9_r41	=2397	=2871	=13	conditions: RUBI's NeQ[m, -1]; LtQ[Simplify[Add[p, Multiply[Add[m, 1], Power[n, -1]]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1657	=2880
 integration.rubi_8_9_r43	=2397	=2871	=13	conditions: RUBI's NeQ[m, -1]; IntegerQ[m]; LtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=104	=2880
+integration.rubi_3_1_3_r2	=2397	=2885	conditions: RUBI's EqQ[Add[e, Multiply[c, d]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=461
+integration.rubi_3_1_5_r32	=2397	=2885	=13	conditions: RUBI's IGtQ[p, 0]; EqQ[Multiply[d, e], 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards d., f., m., a., b., c., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_1_5_r36	=2397	=2885	=13	=2886	=2883	=157
+integration.rubi_3_1_5_r37	=2397	=2885	=2887	=13	=1765	=179
+integration.rubi_3_1_5_r38	=2397	=2885	=13	=46	=71	=179
+integration.rubi_3_1_5_r38_nondegenerate	strengthened: the condition NeQ[q, 0] (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_1_5_r38, which stays refuted.
+integration.rubi_3_1_5_r39	=2397	=2885	=13	=132	=71	=179
+integration.rubi_3_1_5_r39_nondegenerate	strengthened: the conditions NeQ[b, 0]; NeQ[n, 0] (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_1_5_r39, which stays refuted.
+integration.rubi_3_1_5_r40	=2397	=2885	=13	=2886	=2883	matching: the optional wildcards d., m., e., q., a., b., c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_1_5_r41	=2397	=2885	=2887	=13	=1765	matching: the optional wildcards d., m., e., q., a., b., c., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_3_r3	=2397	=2885	conditions: RUBI's EqQ[Multiply[c, d], 1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards c., e. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_3_r3_nondegenerate	strengthened: the condition NeQ[n, 0] (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_3_3_r3, which stays refuted.
+integration.rubi_3_3_r41	=2397	=2885	=64	=24
+integration.rubi_3_3_r48	=2397	=2885	=13	conditions: RUBI's EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0]; IGtQ[p, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards i., a., b., c., e., n., p. and g. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_3_5_r7	=2397	=2885	=13	=767	=85	=2882
+integration.rubi_5_3_3_r5	=2397	=2888	=2759	=70
+integration.rubi_5_3_3_r6	=2397	=2888	=2759	=70
+integration.rubi_5_3_3_r7	=2397	=2888	=2759	=70
+integration.rubi_5_3_3_r8	=2397	=2888	=2759	=70
+integration.rubi_5_3_4_r17	=2397	=2888	=2889	=70
+integration.rubi_5_3_4_r18	=2397	=2888	=2889	=70
+integration.rubi_5_3_4_r83	=2397	=2888	=2889	=70
+integration.rubi_5_3_4_r84	=2397	=2888	=2889	=70
+integration.rubi_7_3_1_u_r3	=2397	=2885	=37
+integration.rubi_7_3_1_u_r4	=2397	=2885	=37
+integration.rubi_7_3_1_r13	=2397	=2885	=561	=70
+integration.rubi_7_3_1_r14	=2397	=2885	=561	=70
+integration.rubi_7_3_1_r15	=2397	=2885	=561	=70
+integration.rubi_7_3_1_r16	=2397	=2885	=561	=70
+integration.rubi_7_3_1_r37	=2397	=2888	=2890	=70
+integration.rubi_7_3_1_r38	=2397	=2888	=2890	=70
+integration.rubi_7_3_1_r103	=2397	=2885	=2890	=70
+integration.rubi_7_3_1_r104	=2397	=2885	=2890	=70
+integration.rubi_8_8_r1	=2397	=2885	=13	=626	=77	=2891
+integration.rubi_8_8_r2	=2397	=2885	=13	=473	=77	=2891
+integration.rubi_8_8_r2_nondegenerate	strengthened: the conditions NeQ[p, 0]; NeQ[q, 0] (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_8_8_r2, which stays refuted.
+integration.rubi_8_8_r3	=2397	=2885	=13	=1765	=2891
+integration.rubi_8_8_r4	=2397	=2885	conditions: RUBI's EqQ[Multiply[b, d], Multiply[a, e]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards c., a., b., p., d. and e. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r4_nondegenerate	strengthened: the conditions NeQ[e, 0]; NeQ[p, 0] (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_8_8_r4, which stays refuted.
+integration.rubi_8_8_r5	=2397	=2885	=2891
+integration.rubi_8_8_r5_nondegenerate	strengthened: the conditions NeQ[p, 0]; NeQ[q, 0] (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_8_8_r5, which stays refuted.
+integration.rubi_8_8_r6	=2397	=2885	=13	conditions: RUBI's NeQ[m, -1]; GtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=2892
+integration.rubi_8_8_r7	=2397	=2885	=13	conditions: RUBI's NeQ[m, -1]; LtQ[n, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=2892
+integration.rubi_8_8_r7_nondegenerate	strengthened: the conditions NeQ[p, 0]; NeQ[q, 0] (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_8_8_r7, which stays refuted.
+integration.rubi_8_8_r8	=2397	=2885	=13	=1765	=2892
+integration.rubi_8_8_r9	=2397	=2885	=2445	=13	conditions: RUBI's GtQ[r, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards c., m., r., a., b., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r9_nondegenerate	strengthened: p is declared independent of x (RUBI's FreeQ list omits p, and the rule treats p as a constant), and the conditions NeQ[p, 0]; NeQ[q, 0] (relation1#neq) are appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the counterexample to integration.rubi_8_8_r9, which stays refuted.
+integration.rubi_8_8_r10	=2397	=2885	=13	=626	=77	=2884
+integration.rubi_8_8_r11	=2397	=2885	=13	conditions: RUBI's EqQ[Add[Multiply[c, Add[Multiply[b, d], Multiply[-1, a, e]]], e], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=323
+integration.rubi_8_8_r12	=2397	=2885	=13	conditions: RUBI's NeQ[Add[Multiply[c, Add[Multiply[b, d], Multiply[-1, a, e]]], e], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=323
+integration.rubi_8_8_r13	=2397	=2885	=13	=58	matching: the optional wildcards d., e., m., c., a. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r14	=2397	=2885	=13	conditions: RUBI's GtQ[n, 0]; IntegerQ[m]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=104	=1664	matching: the optional wildcards m., c., a., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r15	=2397	=2885	=13	=1664	=2893
+integration.rubi_8_8_r16	=2397	=2885	=2894	=32
+integration.rubi_8_8_r17	=2397	=2885	=13	=2894	matching: the optional wildcards h., e. and c. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r18	=2397	=2885	=13	=2769	=85	=1664	=2895
+integration.rubi_8_8_r23	=2397	=2896	=2418	=2498	=13	=2426	=1664	=1670	=2893
+integration.rubi_8_8_r19	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#PolyQ, rubi1#Coeff, and rubi1#PolyLog). CRule.Holds and CRule.HoldsF do not apply to it.	=2418	=13	conditions: RUBI's PolyQ[Px, x]; ILtQ[m, 0]; EqQ[Add[c, e], 0]; NeQ[Coeff[Px, x, Add[Multiply[-1, m], Multiply[-1, 1]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	matching: the optional wildcards g., h., e. and c. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r24	=2397	=2896	=2418	=2498	=13	conditions: RUBI's PolyQ[Px, x]; IntegerQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1664	=1670	=2895
+integration.rubi_8_8_r20	=2397	=2896	=2418	=13	=2426	=1765	matching: the optional wildcards Px., g., h., f., d., e., n., c., a. and b. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r21	=2397	=2885	matching: the optional wildcards d., c., a., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r21_nondegenerate	strengthened: the condition NeQ[b*c*p*Log[F], 0] (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_8_8_r21, which stays refuted.
+integration.rubi_8_8_r22	=2397	=2885	=13	=767	=85	matching: the optional wildcards e., f., m., d., c., a., b. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+integration.rubi_8_8_r22_nondegenerate	strengthened: the condition NeQ[b*c*p*Log[F], 0] (relation1#neq) is appended to the converted v0.1 conditions. This corrected variant is not RUBI's rule as stated: it excludes the degenerate case of the counterexample to integration.rubi_8_8_r22, which stays refuted.
