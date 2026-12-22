@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
@@ -4869,3 +4870,55 @@ theorem OSR.Rubi.S7_3_4.rule77_listRule69_real : OSR.Rubi.S7_3_4.rule77_listRule
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_4.rule77_listRule89Section7_3_1_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S7_3_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule65_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule65.conditions rule65.body rule65.result rule65.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule65, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_one, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, rfl⟩, -, H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨⟨H6, H7⟩, H8⟩ := hF
+  have hp1 := L.int_pow (v := x) (e := (k1 : 𝕜)) (r := x ^ k1) k1 (L.pow.ne_zero _ _ H6)
+      (by ring) (rfl)
+  simp only [hp1.2]
+  refine ⟨⟨H7, hp1.1, H8⟩, ?_⟩
+  ring
+
+theorem rule65_fractional_real : rule65.HoldsF .real := rule65_linear Laws.real
+
+theorem rule65_fractional_complex : rule65.HoldsF .complex := rule65_linear Laws.complex
+
+theorem rule66_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule66.conditions rule66.body rule66.result rule66.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule66, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_one, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, rfl⟩, -, H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨⟨H6, H7, H8⟩, H9⟩ := hF
+  have hp1 := L.int_pow (v := x) (e := (k1 : 𝕜)) (r := x ^ k1) k1 (L.pow.ne_zero _ _ H6)
+      (by ring) (rfl)
+  simp only [hp1.2]
+  refine ⟨⟨⟨H7, H8⟩, hp1.1, H9⟩, ?_⟩
+  ring
+
+theorem rule66_fractional_real : rule66.HoldsF .real := rule66_linear Laws.real
+
+theorem rule66_fractional_complex : rule66.HoldsF .complex := rule66_linear Laws.complex
+
+end
+
+end OSR.Rubi.S7_3_4

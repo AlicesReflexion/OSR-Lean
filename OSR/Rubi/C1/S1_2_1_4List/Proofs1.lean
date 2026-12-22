@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import OSR.Rubi.C1.S1_1_2_9.Proofs3
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -785,3 +786,199 @@ theorem OSR.Rubi.S1_2_1_4List.listRule4_real : OSR.Rubi.S1_2_1_4List.listRule4.H
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_1_4List.listRule4_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_1_4List.listRule4, OSR.Rubi.S1_2_1_4List.listRule4_nondegenerate]) (by simp)
     OSR.Rubi.S1_2_1_4List.listRule4_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_1_4List
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem listRule3_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule3.conditions listRule3.body listRule3.result listRule3.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule3, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "n" = n,
+      env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨H1, H2, hq1, ⟨k1, rfl⟩, -, H3, H4, H5, H6, H7, H8, H9, H10⟩ := hc
+  have hn1 : e ^ 2 ≠ 0 := by
+    rw [show e ^ 2 = e ^ 2 by ring]
+    exact pow_ne_zero _ H4
+  obtain rfl : a = d * (b * e - c * d) / e ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨⟨H11, H12⟩, H13⟩ := hF
+  have hn2 : b * e - c * d + c * e * x ≠ 0 := fun h => (L.pow.ne_zero _ _ H13) (by
+    rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (b * e - c * d + c * e * x)
+        * ((d + e * x) / e ^ 2) by (field_simp; ring), h, zero_mul])
+  have hz1 : e ^ (-(2 * k1)) = ((e ^ k1) ^ 2)⁻¹ := zpow_shift (n := k1) H4 (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hp1 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 + b * x + c
+      * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e * x) ^ k1 * (b * e - c * d + c * e * x) ^ k1
+      * ((e ^ k1) ^ 2)⁻¹) k1 (L.pow.ne_zero _ _ H13)
+      (by ring) (by
+      rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (d + e * x) * (b * e - c * d + c
+          * e * x) * e ^ (-2 : ℤ) by (field_simp; ring), mul_zpow, mul_zpow, ← zpow_mul e,
+          show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1])
+  have hb1 : (d + e * x) ^ k1 = (d + e * x) ^ k1 := rfl
+  have hp2 := L.shift (v := d + e * x) (e := m + (k1 : 𝕜)) (r := P.pow (d + e * x) m * (d + e
+      * x) ^ k1) 1 k1 H11 rfl
+      (by push_cast; ring) (by rw [hb1]; simp only [zpow_ofNat, pow_one])
+  have hn3 : d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x ≠ 0 := by
+    rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x = ((b * e - c * d + c * e
+        * x)) / (e ^ 2) by (field_simp)]
+    exact div_ne_zero (hn2) (pow_ne_zero _ H4)
+  have hp3 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹
+      * x) (e := (k1 : 𝕜)) (r := (b * e - c * d + c * e * x) ^ k1 * ((e ^ k1) ^ 2)⁻¹) k1 (hn3)
+      (by ring) (by
+      rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x = (b * e - c * d + c * e * x)
+          * e ^ (-2 : ℤ) by (field_simp), mul_zpow, ← zpow_mul e,
+          show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1])
+  simp only [hp1.2, hp2.2, hp3.2]
+  refine ⟨⟨⟨hp2.1, H12⟩, ⟨H3, H4⟩, hp3.1⟩, ?_⟩
+  ring
+
+theorem listRule3_fractional_real : listRule3.HoldsF .real := listRule3_linear Laws.real
+
+theorem listRule3_fractional_complex : listRule3.HoldsF .complex := listRule3_linear Laws.complex
+
+theorem listRule5_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule5.conditions listRule5.body listRule5.result listRule5.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule5, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "n" = n, env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d,
+      env "e" = e at *
+  obtain ⟨H1, hq1, -, -, -, -, -, H2, H3, H4, H5, H6⟩ := hc
+  have hn1 : e ^ 2 ≠ 0 := by
+    rw [show e ^ 2 = e ^ 2 by ring]
+    exact pow_ne_zero _ H6
+  obtain rfl : a = d * (b * e - c * d) / e ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.shift (v := d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2) (e := p + -1
+      * 1) (r := P.pow (d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2) p * (d * (b * e - c
+      * d) / e ^ 2 + b * x + c * x ^ 2)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2]
+  refine ⟨⟨⟨H7, H5, H6⟩, hp1.1⟩, ?_⟩
+  have hx1 : d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 ≠ 0 := (L.pow.ne_zero _ _ H8)
+  generalize P.pow x n = X1 at *
+  generalize P.pow (d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2) p = X2 at *
+  generalize eD1 : d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = D1 at *
+  generalize eD2 : d + e * x = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem listRule5_fractional_real : listRule5.HoldsF .real := listRule5_linear Laws.real
+
+theorem listRule5_fractional_complex : listRule5.HoldsF .complex := listRule5_linear Laws.complex
+
+theorem listRule6_old_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule6_old.conditions listRule6_old.body listRule6_old.result listRule6_old.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule6_old, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "n" = n, env "a" = a, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨hq1, -, -, -, -, -, H1, H2, H3, H4, H5⟩ := hc
+  have hn1 : e ^ 2 ≠ 0 := by
+    rw [show e ^ 2 = e ^ 2 by ring]
+    exact pow_ne_zero _ H5
+  obtain rfl : a = -(c * d ^ 2) / e ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨⟨H6, H7⟩, H8⟩ := hF
+  have hp1 := L.shift (v := -(c * d ^ 2) / e ^ 2 + c * x ^ 2) (e := p + -1 * 1) (r := P.pow (-(c
+      * d ^ 2) / e ^ 2 + c * x ^ 2) p * (-(c * d ^ 2) / e ^ 2 + c * x ^ 2)⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2]
+  refine ⟨⟨⟨H6, H4, H5⟩, hp1.1⟩, ?_⟩
+  have hx1 : -(c * d ^ 2) / e ^ 2 + c * x ^ 2 ≠ 0 := (L.pow.ne_zero _ _ H7)
+  generalize P.pow x n = X1 at *
+  generalize P.pow (-(c * d ^ 2) / e ^ 2 + c * x ^ 2) p = X2 at *
+  generalize eD1 : -(c * d ^ 2) / e ^ 2 + c * x ^ 2 = D1 at *
+  generalize eD2 : d + e * x = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem listRule6_old_fractional_real : listRule6_old.HoldsF .real := listRule6_old_linear Laws.real
+
+theorem listRule6_old_fractional_complex : listRule6_old.HoldsF .complex := listRule6_old_linear Laws.complex
+
+theorem listRule7_old_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule7_old.conditions listRule7_old.body listRule7_old.result listRule7_old.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule7_old, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "n" = n,
+      env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨H1, H2, hq1, -, ⟨k1, rfl⟩, -, ⟨k2, rfl⟩, -, H3, H4, H5, H6, H7, H8⟩ := hc
+  have hn1 : e ^ 2 ≠ 0 := by
+    rw [show e ^ 2 = e ^ 2 by ring]
+    exact pow_ne_zero _ H4
+  obtain rfl : a = d * (b * e - c * d) / e ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨⟨H9, H10⟩, H11⟩ := hF
+  have hp1 := L.int_pow (v := d + e * x) (e := (k1 : 𝕜)) (r := (d + e
+      * x) ^ k1) k1 (L.pow.ne_zero _ _ H9)
+      (by ring) (rfl)
+  have hp2 := L.int_pow (v := f + g * x) (e := (k2 : 𝕜)) (r := (f + g
+      * x) ^ k2) k2 (L.pow.ne_zero _ _ H10)
+      (by ring) (rfl)
+  have hn2 : b * e - c * d + c * e * x ≠ 0 := fun h => (L.pow.ne_zero _ _ H11) (by
+    rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (b * e - c * d + c * e * x)
+        * ((d + e * x) / e ^ 2) by (field_simp; ring), h, zero_mul])
+  have hn3 : d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * x * e⁻¹ ≠ 0 := by
+    rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * x * e⁻¹ = ((b * e - c * d + c * e
+        * x)) / (e ^ 2) by (field_simp)]
+    exact div_ne_zero (hn2) (pow_ne_zero _ H4)
+  have hz1 : (b * e - c * d + c * e * x) ^ (-k1) = ((b * e - c * d + c * e
+      * x) ^ k1)⁻¹ := zpow_shift (n := k1) hn2 (-1) 0 (by ring) (by simp only [zpow_neg,
+      zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hz2 : e ^ (2 * k1) = (e ^ k1) ^ 2 := zpow_shift (n := k1) H4 2 0 (by ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp3 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * x * e⁻¹) (e := -1
+      * (k1 : 𝕜)) (r := ((b * e - c * d + c * e * x) ^ k1)⁻¹ * (e ^ k1) ^ 2) (-k1) (hn3)
+      (by push_cast; ring) (by
+      rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * x * e⁻¹ = (b * e - c * d + c * e * x)
+          * e ^ (-2 : ℤ) by (field_simp), mul_zpow, ← zpow_mul e,
+          show (-2 : ℤ) * (-k1) = 2 * k1 by ring, hz1, hz2])
+  have hz3 : e ^ (-(2 * k1)) = ((e ^ k1) ^ 2)⁻¹ := zpow_shift (n := k1) H4 (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hb1 : (d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2) ^ k1 = (d + e * x) ^ k1 * (b
+      * e - c * d + c * e * x) ^ k1 * ((e ^ k1) ^ 2)⁻¹ := by
+    rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (d + e * x) * (b * e - c * d + c
+        * e * x) * e ^ (-2 : ℤ) by (field_simp; ring), mul_zpow, mul_zpow, ← zpow_mul e,
+        show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz3]
+  have hp4 := L.shift (v := d * (b * e - c * d) / e ^ 2 + b * x + c
+      * x ^ 2) (e := (k1 : 𝕜) + p) (r := P.pow (d * (b * e - c * d) / e ^ 2 + b * x + c
+      * x ^ 2) p * ((d + e * x) ^ k1 * (b * e - c * d + c * e * x) ^ k1
+      * ((e ^ k1) ^ 2)⁻¹)) 1 k1 H11 rfl
+      (by push_cast; ring) (by rw [hb1]; simp only [zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  refine ⟨⟨⟨⟨⟨H3, H4⟩, hp3.1⟩, hp2.1⟩, hp4.1⟩, ?_⟩
+  have hx1 : (b * e - c * d + c * e * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 hn2)
+  have hx2 : e ^ k1 ≠ 0 := (zpow_ne_zero k1 H4)
+  generalize P.pow (d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2) p = X1 at *
+  generalize (d + e * x) ^ k1 = X2 at *
+  generalize (f + g * x) ^ k2 = X3 at *
+  generalize (b * e - c * d + c * e * x) ^ k1 = X4 at *
+  generalize e ^ k1 = X5 at *
+  field_simp
+
+theorem listRule7_old_fractional_real : listRule7_old.HoldsF .real := listRule7_old_linear Laws.real
+
+theorem listRule7_old_fractional_complex : listRule7_old.HoldsF .complex := listRule7_old_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_1_4List

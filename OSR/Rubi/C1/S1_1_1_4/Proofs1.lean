@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -784,3 +785,76 @@ theorem OSR.Rubi.S1_1_1_4.rule13_fractional_real : OSR.Rubi.S1_1_1_4.rule13.Hold
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule13_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_1_4.rule13, OSR.Rubi.S1_1_1_4.rule13_nondegenerate, OSR.Toolkit.r1114c13]) (by simp)
     OSR.Rubi.S1_1_1_4.rule13_nondegenerate_fractional_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_1_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule18_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule18, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "g" = g, env "h" = h, env "a" = a, env "b" = b, env "c" = c, env "d" = d,
+      env "e" = e, env "f" = f at *
+  obtain ⟨H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨⟨⟨H7, H8⟩, H9⟩, H10⟩ := hF
+  have hn1 : I.root (a + b * x) 2 ≠ 0 := fun h => H10 (by linear_combination (I.root (c + d
+      * x) 2 * I.root (e + f * x) 2) * h)
+  have hn2 : I.root (c + d * x) 2 ≠ 0 := fun h => H10 (by linear_combination (I.root (a + b
+      * x) 2 * I.root (e + f * x) 2) * h)
+  have hn3 : I.root (a + b * x) 2 * I.root (c + d * x) 2 ≠ 0 := by
+    rw [show I.root (a + b * x) 2 * I.root (c + d * x) 2 = I.root (a + b * x) 2 * I.root (c + d
+        * x) 2 by ring]
+    exact mul_ne_zero (hn1) (hn2)
+  refine ⟨⟨⟨H9, ⟨H7, H8⟩, hn3⟩, ⟨⟨H7, H8⟩, H9⟩, H10⟩, ⟨H6, H6⟩, ?_⟩
+  have hn4 : I.root (e + f * x) 2 ≠ 0 := fun h => H10 (by linear_combination (I.root (a + b
+      * x) 2 * I.root (c + d * x) 2) * h)
+  have hs1 := L.root_sq _ H9
+  generalize I.root (a + b * x) 2 = X1 at *
+  generalize I.root (c + d * x) 2 = X2 at *
+  generalize I.root (e + f * x) 2 = X3 at *
+  obtain rfl : e = -(f * x) + X3 ^ 2 := by linear_combination -hs1
+  field_simp
+  ring
+
+theorem rule18_fractional_real : rule18.HoldsF .real := rule18_linear Laws.real
+
+theorem rule18_fractional_complex : rule18.HoldsF .complex := rule18_linear Laws.complex
+
+theorem rule19_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule19.conditions rule19.body rule19.result rule19.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule19, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n,
+      env "e" = e, env "f" = f, env "p" = p, env "g" = g, env "h" = h at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := a + b * x) (e := m + 1) (r := P.pow (a + b * x) m * (a + b
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  simp only [hp1.2]
+  refine ⟨⟨⟨⟨hp1.1, H9⟩, H10⟩, ⟨H8, H9⟩, H10⟩, ⟨H1, H1⟩, ?_⟩
+  generalize P.pow (a + b * x) m = X1 at *
+  generalize P.pow (c + d * x) n = X2 at *
+  generalize P.pow (e + f * x) p = X3 at *
+  field_simp
+  ring
+
+theorem rule19_fractional_real : rule19.HoldsF .real := rule19_linear Laws.real
+
+theorem rule19_fractional_complex : rule19.HoldsF .complex := rule19_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_1_1_4

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
@@ -112,6 +113,38 @@ theorem rule82_v2fractional_complex : CRule.HoldsFX rule82.heads rule82 .complex
   ⟨by simp [Supported, rule82.heads, Heads.denominator], fun E hE => rule82_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [rule82.heads]) _ rfl)⟩
+
+end
+
+end OSR.Rubi.S1_2_3_4
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_3_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule93_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule93.conditions rule93.body rule93.result rule93.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule93, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    zpow_ofNat, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "n" = n, env "q" = q,
+      env "a" = a, env "b" = b, env "c" = c, env "n2" = n2, env "p" = p at *
+  obtain ⟨rfl, H1, -, -, -, -, -, H2, H3, H4, H5, H6, H7, H8, H9, H10⟩ := hc
+  obtain ⟨⟨H11, H12, H13⟩, ⟨H14, H15⟩, H16⟩ := hF
+  exact ⟨⟨⟨H11, H12, H13⟩, ⟨H12, H15⟩, H16⟩, rfl⟩
+
+theorem rule93_v2fractional_real : CRule.HoldsFX rule93.heads rule93 .real :=
+  ⟨by simp [Supported, rule93.heads], fun E _ => rule93_linear (Laws.realWith E)⟩
+
+theorem rule93_v2fractional_complex : CRule.HoldsFX rule93.heads rule93 .complex :=
+  ⟨by simp [Supported, rule93.heads], fun E _ => rule93_linear (Laws.complexWith E)⟩
 
 end
 

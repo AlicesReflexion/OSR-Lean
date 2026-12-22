@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import OSR.Rubi.C1.S1_1_1_4.Proofs2
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -314,3 +315,54 @@ theorem OSR.Rubi.S1_1_1_4.listRule39_fractional_real : OSR.Rubi.S1_1_1_4.listRul
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule41) rfl []
     (by simp [OSR.Rubi.S1_1_1_4.listRule39, OSR.Rubi.S1_1_1_4.rule41]) (by simp)
     OSR.Rubi.S1_1_1_4.rule41_fractional_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_1_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem listRule41_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule41.conditions listRule41.body listRule41.result listRule41.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule41, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n,
+      env "e" = e, env "f" = f, env "p" = p, env "g" = g, env "h" = h, env "q" = q at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨⟨H8, H9⟩, H10⟩, H11⟩ := hF
+  have hp1 := L.int_pow (v := g + h * x) (e := (k1 : 𝕜)) (r := (g + h
+      * x) ^ k1) k1 (L.pow.ne_zero _ _ H11)
+      (by ring) (rfl)
+  have hp2 := L.shift (v := a + b * x) (e := m + 1) (r := P.pow (a + b * x) m * (a + b
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hz1 : (g + h * x) ^ (k1 - 1) = (g + h * x) ^ k1 * (g + h
+      * x)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H11) 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.int_pow (v := g + h * x) (e := (k1 : 𝕜) + -1 * 1) (r := (g + h * x) ^ k1 * (g + h
+      * x)⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H11))
+      (by push_cast; ring) (hz1)
+  simp only [hp1.2, hp2.2, hp3.2]
+  refine ⟨⟨⟨⟨⟨hp2.1, H9⟩, H10⟩, hp3.1⟩, ⟨⟨H8, H9⟩, H10⟩, hp3.1⟩, ⟨H1, H1⟩, ?_⟩
+  have hx1 : g + h * x ≠ 0 := (L.pow.ne_zero _ _ H11)
+  generalize P.pow (a + b * x) m = X1 at *
+  generalize P.pow (c + d * x) n = X2 at *
+  generalize P.pow (e + f * x) p = X3 at *
+  generalize (g + h * x) ^ k1 = X4 at *
+  generalize eD1 : g + h * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem listRule41_fractional_real : listRule41.HoldsF .real := listRule41_linear Laws.real
+
+theorem listRule41_fractional_complex : listRule41.HoldsF .complex := listRule41_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_1_1_4

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -233,3 +234,100 @@ theorem OSR.Rubi.S1_2_2_7.rule21_fractional_real : OSR.Rubi.S1_2_2_7.rule21.Hold
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_7.rule21_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_2_7.rule21, OSR.Rubi.S1_2_2_7.rule21_nondegenerate]) (by simp)
     OSR.Rubi.S1_2_2_7.rule21_nondegenerate_fractional_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_2_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule7_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule7, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H4
+  obtain rfl : c = a * e ^ 2 / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H9, H10⟩ := hF
+  have hn2 : I.root (a + b * x ^ 2 + a * e ^ 2 / d ^ 2
+      * x ^ 4) 2 ≠ 0 := fun h => H10 (by linear_combination (d + e * x ^ 2) * h)
+  refine ⟨⟨⟨H9, hn2⟩, H9, H10⟩, ⟨mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H5),
+      mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H5)⟩, ?_⟩
+  have hn4 : d + e * x ^ 2 ≠ 0 := fun h => H10 (by linear_combination I.root (a + b * x ^ 2 + a * e ^ 2 / d ^ 2 * x ^ 4) 2 * h)
+  have hn5 : d + e * x ^ 2 ≠ 0 := fun h => hn4 (by linear_combination h)
+  generalize I.root (a + b * x ^ 2 + a * e ^ 2 / d ^ 2 * x ^ 4) 2 = X1 at *
+  generalize eD1 : d + e * x ^ 2 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule7_fractional_real : rule7.HoldsF .real := rule7_linear Laws.real
+
+theorem rule7_fractional_complex : rule7.HoldsF .complex := rule7_linear Laws.complex
+
+theorem rule8_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule8, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H4
+  obtain rfl : c = a * e ^ 2 / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H8, H9⟩ := hF
+  have hn2 : I.root (a + a * e ^ 2 / d ^ 2
+      * x ^ 4) 2 ≠ 0 := fun h => H9 (by linear_combination (d + e * x ^ 2) * h)
+  refine ⟨⟨⟨H8, hn2⟩, H8, H9⟩, ⟨mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H5),
+      mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H5)⟩, ?_⟩
+  have hn4 : d + e * x ^ 2 ≠ 0 := fun h => H9 (by linear_combination I.root (a + a * e ^ 2 / d ^ 2 * x ^ 4) 2 * h)
+  have hn5 : d + e * x ^ 2 ≠ 0 := fun h => hn4 (by linear_combination h)
+  generalize I.root (a + a * e ^ 2 / d ^ 2 * x ^ 4) 2 = X1 at *
+  generalize eD1 : d + e * x ^ 2 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule8_fractional_real : rule8.HoldsF .real := rule8_linear Laws.real
+
+theorem rule8_fractional_complex : rule8.HoldsF .complex := rule8_linear Laws.complex
+
+theorem rule22_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule22.conditions rule22.body rule22.result rule22.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule22, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨H1, -, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H8, H9⟩ := hF
+  have hn1 : I.root (a + c * x ^ 4) 2 ≠ 0 := fun h => H9 (by linear_combination (d + e * x ^ 2) * h)
+  refine ⟨⟨⟨H8, hn1⟩, H8, H9⟩, ⟨H5, H5⟩, ?_⟩
+  have hn3 : d + e * x ^ 2 ≠ 0 := fun h => H9 (by linear_combination I.root (a + c * x ^ 4) 2 * h)
+  have hn4 : d + e * x ^ 2 ≠ 0 := fun h => hn3 (by linear_combination h)
+  generalize I.root (a + c * x ^ 4) 2 = X1 at *
+  generalize eD1 : d + e * x ^ 2 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule22_fractional_real : rule22.HoldsF .real := rule22_linear Laws.real
+
+theorem rule22_fractional_complex : rule22.HoldsF .complex := rule22_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_2_7

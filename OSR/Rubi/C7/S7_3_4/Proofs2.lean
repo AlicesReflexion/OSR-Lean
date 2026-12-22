@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
@@ -1955,3 +1956,72 @@ theorem OSR.Rubi.S7_3_4.rule37_listRule31_real : OSR.Rubi.S7_3_4.rule37_listRule
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_4.rule37_listRule51Section7_3_1_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S7_3_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule51_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule51.conditions rule51.body rule51.result rule51.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule51, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, ⟨k2, rfl⟩, Hg1, H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7, H8⟩ := hF
+  have hp1 := L.int_pow (v := d + e * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e
+      * x ^ 2) ^ k1) k1 (L.pow.ne_zero _ _ H6)
+      (by ring) (rfl)
+  have hn1 : a + I.fn .arctanh (c * x)
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination h)
+  have hp2 := L.int_pow (v := a + b * I.fn .arctanh (c
+      * x)) (e := (k2 : 𝕜)) (r := (a + I.fn .arctanh (c * x) * b) ^ k2) k2 (L.pow.ne_zero _ _ H8)
+      (by ring) (by
+      rw [show a + b * I.fn .arctanh (c * x) = (a + I.fn .arctanh (c * x) * b) by ring, ])
+  simp only [hp1.2, hp2.2]
+  refine ⟨⟨⟨H7, hp2.1⟩, hp1.1⟩, ?_⟩
+  ring
+
+theorem rule51_fractional_real : rule51.HoldsF .real := rule51_linear Laws.real
+
+theorem rule51_fractional_complex : rule51.HoldsF .complex := rule51_linear Laws.complex
+
+theorem rule52_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule52.conditions rule52.body rule52.result rule52.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule52, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, ⟨k2, rfl⟩, Hg1, H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, ⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.int_pow (v := d + e * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e
+      * x ^ 2) ^ k1) k1 (L.pow.ne_zero _ _ H6)
+      (by ring) (rfl)
+  have hn1 : a + I.fn .arctanh (c * x)⁻¹
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H9) (by linear_combination h)
+  have hp2 := L.int_pow (v := a + b * I.fn .arctanh (c
+      * x)⁻¹) (e := (k2 : 𝕜)) (r := (a + I.fn .arctanh (c * x)⁻¹
+      * b) ^ k2) k2 (L.pow.ne_zero _ _ H9)
+      (by ring) (by
+      rw [show a + b * I.fn .arctanh (c * x)⁻¹ = (a + I.fn .arctanh (c * x)⁻¹ * b) by ring, ])
+  simp only [hp1.2, hp2.2]
+  refine ⟨⟨⟨⟨H7, H8⟩, hp2.1⟩, hp1.1⟩, ?_⟩
+  ring
+
+theorem rule52_fractional_real : rule52.HoldsF .real := rule52_linear Laws.real
+
+theorem rule52_fractional_complex : rule52.HoldsF .complex := rule52_linear Laws.complex
+
+end
+
+end OSR.Rubi.S7_3_4

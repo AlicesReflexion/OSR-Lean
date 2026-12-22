@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -481,3 +482,156 @@ theorem OSR.Rubi.S1_2_3_1.rule5_real : OSR.Rubi.S1_2_3_1.rule5.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_3_1.rule5_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_3_1
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule4_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule4, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    zpow_ofNat, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "c" = c, env "n2" = n2, env "p" = p at *
+  obtain ⟨rfl, H1, ⟨k1, rfl⟩, Hg1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨⟨H6, H7⟩, H8⟩ := hF
+  exact ⟨⟨⟨H6, H7⟩, H8⟩, rfl⟩
+
+theorem rule4_fractional_real : rule4.HoldsF .real := rule4_linear Laws.real
+
+theorem rule4_fractional_complex : rule4.HoldsF .complex := rule4_linear Laws.complex
+
+theorem rule10_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule10.conditions rule10.body rule10.result rule10.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule10, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "mn" = mn, env "c" = c, env "n" = n, env "p" = p at *
+  obtain ⟨rfl, ⟨k1, rfl⟩, -, H1, H2, H3, H4⟩ := hc
+  obtain ⟨⟨H5, H6⟩, H7⟩ := hF
+  have hp1 := L.shift (v := x) (e := n) (r := (P.pow x (-1 * n))⁻¹) (-1) 0 H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp2 := L.shift (v := x) (e := 2 * n) (r := (P.pow x (-1 * n) ^ 2)⁻¹) (-2) 0 H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hz1 : P.pow x (-1 * n) ^ (-k1) = (P.pow x (-1
+      * n) ^ k1)⁻¹ := zpow_shift (n := k1) (L.pow_ne H5) (-1) 0 (by ring) (by simp only [zpow_neg,
+      zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := n * (k1 : 𝕜)) (r := (P.pow x (-1 * n) ^ k1)⁻¹) (-k1) 0 H5 rfl
+      (by push_cast; ring) (by rw [hz1]; simp only [zpow_ofNat, pow_zero, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2] at H7 ⊢
+  have hx1 : P.pow x (-1 * n) ≠ 0 := (L.pow_ne H5)
+  have hn1 : P.pow x (-1 * n) ^ 2 * b + P.pow x (-1 * n)
+      * a + c ≠ 0 := fun h => (L.pow.ne_zero _ _ H7) (by
+    rw [show a + b * P.pow x (-1 * n) + c * (P.pow x (-1 * n))⁻¹ = (P.pow x (-1 * n) ^ 2
+        * b + P.pow x (-1 * n) * a + c) * (1 / P.pow x (-1
+        * n)) by (generalize P.pow x (-1 * n) = X1 at *; field_simp; ring), h, zero_mul])
+  have hp4 := L.int_pow (v := a + b * P.pow x (-1 * n) + c * (P.pow x (-1
+      * n))⁻¹) (e := (k1 : 𝕜)) (r := (P.pow x (-1 * n) ^ 2 * b + P.pow x (-1 * n) * a + c) ^ k1
+      * (P.pow x (-1 * n) ^ k1)⁻¹) k1 (L.pow.ne_zero _ _ H7)
+      (by ring) (by
+      rw [show a + b * P.pow x (-1 * n) + c * (P.pow x (-1 * n))⁻¹ = (P.pow x (-1 * n) ^ 2
+          * b + P.pow x (-1 * n) * a + c) * P.pow x (-1
+          * n) ^ (-1 : ℤ) by (generalize P.pow x (-1 * n) = X1 at *; field_simp; ring), mul_zpow,
+          ← zpow_mul (P.pow x (-1 * n)), show (-1 : ℤ) * k1 = -k1 by ring, hz1])
+  have hn2 : b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1 * n) ^ 2)⁻¹ ≠ 0 := by
+    rw [show b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1 * n) ^ 2)⁻¹ = ((P.pow x (-1 * n) ^ 2
+        * b + P.pow x (-1 * n) * a + c)) / (P.pow x (-1
+        * n) ^ 2) by (generalize P.pow x (-1 * n) = X1 at *; field_simp)]
+    exact div_ne_zero (hn1) (pow_ne_zero _ (L.pow_ne H5))
+  have hz2 : P.pow x (-1 * n) ^ (-(2 * k1)) = ((P.pow x (-1
+      * n) ^ k1) ^ 2)⁻¹ := zpow_shift (n := k1) (L.pow_ne H5) (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hp5 := L.int_pow (v := b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1
+      * n) ^ 2)⁻¹) (e := (k1 : 𝕜)) (r := (P.pow x (-1 * n) ^ 2 * b + P.pow x (-1 * n)
+      * a + c) ^ k1 * ((P.pow x (-1 * n) ^ k1) ^ 2)⁻¹) k1 (hn2)
+      (by ring) (by
+      rw [show b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1 * n) ^ 2)⁻¹ = (P.pow x (-1
+          * n) ^ 2 * b + P.pow x (-1 * n) * a + c) * P.pow x (-1
+          * n) ^ (-2 : ℤ) by (generalize P.pow x (-1 * n) = X1 at *; field_simp), mul_zpow,
+          ← zpow_mul (P.pow x (-1 * n)), show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz2])
+  simp only [hp4.2, hp5.2]
+  refine ⟨⟨⟨⟨hp1.1, hp2.1⟩, hp5.1⟩, hp3.1, inv_ne_zero ((zpow_ne_zero k1 (L.pow_ne H5)))⟩, ?_⟩
+  have hx2 : P.pow x (-1 * n) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow_ne H5))
+  generalize P.pow x (-1 * n) = X1 at *
+  generalize X1 ^ k1 = X2 at *
+  generalize (X1 ^ 2 * b + X1 * a + c) ^ k1 = X3 at *
+  field_simp
+
+theorem rule10_fractional_real : rule10.HoldsF .real := rule10_linear Laws.real
+
+theorem rule10_fractional_complex : rule10.HoldsF .complex := rule10_linear Laws.complex
+
+theorem listRule8_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule8.conditions listRule8.body listRule8.result listRule8.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule8, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "mn" = mn, env "c" = c, env "n" = n, env "p" = p at *
+  obtain ⟨rfl, ⟨k1, rfl⟩, -, H1, H2, H3, H4⟩ := hc
+  obtain ⟨⟨H5, H6⟩, H7⟩ := hF
+  have hp1 := L.shift (v := x) (e := n) (r := (P.pow x (-1 * n))⁻¹) (-1) 0 H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp2 := L.shift (v := x) (e := 2 * n) (r := (P.pow x (-1 * n) ^ 2)⁻¹) (-2) 0 H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hz1 : P.pow x (-1 * n) ^ (-k1) = (P.pow x (-1
+      * n) ^ k1)⁻¹ := zpow_shift (n := k1) (L.pow_ne H5) (-1) 0 (by ring) (by simp only [zpow_neg,
+      zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := n * (k1 : 𝕜)) (r := (P.pow x (-1 * n) ^ k1)⁻¹) (-k1) 0 H5 rfl
+      (by push_cast; ring) (by rw [hz1]; simp only [zpow_ofNat, pow_zero, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2] at H7 ⊢
+  have hx1 : P.pow x (-1 * n) ≠ 0 := (L.pow_ne H5)
+  have hn1 : P.pow x (-1 * n) ^ 2 * b + P.pow x (-1 * n)
+      * a + c ≠ 0 := fun h => (L.pow.ne_zero _ _ H7) (by
+    rw [show a + b * P.pow x (-1 * n) + c * (P.pow x (-1 * n))⁻¹ = (P.pow x (-1 * n) ^ 2
+        * b + P.pow x (-1 * n) * a + c) * (1 / P.pow x (-1
+        * n)) by (generalize P.pow x (-1 * n) = X1 at *; field_simp; ring), h, zero_mul])
+  have hp4 := L.int_pow (v := a + b * P.pow x (-1 * n) + c * (P.pow x (-1
+      * n))⁻¹) (e := (k1 : 𝕜)) (r := (P.pow x (-1 * n) ^ 2 * b + P.pow x (-1 * n) * a + c) ^ k1
+      * (P.pow x (-1 * n) ^ k1)⁻¹) k1 (L.pow.ne_zero _ _ H7)
+      (by ring) (by
+      rw [show a + b * P.pow x (-1 * n) + c * (P.pow x (-1 * n))⁻¹ = (P.pow x (-1 * n) ^ 2
+          * b + P.pow x (-1 * n) * a + c) * P.pow x (-1
+          * n) ^ (-1 : ℤ) by (generalize P.pow x (-1 * n) = X1 at *; field_simp; ring), mul_zpow,
+          ← zpow_mul (P.pow x (-1 * n)), show (-1 : ℤ) * k1 = -k1 by ring, hz1])
+  have hn2 : b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1 * n) ^ 2)⁻¹ ≠ 0 := by
+    rw [show b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1 * n) ^ 2)⁻¹ = ((P.pow x (-1 * n) ^ 2
+        * b + P.pow x (-1 * n) * a + c)) / (P.pow x (-1
+        * n) ^ 2) by (generalize P.pow x (-1 * n) = X1 at *; field_simp)]
+    exact div_ne_zero (hn1) (pow_ne_zero _ (L.pow_ne H5))
+  have hz2 : P.pow x (-1 * n) ^ (-(2 * k1)) = ((P.pow x (-1
+      * n) ^ k1) ^ 2)⁻¹ := zpow_shift (n := k1) (L.pow_ne H5) (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hp5 := L.int_pow (v := b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1
+      * n) ^ 2)⁻¹) (e := (k1 : 𝕜)) (r := (P.pow x (-1 * n) ^ 2 * b + P.pow x (-1 * n)
+      * a + c) ^ k1 * ((P.pow x (-1 * n) ^ k1) ^ 2)⁻¹) k1 (hn2)
+      (by ring) (by
+      rw [show b + a * (P.pow x (-1 * n))⁻¹ + c * (P.pow x (-1 * n) ^ 2)⁻¹ = (P.pow x (-1
+          * n) ^ 2 * b + P.pow x (-1 * n) * a + c) * P.pow x (-1
+          * n) ^ (-2 : ℤ) by (generalize P.pow x (-1 * n) = X1 at *; field_simp), mul_zpow,
+          ← zpow_mul (P.pow x (-1 * n)), show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz2])
+  simp only [hp4.2, hp5.2]
+  refine ⟨⟨⟨⟨hp1.1, hp2.1⟩, hp5.1⟩, hp3.1, inv_ne_zero ((zpow_ne_zero k1 (L.pow_ne H5)))⟩, ?_⟩
+  have hx2 : P.pow x (-1 * n) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow_ne H5))
+  generalize P.pow x (-1 * n) = X1 at *
+  generalize X1 ^ k1 = X2 at *
+  generalize (X1 ^ 2 * b + X1 * a + c) ^ k1 = X3 at *
+  field_simp
+
+theorem listRule8_fractional_real : listRule8.HoldsF .real := listRule8_linear Laws.real
+
+theorem listRule8_fractional_complex : listRule8.HoldsF .complex := listRule8_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_3_1

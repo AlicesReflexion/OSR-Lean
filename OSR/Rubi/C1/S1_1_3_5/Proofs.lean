@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
@@ -2247,3 +2248,44 @@ theorem OSR.Rubi.S1_1_3_5.rule7_real : OSR.Rubi.S1_1_3_5.rule7.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_1_3_5.rule7_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_5
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule4_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule4, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const,
+    zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "n" = n, env "a" = a, env "b" = b, env "c" = c,
+      env "d" = d at *
+  obtain ⟨-, -, -, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H8, ⟨⟨H9, H10⟩, H11, H12⟩, H13⟩ := hF
+  have hn1 : I.root (c + d
+      * P.pow x n) 2 ≠ 0 := fun h => H13 (by linear_combination I.root (a + b * P.pow x n) 2 * h)
+  refine ⟨⟨⟨⟨H8, H10⟩, ⟨H8, H12⟩, hn1⟩, ⟨⟨H8, H10⟩, H8, H12⟩, H13⟩, ⟨H5, H5⟩, ?_⟩
+  have hn3 : I.root (a + b
+      * P.pow x n) 2 ≠ 0 := fun h => H13 (by linear_combination I.root (c + d * P.pow x n) 2 * h)
+  have hs1 := L.root_sq _ H10
+  generalize P.pow x n = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  generalize I.root (c + d * X1) 2 = X3 at *
+  obtain rfl : a = -(X1 * b) + X2 ^ 2 := by linear_combination -hs1
+  field_simp
+  ring
+
+theorem rule4_fractional_real : rule4.HoldsF .real := rule4_linear Laws.real
+
+theorem rule4_fractional_complex : rule4.HoldsF .complex := rule4_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_1_3_5

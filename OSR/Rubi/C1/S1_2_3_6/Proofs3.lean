@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
@@ -116,6 +117,37 @@ theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex
   ⟨by simp [Supported, rule18.heads, Heads.polyQ, Heads.denominator], fun E hE => rule18_substF (PowerCalc.complexWith E)
     (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
     (hE Heads.denominator (by simp [rule18.heads]) _ rfl)⟩
+
+end
+
+end OSR.Rubi.S1_2_3_6
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_3_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem listRule19_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule19.conditions listRule19.body listRule19.result listRule19.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule19, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "c" = c,
+      env "n2" = n2, env "p" = p at *
+  obtain ⟨rfl, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨H8, H9⟩, ⟨H10, H11⟩, H12⟩ := hF
+  exact ⟨⟨⟨H8, H9⟩, ⟨H10, H11⟩, H12⟩, rfl⟩
+
+theorem listRule19_v2fractional_real : CRule.HoldsFX listRule19.heads listRule19 .real :=
+  ⟨by simp [Supported, listRule19.heads], fun E _ => listRule19_linear (Laws.realWith E)⟩
+
+theorem listRule19_v2fractional_complex : CRule.HoldsFX listRule19.heads listRule19 .complex :=
+  ⟨by simp [Supported, listRule19.heads], fun E _ => listRule19_linear (Laws.complexWith E)⟩
 
 end
 
