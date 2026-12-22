@@ -205,10 +205,6 @@ open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 open Lean.Parser.Tactic
 
-theorem atanLin_complex : ¬ Rubi.S5_3_6.rule7.Holds .complex := by
-  apply Rubi.S5_3_6.falseAt .complex _ (Or.inl rfl)
-  exact ⟨Or.inl (by simp [Interp.complex,Complex.I_ne_zero.symm]),Or.inr rfl⟩
-
 theorem atanSq_active : lp55AngleWitnesses_Active .real Rubi.S5_3_6.rule32 := sampleActive _ (by simp)
 
 end

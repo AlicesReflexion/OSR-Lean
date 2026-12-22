@@ -314,7 +314,7 @@ end OSR.Rubi.S5_3_7
 
 theorem OSR.Rubi.S5_3_7.rule50_real : OSR.Rubi.S5_3_7.rule50.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule50_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S5_3_7.rule50, OSR.Rubi.S5_3_7.rule50_nondegenerate]) (by simp)
+    (by simp [OSR.Rubi.S5_3_7.rule50, OSR.Rubi.S5_3_7.rule50_nondegenerate, OSR.Toolkit.weightedCotTanhNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
     OSR.Rubi.S5_3_7.rule50_nondegenerate_real
 
 theorem OSR.Rubi.S5_3_7.rule49_listRule47_real : OSR.Rubi.S5_3_7.rule49_listRule47.Holds .real :=

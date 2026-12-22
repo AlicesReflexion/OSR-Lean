@@ -260,12 +260,20 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.i
 open OSR OSR.Calculus Filter Topology
 
 theorem r4522c17_real_applies : ∃ (env : String → ℝ) (t : ℝ), lp40ElementaryExamples_Admits .real Rubi.S4_5_2_2.rule17 env t := by
-  let env : String → ℝ := fun s => if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "a" then 2 else 1
+  let env : String → ℝ := fun s => if s = "e" then Real.pi/2 else if s = "a" then 2 else 1
   refine ⟨env, 0, ?_, ?_⟩
   · norm_num [Rubi.S4_5_2_2.rule17, Cond.Holds, Defined, eval, env, Interp.real]
-  · apply Eventually.of_forall
-    intro v
-    norm_num [Rubi.S4_5_2_2.rule17, Defined, eval, env, Interp.real, Fn.csc, Real.sin_pi_div_four, Real.cos_pi_div_four, Real.tan_pi_div_four, ← Complex.ofReal_sin, ← Complex.ofReal_cos, ← Complex.ofReal_tan, Real.sqrt_ne_zero']
+  · have near : ∀ᶠ v in 𝓝 (0 : ℝ), 0 < Real.sin (Real.pi / 2 + v) :=
+      (show ContinuousAt (fun v => Real.sin (Real.pi / 2 + v)) 0 by fun_prop).eventually_const_lt
+        (by simp)
+    filter_upwards [near] with v h
+    have h' : 0 < (Real.sin (Real.pi / 2 + v))⁻¹ := inv_pos.mpr h
+    have h1 := h.ne'
+    have h2 := h'.le
+    have h3 : 0 ≤ 2 + (Real.sin (Real.pi / 2 + v))⁻¹ := by positivity
+    have h4 : 1 + (Real.sin (Real.pi / 2 + v))⁻¹ ≠ 0 := by positivity
+    simp [Rubi.S4_5_2_2.rule17, Defined, eval, env, Interp.real, Fn.csc, -Real.sin_pi_div_two_sub,
+      -Real.sin_add_pi_div_two, h1, h2, h3, h4]
 
 theorem r4542c35_real_applies : ∃ (env : String → ℝ) (t : ℝ), lp40ElementaryExamples_Admits .real r4542c35 env t := by
   let env : String → ℝ := fun s => if s = "e" then Real.pi/2 else if s = "f" then 0 else if s = "a" then 2 else 1
@@ -624,12 +632,19 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.
 open OSR OSR.Calculus Filter Topology
 
 theorem r4514c10_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_5_1_4.rule10 env t := by
-  let env : String → ℝ := fun s => if s = "c" then Real.pi/2 else if s = "d" then 0 else if s = "m" then 0 else if s = "n" then -1 else 1
+  let env : String → ℝ := fun s => if s = "c" then Real.pi/4 else if s = "n" then -1 else 1
+  have near : ∀ᶠ z in 𝓝 (0 : ℝ), 0 < Real.sin (Real.pi / 4 + z) :=
+    (show ContinuousAt (fun z => Real.sin (Real.pi / 4 + z)) 0 by fun_prop).eventually_const_lt
+      (by simp only [add_zero, Real.sin_pi_div_four]; positivity)
+  have hs : 1 + (Real.sin (Real.pi / 4))⁻¹ ≠ 0 := by
+    rw [Real.sin_pi_div_four]; positivity
   refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_5_1_4.rule10,Rubi.S4_5_1_4.rule10,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_5_1_4.rule10,Rubi.S4_5_1_4.rule10,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · norm_num [Rubi.S4_5_1_4.rule10,Rubi.S4_5_1_4.rule10,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
+  · norm_num [Rubi.S4_5_1_4.rule10,env,Cond.Holds,Defined,eval,Interp.real]
+  · filter_upwards [near] with z h
+    have h1 := h.ne'
+    have h2 : 1 + (Real.sin (Real.pi / 4 + z))⁻¹ ≠ 0 := by positivity
+    norm_num [Rubi.S4_5_1_4.rule10,env,Defined,eval,Interp.real,Fn.csc,h1,h2,intValue_real_one]
+  · simpa [Rubi.S4_5_1_4.rule10,env,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,intValue_real_one] using hs
 
 end
 

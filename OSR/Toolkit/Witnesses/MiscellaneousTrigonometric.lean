@@ -16,14 +16,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 
-theorem r479c100_real_applies : ∃ env t, lp50ElementaryApplicability_AdmitsNonzero Interp.real Rubi.S4_7_9.rule100 env t := by
-  let env : String → ℝ := fun s => if s = "a" then 0 else if s = "b" then 0 else if s = "v" then 0 else if s = "n" then 0 else 1
-  refine ⟨env,0,?_,?_,?_⟩
-  · norm_num [Rubi.S4_7_9.rule100,Rubi.S4_7_9.rule100,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · filter_upwards with z
-    norm_num [Rubi.S4_7_9.rule100,Rubi.S4_7_9.rule100,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-  · norm_num [Rubi.S4_7_9.rule100,Rubi.S4_7_9.rule100,env,Cond.Holds,Defined,eval,Interp.real,Fn.csc,Real.cot_eq_cos_div_sin,Complex.I_sq,Complex.I_ne_zero]
-
 end
 
 section

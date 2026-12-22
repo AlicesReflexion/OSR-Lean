@@ -232,7 +232,8 @@ theorem cothRadicalPower_obstruction (env : String → ℝ) (t : ℝ)
     (hs : ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule22.body) :
     ¬ HasDerivAt (fun w => eval Interp.real (Function.update env "x" w) rule22.result)
         (eval Interp.real (Function.update env "x" t) rule22.body) t := by
-  have ds := (rule22_correctedSign_real env gs t hs).2
+  have ds := (rule22_correctedSign_real env
+    (fun g hg => gs g (by simp [rule22_correctedSign,rule22] at hg ⊢; tauto)) t hs).2
   intro original
   have neg := ds.neg
   have eqFun : (fun w => eval Interp.real (Function.update env "x" w) rule22.result) =
@@ -405,6 +406,17 @@ open OSR OSR.Calculus Filter Topology
 
 theorem rule20_correctedLogSign_real : rule20_correctedLogSign.Holds .real := by
   intro ρ gs t hs
+  have hc : ρ "c" ≠ 0 := by
+    have h := hs.self_of_nhds
+    norm_num [rule20_correctedLogSign,rule20,Defined,eval,Interp.real] at h
+    tauto
+  have hb := gs (.eq (.var "b") (Toolkit.Statements.lp43HyperRules_pow (.var "c") (.int (2)))) (by simp [rule20_correctedLogSign])
+  replace gs : ∀ g ∈ rule20.conditions, g.Holds Interp.real ρ := by
+    simp only [rule20,List.forall_mem_cons,List.not_mem_nil,IsEmpty.forall_iff,implies_true,and_true]
+    refine ⟨hb,?_,?_⟩
+    · norm_num [Cond.Holds,Defined,eval,Interp.real] at hb ⊢
+      simp [hb,hc]
+    · norm_num [Cond.Holds,Defined,eval,Interp.real,hc]
   obtain ⟨nz,ang,cn,_⟩ := Toolkit.ordinary ρ t gs hs.self_of_nhds
   refine ⟨?_,?_⟩
   · filter_upwards [hs] with w hw
@@ -485,9 +497,8 @@ theorem rule19_counterexample_real : ¬ rule19.Holds .real := by
   refine not_antiderivHoldsUnder env (-1) ?_ ?_ ?_
   · intro c hc
     simp only [rule19, List.mem_cons, List.not_mem_nil, or_false] at hc
-    subst c
     have h2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-    norm_num [Cond.Holds, Defined, eval, Interp.real, env, h2]
+    rcases hc with rfl | rfl | rfl <;> norm_num [Cond.Holds, Defined, eval, Interp.real, env, h2]
   · filter_upwards [isOpen_Ioo.mem_nhds (show (-5/4 : ℝ) < -1 ∧ (-1 : ℝ) < -3/4 by norm_num)] with w hw
     have hwneg : w < 0 := by linarith [hw.2]
     have hpos : 0 < 3 + w ^ 2 := by positivity

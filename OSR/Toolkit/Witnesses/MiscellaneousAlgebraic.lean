@@ -108,12 +108,14 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem r141c56_sample [CharZero K] (I : Interp K) : lp47AlgebraWitnesses_Active I Rubi.S1_4_1.rule56 := by
-  let sample := fun s:String => if s="n" then 0 else (1:K)
+  let sample := fun _:String => (1:K)
+  have near : ∀ᶠ z in 𝓝 (1:K), 1+z≠0 :=
+    (show ContinuousAt (fun z:K => 1+z) 1 by fun_prop).eventually_ne (by norm_num)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_4_1.rule56,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
   ·
-    filter_upwards with z
-    projectNum [Rubi.S1_4_1.rule56,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four] at *
+    filter_upwards [near] with z hz
+    projectNum [Rubi.S1_4_1.rule56,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,hz] 
   · projectNum [Rubi.S1_4_1.rule56,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
 
 end
@@ -310,7 +312,7 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem r141c52_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_Active I Rubi.S1_4_1.rule52 := by
-  let sample := fun s:String => if s="n" then 0 else (1:K)
+  let sample := fun _:String => (1:K)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_4_1.rule52,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
   ·
@@ -370,7 +372,7 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem r141c53_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_Active I Rubi.S1_4_1.rule53 := by
-  let sample := fun s:String => if s="c" then -2 else if s="a" then 2 else if s="n" then 0 else (1:K)
+  let sample := fun s:String => if s="c" then -2 else if s="a" then 2 else (1:K)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_4_1.rule53,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
   ·
@@ -460,7 +462,7 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem r141c34_sample [CharZero K] (I : Interp K) : lp49AlgebraWitnesses_Active I Rubi.S1_4_1.rule34 := by
-  let sample := fun s:String => (1:K)
+  let sample := fun s:String => if s="v" then 2 else (1:K)
   refine ⟨sample,?_,?_,?_⟩
   · projectNum [Rubi.S1_4_1.rule34,Defined,eval,Cond.Holds,sample,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four]
   ·

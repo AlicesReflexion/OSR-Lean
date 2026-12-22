@@ -3998,6 +3998,7 @@
 =3997	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erfi and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.
 =3998	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i, rubi1#FresnelS, rubi1#FresnelC, and rubi1#HypergeometricPFQ), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
 =3999	strengthened: adds the condition b > 0.  The result has Log[x], which has no value for x < 0 over ℝ, where Log[b x] does if b < 0; over ℂ the cuts of the two logarithms are the same.
+=4000	vacuous: over the reals the sum of two squares vanishes only when both parameters are zero, which the conditions exclude, so the real statement covers no instance; the complex statement does.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -5186,7 +5187,7 @@ integration.rubi_4_1_10_r1	=85	=13	=767	=768	=3156
 integration.rubi_4_1_10_r16	=104	=13	=769	=770	=3480
 integration.rubi_4_1_3_1_r9	=771	=772	=3481
 integration.rubi_4_1_3_1_r21	=13	=773	=774	=3482
-integration.rubi_4_1_5_r1	=775	=776	=3288
+integration.rubi_4_1_5_r1	=775	=776	=3288	=4000
 integration.rubi_4_1_5_r32	=13	=777	=778	=3162
 integration.rubi_4_1_7_r1	=779	=3483
 integration.rubi_4_1_7_r10	=780	=3246
@@ -5285,7 +5286,7 @@ integration.rubi_4_1_6_r35	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, 
 integration.rubi_4_1_6_r40	=13	conditions: RUBI's NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]], Multiply[-1, Power[c, 2]]], 0]; NeQ[Add[Multiply[a, A], Multiply[-1, b, B]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=834	=3515
 integration.rubi_4_7_4_r6	=71	=13	=800	=872	nonzero: RUBI's pattern cannot match with e = 0 or b = 0 or m = 0 or d = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions e ≠ 0, b ≠ 0, m ≠ 0, d ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_4_7_4_r31	=71	=13	=800	=873	nonzero: RUBI's pattern cannot match with e = 0 or b = 0 or m = 0 or f = 0 or n = 0 or d = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions e ≠ 0, b ≠ 0, m ≠ 0, f ≠ 0, n ≠ 0, d ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
-integration.rubi_4_3_1_1_r6	=77	=13	=874	=130	=3244
+integration.rubi_4_3_1_1_r6	=77	=13	=874	=130	=3244	=4000
 integration.rubi_4_3_10_r5	=104	=13	=875	=854	=3480
 integration.rubi_4_3_9_r19	=77	=13	=755	=756	=3476
 integration.rubi_4_3_4_1_r13	=85	=13	=876	=877	=3525
@@ -7634,7 +7635,7 @@ integration.release4173_4_7_9_r54	=1549	=1550	=1551	=1552
 integration.release4173_4_7_9_r59	scope: The CRule projection fixes the slots. The native transfer also permits a varying weight and matched phases, with a fixed integer p in the external coefficient.	independence: The CRule fixes p, u, v, w independently of x. The varying-slot transfer permits varying weight and matched phases. The factor 2^(-p) taken outside the integral requires a constant integer p locally.	=1551	=1552
 integration.release4173_4_7_9_r92	=1553	=1554	=1300
 integration.release4173_4_7_9_r93	=1553	=1554	=1300
-integration.release4173_4_7_9_r100	=1516	=1555	scope: the real nonzero-applicability witness uses the interpreter convention 0^0=1. The separate real and complex refutations take n=1 and do not depend on that convention.	=1556	=3702
+integration.release4173_4_7_9_r100	=1516	=1555	=1556	=3702	=4000
 integration.release4173_4_7_9_r100_nondegenerate	=1516	=1555	vacuous: over the reals the isotropy equation a²+b²=0 forces b=0, contrary to the appended guard.	=1518	=1556
 integration.release4173_5_1_1_r4	=1356	=3184
 integration.release4173_5_1_2_r5	=1356	=3414
@@ -7719,7 +7720,7 @@ integration.release4173_5_3_4_r147	scope: The source and both residuals require 
 integration.release4173_5_3_4_r155	scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. The source requires m/2 to be a negative integer, ensuring m+1 is nonzero. The projected angle is arctan(1/(c*x)) on c*x != 0. The negative weight excludes t=0. A separate native derivative proof includes c=0 on the full real input domain with positive logarithm argument.	=1600	=1599
 integration.release4173_5_3_4_r161	scope: Strict positivity of the logarithm argument and the coefficient relation force f and g nonzero whenever the reciprocal-angle input is defined. The real projection uses arctan(1/(c*x)) with c*x != 0. The released native input remains finite and nonzero at c=0. The first coefficient in its result then divides by zero.	=1598	=1599
 integration.release4173_5_3_5_r7	=1322	=3436
-integration.release4173_5_3_6_r7	=1601	=1313	=1602	=3706
+integration.release4173_5_3_6_r7	=1601	=1313	=1602	=3706	=4000
 integration.release4173_5_3_6_r7_nondegenerate	=1601	=1313	=1602	=1603	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_6.rule7_nondegenerate_complex).
 integration.release4173_5_3_6_r32	=1601	=1313	=1602	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_6.rule32_complex).
 integration.release4173_5_3_6_r42	=1290	=3707

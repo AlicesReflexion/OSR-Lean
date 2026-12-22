@@ -698,6 +698,141 @@ section
 attribute [local simp] _root_.OSR.Toolkit.tanh_one _root_.OSR.Toolkit.real_sinh_one_ne_zero _root_.OSR.Toolkit.sin_at _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.coth_one _root_.OSR.Toolkit.cot_at _root_.OSR.Toolkit.cos_at
 open OSR OSR.Calculus Filter Topology
 
+theorem cot_inv (z : ℝ) : Real.cot z = (Real.tan z)⁻¹ := by
+  rw [Real.cot_eq_cos_div_sin,Real.tan_eq_sin_div_cos,inv_div]
+
+theorem tan_near (a : ℝ) {s : Set ℝ} (hs : s ∈ 𝓝 a) : ∀ᶠ w in 𝓝 (0:ℝ), Real.tan (Real.arctan a+w) ∈ s := by
+  have c : ContinuousAt (fun w:ℝ => Real.tan (Real.arctan a+w)) 0 :=
+    ContinuousAt.comp (g := Real.tan)
+      (by simpa using Real.continuousAt_tan.2 (Real.cos_arctan_pos a).ne') (by fun_prop)
+  exact c (by simpa [Real.tan_arctan] using hs)
+
+/-- All parameters 1, except `a`. -/
+noncomputable def weightedSample (a : ℝ) (s : String) : ℝ := if s="a" then a else 1
+
+theorem weightedCotTanh_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ S5_3_7.rule50.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule50.body) ∧
+    eval Interp.real (Function.update env "x" t) S5_3_7.rule50.body ≠ 0 := by
+  refine ⟨weightedSample 1,0,?_,?_,?_⟩
+  · norm_num [S5_3_7.rule50,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+  · filter_upwards [lt_mem_nhds (show (-1:ℝ) < 0 by norm_num)] with w hw
+    norm_num [S5_3_7.rule50,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+    have p : 0 < Real.tanh (1+w) := by
+      rw [Real.tanh_eq_sinh_div_cosh]
+      exact div_pos (Real.sinh_pos_iff.2 (by linarith)) (Real.cosh_pos _)
+    exact p.ne'
+  · norm_num [S5_3_7.rule50,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+
+theorem weightedCotTanh_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ S5_3_7.rule50.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule50.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCotTanh_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCotTanhNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ Toolkit.weightedCotTanhNondeg.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotTanhNondeg.body) ∧
+    eval Interp.real (Function.update env "x" t) Toolkit.weightedCotTanhNondeg.body ≠ 0 :=
+  let ⟨env,t,h,d,z⟩ := weightedCotTanh_nonzero
+  ⟨env,t,fun g hg => h g (by simp [Toolkit.weightedCotTanhNondeg,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,S5_3_7.rule50] at hg ⊢; tauto),d,z⟩
+
+theorem weightedCotTanhNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCotTanhNondeg.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotTanhNondeg.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCotTanhNondeg_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCotCoth_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ S5_3_7.rule52.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule52.body) ∧
+    eval Interp.real (Function.update env "x" t) S5_3_7.rule52.body ≠ 0 := by
+  refine ⟨weightedSample 1,0,?_,?_,?_⟩
+  · norm_num [S5_3_7.rule52,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+  · filter_upwards [lt_mem_nhds (show (-1:ℝ) < 0 by norm_num)] with w hw
+    norm_num [S5_3_7.rule52,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+    have p : 0 < Real.tanh (1+w) := by
+      rw [Real.tanh_eq_sinh_div_cosh]
+      exact div_pos (Real.sinh_pos_iff.2 (by linarith)) (Real.cosh_pos _)
+    exact ⟨by linarith, by simp [Fn.coth, p.ne']⟩
+  · norm_num [S5_3_7.rule52,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+
+theorem weightedCotCoth_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ S5_3_7.rule52.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule52.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCotCoth_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCotCothNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ Toolkit.weightedCotCothNondeg.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotCothNondeg.body) ∧
+    eval Interp.real (Function.update env "x" t) Toolkit.weightedCotCothNondeg.body ≠ 0 :=
+  let ⟨env,t,h,d,z⟩ := weightedCotCoth_nonzero
+  ⟨env,t,fun g hg => h g (by simp [Toolkit.weightedCotCothNondeg,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,S5_3_7.rule52] at hg ⊢; tauto),d,z⟩
+
+theorem weightedCotCothNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCotCothNondeg.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotCothNondeg.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCotCothNondeg_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCothTan_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ rule48.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule48.body) ∧
+    eval Interp.real (Function.update env "x" t) rule48.body ≠ 0 := by
+  refine ⟨weightedSample (Real.arctan 2),0,?_,?_,?_⟩
+  · norm_num [rule48,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+  · filter_upwards [tan_near 2 (lt_mem_nhds (show (1:ℝ) < 2 by norm_num))] with w hw
+    norm_num [rule48,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+    have p : 0 < Real.tan (Real.arctan 2+w) := by linarith
+    rw [cot_inv]
+    exact ⟨⟨fun z => p.ne' (by rw [Real.tan_eq_sin_div_cos,z,div_zero]), p.ne'⟩,
+      by linarith [inv_pos.2 p], inv_lt_one_of_one_lt₀ hw⟩
+  · norm_num [rule48,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+
+theorem weightedCothTan_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ rule48.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule48.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCothTan_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCothTanNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ Toolkit.weightedCothTanNondeg.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothTanNondeg.body) ∧
+    eval Interp.real (Function.update env "x" t) Toolkit.weightedCothTanNondeg.body ≠ 0 :=
+  let ⟨env,t,h,d,z⟩ := weightedCothTan_nonzero
+  ⟨env,t,fun g hg => h g (by simp [Toolkit.weightedCothTanNondeg,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,rule48] at hg ⊢; tauto),d,z⟩
+
+theorem weightedCothTanNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCothTanNondeg.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothTanNondeg.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCothTanNondeg_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCothCot_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ rule50.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule50.body) ∧
+    eval Interp.real (Function.update env "x" t) rule50.body ≠ 0 := by
+  refine ⟨weightedSample (Real.arctan (1/2)),0,?_,?_,?_⟩
+  · norm_num [rule50,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+  · filter_upwards [tan_near (1/2) (Ioo_mem_nhds (show (0:ℝ) < 1/2 by norm_num) (show (1/2:ℝ) < 1 by norm_num))] with w hw
+    norm_num [rule50,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+    rw [cot_inv]
+    exact ⟨⟨fun z => hw.1.ne' (by rw [Real.tan_eq_sin_div_cos,z,zero_div]), inv_ne_zero hw.1.ne'⟩,
+      by linarith [hw.1], hw.2⟩
+  · norm_num [rule50,Cond.Holds,Defined,eval,Interp.real,weightedSample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
+
+theorem weightedCothCot_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ rule50.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule50.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCothCot_nonzero
+  ⟨env,t,h,d⟩
+
+theorem weightedCothCotNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
+    (∀ g ∈ Toolkit.weightedCothCotNondeg.conditions, g.Holds Interp.real env) ∧
+    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothCotNondeg.body) ∧
+    eval Interp.real (Function.update env "x" t) Toolkit.weightedCothCotNondeg.body ≠ 0 :=
+  let ⟨env,t,h,d,z⟩ := weightedCothCot_nonzero
+  ⟨env,t,fun g hg => h g (by simp [Toolkit.weightedCothCotNondeg,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,rule50] at hg ⊢; tauto),d,z⟩
+
+theorem weightedCothCotNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCothCotNondeg.conditions, g.Holds Interp.real env) ∧
+    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothCotNondeg.body :=
+  let ⟨env,t,h,d,_⟩ := weightedCothCotNondeg_nonzero
+  ⟨env,t,h,d⟩
+
 theorem cotTanh_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ S5_3_7.rule46.conditions, g.Holds Interp.real env) ∧
     ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule46.body := by
   refine ⟨Toolkit.lp41HyperSamples_sample 1 1,0,?_,?_⟩
@@ -714,38 +849,6 @@ theorem cotCoth_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ S5_3_7.rul
     intro w
     norm_num [S5_3_7.rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
 
-theorem weightedCotTanh_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ S5_3_7.rule50.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule50.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 0,0,?_,?_⟩
-  · norm_num [S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCotTanhNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCotTanhNondeg.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotTanhNondeg.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 1,0,?_,?_⟩
-  · norm_num [Toolkit.weightedCotTanhNondeg,S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCotTanhNondeg,S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCotCoth_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ S5_3_7.rule52.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule52.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 0,0,?_,?_⟩
-  · norm_num [S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCotCothNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCotCothNondeg.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotCothNondeg.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 1,0,?_,?_⟩
-  · norm_num [Toolkit.weightedCotCothNondeg,S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCotCothNondeg,S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
 theorem cothTan_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ rule44.conditions, g.Holds Interp.real env) ∧
     ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule44.body := by
   refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan 2) 1,0,?_,?_⟩
@@ -761,38 +864,6 @@ theorem cothCot_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ rule46.con
   · apply Filter.Eventually.of_forall
     intro w
     norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCothTan_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ rule48.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule48.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan 2) 0,0,?_,?_⟩
-  · norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCothTanNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCothTanNondeg.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothTanNondeg.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan 2) 1,0,?_,?_⟩
-  · norm_num [Toolkit.weightedCothTanNondeg,rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCothTanNondeg,rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCothCot_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ rule50.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule50.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan (1/2)) 0,0,?_,?_⟩
-  · norm_num [rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-
-theorem weightedCothCotNondeg_nonempty : ∃ (env:String→ℝ) (t:ℝ), (∀ g ∈ Toolkit.weightedCothCotNondeg.conditions, g.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothCotNondeg.body := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan (1/2)) 1,0,?_,?_⟩
-  · norm_num [Toolkit.weightedCothCotNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCothCotNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample]
 
 /-- The nonempty witnesses also have a nonzero integrand at the centre, including
 the environments where the unguarded weighted output divides by zero. -/
@@ -818,50 +889,6 @@ theorem cotCoth_nonzero : ∃ (env : String → ℝ) (t : ℝ),
     norm_num [S5_3_7.rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
   · norm_num [S5_3_7.rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
 
-theorem weightedCotTanh_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ S5_3_7.rule50.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule50.body) ∧
-    eval Interp.real (Function.update env "x" t) S5_3_7.rule50.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 0,0,?_,?_,?_⟩
-  · norm_num [S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCotTanhNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ Toolkit.weightedCotTanhNondeg.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotTanhNondeg.body) ∧
-    eval Interp.real (Function.update env "x" t) Toolkit.weightedCotTanhNondeg.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 1,0,?_,?_,?_⟩
-  · norm_num [Toolkit.weightedCotTanhNondeg,S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCotTanhNondeg,S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [Toolkit.weightedCotTanhNondeg,S5_3_7.rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCotCoth_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ S5_3_7.rule52.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) S5_3_7.rule52.body) ∧
-    eval Interp.real (Function.update env "x" t) S5_3_7.rule52.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 0,0,?_,?_,?_⟩
-  · norm_num [S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCotCothNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ Toolkit.weightedCotCothNondeg.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCotCothNondeg.body) ∧
-    eval Interp.real (Function.update env "x" t) Toolkit.weightedCotCothNondeg.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample 1 1,0,?_,?_,?_⟩
-  · norm_num [Toolkit.weightedCotCothNondeg,S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCotCothNondeg,S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [Toolkit.weightedCotCothNondeg,S5_3_7.rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
 theorem cothTan_nonzero : ∃ (env : String → ℝ) (t : ℝ),
     (∀ g ∈ rule44.conditions, g.Holds Interp.real env) ∧
     (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule44.body) ∧
@@ -883,50 +910,6 @@ theorem cothCot_nonzero : ∃ (env : String → ℝ) (t : ℝ),
     intro w
     norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
   · norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCothTan_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ rule48.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule48.body) ∧
-    eval Interp.real (Function.update env "x" t) rule48.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan 2) 0,0,?_,?_,?_⟩
-  · norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCothTanNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ Toolkit.weightedCothTanNondeg.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothTanNondeg.body) ∧
-    eval Interp.real (Function.update env "x" t) Toolkit.weightedCothTanNondeg.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan 2) 1,0,?_,?_,?_⟩
-  · norm_num [Toolkit.weightedCothTanNondeg,rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCothTanNondeg,rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [Toolkit.weightedCothTanNondeg,rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCothCot_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ rule50.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) rule50.body) ∧
-    eval Interp.real (Function.update env "x" t) rule50.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan (1/2)) 0,0,?_,?_,?_⟩
-  · norm_num [rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-
-theorem weightedCothCotNondeg_nonzero : ∃ (env : String → ℝ) (t : ℝ),
-    (∀ g ∈ Toolkit.weightedCothCotNondeg.conditions, g.Holds Interp.real env) ∧
-    (∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) Toolkit.weightedCothCotNondeg.body) ∧
-    eval Interp.real (Function.update env "x" t) Toolkit.weightedCothCotNondeg.body ≠ 0 := by
-  refine ⟨Toolkit.lp41HyperSamples_sample (Real.arctan (1/2)) 1,0,?_,?_,?_⟩
-  · norm_num [Toolkit.weightedCothCotNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · apply Filter.Eventually.of_forall
-    intro w
-    norm_num [Toolkit.weightedCothCotNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
-  · norm_num [Toolkit.weightedCothCotNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp41HyperSamples_sample,Real.arctan_eq_zero_iff,Real.artanh_eq_zero_iff]
 
 end
 
@@ -2740,12 +2723,12 @@ end OSR.Rubi.S7_3_7
 
 theorem OSR.Rubi.S7_3_7.rule48_real : OSR.Rubi.S7_3_7.rule48.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_3_7.rule48_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S7_3_7.rule48, OSR.Rubi.S7_3_7.rule48_nondegenerate]) (by simp)
+    (by simp [OSR.Rubi.S7_3_7.rule48, OSR.Rubi.S7_3_7.rule48_nondegenerate, OSR.Toolkit.weightedCothTanNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
     OSR.Rubi.S7_3_7.rule48_nondegenerate_real
 
 theorem OSR.Rubi.S7_3_7.rule50_real : OSR.Rubi.S7_3_7.rule50.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_3_7.rule50_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S7_3_7.rule50, OSR.Rubi.S7_3_7.rule50_nondegenerate]) (by simp)
+    (by simp [OSR.Rubi.S7_3_7.rule50, OSR.Rubi.S7_3_7.rule50_nondegenerate, OSR.Toolkit.weightedCothCotNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
     OSR.Rubi.S7_3_7.rule50_nondegenerate_real
 
 theorem OSR.Rubi.S7_3_7.rule35_miscellaneous_real : OSR.Rubi.S7_3_7.rule35_miscellaneous.Holds .real :=
