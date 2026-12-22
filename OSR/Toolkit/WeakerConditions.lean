@@ -1,0 +1,97 @@
+module
+
+public import OSR.HeadSemantics
+
+/-!
+A rule follows from a rule with the same statement and weaker conditions.
+
+`CRule.Holds.real_of`, `CRule.Holds.complex_of`, `CRule.HoldsF.real_of`, and
+`CRule.HoldsF.complex_of` take the proof of such a rule `r` (say a `_nondegenerate` variant), the
+conditions `new` of `r` that `s` does not have, and a proof that the conditions of `s` imply them.
+-/
+
+@[expose] public section
+
+open OSR OSR.FractionalPower
+
+namespace OSR.Calculus
+
+/-! Integer literals, for evaluating the powers in conditions. -/
+
+section Literals
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+
+theorem intValue?_zero : intValue? (0 : 𝕜) = some 0 := (intValue?_eq _ _).2 (by simp)
+
+theorem intValue?_one : intValue? (1 : 𝕜) = some 1 := (intValue?_eq _ _).2 (by simp)
+
+theorem intValue?_neg_one : intValue? (-1 : 𝕜) = some (-1) := (intValue?_eq _ _).2 (by simp)
+
+theorem intValue?_ofNat (n : ℕ) [n.AtLeastTwo] :
+    intValue? (no_index (OfNat.ofNat n : 𝕜)) = some (OfNat.ofNat n) :=
+  (intValue?_eq _ _).2 (by norm_cast)
+
+theorem intValue?_neg_ofNat (n : ℕ) [n.AtLeastTwo] :
+    intValue? (-(no_index (OfNat.ofNat n : 𝕜))) = some (-(OfNat.ofNat n)) :=
+  (intValue?_eq _ _).2 (by push_cast; rfl)
+
+end Literals
+
+/-- Everything a statement says except its conditions. -/
+def CRule.core (r : CRule) :=
+  (r.shape, r.x, r.body, r.point, r.result, r.integrals, r.substs)
+
+theorem CRule.Holds.real_of {r s : CRule} (same : s.core = r.core) (new : List Cond)
+    (sub : ∀ c ∈ r.conditions, c ∈ s.conditions ∨ c ∈ new)
+    (imp : ∀ env, (∀ c ∈ s.conditions, c.Holds Interp.real env) →
+      ∀ c ∈ new, c.Holds Interp.real env)
+    (h : r.Holds .real) : s.Holds .real := by
+  have hc : ∀ env, (∀ c ∈ s.conditions, c.Holds Interp.real env) →
+      ∀ c ∈ r.conditions, c.Holds Interp.real env :=
+    fun env g c m => (sub c m).elim (g c) (imp env g c)
+  simp only [CRule.core, Prod.mk.injEq] at same
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := same
+  simp only [CRule.Holds, h1, h2, h3, h4, h5, h6, h7] at h ⊢
+  split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
+
+theorem CRule.Holds.complex_of {r s : CRule} (same : s.core = r.core) (new : List Cond)
+    (sub : ∀ c ∈ r.conditions, c ∈ s.conditions ∨ c ∈ new)
+    (imp : ∀ env, (∀ c ∈ s.conditions, c.Holds Interp.complex env) →
+      ∀ c ∈ new, c.Holds Interp.complex env)
+    (h : r.Holds .complex) : s.Holds .complex := by
+  have hc : ∀ env, (∀ c ∈ s.conditions, c.Holds Interp.complex env) →
+      ∀ c ∈ r.conditions, c.Holds Interp.complex env :=
+    fun env g c m => (sub c m).elim (g c) (imp env g c)
+  simp only [CRule.core, Prod.mk.injEq] at same
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := same
+  simp only [CRule.Holds, h1, h2, h3, h4, h5, h6, h7] at h ⊢
+  split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
+
+theorem CRule.HoldsF.real_of {r s : CRule} (same : s.core = r.core) (new : List Cond)
+    (sub : ∀ c ∈ r.conditions, c ∈ s.conditions ∨ c ∈ new)
+    (imp : ∀ env, (∀ c ∈ s.conditions, CondF Interp.real PowerExt.real env c) →
+      ∀ c ∈ new, CondF Interp.real PowerExt.real env c)
+    (h : r.HoldsF .real) : s.HoldsF .real := by
+  have hc : ∀ env, (∀ c ∈ s.conditions, CondF Interp.real PowerExt.real env c) →
+      ∀ c ∈ r.conditions, CondF Interp.real PowerExt.real env c :=
+    fun env g c m => (sub c m).elim (g c) (imp env g c)
+  simp only [CRule.core, Prod.mk.injEq] at same
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := same
+  simp only [CRule.HoldsF, h1, h2, h3, h4, h5, h6, h7] at h ⊢
+  split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
+
+theorem CRule.HoldsF.complex_of {r s : CRule} (same : s.core = r.core) (new : List Cond)
+    (sub : ∀ c ∈ r.conditions, c ∈ s.conditions ∨ c ∈ new)
+    (imp : ∀ env, (∀ c ∈ s.conditions, CondF Interp.complex PowerExt.complex env c) →
+      ∀ c ∈ new, CondF Interp.complex PowerExt.complex env c)
+    (h : r.HoldsF .complex) : s.HoldsF .complex := by
+  have hc : ∀ env, (∀ c ∈ s.conditions, CondF Interp.complex PowerExt.complex env c) →
+      ∀ c ∈ r.conditions, CondF Interp.complex PowerExt.complex env c :=
+    fun env g c m => (sub c m).elim (g c) (imp env g c)
+  simp only [CRule.core, Prod.mk.injEq] at same
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := same
+  simp only [CRule.HoldsF, h1, h2, h3, h4, h5, h6, h7] at h ⊢
+  split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
+
+end OSR.Calculus

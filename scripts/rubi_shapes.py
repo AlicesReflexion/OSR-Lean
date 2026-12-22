@@ -133,11 +133,12 @@ def excludes_zero(c, v) -> bool:
             or h == "EqQ" and k != 0)
 
 
-def nonzero(pattern, P, cs: list, R, x: str, functions: set, linear: dict) -> tuple[list, list]:
+def nonzero(pattern, P, cs: list, R, x: str, functions: set, linear: dict,
+            given=frozenset()) -> tuple[list, list]:
     """The conditions v != 0 for the parameters that RUBI's `pattern` cannot bind to 0, P != 0 for
     such a polynomial P whose degree the rule uses, and v != 1 for `bases`; and their findings.  P, cs, and R are the
     rule as it is stated, `functions` its function metavariables, and `linear` the wildcards read
-    as linear terms."""
+    as linear terms.  `given` holds the pairs (v, k) whose v != k the statement has already."""
     vs, polys, same, notes = [], [], {}, []
     candidates = [v for v in nonzero_wildcards(pattern) if v != x]
     for v in candidates:
@@ -153,7 +154,7 @@ def nonzero(pattern, P, cs: list, R, x: str, functions: set, linear: dict) -> tu
                 and len(c[2]) == 3 and c[2][0] == "Multiply" and isinstance(c[2][1], int) \
                 and c[2][1] != 0 and isinstance(c[2][2], str):
             same[c[1]] = c[2][2]
-    vs = [v for v in vs if same.get(v) not in candidates]
+    vs = [v for v in vs if same.get(v) not in candidates and (v, 0) not in given]
     if vs:
         notes.append(
             f"nonzero: RUBI's pattern cannot match with {' or '.join(v + ' = 0' for v in vs)}, because "
@@ -166,7 +167,7 @@ def nonzero(pattern, P, cs: list, R, x: str, functions: set, linear: dict) -> tu
             f"uses the degree of {v}; so the statement has the condition that the leading coefficient of "
             f"{v} is not 0.")
     ones = [v for v in bases(pattern) if v != x and v not in functions and v not in linear
-            and v in names(P)]
+            and v in names(P) and (v, 1) not in given]
     for v in ones:
         notes.append(
             f"nonzero: RUBI's pattern has a power with the base {v} and cannot match with {v} = 1, "

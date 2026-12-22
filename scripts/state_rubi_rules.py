@@ -188,11 +188,6 @@ HEADS = {
     "rubi1#BesselJ": ("OSR.Heads.besselJ", "OSR.Heads.BesselJ", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
-# The heads core v2 began with.  A rule with any other head gets the nonzero conditions
-# (docs/fork-changes.md, "Nonzero conditions"); the statements of the rules before them stay.
-FIRST_HEADS = {"rubi1#PolyQ", "rubi1#PolynomialQuotient", "rubi1#PolynomialRemainder", "rubi1#Coeff",
-               "rubi1#Expon", "osr1#identity", "osr1#constant", "rubi1#Denominator", "rubi1#Numerator",
-               "nums1#i", "hypergeo0#gamma", "calculus1#diff"}
 HEADS.update(rubi_shapes.HEADS)
 # Conditions that a rule leaves to an earlier one, which takes the other instances:
 # legacy id -> (condition, earlier rule, the instances it takes, the condition in words).
@@ -1279,9 +1274,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
               shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
-    tests (scripts/rubi_shapes.py).  A rule with these readings or with a head of its own gets the
-    conditions of `rubi_shapes.nonzero` (`nonzero`, set here), and `earlier`, its entry of
-    EARLIER_RULES."""
+    tests (scripts/rubi_shapes.py).  Every rule gets the conditions of `rubi_shapes.nonzero`
+    (`nonzero`, set here), and `earlier`, its entry of EARLIER_RULES.  (The older rules that were
+    proved without these conditions keep their stronger statements: scripts/nonzero.)"""
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
     R = si.parse_full_form(result)
@@ -1310,10 +1305,11 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         ctx.funcs = find_funcs(P, constraints, ctx)
         if shaped:
             ctx.funcs |= shaped.functions | shaped.witnesses
-        if nonzero:
-            conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
-                                                               ctx.funcs, ctx.linear)
-            constraints = constraints + conditions_nz
+    if nonzero or not v2:
+        conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
+                                                           ctx.funcs, ctx.linear)
+        constraints = constraints + conditions_nz
+    if v2:
         if earlier:
             constraints = constraints + [si.parse_full_form(earlier[0])]
         R = flatten_locals(R, ctx, extra, pending)
@@ -1433,7 +1429,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         expr_heads(e, heads)
     head_order = list(HEADS)
     heads_used = sorted(heads, key=head_order.index)
-    if v2 and not nonzero and (shapes or earlier or set(heads_used) - FIRST_HEADS):
+    if v2 and not nonzero:
         return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
