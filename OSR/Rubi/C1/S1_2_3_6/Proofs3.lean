@@ -7,6 +7,7 @@ public import OSR.Rubi.C1.S1_2_3_6.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.CarriedIntegrand
 public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section
@@ -56,6 +57,35 @@ theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
 theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
   ⟨by simp [Supported, rule5.heads, Heads.polyQ], fun E _ =>
     rule5_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)⟩
+
+end
+
+/-! Rules whose substitution is `y = x ^ (m + 1)`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule22_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule22.x rule22.conditions rule22.body rule22.result
+      rule22.integrals rule22.substs :=
+  antiderivSubstHoldsF_power_succ K A "m" (by decide) (fun _ hc => (K.int_over_succ (hc _
+  (List.mem_of_getElem? (i := 2) rfl))).1)
+    fun env hc v hv => .mul_right (.factor_mul (fun _ => eval_power_self) (.fn _ (.cons
+    (.power_over K A hv (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2) rfl))) trivial rfl)
+    .nil))) (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.power_over K A hv
+    (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2) rfl))) trivial rfl))) (.app2 _ (.var rfl)
+    (.power_over K A hv (K.succ_two (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2) rfl)))
+    (hc _ (List.mem_of_getElem? (i := 0) rfl))) ⟨trivial, trivial⟩ (K.eval_two (hc _
+    (List.mem_of_getElem? (i := 0) rfl)))))) (.var rfl) (by decide))
+
+theorem rule22_v2fractional_real : CRule.HoldsFX rule22.heads rule22 .real :=
+  ⟨by simp [Supported, rule22.heads, Heads.polyQ], fun E _ =>
+    rule22_substF (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E)⟩
+
+theorem rule22_v2fractional_complex : CRule.HoldsFX rule22.heads rule22 .complex :=
+  ⟨by simp [Supported, rule22.heads, Heads.polyQ], fun E _ =>
+    rule22_substF (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E)⟩
 
 end
 

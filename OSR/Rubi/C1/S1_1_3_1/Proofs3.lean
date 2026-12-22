@@ -17,7 +17,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower
 
 theorem listRule40_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P listRule40.x listRule40.conditions listRule40.body listRule40.result
       listRule40.integrals listRule40.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -25,10 +25,10 @@ theorem listRule40_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [Complete
     (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var rfl) (by decide))⟩
 
 theorem listRule40_fractional_real : CRule.HoldsF listRule40 .real :=
-  listRule40_substF PowerCalc.real PowerAlg.real PowerInv.real
+  listRule40_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem listRule40_fractional_complex : CRule.HoldsF listRule40 .complex :=
-  listRule40_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  listRule40_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
 
 end
 

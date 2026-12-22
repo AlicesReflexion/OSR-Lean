@@ -28,6 +28,7 @@ public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSRTest.Calculus
+public import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section
@@ -640,6 +641,48 @@ theorem rule50_fractional_real : rule50.HoldsF .real :=
 
 theorem rule50_fractional_complex : rule50.HoldsF .complex :=
   rubi1233r42_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule45_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule45.x rule45.conditions rule45.body rule45.result
+      rule45.integrals rule45.substs :=
+  antiderivSubstHoldsF_affine K "u0" "u1" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 2) rfl)))
+    fun env hc hb v => .app2 _ (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow .linear_self
+    (.var rfl) (by decide)))) (.var rfl) (by decide)) (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _
+    (.var rfl) (.pow .linear_self (.var rfl) (by decide)))) (.app2 _ (.var rfl) (.pow .linear_self
+    (.of_eq (hc _ (List.mem_of_getElem? (i := 0) rfl)) (by decide) rfl (by simp [DefinedF]) (by
+    simp [evalF, show rule45.x = "x" from rfl])) (by decide)))) (.var rfl) (by decide))
+
+theorem rule45_fractional_real : CRule.HoldsF rule45 .real :=
+  rule45_substF PowerCalc.real PowerAlg.real
+
+theorem rule45_fractional_complex : CRule.HoldsF rule45 .complex :=
+  rule45_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule46_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule46.x rule46.conditions rule46.body rule46.result
+      rule46.integrals rule46.substs :=
+  antiderivSubstHoldsF_affine K "u0" "u1" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 2) rfl)))
+    fun env hc hb v => .app2 _ (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow .linear_self
+    (.var rfl) (by decide)))) (.var rfl) (by decide)) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    (.pow .linear_self (.of_eq (hc _ (List.mem_of_getElem? (i := 0) rfl)) (by decide) rfl (by simp
+    [DefinedF]) (by simp [evalF, show rule46.x = "x" from rfl])) (by decide)))) (.var rfl) (by
+    decide))
+
+theorem rule46_fractional_real : CRule.HoldsF rule46 .real :=
+  rule46_substF PowerCalc.real PowerAlg.real
+
+theorem rule46_fractional_complex : CRule.HoldsF rule46 .complex :=
+  rule46_substF PowerCalc.complex PowerAlg.complex
 
 end
 

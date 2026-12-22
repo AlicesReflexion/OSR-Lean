@@ -21,12 +21,12 @@ section
 variable {𝕜 : Type} [Field 𝕜] {I : Interp 𝕜}
 
 /-- `(1/u) ^ (-p) = u ^ p`. -/
-def PowerInv (P : PowerExt I) : Prop :=
+def PowerReciprocal (P : PowerExt I) : Prop :=
   ∀ u p, P.powDefined u p → P.powDefined u⁻¹ (-p) ∧ P.pow u⁻¹ (-p) = P.pow u p
 
 end
 
-theorem PowerInv.real : PowerInv PowerExt.real := by
+theorem PowerReciprocal.real : PowerReciprocal PowerExt.real := by
   rintro u p (hu | ⟨hu, k, rfl⟩)
   · refine ⟨.inl (inv_pos.2 hu), ?_⟩
     change u⁻¹ ^ (-p) = u ^ p
@@ -35,24 +35,24 @@ theorem PowerInv.real : PowerInv PowerExt.real := by
     change u⁻¹ ^ (-(k : ℝ)) = u ^ (k : ℝ)
     rw [← Int.cast_neg, Real.rpow_intCast, Real.rpow_intCast, zpow_neg, inv_zpow, inv_inv]
 
-theorem inv_mem_slitPlane {z : ℂ} (hz : z ∈ Complex.slitPlane) : z⁻¹ ∈ Complex.slitPlane := by
+theorem reciprocal_mem_slitPlane {z : ℂ} (hz : z ∈ Complex.slitPlane) : z⁻¹ ∈ Complex.slitPlane := by
   have h0 := Complex.normSq_pos.2 (Complex.slitPlane_ne_zero hz)
   rw [Complex.mem_slitPlane_iff] at hz ⊢
   rw [Complex.inv_re, Complex.inv_im]
   exact hz.imp (fun h => div_pos h h0) fun h => div_ne_zero (neg_ne_zero.2 h) h0.ne'
 
-theorem PowerInv.complex : PowerInv PowerExt.complex := by
+theorem PowerReciprocal.complex : PowerReciprocal PowerExt.complex := by
   rintro u p (hu | ⟨hu, k, rfl⟩)
-  · refine ⟨.inl (inv_mem_slitPlane hu), ?_⟩
+  · refine ⟨.inl (reciprocal_mem_slitPlane hu), ?_⟩
     change u⁻¹ ^ (-p) = u ^ p
     rw [Complex.cpow_neg, Complex.inv_cpow _ _ (Complex.slitPlane_arg_ne_pi hu), inv_inv]
   · refine ⟨.inr ⟨inv_ne_zero hu, -k, by push_cast; ring⟩, ?_⟩
     change u⁻¹ ^ (-(k : ℂ)) = u ^ (k : ℂ)
     rw [← Int.cast_neg, Complex.cpow_intCast, Complex.cpow_intCast, zpow_neg, inv_zpow, inv_inv]
 
-theorem PowerInv.realWith (E : Ext ℝ) : PowerInv (PowerExt.realWith E) := PowerInv.real
+theorem PowerReciprocal.realWith (E : Ext ℝ) : PowerReciprocal (PowerExt.realWith E) := PowerReciprocal.real
 
-theorem PowerInv.complexWith (E : Ext ℂ) : PowerInv (PowerExt.complexWith E) := PowerInv.complex
+theorem PowerReciprocal.complexWith (E : Ext ℂ) : PowerReciprocal (PowerExt.complexWith E) := PowerReciprocal.complex
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
   {A B env : String → 𝕜} {v w : 𝕜} {x n m j : String} {a b c d a' b' h e f : Expr}
@@ -68,7 +68,7 @@ theorem Carry.assoc' (h₁ : Carry I P w A B (.app2 .mul a (.app2 .mul (.app2 .m
   exact ⟨d, by simp only [evalF] at e ⊢; rw [← e]; ring⟩
 
 /-- `x ^ n = y ^ (-n)`. -/
-theorem Agree.inv_pow (R : PowerInv P) (hnx : n ≠ x := by decide) :
+theorem Agree.inv_pow (R : PowerReciprocal P) (hnx : n ≠ x := by decide) :
     Agree I P (Function.update env x v) (Function.update env x v⁻¹)
       (.pow (.var x) (.var n)) (.pow (.var x) (.app2 .mul (.int (-1)) (.var n))) := by
   intro h
@@ -76,7 +76,7 @@ theorem Agree.inv_pow (R : PowerInv P) (hnx : n ≠ x := by decide) :
   simpa [DefinedF, evalF, hnx] using R _ _ h
 
 /-- `x ^ n2 = y ^ (-2 n)` where `n2 = 2 n`. -/
-theorem Agree.inv_pow_two (R : PowerInv P)
+theorem Agree.inv_pow_two (R : PowerReciprocal P)
     (hk : CondF I P env (.eq (.var j) (.app2 .mul (.int 2) (.var n))))
     (hnx : n ≠ x := by decide) (hjx : j ≠ x := by decide) :
     Agree I P (Function.update env x v) (Function.update env x v⁻¹)
@@ -109,7 +109,7 @@ theorem Agree.inv_mul (K : PowerCalc I P) (hnx : n ≠ x := by decide) :
   simp [DefinedF, evalF, hnx, h.1, K.pow_neg_one, mul_comm]
 
 /-- `x ^ m = y ^ (-(m + 2)) · x⁻²`. -/
-theorem Carry.inv_pow (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) (hv : v ≠ 0)
+theorem Carry.inv_pow (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) (hv : v ≠ 0)
     (hmx : m ≠ x := by decide) :
     Carry I P (v ^ 2)⁻¹ (Function.update env x v) (Function.update env x v⁻¹)
       (.pow (.var x) (.var m))
@@ -154,7 +154,7 @@ theorem Carry.inv_two_mul (K : PowerCalc I P) (hv : v ≠ 0)
     simp [K.pow_ofNat, K.pow_neg_one, hv]
 
 /-- `x ^ m / D = 1/(y ^ (m + 2) D) · x⁻²`. -/
-theorem Carry.inv_pow_mul (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) (hv : v ≠ 0)
+theorem Carry.inv_pow_mul (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) (hv : v ≠ 0)
     (ha : Agree I P (Function.update env x v) (Function.update env x v⁻¹) a a')
     (hmx : m ≠ x := by decide) :
     Carry I P (v ^ 2)⁻¹ (Function.update env x v) (Function.update env x v⁻¹)

@@ -169,7 +169,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower
 
 theorem rule5_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P rule5.x rule5.conditions rule5.body rule5.result
       rule5.integrals rule5.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -177,13 +177,13 @@ theorem rule5_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace
     rfl) (.app2 _ (.var rfl) (.app1 _ (.inv_mul K)))) (.inv_one K hv)⟩
 
 theorem rule5_fractional_real : CRule.HoldsF rule5 .real :=
-  rule5_substF PowerCalc.real PowerAlg.real PowerInv.real
+  rule5_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem rule5_fractional_complex : CRule.HoldsF rule5 .complex :=
-  rule5_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  rule5_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
 
 theorem rule6_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P rule6.x rule6.conditions rule6.body rule6.result
       rule6.integrals rule6.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -191,10 +191,10 @@ theorem rule6_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace
     rfl) (.app2 _ (.var rfl) (.app1 _ (.inv_mul K)))) (.inv_one K hv)⟩
 
 theorem rule6_fractional_real : CRule.HoldsF rule6 .real :=
-  rule6_substF PowerCalc.real PowerAlg.real PowerInv.real
+  rule6_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem rule6_fractional_complex : CRule.HoldsF rule6 .complex :=
-  rule6_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  rule6_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
 
 end
 

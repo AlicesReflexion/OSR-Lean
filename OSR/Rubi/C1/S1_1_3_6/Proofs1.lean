@@ -1066,7 +1066,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower
 
 theorem rule21_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P rule21.x rule21.conditions rule21.body rule21.result
       rule21.integrals rule21.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -1077,10 +1077,10 @@ theorem rule21_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpac
     decide))))⟩
 
 theorem rule21_fractional_real : CRule.HoldsF rule21 .real :=
-  rule21_substF PowerCalc.real PowerAlg.real PowerInv.real
+  rule21_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem rule21_fractional_complex : CRule.HoldsF rule21 .complex :=
-  rule21_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  rule21_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
 
 end
 

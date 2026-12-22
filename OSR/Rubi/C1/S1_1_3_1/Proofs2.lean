@@ -467,7 +467,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower
 
 theorem rule36_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P rule36.x rule36.conditions rule36.body rule36.result
       rule36.integrals rule36.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -475,13 +475,13 @@ theorem rule36_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpac
     (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var rfl) (by decide))⟩
 
 theorem rule36_fractional_real : CRule.HoldsF rule36 .real :=
-  rule36_substF PowerCalc.real PowerAlg.real PowerInv.real
+  rule36_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem rule36_fractional_complex : CRule.HoldsF rule36 .complex :=
-  rule36_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  rule36_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
 
 theorem rule50_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P rule50.x rule50.conditions rule50.body rule50.result
       rule50.integrals rule50.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -490,10 +490,10 @@ theorem rule50_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpac
     (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.inv_pow R))) (.var rfl) (by decide)))⟩
 
 theorem rule50_fractional_real : CRule.HoldsF rule50 .real :=
-  rule50_substF PowerCalc.real PowerAlg.real PowerInv.real
+  rule50_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem rule50_fractional_complex : CRule.HoldsF rule50 .complex :=
-  rule50_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  rule50_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
 
 end
 

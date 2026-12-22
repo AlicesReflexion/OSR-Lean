@@ -28,6 +28,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section
@@ -460,6 +461,69 @@ theorem rule2_constant_fractional_real : rule2_constant.HoldsF .real :=
 
 theorem rule2_constant_fractional_complex : rule2_constant.HoldsF .complex :=
   sinhFactor_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule3_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule3.x rule3.conditions rule3.body rule3.result
+      rule3.integrals rule3.substs :=
+  antiderivSubstHoldsF_affine K "c" "d" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 7) rfl)))
+    fun env hc hb v => .app2 _ (.pow (.quadratic K hb (by simp [DefinedF]) (by
+        have h := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h
+        linear_combination h)
+    (by
+        have h₁ := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.2
+        have h₂ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h₁ h₂
+        refine mul_left_cancel₀ (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl))) ?_
+        simp [evalF, show rule3.x = "x" from rfl, -mul_eq_mul_left_iff]
+        linear_combination env "C" * h₁ + (env "A" * env "d" - env "B" * env "c") * h₂))
+    (.var rfl) (by decide)) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ .linear_self)))
+    (.var rfl) (by decide))
+
+theorem rule3_fractional_real : CRule.HoldsF rule3 .real :=
+  rule3_substF PowerCalc.real PowerAlg.real
+
+theorem rule3_fractional_complex : CRule.HoldsF rule3 .complex :=
+  rule3_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule4_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule4.x rule4.conditions rule4.body rule4.result
+      rule4.integrals rule4.substs :=
+  antiderivSubstHoldsF_affine K "c" "d" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 9) rfl)))
+    fun env hc hb v => .app2 _ (.app2 _ (.pow (.linear K hb) (.var rfl) (by decide)) (.pow
+    (.quadratic K hb (by simp [DefinedF]) (by
+        have h := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h
+        linear_combination h)
+    (by
+        have h₁ := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.2
+        have h₂ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h₁ h₂
+        refine mul_left_cancel₀ (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl))) ?_
+        simp [evalF, show rule4.x = "x" from rfl, -mul_eq_mul_left_iff]
+        linear_combination env "C" * h₁ + (env "A" * env "d" - env "B" * env "c") * h₂))
+    (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ .linear_self)))
+    (.var rfl) (by decide))
+
+theorem rule4_fractional_real : CRule.HoldsF rule4 .real :=
+  rule4_substF PowerCalc.real PowerAlg.real
+
+theorem rule4_fractional_complex : CRule.HoldsF rule4 .complex :=
+  rule4_substF PowerCalc.complex PowerAlg.complex
 
 end
 

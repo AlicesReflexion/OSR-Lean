@@ -49,6 +49,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section
@@ -644,6 +645,29 @@ theorem rule108_log_fractional_counterexample_complex :
   have hG := (h env hcs Complex.I hF).2
   simp [rule108_log, evalF, env, PowerExt.complex, Interp.complex] at hG
   exact S1_1.cut (by simpa [Complex.cpow_neg_one] using hG.continuousAt)
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule113_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule113.x rule113.conditions rule113.body rule113.result
+      rule113.integrals rule113.substs :=
+  antiderivSubstHoldsF_affine_pow K "v0" "v1" "m" (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 1) rfl))) (fun _ hc => hc _ (List.mem_of_getElem? (i := 0) rfl))
+    fun env hc hb v => .mul_right (.var_pow K hb (hc _ (List.mem_of_getElem? (i := 0) rfl))) (.pow
+    (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow .linear_self (.var rfl) (by decide)))) (.var rfl)
+    (by decide))
+
+theorem rule113_fractional_real : CRule.HoldsF rule113 .real :=
+  rule113_substF PowerCalc.real PowerAlg.real
+
+theorem rule113_fractional_complex : CRule.HoldsF rule113 .complex :=
+  rule113_substF PowerCalc.complex PowerAlg.complex
 
 end
 

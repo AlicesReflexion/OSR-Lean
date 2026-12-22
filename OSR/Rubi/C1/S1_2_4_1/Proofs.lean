@@ -9,6 +9,7 @@ public import OSR.Rubi.C1.S1_2_4_1.Stated
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section
@@ -64,6 +65,31 @@ theorem improperTrinomEq_holds (I : Interp 𝕜) :
 theorem listRule1_real : listRule1.Holds .real := improperTrinomEq_holds Interp.real
 
 theorem listRule1_complex : listRule1.Holds .complex := improperTrinomEq_holds Interp.complex
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule10_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule10.x rule10.conditions rule10.body rule10.result
+      rule10.integrals rule10.substs :=
+  antiderivSubstHoldsF_affine K "u0" "u1" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 2) rfl)))
+    fun env hc hb v => .pow (.app2 _ (.app2 _ (.app2 _ (.var rfl) (.pow .linear_self (.var rfl) (by
+    decide))) (.app2 _ (.var rfl) (.pow .linear_self (.var rfl) (by decide)))) (.app2 _ (.var rfl)
+    (.pow .linear_self (.of_eq (hc _ (List.mem_of_getElem? (i := 0) rfl)) (by decide) rfl (by simp
+    [DefinedF]) (by simp [evalF, show rule10.x = "x" from rfl])) (by decide)))) (.var rfl) (by
+    decide)
+
+theorem rule10_fractional_real : CRule.HoldsF rule10 .real :=
+  rule10_substF PowerCalc.real PowerAlg.real
+
+theorem rule10_fractional_complex : CRule.HoldsF rule10 .complex :=
+  rule10_substF PowerCalc.complex PowerAlg.complex
 
 end
 

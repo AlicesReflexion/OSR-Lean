@@ -30,6 +30,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseTrigonometric
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section
@@ -1238,6 +1239,124 @@ theorem rule12_fractional_real : rule12.HoldsF .real :=
 
 theorem rule12_fractional_complex : rule12.HoldsF .complex :=
   rubi535r12_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule17_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule17.x rule17.conditions rule17.body rule17.result
+      rule17.integrals rule17.substs :=
+  antiderivSubstHoldsF_affine K "c" "d" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 7) rfl)))
+    fun env hc hb v => .app2 _ (.pow (.quadratic K hb (by simp [DefinedF]) (by
+        have h := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h
+        linear_combination h)
+    (by
+        have h₁ := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.2
+        have h₂ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h₁ h₂
+        refine mul_left_cancel₀ (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl))) ?_
+        simp [evalF, show rule17.x = "x" from rfl, -mul_eq_mul_left_iff]
+        linear_combination env "C" * h₁ + (env "A" * env "d" - env "B" * env "c") * h₂))
+    (.var rfl) (by decide)) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ .linear_self)))
+    (.var rfl) (by decide))
+
+theorem rule17_fractional_real : CRule.HoldsF rule17 .real :=
+  rule17_substF PowerCalc.real PowerAlg.real
+
+theorem rule17_fractional_complex : CRule.HoldsF rule17 .complex :=
+  rule17_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule18_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule18.x rule18.conditions rule18.body rule18.result
+      rule18.integrals rule18.substs :=
+  antiderivSubstHoldsF_affine K "c" "d" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 7) rfl)))
+    fun env hc hb v => .app2 _ (.pow (.quadratic K hb (by simp [DefinedF]) (by
+        have h := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h
+        linear_combination h)
+    (by
+        have h₁ := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.2
+        have h₂ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h₁ h₂
+        refine mul_left_cancel₀ (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl))) ?_
+        simp [evalF, show rule18.x = "x" from rfl, -mul_eq_mul_left_iff]
+        linear_combination env "C" * h₁ + (env "A" * env "d" - env "B" * env "c") * h₂))
+    (.var rfl) (by decide)) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.pow
+    .linear_self (.int _) (by decide))))) (.var rfl) (by decide))
+
+theorem rule18_fractional_real : CRule.HoldsF rule18 .real :=
+  rule18_substF PowerCalc.real PowerAlg.real
+
+theorem rule18_fractional_complex : CRule.HoldsF rule18 .complex :=
+  rule18_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule19_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule19.x rule19.conditions rule19.body rule19.result
+      rule19.integrals rule19.substs :=
+  antiderivSubstHoldsF_affine K "c" "d" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 9) rfl)))
+    fun env hc hb v => .app2 _ (.app2 _ (.pow (.linear K hb) (.var rfl) (by decide)) (.pow
+    (.quadratic K hb (by simp [DefinedF]) (by
+        have h := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h
+        linear_combination h)
+    (by
+        have h₁ := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.2
+        have h₂ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h₁ h₂
+        refine mul_left_cancel₀ (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl))) ?_
+        simp [evalF, show rule19.x = "x" from rfl, -mul_eq_mul_left_iff]
+        linear_combination env "C" * h₁ + (env "A" * env "d" - env "B" * env "c") * h₂))
+    (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ .linear_self)))
+    (.var rfl) (by decide))
+
+theorem rule19_fractional_real : CRule.HoldsF rule19 .real :=
+  rule19_substF PowerCalc.real PowerAlg.real
+
+theorem rule19_fractional_complex : CRule.HoldsF rule19 .complex :=
+  rule19_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule20_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule20.x rule20.conditions rule20.body rule20.result
+      rule20.integrals rule20.substs :=
+  antiderivSubstHoldsF_affine K "c" "d" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 9) rfl)))
+    fun env hc hb v => .app2 _ (.app2 _ (.pow (.linear K hb) (.var rfl) (by decide)) (.pow
+    (.quadratic K hb (by simp [DefinedF]) (by
+        have h := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h
+        linear_combination h)
+    (by
+        have h₁ := (hc _ (List.mem_of_getElem? (i := 0) rfl)).2.2
+        have h₂ := (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+        simp only [evalF, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, K.pow_ofNat]
+          at h₁ h₂
+        refine mul_left_cancel₀ (ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl))) ?_
+        simp [evalF, show rule20.x = "x" from rfl, -mul_eq_mul_left_iff]
+        linear_combination env "C" * h₁ + (env "A" * env "d" - env "B" * env "c") * h₂))
+    (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.pow
+    .linear_self (.int _) (by decide))))) (.var rfl) (by decide))
+
+theorem rule20_fractional_real : CRule.HoldsF rule20 .real :=
+  rule20_substF PowerCalc.real PowerAlg.real
+
+theorem rule20_fractional_complex : CRule.HoldsF rule20 .complex :=
+  rule20_substF PowerCalc.complex PowerAlg.complex
 
 end
 

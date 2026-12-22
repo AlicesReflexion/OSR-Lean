@@ -26,6 +26,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.CarriedIntegrand
+public import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section
@@ -938,6 +939,51 @@ theorem listRule11_fractional_real : CRule.HoldsF listRule11 .real :=
 
 theorem listRule11_fractional_complex : CRule.HoldsF listRule11 .complex :=
   listRule11_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+/-! Rules whose substitution is `y = x ^ (m + 1)`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem listRule77_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P listRule77.x listRule77.conditions listRule77.body listRule77.result
+      listRule77.integrals listRule77.substs :=
+  antiderivSubstHoldsF_power_succ K A "m" (by decide) (fun _ hc => (K.int_over_succ (hc _
+  (List.mem_of_getElem? (i := 2) rfl))).1)
+    fun env hc v hv => .mul_right (.factor_mul (fun _ => eval_power_self) (.pow (.app2 _ (.var rfl)
+    (.app2 _ (.var rfl) (.power_over K A hv (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2)
+    rfl))) trivial rfl))) (.var rfl) (by decide))) (.pow (.app2 _ (.app2 _ (.var rfl) (.app2 _
+    (.var rfl) (.power_over K A hv (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2) rfl)))
+    trivial rfl))) (.app2 _ (.var rfl) (.power_over K A hv (K.succ_two (K.int_over_succ (hc _
+    (List.mem_of_getElem? (i := 2) rfl))) (hc _ (List.mem_of_getElem? (i := 0) rfl))) ⟨trivial,
+    trivial⟩ (K.eval_two (hc _ (List.mem_of_getElem? (i := 0) rfl)))))) (.var rfl) (by decide))
+
+theorem listRule77_fractional_real : CRule.HoldsF listRule77 .real :=
+  listRule77_substF PowerCalc.real PowerAlg.real
+
+theorem listRule77_fractional_complex : CRule.HoldsF listRule77 .complex :=
+  listRule77_substF PowerCalc.complex PowerAlg.complex
+
+theorem listRule78_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P listRule78.x listRule78.conditions listRule78.body listRule78.result
+      listRule78.integrals listRule78.substs :=
+  antiderivSubstHoldsF_power_succ K A "m" (by decide) (fun _ hc => (K.int_over_succ (hc _
+  (List.mem_of_getElem? (i := 1) rfl))).1)
+    fun env hc v hv => .mul_right (.factor_mul (fun _ => eval_power_self) (.pow (.app2 _ (.var rfl)
+    (.app2 _ (.var rfl) (.power_over K A hv (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 1)
+    rfl))) trivial rfl))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    (.power_over K A hv (K.succ_two (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 1) rfl)))
+    (hc _ (List.mem_of_getElem? (i := 0) rfl))) ⟨trivial, trivial⟩ (K.eval_two (hc _
+    (List.mem_of_getElem? (i := 0) rfl)))))) (.var rfl) (by decide))
+
+theorem listRule78_fractional_real : CRule.HoldsF listRule78 .real :=
+  listRule78_substF PowerCalc.real PowerAlg.real
+
+theorem listRule78_fractional_complex : CRule.HoldsF listRule78 .complex :=
+  listRule78_substF PowerCalc.complex PowerAlg.complex
 
 end
 

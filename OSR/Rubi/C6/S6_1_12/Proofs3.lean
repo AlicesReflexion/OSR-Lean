@@ -20,6 +20,8 @@ public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.HyperbolicSine
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.AffineSubstitution
+public import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section
@@ -482,6 +484,84 @@ theorem rule70_fractional_real : rule70.HoldsF .real :=
 
 theorem rule70_fractional_complex : rule70.HoldsF .complex :=
   antiderivRecHoldsF_self (by decide)
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule67_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule67.x rule67.conditions rule67.body rule67.result
+      rule67.integrals rule67.substs :=
+  antiderivSubstHoldsF_affine_pow K "u0" "u1" "m" (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 2) rfl))) (fun _ hc => hc _ (List.mem_of_getElem? (i := 1) rfl))
+    fun env hc hb v => .mul_right (.var_pow K hb (hc _ (List.mem_of_getElem? (i := 1) rfl))) (.pow
+    (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow
+    .linear_self (.var rfl) (by decide))))))) (.var rfl) (by decide))
+
+theorem rule67_fractional_real : CRule.HoldsF rule67 .real :=
+  rule67_substF PowerCalc.real PowerAlg.real
+
+theorem rule67_fractional_complex : CRule.HoldsF rule67 .complex :=
+  rule67_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule68_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule68.x rule68.conditions rule68.body rule68.result
+      rule68.integrals rule68.substs :=
+  antiderivSubstHoldsF_affine_pow K "u0" "u1" "m" (fun _ hc => ne_zero_of_ne (hc _
+  (List.mem_of_getElem? (i := 2) rfl))) (fun _ hc => hc _ (List.mem_of_getElem? (i := 1) rfl))
+    fun env hc hb v => .mul_right (.var_pow K hb (hc _ (List.mem_of_getElem? (i := 1) rfl))) (.pow
+    (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow
+    .linear_self (.var rfl) (by decide))))))) (.var rfl) (by decide))
+
+theorem rule68_fractional_real : CRule.HoldsF rule68 .real :=
+  rule68_substF PowerCalc.real PowerAlg.real
+
+theorem rule68_fractional_complex : CRule.HoldsF rule68 .complex :=
+  rule68_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+/-! Rules whose substitution is `y = x ^ (m + 1)`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule59_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule59.x rule59.conditions rule59.body rule59.result
+      rule59.integrals rule59.substs :=
+  antiderivSubstHoldsF_power_succ K A "m" (by decide) (fun _ hc => ne_neg_one (hc _
+  (List.mem_of_getElem? (i := 1) rfl)))
+    fun env hc v hv => .factor_mul (fun _ => eval_power_self) (.pow (.app2 _ (.var rfl) (.app2 _
+    (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.power_over K A hv
+    (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2) rfl))) trivial rfl)))))) (.var rfl) (by
+    decide))
+
+theorem rule59_fractional_real : CRule.HoldsF rule59 .real :=
+  rule59_substF PowerCalc.real PowerAlg.real
+
+theorem rule59_fractional_complex : CRule.HoldsF rule59 .complex :=
+  rule59_substF PowerCalc.complex PowerAlg.complex
+
+theorem rule60_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule60.x rule60.conditions rule60.body rule60.result
+      rule60.integrals rule60.substs :=
+  antiderivSubstHoldsF_power_succ K A "m" (by decide) (fun _ hc => ne_neg_one (hc _
+  (List.mem_of_getElem? (i := 1) rfl)))
+    fun env hc v hv => .factor_mul (fun _ => eval_power_self) (.pow (.app2 _ (.var rfl) (.app2 _
+    (.var rfl) (.app1 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.power_over K A hv
+    (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 2) rfl))) trivial rfl)))))) (.var rfl) (by
+    decide))
+
+theorem rule60_fractional_real : CRule.HoldsF rule60 .real :=
+  rule60_substF PowerCalc.real PowerAlg.real
+
+theorem rule60_fractional_complex : CRule.HoldsF rule60 .complex :=
+  rule60_substF PowerCalc.complex PowerAlg.complex
 
 end
 

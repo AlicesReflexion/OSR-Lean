@@ -30,6 +30,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
 public import OSR.Toolkit.ReciprocalSubstitution
+public import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section
@@ -341,7 +342,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower
 
 theorem rule3_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerInv P) :
+    {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P) (R : PowerReciprocal P) :
     AntiderivSubstHoldsF I P rule3.x rule3.conditions rule3.body rule3.result
       rule3.integrals rule3.substs :=
   antiderivSubstHoldsF_reciprocal K (.inr rfl)
@@ -350,10 +351,34 @@ theorem rule3_substF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace
     (.inv_pow_two R (hc _ (List.mem_of_getElem? (i := 0) rfl))))) (.var rfl) (by decide))⟩
 
 theorem rule3_fractional_real : CRule.HoldsF rule3 .real :=
-  rule3_substF PowerCalc.real PowerAlg.real PowerInv.real
+  rule3_substF PowerCalc.real PowerAlg.real PowerReciprocal.real
 
 theorem rule3_fractional_complex : CRule.HoldsF rule3 .complex :=
-  rule3_substF PowerCalc.complex PowerAlg.complex PowerInv.complex
+  rule3_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
+
+end
+
+/-! Rules whose substitution is `y = a + b x`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule9_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule9.x rule9.conditions rule9.body rule9.result
+      rule9.integrals rule9.substs :=
+  antiderivSubstHoldsF_affine K "u0" "u1" (fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i
+  := 2) rfl)))
+    fun env hc hb v => .pow (.app2 _ (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow .linear_self
+    (.var rfl) (by decide)))) (.app2 _ (.var rfl) (.pow .linear_self (.of_eq (hc _
+    (List.mem_of_getElem? (i := 0) rfl)) (by decide) rfl (by simp [DefinedF]) (by simp [evalF, show
+    rule9.x = "x" from rfl])) (by decide)))) (.var rfl) (by decide)
+
+theorem rule9_fractional_real : CRule.HoldsF rule9 .real :=
+  rule9_substF PowerCalc.real PowerAlg.real
+
+theorem rule9_fractional_complex : CRule.HoldsF rule9 .complex :=
+  rule9_substF PowerCalc.complex PowerAlg.complex
 
 end
 

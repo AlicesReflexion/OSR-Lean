@@ -26,6 +26,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section
@@ -566,6 +567,33 @@ theorem rule39_fractional_real : rule39.HoldsF .real :=
 
 theorem rule39_fractional_complex : rule39.HoldsF .complex :=
   r1136c39_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product
+
+end
+
+/-! Rules whose substitution is `y = x ^ (m + 1)`. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule26_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) : AntiderivSubstHoldsF I P rule26.x rule26.conditions rule26.body rule26.result
+      rule26.integrals rule26.substs :=
+  antiderivSubstHoldsF_power_succ K A "m" (by decide) (fun _ hc => (K.int_over_succ (hc _
+  (List.mem_of_getElem? (i := 0) rfl))).1)
+    fun env hc v hv => .mul_right (.mul_right (.factor_mul (fun _ => eval_power_self) (.pow (.app2
+    _ (.var rfl) (.app2 _ (.var rfl) (.power_over K A hv (K.int_over_succ (hc _
+    (List.mem_of_getElem? (i := 0) rfl))) trivial rfl))) (.var rfl) (by decide))) (.pow (.app2 _
+    (.var rfl) (.app2 _ (.var rfl) (.power_over K A hv (K.int_over_succ (hc _ (List.mem_of_getElem?
+    (i := 0) rfl))) trivial rfl))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _
+    (.var rfl) (.power_over K A hv (K.int_over_succ (hc _ (List.mem_of_getElem? (i := 0) rfl)))
+    trivial rfl))) (.var rfl) (by decide))
+
+theorem rule26_fractional_real : CRule.HoldsF rule26 .real :=
+  rule26_substF PowerCalc.real PowerAlg.real
+
+theorem rule26_fractional_complex : CRule.HoldsF rule26 .complex :=
+  rule26_substF PowerCalc.complex PowerAlg.complex
 
 end
 
