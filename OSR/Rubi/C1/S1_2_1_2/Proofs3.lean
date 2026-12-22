@@ -419,6 +419,36 @@ theorem rule65_nondegenerate_fractional_real : rule65_nondegenerate.HoldsF .real
 theorem rule65_nondegenerate_fractional_complex : rule65_nondegenerate.HoldsF .complex :=
   r1212c65Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
+/-- 1.2.1.2 #68: the derivative of the quadratic is split off the linear factor. -/
+theorem linearTimesPower_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule68.conditions rule68.body rule68.result
+      rule68.integrals := by
+  intro env hcs t hF
+  simp [rule68, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hp, he, hb, hc, hp0⟩ := hcs
+  have hp1 : p + 1 ≠ 0 := fun h => hp (by linear_combination h)
+  have h2 : (2 : 𝕜) ≠ 0 := two_ne_zero
+  have hQ := K.ne_zero _ _ hF.self_of_nhds
+  refine ⟨hF, fun Φ h1 => ⟨⟨⟨hF.mono fun x h => K.defined_add_one h, by tauto⟩, by tauto⟩, ?_⟩⟩
+  have hq : HasDerivAt (fun x => a + b * x + c * x ^ 2) (b + c * (2 * t)) t := by
+    have h := (((hasDerivAt_id' t).const_mul b).const_add a).add ((hasDerivAt_pow 2 t).const_mul c)
+    exact h.congr_deriv (by simp)
+  have hd := K.hasDerivAt_comp (f := fun x => a + b * x + c * x ^ 2)
+    (K.defined_add_one hF.self_of_nhds) hq
+  rw [show p + 1 - 1 = p by ring] at hd
+  refine (((hd.const_mul e).mul_const _).add (h1.const_mul _)).congr_deriv ?_
+  generalize P.pow (a + b * t + c * t ^ 2) p = W
+  field_simp
+  ring
+
+theorem rule68_fractional_real : rule68.HoldsF .real :=
+  linearTimesPower_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule68_fractional_complex : rule68.HoldsF .complex :=
+  linearTimesPower_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
 end
 
 end OSR.Rubi.S1_2_1_2

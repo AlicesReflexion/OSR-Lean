@@ -22,8 +22,8 @@ legacy ids) count for their row like any other record.
 
 A row gets one status per domain, the best over the v1 records of all its
 locators (the rule as transcribed and its strengthened, corrected, or
-generalized variants, except those that `data/excluded-case-variants.tsv`
-lists, which cover only a case the rule excludes): proved > proved with a
+generalized variants, except those that `data/special-case-variants.tsv`
+lists, which cover only a special case of the rule): proved > proved with a
 provisional mapping > proved under an extension (e.g. `fractional_powers/1`,
 from `integration.<name>.json` in the export directory) > unproved >
 unsupported > refuted, except that a counterexample under an extension makes a
@@ -467,8 +467,8 @@ def load_no_instance(path: pathlib.Path = ROOT / "data" / "no-instance.tsv") -> 
     return {tuple(x.split("\t")[:2]) for x in lines if x and not x.startswith("#")}
 
 
-def load_excluded_cases(path: pathlib.Path = ROOT / "data" / "excluded-case-variants.tsv") -> dict[str, str]:
-    """The variants that cover only a case their rule excludes: variant id -> the excluded case."""
+def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-variants.tsv") -> dict[str, str]:
+    """The variants that cover only a special case of their rule: variant id -> the case."""
     lines = path.read_text(encoding="utf-8").splitlines()
     return dict(x.split("\t") for x in lines if x and not x.startswith("#"))
 
@@ -560,7 +560,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
     special, no_instance = load_special_points(), load_no_instance()
-    excluded = {i.removeprefix("integration."): case for i, case in load_excluded_cases().items()}
+    excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -648,7 +648,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         for r in row["recs"]:
             if r["id"] in excluded:
                 r["xc"] = excluded[r["id"]]
-        # A variant for a case the rule excludes says nothing about the rule.
+        # A variant for a special case does not settle the rule.
         counted = [r for r in row["recs"] if "xc" not in r]
         if counted:
             for d in "RC":
@@ -873,7 +873,7 @@ def status_md(data: dict) -> str:
         f"Status of Rubi's {fmt(m['rubi_rules'])} distinct integration rules, per domain, "
         f"from {snapshot(m)}, which has {fmt(m['records'])} rule records. {placement(m)} "
         "A rule counts as proved if it, or a strengthened or corrected variant of it, has a Lean proof. "
-        "A variant that covers only a case the rule itself excludes does not count. "
+        "A variant that covers only a special case, such as one with two parameters equal, does not count. "
         "Proofs on working branches appear here after the next export. "
         f"The status page is <{SITE_URL}>; [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help.",
         "",
@@ -950,7 +950,7 @@ def readme_status(data: dict) -> str:
           if R.get("ns") or C.get("ns") else []),
         "",
         "A rule counts as proved if it, or a strengthened or corrected variant of it, is proved. "
-        "A variant that covers only a case the rule itself excludes does not count. "
+        "A variant that covers only a special case, such as one with two parameters equal, does not count. "
         "A proof in OSR v1 covers integer exponents only; a rule with a symbolic exponent is proved for "
         "every exponent once its conditions force the exponents to be integers or it is also proved under "
         "the non-integer power extension. "

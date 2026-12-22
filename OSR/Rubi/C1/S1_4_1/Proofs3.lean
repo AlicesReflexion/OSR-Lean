@@ -169,4 +169,70 @@ theorem rule62_normalized_fractional_complex : CRule.HoldsF rule62_normalized .c
 
 end
 
+section
+
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-- `rule63_normalized` with `(f x) ^ m` for the list's `(c x) ^ m` in the result, for an integer
+`m` or `f > 0`. -/
+def rule63_normalized_corrected : CRule := { rule63_normalized with
+  id := rule63_normalized.id ++ "_corrected"
+  result := .app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m"))
+    (.pow (.pow (.var "x") (.var "m")) (.int (-1)))) (.var "I1")
+  conditions := .or (.int (.var "m")) (.gt (.var "f") (.int 0)) :: rule63_normalized.conditions }
+
+/-- RUBI 1.3.4 #11 of the normalizing rules: `(f x) ^ m/x ^ m` is constant. -/
+theorem scaledMonomial_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (A : PowerAlg I P)
+    (hs : ∀ e u p, I.lt 0 e → P.powDefined (e * u) p → P.powDefined u p) :
+    AntiderivRecHoldsF I P "x" rule63_normalized_corrected.conditions
+      rule63_normalized_corrected.body rule63_normalized_corrected.result
+      rule63_normalized_corrected.integrals := by
+  intro env hcs t hF
+  simp [rule63_normalized_corrected, rule63_normalized, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
+    env "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨hm, -⟩ := hcs
+  have hx : ∀ v, P.powDefined (f * v) m → P.powDefined v m := fun v h => by
+    rcases hm with hm | hm
+    · exact K.defined_toInt (right_ne_zero_of_mul (K.ne_zero _ _ h)) hm
+    · exact hs _ _ _ hm h
+  have hm' : (∃ k : ℤ, m = k) ∨ I.lt 0 f :=
+    hm.imp_left (Exists.imp fun k hk => (I.toInt?_eq _ _).1 hk)
+  have hr : ∀ v, P.powDefined (f * v) m → P.pow (f * v) m * (P.pow v m)⁻¹ = P.pow f m :=
+    fun v h => by
+      rw [(A.mul_base f v m hm' h (hx v h)).2, mul_assoc,
+        mul_inv_cancel₀ (A.ne_zero _ _ (hx v h)), mul_one]
+  obtain ⟨h1, h2, h3⟩ := hF
+  refine ⟨⟨h1.mono hx, h2, h3⟩, fun Φ hΦ => ⟨⟨h1, h1.mono hx, h1.mono fun v h =>
+    Or.inl (A.ne_zero _ _ (hx v h))⟩, ?_⟩⟩
+  refine ((hΦ.const_mul (P.pow f m)).congr_of_eventuallyEq
+    (h1.mono fun v h => congrArg (· * Φ "I1" v) (hr v h))).congr_deriv ?_
+  rw [← hr t h1.self_of_nhds, mul_assoc, ← mul_assoc _ (P.pow t m),
+    inv_mul_cancel₀ (A.ne_zero _ _ (hx t h1.self_of_nhds)), one_mul]
+
+theorem rule63_normalized_corrected_fractional_real : rule63_normalized_corrected.HoldsF .real :=
+  scaledMonomial_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real
+    fun e u p he h => by
+      change (0 : ℝ) < e at he
+      rcases h with h | ⟨h, k, hk⟩
+      · exact Or.inl (pos_of_mul_pos_right h he.le)
+      · exact Or.inr ⟨right_ne_zero_of_mul h, k, hk⟩
+
+theorem rule63_normalized_corrected_fractional_complex :
+    rule63_normalized_corrected.HoldsF .complex :=
+  scaledMonomial_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
+    fun e u p he h => by
+      obtain ⟨-, hi, he⟩ : (0 : ℂ).im = 0 ∧ e.im = 0 ∧ (0 : ℂ).re < e.re := he
+      rcases h with h | ⟨h, k, hk⟩
+      · refine Or.inl ?_
+        rw [Complex.mem_slitPlane_iff] at h ⊢
+        simp only [Complex.mul_re, Complex.mul_im, hi, zero_mul, sub_zero, add_zero] at h
+        exact h.imp (fun h => pos_of_mul_pos_right h (le_of_lt he)) right_ne_zero_of_mul
+      · exact Or.inr ⟨right_ne_zero_of_mul h, k, hk⟩
+
+end
+
 end OSR.Rubi.S1_4_1

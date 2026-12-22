@@ -682,6 +682,47 @@ theorem rule5_fractional_complex : rule5.HoldsF .complex :=
 end
 
 section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-- `rule15` for lines with different zeros. -/
+def rule15_nondegenerate : CRule := {rule15 with
+  id := rule15.id ++ "_nondegenerate"
+  conditions := rule15.conditions ++ [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c"))
+    (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]}
+
+/-- 1.1.1.2 #15: partial fractions. -/
+theorem partialFractions_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule15_nondegenerate.conditions rule15_nondegenerate.body
+      rule15_nondegenerate.result rule15_nondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rule15_nondegenerate, rule15, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨-, -, hd⟩ := hcs
+  have h (x : 𝕜) (hx : (¬a + b * x = 0 ∧ ¬c + d * x = 0) ∨
+      P.powDefined ((a + b * x) * (c + d * x)) (-1)) : a + b * x ≠ 0 ∧ c + d * x ≠ 0 :=
+    hx.elim id fun h => mul_ne_zero_iff.1 (K.ne_zero _ _ h)
+  refine ⟨⟨hF.mono fun x hx => Or.inl (h x hx).1, hF.mono fun x hx => Or.inl (h x hx).2⟩,
+    fun Φ h1 h2 => ⟨Or.inl hd, ?_⟩⟩
+  obtain ⟨h3, h4⟩ := h t hF.self_of_nhds
+  refine ((h1.const_mul _).add (h2.const_mul _).neg).congr_deriv ?_
+  generalize hu : a + b * t = u at *
+  generalize hv : c + d * t = v at *
+  generalize hw : b * c + -(a * d) = w at *
+  field_simp
+  subst hu hv hw
+  ring
+
+theorem rule15_nondegenerate_fractional_real : rule15_nondegenerate.HoldsF .real :=
+  partialFractions_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule15_nondegenerate_fractional_complex : rule15_nondegenerate.HoldsF .complex :=
+  partialFractions_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 local macro "real_near" h:ident : tactic =>
   `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h

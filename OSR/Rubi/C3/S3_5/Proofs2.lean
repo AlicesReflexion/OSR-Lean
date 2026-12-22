@@ -1297,6 +1297,46 @@ theorem rule30_nondegenerateConstantLogTerm_fractional_real : rule30_nondegenera
 
 end
 
+section
+
+open OSR OSR.Calculus Filter Topology
+
+/-- RUBI 3.5 #27 over ℂ: with a = q = 3, r = 2 and the other parameters 1 the result jumps
+at x = -1, on the branch cut of the logarithm. -/
+theorem rule27_counterexample_complex : ¬ rule27.Holds .complex := by
+  intro rule
+  let env : String → ℂ := fun s => if s = "q" ∨ s = "a" then 3 else if s = "r" then 2 else 1
+  have im : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
+  have i1 : intValue? (1 : ℂ) = some 1 := (intValue?_eq _ _).2 (by norm_num)
+  have i2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
+  have i3 : intValue? (3 : ℂ) = some 3 := (intValue?_eq _ _).2 (by norm_num)
+  have src : ∀ᶠ w in 𝓝 (-1 : ℂ), Defined Interp.complex (Function.update env "x" w)
+      rule27.body := by
+    filter_upwards [isOpen_ne.mem_nhds (show (-1 : ℂ) ≠ 0 by norm_num)] with w hw
+    norm_num [rule27, Defined, eval, Interp.complex, env, im, i1, i2, i3, hw]
+  have hc := (rule env (by
+    norm_num [rule27, Cond.Holds, Defined, eval, Interp.complex, env]) (-1)
+      src).2.continuousAt
+  let P : ℂ × ℂ → ℂ := fun z => (3 * z.1 + z.2 ^ 3) ^ 2 * 6⁻¹
+  have hP : ContinuousAt (fun z => P (z, Complex.log z)) (-1) := by
+    convert hc using 1
+    funext z
+    norm_num [P, rule27, eval, Interp.complex, env, im, i1, i2, i3]
+  have h := Toolkit.equal_values_across_log_cut P (by dsimp [P]; fun_prop) hP
+  have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have h2 : (Real.pi : ℂ) ^ 3 * Complex.I = 0 := by
+    have hI : Complex.I ^ 3 = -Complex.I := by rw [pow_succ, Complex.I_sq]; ring
+    have e1 : ((Real.pi : ℂ) * Complex.I) ^ 3 = -(Real.pi : ℂ) ^ 3 * Complex.I := by
+      rw [mul_pow, hI]; ring
+    have e2 : (-((Real.pi : ℂ) * Complex.I)) ^ 3 = (Real.pi : ℂ) ^ 3 * Complex.I := by
+      rw [show (-((Real.pi : ℂ) * Complex.I)) ^ 3 = -((Real.pi : ℂ) * Complex.I) ^ 3 by ring, e1]
+      ring
+    simp only [P, e1, e2] at h
+    linear_combination (1 / 2 : ℂ) * h
+  exact (mul_ne_zero (pow_ne_zero 3 hpi) Complex.I_ne_zero) h2
+
+end
+
 end OSR.Rubi.S3_5
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

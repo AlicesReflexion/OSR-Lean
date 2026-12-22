@@ -112,6 +112,18 @@ open OSR OSR.Calculus
 def rule13_nondegenerate : CRule := {rule13 with
   id := rule13.id ++ "_nondegenerate", conditions := [] ++ [.ne (.var "e") (.int 0), .eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]}
 
+/-- `rule13` with `f / g ^ 2` for the release's `f / e ^ 2`. -/
+def rule13_corrected : CRule := {rule13 with
+  id := rule13.id ++ "_corrected"
+  result := .app2 .add (.app2 .mul (.var "e") (.var "I1")) (.app2 .mul (.app2 .mul (.var "f")
+    (.pow (.pow (.var "g") (.int 2)) (.int (-1)))) (.var "I2"))}
+
+/-- `rule14` with `f / g ^ 2` for the release's `f / e ^ 2`. -/
+def rule14_corrected : CRule := {rule14 with
+  id := rule14.id ++ "_corrected"
+  result := .app2 .add (.app2 .mul (.var "e") (.var "I1")) (.app2 .mul (.app2 .mul (.var "f")
+    (.pow (.pow (.var "g") (.int 2)) (.int (-1)))) (.var "I2"))}
+
 def rule14_nondegenerate : CRule := {rule14 with
   id := rule14.id ++ "_nondegenerate", conditions := [.int (.var "r"), .gt (.var "r") (.int (0))] ++ [.ne (.var "e") (.int 0), .eq (.app2 .mul (.var "f") (.pow (.var "e") (.int (2)))) (.app2 .mul (.var "f") (.pow (.var "g") (.int (2))))]}
 
@@ -836,6 +848,69 @@ theorem rule14_nondegenerate_fractional_real : rule14_nondegenerate.HoldsF .real
 
 theorem rule14_nondegenerate_fractional_complex : rule14_nondegenerate.HoldsF .complex :=
   r1126c14Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+omit [CharZero 𝕜] in
+/-- 1.1.2.6 #13: the factor `e + f x^2` is distributed, with `g^2` for the release's `e^2`. -/
+theorem r1126c13Corrected_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule13_corrected.conditions rule13_corrected.body
+      rule13_corrected.result rule13_corrected.integrals := by
+  intro env _ t hF
+  simp [rule13_corrected, DefinedF, evalF, recEnv] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "g" = g, env "m" = m, env "p" = p, env "q" = q at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨⟨hX, hA⟩, hC⟩ := hF
+  have hX0 := K.ne_zero _ _ hX.self_of_nhds
+  refine ⟨⟨⟨⟨hX, hA⟩, hC⟩, ⟨hX.mono fun x h => K.defined_add_two h, hA⟩, hC⟩,
+    fun Φ h1 h2 => ⟨Or.inl (pow_ne_zero 2 (left_ne_zero_of_mul hX0)), ?_⟩⟩
+  refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
+  rw [K.pow_add_two m hX0]
+  have key : f * (g ^ 2)⁻¹ * (g * t) ^ 2 = f * t ^ 2 := by
+    have hg := left_ne_zero_of_mul hX0
+    field_simp
+  generalize P.pow (g * t) m = X
+  linear_combination X * P.pow (a + b * t ^ 2) p * P.pow (c + d * t ^ 2) q * key
+
+theorem rule13_corrected_fractional_real : rule13_corrected.HoldsF .real :=
+  r1126c13Corrected_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule13_corrected_fractional_complex : rule13_corrected.HoldsF .complex :=
+  r1126c13Corrected_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+omit [CharZero 𝕜] in
+/-- 1.1.2.6 #14: one factor of an integer power of `e + f x^2` is distributed, with `g^2`
+  for the release's `e^2`. -/
+theorem r1126c14Corrected_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule14_corrected.conditions rule14_corrected.body
+      rule14_corrected.result rule14_corrected.integrals := by
+  intro env _ t hF
+  simp [rule14_corrected, DefinedF, evalF, recEnv] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "g" = g, env "m" = m, env "p" = p, env "q" = q, env "r" = r at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨⟨⟨hX, hA⟩, hC⟩, hE⟩ := hF
+  have hX0 := K.ne_zero _ _ hX.self_of_nhds
+  have hE0 := K.ne_zero _ _ hE.self_of_nhds
+  have hEi := hE.mono fun x h => K.defined_add_neg_one h
+  refine ⟨⟨⟨⟨⟨hX, hA⟩, hC⟩, hEi⟩, ⟨⟨hX.mono fun x h => K.defined_add_two h, hA⟩, hC⟩, hEi⟩,
+    fun Φ h1 h2 => ⟨Or.inl (pow_ne_zero 2 (left_ne_zero_of_mul hX0)), ?_⟩⟩
+  refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
+  have h3 : P.pow (e + f * t ^ 2) r = P.pow (e + f * t ^ 2) (r + -1) * (e + f * t ^ 2) := by
+    rw [K.pow_add_neg_one r hE0]
+    field_simp
+  rw [K.pow_add_two m hX0, h3]
+  have key : f * (g ^ 2)⁻¹ * (g * t) ^ 2 = f * t ^ 2 := by
+    have hg := left_ne_zero_of_mul hX0
+    field_simp
+  generalize P.pow (g * t) m = X
+  linear_combination X * P.pow (a + b * t ^ 2) p * P.pow (c + d * t ^ 2) q *
+    P.pow (e + f * t ^ 2) (r + -1) * key
+
+theorem rule14_corrected_fractional_real : rule14_corrected.HoldsF .real :=
+  r1126c14Corrected_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule14_corrected_fractional_complex : rule14_corrected.HoldsF .complex :=
+  r1126c14Corrected_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- 1.1.2.6 #7: raising the exponent of `a + b x^2` next to `e + f x^2`. -/
 theorem fixed6_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

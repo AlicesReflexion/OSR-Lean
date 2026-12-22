@@ -2412,7 +2412,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="fail if --write would change a file, or if a variant of a rule "
                          "with no instance over ℝ has no row in data/no-instance.tsv, or if "
-                         "data/excluded-case-variants.tsv names a rule that does not exist")
+                         "data/special-case-variants.tsv names a rule that does not exist")
     ap.add_argument("--report", action="store_true", help="print counts per category")
     a = ap.parse_args(argv)
     targets, stated, unsupported, layout = generate(a.export)
@@ -2428,9 +2428,9 @@ def main(argv=None) -> int:
         missing = variants_without_row(ids)
         for i in missing:
             print(f"no row in data/no-instance.tsv: {i}, but its rule has one for the real domain")
-        unknown = sorted(set(si.load_excluded_cases()) - set(ids))
+        unknown = sorted(set(si.load_special_cases()) - set(ids))
         for i in unknown:
-            print(f"no such rule: {i} (data/excluded-case-variants.tsv)")
+            print(f"no such rule: {i} (data/special-case-variants.tsv)")
         if files or missing or unknown:
             return 1
         print("up to date")
