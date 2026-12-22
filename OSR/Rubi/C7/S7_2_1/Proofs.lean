@@ -11,6 +11,7 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
+public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Handoff.Next2ArcoshDomain
 public import OSR.Handoff.Next2HyperSupport
 public import OSR.Handoff.NextInvSupport
@@ -495,6 +496,10 @@ theorem rubi721r1_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 theorem rule1_fractional_real : rule1.HoldsF .real :=
   rubi721r1_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real OrdCalc.real
 
+theorem rule1_fractional_complex : rule1.HoldsF .complex :=
+  rubi721r1_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex OrdCalc.complex
+
 /-- 7.2.1 #2: raising `n` by 1. -/
 theorem rubi721r2Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (chc : CoshCalc I)
@@ -563,6 +568,10 @@ theorem rule2_nondegenerate_fractional_real : rule2_nondegenerate.HoldsF .real :
   rubi721r2Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
     S7.real_ord
 
+theorem rule2_nondegenerate_fractional_complex : rule2_nondegenerate.HoldsF .complex :=
+  rubi721r2Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex S7.complex_ord
+
 /-- 7.2.1 #3: rewriting as another integral. -/
 theorem rubi721r3Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (chc : CoshCalc I) (cv : CoshValues I) (fc : FunCalc I) :
@@ -616,6 +625,10 @@ theorem rubi721r3Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 theorem rule3_nondegenerate_fractional_real : rule3_nondegenerate.HoldsF .real :=
   rubi721r3Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
     CoshValues.real FunCalc.real
+
+theorem rule3_nondegenerate_fractional_complex : rule3_nondegenerate.HoldsF .complex :=
+  rubi721r3Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex CoshValues.complex FunCalc.complex
 
 end
 

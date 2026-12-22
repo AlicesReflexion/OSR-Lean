@@ -13,6 +13,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
+public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Handoff.BinomialOpen
 public import OSR.Handoff.FinalInverseLocal
 public import OSR.Handoff.FinalInverseSupport
@@ -1061,6 +1062,10 @@ theorem rubi724r42Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
 theorem rule49_nondegenerate_fractional_real : rule49_nondegenerate.HoldsF .real :=
   rubi724r42Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
 
+theorem rule49_nondegenerate_fractional_complex : rule49_nondegenerate.HoldsF .complex :=
+  rubi724r42Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
+
 /-- 7.2.4 #43: raising `p` by 1. -/
 theorem rubi724r43Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (chc : CoshCalc I) :
@@ -1121,6 +1126,10 @@ theorem rubi724r43Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
 
 theorem rule50_nondegenerate_fractional_real : rule50_nondegenerate.HoldsF .real :=
   rubi724r43Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
+
+theorem rule50_nondegenerate_fractional_complex : rule50_nondegenerate.HoldsF .complex :=
+  rubi724r43Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex
 
 end
 
@@ -1183,6 +1192,10 @@ theorem rubi724r44_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 
 theorem rule53_fractional_real : rule53.HoldsF .real :=
   rubi724r44_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real OrdCalc.real
+
+theorem rule53_fractional_complex : rule53.HoldsF .complex :=
+  rubi724r44_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
+    CoshCalc.complex OrdCalc.complex
 
 omit [CharZero 𝕜] in
 /-- 7.2.4 #45: rewriting as the same integral. -/
