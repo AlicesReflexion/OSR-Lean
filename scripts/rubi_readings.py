@@ -670,8 +670,9 @@ class Readings(Shapes):
             if c[0] == "PiecewiseLinearQ":
                 out += [[c[0], u, c[-1]] for u in c[1:-1]]
                 self.note(f"piecewise linear: RUBI's {infix(c)} says that the derivative is free of x, as for "
-                          "ArcTanh[Tanh[a + b x]]. It is stated as osr1#piecewiseLinear: one constant is the "
-                          "derivative wherever the term is defined nearby. As general as RUBI's test.")
+                          "ArcTanh[Tanh[a + b x]]. It is stated as osr1#piecewiseLinear: one constant, not 0, is the "
+                          "derivative wherever the term is defined nearby. As general as RUBI's test, whose "
+                          "terms contain x.")
             elif c[0] == "NeQ" and c[2] == 0 and self.moving(c[1]):
                 a, b = c[1][1], ["Multiply", *c[1][2][2:]]
                 out.append(["ApartQ", a, b])
