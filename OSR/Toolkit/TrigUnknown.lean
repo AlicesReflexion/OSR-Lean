@@ -148,29 +148,30 @@ theorem Frame.at_y {v w : 𝕜} : Off env (Function.update env x w) x N ∧
     δ * (Function.update env x (T (a + k * v) * δ⁻¹)) x = T (a + k * v) :=
   ⟨.update w, by rw [Function.update_self, mul_comm, inv_mul_cancel_right₀ fr.δ_ne]⟩
 
-/-- `W = C(φ)`. -/
-theorem Frame.step_cofactor (S : FirstOrder T C σ α β) (hO : ∀ u, OpenFnAt T u)
-    (hG : ∀ E e, evalF I P E (.app1 o₂ e) = C (evalF I P E e)) (hκ : κ * σ * k = δ) :
-    Step I P env x φ o T a k δ κ (.app1 o₂ φ) (.int 1) := fun v _ _ => by
-  refine ⟨_, S.deriv _, hO _, trivial, ?_⟩
+/-- `W = C(φ)`, where `T` is an open map wherever `W` is defined. -/
+theorem Frame.step_cofactor_of (S : FirstOrder T C σ α β)
+    (hW : ∀ E, DefinedF I P E W →
+      OpenFnAt T (evalF I P E φ) ∧ evalF I P E W = C (evalF I P E φ)) (hκ : κ * σ * k = δ) :
+    Step I P env x φ o T a k δ κ W (.int 1) := fun v _ h => by
+  obtain ⟨hO, e⟩ := hW _ h
+  rw [(fr.arg _ (.update v)).2, Function.update_self] at hO e
+  refine ⟨_, S.deriv _, hO, trivial, ?_⟩
   have := fr.δ_ne
-  rw [hG, (fr.arg _ (.update v)).2, Function.update_self,
-    show evalF I P _ (.int 1) = ((1 : ℤ) : 𝕜) from rfl, Int.cast_one]
+  rw [e, show evalF I P _ (.int 1) = ((1 : ℤ) : 𝕜) from rfl, Int.cast_one]
   field_simp
   linear_combination -C (a + k * v) * hκ
 
-/-- `W = C(φ) / T(φ)`. -/
-theorem Frame.step_ratio (K : PowerCalc I P) (S : FirstOrder T C σ α β)
-    (hO : ∀ u, OpenFnAt T u)
-    (hG : ∀ E e, DefinedF I P E (.app1 o₂ e) →
-      T (evalF I P E e) ≠ 0 ∧ evalF I P E (.app1 o₂ e) = C (evalF I P E e) * (T (evalF I P E e))⁻¹)
+/-- `W = C(φ) / T(φ)`, where `T` is an open map wherever `W` is defined. -/
+theorem Frame.step_ratio_of (K : PowerCalc I P) (S : FirstOrder T C σ α β)
+    (hW : ∀ E, DefinedF I P E W → OpenFnAt T (evalF I P E φ) ∧ T (evalF I P E φ) ≠ 0 ∧
+      evalF I P E W = C (evalF I P E φ) * (T (evalF I P E φ))⁻¹)
     (hκ : κ * σ * k = 1) :
-    Step I P env x φ o T a k δ κ (.app1 o₂ φ) (.app2 .mul (.int 1) (.pow (.var x) (.int (-1)))) :=
-  fun v _ hW => by
-  obtain ⟨h0, e⟩ := hG _ _ hW
+    Step I P env x φ o T a k δ κ W (.app2 .mul (.int 1) (.pow (.var x) (.int (-1)))) :=
+  fun v _ h => by
+  obtain ⟨hO, h0, e⟩ := hW _ h
   have hδ := fr.δ_ne
-  rw [(fr.arg _ (.update v)).2, Function.update_self] at h0 e
-  refine ⟨_, S.deriv _, hO _, ⟨trivial, trivial, trivial, .inl ⟨rfl, -1, by simp [evalF], ?_⟩⟩, ?_⟩
+  rw [(fr.arg _ (.update v)).2, Function.update_self] at hO h0 e
+  refine ⟨_, S.deriv _, hO, ⟨trivial, trivial, trivial, .inl ⟨rfl, -1, by simp [evalF], ?_⟩⟩, ?_⟩
   · intro _
     simp only [evalF, Function.update_self]
     exact mul_ne_zero h0 (inv_ne_zero hδ)
@@ -178,6 +179,22 @@ theorem Frame.step_ratio (K : PowerCalc I P) (S : FirstOrder T C σ α β)
     simp only [evalF, Function.update_self, Int.cast_neg, Int.cast_one, K.pow_neg_one]
     field_simp
     linear_combination -C (a + k * v) * hκ
+
+/-- `W = C(φ)`. -/
+theorem Frame.step_cofactor (S : FirstOrder T C σ α β) (hO : ∀ u, OpenFnAt T u)
+    (hG : ∀ E e, evalF I P E (.app1 o₂ e) = C (evalF I P E e)) (hκ : κ * σ * k = δ) :
+    Step I P env x φ o T a k δ κ (.app1 o₂ φ) (.int 1) :=
+  fr.step_cofactor_of S (fun _ _ => ⟨hO _, hG _ _⟩) hκ
+
+/-- `W = C(φ) / T(φ)`. -/
+theorem Frame.step_ratio (K : PowerCalc I P) (S : FirstOrder T C σ α β)
+    (hO : ∀ u, OpenFnAt T u)
+    (hG : ∀ E e, DefinedF I P E (.app1 o₂ e) →
+      T (evalF I P E e) ≠ 0 ∧ evalF I P E (.app1 o₂ e) = C (evalF I P E e) * (T (evalF I P E e))⁻¹)
+    (hκ : κ * σ * k = 1) :
+    Step I P env x φ o T a k δ κ (.app1 o₂ φ)
+      (.app2 .mul (.int 1) (.pow (.var x) (.int (-1)))) :=
+  fr.step_ratio_of K S (fun _ h => ⟨hO _, hG _ _ h⟩) hκ
 
 /-- `W = 1`, `T' = σ (1 + ρ T²)`. -/
 theorem Frame.step_alone (K : PowerCalc I P) (S : SecondOrder T D σ ρ)

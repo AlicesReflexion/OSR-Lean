@@ -5,6 +5,7 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_5.Stated3
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.TrigExcluded
 public import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
@@ -20,11 +21,10 @@ section
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-theorem rule15_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.sin u) :
-    AntiderivSubstHoldsF I P rule15.x rule15.conditions rule15.body rule15.result
-      rule15.integrals rule15.substs :=
-  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule15_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule15.HoldsShapeF I P :=
+  away_unknown_one K (.cos A) A.sin_ne_of_cos (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -33,17 +33,20 @@ theorem rule15_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul s (.inv K (.mul (.var (m := "b") (by decide) (by decide)) (.var (m
       := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_cofactor (.sin A) hO (fun _ _ => rfl) (by field_simp)⟩
+    exact ⟨_, _, _, _, fr, fr.away_cofactor (.sin A) (fun _ _ => rfl) (by field_simp)⟩
+
+theorem rule15_v2fractional_real : CRule.HoldsFX rule15.heads rule15 .real :=
+  ⟨by simp [Supported, rule15.heads], fun E _ =>
+    rule15_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
 
 theorem rule15_v2fractional_complex : CRule.HoldsFX rule15.heads rule15 .complex :=
   ⟨by simp [Supported, rule15.heads], fun E _ =>
-    rule15_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_sin E)⟩
+    rule15_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule16_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.cos u) :
-    AntiderivSubstHoldsF I P rule16.x rule16.conditions rule16.body rule16.result
-      rule16.integrals rule16.substs :=
-  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule16_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule16.HoldsShapeF I P :=
+  away_unknown_one K (.sin A) A.cos_ne_of_sin (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -52,20 +55,23 @@ theorem rule16_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul (.mul (.int (-1)) s) (.inv K (.mul (.var (m := "b") (by decide) (by
       decide)) (.var (m := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_cofactor (.cos A) hO (fun _ _ => rfl) (by
+    exact ⟨_, _, _, _, fr, fr.away_cofactor (.cos A) (fun _ _ => rfl) (by
           push_cast
           field_simp)
       ⟩
 
+theorem rule16_v2fractional_real : CRule.HoldsFX rule16.heads rule16 .real :=
+  ⟨by simp [Supported, rule16.heads], fun E _ =>
+    rule16_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex :=
   ⟨by simp [Supported, rule16.heads], fun E _ =>
-    rule16_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_cos E)⟩
+    rule16_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule19_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.sin u) :
-    AntiderivSubstHoldsF I P rule19.x rule19.conditions rule19.body rule19.result
-      rule19.integrals rule19.substs :=
-  antiderivSubstHoldsF_unknown K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule19_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule19.HoldsShapeF I P :=
+  away_unknown K (.cos A) A.sin_ne_of_cos (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -74,21 +80,24 @@ theorem rule19_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul (.int 1) (.inv K (.mul (.var (m := "b") (by decide) (by decide))
       (.var (m := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_ratio K (.sin A) hO (fun _ _ h => ⟨A.cot_ne _ h.2, A.cot_eq _⟩)
-      (by
+    exact ⟨_, _, _, _, fr, fr.away_ratio K (.sin A) (fun _ _ => rfl) (fun _ _ h => ⟨A.cot_ne _ h.2,
+      A.cot_eq _⟩) (by
           push_cast
           field_simp)
       ⟩
 
+theorem rule19_v2fractional_real : CRule.HoldsFX rule19.heads rule19 .real :=
+  ⟨by simp [Supported, rule19.heads], fun E _ =>
+    rule19_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex :=
   ⟨by simp [Supported, rule19.heads], fun E _ =>
-    rule19_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_sin E)⟩
+    rule19_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule20_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.cos u) :
-    AntiderivSubstHoldsF I P rule20.x rule20.conditions rule20.body rule20.result
-      rule20.integrals rule20.substs :=
-  antiderivSubstHoldsF_unknown K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule20_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule20.HoldsShapeF I P :=
+  away_unknown K (.sin A) A.cos_ne_of_sin (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -97,15 +106,19 @@ theorem rule20_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul (.int (-1)) (.inv K (.mul (.var (m := "b") (by decide) (by decide))
       (.var (m := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_ratio K (.cos A) hO (fun _ _ h => ⟨A.tan_ne _ h.2, A.tan_eq _⟩)
-      (by
+    exact ⟨_, _, _, _, fr, fr.away_ratio K (.cos A) (fun _ _ => rfl) (fun _ _ h => ⟨A.tan_ne _ h.2,
+      A.tan_eq _⟩) (by
           push_cast
           field_simp)
       ⟩
 
+theorem rule20_v2fractional_real : CRule.HoldsFX rule20.heads rule20 .real :=
+  ⟨by simp [Supported, rule20.heads], fun E _ =>
+    rule20_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex :=
   ⟨by simp [Supported, rule20.heads], fun E _ =>
-    rule20_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_cos E)⟩
+    rule20_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
 theorem rule23_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
     (A : FunCalc I) :
@@ -221,11 +234,10 @@ theorem rule30_v2fractional_complex : CRule.HoldsFX rule30.heads rule30 .complex
   ⟨by simp [Supported, rule30.heads], fun E _ =>
     rule30_substF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule37_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.sin u) :
-    AntiderivSubstHoldsF I P rule37.x rule37.conditions rule37.body rule37.result
-      rule37.integrals rule37.substs :=
-  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule37_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule37.HoldsShapeF I P :=
+  away_unknown_one K (.cos A) A.sin_ne_of_cos (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -234,17 +246,20 @@ theorem rule37_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul s (.inv K (.mul (.var (m := "b") (by decide) (by decide)) (.var (m
       := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_cofactor (.sin A) hO (fun _ _ => rfl) (by field_simp)⟩
+    exact ⟨_, _, _, _, fr, fr.away_cofactor (.sin A) (fun _ _ => rfl) (by field_simp)⟩
+
+theorem rule37_v2fractional_real : CRule.HoldsFX rule37.heads rule37 .real :=
+  ⟨by simp [Supported, rule37.heads], fun E _ =>
+    rule37_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
 
 theorem rule37_v2fractional_complex : CRule.HoldsFX rule37.heads rule37 .complex :=
   ⟨by simp [Supported, rule37.heads], fun E _ =>
-    rule37_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_sin E)⟩
+    rule37_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule38_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.cos u) :
-    AntiderivSubstHoldsF I P rule38.x rule38.conditions rule38.body rule38.result
-      rule38.integrals rule38.substs :=
-  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule38_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule38.HoldsShapeF I P :=
+  away_unknown_one K (.sin A) A.cos_ne_of_sin (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -253,20 +268,23 @@ theorem rule38_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul (.mul (.int (-1)) s) (.inv K (.mul (.var (m := "b") (by decide) (by
       decide)) (.var (m := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_cofactor (.cos A) hO (fun _ _ => rfl) (by
+    exact ⟨_, _, _, _, fr, fr.away_cofactor (.cos A) (fun _ _ => rfl) (by
           push_cast
           field_simp)
       ⟩
 
+theorem rule38_v2fractional_real : CRule.HoldsFX rule38.heads rule38 .real :=
+  ⟨by simp [Supported, rule38.heads], fun E _ =>
+    rule38_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem rule38_v2fractional_complex : CRule.HoldsFX rule38.heads rule38 .complex :=
   ⟨by simp [Supported, rule38.heads], fun E _ =>
-    rule38_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_cos E)⟩
+    rule38_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule41_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.sin u) :
-    AntiderivSubstHoldsF I P rule41.x rule41.conditions rule41.body rule41.result
-      rule41.integrals rule41.substs :=
-  antiderivSubstHoldsF_unknown K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule41_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule41.HoldsShapeF I P :=
+  away_unknown K (.cos A) A.sin_ne_of_cos (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -275,21 +293,24 @@ theorem rule41_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul (.int 1) (.inv K (.mul (.var (m := "b") (by decide) (by decide))
       (.var (m := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_ratio K (.sin A) hO (fun _ _ h => ⟨A.cot_ne _ h.2, A.cot_eq _⟩)
-      (by
+    exact ⟨_, _, _, _, fr, fr.away_ratio K (.sin A) (fun _ _ => rfl) (fun _ _ h => ⟨A.cot_ne _ h.2,
+      A.cot_eq _⟩) (by
           push_cast
           field_simp)
       ⟩
 
+theorem rule41_v2fractional_real : CRule.HoldsFX rule41.heads rule41 .real :=
+  ⟨by simp [Supported, rule41.heads], fun E _ =>
+    rule41_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem rule41_v2fractional_complex : CRule.HoldsFX rule41.heads rule41 .complex :=
   ⟨by simp [Supported, rule41.heads], fun E _ =>
-    rule41_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_sin E)⟩
+    rule41_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem rule42_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.cos u) :
-    AntiderivSubstHoldsF I P rule42.x rule42.conditions rule42.body rule42.result
-      rule42.integrals rule42.substs :=
-  antiderivSubstHoldsF_unknown K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem rule42_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : rule42.HoldsShapeF I P :=
+  away_unknown K (.sin A) A.cos_ne_of_sin (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hc0 : env "c" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have hb0 : env "b" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
@@ -298,15 +319,19 @@ theorem rule42_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have fr := Frame.scaled (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
       decide⟩ hc0 hb0 hδ s (.mul (.int (-1)) (.inv K (.mul (.var (m := "b") (by decide) (by decide))
       (.var (m := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-    exact ⟨_, _, _, _, fr, fr.step_ratio K (.cos A) hO (fun _ _ h => ⟨A.tan_ne _ h.2, A.tan_eq _⟩)
-      (by
+    exact ⟨_, _, _, _, fr, fr.away_ratio K (.cos A) (fun _ _ => rfl) (fun _ _ h => ⟨A.tan_ne _ h.2,
+      A.tan_eq _⟩) (by
           push_cast
           field_simp)
       ⟩
 
+theorem rule42_v2fractional_real : CRule.HoldsFX rule42.heads rule42 .real :=
+  ⟨by simp [Supported, rule42.heads], fun E _ =>
+    rule42_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem rule42_v2fractional_complex : CRule.HoldsFX rule42.heads rule42 .complex :=
   ⟨by simp [Supported, rule42.heads], fun E _ =>
-    rule42_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_cos E)⟩
+    rule42_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
 theorem rule45_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
     (A : FunCalc I) :

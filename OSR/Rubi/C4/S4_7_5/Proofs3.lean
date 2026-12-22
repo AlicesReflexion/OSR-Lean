@@ -6,6 +6,7 @@ public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_5.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.TrigExcluded
 public import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
@@ -84,42 +85,48 @@ section
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-theorem listRule57_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.sin u) :
-    AntiderivSubstHoldsF I P listRule57.x listRule57.conditions listRule57.body listRule57.result
-      listRule57.integrals listRule57.substs :=
-  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem listRule57_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : listRule57.HoldsShapeF I P :=
+  away_unknown_one K (.cos A) A.sin_ne_of_cos (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hb0 : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have s := Fixed.fn_two (x := "x") (N := "I1") (hc _ (List.mem_of_getElem? (i := 1) rfl)).1 ⟨by
       decide, by decide⟩ ⟨by decide, by decide⟩
     have fr := Frame.affine (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ hb0 hδ s (.mul
       s (.inv K (.var (m := "f") (by decide) (by decide)) hb0))
-    exact ⟨_, _, _, _, fr, fr.step_cofactor (.sin A) hO (fun _ _ => rfl) (by field_simp)⟩
+    exact ⟨_, _, _, _, fr, fr.away_cofactor (.sin A) (fun _ _ => rfl) (by field_simp)⟩
+
+theorem listRule57_v2fractional_real : CRule.HoldsFX listRule57.heads listRule57 .real :=
+  ⟨by simp [Supported, listRule57.heads], fun E _ =>
+    listRule57_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
 
 theorem listRule57_v2fractional_complex : CRule.HoldsFX listRule57.heads listRule57 .complex :=
   ⟨by simp [Supported, listRule57.heads], fun E _ =>
-    listRule57_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_sin E)⟩
+    listRule57_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
-theorem listRule58_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (A : FunCalc I) (hO : ∀ u, OpenFnAt I.cos u) :
-    AntiderivSubstHoldsF I P listRule58.x listRule58.conditions listRule58.body listRule58.result
-      listRule58.integrals listRule58.substs :=
-  antiderivSubstHoldsF_unknown_one K (fun _ _ => rfl) (by decide) fun env hc => by
+theorem listRule58_holdsShapeF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (K : PowerCalc I P) (A : FunCalc I) : listRule58.HoldsShapeF I P :=
+  away_unknown_one K (.sin A) A.cos_ne_of_sin (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ _ h => h) (by decide) fun env hc => by
     have hb0 : env "f" ≠ 0 := value_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl))
     have hδ := value_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
     have s := Fixed.fn_two (x := "x") (N := "I1") (hc _ (List.mem_of_getElem? (i := 1) rfl)).1 ⟨by
       decide, by decide⟩ ⟨by decide, by decide⟩
     have fr := Frame.affine (e := "e") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ hb0 hδ s (.mul
       (.mul (.int (-1)) s) (.inv K (.var (m := "f") (by decide) (by decide)) hb0))
-    exact ⟨_, _, _, _, fr, fr.step_cofactor (.cos A) hO (fun _ _ => rfl) (by
+    exact ⟨_, _, _, _, fr, fr.away_cofactor (.cos A) (fun _ _ => rfl) (by
           push_cast
           field_simp)
       ⟩
 
+theorem listRule58_v2fractional_real : CRule.HoldsFX listRule58.heads listRule58 .real :=
+  ⟨by simp [Supported, listRule58.heads], fun E _ =>
+    listRule58_holdsShapeF (PowerCalc.realWith E) (FunCalc.realWith E)⟩
+
 theorem listRule58_v2fractional_complex : CRule.HoldsFX listRule58.heads listRule58 .complex :=
   ⟨by simp [Supported, listRule58.heads], fun E _ =>
-    listRule58_substF (PowerCalc.complexWith E) (FunCalc.complexWith E) (OpenFnAt.complex_cos E)⟩
+    listRule58_holdsShapeF (PowerCalc.complexWith E) (FunCalc.complexWith E)⟩
 
 theorem listRule65_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
     (A : FunCalc I) :

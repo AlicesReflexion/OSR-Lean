@@ -244,7 +244,28 @@ def _half_angles(section: str, inverse: str, factors: dict) -> dict:
         for factor, rules in factors.items() for n in rules}
 
 
+def _unknown_functions(rule: str, argument: str, functions: dict) -> dict:
+    """The rules u[T[w]] T'[w] and u[T[w]] T'[w]/T[w] with y = T[w]: T, T' -> rules."""
+    return {rule.format(n): (
+        [f"{cofactor}[{argument}]"],
+        f"RUBI substitutes y = {function}[w]/d, and u may be defined on the values of {function} "
+        f"alone; where {cofactor}[w] = 0 the new integrand u[d y] may have no value on one side of "
+        "the value of y, although the integrand has one.")
+        for (function, cofactor), rules in functions.items() for n in rules}
+
+
 EXCLUDED_POINTS = {
+    **_unknown_functions(
+        "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:{}",
+        "Multiply[c, Add[a, Multiply[b, x]]]",
+        {("Sin", "Cos"): (15, 19, 35, 39), ("Cos", "Sin"): (16, 20, 36, 40),
+         ("Cosh", "Sinh"): (18, 22, 38, 42)}),
+    **_unknown_functions(
+        "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:{}",
+        "Add[e, Multiply[f, x]]", {("Sin", "Cos"): (57,), ("Cos", "Sin"): (58,)}),
+    **_unknown_functions(
+        "rubi@" + RELEASE + ":4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m:{}",
+        "Add[e, Multiply[f, x]]", {("Sin", "Cos"): (59,), ("Cos", "Sin"): (60,)}),
     **_half_angles(
         "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
         "7.2.6 Miscellaneous inverse hyperbolic cosine", "ArcCosh",
