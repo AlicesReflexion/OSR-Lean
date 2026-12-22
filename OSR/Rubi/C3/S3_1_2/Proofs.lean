@@ -54,6 +54,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section
@@ -1817,6 +1818,28 @@ theorem rule11_weight_fractional_counterexample_complex : ¬rule11_weight.HoldsF
   · have h2 : (2 * k : ℂ) = 1 := by rw [← hk]; norm_num
     have h3 : 2 * k = 1 := by exact_mod_cast h2
     omega
+
+end
+
+/-! Substitutions `y = c x ^ n` and `y = ln (c x ^ n)` with a factor -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule10_fractional_real : CRule.HoldsF rule10 .real :=
+  Weight.log PowerCalc.real LogCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ :=
+  "c") (n₀ := "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_,
+  _, _, .pow (e₀ := "d") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
+  (value_ne_zero (e := .var "d") (hc _ (List.mem_of_getElem? (i := 0) rfl))) (value_ne_zero (e :=
+  .var "c") (hc _ (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _
+  (List.mem_of_getElem? (i := 4) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
+  (by decide), fun y => ⟨⟨⟨⟨trivial, trivial⟩, (inv_term PowerCalc.real (A := Function.update env
+  "x" y) (e := .var "n") trivial (by simpa [evalF] using (value_ne_zero (e := .var "n") (hc _
+  (List.mem_of_getElem? (i := 4) rfl))))).1⟩, trivial⟩, by simp [evalF,
+  PowerCalc.real.pow_neg_one]⟩⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app2 _ (.var
+  (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)) (.var (hv _ (by decide))) (by
+  decide))
 
 end
 

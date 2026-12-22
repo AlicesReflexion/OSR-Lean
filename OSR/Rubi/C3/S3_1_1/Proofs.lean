@@ -44,6 +44,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section
@@ -452,6 +453,26 @@ theorem rubi311r3Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule3_nondegenerate_fractional_real : rule3_nondegenerate.HoldsF .real :=
   rubi311r3Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
+
+end
+
+/-! Substitutions `y = c x ^ n` and `y = ln (c x ^ n)` with a factor -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule6_fractional_real : CRule.HoldsF rule6 .real :=
+  Weight.log PowerCalc.real LogCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ :=
+  "c") (n₀ := "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_,
+  _, _, .one (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e :=
+  .var "c") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e := .var "n") (hc _
+  (List.mem_of_getElem? (i := 2) rfl))) (by decide) (by decide), fun y => ⟨⟨trivial, (inv_term
+  PowerCalc.real (A := Function.update env "x" y) (e := .var "n") trivial (by simpa [evalF] using
+  (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem? (i := 2) rfl))))).1⟩, by simp [evalF,
+  PowerCalc.real.pow_neg_one, mul_comm]⟩⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow (.app2
+  _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)) (.var (hv _ (by decide))) (by
+  decide))
 
 end
 
