@@ -3295,6 +3295,8 @@
 =3294	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#PolyGamma and rubi1#Zeta). CRule.Holds and CRule.HoldsF do not apply to it.
 =3295	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Zeta). CRule.Holds and CRule.HoldsF do not apply to it.
 =3296	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#BesselJ). CRule.Holds and CRule.HoldsF do not apply to it.
+=3297	points left out: RUBI integrates SinIntegral[u] by parts, which leaves Sin[u]/u in the residual integral; it has no value where u = 0, although the integrand has one.
+=3298	points left out: RUBI integrates SinhIntegral[u] by parts, which leaves Sinh[u]/u in the residual integral; it has no value where u = 0, although the integrand has one.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -12657,7 +12659,7 @@ integration.rubi_5_1_6_r24	=2397	=3138	=3158	=279
 integration.rubi_5_1_6_r25	=2397	=3138	=3158	=279
 integration.rubi_8_4_r1	=2397	=3136	=3155	=6
 integration.rubi_8_4_r2	=2397	=3137	=3155	=6
-integration.rubi_8_4_r5	=2397	=3136	=3160	=13	=58	=621
+integration.rubi_8_4_r5	=2397	=3136	=3160	=3297	=13	=58	=621
 integration.rubi_8_4_r6	=2397	=3137	=3160	=13	=58	=621
 integration.rubi_8_4_r7	=2397	=3136	=3155	=13	=6
 integration.rubi_8_4_r8	=2397	=3137	=3155	=13	=6
@@ -12665,21 +12667,21 @@ integration.rubi_8_4_r9	=2397	=3136	=3155	=13	=86	=85	=204
 integration.rubi_8_4_r10	=2397	=3137	=3155	=13	=86	=85	=204
 integration.rubi_8_4_r11	=2397	=3136	=3162	=13	=86	=85	=1218
 integration.rubi_8_4_r12	=2397	=3137	=3162	=13	=86	=85	=1218
-integration.rubi_8_4_r13	=2397	=3136	=3158	=13	=23
+integration.rubi_8_4_r13	=2397	=3136	=3158	=3297	=13	=23
 integration.rubi_8_4_r14	=2397	=3137	=3158	=13	=23
-integration.rubi_8_4_r15	=2397	=3136	=3271	=13	=86	=85	=398
+integration.rubi_8_4_r15	=2397	=3136	=3271	=3297	=13	=86	=85	=398
 integration.rubi_8_4_r16	=2397	=3137	=3271	=13	=86	=85	=398
-integration.rubi_8_4_r17	=2397	=3136	=3271	=13	=695	=85	=73
+integration.rubi_8_4_r17	=2397	=3136	=3271	=3297	=13	=695	=85	=73
 integration.rubi_8_4_r18	=2397	=3137	=3271	=13	=695	=85	=398
-integration.rubi_8_4_r19	=2397	=3136	=3158	=13	=23
+integration.rubi_8_4_r19	=2397	=3136	=3158	=3297	=13	=23
 integration.rubi_8_4_r20	=2397	=3137	=3158	=13	=23
-integration.rubi_8_4_r21	=2397	=3136	=3271	=13	=86	=85	=398
+integration.rubi_8_4_r21	=2397	=3136	=3271	=3297	=13	=86	=85	=398
 integration.rubi_8_4_r22	=2397	=3137	=3271	=13	=86	=85	=398
-integration.rubi_8_4_r23	=2397	=3136	=3271	=13	=695	=85	=398
+integration.rubi_8_4_r23	=2397	=3136	=3271	=3297	=13	=695	=85	=398
 integration.rubi_8_4_r24	=2397	=3137	=3271	=13	=695	=85	=73
-integration.rubi_8_4_r25	=2397	=3136	=3167	=13	=187
+integration.rubi_8_4_r25	=2397	=3136	=3167	=3297	=13	=187
 integration.rubi_8_4_r26	=2397	=3137	=3167	=13	=187	=445
-integration.rubi_8_4_r28	=2397	=3136	=3168	=13	=58	=112
+integration.rubi_8_4_r28	=2397	=3136	=3168	=3297	=13	=58	=112
 integration.rubi_8_4_r29	=2397	=3137	=3168	=13	=58	=112	=445
 integration.rubi_4_1_10_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i and rubi1#SinhIntegral), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.	=3283	conditions: RUBI's EqQ[Add[Multiply[d, e], Multiply[-1, c, f, fz, ImaginaryI]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889
 integration.rubi_4_1_10_r5	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0]; NegQ[Multiply[c, f, fz, Power[d, -1]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=889
@@ -12694,7 +12696,7 @@ integration.rubi_7_2_6_r14	=2397	=3142	=3158	=1258	=279
 integration.rubi_7_2_6_r15	=2397	=3142	=3158	=1258	=279
 integration.rubi_8_5_r1	=2397	=3140	=3155	=6
 integration.rubi_8_5_r2	=2397	=3141	=3155	=6
-integration.rubi_8_5_r5	=2397	=3140	=3160	=13	=58	=621
+integration.rubi_8_5_r5	=2397	=3140	=3160	=3298	=13	=58	=621
 integration.rubi_8_5_r6	=2397	=3141	=3160	=13	=58	=621
 integration.rubi_8_5_r7	=2397	=3140	=3155	=13	=6
 integration.rubi_8_5_r8	=2397	=3141	=3155	=13	=6
@@ -12702,21 +12704,21 @@ integration.rubi_8_5_r9	=2397	=3140	=3155	=13	=86	=85	=204
 integration.rubi_8_5_r10	=2397	=3141	=3155	=13	=86	=85	=204
 integration.rubi_8_5_r11	=2397	=3140	=3162	=13	=86	=85	=1218
 integration.rubi_8_5_r12	=2397	=3141	=3162	=13	=86	=85	=1218
-integration.rubi_8_5_r13	=2397	=3140	=3158	=13	=23
+integration.rubi_8_5_r13	=2397	=3140	=3158	=3298	=13	=23
 integration.rubi_8_5_r14	=2397	=3141	=3158	=13	=23
-integration.rubi_8_5_r15	=2397	=3140	=3271	=13	=86	=85	=398
+integration.rubi_8_5_r15	=2397	=3140	=3271	=3298	=13	=86	=85	=398
 integration.rubi_8_5_r16	=2397	=3141	=3271	=13	=86	=85	=398
-integration.rubi_8_5_r17	=2397	=3140	=3271	=13	=695	=85	=73
+integration.rubi_8_5_r17	=2397	=3140	=3271	=3298	=13	=695	=85	=73
 integration.rubi_8_5_r18	=2397	=3141	=3271	=13	=695	=85	=398
-integration.rubi_8_5_r19	=2397	=3140	=3158	=13	=23
+integration.rubi_8_5_r19	=2397	=3140	=3158	=3298	=13	=23
 integration.rubi_8_5_r20	=2397	=3141	=3158	=13	=23
-integration.rubi_8_5_r21	=2397	=3140	=3271	=13	=86	=85	=398
+integration.rubi_8_5_r21	=2397	=3140	=3271	=3298	=13	=86	=85	=398
 integration.rubi_8_5_r22	=2397	=3141	=3271	=13	=86	=85	=398
-integration.rubi_8_5_r23	=2397	=3140	=3271	=13	=695	=85	=398
+integration.rubi_8_5_r23	=2397	=3140	=3271	=3298	=13	=695	=85	=398
 integration.rubi_8_5_r24	=2397	=3141	=3271	=13	=695	=85	=73
-integration.rubi_8_5_r25	=2397	=3140	=3167	=13	=187
+integration.rubi_8_5_r25	=2397	=3140	=3167	=3298	=13	=187
 integration.rubi_8_5_r26	=2397	=3141	=3167	=13	=187	=445
-integration.rubi_8_5_r28	=2397	=3140	=3168	=13	=58	=112
+integration.rubi_8_5_r28	=2397	=3140	=3168	=3298	=13	=58	=112
 integration.rubi_8_5_r29	=2397	=3141	=3168	=13	=58	=112	=445
 integration.rubi_2_1_r3	=2397	=3145	nonzero: RUBI's pattern cannot match with g = 0 or f = 0 or d = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions g ≠ 0, f ≠ 0, d ≠ 0, which RUBI's rule leaves to its pattern.	=3154	=3143	=2300	=3144
 integration.rubi_2_1_r4	=2397	=3146	nonzero: RUBI's pattern cannot match with d = 0 or m = 0 or g = 0 or f = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions d ≠ 0, m ≠ 0, g ≠ 0, f ≠ 0, which RUBI's rule leaves to its pattern.	=3154	=980	=85	matching: the optional wildcards c., d., m., g., e. and f. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -12758,7 +12760,7 @@ integration.rubi_8_6_r6	=2397	=3146	=3160	=58	=2864
 integration.rubi_8_6_r7	=2397	=3146	nonzero: RUBI's pattern cannot match with c = 0 or d = 0 or m = 0 or a = 0 or b = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions c ≠ 0, d ≠ 0, m ≠ 0, a ≠ 0, b ≠ 0, which RUBI's rule leaves to its pattern.	=13	=281	=2864
 integration.rubi_8_6_r8	=2397	=3146	=3158	=13	=686	=77	=23
 integration.rubi_8_6_r9	=2397	=3146	=3160	=13	=1765	=621
-integration.rubi_8_6_r18	=2397	=3146	=3167	=13	=187
+integration.rubi_8_6_r18	=2397	=3146	=3167	points left out: RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it has no value where u = 0, although Gamma[p, u] has one for p > 0.	=13	=187
 integration.rubi_8_6_r19	=2397	=3146	=3167	=187
 integration.rubi_8_6_r20	=2397	=3146	=3168	=13	=58	=112
 integration.rubi_8_6_r21	=2397	=3146	nonzero: RUBI's pattern cannot match with f = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, which RUBI's rule leaves to its pattern.	=13	matching: the optional wildcards f., a., b., c., e. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.

@@ -60,6 +60,7 @@ def rule5 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 207933
   description := "RUBI 8.4 #5"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:5" "8 Special functions/8.4 Trig integral functions.m#5"
@@ -206,6 +207,7 @@ def rule15 : CRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]
   priority := 207941
   description := "RUBI 8.4 #13"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:13" "8 Special functions/8.4 Trig integral functions.m#13"
@@ -244,6 +246,7 @@ def rule17 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]
   priority := 207943
   description := "RUBI 8.4 #15"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:15" "8 Special functions/8.4 Trig integral functions.m#15"
@@ -286,6 +289,7 @@ def rule19 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]
   priority := 207945
   description := "RUBI 8.4 #17"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:17" "8 Special functions/8.4 Trig integral functions.m#17"
@@ -324,6 +328,7 @@ def rule21 : CRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]
   priority := 207947
   description := "RUBI 8.4 #19"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:19" "8 Special functions/8.4 Trig integral functions.m#19"
@@ -362,6 +367,7 @@ def rule23 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]
   priority := 207949
   description := "RUBI 8.4 #21"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:21" "8 Special functions/8.4 Trig integral functions.m#21"
@@ -404,6 +410,7 @@ def rule25 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]
   priority := 207951
   description := "RUBI 8.4 #23"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:23" "8 Special functions/8.4 Trig integral functions.m#23"
@@ -444,6 +451,7 @@ def rule27 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))]
   priority := 207953
   description := "RUBI 8.4 #25"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:25" "8 Special functions/8.4 Trig integral functions.m#25"
@@ -485,6 +493,7 @@ def rule30 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))]
   priority := 207956
   description := "RUBI 8.4 #28"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:28" "8 Special functions/8.4 Trig integral functions.m#28"
