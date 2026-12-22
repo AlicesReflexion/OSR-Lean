@@ -142,7 +142,9 @@ def main(argv: list[str]) -> int:
     if run([sys.executable, "scripts/aggregate.py"]).returncode != 0:
         print("FAILED: scripts/aggregate.py")
         return 1
-    if run(["lake", "build", "OSR", "OSRTest", "OSRExport"]).returncode != 0:
+    # Errors only: Lake repeats the stored output of every unchanged module (the profiler's too,
+    # over 300 MB in all).  `lake build` shows it, for scripts/build_profile.py.
+    if run(["lake", "build", "--log-level=error", "OSR", "OSRTest", "OSRExport"]).returncode != 0:
         print("FAILED: build")
         return 1
 
