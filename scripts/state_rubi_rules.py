@@ -186,6 +186,9 @@ HEADS = {
     "rubi1#Atan2": ("OSR.Heads.atan2", "OSR.Heads.Atan2", ("real", "complex")),
     "rubi1#Zeta": ("OSR.Heads.zeta", "OSR.Heads.Zeta", ("real", "complex")),
     "rubi1#BesselJ": ("OSR.Heads.besselJ", "OSR.Heads.BesselJ", ("real", "complex")),
+    "rubi1#HypergeometricPFQ": ("OSR.Heads.hypergeometricPFQ", "OSR.Heads.HypergeometricPFQ",
+                                ("real", "complex")),
+    "nums1#gamma": ("OSR.Heads.eulerGamma", "OSR.Heads.EulerGamma", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
 HEADS.update(rubi_shapes.HEADS)
@@ -431,6 +434,8 @@ def conv(t, ctx: Ctx, in_result: bool, point=None) -> tuple:
             return ("var", ctx.markers[t])
         if ctx.v2 and t in ("ImaginaryI", "I"):
             return ("head", "nums1#i", [])
+        if ctx.v2 and t == "EulerGamma":
+            return ("head", "nums1#gamma", [])
         if t in ("ImaginaryI", "I"):
             raise Unsupported("ImaginaryI", "the imaginary unit, which v1 does not interpret")
         if t in SPECIAL_FUNCTIONS or t.startswith("$"):
@@ -580,6 +585,15 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         return ("head", "rubi1#Gamma", [c(a) for a in args])
     if head in POINT_HEADS and len(args) == POINT_ARITY.get(head, 1):
         return ("head", POINT_HEADS[head], [c(a) for a in args])
+    if head == "HypergeometricPFQ" and len(args) == 3:
+        # The two lists one after the other, behind the number of upper parameters
+        # (OSR/Heads/HypergeometricPFQ.lean, which defines it for p <= q).
+        if not all(isinstance(a, list) and a and a[0] == "List" for a in args[:2]):
+            raise Unsupported(head, f"{head} with parameters that are not written as lists")
+        upper, lower = args[0][1:], args[1][1:]
+        if len(upper) > len(lower):
+            raise Unsupported(head, f"{head} with more upper than lower parameters")
+        return ("head", "rubi1#" + head, [("int", len(upper))] + [c(a) for a in upper + lower + [args[2]]])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
         return ("bind", "rubi1#" + head, ctx.x, [c(args[0]), c(args[1])], [("var", ctx.x)])
     if head in ("Coeff", "Coefficient") and len(args) == 3 and is_x(args[1], ctx) and not (

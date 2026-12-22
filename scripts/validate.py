@@ -9,6 +9,9 @@
 Also checks that every OpenMath symbol a rule uses is in the file's symbol table, without which a
 reader must reject the file.
 
+And that the number of upper parameters in front of the arguments of `rubi1#HypergeometricPFQ` is a
+literal that fits them (OSR/Heads/HypergeometricPFQ.lean).
+
 Uses jsonschema-rs, a Rust validator (seconds where check-jsonschema took minutes), with format
 checking.  Prints the first errors of each invalid file and exits 1 if any file is invalid or
 is not JSON.
@@ -37,6 +40,27 @@ def missing_symbols(doc: dict) -> dict[str, str]:
     return missing
 
 
+def bad_pfq(doc: dict) -> list[str]:
+    """The rules with a `rubi1#HypergeometricPFQ` whose first argument is not a literal `p` with
+    `2 p + 1` or more arguments behind it: `p` upper parameters, at least as many lower, and `z`."""
+    bad = []
+    for rule in doc.get("rules", []):
+        stack = [rule["pattern"], rule["replacement"], rule["conditions"]]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                f = x.get("applicant")
+                if isinstance(f, dict) and (f.get("cd"), f.get("name")) == ("rubi1", "HypergeometricPFQ"):
+                    p, *rest = x.get("arguments") or [{}]
+                    n = p.get("integer") if p.get("kind") == "OMI" else None
+                    if type(n) is not int or n < 0 or 2 * n + 1 > len(rest):
+                        bad.append(rule["id"])
+                stack.extend(x.values())
+    return sorted(set(bad))
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__, file=sys.stderr)
@@ -63,8 +87,12 @@ def main(argv: list[str]) -> int:
         missing = {} if errors else missing_symbols(doc)
         for s, rule in sorted(missing.items()):
             print(f"{path}: {s}, used by {rule}, is not in the symbol table")
-        bad += bool(errors or missing)
-        print(f"{path}: {'INVALID' if errors or missing else 'ok'} ({time.monotonic() - start:.2f} s)")
+        pfq = [] if errors else bad_pfq(doc)
+        for rule in pfq:
+            print(f"{path}: {rule}: the parameter count of rubi1#HypergeometricPFQ is not a literal in range")
+        failed = bool(errors or missing or pfq)
+        bad += failed
+        print(f"{path}: {'INVALID' if failed else 'ok'} ({time.monotonic() - start:.2f} s)")
     return 1 if bad else 0
 
 

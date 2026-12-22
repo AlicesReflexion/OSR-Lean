@@ -513,33 +513,16 @@ rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.5
 rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m:26	unsupported (scripts/state_rubi_rules.py): a condition whose normal form is too large (Or); missing symbol: Or
 rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:33	unsupported (scripts/state_rubi_rules.py): a condition whose normal form is too large (Or); missing symbol: Or
 rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:34	unsupported (scripts/state_rubi_rules.py): a condition whose normal form is too large (Or); missing symbol: Or
-rubi:8 Special functions/8.1 Error functions:10	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.1 Error functions:12	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.1 Error functions:28	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.1 Error functions:30	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.1 Error functions:40	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.1 Error functions:42	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.1 Error functions:52	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
 rubi:8 Special functions/8.1 Error functions:68	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
 rubi:8 Special functions/8.1 Error functions:69	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.2 Fresnel integral functions:29	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.2 Fresnel integral functions:30	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.2 Fresnel integral functions:53	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.3 Exponential integral functions:3	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.3 Exponential integral functions:5	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.4 Trig integral functions:3	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.4 Trig integral functions:4	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.4 Trig integral functions:27	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.5 Hyperbolic integral functions:3	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.5 Hyperbolic integral functions:4	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.5 Hyperbolic integral functions:27	unsupported (scripts/state_rubi_rules.py): the predicate MemberQ; missing symbol: MemberQ
-rubi:8 Special functions/8.6 Gamma functions:2	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
-rubi:8 Special functions/8.6 Gamma functions:5	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:8 Special functions/8.6 Gamma functions:23	unsupported (scripts/state_rubi_rules.py): uses RUBI's Block, which OSR has no semantics for; missing symbol: Block
 rubi:8 Special functions/8.6 Gamma functions:24	unsupported (scripts/state_rubi_rules.py): uses Factorial, a function OSR has no semantics for; missing symbol: Factorial
 rubi:8 Special functions/8.8 Polylogarithm function:25	unsupported (scripts/state_rubi_rules.py): uses RUBI's DerivativeDivides, which OSR has no semantics for; missing symbol: DerivativeDivides
 rubi:8 Special functions/8.8 Polylogarithm function:26	unsupported (scripts/state_rubi_rules.py): uses RUBI's DerivativeDivides, which OSR has no semantics for; missing symbol: DerivativeDivides
-rubi:8 Special functions/8.10 Bessel functions:3	unsupported (scripts/state_rubi_rules.py): uses HypergeometricPFQ, a function OSR has no semantics for; missing symbol: HypergeometricPFQ
 rubi:9 Miscellaneous/9.1 Derivative integration rules:1	unsupported (scripts/state_rubi_rules.py): uses RUBI's Apply, which OSR has no semantics for; missing symbol: Apply
 rubi:9 Miscellaneous/9.1 Derivative integration rules:2	unsupported (scripts/state_rubi_rules.py): uses RUBI's Apply, which OSR has no semantics for; missing symbol: Apply
 rubi:9 Miscellaneous/9.1 Derivative integration rules:3	unsupported (scripts/state_rubi_rules.py): uses RUBI's Apply, which OSR has no semantics for; missing symbol: Apply

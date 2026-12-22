@@ -294,14 +294,16 @@ that the points left out are isolated.
 
 ### Rules that cannot be stated
 
-A rule that uses a function OSR has no semantics for (hypergeometric
-functions, …; the functions that have one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
+A rule that uses a function OSR has no semantics for (`Hypergeometric2F1`,
+`AppellF1`, …; the functions that have one are in `OSR/Heads/`), the imaginary unit, a Rubi construct with no
 fixed value (`IntPart`, `FracPart`, `RemoveContent`, `Module` with a local that
 has no value, …), a wildcard that stands for a function of `x` in a way that the
 readings above do not cover, or a condition with no v1
 counterpart (`Not[RationalQ]`, `Denominator`, a normal form with more than 16
-clauses) is not stated.  For the hypergeometric functions: Mathlib has the
-series inside its disc of convergence, but not the analytic continuation;
+clauses) is not stated.  `HypergeometricPFQ` has a meaning if it has no
+more upper than lower parameters, where its series converges everywhere; for
+the others Mathlib has the series inside its disc of convergence, but not the
+analytic continuation.
 `Not[RationalQ]` needs a new core condition.  An
 antiderivative bound by `With` (`IntHide`) and used more than once would need
 a residual integral inside another one.  It is listed in

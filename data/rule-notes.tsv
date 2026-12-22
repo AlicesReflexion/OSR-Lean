@@ -3994,6 +3994,10 @@
 =3993	nonzero: RUBI's pattern cannot match with c = 0 or d = 0 or e = 0 or p = 0 or n = 0 or a = 0 or b = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions c ≠ 0, d ≠ 0, e ≠ 0, p ≠ 0, n ≠ 0, a ≠ 0, b ≠ 0, which RUBI's rule leaves to its pattern.
 =3994	nonzero: RUBI's pattern cannot match with m = 0 or b = 0 or d = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions m ≠ 0, b ≠ 0, d ≠ 0, which RUBI's rule leaves to its pattern.
 =3995	nonzero: RUBI's pattern cannot match with m = 0 or d1 = 0 or e1 = 0 or p = 0 or d2 = 0 or e2 = 0 or b = 0 or c = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions m ≠ 0, d1 ≠ 0, e1 ≠ 0, p ≠ 0, d2 ≠ 0, e2 ≠ 0, b ≠ 0, c ≠ 0, which RUBI's rule leaves to its pattern.
+=3996	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erf and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.
+=3997	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Erfi and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.
+=3998	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i, rubi1#FresnelS, rubi1#FresnelC, and rubi1#HypergeometricPFQ), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.
+=3999	strengthened: adds the condition b > 0.  The result has Log[x], which has no value for x < 0 over ℝ, where Log[b x] does if b < 0; over ℂ the cuts of the two logarithms are the same.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	matching: the optional wildcards c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -13493,6 +13497,30 @@ integration.rubi_8_7_r5	=2397	=3295	=3165	=13	conditions: RUBI's NeQ[s, 1]; NeQ[
 integration.rubi_8_7_r5_nondegenerate	strengthened: adds the condition s ≠ 0.  At s = 0 the remaining integral has Zeta[1, a + b x], which has no value (a pole), and the derivative of Zeta[0, z] = 1/2 - z is -1, not 0.
 integration.rubi_8_10_r1	=2397	=3296	=3155	=6
 integration.rubi_8_10_r2	=2397	=3296	=3155	=13	=3293	=77	=6
+integration.rubi_8_1_r10	=2397	=3996	=3155	=128
+integration.rubi_8_1_r12	=2397	=3997	=3155	=128
+integration.rubi_8_1_r28	=2397	=3996	=3165	=2855	=1187
+integration.rubi_8_1_r30	=2397	=3997	=3165	=2853	=1187
+integration.rubi_8_1_r40	=2397	=3996	=3165	=2855	=1187
+integration.rubi_8_1_r42	=2397	=3997	=3165	=2853	=1187
+integration.rubi_8_2_r29	=2397	=3998	=3165	=2866	=39
+integration.rubi_8_2_r30	=2397	=3998	=3165	=2866	=39
+integration.rubi_8_3_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralE, rubi1#HypergeometricPFQ, and nums1#gamma). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=128
+integration.rubi_8_3_r3_nondegenerate	=3999
+integration.rubi_8_3_r5	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma, rubi1#ExpIntegralE, and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3165	conditions: RUBI's EqQ[Add[m, n], 0]; Not[IntegerQ[m]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1746	=39
+integration.rubi_8_3_r5_nondegenerate	=3999
+integration.rubi_8_4_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i, rubi1#SinIntegral, and rubi1#HypergeometricPFQ), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=128
+integration.rubi_8_4_r4	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (nums1#i, rubi1#CosIntegral, rubi1#HypergeometricPFQ, and nums1#gamma), over ℂ only: a head it uses has no meaning in the other domain. CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=128
+integration.rubi_8_4_r4_nondegenerate	strengthened: adds the condition b > 0.  The result has Log[x] and the integrand CosIntegral[b x]; with b > 0 they have the same cut.
+integration.rubi_8_5_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#SinhIntegral and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=128
+integration.rubi_8_5_r4	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#CoshIntegral, rubi1#HypergeometricPFQ, and nums1#gamma). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=128
+integration.rubi_8_5_r4_nondegenerate	=3999
+integration.rubi_8_6_r2	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#Gamma, rubi1#HypergeometricPFQ, and nums1#gamma). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=128
+integration.rubi_8_6_r2_nondegenerate	=3999
+integration.rubi_8_6_r5	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma, rubi1#Gamma, and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=2027	=128
+integration.rubi_8_6_r5_nondegenerate	=3999
+integration.rubi_8_10_r3	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (hypergeo0#gamma, rubi1#BesselJ, and rubi1#HypergeometricPFQ). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=6
+integration.rubi_8_10_r3_nondegenerate	strengthened: adds the condition that n is not an integer.  For n = -1, -2, … the lower parameter n + 1 and Gamma[n + 2] are at poles (Mathematica: ComplexInfinity), and the result has no value; for n = 0, 1, … the result's (a + b x)^(n + 1) has no value here at a + b x = 0, one point.
 integration.release4173_1_1_1_2_r15	=3158
 integration.release4173_1_1_1_2_r16	=3714
 integration.release4173_1_1_1_2_r18	=3990
