@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -26,15 +25,17 @@ public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1527,6 +1528,70 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule19_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule19.conditions rule19.body rule19.result rule19.integrals := by
+  refine L.reduction (derivative% rule19) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule19, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  replace H6 := H6.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hr1 := L.root_of_half _ _ 2 H6 (by push_cast; ring)
+  have hp1 := L.half_pow (v := a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) (e := 3 * 2⁻¹)
+      (r := I.root (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) 2 * (a + b * I.cos
+      (d + e * x) + c * I.sin (d + e * x))) 1 H6
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true] at H7 ⊢
+  have hn1 : a ^ 2 - b ^ 2 - c ^ 2 ≠ 0 := fun h => H1 (by linear_combination h)
+  have hn2 : e * (a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2) * I.root (a + b * I.cos (d + e * x) + c * I.sin
+      (d + e * x)) 2 ≠ 0 := by
+    rw [show e * (a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2) * I.root (a + b * I.cos (d + e * x) + c * I.sin
+        (d + e * x)) 2 = e * I.root (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) 2 *
+        (a ^ 2 - b ^ 2 - c ^ 2) by ring]
+    exact mul_ne_zero (mul_ne_zero (H4) ((L.root_ne hr1 (L.pow.ne_zero _ _ H6)))) (hn1)
+  refine ⟨hr1, ⟨⟨⟨hr1, hn2⟩, H1⟩, fun _ => (L.pow.ne_zero _ _ H6)⟩, ?_⟩
+  refine eq_of_relation (((-1) * 2 * b ^ 2 - c ^ 2) / (I.root (a + b * I.cos
+      (d + e * x) + c * I.sin (d + e * x)) 2 * (a + b * I.cos (d + e * x) + c * I.sin
+      (d + e * x)) * (a ^ 2 - b ^ 2 - c ^ 2))) (L.fn.cos_sq_eq (d + e * x)) ?_
+  have hs1 := L.root_sq _ hr1
+  refine eq_of_relation ((1) / (I.root (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) 2 *
+      (a ^ 2 - b ^ 2 - c ^ 2))) hs1 ?_
+  refine eq_of_relation ((b ^ 2) / (I.root (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) 2 *
+      (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) * (a ^ 2 - b ^ 2 - c ^ 2)))
+      (L.fn.cos_sq_eq (d + e * x)) ?_
+  have hx1 : I.root (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) 2 ≠ 0 := (L.root_ne hr1
+      (L.pow.ne_zero _ _ H6))
+  have hx2 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := (L.pow.ne_zero _ _ H6)
+  rw [show a ^ 2 - b ^ 2 - c ^ 2 = a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 by ring]
+  generalize I.cos (d + e * x) = X1 at *
+  generalize I.sin (d + e * x) = X2 at *
+  generalize I.root (a + b * X1 + c * X2) 2 = X3 at *
+  generalize eD1 : a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 = D1 at *
+  generalize eD2 : a + b * X1 + c * X2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule19_fractional_real : rule19.HoldsF .real := rule19_reduction Laws.real
+
+theorem rule19_fractional_complex : rule19.HoldsF .complex := rule19_reduction Laws.complex
 
 end
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -25,17 +24,19 @@ public import OSR.Rubi.C4.S4_5_1_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.MonomialCarry
 public import OSR.Toolkit.Secant
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
-public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -1206,6 +1207,49 @@ theorem rule1_fractional_real : CRule.HoldsF rule1 .real :=
 
 theorem rule1_fractional_complex : CRule.HoldsF rule1 .complex :=
   rule1_substF PowerCalc.complex FunCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule16_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule16.conditions rule16.body rule16.result rule16.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule16, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  obtain ⟨H5, H6⟩ := hF
+  replace H6 := H6.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hr1 := L.root_of_half _ _ 2 H6 (by push_cast; ring)
+  have hp1 := L.half_pow (v := a + b * I.fn .csc (c + d * x)) (e := 3 * 2⁻¹) (r := I.root
+      (a + b * I.fn .csc (c + d * x)) 2 * (a + b * I.fn .csc (c + d * x))) 1 H6
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H5, ⟨H5, hr1⟩, (L.root_ne hr1 (L.pow.ne_zero _ _ H6))⟩, ⟨H5, H5⟩, ⟨H5, hr1⟩,
+      (L.root_ne hr1 (L.pow.ne_zero _ _ H6))⟩, ?_⟩
+  have hx1 : I.root (a + b * I.fn .csc (c + d * x)) 2 ≠ 0 := (L.root_ne hr1 (L.pow.ne_zero _ _ H6))
+  have hs1 := L.root_sq _ hr1
+  generalize I.fn .csc (c + d * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  obtain rfl : a = -(b * X1) + X2 ^ 2 := by linear_combination -hs1
+  field_simp
+  ring
+
+theorem rule16_fractional_real : rule16.HoldsF .real := rule16_linear Laws.real
+
+theorem rule16_fractional_complex : rule16.HoldsF .complex := rule16_linear Laws.complex
 
 end
 

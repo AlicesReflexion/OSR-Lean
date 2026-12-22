@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -21,17 +20,19 @@ public import OSR.Rubi.C4.S4_3_9.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Sine
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.LogarithmProducts
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.RealTrigRule
+public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.RealTrigRule
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -837,6 +838,58 @@ theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
       rw [s₁]
       field_simp
       linear_combination (B * M * T) * t - (B * M * T * env "a" * A) * s₂⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule14_listRule14_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule14_listRule14.conditions rule14_listRule14.body
+        rule14_listRule14.result rule14_listRule14.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule14_listRule14, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+      evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H8, H9⟩ := hF
+  have hn1 : I.sin (e + f * x) ≠ 0 := fun h => H9 (by
+      linear_combination (I.root (a + b * I.sin (e + f * x)) 2 * (c + d * I.sin (e + f * x))) * h)
+  have hn2 : I.root (a + b * I.sin (e + f * x)) 2 ≠ 0 := fun h => H9 (by
+      linear_combination (I.sin (e + f * x) * (c + d * I.sin (e + f * x))) * h)
+  have hn3 : I.sin (e + f * x) * I.root (a + b * I.sin (e + f * x)) 2 ≠ 0 := by
+    rw [show I.sin (e + f * x) * I.root (a + b * I.sin (e + f * x)) 2 = I.sin (e + f * x) * I.root
+        (a + b * I.sin (e + f * x)) 2 by ring]
+    exact mul_ne_zero (hn1) (hn2)
+  have hn4 : c + d * I.sin (e + f * x) ≠ 0 := fun h => H9 (by
+      linear_combination (I.sin (e + f * x) * I.root (a + b * I.sin (e + f * x)) 2) * h)
+  have hn5 : I.root (a + b * I.sin (e + f * x)) 2 * (c + d * I.sin (e + f * x)) ≠ 0 := by
+    rw [show I.root (a + b * I.sin (e + f * x)) 2 * (c + d * I.sin (e + f * x)) = I.root
+        (a + b * I.sin (e + f * x)) 2 * (c + d * I.sin (e + f * x)) by ring]
+    exact mul_ne_zero (hn2) (hn4)
+  refine ⟨⟨⟨H8, hn3⟩, H8, hn5⟩, ⟨H6, H6⟩, ?_⟩
+  have hn6 : c + d * I.sin (e + f * x) ≠ 0 := fun h => hn4 (by linear_combination h)
+  generalize I.sin (e + f * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  generalize eD1 : c + d * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule14_listRule14_fractional_real : rule14_listRule14.HoldsF .real :=
+    rule14_listRule14_linear Laws.real
+
+theorem rule14_listRule14_fractional_complex : rule14_listRule14.HoldsF .complex :=
+    rule14_listRule14_linear Laws.complex
 
 end
 
