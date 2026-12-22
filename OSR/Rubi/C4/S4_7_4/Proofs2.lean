@@ -8,7 +8,6 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.SourceComplexWitness
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -18,9 +17,11 @@ public import OSR.Rubi.C4.S4_7_4.Lemmas
 public import OSR.Rubi.C4.S4_7_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.ComplexSourcesB
-public import OSR.Toolkit.LocalSimp.Lp41ElementaryAngle
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -30,7 +31,7 @@ noncomputable section
 namespace OSR.Rubi.S4_7_4
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesB_intAtP9 _root_.OSR.Toolkit.complexSourcesB_intAtP8 _root_.OSR.Toolkit.complexSourcesB_intAtP7 _root_.OSR.Toolkit.complexSourcesB_intAtP6 _root_.OSR.Toolkit.complexSourcesB_intAtP5 _root_.OSR.Toolkit.complexSourcesB_intAtP4 _root_.OSR.Toolkit.complexSourcesB_intAtP3 _root_.OSR.Toolkit.complexSourcesB_intAtP2 _root_.OSR.Toolkit.complexSourcesB_intAtP14 _root_.OSR.Toolkit.complexSourcesB_intAtP13 _root_.OSR.Toolkit.complexSourcesB_intAtP12 _root_.OSR.Toolkit.complexSourcesB_intAtP11 _root_.OSR.Toolkit.complexSourcesB_intAtP10 _root_.OSR.Toolkit.complexSourcesB_intAtP1 _root_.OSR.Toolkit.complexSourcesB_intAtP0 _root_.OSR.Toolkit.complexSourcesB_intAtN9 _root_.OSR.Toolkit.complexSourcesB_intAtN8 _root_.OSR.Toolkit.complexSourcesB_intAtN7 _root_.OSR.Toolkit.complexSourcesB_intAtN6 _root_.OSR.Toolkit.complexSourcesB_intAtN5 _root_.OSR.Toolkit.complexSourcesB_intAtN4 _root_.OSR.Toolkit.complexSourcesB_intAtN3 _root_.OSR.Toolkit.complexSourcesB_intAtN2 _root_.OSR.Toolkit.complexSourcesB_intAtN14 _root_.OSR.Toolkit.complexSourcesB_intAtN13 _root_.OSR.Toolkit.complexSourcesB_intAtN12 _root_.OSR.Toolkit.complexSourcesB_intAtN11 _root_.OSR.Toolkit.complexSourcesB_intAtN10 _root_.OSR.Toolkit.complexSourcesB_intAtN1 _root_.OSR.Toolkit.complexSourcesB_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -60,7 +61,7 @@ theorem rule33_counterexample_complex : ¬ rule33.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp41ElementaryAngle_iZeroreal _root_.OSR.Toolkit.lp41ElementaryAngle_iZerocomplex _root_.OSR.Toolkit.lp41ElementaryAngle_iTworeal _root_.OSR.Toolkit.lp41ElementaryAngle_iTwocomplex _root_.OSR.Toolkit.lp41ElementaryAngle_iOnereal _root_.OSR.Toolkit.lp41ElementaryAngle_iOnecomplex _root_.OSR.Toolkit.lp41ElementaryAngle_iNegreal _root_.OSR.Toolkit.lp41ElementaryAngle_iNegcomplex _root_.OSR.Toolkit.lp41ElementaryAngle_iNegThreereal _root_.OSR.Toolkit.lp41ElementaryAngle_iNegThreecomplex
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_complex_neg_three
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -185,7 +186,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
   have hdb : env "d" * (env "b")⁻¹ = 2 := by
     have h := hc (.eq (.app2 .mul (.var "d") (.pow (.var "b") (.int (-1)))) (.int 2))
       (by simp [rule33_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, ivm1R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one] at h
     exact h.2
   have hb : env "b" ≠ 0 := by
     intro h0; rw [h0, inv_zero, mul_zero] at hdb; norm_num at hdb
@@ -252,7 +253,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
     simp [Defined, eval, Interp.real, emp, enp]
     tauto
   · filter_upwards with w
-    simp [rule33_nondegenerate, Defined, eval, recEnv, Interp.real, ivm1R, hkp] at *
+    simp [rule33_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hkp] at *
     tauto
   · simp only [rule33_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "e" * Real.cos (env "a" + env "b" * t)) ^ (m + l) *
@@ -263,7 +264,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
         "x" w) rule33_nondegenerate.result) = fun w => (2 : ℝ) ^ l * (env "e" ^ l * env "f" ^ l)⁻¹ *
             Φ "I1" w := by
       funext w
-      simp [rule33_nondegenerate, eval, recEnv, Interp.real, ivm1R, hkp]
+      simp [rule33_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hkp]
     have hEF : eval Interp.real (Function.update env "x" t) rule33_nondegenerate.body =
         (env "e" * Real.cos (env "a" + env "b" * t)) ^ m *
         (env "f" * Real.sin (env "a" + env "b" * t)) ^ k *
@@ -322,7 +323,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
   have hdb : env "d" * (env "b")⁻¹ = 2 := by
     have h := hc (.eq (.app2 .mul (.var "d") (.pow (.var "b") (.int (-1)))) (.int 2))
       (by simp [rule33_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, ivm1C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_neg_one] at h
     exact h.2
   have hb : env "b" ≠ 0 := by
     intro h0; rw [h0, inv_zero, mul_zero] at hdb; norm_num at hdb
@@ -389,7 +390,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
     simp [Defined, eval, Interp.complex, emp, enp]
     tauto
   · filter_upwards with w
-    simp [rule33_nondegenerate, Defined, eval, recEnv, Interp.complex, ivm1C, hkp] at *
+    simp [rule33_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hkp] at *
     tauto
   · simp only [rule33_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "e" * Complex.cos (env "a" + env "b" * t)) ^ (m + l) *
@@ -400,7 +401,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
         "x" w) rule33_nondegenerate.result) = fun w => (2 : ℂ) ^ l * (env "e" ^ l * env "f" ^ l)⁻¹ *
             Φ "I1" w := by
       funext w
-      simp [rule33_nondegenerate, eval, recEnv, Interp.complex, ivm1C, hkp]
+      simp [rule33_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hkp]
     have hEF : eval Interp.complex (Function.update env "x" t) rule33_nondegenerate.body =
         (env "e" * Complex.cos (env "a" + env "b" * t)) ^ m *
         (env "f" * Complex.sin (env "a" + env "b" * t)) ^ k *
@@ -842,11 +843,11 @@ theorem rubi474r35_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule37_fractional_real : rule37.HoldsF .real :=
-  rubi474r35_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real real_ord
+  rubi474r35_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule37_fractional_complex : rule37.HoldsF .complex :=
   rubi474r35_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    OrdCalc.complex complex_ord
+    OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #36: lowering `m` by 4 and raising `p` by 2. -/
 theorem rubi474r36_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -961,11 +962,11 @@ theorem rubi474r36_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule38_fractional_real : rule38.HoldsF .real :=
-  rubi474r36_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real real_ord
+  rubi474r36_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule38_fractional_complex : rule38.HoldsF .complex :=
   rubi474r36_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    OrdCalc.complex complex_ord
+    OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #37: lowering `m` by 2 and raising `p` by 2. -/
 theorem rubi474r37_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1071,10 +1072,10 @@ theorem rubi474r37_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule39_fractional_real : rule39.HoldsF .real :=
-  rubi474r37_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r37_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule39_fractional_complex : rule39.HoldsF .complex :=
-  rubi474r37_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r37_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #38: lowering `m` by 2 and raising `p` by 2. -/
 theorem rubi474r38_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1180,10 +1181,10 @@ theorem rubi474r38_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule40_fractional_real : rule40.HoldsF .real :=
-  rubi474r38_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r38_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule40_fractional_complex : rule40.HoldsF .complex :=
-  rubi474r38_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r38_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #39: lowering `m` by 2 and raising `n` by 2. -/
 theorem rubi474r39_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1296,10 +1297,10 @@ theorem rubi474r39_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule41_fractional_real : rule41.HoldsF .real :=
-  rubi474r39_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r39_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule41_fractional_complex : rule41.HoldsF .complex :=
-  rubi474r39_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r39_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #40: lowering `m` by 2 and raising `n` by 2. -/
 theorem rubi474r40_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1412,10 +1413,10 @@ theorem rubi474r40_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule42_fractional_real : rule42.HoldsF .real :=
-  rubi474r40_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r40_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule42_fractional_complex : rule42.HoldsF .complex :=
-  rubi474r40_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r40_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #41: lowering `m` by 2. -/
 theorem rubi474r41_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1520,10 +1521,10 @@ theorem rubi474r41_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule43_fractional_real : rule43.HoldsF .real :=
-  rubi474r41_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r41_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule43_fractional_complex : rule43.HoldsF .complex :=
-  rubi474r41_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r41_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #42: lowering `m` by 2. -/
 theorem rubi474r42_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1628,10 +1629,10 @@ theorem rubi474r42_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule44_fractional_real : rule44.HoldsF .real :=
-  rubi474r42_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r42_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule44_fractional_complex : rule44.HoldsF .complex :=
-  rubi474r42_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r42_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #43: raising `m` by 1 and lowering `n` by 1 and `p` by 1. -/
 theorem rubi474r43_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1738,11 +1739,11 @@ theorem rubi474r43_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule45_fractional_real : rule45.HoldsF .real :=
-  rubi474r43_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real real_ord
+  rubi474r43_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule45_fractional_complex : rule45.HoldsF .complex :=
   rubi474r43_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    OrdCalc.complex complex_ord
+    OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #44: raising `m` by 1 and lowering `n` by 1 and `p` by 1. -/
 theorem rubi474r44_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1849,11 +1850,11 @@ theorem rubi474r44_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule46_fractional_real : rule46.HoldsF .real :=
-  rubi474r44_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real real_ord
+  rubi474r44_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule46_fractional_complex : rule46.HoldsF .complex :=
   rubi474r44_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    OrdCalc.complex complex_ord
+    OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #47: raising `m` by 2. -/
 theorem rubi474r47_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1958,10 +1959,10 @@ theorem rubi474r47_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule49_fractional_real : rule49.HoldsF .real :=
-  rubi474r47_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r47_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule49_fractional_complex : rule49.HoldsF .complex :=
-  rubi474r47_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r47_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #48: raising `m` by 2. -/
 theorem rubi474r48_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2066,10 +2067,10 @@ theorem rubi474r48_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule50_fractional_real : rule50.HoldsF .real :=
-  rubi474r48_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real real_ord
+  rubi474r48_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule50_fractional_complex : rule50.HoldsF .complex :=
-  rubi474r48_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex complex_ord
+  rubi474r48_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 

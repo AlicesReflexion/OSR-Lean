@@ -9,14 +9,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.BinomialSplit
-public import OSR.Toolkit.Statements.IntegrationRec
-public import OSR.Toolkit.Statements.IntegrationRec13
-public import OSR.Toolkit.Statements.IntegrationRec164
-public import OSR.Toolkit.Statements.IntegrationRec192
-public import OSR.Toolkit.Statements.IntegrationRec194
-public import OSR.Toolkit.Statements.IntegrationRec29
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

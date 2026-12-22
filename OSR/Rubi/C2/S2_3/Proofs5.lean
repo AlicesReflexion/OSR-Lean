@@ -11,8 +11,9 @@ public import OSR.Registry
 public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SourceNestedPower
-public import OSR.Toolkit.Statements.IntegrationExpPower
+public import OSR.Toolkit.Exponential
+public import OSR.Toolkit.Statements
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

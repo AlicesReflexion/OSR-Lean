@@ -7,7 +7,6 @@ public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp47AlgebraWeighted
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -15,14 +14,10 @@ public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_9.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.IntegrationRec
-public import OSR.Toolkit.IntegrationRec7
-public import OSR.Toolkit.LocalSimp.Lp49ElementaryProducts
-public import OSR.Toolkit.LocalSimp.SourceDoubleAngles
-public import OSR.Toolkit.Lp49HyperDouble
-public import OSR.Toolkit.Lp49HyperProducts
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SourceDoubleAngles
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -32,7 +27,7 @@ noncomputable section
 namespace OSR.Rubi.S4_7_9
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp49ElementaryProducts_intZ _root_.OSR.Toolkit.lp49ElementaryProducts_intTh _root_.OSR.Toolkit.lp49ElementaryProducts_intT _root_.OSR.Toolkit.lp49ElementaryProducts_intS _root_.OSR.Toolkit.lp49ElementaryProducts_intO _root_.OSR.Toolkit.lp49ElementaryProducts_intM6 _root_.OSR.Toolkit.lp49ElementaryProducts_intM4 _root_.OSR.Toolkit.lp49ElementaryProducts_intM3 _root_.OSR.Toolkit.lp49ElementaryProducts_intM2 _root_.OSR.Toolkit.lp49ElementaryProducts_intM1 _root_.OSR.Toolkit.lp49ElementaryProducts_intF _root_.OSR.Toolkit.lp49ElementaryProducts_cintZ _root_.OSR.Toolkit.lp49ElementaryProducts_cintTh _root_.OSR.Toolkit.lp49ElementaryProducts_cintT _root_.OSR.Toolkit.lp49ElementaryProducts_cintS _root_.OSR.Toolkit.lp49ElementaryProducts_cintO _root_.OSR.Toolkit.lp49ElementaryProducts_cintM6 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM4 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM3 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM2 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM1 _root_.OSR.Toolkit.lp49ElementaryProducts_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -60,7 +55,7 @@ theorem rule54_complex : rule54.Holds .complex := single (r479c54_step _)
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp49ElementaryProducts_intZ _root_.OSR.Toolkit.lp49ElementaryProducts_intTh _root_.OSR.Toolkit.lp49ElementaryProducts_intT _root_.OSR.Toolkit.lp49ElementaryProducts_intS _root_.OSR.Toolkit.lp49ElementaryProducts_intO _root_.OSR.Toolkit.lp49ElementaryProducts_intM6 _root_.OSR.Toolkit.lp49ElementaryProducts_intM4 _root_.OSR.Toolkit.lp49ElementaryProducts_intM3 _root_.OSR.Toolkit.lp49ElementaryProducts_intM2 _root_.OSR.Toolkit.lp49ElementaryProducts_intM1 _root_.OSR.Toolkit.lp49ElementaryProducts_intF _root_.OSR.Toolkit.lp49ElementaryProducts_cintZ _root_.OSR.Toolkit.lp49ElementaryProducts_cintTh _root_.OSR.Toolkit.lp49ElementaryProducts_cintT _root_.OSR.Toolkit.lp49ElementaryProducts_cintS _root_.OSR.Toolkit.lp49ElementaryProducts_cintO _root_.OSR.Toolkit.lp49ElementaryProducts_cintM6 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM4 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM3 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM2 _root_.OSR.Toolkit.lp49ElementaryProducts_cintM1 _root_.OSR.Toolkit.lp49ElementaryProducts_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -97,7 +92,7 @@ theorem rule59_complex : rule59.Holds .complex := scaled (by decide)
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sourceDoubleAngles_readTwo _root_.OSR.Toolkit.sourceDoubleAngles_readNegOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
 open Lean.Parser.Tactic
@@ -166,7 +161,7 @@ theorem sinCosDouble_holds (I : Interp 𝕜) (h2 : (2 : 𝕜) ≠ 0)
   · simp only [rule70, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
-    simp [rule70, Defined, eval, Toolkit.integrationRec_toInt?_neg_one, hS, h2] at hw ⊢
+    simp [rule70, Defined, eval, Toolkit.toInt_neg_one, hS, h2] at hw ⊢
     exact hw
   · exact Eventually.of_forall fun _ => by simp [rule70, Defined]
   · simp only [rule70, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -176,7 +171,7 @@ theorem sinCosDouble_holds (I : Interp 𝕜) (h2 : (2 : 𝕜) ≠ 0)
       simp [rule70, eval, recEnv]
     rw [hfun]
     refine hΦ.congr_deriv ?_
-    simp [rule70, eval, Toolkit.integrationRec_toInt?_neg_one, hS]
+    simp [rule70, eval, Toolkit.toInt_neg_one, hS]
 
 theorem rule70_real : rule70.Holds .real := by
   refine sinCosDouble_holds Interp.real two_ne_zero fun b c d w => ?_
@@ -322,7 +317,7 @@ theorem powOverTrigSq_holds [CharZero 𝕜] (I : Interp 𝕜)
   · simp only [rule73, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
-    simp [rule73, Defined, eval, Toolkit.integrationRec7_toInt?_m1 I, Toolkit.integrationRec7_toInt?_2 I] at hw ⊢
+    simp [rule73, Defined, eval, Toolkit.toInt_neg_one I, Toolkit.toInt_two I] at hw ⊢
     exact ⟨hw.1, by rw [key]; exact mul_ne_zero h2 hw.2⟩
   · exact Eventually.of_forall fun _ => by simp [rule73, Defined]
   · simp only [rule73, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -333,7 +328,7 @@ theorem powOverTrigSq_holds [CharZero 𝕜] (I : Interp 𝕜)
     rw [hfun]
     refine (hΦ.const_mul _).congr_deriv ?_
     have ht := hF.self_of_nhds
-    simp [rule73, eval, Toolkit.integrationRec7_toInt?_m1 I, Toolkit.integrationRec7_toInt?_2 I]
+    simp [rule73, eval, Toolkit.toInt_neg_one I, Toolkit.toInt_two I]
     rw [key]
     generalize (match I.toInt? (env "m") with
       | some n => (env "f" + env "g" * t) ^ n

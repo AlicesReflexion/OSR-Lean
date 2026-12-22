@@ -13,8 +13,8 @@ public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_3_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec33
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section
@@ -50,17 +50,17 @@ theorem pfMonoBinomPair_holds (I : Interp 𝕜) :
       (m < 0 → env "e" ≠ 0 ∧ w ≠ 0) ∧ (n < 0 → w ≠ 0) ∧ env "a" + env "b" * w ^ n ≠ 0 ∧
         env "c" + env "d" * w ^ n ≠ 0 := by
     intro w h
-    simp [rule42, Defined, eval, hkm, hkn, Toolkit.integrationRec33_toInt?_neg_one] at h
+    simp [rule42, Defined, eval, hkm, hkn, Toolkit.toInt_neg_one] at h
     exact h
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule42, List.mem_cons, List.not_mem_nil, or_false] at hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3, h4⟩ := hD w hw
-    rcases hi with rfl | rfl <;> simp [Defined, eval, hkm, hkn, Toolkit.integrationRec33_toInt?_neg_one]
+    rcases hi with rfl | rfl <;> simp [Defined, eval, hkm, hkn, Toolkit.toInt_neg_one]
     · exact ⟨h1, h2, h3⟩
     · exact ⟨h1, h2, h4⟩
   · exact Eventually.of_forall fun _ => by
-      simp [rule42, Defined, eval, recEnv, Toolkit.integrationRec33_toInt?_neg_one, hKv]
+      simp [rule42, Defined, eval, recEnv, Toolkit.toInt_neg_one, hKv]
   · simp only [rule42, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hΦ
     have hfun : (fun w => eval I (recEnv env (rule42.integrals.map (·.1)) Φ "x" w)
@@ -68,11 +68,11 @@ theorem pfMonoBinomPair_holds (I : Interp 𝕜) :
           env "b" * (env "b" * env "c" + -(env "a" * env "d"))⁻¹ * Φ "I1" w +
             -env "d" * (env "b" * env "c" + -(env "a" * env "d"))⁻¹ * Φ "I2" w := by
       funext w
-      simp [rule42, eval, recEnv, Toolkit.integrationRec33_toInt?_neg_one]
+      simp [rule42, eval, recEnv, Toolkit.toInt_neg_one]
     rw [hfun]
     refine ((hΦ.1.const_mul _).add (hΦ.2.const_mul _)).congr_deriv ?_
     obtain ⟨-, -, h3, h4⟩ := hD t hF.self_of_nhds
-    simp [rule42, eval, hkm, hkn, Toolkit.integrationRec33_toInt?_neg_one]
+    simp [rule42, eval, hkm, hkn, Toolkit.toInt_neg_one]
     field_simp
     ring
 

@@ -15,25 +15,20 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.NextInvSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
-public import OSR.Rubi.C7.S7_2.Lemmas
 public import OSR.Rubi.C7.S7_2_5.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.IntegrationRec242
-public import OSR.Toolkit.LocalSimp.Lp37InverseCosh
-public import OSR.Toolkit.LocalSimp.Lp46HyperAffine
-public import OSR.Toolkit.Lp46HyperAffine
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section4_7StatedCounterexamplesMore
-public import OSR.Toolkit.Section5_7StatedHalf
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseHyperbolic
+public import OSR.Toolkit.InverseHyperbolicCosine
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -43,7 +38,7 @@ noncomputable section
 namespace OSR.Rubi.S7_2_5
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37InverseCosh_readTwo _root_.OSR.Toolkit.lp37InverseCosh_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
@@ -69,7 +64,7 @@ theorem rule1_source_real : rule1_source.Holds .real := by
     filter_upwards [source] with v hv
     normalise [rule1_source, Defined, eval, Interp.real, hk, kn] at hv
     unpack
-  have interior := S7_2.strictInterior domain
+  have interior := Toolkit.one_lt_mul_of_eventually_one_le domain
   have c0 : env "c" ≠ 0 := by intro hz; norm_num [hz] at interior
   have t0 : t ≠ 0 := by intro hz; norm_num [hz] at interior
   have cut : 0 < (env "c"*t)^2-1 := by nlinarith [sq_nonneg (env "c"*t-1)]
@@ -119,7 +114,7 @@ theorem rule1_source_real : rule1_source.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp46HyperAffine_iN _root_.OSR.Toolkit.lp46HyperAffine_i2 _root_.OSR.Toolkit.lp46HyperAffine_i1
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -423,7 +418,7 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
     · tauto
     · tauto
   have hd0 := (hD t hF.self_of_nhds).1
-  have hct := S7_2.one_lt_of_eventually_mul (hF.mono fun w hw => (hD w hw).2)
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (hF.mono fun w hw => (hD w hw).2)
   have hnear1 : ∀ᶠ w in 𝓝 t, 1 < env "c" * w :=
     ((continuous_const.mul continuous_id).continuousAt (x := t)).eventually (Ioi_mem_nhds hct)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -434,13 +429,13 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
     have hdw' : j + 1 < 0 → env "d" + env "e" * w ≠ 0 := fun h => hdw (hj1' h)
     have hS1 : 0 < 1 + env "c" * w := by linarith
     have hS2 : 0 < -1 + env "c" * w := by linarith
-    simp [Defined, eval, Interp.real, em1, ep1, S7_2.integrationRec242_ivm1R, S7_2.iv2R, hk1, hS1.le, hS2.le, hS1.ne',
+    simp [Defined, eval, Interp.real, em1, ep1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, hk1, hS1.le, hS2.le, hS1.ne',
       hS2.ne', hw1.le]
     tauto
   · filter_upwards [hF] with w hw
     have hdw := (hD w hw).1
     have hdw' : j + 1 < 0 → env "d" + env "e" * w ≠ 0 := fun h => hdw (hj1' h)
-    simp [rule2_nondegenerate, Defined, eval, recEnv, Interp.real, em1, hkp, S7_2.integrationRec242_ivm1R, he, hm1, hk0,
+    simp [rule2_nondegenerate, Defined, eval, recEnv, Interp.real, em1, hkp, Toolkit.intValue_real_neg_one, he, hm1, hk0,
       (hD w hw).2]
     tauto
   · simp only [rule2_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -448,7 +443,7 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
         (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ (k - 1) *
         (Real.sqrt (-1 + env "c" * t) * Real.sqrt (1 + env "c" * t))⁻¹) t := by
       convert hΦ using 1
-      simp [eval, Interp.real, em1, ep1, S7_2.integrationRec242_ivm1R, -mul_eq_mul_left_iff,
+      simp [eval, Interp.real, em1, ep1, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
         -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.real (recEnv env (rule2_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule2_nondegenerate.result) =
@@ -456,18 +451,18 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
             (env "a" + env "b" * Real.arcosh (env "c" * w)) ^ k * (env "e" * (env "m" + 1))⁻¹ +
           -env "b" * env "c" * env "n" * (env "e" * (env "m" + 1))⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule2_nondegenerate, eval, recEnv, Interp.real, em1, hkp, S7_2.integrationRec242_ivm1R,
+      simp [rule2_nondegenerate, eval, recEnv, Interp.real, em1, hkp, Toolkit.intValue_real_neg_one,
         -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule2_nondegenerate.body =
         (env "d" + env "e" * t) ^ j * (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k := by
       simp [rule2_nondegenerate, eval, Interp.real, hkm, hkp]
     rw [hfun, hEF]
-    have hA := ((S7_2.hasDerivAt_arcosh_mul hct).const_mul (env "b")).const_add (env "a")
+    have hA := ((Toolkit.hasDerivAt_arcosh_const_mul hct).const_mul (env "b")).const_add (env "a")
     have hor : env "d" + env "e" * t ≠ 0 ∨ 0 ≤ j + 1 := by
       by_cases hj : j < 0
       · exact Or.inl (hd0 hj)
       · exact Or.inr (by omega)
-    have hP := (hasDerivAt_zpow (j + 1) _ hor).comp t (Toolkit.integrationRec242_hasDerivAt_lin (env "d") (env "e") t)
+    have hP := (hasDerivAt_zpow (j + 1) _ hor).comp t (Toolkit.hasDerivAt_real_linear (env "d") (env "e") t)
     have hQ := (hasDerivAt_zpow k _ (Or.inr hk.le)).comp t hA
     refine (((hP.mul hQ).mul_const _).add (hΦ'.const_mul _)).congr_deriv ?_
     simp only [Function.comp_apply]
@@ -507,15 +502,15 @@ theorem rule19_fractional_counterexample_real : ¬rule19.HoldsF .real := by
     (by simp [rule19, List.lookup])
     (fun s => if s = "b" then 0 else if s = "c" then 4 else if s = "d1" ∨ s = "e2" ∨ s = "f" then 2
       else if s = "d2" then -1 / 2 else if s = "e1" then 8 else if s = "n" then -3 else 1)
-    (by real_defined [rule19, Toolkit.section4_7StatedCounterexamplesMore_halves, Toolkit.section4_7StatedCounterexamplesMore_rats, Toolkit.thirds, Toolkit.defs_more, Toolkit.more_vals])
+    (by real_defined [rule19, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule19, h0, h0.ne', pow_pos h0 2, Toolkit.section4_7StatedCounterexamplesMore_halves, Toolkit.section4_7StatedCounterexamplesMore_rats, Toolkit.thirds,
-        Toolkit.defs_more, Toolkit.more_vals, S7_2.pow_four v]
-      have hn := S7_2.near_facts h1 h2
+      real_defined [rule19, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne,
+        Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
-  real_defined [rule19, substAtF, List.lookup, Toolkit.root_one, Toolkit.section4_7StatedCounterexamplesMore_halves, Toolkit.section4_7StatedCounterexamplesMore_rats,
-    Toolkit.thirds, Toolkit.defs_more, Toolkit.more_vals] at hΦ
+  real_defined [rule19, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
+    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
 
 end
 
@@ -533,11 +528,11 @@ theorem rule17_fractional_real : rule17.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d1" = d1, env "d2" = d2, env "e1" = e1,
     env "e2" = e2, env "f" = f, env "g" = g, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.section5_7StatedHalf_def_r, Toolkit.section5_7StatedHalf_lt_r, Toolkit.section5_7StatedHalf_root_r, Toolkit.section5_7StatedHalf_rootDef_r] at *
+  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨⟨⟨h1, h2⟩, h5⟩, h3, h4⟩ := hF
   obtain ⟨-, -, -, hi, -⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < d1 + e1 * x := h2.mono fun x h => Toolkit.pos_of_half hi h
-  have hv : ∀ᶠ x in 𝓝 t, 0 < d2 + e2 * x := h5.mono fun x h => Toolkit.pos_of_half hi h
+  have hu : ∀ᶠ x in 𝓝 t, 0 < d1 + e1 * x := h2.mono fun x h => Toolkit.pos_of_half_integer_power hi h
+  have hv : ∀ᶠ x in 𝓝 t, 0 < d2 + e2 * x := h5.mono fun x h => Toolkit.pos_of_half_integer_power hi h
   refine ⟨⟨⟨⟨hu.mono fun x h => h.le, hv.mono fun x h => h.le⟩, h3, h4⟩,
     ⟨h1, hu.mono fun x h => Or.inl h⟩, hv.mono fun x h => Or.inl h⟩,
     fun Φ i => i.congr_deriv ?_⟩
@@ -771,38 +766,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem pow_r (u p : ℝ) : PowerExt.real.pow u p = u ^ p := rfl
-
-theorem def_r (u p : ℝ) :
-    PowerExt.real.powDefined u p ↔ 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, p = k := Iff.rfl
-
-theorem atd_r (u : ℝ) : Interp.real.fn .arccosh u = Real.arcosh u := rfl
-
-theorem lt_r (u : ℝ) : Interp.real.fnDefined .arccosh u ↔ 1 ≤ u := Iff.rfl
-
-theorem root_r (u : ℝ) : Interp.real.root u 2 = Real.sqrt u := rfl
-
-theorem rootDef_r (u : ℝ) : Interp.real.rootDefined u 2 ↔ 0 ≤ u := by
-  simp [Interp.real, intValue?_eq]
-
-theorem one_lt_of_ev {c t : ℝ} (h : ∀ᶠ w in 𝓝 t, 1 ≤ c * w) : 1 < c * t := by
-  by_contra hn
-  have hn := not_lt.1 hn
-  have hc : c ≠ 0 := by
-    intro h0
-    have := h.self_of_nhds
-    rw [h0, zero_mul] at this
-    linarith
-  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff.mp h
-  rcases lt_or_gt_of_ne hc with hneg | hpos
-  · have h1 := hb (y := t + ε / 2) (by
-      rw [Real.dist_eq, show t + ε / 2 - t = ε / 2 by ring, abs_of_pos (by linarith)]; linarith)
-    nlinarith
-  · have h1 := hb (y := t - ε / 2) (by
-      rw [Real.dist_eq, show t - ε / 2 - t = -(ε / 2) by ring, abs_neg, abs_of_pos (by linarith)]
-      linarith)
-    nlinarith
-
 /-- `arcosh (c x)` has derivative `c / (√(1 + c x) √(-1 + c x))` where `1 < c x`. -/
 theorem arcosh_d {c t : ℝ} (h : 1 < c * t) :
     HasDerivAt (fun w => Real.arcosh (c * w))
@@ -825,11 +788,11 @@ theorem rule4_fractional_real : rule4.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
     env "n" = n at *
   simp only [K.pow_neg_one] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨k, hk⟩, -⟩ := hcs
   obtain rfl : m = k := (Interp.real.toInt?_eq _ _).1 hk
   obtain ⟨hD, hC, hA⟩ := hF
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hc : c ≠ 0 := by
     rintro rfl
     rw [zero_mul] at ht

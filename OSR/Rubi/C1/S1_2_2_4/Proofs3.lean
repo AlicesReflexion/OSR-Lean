@@ -15,7 +15,9 @@ public import OSR.Rubi.C1.S1_2_2_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_4StatedCounterexamplesMore
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -144,8 +146,8 @@ theorem rule63_fractional_counterexample_real : ¬rule63.HoldsF .real := by
     (by real_defined [rule63])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule63, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule63, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule63] at hΦ
 
@@ -161,8 +163,8 @@ theorem rule67_fractional_counterexample_real : ¬rule67.HoldsF .real := by
     (by real_defined [rule67])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule67, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule67, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule67] at hΦ
 
@@ -185,11 +187,11 @@ theorem rule55_fractional_counterexample_real : ¬rule55.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule55 h (by simp [rule55, List.lookup])
     (fun s => if s = "c" then 0 else if s = "q" then -3 / 2 else 1)
-    (by real_defined [rule55, S1_2.halves, S1_2.rats])
+    (by real_defined [rule55, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule55, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule55, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule55, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule55, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.4 #50 fails over `ℝ` at `c = 0` and `e = 0`, `q = -3 / 2`, with `1` for every other
 parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -198,11 +200,11 @@ theorem rule56_fractional_counterexample_real : ¬rule56.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule56 h (by simp [rule56, List.lookup])
     (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "q" then -3 / 2 else 1)
-    (by real_defined [rule56, S1_2.halves, S1_2.rats])
+    (by real_defined [rule56, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule56, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule56, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule56, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule56, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.4 #54 fails over `ℝ` at `c = 0` and `e = 0`, `m = 3`, `q = -3 / 2`, with `1` for every
 other parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`.
@@ -213,11 +215,11 @@ theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
     rule54 h (by simp [rule54, List.lookup])
     (fun s => if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 3 else if s = "q" then
       -3 / 2 else 1)
-    (by real_defined [rule54, S1_2.halves, S1_2.rats])
+    (by real_defined [rule54, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule54, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule54, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule54, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule54, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.4 #69 fails over `ℝ` at `d = 0`, `m = 2`, `p = -3 / 2`, with `1` for every other
 parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -226,11 +228,11 @@ theorem rule69_fractional_counterexample_real : ¬rule69.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule69 h (by simp [rule69, List.lookup])
     (fun s => if s = "d" then 0 else if s = "m" then 2 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule69, S1_2.halves, S1_2.rats])
+    (by real_defined [rule69, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule69, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule69, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule69, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule69, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.4 #70 fails over `ℝ` at `e = 0`, `m = 4`, `p = -3 / 2`, with `1` for every other
 parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -239,11 +241,11 @@ theorem rule70_fractional_counterexample_real : ¬rule70.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule70 h (by simp [rule70, List.lookup])
     (fun s => if s = "e" then 0 else if s = "m" then 4 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule70, S1_2.halves, S1_2.rats])
+    (by real_defined [rule70, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule70, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule70, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule70, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule70, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.4 #73 fails over `ℝ` at `d = 0`, `m = -2`, `p = -3 / 2`, with `1` for every other
 parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -252,11 +254,11 @@ theorem rule73_fractional_counterexample_real : ¬rule73.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule73 h (by simp [rule73, List.lookup])
     (fun s => if s = "d" then 0 else if s = "m" then -2 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule73, S1_2.halves, S1_2.rats])
+    (by real_defined [rule73, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule73, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule73, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule73, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule73, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.4 #74 fails over `ℝ` at `e = 0`, `m = -2`, `p = -3 / 2`, with `1` for every other
 parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -265,11 +267,11 @@ theorem rule74_fractional_counterexample_real : ¬rule74.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule74 h (by simp [rule74, List.lookup])
     (fun s => if s = "e" then 0 else if s = "m" then -2 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [rule74, S1_2.halves, S1_2.rats])
+    (by real_defined [rule74, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule74, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule74, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule74, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule74, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -433,12 +435,12 @@ theorem r1224c77Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   grind
 
 theorem rule77_nondegenerate_fractional_real : rule77_nondegenerate.HoldsF .real :=
-  r1224c77Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real S1_2.real_ordb
+  r1224c77Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real Toolkit.real_ne_of_two_lt_or_lt_neg_two
 
 theorem rule77_nondegenerate_fractional_complex : rule77_nondegenerate.HoldsF .complex
   :=
   r1224c77Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
-    S1_2.complex_ordb
+    Toolkit.complex_ne_of_two_lt_or_lt_neg_two
 
 end
 
@@ -511,11 +513,11 @@ theorem rubi1224r49Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule55_nondegenerate_fractional_real : rule55_nondegenerate.HoldsF .real
   :=
-  rubi1224r49Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_2.section1StatedVariantProofsH_real_ord
+  rubi1224r49Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule55_nondegenerate_fractional_complex : rule55_nondegenerate.HoldsF
   .complex :=
-  rubi1224r49Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_2.section1StatedVariantProofsH_complex_ord
+  rubi1224r49Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -586,11 +588,11 @@ theorem rubi1224r50Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule56_nondegenerate_fractional_real : rule56_nondegenerate.HoldsF .real
   :=
-  rubi1224r50Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_2.section1StatedVariantProofsH_real_ord
+  rubi1224r50Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule56_nondegenerate_fractional_complex : rule56_nondegenerate.HoldsF
   .complex :=
-  rubi1224r50Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_2.section1StatedVariantProofsH_complex_ord
+  rubi1224r50Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -667,11 +669,11 @@ theorem r1224c54Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   grind
 
 theorem rule54_nondegenerate_fractional_real : rule54_nondegenerate.HoldsF .real :=
-  r1224c54Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_2.section1StatedVariantProofsH_real_ord
+  r1224c54Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule54_nondegenerate_fractional_complex : rule54_nondegenerate.HoldsF .complex
   :=
-  r1224c54Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_2.section1StatedVariantProofsH_complex_ord
+  r1224c54Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -694,11 +696,11 @@ theorem rule53_fractional_counterexample_real : ¬rule53.HoldsF .real := by
     rule53 h (by simp [rule53, List.lookup])
     (fun s => if s = "a" then 0 else if s = "c" then 0 else if s = "e" then 0 else if s = "m" then 2
       else if s = "q" then -7 / 2 else 1)
-    (by real_defined [rule53, Toolkit.section1_4StatedCounterexamplesMore_halves, Toolkit.section1_4StatedCounterexamplesMore_rats])
+    (by real_defined [rule53, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule53, h0, h0.ne', pow_pos h0 2, Toolkit.section1_4StatedCounterexamplesMore_halves, Toolkit.section1_4StatedCounterexamplesMore_rats])
-  real_defined [rule53, Toolkit.section1_4StatedCounterexamplesMore_halves, Toolkit.section1_4StatedCounterexamplesMore_rats] at hΦ
+      real_defined [rule53, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule53, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 

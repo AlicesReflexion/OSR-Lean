@@ -8,16 +8,14 @@ public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.NextInvSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.HyperbolicPullback
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseHyperbolic
 
 @[expose] public section
 noncomputable section
@@ -62,7 +60,7 @@ theorem affine (F H : Expr) (cs : List Cond) (hd : Cond.ne (.var "d") (.int 0) �
   · intro Φ hΦ
     refine ⟨?_, ?_⟩
     · filter_upwards with w
-      simp [Toolkit.answer, Defined, eval, substEnv, Toolkit.hyperbolicPullback_readInv, hne]
+      simp [Toolkit.answer, Defined, eval, substEnv, Toolkit.complex_toInt_neg_one, hne]
     · have h := hΦ ("I1", H) (by simp)
       simp only [hsub, (hchange env hne t).2] at h
       have hg : HasDerivAt (fun w : ℂ => env "c" + env "d" * w) (env "d") t := by
@@ -72,7 +70,7 @@ theorem affine (F H : Expr) (cs : List Cond) (hd : Cond.ne (.var "d") (.int 0) �
           (substEnv Interp.complex env ([("I1", H)].map (·.1)) [("I1", Toolkit.coordinate)] Φ "x" w) Toolkit.answer) =
           fun w => (env "d")⁻¹ * Φ "I1" (env "c" + env "d" * w) := by
         funext w
-        simp [Toolkit.answer, substEnv, hsub, eval, Toolkit.hyperbolicPullback_readInv]
+        simp [Toolkit.answer, substEnv, hsub, eval, Toolkit.complex_toInt_neg_one]
       rw [he]
       apply chain.congr_deriv
       field_simp
@@ -82,29 +80,6 @@ theorem cancel (env : String → ℂ) (hd : env "d" ≠ 0) (w : ℂ) :
       env "f" * (env "c" + env "d" * w) * (env "d")⁻¹ = env "e" + env "f" * w := by
   field_simp
   ring
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-theorem real_ord : (∀ a, Interp.real.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-    ∀ a, Interp.real.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0 := by
-  refine ⟨fun a (h : 1 < a) => ⟨?_, ?_, ?_⟩, fun a (h : a < -1) => ⟨?_, ?_, ?_⟩⟩ <;> intro h0 <;>
-    linarith
-
-theorem complex_ord :
-    (∀ a, Interp.complex.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, Interp.complex.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0 := by
-  constructor <;> intro a h <;> simp only [Interp.complex] at h <;>
-    refine ⟨?_, ?_, ?_⟩ <;> intro h' <;> have h1 := congrArg Complex.re h' <;>
-    simp at h1 h <;> linarith [h.1]
-
-theorem real_ordb : (∀ a, Interp.real.lt a (-2) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬a + 2 = 0) ∧
-    ∀ a, Interp.real.lt 2 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬a + -2 = 0 := by
-  refine ⟨fun a (h : a < -2) => ⟨?_, ?_, ?_⟩, fun a (h : 2 < a) => ⟨?_, ?_, ?_⟩⟩ <;> intro h0 <;>
-    linarith
 
 end
 

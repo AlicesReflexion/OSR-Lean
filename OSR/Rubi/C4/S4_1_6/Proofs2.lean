@@ -9,8 +9,6 @@ public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.SourceComplexWitness
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -23,17 +21,14 @@ public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.IntegrationRec297
-public import OSR.Toolkit.LocalSimp.ComplexSourcesA
-public import OSR.Toolkit.LocalSimp.ComplexSourcesB
-public import OSR.Toolkit.LocalSimp.ComplexSourcesC
-public import OSR.Toolkit.LocalSimp.Lp37OtherCarriers
-public import OSR.Toolkit.LocalSimp.SourceAngleFraction
-public import OSR.Toolkit.LocalSimp.SourceLogProjection
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SourceIdentities
-public import OSR.Toolkit.SourceLogProjection
-public import OSR.Toolkit.SourceWitness
+public import OSR.Toolkit.ComplexSquareRoots
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Sine
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -43,7 +38,7 @@ noncomputable section
 namespace OSR.Rubi.S4_1_6
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesA_intAtP9 _root_.OSR.Toolkit.complexSourcesA_intAtP8 _root_.OSR.Toolkit.complexSourcesA_intAtP7 _root_.OSR.Toolkit.complexSourcesA_intAtP6 _root_.OSR.Toolkit.complexSourcesA_intAtP5 _root_.OSR.Toolkit.complexSourcesA_intAtP4 _root_.OSR.Toolkit.complexSourcesA_intAtP3 _root_.OSR.Toolkit.complexSourcesA_intAtP2 _root_.OSR.Toolkit.complexSourcesA_intAtP14 _root_.OSR.Toolkit.complexSourcesA_intAtP13 _root_.OSR.Toolkit.complexSourcesA_intAtP12 _root_.OSR.Toolkit.complexSourcesA_intAtP11 _root_.OSR.Toolkit.complexSourcesA_intAtP10 _root_.OSR.Toolkit.complexSourcesA_intAtP1 _root_.OSR.Toolkit.complexSourcesA_intAtP0 _root_.OSR.Toolkit.complexSourcesA_intAtN9 _root_.OSR.Toolkit.complexSourcesA_intAtN8 _root_.OSR.Toolkit.complexSourcesA_intAtN7 _root_.OSR.Toolkit.complexSourcesA_intAtN6 _root_.OSR.Toolkit.complexSourcesA_intAtN5 _root_.OSR.Toolkit.complexSourcesA_intAtN4 _root_.OSR.Toolkit.complexSourcesA_intAtN3 _root_.OSR.Toolkit.complexSourcesA_intAtN2 _root_.OSR.Toolkit.complexSourcesA_intAtN14 _root_.OSR.Toolkit.complexSourcesA_intAtN13 _root_.OSR.Toolkit.complexSourcesA_intAtN12 _root_.OSR.Toolkit.complexSourcesA_intAtN11 _root_.OSR.Toolkit.complexSourcesA_intAtN10 _root_.OSR.Toolkit.complexSourcesA_intAtN1 _root_.OSR.Toolkit.complexSourcesA_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesA_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesA_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesA_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -100,7 +95,7 @@ theorem rule43_counterexample_complex : ¬ rule43.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesB_intAtP9 _root_.OSR.Toolkit.complexSourcesB_intAtP8 _root_.OSR.Toolkit.complexSourcesB_intAtP7 _root_.OSR.Toolkit.complexSourcesB_intAtP6 _root_.OSR.Toolkit.complexSourcesB_intAtP5 _root_.OSR.Toolkit.complexSourcesB_intAtP4 _root_.OSR.Toolkit.complexSourcesB_intAtP3 _root_.OSR.Toolkit.complexSourcesB_intAtP2 _root_.OSR.Toolkit.complexSourcesB_intAtP14 _root_.OSR.Toolkit.complexSourcesB_intAtP13 _root_.OSR.Toolkit.complexSourcesB_intAtP12 _root_.OSR.Toolkit.complexSourcesB_intAtP11 _root_.OSR.Toolkit.complexSourcesB_intAtP10 _root_.OSR.Toolkit.complexSourcesB_intAtP1 _root_.OSR.Toolkit.complexSourcesB_intAtP0 _root_.OSR.Toolkit.complexSourcesB_intAtN9 _root_.OSR.Toolkit.complexSourcesB_intAtN8 _root_.OSR.Toolkit.complexSourcesB_intAtN7 _root_.OSR.Toolkit.complexSourcesB_intAtN6 _root_.OSR.Toolkit.complexSourcesB_intAtN5 _root_.OSR.Toolkit.complexSourcesB_intAtN4 _root_.OSR.Toolkit.complexSourcesB_intAtN3 _root_.OSR.Toolkit.complexSourcesB_intAtN2 _root_.OSR.Toolkit.complexSourcesB_intAtN14 _root_.OSR.Toolkit.complexSourcesB_intAtN13 _root_.OSR.Toolkit.complexSourcesB_intAtN12 _root_.OSR.Toolkit.complexSourcesB_intAtN11 _root_.OSR.Toolkit.complexSourcesB_intAtN10 _root_.OSR.Toolkit.complexSourcesB_intAtN1 _root_.OSR.Toolkit.complexSourcesB_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 
 theorem nearNonzero {f : ℂ → ℂ} {t : ℂ} (hc : ContinuousAt f t) (h : f t ≠ 0) :
@@ -109,7 +104,7 @@ theorem nearNonzero {f : ℂ → ℂ} {t : ℂ} (hc : ContinuousAt f t) (h : f t
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesB_intAtP9 _root_.OSR.Toolkit.complexSourcesB_intAtP8 _root_.OSR.Toolkit.complexSourcesB_intAtP7 _root_.OSR.Toolkit.complexSourcesB_intAtP6 _root_.OSR.Toolkit.complexSourcesB_intAtP5 _root_.OSR.Toolkit.complexSourcesB_intAtP4 _root_.OSR.Toolkit.complexSourcesB_intAtP3 _root_.OSR.Toolkit.complexSourcesB_intAtP2 _root_.OSR.Toolkit.complexSourcesB_intAtP14 _root_.OSR.Toolkit.complexSourcesB_intAtP13 _root_.OSR.Toolkit.complexSourcesB_intAtP12 _root_.OSR.Toolkit.complexSourcesB_intAtP11 _root_.OSR.Toolkit.complexSourcesB_intAtP10 _root_.OSR.Toolkit.complexSourcesB_intAtP1 _root_.OSR.Toolkit.complexSourcesB_intAtP0 _root_.OSR.Toolkit.complexSourcesB_intAtN9 _root_.OSR.Toolkit.complexSourcesB_intAtN8 _root_.OSR.Toolkit.complexSourcesB_intAtN7 _root_.OSR.Toolkit.complexSourcesB_intAtN6 _root_.OSR.Toolkit.complexSourcesB_intAtN5 _root_.OSR.Toolkit.complexSourcesB_intAtN4 _root_.OSR.Toolkit.complexSourcesB_intAtN3 _root_.OSR.Toolkit.complexSourcesB_intAtN2 _root_.OSR.Toolkit.complexSourcesB_intAtN14 _root_.OSR.Toolkit.complexSourcesB_intAtN13 _root_.OSR.Toolkit.complexSourcesB_intAtN12 _root_.OSR.Toolkit.complexSourcesB_intAtN11 _root_.OSR.Toolkit.complexSourcesB_intAtN10 _root_.OSR.Toolkit.complexSourcesB_intAtN1 _root_.OSR.Toolkit.complexSourcesB_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -123,7 +118,7 @@ theorem realNonzero (x : ℂ) (h : x.re ≠ 0) : x ≠ 0 := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesB_intAtP9 _root_.OSR.Toolkit.complexSourcesB_intAtP8 _root_.OSR.Toolkit.complexSourcesB_intAtP7 _root_.OSR.Toolkit.complexSourcesB_intAtP6 _root_.OSR.Toolkit.complexSourcesB_intAtP5 _root_.OSR.Toolkit.complexSourcesB_intAtP4 _root_.OSR.Toolkit.complexSourcesB_intAtP3 _root_.OSR.Toolkit.complexSourcesB_intAtP2 _root_.OSR.Toolkit.complexSourcesB_intAtP14 _root_.OSR.Toolkit.complexSourcesB_intAtP13 _root_.OSR.Toolkit.complexSourcesB_intAtP12 _root_.OSR.Toolkit.complexSourcesB_intAtP11 _root_.OSR.Toolkit.complexSourcesB_intAtP10 _root_.OSR.Toolkit.complexSourcesB_intAtP1 _root_.OSR.Toolkit.complexSourcesB_intAtP0 _root_.OSR.Toolkit.complexSourcesB_intAtN9 _root_.OSR.Toolkit.complexSourcesB_intAtN8 _root_.OSR.Toolkit.complexSourcesB_intAtN7 _root_.OSR.Toolkit.complexSourcesB_intAtN6 _root_.OSR.Toolkit.complexSourcesB_intAtN5 _root_.OSR.Toolkit.complexSourcesB_intAtN4 _root_.OSR.Toolkit.complexSourcesB_intAtN3 _root_.OSR.Toolkit.complexSourcesB_intAtN2 _root_.OSR.Toolkit.complexSourcesB_intAtN14 _root_.OSR.Toolkit.complexSourcesB_intAtN13 _root_.OSR.Toolkit.complexSourcesB_intAtN12 _root_.OSR.Toolkit.complexSourcesB_intAtN11 _root_.OSR.Toolkit.complexSourcesB_intAtN10 _root_.OSR.Toolkit.complexSourcesB_intAtN1 _root_.OSR.Toolkit.complexSourcesB_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -236,7 +231,7 @@ theorem rule44_counterexample_complex : ¬ rule44.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesC_intAtP9 _root_.OSR.Toolkit.complexSourcesC_intAtP8 _root_.OSR.Toolkit.complexSourcesC_intAtP7 _root_.OSR.Toolkit.complexSourcesC_intAtP6 _root_.OSR.Toolkit.complexSourcesC_intAtP5 _root_.OSR.Toolkit.complexSourcesC_intAtP4 _root_.OSR.Toolkit.complexSourcesC_intAtP3 _root_.OSR.Toolkit.complexSourcesC_intAtP2 _root_.OSR.Toolkit.complexSourcesC_intAtP14 _root_.OSR.Toolkit.complexSourcesC_intAtP13 _root_.OSR.Toolkit.complexSourcesC_intAtP12 _root_.OSR.Toolkit.complexSourcesC_intAtP11 _root_.OSR.Toolkit.complexSourcesC_intAtP10 _root_.OSR.Toolkit.complexSourcesC_intAtP1 _root_.OSR.Toolkit.complexSourcesC_intAtP0 _root_.OSR.Toolkit.complexSourcesC_intAtN9 _root_.OSR.Toolkit.complexSourcesC_intAtN8 _root_.OSR.Toolkit.complexSourcesC_intAtN7 _root_.OSR.Toolkit.complexSourcesC_intAtN6 _root_.OSR.Toolkit.complexSourcesC_intAtN5 _root_.OSR.Toolkit.complexSourcesC_intAtN4 _root_.OSR.Toolkit.complexSourcesC_intAtN3 _root_.OSR.Toolkit.complexSourcesC_intAtN2 _root_.OSR.Toolkit.complexSourcesC_intAtN14 _root_.OSR.Toolkit.complexSourcesC_intAtN13 _root_.OSR.Toolkit.complexSourcesC_intAtN12 _root_.OSR.Toolkit.complexSourcesC_intAtN11 _root_.OSR.Toolkit.complexSourcesC_intAtN10 _root_.OSR.Toolkit.complexSourcesC_intAtN1 _root_.OSR.Toolkit.complexSourcesC_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesC_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesC_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesC_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -289,7 +284,7 @@ theorem rule45_counterexample_complex : ¬ rule45.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sourceLogProjection_readTwo _root_.OSR.Toolkit.sourceLogProjection_readNegOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_neg_one
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
@@ -304,7 +299,7 @@ def rule28_nondegenerate : CRule :=
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37OtherCarriers_readTwo _root_.OSR.Toolkit.lp37OtherCarriers_readNegOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- A zero logarithm coefficient still requires a positive argument in the real interpreter. -/
@@ -538,14 +533,14 @@ theorem rule40_counterexample_complex : ¬ rule40.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "B" then (-2 : ℂ) else if s = "a" then ((1 : ℂ) / 2) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "B" then (-2 : ℂ) else if s = "a" then ((1 : ℂ) / 2) else 0) (1 : ℂ) rule40.body (by simp [rule40, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule40, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
+  refine not_antiderivRecHolds_result (fun s => if s = "B" then (-2 : ℂ) else if s = "a" then ((1 : ℂ) / 2) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "B" then (-2 : ℂ) else if s = "a" then ((1 : ℂ) / 2) else 0) (1 : ℂ) rule40.body (by simp [rule40, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule40, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
     (fun h w => w * (((rule40.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "B" then (-2 : ℂ) else if s = "a" then ((1 : ℂ) / 2) else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
-  · simp [rule40, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [rule40, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
   · simp only [rule40, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     repeat' (first | exact hasDerivAt_mul_const _ | constructor)
   · intro h
-    simp [rule40, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp60Cx22_cx_sqrt_eq_zero, S4.lp60Cx22_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp60Cx22_cx_sqrt_2, S4.lp60Cx22_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp60Cx22_cx_sqrt_3, S4.lp60Cx22_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp60Cx22_cx_sqrt_4, S4.lp60Cx22_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp60Cx22_cx_sqrt_5, S4.lp60Cx22_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp60Cx22_cx_sqrt_6, S4.lp60Cx22_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp60Cx22_cx_sqrt_7, S4.lp60Cx22_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp60Cx22_cx_sqrt_8, S4.lp60Cx22_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp60Cx22_cx_sqrt_9, S4.lp60Cx22_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp60Cx22_cx_sqrt_10, S4.lp60Cx22_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp60Cx22_cx_sqrt_11, S4.lp60Cx22_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp60Cx22_cx_sqrt_12, S4.lp60Cx22_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+    simp [rule40, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 end
 
@@ -581,14 +576,14 @@ theorem rule37_counterexample_complex : ¬ rule37.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then (1 : ℂ) else if s = "n" then (3 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "b" then (1 : ℂ) else if s = "n" then (3 : ℂ) else 0) (1 : ℂ) rule37.body (by simp [rule37, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, cx_sin_one, cx_cos_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule37, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, cx_sin_one, cx_cos_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then (1 : ℂ) else if s = "n" then (3 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "b" then (1 : ℂ) else if s = "n" then (3 : ℂ) else 0) (1 : ℂ) rule37.body (by simp [rule37, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule37, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
     (fun h w => w * (((rule37.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "b" then (1 : ℂ) else if s = "n" then (3 : ℂ) else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
-  · simp [rule37, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, cx_sin_one, cx_cos_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [rule37, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
   · simp only [rule37, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     repeat' (first | exact hasDerivAt_mul_const _ | constructor)
   · intro h
-    simp [rule37, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4_1.lp62Cx19_cx_sqrt_eq_zero, S4_1.lp62Cx19_cx_sqrt_one, cx_sin_one, cx_cos_one, S4_1.lp62Cx19_cx_sqrt_2, S4_1.lp62Cx19_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4_1.lp62Cx19_cx_sqrt_3, S4_1.lp62Cx19_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4_1.lp62Cx19_cx_sqrt_4, S4_1.lp62Cx19_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4_1.lp62Cx19_cx_sqrt_5, S4_1.lp62Cx19_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4_1.lp62Cx19_cx_sqrt_6, S4_1.lp62Cx19_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4_1.lp62Cx19_cx_sqrt_7, S4_1.lp62Cx19_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4_1.lp62Cx19_cx_sqrt_8, S4_1.lp62Cx19_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4_1.lp62Cx19_cx_sqrt_9, S4_1.lp62Cx19_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4_1.lp62Cx19_cx_sqrt_10, S4_1.lp62Cx19_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4_1.lp62Cx19_cx_sqrt_11, S4_1.lp62Cx19_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4_1.lp62Cx19_cx_sqrt_12, S4_1.lp62Cx19_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+    simp [rule37, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 end
 
@@ -624,14 +619,14 @@ theorem rule38_counterexample_complex : ¬ rule38.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) rule38.body (by simp [rule38, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule38, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) rule38.body (by simp [rule38, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule38, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
     (fun h w => w * (((rule38.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
-  · simp [rule38, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [rule38, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
   · simp only [rule38, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     repeat' (first | exact hasDerivAt_mul_const _ | constructor)
   · intro h
-    simp [rule38, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+    simp [rule38, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 set_option maxHeartbeats 1000000 in
 /-- complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and the result is undefined there (Lean theorem OSR.Lp62Cx20.rubi416r42_counterexample_complex). -/
@@ -662,14 +657,14 @@ theorem rule48_counterexample_complex : ¬ rule48.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) rule48.body (by simp [rule48, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule48, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
+  refine not_antiderivRecHolds_result (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) rule48.body (by simp [rule48, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule48, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
     (fun h w => w * (((rule48.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
-  · simp [rule48, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [rule48, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
   · simp only [rule48, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     repeat' (first | exact hasDerivAt_mul_const _ | constructor)
   · intro h
-    simp [rule48, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx20_cx_sqrt_eq_zero, S4.lp62Cx20_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx20_cx_sqrt_2, S4.lp62Cx20_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx20_cx_sqrt_3, S4.lp62Cx20_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx20_cx_sqrt_4, S4.lp62Cx20_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx20_cx_sqrt_5, S4.lp62Cx20_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx20_cx_sqrt_6, S4.lp62Cx20_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx20_cx_sqrt_7, S4.lp62Cx20_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx20_cx_sqrt_8, S4.lp62Cx20_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx20_cx_sqrt_9, S4.lp62Cx20_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx20_cx_sqrt_10, S4.lp62Cx20_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx20_cx_sqrt_11, S4.lp62Cx20_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx20_cx_sqrt_12, S4.lp62Cx20_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+    simp [rule48, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 end
 
@@ -705,14 +700,14 @@ theorem rule39_counterexample_complex : ¬ rule39.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) rule39.body (by simp [rule39, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule39, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) (1 : ℂ) rule39.body (by simp [rule39, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule39, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
     (fun h w => w * (((rule39.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "b" then (-3 : ℂ) else if s = "n" then (4 : ℂ) else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
-  · simp [rule39, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [rule39, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
   · simp only [rule39, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     repeat' (first | exact hasDerivAt_mul_const _ | constructor)
   · intro h
-    simp [rule39, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+    simp [rule39, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 set_option maxHeartbeats 1000000 in
 /-- complex: counterexample with the parameters and point of the real counterexample, read over ℂ: the conditions hold, the integrand is defined near the point, and the result is undefined there (Lean theorem OSR.Lp62Cx21.rubi416r43_counterexample_complex). -/
@@ -743,19 +738,19 @@ theorem rule49_counterexample_complex : ¬ rule49.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) rule49.body (by simp [rule49, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule49, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
+  refine not_antiderivRecHolds_result (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) (1 : ℂ) rule49.body (by simp [rule49, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [rule49, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))))
     (fun h w => w * (((rule49.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "a" then (1 : ℂ) else if s = "n" then (-3 : ℂ) else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
-  · simp [rule49, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [rule49, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
   · simp only [rule49, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     repeat' (first | exact hasDerivAt_mul_const _ | constructor)
   · intro h
-    simp [rule49, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [S4.lp62Cx21_cx_sqrt_eq_zero, S4.lp62Cx21_cx_sqrt_one, cx_sin_one, cx_cos_one, S4.lp62Cx21_cx_sqrt_2, S4.lp62Cx21_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, S4.lp62Cx21_cx_sqrt_3, S4.lp62Cx21_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, S4.lp62Cx21_cx_sqrt_4, S4.lp62Cx21_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, S4.lp62Cx21_cx_sqrt_5, S4.lp62Cx21_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, S4.lp62Cx21_cx_sqrt_6, S4.lp62Cx21_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, S4.lp62Cx21_cx_sqrt_7, S4.lp62Cx21_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, S4.lp62Cx21_cx_sqrt_8, S4.lp62Cx21_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, S4.lp62Cx21_cx_sqrt_9, S4.lp62Cx21_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, S4.lp62Cx21_cx_sqrt_10, S4.lp62Cx21_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, S4.lp62Cx21_cx_sqrt_11, S4.lp62Cx21_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, S4.lp62Cx21_cx_sqrt_12, S4.lp62Cx21_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+    simp [rule49, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, recEnv] at h <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, cx_sin_one, cx_cos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, cx_sin_2, cx_cos_2, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, cx_sin_3, cx_cos_3, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, cx_sin_4, cx_cos_4, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, cx_sin_5, cx_cos_5, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, cx_sin_6, cx_cos_6, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, cx_sin_7, cx_cos_7, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, cx_sin_8, cx_cos_8, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, cx_sin_9, cx_cos_9, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, cx_sin_10, cx_cos_10, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, cx_sin_11, cx_cos_11, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.int3p_real_37 _root_.OSR.Toolkit.int3p_real_36 _root_.OSR.Toolkit.int3p_complex_37 _root_.OSR.Toolkit.int3p_complex_36 _root_.OSR.Toolkit.int3m_real_37 _root_.OSR.Toolkit.int3m_real_36 _root_.OSR.Toolkit.int3m_complex_37 _root_.OSR.Toolkit.int3m_complex_36 _root_.OSR.Toolkit.int2p_real_37 _root_.OSR.Toolkit.int2p_real_36 _root_.OSR.Toolkit.int2p_complex_37 _root_.OSR.Toolkit.int2p_complex_36 _root_.OSR.Toolkit.int2m_real_37 _root_.OSR.Toolkit.int2m_real_36 _root_.OSR.Toolkit.int2m_complex_37 _root_.OSR.Toolkit.int2m_complex_36 _root_.OSR.Toolkit.int1p_real_37 _root_.OSR.Toolkit.int1p_real_36 _root_.OSR.Toolkit.int1p_complex_37 _root_.OSR.Toolkit.int1p_complex_36 _root_.OSR.Toolkit.int1m_real_37 _root_.OSR.Toolkit.int1m_real_36 _root_.OSR.Toolkit.int1m_complex_37 _root_.OSR.Toolkit.int1m_complex_36 _root_.OSR.Toolkit.int0p_real_37 _root_.OSR.Toolkit.int0p_real_36 _root_.OSR.Toolkit.int0p_complex_37 _root_.OSR.Toolkit.int0p_complex_36
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_complex_zero
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 set_option maxHeartbeats 800000
 open Lean.Parser.Tactic
@@ -857,42 +852,29 @@ end
 
 section
 open OSR OSR.Calculus Filter Topology
-
-theorem cancelDenominator {𝕜 : Type} [Field 𝕜] (a b c u v : 𝕜) (hu : u ≠ 0)
-    (hd : a + b * u⁻¹ + c * (v / u) ≠ 0) :
-    b + a * u + c * v ≠ 0 ∧
-      (a + b * u⁻¹ + c * (v / u))⁻¹ = u * (b + a * u + c * v)⁻¹ := by
-  have eq : b + a*u + c*v = (a + b*u⁻¹ + c*(v/u))*u := by field_simp; ring
-  rw [eq]
-  exact ⟨mul_ne_zero hd hu, by field_simp⟩
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem rule50_source_real : rule50_source.Holds .real := by
-  apply Toolkit.sourceIdentities_sameIntegrand Interp.real
+  apply Toolkit.holds_of_pointwise_integrand Interp.real
   intro env guards w hw
   have i1 : intValue? (-1 : ℝ) = some (-1 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
   have i2 : intValue? (2 : ℝ) = some (2 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
   normalise [rule50_source, Defined, eval, Interp.real, i1, i2, Fn.sec, Fn.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-  exact cancelDenominator _ _ _ _ _ hw.1 hw.2
+  exact Toolkit.cancel_reciprocal_denominator _ _ _ _ _ hw.1 hw.2
 
 theorem rule51_source_real : rule51_source.Holds .real := by
-  apply Toolkit.sourceIdentities_sameIntegrand Interp.real
+  apply Toolkit.holds_of_pointwise_integrand Interp.real
   intro env guards w hw
   have i1 : intValue? (-1 : ℝ) = some (-1 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
   have i2 : intValue? (2 : ℝ) = some (2 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
   normalise [rule51_source, Defined, eval, Interp.real, i1, i2, Fn.sec, Fn.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-  exact cancelDenominator _ _ _ _ _ hw.1 hw.2
+  exact Toolkit.cancel_reciprocal_denominator _ _ _ _ _ hw.1 hw.2
 
 theorem rule52_source_real : rule52_source.Holds .real := by
-  apply Toolkit.sourceIdentities_sameIntegrand Interp.real
+  apply Toolkit.holds_of_pointwise_integrand Interp.real
   intro env guards w hw
   have g := guards _ (show rule52_source.conditions[0]! ∈ rule52_source.conditions by simp [rule52_source])
   normalise [rule52_source,Cond.Holds, Defined, eval, Interp.real] at g
@@ -912,7 +894,7 @@ theorem rule52_source_real : rule52_source.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sourceLogProjection_readTwo _root_.OSR.Toolkit.sourceLogProjection_readNegOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_neg_one
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
@@ -2157,12 +2139,12 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule33_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   have hn2 : (((env "b" * env "B") + (env "c" * env "C")) * env "n") +
       ((env "a" * env "A") * (env "n" + 1)) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule33_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule33_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule33_nondegenerate])
   have hn3_0 : env "a" ≠ 0 :=
@@ -2199,7 +2181,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule33_nondegenerate, Defined, eval, recEnv, Interp.real, hkm,
-        S4_1.integrationRec281_ivm1R] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
+        Toolkit.intValue_real_neg_one] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · simp only [rule33_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -2218,7 +2200,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
             (((((env "b" * env "B") + (env "c" * env "C")) * env "n") +
             ((env "a" * env "A") * (env "n" + 1))) * ((env "a" * (env "n" + 1)))⁻¹) * Φ "I1" w := by
       funext w
-      simp [rule33_nondegenerate, eval, recEnv, Interp.real, hkm, S4_1.integrationRec281_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule33_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule33_nondegenerate.body =
         ((env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2265,7 +2247,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2274,7 +2256,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2283,7 +2265,7 @@ theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -2302,12 +2284,12 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule33_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   have hn2 : (((env "b" * env "B") + (env "c" * env "C")) * env "n") +
       ((env "a" * env "A") * (env "n" + 1)) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule33_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule33_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule33_nondegenerate])
   have hn3_0 : env "a" ≠ 0 :=
@@ -2344,7 +2326,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule33_nondegenerate, Defined, eval, recEnv, Interp.complex, hkm,
-        S4_1.integrationRec281_ivm1C] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
+        Toolkit.intValue_complex_neg_one] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · simp only [rule33_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -2363,7 +2345,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
             (((((env "b" * env "B") + (env "c" * env "C")) * env "n") +
             ((env "a" * env "A") * (env "n" + 1))) * ((env "a" * (env "n" + 1)))⁻¹) * Φ "I1" w := by
       funext w
-      simp [rule33_nondegenerate, eval, recEnv, Interp.complex, hkm, S4_1.integrationRec281_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule33_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule33_nondegenerate.body =
         ((env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2410,7 +2392,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2419,7 +2401,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2428,7 +2410,7 @@ theorem rule33_nondegenerate_complex : rule33_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -2447,11 +2429,11 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule34_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   have hn2 : ((env "c" * env "C") * env "n") + ((env "a" * env "A") * (env "n" + 1)) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule34_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule34_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule34_nondegenerate])
   have hn3_0 : env "a" ≠ 0 :=
@@ -2488,7 +2470,7 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule34_nondegenerate, Defined, eval, recEnv, Interp.real, hkm,
-        S4_1.integrationRec281_ivm1R] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
+        Toolkit.intValue_real_neg_one] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · simp only [rule34_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -2506,7 +2488,7 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
             ((((env "c" * env "C") * env "n") + ((env "a" * env "A") * (env "n" + 1))) *
             ((env "a" * (env "n" + 1)))⁻¹) * Φ "I1" w := by
       funext w
-      simp [rule34_nondegenerate, eval, recEnv, Interp.real, hkm, S4_1.integrationRec281_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule34_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule34_nondegenerate.body =
         (env "A" + (env "C" * Real.sin ((env "d" + (env "e" * t))))) *
@@ -2552,7 +2534,7 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2561,7 +2543,7 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2570,7 +2552,7 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -2588,11 +2570,11 @@ theorem rule34_nondegenerate_complex : rule34_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule34_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   have hn2 : ((env "c" * env "C") * env "n") + ((env "a" * env "A") * (env "n" + 1)) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule34_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule34_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule34_nondegenerate])
   have hn3_0 : env "a" ≠ 0 :=
@@ -2629,7 +2611,7 @@ theorem rule34_nondegenerate_complex : rule34_nondegenerate.Holds .complex := by
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule34_nondegenerate, Defined, eval, recEnv, Interp.complex, hkm,
-        S4_1.integrationRec281_ivm1C] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
+        Toolkit.intValue_complex_neg_one] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · simp only [rule34_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -2648,7 +2630,7 @@ theorem rule34_nondegenerate_complex : rule34_nondegenerate.Holds .complex := by
             ((((env "c" * env "C") * env "n") + ((env "a" * env "A") * (env "n" + 1))) *
             ((env "a" * (env "n" + 1)))⁻¹) * Φ "I1" w := by
       funext w
-      simp [rule34_nondegenerate, eval, recEnv, Interp.complex, hkm, S4_1.integrationRec281_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule34_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule34_nondegenerate.body =
         (env "A" + (env "C" * Complex.sin ((env "d" + (env "e" * t))))) *
@@ -2694,7 +2676,7 @@ theorem rule34_nondegenerate_complex : rule34_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2703,7 +2685,7 @@ theorem rule34_nondegenerate_complex : rule34_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2712,7 +2694,7 @@ theorem rule34_nondegenerate_complex : rule34_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -2730,11 +2712,11 @@ theorem rule35_nondegenerate_real : rule35_nondegenerate.Holds .real := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule35_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   have hn2 : ((env "b" * env "B") * env "n") + ((env "a" * env "A") * (env "n" + 1)) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule35_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule35_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule35_nondegenerate])
   have hn3_0 : env "a" ≠ 0 :=
@@ -2771,7 +2753,7 @@ theorem rule35_nondegenerate_real : rule35_nondegenerate.Holds .real := by
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule35_nondegenerate, Defined, eval, recEnv, Interp.real, hkm,
-        S4_1.integrationRec281_ivm1R] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
+        Toolkit.intValue_real_neg_one] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · simp only [rule35_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -2789,7 +2771,7 @@ theorem rule35_nondegenerate_real : rule35_nondegenerate.Holds .real := by
             ((((env "b" * env "B") * env "n") + ((env "a" * env "A") * (env "n" + 1))) *
             ((env "a" * (env "n" + 1)))⁻¹) * Φ "I1" w := by
       funext w
-      simp [rule35_nondegenerate, eval, recEnv, Interp.real, hkm, S4_1.integrationRec281_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule35_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule35_nondegenerate.body =
         (env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) *
@@ -2835,7 +2817,7 @@ theorem rule35_nondegenerate_real : rule35_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2844,7 +2826,7 @@ theorem rule35_nondegenerate_real : rule35_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -2853,7 +2835,7 @@ theorem rule35_nondegenerate_real : rule35_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -2871,11 +2853,11 @@ theorem rule35_nondegenerate_complex : rule35_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule35_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   have hn2 : ((env "b" * env "B") * env "n") + ((env "a" * env "A") * (env "n" + 1)) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule35_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule35_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule35_nondegenerate])
   have hn3_0 : env "a" ≠ 0 :=
@@ -2912,7 +2894,7 @@ theorem rule35_nondegenerate_complex : rule35_nondegenerate.Holds .complex := by
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule35_nondegenerate, Defined, eval, recEnv, Interp.complex, hkm,
-        S4_1.integrationRec281_ivm1C] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
+        Toolkit.intValue_complex_neg_one] at h hn2 hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · simp only [rule35_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -2930,7 +2912,7 @@ theorem rule35_nondegenerate_complex : rule35_nondegenerate.Holds .complex := by
             ((((env "b" * env "B") * env "n") + ((env "a" * env "A") * (env "n" + 1))) *
             ((env "a" * (env "n" + 1)))⁻¹) * Φ "I1" w := by
       funext w
-      simp [rule35_nondegenerate, eval, recEnv, Interp.complex, hkm, S4_1.integrationRec281_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule35_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule35_nondegenerate.body =
         (env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) *
@@ -2976,7 +2958,7 @@ theorem rule35_nondegenerate_complex : rule35_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2985,7 +2967,7 @@ theorem rule35_nondegenerate_complex : rule35_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -2994,7 +2976,7 @@ theorem rule35_nondegenerate_complex : rule35_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -3012,16 +2994,16 @@ theorem rule47_nondegenerate_real : rule47_nondegenerate.Holds .real := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))))) (.int 0)) (by simp [rule47_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -3056,8 +3038,8 @@ theorem rule47_nondegenerate_real : rule47_nondegenerate.Holds .real := by
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule47_nondegenerate, Defined, eval, recEnv, Interp.real, em1, S4_1.integrationRec281_ivm1R,
-        S4_1.integrationRec281_iv2R] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule47_nondegenerate, Defined, eval, recEnv, Interp.real, em1, Toolkit.intValue_real_neg_one,
+        Toolkit.intValue_real_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · simp only [rule47_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -3087,7 +3069,7 @@ theorem rule47_nondegenerate_real : rule47_nondegenerate.Holds .real := by
             (((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2))))⁻¹) * Φ "I1" w :=
             by
       funext w
-      simp [rule47_nondegenerate, eval, recEnv, Interp.real, em1, S4_1.integrationRec281_ivm1R, S4_1.integrationRec281_iv2R, -mul_eq_mul_left_iff,
+      simp [rule47_nondegenerate, eval, recEnv, Interp.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule47_nondegenerate.body =
         ((env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3137,7 +3119,7 @@ theorem rule47_nondegenerate_real : rule47_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3146,7 +3128,7 @@ theorem rule47_nondegenerate_real : rule47_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3155,7 +3137,7 @@ theorem rule47_nondegenerate_real : rule47_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -3189,16 +3171,16 @@ theorem rule47_nondegenerate_complex : rule47_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule47_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))))) (.int 0)) (by simp [rule47_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -3232,8 +3214,8 @@ theorem rule47_nondegenerate_complex : rule47_nondegenerate.Holds .complex := by
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule47_nondegenerate, Defined, eval, recEnv, Interp.complex, em1, S4_1.integrationRec281_ivm1C,
-        S4_1.integrationRec281_iv2C] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule47_nondegenerate, Defined, eval, recEnv, Interp.complex, em1, Toolkit.intValue_complex_neg_one,
+        Toolkit.intValue_complex_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · simp only [rule47_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -3263,7 +3245,7 @@ theorem rule47_nondegenerate_complex : rule47_nondegenerate.Holds .complex := by
             (((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2))))⁻¹) * Φ "I1" w :=
             by
       funext w
-      simp [rule47_nondegenerate, eval, recEnv, Interp.complex, em1, S4_1.integrationRec281_ivm1C, S4_1.integrationRec281_iv2C, -mul_eq_mul_left_iff,
+      simp [rule47_nondegenerate, eval, recEnv, Interp.complex, em1, Toolkit.intValue_complex_neg_one, Toolkit.intValue_complex_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule47_nondegenerate.body =
         ((env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3313,7 +3295,7 @@ theorem rule47_nondegenerate_complex : rule47_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3322,7 +3304,7 @@ theorem rule47_nondegenerate_complex : rule47_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3331,7 +3313,7 @@ theorem rule47_nondegenerate_complex : rule47_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -3365,16 +3347,16 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))))) (.int 0)) (by simp [rule48_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -3409,8 +3391,8 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule48_nondegenerate, Defined, eval, recEnv, Interp.real, em1, S4_1.integrationRec281_ivm1R,
-        S4_1.integrationRec281_iv2R] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule48_nondegenerate, Defined, eval, recEnv, Interp.real, em1, Toolkit.intValue_real_neg_one,
+        Toolkit.intValue_real_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · simp only [rule48_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -3436,7 +3418,7 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
             (((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2))))⁻¹) * Φ "I1" w :=
             by
       funext w
-      simp [rule48_nondegenerate, eval, recEnv, Interp.real, em1, S4_1.integrationRec281_ivm1R, S4_1.integrationRec281_iv2R, -mul_eq_mul_left_iff,
+      simp [rule48_nondegenerate, eval, recEnv, Interp.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule48_nondegenerate.body =
         (env "A" + (env "C" * Real.sin ((env "d" + (env "e" * t))))) *
@@ -3483,7 +3465,7 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3492,7 +3474,7 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3501,7 +3483,7 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -3530,16 +3512,16 @@ theorem rule48_nondegenerate_complex : rule48_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule48_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))))) (.int 0)) (by simp [rule48_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -3573,8 +3555,8 @@ theorem rule48_nondegenerate_complex : rule48_nondegenerate.Holds .complex := by
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule48_nondegenerate, Defined, eval, recEnv, Interp.complex, em1, S4_1.integrationRec281_ivm1C,
-        S4_1.integrationRec281_iv2C] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule48_nondegenerate, Defined, eval, recEnv, Interp.complex, em1, Toolkit.intValue_complex_neg_one,
+        Toolkit.intValue_complex_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · simp only [rule48_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -3601,7 +3583,7 @@ theorem rule48_nondegenerate_complex : rule48_nondegenerate.Holds .complex := by
             (((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2))))⁻¹) * Φ "I1" w :=
             by
       funext w
-      simp [rule48_nondegenerate, eval, recEnv, Interp.complex, em1, S4_1.integrationRec281_ivm1C, S4_1.integrationRec281_iv2C, -mul_eq_mul_left_iff,
+      simp [rule48_nondegenerate, eval, recEnv, Interp.complex, em1, Toolkit.intValue_complex_neg_one, Toolkit.intValue_complex_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule48_nondegenerate.body =
         (env "A" + (env "C" * Complex.sin ((env "d" + (env "e" * t))))) *
@@ -3648,7 +3630,7 @@ theorem rule48_nondegenerate_complex : rule48_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3657,7 +3639,7 @@ theorem rule48_nondegenerate_complex : rule48_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3666,7 +3648,7 @@ theorem rule48_nondegenerate_complex : rule48_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -3695,16 +3677,16 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        S4_1.integrationRec281_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))))) (.int 0)) (by simp [rule49_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, S4_1.integrationRec281_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -3739,8 +3721,8 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule49_nondegenerate, Defined, eval, recEnv, Interp.real, em1, S4_1.integrationRec281_ivm1R,
-        S4_1.integrationRec281_iv2R] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule49_nondegenerate, Defined, eval, recEnv, Interp.real, em1, Toolkit.intValue_real_neg_one,
+        Toolkit.intValue_real_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · simp only [rule49_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -3767,7 +3749,7 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
             (((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2))))⁻¹) * Φ "I1" w :=
             by
       funext w
-      simp [rule49_nondegenerate, eval, recEnv, Interp.real, em1, S4_1.integrationRec281_ivm1R, S4_1.integrationRec281_iv2R, -mul_eq_mul_left_iff,
+      simp [rule49_nondegenerate, eval, recEnv, Interp.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule49_nondegenerate.body =
         (env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) *
@@ -3813,7 +3795,7 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3822,7 +3804,7 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -3831,7 +3813,7 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -3860,16 +3842,16 @@ theorem rule49_nondegenerate_complex : rule49_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        S4_1.integrationRec281_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule49_nondegenerate])
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))))) (.int 0)) (by simp [rule49_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, S4_1.integrationRec281_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -3903,8 +3885,8 @@ theorem rule49_nondegenerate_complex : rule49_nondegenerate.Holds .complex := by
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule49_nondegenerate, Defined, eval, recEnv, Interp.complex, em1, S4_1.integrationRec281_ivm1C,
-        S4_1.integrationRec281_iv2C] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule49_nondegenerate, Defined, eval, recEnv, Interp.complex, em1, Toolkit.intValue_complex_neg_one,
+        Toolkit.intValue_complex_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · simp only [rule49_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -3932,7 +3914,7 @@ theorem rule49_nondegenerate_complex : rule49_nondegenerate.Holds .complex := by
             (((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2))))⁻¹) * Φ "I1" w :=
             by
       funext w
-      simp [rule49_nondegenerate, eval, recEnv, Interp.complex, em1, S4_1.integrationRec281_ivm1C, S4_1.integrationRec281_iv2C, -mul_eq_mul_left_iff,
+      simp [rule49_nondegenerate, eval, recEnv, Interp.complex, em1, Toolkit.intValue_complex_neg_one, Toolkit.intValue_complex_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule49_nondegenerate.body =
         (env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) *
@@ -3978,7 +3960,7 @@ theorem rule49_nondegenerate_complex : rule49_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3987,7 +3969,7 @@ theorem rule49_nondegenerate_complex : rule49_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -3996,7 +3978,7 @@ theorem rule49_nondegenerate_complex : rule49_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := S4_1.integrationRec281_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -4024,29 +4006,13 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-theorem integrationRec283_ivm1R : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec283_ivm1C : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec283_iv2R : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec283_iv2C : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec283_zsplit {K : Type} [Field K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
-    X ^ (j + n) = X ^ j * X ^ n := by
-  rcases h with h | h
-  · rw [zpow_add₀ h, zpow_natCast]
-  · lift j to ℕ using h
-    rw [show ((j : ℤ) + n) = ((j + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
-      pow_add]
-
 theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
   show AntiderivHoldsUnder Interp.real "x" rule36_nondegenerate.conditions rule36_nondegenerate.body
     rule36_nondegenerate.result
   intro env hc t hF
   have hn1 : (env "b") ^ 2 + (env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        integrationRec283_iv2R] using hc (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 0)) (by simp [rule36_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 0)) (by simp [rule36_nondegenerate])
   have hr2 : (env "b" * env "B") + (env "c" * env "C") - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.int 0)) (by simp [rule36_nondegenerate])
     simp [Cond.Holds, Defined, eval] at h
@@ -4054,9 +4020,9 @@ theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule36_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, integrationRec283_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, integrationRec283_iv2R, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -4078,7 +4044,7 @@ theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule36_nondegenerate, Defined, eval, Interp.real, em1, integrationRec283_ivm1R, integrationRec283_iv2R] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule36_nondegenerate, Defined, eval, Interp.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · have hfun : (fun w => eval Interp.real (Function.update env "x" w)
         rule36_nondegenerate.result) =
@@ -4087,7 +4053,7 @@ theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
             (env "c" * Real.sin ((env "d" + (env "e" * w)))))) ^ (m + 1)) *
             (((env "e" * (env "n" + 1)) * ((env "b") ^ 2 + (env "c") ^ 2)))⁻¹) := by
       funext w
-      simp [rule36_nondegenerate, eval, Interp.real, em1, integrationRec283_ivm1R, integrationRec283_iv2R, -mul_eq_mul_left_iff,
+      simp [rule36_nondegenerate, eval, Interp.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule36_nondegenerate.body =
         ((env "B" * Real.cos ((env "d" + (env "e" * t)))) +
@@ -4135,7 +4101,7 @@ theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec283_zsplit (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
+        have := Toolkit.zpow_add_natCast_of (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
@@ -4144,7 +4110,7 @@ theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec283_zsplit (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
+        have := Toolkit.zpow_add_natCast_of (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
@@ -4153,7 +4119,7 @@ theorem rule36_nondegenerate_real : rule36_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec283_zsplit (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
+        have := Toolkit.zpow_add_natCast_of (((env "b" * Real.cos ((env "d" + (env "e" * t)))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -4176,7 +4142,7 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : (env "b") ^ 2 + (env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        integrationRec283_iv2C] using hc (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 0)) (by simp [rule36_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 0)) (by simp [rule36_nondegenerate])
   have hr2 : (env "b" * env "B") + (env "c" * env "C") - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.int 0)) (by simp [rule36_nondegenerate])
     simp [Cond.Holds, Defined, eval] at h
@@ -4184,9 +4150,9 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
   have hc3 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule36_nondegenerate])
   have hn3_0 : env "e" ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, integrationRec283_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   have hn3_1 : env "n" + 1 ≠ 0 :=
-      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, integrationRec283_iv2C, h0] at hc3
+      by intro h0; simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two, h0] at hc3
   rcases hkm : intValue? (env "n") with _ | m
   · exfalso
     have h := hF.self_of_nhds
@@ -4208,7 +4174,7 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule36_nondegenerate, Defined, eval, Interp.complex, em1, integrationRec283_ivm1C, integrationRec283_iv2C] at h hn1 hn3_0 hn3_1 ⊢
+    simp [rule36_nondegenerate, Defined, eval, Interp.complex, em1, Toolkit.intValue_complex_neg_one, Toolkit.intValue_complex_two] at h hn1 hn3_0 hn3_1 ⊢
     tauto
   · have hfun : (fun w => eval Interp.complex (Function.update env "x" w)
         rule36_nondegenerate.result) =
@@ -4217,7 +4183,7 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
             (env "c" * Complex.sin ((env "d" + (env "e" * w)))))) ^ (m + 1)) *
             (((env "e" * (env "n" + 1)) * ((env "b") ^ 2 + (env "c") ^ 2)))⁻¹) := by
       funext w
-      simp [rule36_nondegenerate, eval, Interp.complex, em1, integrationRec283_ivm1C, integrationRec283_iv2C, -mul_eq_mul_left_iff,
+      simp [rule36_nondegenerate, eval, Interp.complex, em1, Toolkit.intValue_complex_neg_one, Toolkit.intValue_complex_two, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule36_nondegenerate.body =
         ((env "B" * Complex.cos ((env "d" + (env "e" * t)))) +
@@ -4265,7 +4231,7 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec283_zsplit (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
+        have := Toolkit.zpow_add_natCast_of (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
@@ -4274,7 +4240,7 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec283_zsplit (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
+        have := Toolkit.zpow_add_natCast_of (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
@@ -4283,7 +4249,7 @@ theorem rule36_nondegenerate_complex : rule36_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec283_zsplit (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
+        have := Toolkit.zpow_add_natCast_of (((env "b" * Complex.cos ((env "d" + (env "e" * t)))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0, e1]
@@ -4305,29 +4271,13 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-theorem integrationRec289_ivm1R : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec289_ivm1C : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec289_iv2R : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec289_iv2C : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-theorem integrationRec289_zsplit {K : Type} [Field K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
-    X ^ (j + n) = X ^ j * X ^ n := by
-  rcases h with h | h
-  · rw [zpow_add₀ h, zpow_natCast]
-  · lift j to ℕ using h
-    rw [show ((j : ℤ) + n) = ((j + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
-      pow_add]
-
 theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
   show AntiderivHoldsUnder Interp.real "x" rule30_nondegenerate.conditions rule30_nondegenerate.body
     rule30_nondegenerate.result
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule30_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, integrationRec289_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   have hr2 : (((env "b" * env "B") + (env "c" * env "C")) * env "n") +
       ((env "a" * env "A") * (env "n" + 1)) - (0) = 0 := by
@@ -4363,7 +4313,7 @@ theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule30_nondegenerate, Defined, eval, Interp.real, hkm, integrationRec289_ivm1R] at h hn3_0 hn3_1 hn3_2 ⊢
+    simp [rule30_nondegenerate, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_neg_one] at h hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · have hfun : (fun w => eval Interp.real (Function.update env "x" w)
         rule30_nondegenerate.result) =
@@ -4374,7 +4324,7 @@ theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
             (env "c" * Real.sin ((env "d" + (env "e" * w)))))) ^ (m)) *
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) := by
       funext w
-      simp [rule30_nondegenerate, eval, Interp.real, hkm, integrationRec289_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule30_nondegenerate, eval, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule30_nondegenerate.body =
         ((env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4422,7 +4372,7 @@ theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4431,7 +4381,7 @@ theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4440,7 +4390,7 @@ theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -4460,7 +4410,7 @@ theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule30_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, integrationRec289_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   have hr2 : (((env "b" * env "B") + (env "c" * env "C")) * env "n") +
       ((env "a" * env "A") * (env "n" + 1)) - (0) = 0 := by
@@ -4496,7 +4446,7 @@ theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule30_nondegenerate, Defined, eval, Interp.complex, hkm, integrationRec289_ivm1C] at h hn3_0 hn3_1 hn3_2 ⊢
+    simp [rule30_nondegenerate, Defined, eval, Interp.complex, hkm, Toolkit.intValue_complex_neg_one] at h hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · have hfun : (fun w => eval Interp.complex (Function.update env "x" w)
         rule30_nondegenerate.result) =
@@ -4507,7 +4457,7 @@ theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex := by
             (env "c" * Complex.sin ((env "d" + (env "e" * w)))))) ^ (m)) *
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) := by
       funext w
-      simp [rule30_nondegenerate, eval, Interp.complex, hkm, integrationRec289_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule30_nondegenerate, eval, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule30_nondegenerate.body =
         ((env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -4555,7 +4505,7 @@ theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -4564,7 +4514,7 @@ theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -4573,7 +4523,7 @@ theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -4593,7 +4543,7 @@ theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule31_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, integrationRec289_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   have hr2 : ((env "c" * env "C") * env "n") + ((env "a" * env "A") * (env "n" + 1)) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule31_nondegenerate])
@@ -4628,7 +4578,7 @@ theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule31_nondegenerate, Defined, eval, Interp.real, hkm, integrationRec289_ivm1R] at h hn3_0 hn3_1 hn3_2 ⊢
+    simp [rule31_nondegenerate, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_neg_one] at h hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · have hfun : (fun w => eval Interp.real (Function.update env "x" w)
         rule31_nondegenerate.result) =
@@ -4638,7 +4588,7 @@ theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
             (env "c" * Real.sin ((env "d" + (env "e" * w)))))) ^ (m)) *
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) := by
       funext w
-      simp [rule31_nondegenerate, eval, Interp.real, hkm, integrationRec289_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule31_nondegenerate, eval, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule31_nondegenerate.body =
         (env "A" + (env "C" * Real.sin ((env "d" + (env "e" * t))))) *
@@ -4685,7 +4635,7 @@ theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4694,7 +4644,7 @@ theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4703,7 +4653,7 @@ theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -4722,7 +4672,7 @@ theorem rule31_nondegenerate_complex : rule31_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule31_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, integrationRec289_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   have hr2 : ((env "c" * env "C") * env "n") + ((env "a" * env "A") * (env "n" + 1)) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule31_nondegenerate])
@@ -4757,7 +4707,7 @@ theorem rule31_nondegenerate_complex : rule31_nondegenerate.Holds .complex := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule31_nondegenerate, Defined, eval, Interp.complex, hkm, integrationRec289_ivm1C] at h hn3_0 hn3_1 hn3_2 ⊢
+    simp [rule31_nondegenerate, Defined, eval, Interp.complex, hkm, Toolkit.intValue_complex_neg_one] at h hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · have hfun : (fun w => eval Interp.complex (Function.update env "x" w)
         rule31_nondegenerate.result) =
@@ -4768,7 +4718,7 @@ theorem rule31_nondegenerate_complex : rule31_nondegenerate.Holds .complex := by
             (env "c" * Complex.sin ((env "d" + (env "e" * w)))))) ^ (m)) *
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) := by
       funext w
-      simp [rule31_nondegenerate, eval, Interp.complex, hkm, integrationRec289_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule31_nondegenerate, eval, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule31_nondegenerate.body =
         (env "A" + (env "C" * Complex.sin ((env "d" + (env "e" * t))))) *
@@ -4815,7 +4765,7 @@ theorem rule31_nondegenerate_complex : rule31_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -4824,7 +4774,7 @@ theorem rule31_nondegenerate_complex : rule31_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -4833,7 +4783,7 @@ theorem rule31_nondegenerate_complex : rule31_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -4852,7 +4802,7 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule32_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, integrationRec289_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   have hr2 : ((env "b" * env "B") * env "n") + ((env "a" * env "A") * (env "n" + 1)) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule32_nondegenerate])
@@ -4887,7 +4837,7 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule32_nondegenerate, Defined, eval, Interp.real, hkm, integrationRec289_ivm1R] at h hn3_0 hn3_1 hn3_2 ⊢
+    simp [rule32_nondegenerate, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_neg_one] at h hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · have hfun : (fun w => eval Interp.real (Function.update env "x" w)
         rule32_nondegenerate.result) =
@@ -4897,7 +4847,7 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
             (env "c" * Real.sin ((env "d" + (env "e" * w)))))) ^ (m)) *
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) := by
       funext w
-      simp [rule32_nondegenerate, eval, Interp.real, hkm, integrationRec289_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule32_nondegenerate, eval, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule32_nondegenerate.body =
         (env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) *
@@ -4944,7 +4894,7 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4953,7 +4903,7 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -4962,7 +4912,7 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -4981,7 +4931,7 @@ theorem rule32_nondegenerate_complex : rule32_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hr1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule32_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, integrationRec289_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   have hr2 : ((env "b" * env "B") * env "n") + ((env "a" * env "A") * (env "n" + 1)) - (0) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "n")) (.app2 .mul (.app2 .mul (.var "a") (.var "A")) (.app2 .add (.var "n") (.int 1)))) (.int 0)) (by simp [rule32_nondegenerate])
@@ -5016,7 +4966,7 @@ theorem rule32_nondegenerate_complex : rule32_nondegenerate.Holds .complex := by
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [rule32_nondegenerate, Defined, eval, Interp.complex, hkm, integrationRec289_ivm1C] at h hn3_0 hn3_1 hn3_2 ⊢
+    simp [rule32_nondegenerate, Defined, eval, Interp.complex, hkm, Toolkit.intValue_complex_neg_one] at h hn3_0 hn3_1 hn3_2 ⊢
     tauto
   · have hfun : (fun w => eval Interp.complex (Function.update env "x" w)
         rule32_nondegenerate.result) =
@@ -5026,7 +4976,7 @@ theorem rule32_nondegenerate_complex : rule32_nondegenerate.Holds .complex := by
             (env "c" * Complex.sin ((env "d" + (env "e" * w)))))) ^ (m)) *
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) := by
       funext w
-      simp [rule32_nondegenerate, eval, Interp.complex, hkm, integrationRec289_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule32_nondegenerate, eval, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule32_nondegenerate.body =
         (env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) *
@@ -5073,7 +5023,7 @@ theorem rule32_nondegenerate_complex : rule32_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5082,7 +5032,7 @@ theorem rule32_nondegenerate_complex : rule32_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2 : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5091,7 +5041,7 @@ theorem rule32_nondegenerate_complex : rule32_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := integrationRec289_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0]
@@ -5116,10 +5066,10 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.integrationRec297_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.integrationRec297_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
   have hc2 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule37_nondegenerate])
   have hn2_0 : env "a" ≠ 0 :=
@@ -5161,12 +5111,12 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, Interp.real, emmm1, Toolkit.integrationRec297_iv2R] at h ⊢
+    simp [Defined, eval, Interp.real, emmm1, Toolkit.intValue_real_two] at h ⊢
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule37_nondegenerate, Defined, eval, recEnv, Interp.real, hkm,
-        Toolkit.integrationRec297_ivm1R] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
+        Toolkit.intValue_real_neg_one] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
     tauto
   · simp only [rule37_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -5183,7 +5133,7 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
         (((-1) * (env "b") ^ 2) * env "C"))) + (((env "a" * env "c") * env "A") * (env "n" + 1))) *
         Real.sin ((env "d" + (env "e" * t)))))) t := by
       convert hΦ using 1
-      simp [eval, Interp.real, emmm1, Toolkit.integrationRec297_iv2R, sub_eq_add_neg, -mul_eq_mul_left_iff,
+      simp [eval, Interp.real, emmm1, Toolkit.intValue_real_two, sub_eq_add_neg, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.real (recEnv env (rule37_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule37_nondegenerate.result) =
@@ -5195,7 +5145,7 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) + (1 * ((env "a" * (env "n" + 1)))⁻¹) *
             Φ "I1" w := by
       funext w
-      simp [rule37_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.integrationRec297_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule37_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule37_nondegenerate.body =
         ((env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5233,7 +5183,7 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdmm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1m : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5242,7 +5192,7 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdmm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2m : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5251,7 +5201,7 @@ theorem rule37_nondegenerate_real : rule37_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdmm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0m]
@@ -5270,10 +5220,10 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        Toolkit.integrationRec297_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        Toolkit.integrationRec297_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule37_nondegenerate])
   have hc2 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule37_nondegenerate])
   have hn2_0 : env "a" ≠ 0 :=
@@ -5314,12 +5264,12 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, Interp.complex, emmm1, Toolkit.integrationRec297_iv2C] at h ⊢
+    simp [Defined, eval, Interp.complex, emmm1, Toolkit.intValue_complex_two] at h ⊢
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule37_nondegenerate, Defined, eval, recEnv, Interp.complex, hkm,
-        Toolkit.integrationRec297_ivm1C] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
+        Toolkit.intValue_complex_neg_one] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
     tauto
   · simp only [rule37_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -5336,7 +5286,7 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
         (((-1) * (env "b") ^ 2) * env "C"))) + (((env "a" * env "c") * env "A") * (env "n" + 1))) *
         Complex.sin ((env "d" + (env "e" * t)))))) t := by
       convert hΦ using 1
-      simp [eval, Interp.complex, emmm1, Toolkit.integrationRec297_iv2C, sub_eq_add_neg, -mul_eq_mul_left_iff,
+      simp [eval, Interp.complex, emmm1, Toolkit.intValue_complex_two, sub_eq_add_neg, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.complex (recEnv env (rule37_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule37_nondegenerate.result) =
@@ -5348,7 +5298,7 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) + (1 * ((env "a" * (env "n" + 1)))⁻¹) *
             Φ "I1" w := by
       funext w
-      simp [rule37_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.integrationRec297_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule37_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule37_nondegenerate.body =
         ((env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5386,7 +5336,7 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdmm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1m : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5395,7 +5345,7 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdmm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2m : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5404,7 +5354,7 @@ theorem rule37_nondegenerate_complex : rule37_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdmm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0m]
@@ -5423,10 +5373,10 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.integrationRec297_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.integrationRec297_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
   have hc2 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule38_nondegenerate])
   have hn2_0 : env "a" ≠ 0 :=
@@ -5468,12 +5418,12 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, Interp.real, emmm1, Toolkit.integrationRec297_iv2R] at h ⊢
+    simp [Defined, eval, Interp.real, emmm1, Toolkit.intValue_real_two] at h ⊢
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule38_nondegenerate, Defined, eval, recEnv, Interp.real, hkm,
-        Toolkit.integrationRec297_ivm1R] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
+        Toolkit.intValue_real_neg_one] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
     tauto
   · simp only [rule38_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -5489,7 +5439,7 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
         (((env "a" * env "c") * env "A") * (env "n" + 1))) *
         Real.sin ((env "d" + (env "e" * t)))))) t := by
       convert hΦ using 1
-      simp [eval, Interp.real, emmm1, Toolkit.integrationRec297_iv2R, sub_eq_add_neg, -mul_eq_mul_left_iff,
+      simp [eval, Interp.real, emmm1, Toolkit.intValue_real_two, sub_eq_add_neg, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.real (recEnv env (rule38_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule38_nondegenerate.result) =
@@ -5500,7 +5450,7 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) + (1 * ((env "a" * (env "n" + 1)))⁻¹) *
             Φ "I1" w := by
       funext w
-      simp [rule38_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.integrationRec297_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule38_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule38_nondegenerate.body =
         (env "A" + (env "C" * Real.sin ((env "d" + (env "e" * t))))) *
@@ -5537,7 +5487,7 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdmm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1m : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5546,7 +5496,7 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdmm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2m : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5555,7 +5505,7 @@ theorem rule38_nondegenerate_real : rule38_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdmm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0m]
@@ -5573,10 +5523,10 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        Toolkit.integrationRec297_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        Toolkit.integrationRec297_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule38_nondegenerate])
   have hc2 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule38_nondegenerate])
   have hn2_0 : env "a" ≠ 0 :=
@@ -5617,12 +5567,12 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, Interp.complex, emmm1, Toolkit.integrationRec297_iv2C] at h ⊢
+    simp [Defined, eval, Interp.complex, emmm1, Toolkit.intValue_complex_two] at h ⊢
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule38_nondegenerate, Defined, eval, recEnv, Interp.complex, hkm,
-        Toolkit.integrationRec297_ivm1C] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
+        Toolkit.intValue_complex_neg_one] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
     tauto
   · simp only [rule38_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -5638,7 +5588,7 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
         (((env "a" * env "c") * env "A") * (env "n" + 1))) *
         Complex.sin ((env "d" + (env "e" * t)))))) t := by
       convert hΦ using 1
-      simp [eval, Interp.complex, emmm1, Toolkit.integrationRec297_iv2C, sub_eq_add_neg, -mul_eq_mul_left_iff,
+      simp [eval, Interp.complex, emmm1, Toolkit.intValue_complex_two, sub_eq_add_neg, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.complex (recEnv env (rule38_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule38_nondegenerate.result) =
@@ -5650,7 +5600,7 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) + (1 * ((env "a" * (env "n" + 1)))⁻¹) *
             Φ "I1" w := by
       funext w
-      simp [rule38_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.integrationRec297_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule38_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule38_nondegenerate.body =
         (env "A" + (env "C" * Complex.sin ((env "d" + (env "e" * t))))) *
@@ -5687,7 +5637,7 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdmm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1m : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5696,7 +5646,7 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdmm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2m : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5705,7 +5655,7 @@ theorem rule38_nondegenerate_complex : rule38_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdmm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0m]
@@ -5723,10 +5673,10 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.integrationRec297_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.integrationRec297_iv2R] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
+        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
   have hc2 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule39_nondegenerate])
   have hn2_0 : env "a" ≠ 0 :=
@@ -5768,12 +5718,12 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, Interp.real, emmm1, Toolkit.integrationRec297_iv2R] at h ⊢
+    simp [Defined, eval, Interp.real, emmm1, Toolkit.intValue_real_two] at h ⊢
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule39_nondegenerate, Defined, eval, recEnv, Interp.real, hkm,
-        Toolkit.integrationRec297_ivm1R] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
+        Toolkit.intValue_real_neg_one] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
     tauto
   · simp only [rule39_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -5789,7 +5739,7 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
         (((env "a" * env "c") * env "A") * (env "n" + 1))) *
         Real.sin ((env "d" + (env "e" * t)))))) t := by
       convert hΦ using 1
-      simp [eval, Interp.real, emmm1, Toolkit.integrationRec297_iv2R, sub_eq_add_neg, -mul_eq_mul_left_iff,
+      simp [eval, Interp.real, emmm1, Toolkit.intValue_real_two, sub_eq_add_neg, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.real (recEnv env (rule39_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule39_nondegenerate.result) =
@@ -5800,7 +5750,7 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) + (1 * ((env "a" * (env "n" + 1)))⁻¹) *
             Φ "I1" w := by
       funext w
-      simp [rule39_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.integrationRec297_ivm1R, -mul_eq_mul_left_iff,
+      simp [rule39_nondegenerate, eval, recEnv, Interp.real, hkm, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule39_nondegenerate.body =
         (env "A" + (env "B" * Real.cos ((env "d" + (env "e" * t))))) *
@@ -5837,7 +5787,7 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdmm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1m : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5846,7 +5796,7 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdmm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2m : (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
@@ -5855,7 +5805,7 @@ theorem rule39_nondegenerate_real : rule39_nondegenerate.Holds .real := by
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Real.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Real.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Real.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdmm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0m]
@@ -5873,10 +5823,10 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
   intro env hc t hF
   have hn1 : ((env "a") ^ 2 + ((-1) * (env "b") ^ 2)) + ((-1) * (env "c") ^ 2) ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        Toolkit.integrationRec297_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
   have hn1v : ((env "a") ^ 2 + -(env "b") ^ 2) + -(env "c") ^ 2 ≠ 0 := by
     simpa [Cond.Holds, Defined, eval, Interp.complex,
-        Toolkit.integrationRec297_iv2C] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
+        Toolkit.intValue_complex_two] using hc (.ne (.app2 .add (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))) (.int 0)) (by simp [rule39_nondegenerate])
   have hc2 :=
       hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.int 0)) (by simp [rule39_nondegenerate])
   have hn2_0 : env "a" ≠ 0 :=
@@ -5917,12 +5867,12 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, Interp.complex, emmm1, Toolkit.integrationRec297_iv2C] at h ⊢
+    simp [Defined, eval, Interp.complex, emmm1, Toolkit.intValue_complex_two] at h ⊢
     tauto
   · filter_upwards [hF] with w hw
     have h := hD w hw
     simp [rule39_nondegenerate, Defined, eval, recEnv, Interp.complex, hkm,
-        Toolkit.integrationRec297_ivm1C] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
+        Toolkit.intValue_complex_neg_one] at h hn1 hn2_0 hn2_1 hn2_2 ⊢
     tauto
   · simp only [rule39_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
@@ -5938,7 +5888,7 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
         (((env "a" * env "c") * env "A") * (env "n" + 1))) *
         Complex.sin ((env "d" + (env "e" * t)))))) t := by
       convert hΦ using 1
-      simp [eval, Interp.complex, emmm1, Toolkit.integrationRec297_iv2C, sub_eq_add_neg, -mul_eq_mul_left_iff,
+      simp [eval, Interp.complex, emmm1, Toolkit.intValue_complex_two, sub_eq_add_neg, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.complex (recEnv env (rule39_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule39_nondegenerate.result) =
@@ -5949,7 +5899,7 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
             (((env "a" * env "e") * (env "n" + 1)))⁻¹) + (1 * ((env "a" * (env "n" + 1)))⁻¹) *
             Φ "I1" w := by
       funext w
-      simp [rule39_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.integrationRec297_ivm1C, -mul_eq_mul_left_iff,
+      simp [rule39_nondegenerate, eval, recEnv, Interp.complex, hkm, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
           -mul_eq_mul_right_iff]
     have hEF : eval Interp.complex (Function.update env "x" t) rule39_nondegenerate.body =
         (env "A" + (env "B" * Complex.cos ((env "d" + (env "e" * t))))) *
@@ -5986,7 +5936,7 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 1 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 1 hdmm
         rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
       have e1m : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -5995,7 +5945,7 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 2 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 2 hdmm
         rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
       have e2m : (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
@@ -6004,7 +5954,7 @@ theorem rule39_nondegenerate_complex : rule39_nondegenerate.Holds .complex := by
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ (m - 1) *
           (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
           (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) ^ 3 := by
-        have := Toolkit.integrationRec297_zsplit (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
+        have := Toolkit.zpow_add_natCast_of (((env "a" + (env "b" * Complex.cos ((env "d" + (env "e" * t))))) +
             (env "c" * Complex.sin ((env "d" + (env "e" * t)))))) (m - 1) 3 hdmm
         rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
       simp only [e0m]
@@ -6243,11 +6193,11 @@ theorem rubi416r41Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   grind
 
 theorem rule47_nondegenerate_fractional_real : rule47_nondegenerate.HoldsF .real :=
-  rubi416r41Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real S4_1.section4_1_5_real_ord
+  rubi416r41Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule47_nondegenerate_fractional_complex : rule47_nondegenerate.HoldsF .complex :=
   rubi416r41Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    S4_1.section4_1_5_complex_ord
+    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.1.6 #42: raising `n` by 1. -/
 theorem rubi416r42Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -6297,11 +6247,11 @@ theorem rubi416r42Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   grind
 
 theorem rule48_nondegenerate_fractional_real : rule48_nondegenerate.HoldsF .real :=
-  rubi416r42Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real S4_1.section4_1_5_real_ord
+  rubi416r42Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule48_nondegenerate_fractional_complex : rule48_nondegenerate.HoldsF .complex :=
   rubi416r42Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    S4_1.section4_1_5_complex_ord
+    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.1.6 #43: raising `n` by 1. -/
 theorem rubi416r43Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -6352,11 +6302,11 @@ theorem rubi416r43Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   grind
 
 theorem rule49_nondegenerate_fractional_real : rule49_nondegenerate.HoldsF .real :=
-  rubi416r43Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real S4_1.section4_1_5_real_ord
+  rubi416r43Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule49_nondegenerate_fractional_complex : rule49_nondegenerate.HoldsF .complex :=
   rubi416r43Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    S4_1.section4_1_5_complex_ord
+    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.1.6 #30: closed form. -/
 theorem rubi416r30Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

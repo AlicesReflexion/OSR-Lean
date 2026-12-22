@@ -2,8 +2,8 @@ module
 
 public import OSR.IntegrationFindings
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec100
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Provenance
 
 @[expose] public section
 noncomputable section

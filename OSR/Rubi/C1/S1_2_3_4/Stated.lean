@@ -8,12 +8,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.Statements.IntegrationRec118
-public import OSR.Toolkit.Statements.IntegrationRec166
-public import OSR.Toolkit.Statements.IntegrationRec170
-public import OSR.Toolkit.Statements.IntegrationRec29
-public import OSR.Toolkit.Statements.IntegrationRec30
-public import OSR.Toolkit.Statements.TrinomialWeight
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

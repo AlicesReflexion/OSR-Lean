@@ -10,7 +10,6 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp41ShiftedPower
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -31,20 +30,14 @@ public import OSR.Rubi.C4.S4_3_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.LocalSimp.Lp49ElementaryReal
-public import OSR.Toolkit.LocalSimp.Lp49ElementaryTangent
-public import OSR.Toolkit.LocalSimp.Lp50ElementaryRepairs
-public import OSR.Toolkit.LocalSimp.Lp50ElementaryTan1
-public import OSR.Toolkit.LocalSimp.Lp50ElementaryTan2
-public import OSR.Toolkit.LocalSimp.Lp50ElementaryTan3
-public import OSR.Toolkit.LocalSimp.Lp50ElementaryWitnesses
-public import OSR.Toolkit.Lp37RealIsotropic
-public import OSR.Toolkit.Lp49ElementaryReal
-public import OSR.Toolkit.Lp50ElementaryWitnesses
-public import OSR.Toolkit.Lp54TangentDomains
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section4_3
-public import OSR.Toolkit.Section4_5StatedMore
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.Trigonometric
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -60,7 +53,7 @@ open OSR OSR.Calculus Filter Topology
 theorem rule44_source_real : rule44_source.Holds .real := by
   intro env guards t dom
   have g := guards _ (show rule44_source.conditions[1]! ∈ rule44_source.conditions by simp [rule44_source])
-  norm_num [rule44_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.lp37RealIsotropic_readTwo] at g
+  norm_num [rule44_source, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at g
   obtain ⟨ha,hb⟩ := Toolkit.zeroPair g
   have det := guards _ (show rule44_source.conditions[0]! ∈ rule44_source.conditions by simp [rule44_source])
   simp [rule44_source, Cond.Holds, Defined, eval, Interp.real, ha, hb] at det
@@ -68,7 +61,7 @@ theorem rule44_source_real : rule44_source.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp49ElementaryReal_intZ _root_.OSR.Toolkit.lp49ElementaryReal_intTh _root_.OSR.Toolkit.lp49ElementaryReal_intT _root_.OSR.Toolkit.lp49ElementaryReal_intS _root_.OSR.Toolkit.lp49ElementaryReal_intO _root_.OSR.Toolkit.lp49ElementaryReal_intM6 _root_.OSR.Toolkit.lp49ElementaryReal_intM4 _root_.OSR.Toolkit.lp49ElementaryReal_intM3 _root_.OSR.Toolkit.lp49ElementaryReal_intM2 _root_.OSR.Toolkit.lp49ElementaryReal_intM1 _root_.OSR.Toolkit.lp49ElementaryReal_intF _root_.OSR.Toolkit.lp49ElementaryReal_cintZ _root_.OSR.Toolkit.lp49ElementaryReal_cintTh _root_.OSR.Toolkit.lp49ElementaryReal_cintT _root_.OSR.Toolkit.lp49ElementaryReal_cintS _root_.OSR.Toolkit.lp49ElementaryReal_cintO _root_.OSR.Toolkit.lp49ElementaryReal_cintM6 _root_.OSR.Toolkit.lp49ElementaryReal_cintM4 _root_.OSR.Toolkit.lp49ElementaryReal_cintM3 _root_.OSR.Toolkit.lp49ElementaryReal_cintM2 _root_.OSR.Toolkit.lp49ElementaryReal_cintM1 _root_.OSR.Toolkit.lp49ElementaryReal_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -88,7 +81,7 @@ theorem rule43_real : rule43.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp49ElementaryTangent_intZ _root_.OSR.Toolkit.lp49ElementaryTangent_intTh _root_.OSR.Toolkit.lp49ElementaryTangent_intT _root_.OSR.Toolkit.lp49ElementaryTangent_intS _root_.OSR.Toolkit.lp49ElementaryTangent_intO _root_.OSR.Toolkit.lp49ElementaryTangent_intM6 _root_.OSR.Toolkit.lp49ElementaryTangent_intM4 _root_.OSR.Toolkit.lp49ElementaryTangent_intM3 _root_.OSR.Toolkit.lp49ElementaryTangent_intM2 _root_.OSR.Toolkit.lp49ElementaryTangent_intM1 _root_.OSR.Toolkit.lp49ElementaryTangent_intF _root_.OSR.Toolkit.lp49ElementaryTangent_cintZ _root_.OSR.Toolkit.lp49ElementaryTangent_cintTh _root_.OSR.Toolkit.lp49ElementaryTangent_cintT _root_.OSR.Toolkit.lp49ElementaryTangent_cintS _root_.OSR.Toolkit.lp49ElementaryTangent_cintO _root_.OSR.Toolkit.lp49ElementaryTangent_cintM6 _root_.OSR.Toolkit.lp49ElementaryTangent_cintM4 _root_.OSR.Toolkit.lp49ElementaryTangent_cintM3 _root_.OSR.Toolkit.lp49ElementaryTangent_cintM2 _root_.OSR.Toolkit.lp49ElementaryTangent_cintM1 _root_.OSR.Toolkit.lp49ElementaryTangent_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -136,7 +129,7 @@ theorem rule43_complex : rule43.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp50ElementaryRepairs_intZ _root_.OSR.Toolkit.lp50ElementaryRepairs_intTh _root_.OSR.Toolkit.lp50ElementaryRepairs_intT _root_.OSR.Toolkit.lp50ElementaryRepairs_intS _root_.OSR.Toolkit.lp50ElementaryRepairs_intO _root_.OSR.Toolkit.lp50ElementaryRepairs_intM6 _root_.OSR.Toolkit.lp50ElementaryRepairs_intM4 _root_.OSR.Toolkit.lp50ElementaryRepairs_intM3 _root_.OSR.Toolkit.lp50ElementaryRepairs_intM2 _root_.OSR.Toolkit.lp50ElementaryRepairs_intM1 _root_.OSR.Toolkit.lp50ElementaryRepairs_intF _root_.OSR.Toolkit.lp50ElementaryRepairs_cintZ _root_.OSR.Toolkit.lp50ElementaryRepairs_cintTh _root_.OSR.Toolkit.lp50ElementaryRepairs_cintT _root_.OSR.Toolkit.lp50ElementaryRepairs_cintS _root_.OSR.Toolkit.lp50ElementaryRepairs_cintO _root_.OSR.Toolkit.lp50ElementaryRepairs_cintM6 _root_.OSR.Toolkit.lp50ElementaryRepairs_cintM4 _root_.OSR.Toolkit.lp50ElementaryRepairs_cintM3 _root_.OSR.Toolkit.lp50ElementaryRepairs_cintM2 _root_.OSR.Toolkit.lp50ElementaryRepairs_cintM1 _root_.OSR.Toolkit.lp50ElementaryRepairs_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -150,7 +143,7 @@ def rule51_nondegenerate : CRule := { rule51 with id := rule51.id ++ "_nondegene
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp50ElementaryTan1_intZ _root_.OSR.Toolkit.lp50ElementaryTan1_intTh _root_.OSR.Toolkit.lp50ElementaryTan1_intT _root_.OSR.Toolkit.lp50ElementaryTan1_intS _root_.OSR.Toolkit.lp50ElementaryTan1_intO _root_.OSR.Toolkit.lp50ElementaryTan1_intM6 _root_.OSR.Toolkit.lp50ElementaryTan1_intM4 _root_.OSR.Toolkit.lp50ElementaryTan1_intM3 _root_.OSR.Toolkit.lp50ElementaryTan1_intM2 _root_.OSR.Toolkit.lp50ElementaryTan1_intM1 _root_.OSR.Toolkit.lp50ElementaryTan1_intF _root_.OSR.Toolkit.lp50ElementaryTan1_cintZ _root_.OSR.Toolkit.lp50ElementaryTan1_cintTh _root_.OSR.Toolkit.lp50ElementaryTan1_cintT _root_.OSR.Toolkit.lp50ElementaryTan1_cintS _root_.OSR.Toolkit.lp50ElementaryTan1_cintO _root_.OSR.Toolkit.lp50ElementaryTan1_cintM6 _root_.OSR.Toolkit.lp50ElementaryTan1_cintM4 _root_.OSR.Toolkit.lp50ElementaryTan1_cintM3 _root_.OSR.Toolkit.lp50ElementaryTan1_cintM2 _root_.OSR.Toolkit.lp50ElementaryTan1_cintM1 _root_.OSR.Toolkit.lp50ElementaryTan1_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -237,7 +230,7 @@ theorem rule46_nondegenerate_real : rule46_nondegenerate.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp50ElementaryTan2_intZ _root_.OSR.Toolkit.lp50ElementaryTan2_intTh _root_.OSR.Toolkit.lp50ElementaryTan2_intT _root_.OSR.Toolkit.lp50ElementaryTan2_intS _root_.OSR.Toolkit.lp50ElementaryTan2_intO _root_.OSR.Toolkit.lp50ElementaryTan2_intM6 _root_.OSR.Toolkit.lp50ElementaryTan2_intM4 _root_.OSR.Toolkit.lp50ElementaryTan2_intM3 _root_.OSR.Toolkit.lp50ElementaryTan2_intM2 _root_.OSR.Toolkit.lp50ElementaryTan2_intM1 _root_.OSR.Toolkit.lp50ElementaryTan2_intF _root_.OSR.Toolkit.lp50ElementaryTan2_cintZ _root_.OSR.Toolkit.lp50ElementaryTan2_cintTh _root_.OSR.Toolkit.lp50ElementaryTan2_cintT _root_.OSR.Toolkit.lp50ElementaryTan2_cintS _root_.OSR.Toolkit.lp50ElementaryTan2_cintO _root_.OSR.Toolkit.lp50ElementaryTan2_cintM6 _root_.OSR.Toolkit.lp50ElementaryTan2_cintM4 _root_.OSR.Toolkit.lp50ElementaryTan2_cintM3 _root_.OSR.Toolkit.lp50ElementaryTan2_cintM2 _root_.OSR.Toolkit.lp50ElementaryTan2_cintM1 _root_.OSR.Toolkit.lp50ElementaryTan2_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -316,7 +309,7 @@ theorem rule49_nondegenerate_real : rule49_nondegenerate.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp50ElementaryTan3_intZ _root_.OSR.Toolkit.lp50ElementaryTan3_intTh _root_.OSR.Toolkit.lp50ElementaryTan3_intT _root_.OSR.Toolkit.lp50ElementaryTan3_intS _root_.OSR.Toolkit.lp50ElementaryTan3_intO _root_.OSR.Toolkit.lp50ElementaryTan3_intM6 _root_.OSR.Toolkit.lp50ElementaryTan3_intM4 _root_.OSR.Toolkit.lp50ElementaryTan3_intM3 _root_.OSR.Toolkit.lp50ElementaryTan3_intM2 _root_.OSR.Toolkit.lp50ElementaryTan3_intM1 _root_.OSR.Toolkit.lp50ElementaryTan3_intF _root_.OSR.Toolkit.lp50ElementaryTan3_cintZ _root_.OSR.Toolkit.lp50ElementaryTan3_cintTh _root_.OSR.Toolkit.lp50ElementaryTan3_cintT _root_.OSR.Toolkit.lp50ElementaryTan3_cintS _root_.OSR.Toolkit.lp50ElementaryTan3_cintO _root_.OSR.Toolkit.lp50ElementaryTan3_cintM6 _root_.OSR.Toolkit.lp50ElementaryTan3_cintM4 _root_.OSR.Toolkit.lp50ElementaryTan3_cintM3 _root_.OSR.Toolkit.lp50ElementaryTan3_cintM2 _root_.OSR.Toolkit.lp50ElementaryTan3_cintM1 _root_.OSR.Toolkit.lp50ElementaryTan3_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -399,7 +392,7 @@ theorem rule51_nondegenerate_real : rule51_nondegenerate.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp50ElementaryWitnesses_intZ _root_.OSR.Toolkit.lp50ElementaryWitnesses_intTh _root_.OSR.Toolkit.lp50ElementaryWitnesses_intT _root_.OSR.Toolkit.lp50ElementaryWitnesses_intS _root_.OSR.Toolkit.lp50ElementaryWitnesses_intO _root_.OSR.Toolkit.lp50ElementaryWitnesses_intM6 _root_.OSR.Toolkit.lp50ElementaryWitnesses_intM4 _root_.OSR.Toolkit.lp50ElementaryWitnesses_intM3 _root_.OSR.Toolkit.lp50ElementaryWitnesses_intM2 _root_.OSR.Toolkit.lp50ElementaryWitnesses_intM1 _root_.OSR.Toolkit.lp50ElementaryWitnesses_intF _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintZ _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintTh _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintT _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintS _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintO _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintM6 _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintM4 _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintM3 _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintM2 _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintM1 _root_.OSR.Toolkit.lp50ElementaryWitnesses_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -408,7 +401,7 @@ theorem r4321c46_f_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (rule46.conditions ++ extra) rule46.body rule46.result rule46.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ rule46.conditions ++ extra,c.Holds .real env) (t:ℝ)
     (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule46.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.lp50ElementaryWitnesses_one_defined rule46.body rule46.result rule46.integrals[0]!.2 _ valid env gs t hs
+  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule46.body rule46.result rule46.integrals[0]!.2 _ valid env gs t hs
   norm_num [rule46,Defined,eval,Interp.real,recEnv] at H
   tauto
 
@@ -416,7 +409,7 @@ theorem r4321c46_d_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (rule46.conditions ++ extra) rule46.body rule46.result rule46.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ rule46.conditions ++ extra,c.Holds .real env) (t:ℝ)
     (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule46.body) : env "d" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.lp50ElementaryWitnesses_one_defined rule46.body rule46.result rule46.integrals[0]!.2 _ valid env gs t hs
+  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule46.body rule46.result rule46.integrals[0]!.2 _ valid env gs t hs
   norm_num [rule46,Defined,eval,Interp.real,recEnv] at H
   tauto
 
@@ -434,7 +427,7 @@ theorem r4321c49_f_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (rule49.conditions ++ extra) rule49.body rule49.result rule49.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ rule49.conditions ++ extra,c.Holds .real env) (t:ℝ)
     (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule49.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.lp50ElementaryWitnesses_one_defined rule49.body rule49.result rule49.integrals[0]!.2 _ valid env gs t hs
+  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule49.body rule49.result rule49.integrals[0]!.2 _ valid env gs t hs
   norm_num [rule49,Defined,eval,Interp.real,recEnv] at H
   tauto
 
@@ -452,7 +445,7 @@ theorem r4321c51_f_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (rule51.conditions ++ extra) rule51.body rule51.result rule51.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ rule51.conditions ++ extra,c.Holds .real env) (t:ℝ)
     (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule51.body) : env "f" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.lp50ElementaryWitnesses_one_defined rule51.body rule51.result rule51.integrals[0]!.2 _ valid env gs t hs
+  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds rule51.body rule51.result rule51.integrals[0]!.2 _ valid env gs t hs
   norm_num [rule51,Defined,eval,Interp.real,recEnv] at H
   tauto
 
@@ -470,7 +463,7 @@ theorem r4331c18_d_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (S4_3_3_1.rule18.conditions ++ extra) S4_3_3_1.rule18.body S4_3_3_1.rule18.result S4_3_3_1.rule18.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ S4_3_3_1.rule18.conditions ++ extra,c.Holds .real env) (t:ℝ)
     (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) S4_3_3_1.rule18.body) : env "d" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.lp50ElementaryWitnesses_one_defined S4_3_3_1.rule18.body S4_3_3_1.rule18.result S4_3_3_1.rule18.integrals[0]!.2 _ valid env gs t hs
+  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds S4_3_3_1.rule18.body S4_3_3_1.rule18.result S4_3_3_1.rule18.integrals[0]!.2 _ valid env gs t hs
   norm_num [S4_3_3_1.rule18,Defined,eval,Interp.real,recEnv] at H
   tauto
 
@@ -478,7 +471,7 @@ theorem r4342c5_d_necessary (extra : List Cond)
     (valid : AntiderivRecHolds .real "x" (S4_3_4_2.rule5.conditions ++ extra) S4_3_4_2.rule5.body S4_3_4_2.rule5.result S4_3_4_2.rule5.integrals)
     (env : String → ℝ) (gs : ∀ c ∈ S4_3_4_2.rule5.conditions ++ extra,c.Holds .real env) (t:ℝ)
     (hs : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) S4_3_4_2.rule5.body) : env "d" ≠ 0 := by
-  obtain ⟨Φ,H⟩ := Toolkit.lp50ElementaryWitnesses_one_defined S4_3_4_2.rule5.body S4_3_4_2.rule5.result S4_3_4_2.rule5.integrals[0]!.2 _ valid env gs t hs
+  obtain ⟨Φ,H⟩ := Toolkit.residual_defined_of_holds S4_3_4_2.rule5.body S4_3_4_2.rule5.result S4_3_4_2.rule5.integrals[0]!.2 _ valid env gs t hs
   norm_num [S4_3_4_2.rule5,Defined,eval,Interp.real,recEnv] at H
   tauto
 
@@ -611,14 +604,6 @@ theorem slitPlane_of_eventually {u : ℂ → ℂ} {u' t : ℂ} (hu : HasStrictDe
       linarith
     · have : (-(ε / 2) : ℝ) = 0 := by exact_mod_cast hw
       linarith
-
-theorem zsplit {K : Type} [DivisionRing K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
-    X ^ (j + n) = X ^ j * X ^ n := by
-  rcases h with h | h
-  · rw [zpow_add₀ h, zpow_natCast]
-  · lift j to ℕ using h
-    rw [show ((j : ℤ) + n) = ((j + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
-      pow_add]
 
 set_option maxHeartbeats 3000000 in
 /-- RUBI rule30: explicit term by the symbolic derivative. -/
@@ -1207,44 +1192,6 @@ theorem iv_4 : ∃ n, intValue? (2 * 2 : ℂ) = some n := Toolkit.section4_3_iv 
 
 theorem iv_m4 : ∃ n, intValue? (-(2 * 2) : ℂ) = some n := Toolkit.section4_3_iv _ (-4) (by norm_num)
 
-theorem real_ord2 :
-    (∀ a, Interp.real.lt a (-1) ∨ -1 = a → ¬2 * a + 1 = 0) ∧
-      (∀ a, Interp.real.lt 2 a → ¬a + -1 = 0 ∧ ¬2 * a + -3 = 0) ∧
-      (∀ a, Interp.real.lt a (-2⁻¹) → ¬2 * a + 1 = 0) ∧
-      ∀ a b, Interp.real.lt 1 a → Interp.real.lt 0 b → ¬a + b + -1 = 0 := by
-  simp only [Interp.real]
-  refine ⟨fun a h h' => ?_, fun a h => ⟨fun h' => ?_, fun h' => ?_⟩, fun a h h' => ?_,
-    fun a b h1 h2 h' => ?_⟩
-  · rcases h with h | h <;> linarith
-  all_goals linarith
-
-theorem complex_ord2 :
-    (∀ a, Interp.complex.lt a (-1) ∨ -1 = a → ¬2 * a + 1 = 0) ∧
-      (∀ a, Interp.complex.lt 2 a → ¬a + -1 = 0 ∧ ¬2 * a + -3 = 0) ∧
-      (∀ a, Interp.complex.lt a (-2⁻¹) → ¬2 * a + 1 = 0) ∧
-      ∀ a b, Interp.complex.lt 1 a → Interp.complex.lt 0 b → ¬a + b + -1 = 0 := by
-  simp only [Interp.complex]
-  refine ⟨fun a h h' => ?_, fun a h => ⟨fun h' => ?_, fun h' => ?_⟩, fun a h h' => ?_,
-    fun a b h1 h2 h' => ?_⟩
-  · have h3 := congrArg Complex.re h'
-    rcases h with h | rfl
-    · simp at h3 h
-      linarith [h.1]
-    · norm_num at h3
-  · have h3 := congrArg Complex.re h'
-    simp at h3 h
-    linarith [h.1]
-  · have h3 := congrArg Complex.re h'
-    simp at h3 h
-    linarith [h.1]
-  · have h3 := congrArg Complex.re h'
-    have h4 : ((-2⁻¹ : ℂ)).re = -2⁻¹ := by norm_num
-    simp at h3 h h4
-    linarith [h.1]
-  · have h3 := congrArg Complex.re h'
-    simp at h3 h1 h2
-    linarith [h1.1, h2.1]
-
 end
 
 section
@@ -1562,10 +1509,10 @@ theorem r4321c43_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule43_fractional_real : rule43.HoldsF .real :=
-  r4321c43_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.section4_3_real_tand
+  r4321c43_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear
 
 theorem rule43_fractional_complex : rule43.HoldsF .complex :=
-  r4321c43_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_3_complex_tand
+  r4321c43_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
 
 omit [CharZero 𝕜] in
 /-- 4.3.2.1 #46: lowering `m` by 3 and raising `n` by 1. -/
@@ -1589,7 +1536,7 @@ theorem r4321c46Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   have hl1 := ord.2 _ hl1
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
-  have hb2k := hb2.mono fun x h => Toolkit.section4_3_defined_add_neg_three K h
+  have hb2k := hb2.mono fun x h => Toolkit.powDefined_add_neg_three K h
   have hb4p := hb4.mono fun x h => K.defined_add_one h
   have hb2n := hb2.mono fun x h => K.defined_add_neg_two h
   have hg1 : ¬n + 1 = 0 := by grind
@@ -1600,7 +1547,7 @@ theorem r4321c46Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
     (f := fun v => c + d * I.tan (e + f * v)) hb4p.self_of_nhds
     ((ht.const_mul _).const_add _))).mul_const _).add ((h1.const_mul _).neg)).congr_deriv ?_
   try simp only [Pi.mul_apply]
-  rw [K.pow_add_neg_two _ hb20, K.pow_add_one _ hb40, Toolkit.section4_3_pow_add_neg_three K _ hb20]
+  rw [K.pow_add_neg_two _ hb20, K.pow_add_one _ hb40, Toolkit.pow_add_neg_three K _ hb20]
   generalize P.pow (a + b * I.tan (e + f * t)) m = V
   generalize P.pow (c + d * I.tan (e + f * t)) n = W4
   generalize I.tan (e + f * t) = tn at *
@@ -1616,10 +1563,10 @@ theorem r4321c46Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   grind
 
 theorem rule46_nondegenerate_fractional_real : rule46_nondegenerate.HoldsF .real :=
-  r4321c46Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.section4_3_real_tand S4_3.real_ord
+  r4321c46Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule46_nondegenerate_fractional_complex : rule46_nondegenerate.HoldsF .complex :=
-  r4321c46Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_3_complex_tand S4_3.complex_ord
+  r4321c46Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 omit [CharZero 𝕜] in
 /-- 4.3.2.1 #49: raising `m` by 1 and lowering `n` by 1. -/
@@ -1667,10 +1614,10 @@ theorem r4321c49Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   grind
 
 theorem rule49_nondegenerate_fractional_real : rule49_nondegenerate.HoldsF .real :=
-  r4321c49Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.section4_3_real_tand S4_3.real_ord
+  r4321c49Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule49_nondegenerate_fractional_complex : rule49_nondegenerate.HoldsF .complex :=
-  r4321c49Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_3_complex_tand S4_3.complex_ord
+  r4321c49Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 omit [CharZero 𝕜] in
 /-- 4.3.2.1 #51: lowering `m` by 2 and `n` by 1. -/
@@ -1724,11 +1671,11 @@ theorem r4321c51Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   grind
 
 theorem rule51_nondegenerate_fractional_real : rule51_nondegenerate.HoldsF .real :=
-  r4321c51Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.section4_3_real_tand S4_3.real_ord real_ord2
+  r4321c51Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear Toolkit.real_ne_of_one_lt_or_lt_neg_one Toolkit.real_order_exclusions
 
 theorem rule51_nondegenerate_fractional_complex : rule51_nondegenerate.HoldsF .complex :=
-  r4321c51Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_3_complex_tand S4_3.complex_ord
-    complex_ord2
+  r4321c51Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear Toolkit.complex_ne_of_one_lt_or_lt_neg_one
+    Toolkit.complex_order_exclusions
 
 /-- 4.3.2.1 #28 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/
@@ -2072,7 +2019,7 @@ theorem rubi4321r33_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   simp [rule36, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  simp only [Toolkit.section4_5StatedMore_noInt_3_2 I, false_or] at *
+  simp only [Toolkit.not_exists_toInt_three_halves I, false_or] at *
   simp only [hp.pow_three, hp.def_three, Filter.eventually_and] at *
   obtain ⟨⟨hba, hbb, hbc⟩, ⟨hbd, hbe⟩, hbf⟩ := hF
   obtain ⟨hn1, he1, hn2⟩ := hcs

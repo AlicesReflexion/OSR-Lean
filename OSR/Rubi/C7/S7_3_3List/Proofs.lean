@@ -12,12 +12,12 @@ public import OSR.Rubi.C7.S7_3.Lemmas
 public import OSR.Rubi.C7.S7_3_3List.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec194
-public import OSR.Toolkit.IntegrationRec196
-public import OSR.Toolkit.LocalSimp.IntegrationBounds
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section7_3StatedExpArctanh
-public import OSR.Toolkit.Statements.IntegrationBounds
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseHyperbolic
+public import OSR.Toolkit.InverseHyperbolicTangent
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -46,7 +46,7 @@ def listRule56_exponential : CRule := { Toolkit.rubi733er56 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.integrationBounds_iv0 _root_.OSR.Toolkit.integrationBounds_iv1 _root_.OSR.Toolkit.integrationBounds_iv2 _root_.OSR.Toolkit.integrationBounds_iv3 _root_.OSR.Toolkit.integrationBounds_iv4 _root_.OSR.Toolkit.iv5 _root_.OSR.Toolkit.iv6 _root_.OSR.Toolkit.iv7 _root_.OSR.Toolkit.iv8 _root_.OSR.Toolkit.iv9 _root_.OSR.Toolkit.iv10 _root_.OSR.Toolkit.iv11 _root_.OSR.Toolkit.iv12 _root_.OSR.Toolkit.integrationBounds_ivm1 _root_.OSR.Toolkit.integrationBounds_ivm2 _root_.OSR.Toolkit.integrationBounds_ivm3 _root_.OSR.Toolkit.integrationBounds_ivm4 _root_.OSR.Toolkit.integrationBounds_ivm5 _root_.OSR.Toolkit.integrationBounds_ivm6 _root_.OSR.Toolkit.integrationBounds_ivm7 _root_.OSR.Toolkit.integrationBounds_ivm8 _root_.OSR.Toolkit.integrationBounds_ivm9 _root_.OSR.Toolkit.integrationBounds_ivm10 _root_.OSR.Toolkit.integrationBounds_ivm11 _root_.OSR.Toolkit.integrationBounds_ivm12 _root_.OSR.Toolkit.integrationBounds_ivnat _root_.OSR.Toolkit.integrationBounds_ivneg
+attribute [local simp] _root_.OSR.Toolkit.intValue_zero _root_.OSR.Toolkit.intValue_one _root_.OSR.Toolkit.intValue_two _root_.OSR.Toolkit.intValue_three _root_.OSR.Toolkit.intValue_four _root_.OSR.Toolkit.iv5 _root_.OSR.Toolkit.iv6 _root_.OSR.Toolkit.iv7 _root_.OSR.Toolkit.iv8 _root_.OSR.Toolkit.iv9 _root_.OSR.Toolkit.iv10 _root_.OSR.Toolkit.iv11 _root_.OSR.Toolkit.iv12 _root_.OSR.Toolkit.intValue_neg_one _root_.OSR.Toolkit.intValue_neg_two _root_.OSR.Toolkit.intValue_neg_three _root_.OSR.Toolkit.intValue_neg_four _root_.OSR.Toolkit.intValue_neg_five _root_.OSR.Toolkit.intValue_neg_six _root_.OSR.Toolkit.intValue_neg_seven _root_.OSR.Toolkit.intValue_neg_eight _root_.OSR.Toolkit.intValue_neg_nine _root_.OSR.Toolkit.intValue_neg_ten _root_.OSR.Toolkit.intValue_neg_eleven _root_.OSR.Toolkit.intValue_neg_twelve _root_.OSR.Toolkit.intValue_ofNat _root_.OSR.Toolkit.intValue_neg_ofNat
 open Calculus
 open Filter Topology
 set_option linter.unusedSimpArgs false
@@ -104,7 +104,7 @@ theorem listRule4_exponent_fractional_real : listRule4_exponent.HoldsF .real := 
   simp [listRule4_exponent, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "m" = m, env "n" = n at *
   simp only [K.pow_neg_one] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, hu⟩ := hF
   have hp := hu.mono fun x h => S7_3.pos_of h
   refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl h.1⟩, hp.mono fun x h => Or.inl h.2,
@@ -124,7 +124,7 @@ theorem listRule52_fractional_real : listRule52.HoldsF .real := by
   simp [listRule52, CondF, DefinedF, evalF] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, h2, hu⟩ := hF
   obtain ⟨hcd, hpn, hn⟩ := hcs
   have hw := S7_3.ne_of_inv h2.self_of_nhds
@@ -139,7 +139,7 @@ theorem listRule52_fractional_real : listRule52.HoldsF .real := by
   refine ⟨⟨⟨h1, h2, hu⟩, Or.inl ⟨a0, p1⟩⟩, ?_⟩
   have e1 := K.hasDerivAt_comp' (f := fun v => c + d * v) h1.self_of_nhds
     (((hasDerivAt_id' t).const_mul d).const_add c)
-  simp only [S7_3.pow_r] at e1
+  simp only [Toolkit.real_pow_eq] at e1
   refine (((((((hasDerivAt_id' t).const_mul a).const_add 1).fun_mul e1).fun_mul
     (S7_3.exp_inv_d n hw hu.self_of_nhds))).mul_const _).congr_deriv ?_
   generalize Real.exp (n * Real.artanh (a * t)⁻¹) = X
@@ -175,7 +175,7 @@ theorem listRule2_exponent_fractional_real : listRule2_exponent.HoldsF .real := 
   simp [listRule2_exponent, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "m" = m, env "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, hu⟩ := hF
   have hp := hu.mono fun x h => S7_3.pos_of h
   have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + -(a ^ 2 * x ^ 2) :=
@@ -217,7 +217,7 @@ theorem listRule53_fractional_real : listRule53.HoldsF .real := by
   simp [listRule53, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "u" = u at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, h2, hu⟩ := hF
   obtain ⟨hcd, -, k, hk⟩ := hcs
   have hk := (Interp.real.toInt?_eq _ _).1 hk

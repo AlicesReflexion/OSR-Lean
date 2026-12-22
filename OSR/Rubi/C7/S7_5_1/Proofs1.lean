@@ -12,7 +12,8 @@ public import OSR.Registry
 public import OSR.Rubi.C7.S7_5_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section5_7StatedCounterexamples
+public import OSR.Toolkit.General
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

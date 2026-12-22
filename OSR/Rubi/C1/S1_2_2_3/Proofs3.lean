@@ -8,8 +8,6 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp46AlgebraKernels
 public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
@@ -19,10 +17,12 @@ public import OSR.Rubi.C1.S1_2_2_3.Lemmas
 public import OSR.Rubi.C1.S1_2_2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.SourceQuartic
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SourceLinear
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.Syntax
+public import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section
@@ -173,12 +173,12 @@ macro_rules
 theorem r1223c62_failure  : ¬ AntiderivRecHolds Interp.real "x" rule62.conditions rule62.body rule62.result rule62.integrals := by
   let sample := fun s:String => if s="a" ∨ s="c" then 0 else (1:ℝ)
   apply not_antiderivRecHolds_integrand sample (0:ℝ) ?_ ?_ ?_
-  · projectNum [rule62,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_5.realNeg,S1_1_2_5.realZero,S1_1_2_5.realOne,S1_1_2_5.realTwo,S1_1_2_5.realThree,S1_1_2_5.realFour,Real.sqrt_eq_zero']
+  · projectNum [rule62,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero']
   ·
     filter_upwards with z
-    projectNum [rule62,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_5.realNeg,S1_1_2_5.realZero,S1_1_2_5.realOne,S1_1_2_5.realTwo,S1_1_2_5.realThree,S1_1_2_5.realFour,Real.sqrt_eq_zero'] at * ; sampleDomain
+    projectNum [rule62,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero'] at * ; sampleDomain
   · refine ⟨rule62.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [rule62,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_5.realNeg,S1_1_2_5.realZero,S1_1_2_5.realOne,S1_1_2_5.realTwo,S1_1_2_5.realThree,S1_1_2_5.realFour,Real.sqrt_eq_zero']
+    projectNum [rule62,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero']
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule62_counterexample_real : ¬rule62.Holds .real := r1223c62_failure
@@ -186,7 +186,7 @@ theorem rule62_counterexample_real : ¬rule62.Holds .real := r1223c62_failure
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sourceQuartic_intAtP4 _root_.OSR.Toolkit.sourceQuartic_intAtP3 _root_.OSR.Toolkit.sourceQuartic_intAtP2 _root_.OSR.Toolkit.sourceQuartic_intAtP1 _root_.OSR.Toolkit.sourceQuartic_intAtP0 _root_.OSR.Toolkit.sourceQuartic_intAtN4 _root_.OSR.Toolkit.sourceQuartic_intAtN3 _root_.OSR.Toolkit.sourceQuartic_intAtN2 _root_.OSR.Toolkit.sourceQuartic_intAtN1
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 set_option maxHeartbeats 350000
 open Lean.Parser.Tactic
@@ -316,8 +316,8 @@ theorem rule64_fractional_counterexample_real : ¬rule64.HoldsF .real := by
     (by real_defined [rule64])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule64, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule64, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule64] at hΦ
 
@@ -333,8 +333,8 @@ theorem rule72_fractional_counterexample_real : ¬rule72.HoldsF .real := by
     (by real_defined [rule72])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule72, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule72, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule72] at hΦ
 
@@ -348,8 +348,8 @@ theorem rule66_fractional_counterexample_real : ¬rule66.HoldsF .real := by
     (by real_defined [rule66])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule66, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule66, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule66] at hΦ
 
@@ -365,8 +365,8 @@ theorem rule75_fractional_counterexample_real : ¬rule75.HoldsF .real := by
     (by real_defined [rule75])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule75, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule75, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule75] at hΦ
 
@@ -380,8 +380,8 @@ theorem rule67_fractional_counterexample_real : ¬rule67.HoldsF .real := by
     (by real_defined [rule67])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule67, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule67, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule67] at hΦ
 
@@ -395,8 +395,8 @@ theorem rule68_fractional_counterexample_real : ¬rule68.HoldsF .real := by
     (by real_defined [rule68])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule68, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule68, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule68] at hΦ
 
@@ -551,7 +551,7 @@ theorem rule69_fractional_counterexample_real : ¬rule69.HoldsF .real := by
     (fun v h1 h2 => by
       obtain ⟨h0, k1, k2, k3, k4⟩ := pow_bounds h1 h2
       have h3 : 0 < 16 + -v ^ 4 := by linarith
-      simp [rule69, DefinedF, evalF, pow_four, real_rootDefined, real_pow,
+      simp [rule69, DefinedF, evalF, Toolkit.real_pow_four, real_rootDefined, real_pow,
         h3.le, h0.ne'])
   simp [rule69, DefinedF, evalF, recEnv, real_powDefined, real_pow] at hΦ
 
@@ -570,23 +570,23 @@ theorem rule79_fractional_real : rule79.HoldsF .real := by
   simp [rule79, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨hd, -, hc⟩ := hcs
   have hp : ∀ᶠ x in 𝓝 t, 0 < a + b * x ^ 2 + c * x ^ 4 :=
-    h2.mono fun x h => pos_of_root (right_ne_zero_of_mul (ne_of (fun h => mul_ne_zero h.1 h.2) h))
-  have hs := hp.mono fun x h => split_b hc hd h
+    h2.mono fun x h => Toolkit.pos_of_sqrt_ne_zero (right_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h))
+  have hs := hp.mono fun x h => Toolkit.quartic_factor_signs hc hd h
   have hr : (0 : ℝ) ≤ b ^ 2 + -(4 * a * c) := hd.le
   have hc' : 0 < √(-c) := Real.sqrt_pos.2 (by linarith)
   refine ⟨⟨⟨⟨hr, hs.mono fun x h => h.1.le⟩, hr, hs.mono fun x h => h.2.1.le⟩, ?_⟩,
     fun Φ i => ⟨by linarith, ?_⟩⟩
   · filter_upwards [hs, h2] with x h h'
-    exact Or.inl ⟨⟨left_ne_zero_of_mul (ne_of (fun h => mul_ne_zero h.1 h.2) h'),
+    exact Or.inl ⟨⟨left_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h'),
       (Real.sqrt_pos.2 h.1).ne'⟩, (Real.sqrt_pos.2 h.2.1).ne'⟩
   refine (i.const_mul _).congr_deriv ?_
   have he := hs.self_of_nhds.2.2
   have s0 := (Real.sqrt_pos.2 hp.self_of_nhds).ne'
-  have d0 := left_ne_zero_of_mul (ne_of (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
+  have d0 := left_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
   rw [mul_assoc (d + e * t ^ 2), he]
   field_simp
 
@@ -600,23 +600,23 @@ theorem rule80_fractional_real : rule80.HoldsF .real := by
   simp [rule80, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, ha, hc⟩ := hcs
   have hp : ∀ᶠ x in 𝓝 t, 0 < a + c * x ^ 4 :=
-    h2.mono fun x h => pos_of_root (right_ne_zero_of_mul (ne_of (fun h => mul_ne_zero h.1 h.2) h))
+    h2.mono fun x h => Toolkit.pos_of_sqrt_ne_zero (right_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h))
   have hs := hp.mono fun x h => split_r hc ha h
   have hr : (0 : ℝ) ≤ -(a * c) := by nlinarith
   have hc' : 0 < √(-c) := Real.sqrt_pos.2 (by linarith)
   refine ⟨⟨⟨⟨hr, hs.mono fun x h => h.1.le⟩, hr, hs.mono fun x h => h.2.1.le⟩, ?_⟩,
     fun Φ i => ⟨by linarith, ?_⟩⟩
   · filter_upwards [hs, h2] with x h h'
-    exact Or.inl ⟨⟨left_ne_zero_of_mul (ne_of (fun h => mul_ne_zero h.1 h.2) h'),
+    exact Or.inl ⟨⟨left_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h'),
       (Real.sqrt_pos.2 h.1).ne'⟩, (Real.sqrt_pos.2 h.2.1).ne'⟩
   refine (i.const_mul _).congr_deriv ?_
   have he := hs.self_of_nhds.2.2
   have s0 := (Real.sqrt_pos.2 hp.self_of_nhds).ne'
-  have d0 := left_ne_zero_of_mul (ne_of (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
+  have d0 := left_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
   rw [mul_assoc (d + e * t ^ 2), he]
   field_simp
 
@@ -630,14 +630,14 @@ theorem rule51_fractional_real : rule51.HoldsF .real := by
   simp [rule51, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := ne_of id ha
+  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
   have q0 : √(-(c * a⁻¹)) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
   refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, by linarith⟩, h1, h2⟩, fun Φ i1 i2 =>
     ⟨⟨⟨Or.inl a0, by linarith⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + c * t ^ 4) ≠ 0 := ne_of id h2.self_of_nhds
+  have s0 : √(a + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
   generalize √(a + c * t ^ 4) = S at *
   generalize √(-(c * a⁻¹)) = q at *

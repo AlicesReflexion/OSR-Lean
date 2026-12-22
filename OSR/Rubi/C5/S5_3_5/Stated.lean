@@ -8,13 +8,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.Statements.ConstantFactor
-public import OSR.Toolkit.Statements.IntegrationRec161
-public import OSR.Toolkit.Statements.IntegrationRec184
-public import OSR.Toolkit.Statements.IntegrationRec194
-public import OSR.Toolkit.Statements.IntegrationRec195
-public import OSR.Toolkit.Statements.IntegrationRec196
-public import OSR.Toolkit.Statements.LinearParts
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

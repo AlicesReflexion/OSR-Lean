@@ -12,8 +12,9 @@ public import OSR.Registry
 public import OSR.Rubi.C4.S4_3_7.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.Lp37Tangent
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -23,7 +24,7 @@ noncomputable section
 namespace OSR.Rubi.S4_3_7
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37Tangent_readTwo _root_.OSR.Toolkit.lp37Tangent_readInv
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 theorem slope {a b θ : ℝ} (hab : a ≠ b) (hc : Real.cos θ ≠ 0)

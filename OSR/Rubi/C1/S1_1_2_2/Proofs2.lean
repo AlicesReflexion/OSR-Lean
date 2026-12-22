@@ -8,7 +8,6 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp41ShiftedPower
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_1.Lemmas
@@ -18,11 +17,12 @@ public import OSR.Rubi.C1.S1_1_2_5.Stated
 public import OSR.Rubi.C1.S1_1_2_6.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.Lp54QuadraticRules
-public import OSR.Toolkit.Lp55QuadraticKernels
-public import OSR.Toolkit.Lp55QuadraticRules
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_1_2_Even
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -63,8 +63,8 @@ macro_rules
 
 theorem rule30_real : rule30.Holds .real := by
   intro env gs t source
-  have two : intValue? (2:ℝ)=some 2 := by simpa using S1_1_2.iv 2
-  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using S1_1_2.iv (-1)
+  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2
+  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using Toolkit.intValue_real_intCast (-1)
   have st := source.self_of_nhds
   rcases hp : intValue? (env "p") with _ | j
   · project [rule30,Defined,eval,Interp.real,recEnv,two,neg,hp] at st
@@ -254,11 +254,11 @@ theorem rubi1122r36Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule35_nondegenerate_fractional_real : rule35_nondegenerate.HoldsF .real
   :=
-  rubi1122r36Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_1.section1StatedVariantProofsA_real_ord
+  rubi1122r36Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule35_nondegenerate_fractional_complex : rule35_nondegenerate.HoldsF
   .complex :=
-  rubi1122r36Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_1.section1StatedVariantProofsA_complex_ord
+  rubi1122r36Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -293,7 +293,7 @@ theorem resonant_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   refine ⟨⟨hX.mono fun x h => K.defined_add_two h, hA.mono fun x h => K.defined_add_neg_one h⟩,
     fun Φ h1 => ⟨⟨⟨hXi, hA⟩, Or.inl hm⟩, ?_⟩⟩
   refine ((((K.hasDerivAt_var hXi.self_of_nhds).mul
-    (Toolkit.section1_1_2_Even_hasDerivAt_even K hA.self_of_nhds)).mul_const _).add (h1.const_mul _).neg).congr_deriv ?_
+    (Toolkit.hasDerivAt_pow_even_quadratic K hA.self_of_nhds)).mul_const _).add (h1.const_mul _).neg).congr_deriv ?_
   rw [K.pow_add_one _ hX0, K.pow_add_two _ hX0, K.pow_add_neg_one p hA0]
   field_simp
   ring
@@ -302,7 +302,7 @@ theorem rule30_fractional_real : rule30.HoldsF .real :=
   resonant_holdsF Interp.real PowerExt.real PowerCalc.real S1_1_2.real_signs
 
 theorem rule30_fractional_complex : rule30.HoldsF .complex :=
-  resonant_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_1_2.complex_signs
+  resonant_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_sign_exclusions
 
 end
 

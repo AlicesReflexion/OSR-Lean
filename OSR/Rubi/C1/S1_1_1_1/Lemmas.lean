@@ -6,7 +6,7 @@ public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements.TrinomialWeight
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

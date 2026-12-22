@@ -11,6 +11,7 @@ public import OSR.Rubi.C4.S4_1.Lemmas
 public import OSR.Rubi.C4.S4_1_7.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section
@@ -96,14 +97,14 @@ theorem rule60_fractional_real : rule60.HoldsF .real := by
   simp [rule60, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m,
     env "n" = n at *
-  simp only [K.pow_neg_one, K.pow_two, S4.pow_r, S4.def_r, S4_1.sin_r, S4_1.cos_r] at *
+  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, S4_1.sin_r, S4_1.cos_r] at *
   obtain ⟨⟨k, hk⟩, -, -⟩ := hcs
   rw [Interp.real.toInt?_eq] at hk
   obtain rfl : m = 2 * (k : ℝ) := by linarith
   obtain ⟨hC, hS, hA⟩ := hF
   refine ⟨⟨hC.mono fun x h => Or.inl (by
     rw [S4_1.one_sub_sin]
-    exact lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 (S4.ne_of_def h)))), hS, hA⟩,
+    exact lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 (Toolkit.base_ne_zero_of_powDefined h)))), hS, hA⟩,
     fun Φ i1 => i1.congr_deriv ?_⟩
   rw [S4_1.one_sub_sin, S4.pow_two_mul, show 2 * (k : ℝ) * 2⁻¹ = k by ring]
 

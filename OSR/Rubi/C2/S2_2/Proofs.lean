@@ -12,8 +12,10 @@ public import OSR.Registry
 public import OSR.Rubi.C2.S2_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec3
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -129,18 +131,18 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at b = 1, c = 1, d = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi22r1_counterexample_real and rubi22r1_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule1_listRule1_counterexample_real : ¬ rule1_listRule1.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule1_listRule1.conditions rule1_listRule1.body rule1_listRule1.result rule1_listRule1.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" then 1 else 0) (1 : ℝ) (by simp [rule1_listRule1, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [rule1_listRule1, Defined, eval, Interp.real, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num) ⟨rule1_listRule1.integrals[0]!, by simp [rule1_listRule1], ?_⟩
+  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" then 1 else 0) (1 : ℝ) (by simp [rule1_listRule1, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [rule1_listRule1, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num) ⟨rule1_listRule1.integrals[0]!, by simp [rule1_listRule1], ?_⟩
   intro h
-  simp [rule1_listRule1, Defined, eval, Interp.real, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] at h <;> norm_num at h
+  simp [rule1_listRule1, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] at h <;> norm_num at h
 
 /-- counterexample: at b = 1, c = 1, d = 1, e = 1, f = 1, m = 1, n = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the residual integrand 1 is not defined at x = 1 (Lean theorems rubi22r1_counterexample_real and rubi22r1_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule1_listRule1_counterexample_complex : ¬ rule1_listRule1.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" rule1_listRule1.conditions rule1_listRule1.body rule1_listRule1.result rule1_listRule1.integrals
-  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" then 1 else 0) (1 : ℂ) (by simp [rule1_listRule1, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [rule1_listRule1, Defined, eval, Interp.complex, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num) ⟨rule1_listRule1.integrals[0]!, by simp [rule1_listRule1], ?_⟩
+  refine not_antiderivRecHolds_integrand (fun s => if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "m" ∨ s = "n" then 1 else 0) (1 : ℂ) (by simp [rule1_listRule1, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [rule1_listRule1, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num) ⟨rule1_listRule1.integrals[0]!, by simp [rule1_listRule1], ?_⟩
   intro h
-  simp [rule1_listRule1, Defined, eval, Interp.complex, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] at h <;> norm_num at h
+  simp [rule1_listRule1, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] at h <;> norm_num at h
 
 end
 
@@ -161,9 +163,6 @@ theorem undefinedResult (I : Interp 𝕜) (F G H : Expr) (cs : List Cond)
   subst i
   simpa [k] using (hasDerivAt_id' t).const_mul k
 
-theorem complex_lt (a b : ℂ) :
-    Interp.complex.lt a b ↔ a.im = 0 ∧ b.im = 0 ∧ a.re < b.re := Iff.rfl
-
 /-- Release 2.2 #1 at `a = -2`, `d = 1`, `m = 2` (other metavariables 0): `(b f g n ln F)⁻¹` is
 undefined. -/
 theorem rule1_counterexample_complex : ¬ rule1.Holds .complex := by
@@ -173,7 +172,7 @@ theorem rule1_counterexample_complex : ¬ rule1.Holds .complex := by
   have im : Interp.complex.toInt? (-1) = some (-1) := (Interp.complex.toInt?_eq _ _).2 (by simp)
   apply undefinedResult Interp.complex _ _ _ _
     (fun s => if s = "a" then -2 else if s = "d" then 1 else if s = "m" then 2 else 0) 1
-  · norm_num [rule1, Cond.Holds, Defined, eval, i0, i1, i2, im, complex_lt]
+  · norm_num [rule1, Cond.Holds, Defined, eval, i0, i1, i2, im, Toolkit.complex_lt_iff]
   · filter_upwards with v
     norm_num [rule1, Defined, eval, i0, i1, i2, im]
   · intro Φ

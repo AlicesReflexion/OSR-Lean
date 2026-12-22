@@ -29,52 +29,6 @@ public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.BinomialPrimitive
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.Final322LateAlgebra
-public import OSR.Handoff.Final322Mobius
-public import OSR.Handoff.FinalAlgSupport
-public import OSR.Handoff.FinalInverseLocal
-public import OSR.Handoff.FinalInverseSupport
-public import OSR.Handoff.FinalRadicalChart
-public import OSR.Handoff.FinalRadicalDouble
-public import OSR.Handoff.FinalSubst
-public import OSR.Handoff.HyperbolicRepairDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp37LogBoundary
-public import OSR.Handoff.Lp41HyperAngles
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
-public import OSR.Handoff.Lp45ElementaryPowers
-public import OSR.Handoff.Lp45RepeatedQuadraticKernel
-public import OSR.Handoff.Lp46AlgebraKernels
-public import OSR.Handoff.Lp46ElementarySlopes
-public import OSR.Handoff.Lp46LogChain
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
-public import OSR.Handoff.Lp52LogKernel
-public import OSR.Handoff.Lp52LogScale
-public import OSR.Handoff.Lp52LogWeights
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.Next2Rubi676Support
-public import OSR.Handoff.NextInvLocal
-public import OSR.Handoff.NextInvPowers
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.NextOosSupport
-public import OSR.Handoff.ReauthRealDerivatives
-public import OSR.Handoff.SourceComplexWitness
-public import OSR.Handoff.Trig4142Primitive
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.Handoff.TrigPowerShift
-public import OSR.Handoff.TrigRecThree
-public import OSR.Handoff.TrinomialSupport
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -89,35 +43,15 @@ public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.AffineTransfer
-public import OSR.Toolkit.IntegrationRec
-public import OSR.Toolkit.IntegrationRec13
-public import OSR.Toolkit.IntegrationRec201
-public import OSR.Toolkit.IntegrationRec3
-public import OSR.Toolkit.IntegrationRec41
-public import OSR.Toolkit.IntegrationRec45
-public import OSR.Toolkit.IntegrationRec5
-public import OSR.Toolkit.IntegrationRec58
-public import OSR.Toolkit.IntegrationRec93
-public import OSR.Toolkit.LocalSimp.ComplexSourcesA
-public import OSR.Toolkit.Lp61Cx1
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_1_1_3
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.IntegrationRec
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Statements.LinearSplit
-public import OSR.Toolkit.Statements.LinearTransfer
-public import OSR.Toolkit.Statements.NumeratorReduction
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp50AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp51AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.ComplexSquareRoots
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -265,7 +199,7 @@ theorem linearTransfer_holds (C : Calc I) : listRule8_linearTimesTwoPowersTransf
   norm_num [listRule8_linearTimesTwoPowersTransfer, Toolkit.Statements.linearParts_affine, Defined, eval, hn, hp] at h0
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals norm_num [listRule8_linearTimesTwoPowersTransfer, Toolkit.Statements.pairOfPowers, Toolkit.Statements.linearParts_affine, Toolkit.Statements.offset, Toolkit.Statements.ratio, Toolkit.Statements.increment,
-    Defined, Ok, eval, Expr.varList, hn, hp, Toolkit.affineTransfer_readNext hn, Toolkit.affineTransfer_readInv, hd]
+    Defined, Ok, eval, Expr.varList, hn, hp, Toolkit.affineTransfer_readNext hn, Toolkit.toInt_neg_one, hd]
   all_goals try solve | grind -ring
   rw [Toolkit.raisePower _ n h0.1, Toolkit.exchange (env "c") _ (env "a") (env "b") t hd]
   ring
@@ -279,7 +213,7 @@ theorem listRule8_linearTimesTwoPowersTransfer_complex : listRule8_linearTimesTw
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesA_intAtP9 _root_.OSR.Toolkit.complexSourcesA_intAtP8 _root_.OSR.Toolkit.complexSourcesA_intAtP7 _root_.OSR.Toolkit.complexSourcesA_intAtP6 _root_.OSR.Toolkit.complexSourcesA_intAtP5 _root_.OSR.Toolkit.complexSourcesA_intAtP4 _root_.OSR.Toolkit.complexSourcesA_intAtP3 _root_.OSR.Toolkit.complexSourcesA_intAtP2 _root_.OSR.Toolkit.complexSourcesA_intAtP14 _root_.OSR.Toolkit.complexSourcesA_intAtP13 _root_.OSR.Toolkit.complexSourcesA_intAtP12 _root_.OSR.Toolkit.complexSourcesA_intAtP11 _root_.OSR.Toolkit.complexSourcesA_intAtP10 _root_.OSR.Toolkit.complexSourcesA_intAtP1 _root_.OSR.Toolkit.complexSourcesA_intAtP0 _root_.OSR.Toolkit.complexSourcesA_intAtN9 _root_.OSR.Toolkit.complexSourcesA_intAtN8 _root_.OSR.Toolkit.complexSourcesA_intAtN7 _root_.OSR.Toolkit.complexSourcesA_intAtN6 _root_.OSR.Toolkit.complexSourcesA_intAtN5 _root_.OSR.Toolkit.complexSourcesA_intAtN4 _root_.OSR.Toolkit.complexSourcesA_intAtN3 _root_.OSR.Toolkit.complexSourcesA_intAtN2 _root_.OSR.Toolkit.complexSourcesA_intAtN14 _root_.OSR.Toolkit.complexSourcesA_intAtN13 _root_.OSR.Toolkit.complexSourcesA_intAtN12 _root_.OSR.Toolkit.complexSourcesA_intAtN11 _root_.OSR.Toolkit.complexSourcesA_intAtN10 _root_.OSR.Toolkit.complexSourcesA_intAtN1 _root_.OSR.Toolkit.complexSourcesA_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesA_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesA_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesA_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -340,9 +274,9 @@ theorem listRule20_counterexample_complex : ¬ listRule20.Holds .complex := by
   have iv10 : intValue? (10 : ℂ) = some (10) := (intValue?_eq _ _).2 (by norm_num)
   have iv11 : intValue? (11 : ℂ) = some (11) := (intValue?_eq _ _).2 (by norm_num)
   have iv12 : intValue? (12 : ℂ) = some (12) := (intValue?_eq _ _).2 (by norm_num)
-  refine not_antiderivSubstHolds_integrand (fun s => if s = "a" then (1 : ℂ) else if s = "d" then (-3 : ℂ) else if s = "e" then (4 : ℂ) else 0) (-1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "a" then (1 : ℂ) else if s = "d" then (-3 : ℂ) else if s = "e" then (4 : ℂ) else 0) (-1 : ℂ) listRule20.body (by simp [listRule20, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, cx_sin_one, cx_cos_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [listRule20, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, cx_sin_one, cx_cos_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done)))) ⟨_, List.mem_cons_self, ?_⟩
-  · simp [listRule20, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, cx_sin_one, cx_cos_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
-  · simp [listRule20, Defined, eval, Interp.complex, substAt, List.lookup, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.lp61Cx1_cx_sqrt_eq_zero, Toolkit.lp61Cx1_cx_sqrt_one, cx_sin_one, cx_cos_one, Toolkit.lp61Cx1_cx_sqrt_2, Toolkit.lp61Cx1_cx_sqrt_inv_2, cx_sin_2, cx_cos_2, Toolkit.lp61Cx1_cx_sqrt_3, Toolkit.lp61Cx1_cx_sqrt_inv_3, cx_sin_3, cx_cos_3, Toolkit.lp61Cx1_cx_sqrt_4, Toolkit.lp61Cx1_cx_sqrt_inv_4, cx_sin_4, cx_cos_4, Toolkit.lp61Cx1_cx_sqrt_5, Toolkit.lp61Cx1_cx_sqrt_inv_5, cx_sin_5, cx_cos_5, Toolkit.lp61Cx1_cx_sqrt_6, Toolkit.lp61Cx1_cx_sqrt_inv_6, cx_sin_6, cx_cos_6, Toolkit.lp61Cx1_cx_sqrt_7, Toolkit.lp61Cx1_cx_sqrt_inv_7, cx_sin_7, cx_cos_7, Toolkit.lp61Cx1_cx_sqrt_8, Toolkit.lp61Cx1_cx_sqrt_inv_8, cx_sin_8, cx_cos_8, Toolkit.lp61Cx1_cx_sqrt_9, Toolkit.lp61Cx1_cx_sqrt_inv_9, cx_sin_9, cx_cos_9, Toolkit.lp61Cx1_cx_sqrt_10, Toolkit.lp61Cx1_cx_sqrt_inv_10, cx_sin_10, cx_cos_10, Toolkit.lp61Cx1_cx_sqrt_11, Toolkit.lp61Cx1_cx_sqrt_inv_11, cx_sin_11, cx_cos_11, Toolkit.lp61Cx1_cx_sqrt_12, Toolkit.lp61Cx1_cx_sqrt_inv_12, cx_sin_12, cx_cos_12, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  refine not_antiderivSubstHolds_integrand (fun s => if s = "a" then (1 : ℂ) else if s = "d" then (-3 : ℂ) else if s = "e" then (4 : ℂ) else 0) (-1 : ℂ) ?_ (eventually_defined Calc.complex "x" (fun s => if s = "a" then (1 : ℂ) else if s = "d" then (-3 : ℂ) else if s = "e" then (4 : ℂ) else 0) (-1 : ℂ) listRule20.body (by simp [listRule20, Ok, Calc.complex, Defined, eval, Expr.varList, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, Complex.mem_slitPlane_iff] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSin_one, Toolkit.complexCos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSin_two, Toolkit.complexCos_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSin_three, Toolkit.complexCos_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSin_four, Toolkit.complexCos_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSin_five, Toolkit.complexCos_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSin_six, Toolkit.complexCos_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSin_seven, Toolkit.complexCos_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSin_eight, Toolkit.complexCos_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSin_nine, Toolkit.complexCos_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSin_ten, Toolkit.complexCos_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSin_eleven, Toolkit.complexCos_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, Toolkit.complexSin_twelve, Toolkit.complexCos_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))) (by simp [listRule20, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSin_one, Toolkit.complexCos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSin_two, Toolkit.complexCos_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSin_three, Toolkit.complexCos_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSin_four, Toolkit.complexCos_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSin_five, Toolkit.complexCos_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSin_six, Toolkit.complexCos_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSin_seven, Toolkit.complexCos_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSin_eight, Toolkit.complexCos_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSin_nine, Toolkit.complexCos_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSin_ten, Toolkit.complexCos_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSin_eleven, Toolkit.complexCos_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, Toolkit.complexSin_twelve, Toolkit.complexCos_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done)))) ⟨_, List.mem_cons_self, ?_⟩
+  · simp [listRule20, Cond.Holds, Defined, eval, Interp.complex, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSin_one, Toolkit.complexCos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSin_two, Toolkit.complexCos_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSin_three, Toolkit.complexCos_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSin_four, Toolkit.complexCos_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSin_five, Toolkit.complexCos_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSin_six, Toolkit.complexCos_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSin_seven, Toolkit.complexCos_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSin_eight, Toolkit.complexCos_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSin_nine, Toolkit.complexCos_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSin_ten, Toolkit.complexCos_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSin_eleven, Toolkit.complexCos_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, Toolkit.complexSin_twelve, Toolkit.complexCos_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
+  · simp [listRule20, Defined, eval, Interp.complex, substAt, List.lookup, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12, Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero] <;> (try first | (norm_num; done) | (norm_num [Complex.ext_iff]; done) | (simp [Complex.ext_iff]; done) | (norm_num [Complex.ext_iff, Complex.mem_slitPlane_iff]; done) | (constructor <;> norm_num [Complex.ext_iff]) | (refine ⟨?_, ?_⟩ <;> norm_num [Complex.ext_iff]) | grind | (simp only [Toolkit.complexSqrt_eq_zero, Toolkit.complexSqrt_one, Toolkit.complexSin_one, Toolkit.complexCos_one, Toolkit.complexSqrt_two, Toolkit.complexSqrt_inv_two, Toolkit.complexSin_two, Toolkit.complexCos_two, Toolkit.complexSqrt_three, Toolkit.complexSqrt_inv_three, Toolkit.complexSin_three, Toolkit.complexCos_three, Toolkit.complexSqrt_four, Toolkit.complexSqrt_inv_four, Toolkit.complexSin_four, Toolkit.complexCos_four, Toolkit.complexSqrt_five, Toolkit.complexSqrt_inv_five, Toolkit.complexSin_five, Toolkit.complexCos_five, Toolkit.complexSqrt_six, Toolkit.complexSqrt_inv_six, Toolkit.complexSin_six, Toolkit.complexCos_six, Toolkit.complexSqrt_seven, Toolkit.complexSqrt_inv_seven, Toolkit.complexSin_seven, Toolkit.complexCos_seven, Toolkit.complexSqrt_eight, Toolkit.complexSqrt_inv_eight, Toolkit.complexSin_eight, Toolkit.complexCos_eight, Toolkit.complexSqrt_nine, Toolkit.complexSqrt_inv_nine, Toolkit.complexSin_nine, Toolkit.complexCos_nine, Toolkit.complexSqrt_ten, Toolkit.complexSqrt_inv_ten, Toolkit.complexSin_ten, Toolkit.complexCos_ten, Toolkit.complexSqrt_eleven, Toolkit.complexSqrt_inv_eleven, Toolkit.complexSin_eleven, Toolkit.complexCos_eleven, Toolkit.complexSqrt_twelve, Toolkit.complexSqrt_inv_twelve, Toolkit.complexSin_twelve, Toolkit.complexCos_twelve, FnC.sec, FnC.csc, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_eq_zero, ne_eq, one_div, inv_eq_zero, not_false_eq_true]; first | (norm_num; done) | (first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (norm_num [Real.sqrt_eq_zero']; done) | (positivity))) | (norm_num [Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]; done))
 
 end
 
@@ -367,7 +301,7 @@ theorem squareTransfer_holds (C : Calc I) : listRule19_transfer.HoldsIn I := by
   norm_num [listRule19_transfer, Toolkit.Statements.linearParts_affine, Defined, eval, hn, hp, two] at h0
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals norm_num [listRule19_transfer, Toolkit.Statements.numerator, Toolkit.Statements.linearParts_affine, Toolkit.Statements.offset, Toolkit.Statements.ratio, Toolkit.Statements.increment,
-    Defined, Ok, eval, Expr.varList, hn, hp, Toolkit.affineTransfer_readNext hn, Toolkit.affineTransfer_readInv, hd, two]
+    Defined, Ok, eval, Expr.varList, hn, hp, Toolkit.affineTransfer_readNext hn, Toolkit.toInt_neg_one, hd, two]
   all_goals try solve | grind -ring
   rw [Toolkit.raisePower _ n h0.1]
   linear_combination (env "a" + env "b"*t) * (env "c" + env "d"*t)^n *
@@ -431,7 +365,7 @@ theorem linTwoPow_not (I : Interp 𝕜) (h2 : (2 : 𝕜) ≠ 0) :
     (by simp [listRule8_linearTimesTwoPowers, Cond.Holds, Defined, eval, h2]) (Eventually.of_forall fun _ => ?_)
     (fun _ w => w * eval I (Function.update (fun s => if s = "c" then 1 else 0) "x" 0) Toolkit.Statements.Helpers.twoPow)
     ?_ ?_
-  · simp [listRule8_linearTimesTwoPowers, Defined, eval, Toolkit.integrationRec_toInt?_zero]
+  · simp [listRule8_linearTimesTwoPowers, Defined, eval, Toolkit.toInt_zero]
   · simp only [listRule8_linearTimesTwoPowers, List.mem_cons, List.not_mem_nil, or_false, forall_eq]
     exact hasDerivAt_mul_const _
   · intro h
@@ -458,34 +392,34 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at c = 1, e = 1, f = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r2_counterexample_real and rubi1113r2_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule2_counterexample_real : ¬ listRule2.Holds .real := by
   show ¬ AntiderivHoldsUnder Interp.real "x" listRule2.conditions listRule2.body listRule2.result
-  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℝ) (by simp [listRule2, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule2, Defined, eval, Interp.real, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℝ) (by simp [listRule2, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4])
+    (Eventually.of_forall fun w => by simp [listRule2, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, ivm6, ivex2, ivexm6, ivexm1, ivexm4]) ?_
   intro h
-  simp [listRule2, Defined, eval, Interp.real, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] at h <;> norm_num at h
+  simp [listRule2, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
 
 /-- counterexample: at c = 1, e = 1, f = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r2_counterexample_real and rubi1113r2_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule2_counterexample_complex : ¬ listRule2.Holds .complex := by
   show ¬ AntiderivHoldsUnder Interp.complex "x" listRule2.conditions listRule2.body listRule2.result
-  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℂ) (by simp [listRule2, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_ivm6, Toolkit.integrationRec13_ivex2, Toolkit.integrationRec13_ivexm6, Toolkit.integrationRec13_ivexm1, Toolkit.integrationRec13_ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule2, Defined, eval, Interp.complex, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_ivm6, Toolkit.integrationRec13_ivex2, Toolkit.integrationRec13_ivexm6, Toolkit.integrationRec13_ivexm1, Toolkit.integrationRec13_ivexm4]) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℂ) (by simp [listRule2, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
+    (Eventually.of_forall fun w => by simp [listRule2, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four]) ?_
   intro h
-  simp [listRule2, Defined, eval, Interp.complex, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] at h <;> norm_num at h
+  simp [listRule2, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
 
 /-- counterexample: at c = 1, e = 1, f = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r9_counterexample_real and rubi1113r9_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule9_counterexample_real : ¬ listRule9.Holds .real := by
   show ¬ AntiderivHoldsUnder Interp.real "x" listRule9.conditions listRule9.body listRule9.result
-  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℝ) (by simp [listRule9, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_ivm6, Toolkit.integrationRec13_ivex2, Toolkit.integrationRec13_ivexm6, Toolkit.integrationRec13_ivexm1, Toolkit.integrationRec13_ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule9, Defined, eval, Interp.real, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_ivm6, Toolkit.integrationRec13_ivex2, Toolkit.integrationRec13_ivexm6, Toolkit.integrationRec13_ivexm1, Toolkit.integrationRec13_ivexm4]) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℝ) (by simp [listRule9, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
+    (Eventually.of_forall fun w => by simp [listRule9, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four]) ?_
   intro h
-  simp [listRule9, Defined, eval, Interp.real, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] at h <;> norm_num at h
+  simp [listRule9, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
 
 /-- counterexample: at c = 1, e = 1, f = 1, n = 1, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r9_counterexample_real and rubi1113r9_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule9_counterexample_complex : ¬ listRule9.Holds .complex := by
   show ¬ AntiderivHoldsUnder Interp.complex "x" listRule9.conditions listRule9.body listRule9.result
-  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℂ) (by simp [listRule9, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_ivm6, Toolkit.integrationRec13_ivex2, Toolkit.integrationRec13_ivexm6, Toolkit.integrationRec13_ivexm1, Toolkit.integrationRec13_ivexm4])
-    (Eventually.of_forall fun w => by simp [listRule9, Defined, eval, Interp.complex, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_ivm6, Toolkit.integrationRec13_ivex2, Toolkit.integrationRec13_ivexm6, Toolkit.integrationRec13_ivexm1, Toolkit.integrationRec13_ivexm4]) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "n" ∨ s = "p" then 1 else 0) (1 : ℂ) (by simp [listRule9, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
+    (Eventually.of_forall fun w => by simp [listRule9, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four]) ?_
   intro h
-  simp [listRule9, Defined, eval, Interp.complex, Toolkit.integrationRec13_iv0, Toolkit.integrationRec13_iv1, Toolkit.integrationRec13_iv2, Toolkit.integrationRec13_iv3, Toolkit.integrationRec13_iv4, Toolkit.integrationRec13_ivm1, Toolkit.integrationRec13_ivm2, Toolkit.integrationRec13_ivm3, Toolkit.integrationRec13_ivnat, Toolkit.integrationRec13_ivneg] at h <;> norm_num at h
+  simp [listRule9, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] at h <;> norm_num at h
 
 end
 
@@ -607,11 +541,11 @@ theorem integrationRec201_rubi1113r19Nondeg_holds (I : Interp K) :
   rcases hkn : I.toInt? (env "n") with _ | n
   · exfalso
     have h := hF.self_of_nhds
-    simp [listRule19_nondegenerate, Defined, eval, hkn, Toolkit.integrationRec201_int_two] at h
+    simp [listRule19_nondegenerate, Defined, eval, hkn, Toolkit.toInt_two] at h
   rcases hkp : I.toInt? (env "p") with _ | p
   · exfalso
     have h := hF.self_of_nhds
-    simp [listRule19_nondegenerate, Defined, eval, hkp, Toolkit.integrationRec201_int_two] at h
+    simp [listRule19_nondegenerate, Defined, eval, hkp, Toolkit.toInt_two] at h
   have hn : env "n" = (n : K) := (I.toInt?_eq _ _).1 hkn
   have hp : env "p" = (p : K) := (I.toInt?_eq _ _).1 hkp
   have hkn1 : I.toInt? (env "n" + 1) = some (n + 1) :=
@@ -622,7 +556,7 @@ theorem integrationRec201_rubi1113r19Nondeg_holds (I : Interp K) :
       (n < 0 → env "c" + env "d" * w ≠ 0) ∧
       (p < 0 → env "e" + env "f" * w ≠ 0) := by
     intro w h
-    simp [listRule19_nondegenerate, Defined, eval, hkn, hkp, Toolkit.integrationRec201_int_two] at h
+    simp [listRule19_nondegenerate, Defined, eval, hkn, hkp, Toolkit.toInt_two] at h
     exact h
   have ht := hD t hF.self_of_nhds
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -630,11 +564,11 @@ theorem integrationRec201_rubi1113r19Nondeg_holds (I : Interp K) :
     subst hi
     filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [Defined, eval, hkn, hkp, Toolkit.integrationRec201_int_two]
+    simp [Defined, eval, hkn, hkp, Toolkit.toInt_two]
     exact h
   · filter_upwards [hF] with w hw
     have h := hD w hw
-    simp [listRule19_nondegenerate, Defined, eval, recEnv, hkn1, hkp1, Toolkit.integrationRec201_int_neg_one, hd]
+    simp [listRule19_nondegenerate, Defined, eval, recEnv, hkn1, hkp1, Toolkit.toInt_neg_one, hd]
     exact ⟨fun h' => h.1 (by omega), fun h' => h.2 (by omega)⟩
   · simp only [listRule19_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hE : ∀ w, eval I (recEnv env (listRule19_nondegenerate.integrals.map (·.1)) Φ "x" w)
@@ -643,12 +577,12 @@ theorem integrationRec201_rubi1113r19Nondeg_holds (I : Interp K) :
         (env "e" + env "f" * w) ^ (p + 1) + Φ "I1" w) *
         (env "d" * env "f" * (env "n" + env "p" + 3))⁻¹ := by
       intro w
-      simp [listRule19_nondegenerate, eval, recEnv, hkn1, hkp1, Toolkit.integrationRec201_int_neg_one]
+      simp [listRule19_nondegenerate, eval, recEnv, hkn1, hkp1, Toolkit.toInt_neg_one]
       ring
     have hEF : eval I (Function.update env "x" t) listRule19_nondegenerate.body =
       (env "a" + env "b" * t) ^ 2 * (env "c" + env "d" * t) ^ n *
         (env "e" + env "f" * t) ^ p := by
-      simp [listRule19_nondegenerate, eval, hkn, hkp, Toolkit.integrationRec201_int_two]
+      simp [listRule19_nondegenerate, eval, hkn, hkp, Toolkit.toInt_two]
     rw [hEF, show (fun w => eval I (recEnv env (listRule19_nondegenerate.integrals.map (·.1)) Φ "x" w)
       listRule19_nondegenerate.result) = fun w =>
       (env "b" * (env "a" + env "b" * w) * (env "c" + env "d" * w) ^ (n + 1) *
@@ -671,14 +605,14 @@ theorem integrationRec201_rubi1113r19Nondeg_holds (I : Interp K) :
             (env "d" * env "e" * (env "n" + 1) + env "c" * env "f" * (env "p" + 1))) +
           env "b" * (env "a" * env "d" * env "f" * (env "n" + env "p" + 4) -
             env "b" * (env "d" * env "e" * (env "n" + 2) + env "c" * env "f" * (env "p" + 2))) * t)) t := by
-      simpa [listRule19_nondegenerate, eval, hkn, hkp, Toolkit.integrationRec201_int_two, sub_eq_add_neg] using hΦ
+      simpa [listRule19_nondegenerate, eval, hkn, hkp, Toolkit.toInt_two, sub_eq_add_neg] using hΦ
     refine ((((((hasDerivAt_id' t).const_mul (env "b")).const_add (env "a")).const_mul (env "b")).mul
       (HasDerivAt.comp t (hasDerivAt_zpow (n + 1) _ hu1)
         (((hasDerivAt_id' t).const_mul (env "d")).const_add (env "c")))).mul
       (HasDerivAt.comp t (hasDerivAt_zpow (p + 1) _ hv1)
         (((hasDerivAt_id' t).const_mul (env "f")).const_add (env "e")))).add hI |>.mul_const _ |>.congr_deriv ?_
     simp only [Function.comp_def, Pi.mul_apply, add_sub_cancel_right]
-    rw [Toolkit.integrationRec201_zsucc _ _ hu, Toolkit.integrationRec201_zsucc _ _ hv]
+    rw [Toolkit.zpow_add_one_of _ _ hu, Toolkit.zpow_add_one_of _ _ hv]
     rw [hn, hp] at hd ⊢
     push_cast at hd ⊢
     rw [mul_inv_eq_iff_eq_mul₀ hd]
@@ -703,24 +637,24 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at a = 2, c = 2, f = 2, p = 2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r13_counterexample_real and rubi1113r13_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule13_counterexample_real : ¬ listRule13.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" listRule13.conditions listRule13.body listRule13.result listRule13.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "c" ∨ s = "f" ∨ s = "p" then 2 else 0) (1 : ℝ) (by simp [listRule13, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule13, Defined, eval, Interp.real, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num)
+  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "c" ∨ s = "f" ∨ s = "p" then 2 else 0) (1 : ℝ) (by simp [listRule13, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [listRule13, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num)
     (fun h w => w * (((listRule13.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "a" ∨ s = "c" ∨ s = "f" ∨ s = "p" then 2 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [listRule13, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [listRule13, Defined, eval, Interp.real, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3, recEnv] at h <;> norm_num at h
+    simp [listRule13, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at a = 2, c = 2, f = 2, p = 2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r13_counterexample_real and rubi1113r13_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule13_counterexample_complex : ¬ listRule13.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" listRule13.conditions listRule13.body listRule13.result listRule13.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "c" ∨ s = "f" ∨ s = "p" then 2 else 0) (1 : ℂ) (by simp [listRule13, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule13, Defined, eval, Interp.complex, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3] <;> first | positivity | norm_num)
+  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "c" ∨ s = "f" ∨ s = "p" then 2 else 0) (1 : ℂ) (by simp [listRule13, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [listRule13, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three] <;> first | positivity | norm_num)
     (fun h w => w * (((listRule13.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "a" ∨ s = "c" ∨ s = "f" ∨ s = "p" then 2 else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
   · simp only [listRule13, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [listRule13, Defined, eval, Interp.complex, Toolkit.integrationRec3_iv0, Toolkit.integrationRec3_iv1, Toolkit.integrationRec3_iv2, Toolkit.integrationRec3_iv3, Toolkit.integrationRec3_iv4, Toolkit.integrationRec3_ivm1, Toolkit.integrationRec3_ivm2, Toolkit.integrationRec3_ivm3, recEnv] at h <;> norm_num at h
+    simp [listRule13, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, recEnv] at h <;> norm_num at h
 
 end
 
@@ -789,7 +723,7 @@ theorem rubi1113r2Nondeg_holds (I : Interp 𝕜) :
   have hDG : ∀ w, (j < 0 → env "c" + env "d" * w ≠ 0) → (q < 0 → env "e" + env "f" * w ≠ 0) →
       Defined I (Function.update env "x" w) listRule2_nondegenerate.result := by
     intro w h1 h2
-    simp [listRule2_nondegenerate, Defined, eval, hkn1, hkp1, Toolkit.integrationRec41_toInt?_neg_one, hK]
+    simp [listRule2_nondegenerate, Defined, eval, hkn1, hkp1, Toolkit.toInt_neg_one, hK]
     exact ⟨fun h => h1 (by omega), fun h => h2 (by omega)⟩
   have ht := hD t hF.self_of_nhds
   refine ⟨?_, ?_⟩
@@ -799,7 +733,7 @@ theorem rubi1113r2Nondeg_holds (I : Interp 𝕜) :
         env "b" * ((env "c" + env "d" * w) ^ (j + 1) * (env "e" + env "f" * w) ^ (q + 1)) *
           (env "d" * env "f" * (env "n" + env "p" + 2))⁻¹ := by
       intro w
-      simp [listRule2_nondegenerate, eval, hkn1, hkp1, Toolkit.integrationRec41_toInt?_neg_one, mul_assoc]
+      simp [listRule2_nondegenerate, eval, hkn1, hkp1, Toolkit.toInt_neg_one, mul_assoc]
     have hEF : eval I (Function.update env "x" t) listRule2_nondegenerate.body =
         (env "a" + env "b" * t) * (env "c" + env "d" * t) ^ j * (env "e" + env "f" * t) ^ q := by
       simp [listRule2_nondegenerate, eval, hkn, hkp]
@@ -828,7 +762,7 @@ theorem rubi1113r2Nondeg_holds (I : Interp 𝕜) :
         (((hasDerivAt_id' t).const_mul (env "f")).const_add (env "e")))).const_mul
           (env "b")).mul_const _).congr_deriv ?_
     simp only [Function.comp_def, add_sub_cancel_right]
-    rw [Toolkit.integrationRec41_zpow_succ_of _ _ hC0, Toolkit.integrationRec41_zpow_succ_of _ _ hE0]
+    rw [Toolkit.zpow_add_one_of _ _ hC0, Toolkit.zpow_add_one_of _ _ hE0]
     generalize (env "c" + env "d" * t) ^ j = X
     generalize (env "e" + env "f" * t) ^ q = Y
     rw [hn, hp] at hK heq ⊢
@@ -882,10 +816,10 @@ theorem rubi1113r9Nondeg_holds (I : Interp 𝕜) :
   intro env hc t hF
   have hW : (env "d" ^ 2 * env "f" ^ 2 * (env "n" + env "p" + 2) * (env "n" + env "p" + 3)) ≠ 0 := by
     have h := hc (.ne (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.var "f") (.int 2))) (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 2))) (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 3))) (.int 0)) (by simp [listRule9_nondegenerate])
-    simpa [Cond.Holds, Defined, eval, Toolkit.integrationRec45_toInt?_two] using h
+    simpa [Cond.Holds, Defined, eval, Toolkit.toInt_two] using h
   have h1 : env "d" * env "f" * (env "n" + env "p" + 2) * (env "a" ^ 2 * env "d" * env "f" * (env "n" + env "p" + 3) + -1 * env "b" * (env "b" * env "c" * env "e" + env "a" * (env "d" * env "e" * (env "n" + 1) + env "c" * env "f" * (env "p" + 1)))) + -1 * env "b" * (env "d" * env "e" * (env "n" + 1) + env "c" * env "f" * (env "p" + 1)) * (env "a" * env "d" * env "f" * (env "n" + env "p" + 4) + -1 * env "b" * (env "d" * env "e" * (env "n" + 2) + env "c" * env "f" * (env "p" + 2))) = 0 := by
     have h := hc (.eq (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 2))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 3))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "e")) (.app2 .mul (.var "a") (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.var "p") (.int 1))))))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.var "p") (.int 1))))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.var "f")) (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 4))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.app2 .add (.var "n") (.int 2))) (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.var "p") (.int 2)))))))) (.int 0)) (by simp [listRule9_nondegenerate])
-    simpa [Cond.Holds, Defined, eval, Toolkit.integrationRec45_toInt?_two] using h
+    simpa [Cond.Holds, Defined, eval, Toolkit.toInt_two] using h
   rcases hkn : I.toInt? (env "n") with _ | j
   · exfalso
     have h := hF.self_of_nhds
@@ -903,14 +837,14 @@ theorem rubi1113r9Nondeg_holds (I : Interp 𝕜) :
   have hD : ∀ w, Defined I (Function.update env "x" w) listRule9_nondegenerate.body →
       (j < 0 → (env "c" + env "d" * w) ≠ 0) ∧ (q < 0 → (env "e" + env "f" * w) ≠ 0) := by
     intro w h
-    simp [listRule9_nondegenerate, Defined, eval, hkn, hkp, Toolkit.integrationRec45_toInt?_two] at h
+    simp [listRule9_nondegenerate, Defined, eval, hkn, hkp, Toolkit.toInt_two] at h
     tauto
   have hDG : ∀ w, (j < 0 → (env "c" + env "d" * w) ≠ 0) → (q < 0 → (env "e" + env "f" * w) ≠ 0) →
       Defined I (Function.update env "x" w) listRule9_nondegenerate.result := by
     intro w h1 h2
     have hW' := hW
     simp only [mul_ne_zero_iff] at hW'
-    simp [listRule9_nondegenerate, Defined, eval, hkn1, hkp1, Toolkit.integrationRec45_toInt?_neg_one, Toolkit.integrationRec45_toInt?_two]
+    simp [listRule9_nondegenerate, Defined, eval, hkn1, hkp1, Toolkit.toInt_neg_one, Toolkit.toInt_two]
     exact ⟨⟨fun h => h1 (by omega), fun h => h2 (by omega)⟩,
       ⟨⟨fun h0 => hW'.1.1.1 (by rw [h0]; ring), fun h0 => hW'.1.1.2 (by rw [h0]; ring)⟩,
         hW'.1.2⟩, hW'.2⟩
@@ -921,10 +855,10 @@ theorem rubi1113r9Nondeg_holds (I : Interp 𝕜) :
   · have hE : ∀ w, eval I (Function.update env "x" w) listRule9_nondegenerate.result =
         env "b" * (env "c" + env "d" * w) ^ (j + 1) * (env "e" + env "f" * w) ^ (q + 1) * ((2 * env "a" * env "d" * env "f" * (env "n" + env "p" + 3) + -1 * env "b" * (env "d" * env "e" * (env "n" + 2) + env "c" * env "f" * (env "p" + 2))) + (env "b" * env "d" * env "f" * (env "n" + env "p" + 2)) * w) * (env "d" ^ 2 * env "f" ^ 2 * (env "n" + env "p" + 2) * (env "n" + env "p" + 3))⁻¹ := by
       intro w
-      simp [listRule9_nondegenerate, eval, hkn1, hkp1, Toolkit.integrationRec45_toInt?_neg_one, Toolkit.integrationRec45_toInt?_two]
+      simp [listRule9_nondegenerate, eval, hkn1, hkp1, Toolkit.toInt_neg_one, Toolkit.toInt_two]
     have hEF : eval I (Function.update env "x" t) listRule9_nondegenerate.body =
         (env "a" + env "b" * t) ^ 2 * (env "c" + env "d" * t) ^ j * (env "e" + env "f" * t) ^ q := by
-      simp [listRule9_nondegenerate, eval, hkn, hkp, Toolkit.integrationRec45_toInt?_two]
+      simp [listRule9_nondegenerate, eval, hkn, hkp, Toolkit.toInt_two]
     rw [hEF, show (fun w => eval I (Function.update env "x" w) listRule9_nondegenerate.result) =
         fun w => env "b" * (env "c" + env "d" * w) ^ (j + 1) * (env "e" + env "f" * w) ^ (q + 1) * ((2 * env "a" * env "d" * env "f" * (env "n" + env "p" + 3) + -1 * env "b" * (env "d" * env "e" * (env "n" + 2) + env "c" * env "f" * (env "p" + 2))) + (env "b" * env "d" * env "f" * (env "n" + env "p" + 2)) * w) * (env "d" ^ 2 * env "f" ^ 2 * (env "n" + env "p" + 2) * (env "n" + env "p" + 3))⁻¹ from funext hE]
     have hC : (env "c" + env "d" * t) ≠ 0 ∨ 0 ≤ j + 1 := by
@@ -949,7 +883,7 @@ theorem rubi1113r9Nondeg_holds (I : Interp 𝕜) :
           (((hasDerivAt_id' t).const_mul (env "f")).const_add (env "e")))).mul
         (((hasDerivAt_id' t).const_mul (env "b" * env "d" * env "f" * (env "n" + env "p" + 2))).const_add (2 * env "a" * env "d" * env "f" * (env "n" + env "p" + 3) + -1 * env "b" * (env "d" * env "e" * (env "n" + 2) + env "c" * env "f" * (env "p" + 2))))).mul_const _).congr_deriv ?_
     simp only [Function.comp_def, add_sub_cancel_right, Pi.mul_apply]
-    rw [Toolkit.integrationRec45_zpow_succ_of _ _ hC0, Toolkit.integrationRec45_zpow_succ_of _ _ hE0]
+    rw [Toolkit.zpow_add_one_of _ _ hC0, Toolkit.zpow_add_one_of _ _ hE0]
     generalize (env "c" + env "d" * t) ^ j = X
     generalize (env "e" + env "f" * t) ^ q = Y
     simp only [hn, hp] at h1 hW ⊢
@@ -975,24 +909,24 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at a = 1, c = -2, e = 1, p = -2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r14_counterexample_real and rubi1113r14_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule14_counterexample_real : ¬ listRule14.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" listRule14.conditions listRule14.body listRule14.result listRule14.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "c" ∨ s = "p" then -2 else if s = "a" ∨ s = "e" then 1 else 0) (1 : ℝ) (by simp [listRule14, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule14, Defined, eval, Interp.real, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg] <;> first | positivity | norm_num)
+  refine not_antiderivRecHolds_result (fun s => if s = "c" ∨ s = "p" then -2 else if s = "a" ∨ s = "e" then 1 else 0) (1 : ℝ) (by simp [listRule14, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [listRule14, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num)
     (fun h w => w * (((listRule14.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "c" ∨ s = "p" then -2 else if s = "a" ∨ s = "e" then 1 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [listRule14, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [listRule14, Defined, eval, Interp.real, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg, recEnv] at h <;> norm_num at h
+    simp [listRule14, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at a = 1, c = -2, e = 1, p = -2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1113r14_counterexample_real and rubi1113r14_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem listRule14_counterexample_complex : ¬ listRule14.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" listRule14.conditions listRule14.body listRule14.result listRule14.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "c" ∨ s = "p" then -2 else if s = "a" ∨ s = "e" then 1 else 0) (1 : ℂ) (by simp [listRule14, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [listRule14, Defined, eval, Interp.complex, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg] <;> first | positivity | norm_num)
+  refine not_antiderivRecHolds_result (fun s => if s = "c" ∨ s = "p" then -2 else if s = "a" ∨ s = "e" then 1 else 0) (1 : ℂ) (by simp [listRule14, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [listRule14, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num)
     (fun h w => w * (((listRule14.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "c" ∨ s = "p" then -2 else if s = "a" ∨ s = "e" then 1 else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
   · simp only [listRule14, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [listRule14, Defined, eval, Interp.complex, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg, recEnv] at h <;> norm_num at h
+    simp [listRule14, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 end
 
@@ -1003,9 +937,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-theorem toInt?_four (I : Interp 𝕜) : I.toInt? (4 : 𝕜) = some 4 :=
-  (I.toInt?_eq _ _).2 (by simp)
 
 /-- **1.1.1.3 #13** with `b d (p - 1) ≠ 0` and `p > 1`: `f² (a + b x) (c + d x) + R(x) = b d (e + f x)²`. -/
 theorem rubi1113r13Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r) :
@@ -1032,7 +963,7 @@ theorem rubi1113r13Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
   have hD : ∀ w, Defined I (Function.update env "x" w) listRule13_nondegenerate.body →
       (k < 0 → (env "e" + env "f" * w) ≠ 0) ∧ (env "a" + env "b" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 := by
     intro w h
-    simp [listRule13_nondegenerate, Defined, eval, hkp, Toolkit.integrationRec58_toInt?_neg_one] at h
+    simp [listRule13_nondegenerate, Defined, eval, hkp, Toolkit.toInt_neg_one] at h
     refine ⟨?_, ?_, ?_⟩ <;> tauto
   have ht := hD t hF.self_of_nhds
   have e1 : I.toInt? (env "p" + -1 * 1) = some (k - 1) := (I.toInt?_eq _ _).2 (by rw [hp]; push_cast; ring)
@@ -1044,21 +975,21 @@ theorem rubi1113r13Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1', h2', h3'⟩ := hD w hw
-    simp [Defined, eval, e2, e2', Toolkit.integrationRec58_toInt?_neg_one, Toolkit.integrationRec58_toInt?_two, h2', h3']
+    simp [Defined, eval, e2, e2', Toolkit.toInt_neg_one, Toolkit.toInt_two, h2', h3']
     first | done | omega | (intro h; omega) | tauto
   · exact Eventually.of_forall fun w => by
       have hW1' := hW1
       simp only [ne_eq, mul_eq_zero, not_or] at hW1'
       obtain ⟨⟨hb, hd⟩, hp1⟩ := hW1'
-      simp [listRule13_nondegenerate, Defined, eval, recEnv, e1, e1', Toolkit.integrationRec58_toInt?_neg_one, hb, hd, hp1]
+      simp [listRule13_nondegenerate, Defined, eval, recEnv, e1, e1', Toolkit.toInt_neg_one, hb, hd, hp1]
       first | done | exact fun h => absurd h (by omega) | (intro h; omega) | tauto
   · simp only [listRule13_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "b" * env "d" * env "e" ^ 2 + -1 * env "a" * env "c" * env "f" ^ 2 + env "f" * (2 * env "b" * env "d" * env "e" + -1 * env "b" * env "c" * env "f" + -1 * env "a" * env "d" * env "f") * t) * (env "e" + env "f" * t) ^ (k - 2) * ((env "a" + env "b" * t) * (env "c" + env "d" * t))⁻¹) t := by
       convert hΦ using 1
-      simp [eval, e2, e2', Toolkit.integrationRec58_toInt?_neg_one, Toolkit.integrationRec58_toInt?_two]
+      simp [eval, e2, e2', Toolkit.toInt_neg_one, Toolkit.toInt_two]
       try ring
     have hEF : eval I (Function.update env "x" t) listRule13_nondegenerate.body = (env "e" + env "f" * t) ^ k * ((env "a" + env "b" * t) * (env "c" + env "d" * t))⁻¹ := by
-      simp [listRule13_nondegenerate, eval, hkp, Toolkit.integrationRec58_toInt?_neg_one]
+      simp [listRule13_nondegenerate, eval, hkp, Toolkit.toInt_neg_one]
     set u1 := (env "b" * env "d" * (env "p" + -1))⁻¹ with hu1_def
     set u2 := (env "b" * env "d")⁻¹ with hu2_def
     have hU1 : (env "b" * env "d" * (env "p" + -1)) * u1 = 1 := by rw [hu1_def]; exact mul_inv_cancel₀ hW1
@@ -1066,7 +997,7 @@ theorem rubi1113r13Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     have hfun : (fun w => eval I (recEnv env (listRule13_nondegenerate.integrals.map (·.1)) Φ "x" w) listRule13_nondegenerate.result) =
         fun w => env "f" * (env "e" + env "f" * w) ^ (k - 1) * u1 + u2 * Φ "I1" w := by
       funext w
-      simp [listRule13_nondegenerate, eval, recEnv, e1, e1', Toolkit.integrationRec58_toInt?_neg_one, hu1_def, hu2_def]
+      simp [listRule13_nondegenerate, eval, recEnv, e1, e1', Toolkit.toInt_neg_one, hu1_def, hu2_def]
       try first | ring1 | simp | tauto
     rw [hfun, hEF]
     have hlin : HasDerivAt (fun w => (env "e" + env "f" * w)) (env "f") t := by
@@ -1120,7 +1051,7 @@ theorem rubi1113r14Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
   have hD : ∀ w, Defined I (Function.update env "x" w) listRule14_nondegenerate.body →
       (k < 0 → (env "e" + env "f" * w) ≠ 0) ∧ (env "a" + env "b" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 := by
     intro w h
-    simp [listRule14_nondegenerate, Defined, eval, hkp, Toolkit.integrationRec58_toInt?_neg_one] at h
+    simp [listRule14_nondegenerate, Defined, eval, hkp, Toolkit.toInt_neg_one] at h
     refine ⟨?_, ?_, ?_⟩ <;> tauto
   have ht := hD t hF.self_of_nhds
   have e1 : I.toInt? (env "p" + 1) = some (k + 1) := (I.toInt?_eq _ _).2 (by rw [hp]; push_cast; ring)
@@ -1129,22 +1060,22 @@ theorem rubi1113r14Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1', h2', h3'⟩ := hD w hw
-    simp [Defined, eval, e1, Toolkit.integrationRec58_toInt?_neg_one, h2', h3']
+    simp [Defined, eval, e1, Toolkit.toInt_neg_one, h2', h3']
     first | done | exact fun h => h1' (by omega) | exact ⟨fun h => h1' (by omega), by simpa using hbe, by simpa using hde⟩ | tauto
   · filter_upwards [hF] with w hw
     obtain ⟨h1', h2', h3'⟩ := hD w hw
     have hW1' := hW1
     simp only [ne_eq, mul_eq_zero, not_or] at hW1'
     obtain ⟨⟨hp1, hbe⟩, hde⟩ := hW1'
-    simp [listRule14_nondegenerate, Defined, eval, recEnv, e1, Toolkit.integrationRec58_toInt?_neg_one, hp1, hbe, hde]
+    simp [listRule14_nondegenerate, Defined, eval, recEnv, e1, Toolkit.toInt_neg_one, hp1, hbe, hde]
     first | done | exact fun h => h1' (by omega) | exact ⟨fun h => h1' (by omega), by simpa using hbe, by simpa using hde⟩ | tauto
   · simp only [listRule14_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "b" * env "d" * env "e" + -1 * env "b" * env "c" * env "f" + -1 * env "a" * env "d" * env "f" + -1 * env "b" * env "d" * env "f" * t) * (env "e" + env "f" * t) ^ (k + 1) * ((env "a" + env "b" * t) * (env "c" + env "d" * t))⁻¹) t := by
       convert hΦ using 1
-      simp [eval, e1, Toolkit.integrationRec58_toInt?_neg_one]
+      simp [eval, e1, Toolkit.toInt_neg_one]
       try ring
     have hEF : eval I (Function.update env "x" t) listRule14_nondegenerate.body = (env "e" + env "f" * t) ^ k * ((env "a" + env "b" * t) * (env "c" + env "d" * t))⁻¹ := by
-      simp [listRule14_nondegenerate, eval, hkp, Toolkit.integrationRec58_toInt?_neg_one]
+      simp [listRule14_nondegenerate, eval, hkp, Toolkit.toInt_neg_one]
     set u1 := ((env "p" + 1) * (env "b" * env "e" + -1 * env "a" * env "f") * (env "d" * env "e" + -1 * env "c" * env "f"))⁻¹ with hu1_def
     set u2 := ((env "b" * env "e" + -1 * env "a" * env "f") * (env "d" * env "e" + -1 * env "c" * env "f"))⁻¹ with hu2_def
     have hU1 : ((env "p" + 1) * (env "b" * env "e" + -1 * env "a" * env "f") * (env "d" * env "e" + -1 * env "c" * env "f")) * u1 = 1 := by rw [hu1_def]; exact mul_inv_cancel₀ hW1
@@ -1152,7 +1083,7 @@ theorem rubi1113r14Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     have hfun : (fun w => eval I (recEnv env (listRule14_nondegenerate.integrals.map (·.1)) Φ "x" w) listRule14_nondegenerate.result) =
         fun w => env "f" * (env "e" + env "f" * w) ^ (k + 1) * u1 + u2 * Φ "I1" w := by
       funext w
-      simp [listRule14_nondegenerate, eval, recEnv, e1, Toolkit.integrationRec58_toInt?_neg_one, hu1_def, hu2_def]
+      simp [listRule14_nondegenerate, eval, recEnv, e1, Toolkit.toInt_neg_one, hu1_def, hu2_def]
       try first | ring1 | simp | tauto
     rw [hfun, hEF]
     have hlin : HasDerivAt (fun w => (env "e" + env "f" * w)) (env "f") t := by
@@ -1161,7 +1092,7 @@ theorem rubi1113r14Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     have hE0 : (env "e" + env "f" * t) ≠ 0 := ht.1 (by omega)
     refine ((((HasDerivAt.comp t (hasDerivAt_zpow (k + 1) _ (Or.inl hE0)) hlin).const_mul (env "f")).mul_const u1).add (hΦ'.const_mul _)).congr_deriv ?_
     simp only [Function.comp_def, add_sub_cancel_right]
-    rw [Toolkit.integrationRec58_zpow_succ_of _ _ (Or.inl hE0)]
+    rw [Toolkit.zpow_add_one_of _ _ (Or.inl hE0)]
     have hP : ((env "a" + env "b" * t) * (env "c" + env "d" * t)) * ((env "a" + env "b" * t) * (env "c" + env "d" * t))⁻¹ = 1 := mul_inv_cancel₀ (mul_ne_zero ht.2.1 ht.2.2)
     generalize (env "e" + env "f" * t) ^ k = Y
     generalize ((env "a" + env "b" * t) * (env "c" + env "d" * t))⁻¹ = Pi at hP ⊢
@@ -1192,9 +1123,9 @@ theorem integrationRec93_linTwoPowNondeg_holds (I : Interp 𝕜) :
     AntiderivRecHolds I "x" listRule8_linearTimesTwoPowersNondegenerate.conditions listRule8_linearTimesTwoPowersNondegenerate.body listRule8_linearTimesTwoPowersNondegenerate.result listRule8_linearTimesTwoPowersNondegenerate.integrals := by
   intro env hc t hF
   have hN0 := hc (.ne (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 2)) (.int 0)) (by simp [listRule8_linearTimesTwoPowersNondegenerate])
-  simp [Cond.Holds, Defined, eval, Toolkit.integrationRec93_toInt?_two] at hN0
+  simp [Cond.Holds, Defined, eval, Toolkit.toInt_two] at hN0
   have hN1 := hc (.ne (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.app2 .add (.var "n") (.var "p")) (.int 2))) (.int 0)) (by simp [listRule8_linearTimesTwoPowersNondegenerate])
-  simp [Cond.Holds, Defined, eval, Toolkit.integrationRec93_toInt?_two] at hN1
+  simp [Cond.Holds, Defined, eval, Toolkit.toInt_two] at hN1
   rcases hk_n : I.toInt? (env "n") with _ | j
   · exfalso
     have h := hF.self_of_nhds
@@ -1211,14 +1142,14 @@ theorem integrationRec93_linTwoPowNondeg_holds (I : Interp 𝕜) :
   · simp only [listRule8_linearTimesTwoPowersNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
-    simp [listRule8_linearTimesTwoPowersNondegenerate, Defined, eval, Toolkit.integrationRec93_toInt?_neg_one, Toolkit.integrationRec93_toInt?_two, hk_n, hk_p, e_n1, e_p1] at hw ⊢ <;>
+    simp [listRule8_linearTimesTwoPowersNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1] at hw ⊢ <;>
     first | exact hw | tauto | (trace_state; sorry)
   · filter_upwards [hF] with w hw
-    simp [listRule8_linearTimesTwoPowersNondegenerate, Defined, eval, recEnv, Toolkit.integrationRec93_toInt?_neg_one, Toolkit.integrationRec93_toInt?_two, hk_n, hk_p, e_n1, e_p1, hN0, hN1] at hw ⊢ <;>
+    simp [listRule8_linearTimesTwoPowersNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1, hN0, hN1] at hw ⊢ <;>
     first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
   · simp only [listRule8_linearTimesTwoPowersNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
-    simp [listRule8_linearTimesTwoPowersNondegenerate, Defined, eval, Toolkit.integrationRec93_toInt?_neg_one, Toolkit.integrationRec93_toInt?_two, hk_n, hk_p, e_n1, e_p1] at hw
+    simp [listRule8_linearTimesTwoPowersNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1] at hw
     have hC0 : (env "c" + env "d" * t) ≠ 0 ∨ 0 ≤ j := by
       by_cases h : j < 0
       · left; tauto
@@ -1243,14 +1174,14 @@ theorem integrationRec93_linTwoPowNondeg_holds (I : Interp 𝕜) :
     have hfun : (fun w => eval I (recEnv env (listRule8_linearTimesTwoPowersNondegenerate.integrals.map (·.1)) Φ "x" w) listRule8_linearTimesTwoPowersNondegenerate.result) =
         fun w => ((((env "b" * (env "c" + (env "d" * w)) ^ (j + 1)) * (env "e" + (env "f" * w)) ^ (k + 1)) * ((env "d" * env "f") * ((env "n" + env "p") + 2))⁻¹) + ((((((env "a" * env "d") * env "f") * ((env "n" + env "p") + 2)) + (((-1) * env "b") * (((env "d" * env "e") * (env "n" + 1)) + ((env "c" * env "f") * (env "p" + 1))))) * ((env "d" * env "f") * ((env "n" + env "p") + 2))⁻¹) * Φ "I1" w)) := by
       funext w
-      simp [listRule8_linearTimesTwoPowersNondegenerate, eval, recEnv, Toolkit.integrationRec93_toInt?_neg_one, Toolkit.integrationRec93_toInt?_two, hk_n, hk_p, e_n1, e_p1, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff]
+      simp [listRule8_linearTimesTwoPowersNondegenerate, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff]
       try first | ring1 | simp
     rw [hfun]
     refine ((((hCp.const_mul _).mul hEp).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
     simp only [Function.comp_def, Pi.mul_apply, add_sub_cancel_right]
-    try rw [Toolkit.integrationRec93_zpow_succ_of _ _ hC0]
-    try rw [Toolkit.integrationRec93_zpow_succ_of _ _ hE0]
-    simp [listRule8_linearTimesTwoPowersNondegenerate, eval, Toolkit.integrationRec93_toInt?_neg_one, Toolkit.integrationRec93_toInt?_two, hk_n, hk_p, e_n1, e_p1]
+    try rw [Toolkit.zpow_add_one_of _ _ hC0]
+    try rw [Toolkit.zpow_add_one_of _ _ hE0]
+    simp [listRule8_linearTimesTwoPowersNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1]
     simp only [h_n, h_p] at *
     push_cast
     first | (field_simp; ring) | (trace_state; sorry)
@@ -1335,11 +1266,11 @@ theorem listRule15_fractional_counterexample_real : ¬listRule15.HoldsF .real :=
   obtain ⟨Φ, hΦ⟩ := rec_defined
     listRule15 h (by simp [listRule15, List.lookup])
     (fun s => if s = "p" then 1 / 2 else 1)
-    (by real_defined [listRule15, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
+    (by real_defined [listRule15, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [listRule15, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
-  real_defined [listRule15, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats] at hΦ
+      real_defined [listRule15, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [listRule15, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -1440,7 +1371,7 @@ theorem listRule1_fractional_real : listRule1.HoldsF .real := by
   simp [listRule1, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p,
     env "m" = m, env "e" = e, env "f" = f at *
-  simp only [K.pow_two, S1.section1StatedRewrites_pow_r, S1.section1StatedRewrites_def_r] at *
+  simp only [K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
   obtain ⟨hbc, hnm, ⟨k, hk⟩, -⟩ := hcs
   rw [Interp.real.toInt?_eq] at hk
   subst hnm
@@ -1450,7 +1381,7 @@ theorem listRule1_fractional_real : listRule1.HoldsF .real := by
     linear_combination (-x) * hbc
   have hP : ∀ᶠ x in 𝓝 t, a * c + b * d * x ^ 2 ≠ 0 := (hA.and hC).mono fun x h => by
     rw [e1]
-    exact mul_ne_zero (S1_1.ne_of_def h.1) (S1_1.ne_of_def h.2)
+    exact mul_ne_zero (Toolkit.base_ne_zero_of_powDefined h.1) (Toolkit.base_ne_zero_of_powDefined h.2)
   refine ⟨⟨hP.mono fun x h => Or.inr ⟨h, k, rfl⟩, hE⟩, fun Φ i1 => i1.congr_deriv ?_⟩
   rw [e1]
   simp only [Real.rpow_intCast]
@@ -1526,11 +1457,11 @@ theorem rubi1113r6Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   grind
 
 theorem listRule6_nondegenerate_fractional_real : listRule6_nondegenerate.HoldsF .real :=
-  rubi1113r6Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_1.section1StatedVariantProofsA_real_ord
+  rubi1113r6Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem listRule6_nondegenerate_fractional_complex : listRule6_nondegenerate.HoldsF
   .complex :=
-  rubi1113r6Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_1.section1StatedVariantProofsA_complex_ord
+  rubi1113r6Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 

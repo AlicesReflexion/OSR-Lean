@@ -8,28 +8,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.Statements.ConstantFactor
-public import OSR.Toolkit.Statements.IntegrationRec
-public import OSR.Toolkit.Statements.IntegrationRec10
-public import OSR.Toolkit.Statements.IntegrationRec119
-public import OSR.Toolkit.Statements.IntegrationRec13
-public import OSR.Toolkit.Statements.IntegrationRec170
-public import OSR.Toolkit.Statements.IntegrationRec191
-public import OSR.Toolkit.Statements.IntegrationRec192
-public import OSR.Toolkit.Statements.IntegrationRec193
-public import OSR.Toolkit.Statements.IntegrationRec194
-public import OSR.Toolkit.Statements.IntegrationRec195
-public import OSR.Toolkit.Statements.IntegrationRec196
-public import OSR.Toolkit.Statements.IntegrationRec2
-public import OSR.Toolkit.Statements.IntegrationRec21
-public import OSR.Toolkit.Statements.IntegrationRec23
-public import OSR.Toolkit.Statements.IntegrationRec29
-public import OSR.Toolkit.Statements.IntegrationRec3
-public import OSR.Toolkit.Statements.IntegrationRecovered
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Statements.MixedTransfer
-public import OSR.Toolkit.Statements.PolynomialEndpoints
-public import OSR.Toolkit.Statements.QuadraticHermite
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

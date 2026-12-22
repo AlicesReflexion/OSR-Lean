@@ -10,7 +10,6 @@ public import OSR.FractionalPower.HalfPowers
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp41ShiftedPower
 public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
@@ -21,15 +20,11 @@ public import OSR.Rubi.C1.S1_1_2_5.Stated
 public import OSR.Rubi.C1.S1_1_2_6.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.Lp52AlgebraBounds
-public import OSR.Toolkit.Lp54QuadraticBounds
-public import OSR.Toolkit.Lp54QuadraticRules
-public import OSR.Toolkit.Lp55QuadraticRules
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1StatedLinear
-public import OSR.Toolkit.Section1_1_2_Even
-public import OSR.Toolkit.Statements.IntegrationRecovered
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -48,7 +43,7 @@ macro_rules
 
 theorem r1121c2_real_empty (env : String → ℝ) (_gs : ∀ c ∈ rule2.conditions, c.Holds Interp.real env) (z : ℝ) :
     ¬Defined Interp.real (Function.update env "x" z) rule2.body := by
-  projectNum [rule2,Defined,eval,Interp.real,Cond.Holds,Toolkit.lp52AlgebraBounds_realNeg,Toolkit.lp52AlgebraBounds_realZero,Toolkit.lp52AlgebraBounds_realOne,Toolkit.lp52AlgebraBounds_realTwo,Toolkit.lp52AlgebraBounds_realThree,Toolkit.lp52AlgebraBounds_realFour,Toolkit.lp52AlgebraBounds_threeHalves]
+  projectNum [rule2,Defined,eval,Interp.real,Cond.Holds,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Toolkit.intValue_real_three_halves_eq_none]
 
 theorem rule2_real : rule2.Holds .real := by
   intro env gs t src
@@ -70,7 +65,7 @@ theorem halfRaise_empty (env : String → ℝ)
   obtain ⟨_,_,j,hj,_⟩ := src
   have po : env "p" = (j:ℝ) := (intValue?_eq ..).1 hj
   obtain ⟨_,k,hk⟩ := gs rule3.conditions[0] (by exact List.getElem_mem ..)
-  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using Toolkit.lp54QuadraticBounds_iv (-1)
+  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using Toolkit.intValue_real_intCast (-1)
   have h := (intValue?_eq ..).1 hk
   projectNum [rule3,eval,Interp.real,neg,po] at h
   have ee : (2*j+3:ℤ)=2*k := by exact_mod_cast (show 2*(j:ℝ)+3=2*(k:ℝ) by linarith)
@@ -99,8 +94,8 @@ theorem rule9_counterexample_real : ¬ rule9.Holds .real := by
   refine not_antiderivRecHolds_result (Toolkit.lp54QuadraticBounds_sample 0 (-2)) (1:ℝ) ?_ ?_ Φ ?_ ?_
   · projectNum [Toolkit.raiseRule,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp54QuadraticBounds_sample,intValue?_eq]
     exact Or.inl ⟨-8,by norm_num⟩
-  · have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.lp54QuadraticBounds_iv 2
-    have m2 : intValue? (-2:ℝ)=some (-2) := by simpa using Toolkit.lp54QuadraticBounds_iv (-2)
+  · have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2
+    have m2 : intValue? (-2:ℝ)=some (-2) := by simpa using Toolkit.intValue_real_intCast (-2)
     filter_upwards [eventually_ne_nhds (one_ne_zero : (1:ℝ)≠0)] with v hv
     projectNum [Toolkit.raiseRule,Defined,eval,Interp.real,Toolkit.lp54QuadraticBounds_sample,two,m2,hv]
   · intro i hi
@@ -113,7 +108,7 @@ theorem rule9_counterexample_real : ¬ rule9.Holds .real := by
     exact necessary (Toolkit.lp54QuadraticBounds_sample 0 (-2)) 1 Φ hg (by simp [Toolkit.lp54QuadraticBounds_sample])
 
 theorem lower_active : Toolkit.lp54QuadraticBounds_Active Toolkit.lower := by
-  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.lp54QuadraticBounds_iv 2
+  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2
   refine ⟨Toolkit.lp54QuadraticBounds_sample 0 2,?_,?_,?_⟩
   · projectNum [Toolkit.lower,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp54QuadraticBounds_sample,intValue?_eq]
     exact Or.inl ⟨8,by norm_num⟩
@@ -140,8 +135,8 @@ macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem fixed_active : Toolkit.lp54QuadraticBounds_Active rule9_nondegenerate := by
-  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.lp54QuadraticBounds_iv 2
-  have m2 : intValue? (-2:ℝ)=some (-2) := by simpa using Toolkit.lp54QuadraticBounds_iv (-2)
+  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2
+  have m2 : intValue? (-2:ℝ)=some (-2) := by simpa using Toolkit.intValue_real_intCast (-2)
   refine ⟨Toolkit.lp54QuadraticBounds_sample 1 (-2),?_,?_,?_⟩
   · projectNum [rule9_nondegenerate,Toolkit.raiseRule,Cond.Holds,Defined,eval,Interp.real,Toolkit.lp54QuadraticBounds_sample,intValue?_eq]
     exact Or.inl ⟨-8,by norm_num⟩
@@ -205,8 +200,6 @@ local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
-theorem iv (k : ℤ) : intValue? (k:ℝ)=some k := (intValue?_eq _ _).mpr rfl
-
 theorem exponent (env : String → ℝ) (t : ℝ)
     (src : ∀ᶠ v in 𝓝 t, Defined Interp.real (Function.update env "x" v) Toolkit.lower.body) :
     ∃ j, intValue? (env "p")=some j := by
@@ -216,8 +209,8 @@ theorem exponent (env : String → ℝ) (t : ℝ)
 theorem rule5_real : rule5.Holds .real := by
   show Toolkit.lower.Holds .real
   intro env gs t source
-  have two : intValue? (2:ℝ)=some 2 := by simpa using iv 2
-  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using iv (-1)
+  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2
+  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using Toolkit.intValue_real_intCast (-1)
   obtain ⟨j,hj⟩ := exponent env t source
   have pj := (intValue?_eq _ _).1 hj
   have g := gs Toolkit.lower.conditions[0] (by exact List.getElem_mem ..)
@@ -246,8 +239,8 @@ theorem rule5_real : rule5.Holds .real := by
 
 theorem rule9_nondegenerate_real : rule9_nondegenerate.Holds .real := by
   intro env gs t source
-  have two : intValue? (2:ℝ)=some 2 := by simpa using iv 2
-  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using iv (-1)
+  have two : intValue? (2:ℝ)=some 2 := by simpa using Toolkit.intValue_real_intCast 2
+  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using Toolkit.intValue_real_intCast (-1)
   obtain ⟨j,hj⟩ := exponent env t source
   have pj := (intValue?_eq _ _).1 hj
   have g := gs rule9_nondegenerate.conditions[0] (by exact List.getElem_mem ..)
@@ -444,7 +437,7 @@ theorem lower_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   obtain ⟨-, h2, -⟩ := (signs p).1 hp
   have hF0 := K.ne_zero _ _ hF.self_of_nhds
   refine ⟨hF.mono fun x h => K.defined_add_neg_one h, fun Φ h1 => ⟨⟨hF, Or.inl h2⟩, ?_⟩⟩
-  refine ((((hasDerivAt_id' t).mul (Toolkit.section1_1_2_Even_hasDerivAt_even K hF.self_of_nhds)).mul_const _).add
+  refine ((((hasDerivAt_id' t).mul (Toolkit.hasDerivAt_pow_even_quadratic K hF.self_of_nhds)).mul_const _).add
     (h1.const_mul _)).congr_deriv ?_
   rw [K.pow_add_neg_one p hF0]
   generalize hs : 2 * p + 1 = s at h2 ⊢
@@ -459,7 +452,7 @@ theorem rule5_fractional_real : rule5.HoldsF .real := by
 
 theorem rule5_fractional_complex : rule5.HoldsF .complex := by
   show Toolkit.lower.HoldsF .complex
-  exact lower_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_1_2.complex_signs
+  exact lower_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_sign_exclusions
 
 /-- 1.1.2.1 #9: raising the exponent of `a + b x^2`. -/
 theorem fixed_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -476,7 +469,7 @@ theorem fixed_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have hF0 := K.ne_zero _ _ hF.self_of_nhds
   have hFi := hF.mono fun x h => K.defined_add_one h
   refine ⟨hFi, fun Φ h1 => ⟨⟨hFi, Or.inl ⟨ha, h2⟩⟩, ?_⟩⟩
-  refine ((((hasDerivAt_id' t).mul (Toolkit.section1_1_2_Even_hasDerivAt_even K hFi.self_of_nhds)).mul_const _).neg.add
+  refine ((((hasDerivAt_id' t).mul (Toolkit.hasDerivAt_pow_even_quadratic K hFi.self_of_nhds)).mul_const _).neg.add
     (h1.const_mul _)).congr_deriv ?_
   rw [K.pow_add_one p hF0]
   field_simp
@@ -486,7 +479,7 @@ theorem rule9_nondegenerate_fractional_real : rule9_nondegenerate.HoldsF .real :
   fixed_holdsF Interp.real PowerExt.real PowerCalc.real S1_1_2.real_signs
 
 theorem rule9_nondegenerate_fractional_complex : rule9_nondegenerate.HoldsF .complex :=
-  fixed_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_1_2.complex_signs
+  fixed_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_sign_exclusions
 
 /-- 1.1.2.1 #2: at `a = 0`, `b = 1` and `x = 1` the integrand is a power of `1`, but the result
 divides by `a`. -/
@@ -502,7 +495,7 @@ theorem rule2_fractional_counterexample_real :
     simp [rule2, DefinedF, evalF, env,
       PowerExt.real, Interp.real,
       Function.update]
-    refine ⟨⟨Filter.Eventually.of_forall fun x => S1_1_2.square_defined x _,
+    refine ⟨⟨Filter.Eventually.of_forall fun x => Toolkit.square_defined_or x _,
       S1_1_2.real_square_pos.mono fun x h => Or.inr (Or.inl h)⟩,
       S1_1_2.real_square_pos.mono fun x h => Or.inr (Or.inr ⟨?_, -1, by simp⟩)⟩
     exact (Real.rpow_pos_of_pos h _).ne'
@@ -525,7 +518,7 @@ theorem rule2_fractional_counterexample_complex :
     simp [rule2, DefinedF, evalF, env,
       PowerExt.complex, Interp.complex,
       Function.update]
-    refine ⟨⟨Filter.Eventually.of_forall fun x => S1_1_2.square_defined x _,
+    refine ⟨⟨Filter.Eventually.of_forall fun x => Toolkit.square_defined_or x _,
       S1_1_2.complex_square_pos.mono fun x h => Or.inr (Or.inl h)⟩,
       S1_1_2.complex_square_pos.mono fun x h => Or.inr (Or.inr ⟨?_, -1, by simp⟩)⟩
     rintro rfl
@@ -551,7 +544,7 @@ theorem rule3_fractional_counterexample_real :
     simp [rule3, DefinedF, evalF, env,
       PowerExt.real, Interp.real,
       Function.update]
-    exact ⟨Filter.Eventually.of_forall fun x => S1_1_2.square_defined x _,
+    exact ⟨Filter.Eventually.of_forall fun x => Toolkit.square_defined_or x _,
       S1_1_2.real_square_pos.mono fun x h => Or.inl h⟩
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : String → ℝ → ℝ, ∀ i ∈ rule3.integrals,
       HasDerivAt (Φ i.1)
@@ -581,7 +574,7 @@ theorem rule3_fractional_counterexample_complex :
     simp [rule3, DefinedF, evalF, env,
       PowerExt.complex, Interp.complex,
       Function.update]
-    exact ⟨Filter.Eventually.of_forall fun x => S1_1_2.square_defined x _,
+    exact ⟨Filter.Eventually.of_forall fun x => Toolkit.square_defined_or x _,
       S1_1_2.complex_square_pos.mono fun x h => Or.inl h⟩
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : String → ℂ → ℂ, ∀ i ∈ rule3.integrals,
       HasDerivAt (Φ i.1)

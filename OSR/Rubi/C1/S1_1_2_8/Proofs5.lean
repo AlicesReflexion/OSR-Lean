@@ -28,52 +28,6 @@ public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.BinomialPrimitive
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.Final322LateAlgebra
-public import OSR.Handoff.Final322Mobius
-public import OSR.Handoff.FinalAlgSupport
-public import OSR.Handoff.FinalInverseLocal
-public import OSR.Handoff.FinalInverseSupport
-public import OSR.Handoff.FinalRadicalChart
-public import OSR.Handoff.FinalRadicalDouble
-public import OSR.Handoff.FinalSubst
-public import OSR.Handoff.HyperbolicRepairDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp37LogBoundary
-public import OSR.Handoff.Lp41HyperAngles
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
-public import OSR.Handoff.Lp45ElementaryPowers
-public import OSR.Handoff.Lp45RepeatedQuadraticKernel
-public import OSR.Handoff.Lp46AlgebraKernels
-public import OSR.Handoff.Lp46ElementarySlopes
-public import OSR.Handoff.Lp46LogChain
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
-public import OSR.Handoff.Lp52LogKernel
-public import OSR.Handoff.Lp52LogScale
-public import OSR.Handoff.Lp52LogWeights
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.Next2Rubi676Support
-public import OSR.Handoff.NextInvLocal
-public import OSR.Handoff.NextInvPowers
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.NextOosSupport
-public import OSR.Handoff.ReauthRealDerivatives
-public import OSR.Handoff.SourceComplexWitness
-public import OSR.Handoff.Trig4142Primitive
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.Handoff.TrigPowerShift
-public import OSR.Handoff.TrigRecThree
-public import OSR.Handoff.TrinomialSupport
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -87,20 +41,14 @@ public import OSR.Rubi.C1.S1_1_2_8.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.Lp45AlgebraProofs
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.EvenBinomial
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp50AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp51AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.TrinomialPrimitive
+public import OSR.Rubi.C1.S1_1_2_8.Proofs2
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -247,7 +195,7 @@ theorem r1128c112Nondeg_proof   : AntiderivRecHolds Interp.real "x" rule112_nond
         esimp [rule112_nondegenerate,rule112,Defined,eval,im,i2,i3,i4,Interp.real,hm,hn,hp,sm,sn,recEnv]
       · esimp [rule112_nondegenerate,rule112,Defined,eval,im,i2,i3,i4,Interp.real,hm,hn,hp,sm,sn]
         have dom : jn < 0 → env "c"+env "d"*t ≠ 0 := by tauto
-        rw [Lp41ShiftedPower.next (env "c"+env "d"*t) jn dom,Toolkit.lp45AlgebraProofs_back1 t jm positive]
+        rw [Lp41ShiftedPower.next (env "c"+env "d"*t) jn dom,Toolkit.zpow_eq_zpow_add_neg_one_mul t jm positive]
         field_simp [nz]
         ring
 
@@ -323,15 +271,15 @@ variable {K : Type} [NontriviallyNormedField K]
 theorem r1128c109_refute [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x" rule109.conditions rule109.body rule109.result rule109.integrals := by
   let sample := fun s:String => (1:K)
   apply not_antiderivRecHolds_integrand sample (1:K) ?_ ?_ ?_
-  · norm_num [rule109,Defined,eval,Cond.Holds,sample,S1_1_2_6.lp45AlgebraWitnesses_castN1,S1_1_2_6.lp45AlgebraWitnesses_cast0,S1_1_2_6.lp45AlgebraWitnesses_cast1,S1_1_2_6.lp45AlgebraWitnesses_cast2,S1_1_2_6.lp45AlgebraWitnesses_cast3,S1_1_2_6.lp45AlgebraWitnesses_cast4]
+  · norm_num [rule109,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     have h0 : ContinuousAt (fun z:K => 1+z) 1 := by fun_prop
     have v0 := h0.eventually_ne (by norm_num : (fun z:K => 1+z) 1 ≠ 0)
     filter_upwards [v0] with z v0
-    norm_num [rule109,Defined,eval,Cond.Holds,sample,S1_1_2_6.lp45AlgebraWitnesses_castN1,S1_1_2_6.lp45AlgebraWitnesses_cast0,S1_1_2_6.lp45AlgebraWitnesses_cast1,S1_1_2_6.lp45AlgebraWitnesses_cast2,S1_1_2_6.lp45AlgebraWitnesses_cast3,S1_1_2_6.lp45AlgebraWitnesses_cast4] at *
+    norm_num [rule109,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
     all_goals tauto
   · refine ⟨rule109.integrals[0], List.getElem_mem .., ?_⟩
-    norm_num [rule109,Defined,eval,Cond.Holds,sample,S1_1_2_6.lp45AlgebraWitnesses_castN1,S1_1_2_6.lp45AlgebraWitnesses_cast0,S1_1_2_6.lp45AlgebraWitnesses_cast1,S1_1_2_6.lp45AlgebraWitnesses_cast2,S1_1_2_6.lp45AlgebraWitnesses_cast3,S1_1_2_6.lp45AlgebraWitnesses_cast4]
+    norm_num [rule109,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule109_counterexample_real : ¬ rule109.Holds .real := r1128c109_refute _
@@ -344,17 +292,17 @@ theorem r1128c112_refute  : ¬ AntiderivRecHolds Interp.real "x" rule112.conditi
   let first := eval Interp.real (Function.update sample "x" (1:ℝ)) (rule112.integrals[0]).2
   let second := eval Interp.real (Function.update sample "x" (1:ℝ)) (rule112.integrals[1]).2
   apply not_antiderivRecHolds_result sample (1:ℝ) ?_ ?_ (fun hole v => (if hole="I1" then first else second)*v) ?_ ?_
-  · norm_num [rule112,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_6.realNeg,S1_1_2_6.realZero,S1_1_2_6.realOne,S1_1_2_6.realTwo,S1_1_2_6.realThree,S1_1_2_6.realFour,Real.sqrt_eq_zero']
+  · norm_num [rule112,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero']
   ·
     filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    norm_num [rule112,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_6.realNeg,S1_1_2_6.realZero,S1_1_2_6.realOne,S1_1_2_6.realTwo,S1_1_2_6.realThree,S1_1_2_6.realFour,Real.sqrt_eq_zero'] at *
+    norm_num [rule112,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero'] at *
 
   · intro j mem
     simp [rule112] at mem
     rcases mem with rfl|rfl
     · simpa [first,rule112] using (hasDerivAt_id (1:ℝ)).const_mul first
     · simpa [second,rule112] using (hasDerivAt_id (1:ℝ)).const_mul second
-  · norm_num [rule112,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_6.realNeg,S1_1_2_6.realZero,S1_1_2_6.realOne,S1_1_2_6.realTwo,S1_1_2_6.realThree,S1_1_2_6.realFour,Real.sqrt_eq_zero',recEnv]
+  · norm_num [rule112,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero',recEnv]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule112_counterexample_real : ¬ rule112.Holds .real := r1128c112_refute
@@ -362,13 +310,13 @@ theorem rule112_counterexample_real : ¬ rule112.Holds .real := r1128c112_refute
 theorem r1128c106_refute  : ¬ AntiderivRecHolds Interp.real "x" (rule106.conditions ++ [.ne (.var "d") (.int 0)]) rule106.body rule106.result rule106.integrals := by
   let sample := fun s:String => if s="e" then 0 else (1:ℝ)
   apply not_antiderivRecHolds_integrand sample (1:ℝ) ?_ ?_ ?_
-  · norm_num [rule106,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_6.realNeg,S1_1_2_6.realZero,S1_1_2_6.realOne,S1_1_2_6.realTwo,S1_1_2_6.realThree,S1_1_2_6.realFour,Real.sqrt_eq_zero']
+  · norm_num [rule106,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero']
   ·
     filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    norm_num [rule106,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_6.realNeg,S1_1_2_6.realZero,S1_1_2_6.realOne,S1_1_2_6.realTwo,S1_1_2_6.realThree,S1_1_2_6.realFour,Real.sqrt_eq_zero'] at *
+    norm_num [rule106,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero'] at *
     all_goals (repeat' constructor) <;> positivity
   · refine ⟨rule106.integrals[0], List.getElem_mem .., ?_⟩
-    norm_num [rule106,Defined,eval,Cond.Holds,sample,Interp.real,S1_1_2_6.realNeg,S1_1_2_6.realZero,S1_1_2_6.realOne,S1_1_2_6.realTwo,S1_1_2_6.realThree,S1_1_2_6.realFour,Real.sqrt_eq_zero']
+    norm_num [rule106,Defined,eval,Cond.Holds,sample,Interp.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero']
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule106_counterexample_real : ¬ rule106.Holds .real := by
@@ -531,8 +479,8 @@ theorem rule121_fractional_counterexample_real :
     (by real_defined [rule121])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule121, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule121, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule121] at hΦ
 
@@ -556,11 +504,11 @@ theorem rule115_fractional_counterexample_real :
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule115 h (by simp [rule115, List.lookup])
     (fun s => if s = "c" then 0 else if s = "n" then -3 / 2 else 1)
-    (by real_defined [rule115, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
+    (by real_defined [rule115, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule115, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
-  real_defined [rule115, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats] at hΦ
+      real_defined [rule115, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule115, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.1.2.8 #185 fails over `ℝ` at `c = 0`, `n = -3 / 2`, with `1` for every other parameter: the
 integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -570,11 +518,11 @@ theorem rule123_fractional_counterexample_real :
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule123 h (by simp [rule123, List.lookup])
     (fun s => if s = "c" then 0 else if s = "n" then -3 / 2 else 1)
-    (by real_defined [rule123, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
+    (by real_defined [rule123, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule123, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
-  real_defined [rule123, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats] at hΦ
+      real_defined [rule123, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule123, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -593,13 +541,13 @@ near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule107_fractional_counterexample_real :
     ¬rule107.HoldsF .real := by
   intro h
-  have hΦ := S1.section1StatedCounterexamplesG_rec_integral_defined rule107 h
+  have hΦ := Toolkit.residual_integral_defined rule107 h
     (fun s => 1)
-    (by real_defined [rule107, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
+    (by real_defined [rule107, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule107, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
-  real_defined [rule107, substAtF, List.lookup, S1.section1StatedCounterexamplesG_root_one, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats]
+      real_defined [rule107, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule107, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational]
     at hΦ
 
 /-- 1.1.2.8 #172 fails over `ℝ` at `n = -2`, with `1` for every other parameter: the integrand is
@@ -607,13 +555,13 @@ defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule110_fractional_counterexample_real :
     ¬rule110.HoldsF .real := by
   intro h
-  have hΦ := S1.section1StatedCounterexamplesG_rec_integral_defined rule110 h
+  have hΦ := Toolkit.residual_integral_defined rule110 h
     (fun s => if s = "n" then -2 else 1)
-    (by real_defined [rule110, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
+    (by real_defined [rule110, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule110, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
-  real_defined [rule110, substAtF, List.lookup, S1.section1StatedCounterexamplesG_root_one, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats]
+      real_defined [rule110, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule110, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational]
     at hΦ
 
 end

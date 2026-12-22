@@ -3,7 +3,6 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
-public import OSR.Handoff.SourceComplexWitness
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -13,9 +12,15 @@ public import OSR.Rubi.C4.S4_1_6.Proofs2
 public import OSR.Rubi.C4.S4_3_9.Proofs1
 public import OSR.Rubi.C4.S4_3_9.Stated
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.ComplexSourcesB
-public import OSR.Toolkit.LocalSimp.ComplexSourcesE
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LogarithmProducts
+public import OSR.Toolkit.Sine
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.Trigonometric
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -25,7 +30,7 @@ noncomputable section
 namespace OSR.Rubi.S4_3_9
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesB_intAtP9 _root_.OSR.Toolkit.complexSourcesB_intAtP8 _root_.OSR.Toolkit.complexSourcesB_intAtP7 _root_.OSR.Toolkit.complexSourcesB_intAtP6 _root_.OSR.Toolkit.complexSourcesB_intAtP5 _root_.OSR.Toolkit.complexSourcesB_intAtP4 _root_.OSR.Toolkit.complexSourcesB_intAtP3 _root_.OSR.Toolkit.complexSourcesB_intAtP2 _root_.OSR.Toolkit.complexSourcesB_intAtP14 _root_.OSR.Toolkit.complexSourcesB_intAtP13 _root_.OSR.Toolkit.complexSourcesB_intAtP12 _root_.OSR.Toolkit.complexSourcesB_intAtP11 _root_.OSR.Toolkit.complexSourcesB_intAtP10 _root_.OSR.Toolkit.complexSourcesB_intAtP1 _root_.OSR.Toolkit.complexSourcesB_intAtP0 _root_.OSR.Toolkit.complexSourcesB_intAtN9 _root_.OSR.Toolkit.complexSourcesB_intAtN8 _root_.OSR.Toolkit.complexSourcesB_intAtN7 _root_.OSR.Toolkit.complexSourcesB_intAtN6 _root_.OSR.Toolkit.complexSourcesB_intAtN5 _root_.OSR.Toolkit.complexSourcesB_intAtN4 _root_.OSR.Toolkit.complexSourcesB_intAtN3 _root_.OSR.Toolkit.complexSourcesB_intAtN2 _root_.OSR.Toolkit.complexSourcesB_intAtN14 _root_.OSR.Toolkit.complexSourcesB_intAtN13 _root_.OSR.Toolkit.complexSourcesB_intAtN12 _root_.OSR.Toolkit.complexSourcesB_intAtN11 _root_.OSR.Toolkit.complexSourcesB_intAtN10 _root_.OSR.Toolkit.complexSourcesB_intAtN1 _root_.OSR.Toolkit.complexSourcesB_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesB_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -55,7 +60,7 @@ theorem rule27_counterexample_complex : ¬ rule27.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sin3_2 _root_.OSR.Toolkit.sin3_1 _root_.OSR.Toolkit.sin2_1 _root_.OSR.Toolkit.sin1_2 _root_.OSR.Toolkit.sin1_1 _root_.OSR.Toolkit.logThree _root_.OSR.Toolkit.complexSourcesE_intAtP9 _root_.OSR.Toolkit.complexSourcesE_intAtP8 _root_.OSR.Toolkit.complexSourcesE_intAtP7 _root_.OSR.Toolkit.complexSourcesE_intAtP6 _root_.OSR.Toolkit.complexSourcesE_intAtP5 _root_.OSR.Toolkit.complexSourcesE_intAtP4 _root_.OSR.Toolkit.complexSourcesE_intAtP3 _root_.OSR.Toolkit.complexSourcesE_intAtP2 _root_.OSR.Toolkit.complexSourcesE_intAtP14 _root_.OSR.Toolkit.complexSourcesE_intAtP13 _root_.OSR.Toolkit.complexSourcesE_intAtP12 _root_.OSR.Toolkit.complexSourcesE_intAtP11 _root_.OSR.Toolkit.complexSourcesE_intAtP10 _root_.OSR.Toolkit.complexSourcesE_intAtP1 _root_.OSR.Toolkit.complexSourcesE_intAtP0 _root_.OSR.Toolkit.complexSourcesE_intAtN9 _root_.OSR.Toolkit.complexSourcesE_intAtN8 _root_.OSR.Toolkit.complexSourcesE_intAtN7 _root_.OSR.Toolkit.complexSourcesE_intAtN6 _root_.OSR.Toolkit.complexSourcesE_intAtN5 _root_.OSR.Toolkit.complexSourcesE_intAtN4 _root_.OSR.Toolkit.complexSourcesE_intAtN3 _root_.OSR.Toolkit.complexSourcesE_intAtN2 _root_.OSR.Toolkit.complexSourcesE_intAtN14 _root_.OSR.Toolkit.complexSourcesE_intAtN13 _root_.OSR.Toolkit.complexSourcesE_intAtN12 _root_.OSR.Toolkit.complexSourcesE_intAtN11 _root_.OSR.Toolkit.complexSourcesE_intAtN10 _root_.OSR.Toolkit.complexSourcesE_intAtN1 _root_.OSR.Toolkit.cos3_2 _root_.OSR.Toolkit.cos3_1 _root_.OSR.Toolkit.cos2_1 _root_.OSR.Toolkit.cos1_2 _root_.OSR.Toolkit.cos1_1 _root_.OSR.Toolkit.complexSourcesE_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesE_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesE_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesE_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.sin3_2 _root_.OSR.Toolkit.sin3_1 _root_.OSR.Toolkit.sin2_1 _root_.OSR.Toolkit.sin1_2 _root_.OSR.Toolkit.complex_sin_one_ne_zero _root_.OSR.Toolkit.logThree _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.cos3_2 _root_.OSR.Toolkit.cos3_1 _root_.OSR.Toolkit.cos2_1 _root_.OSR.Toolkit.cos1_2 _root_.OSR.Toolkit.cos1_1 _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -237,7 +242,7 @@ theorem rule27_nondegenerate_real : rule27_nondegenerate.Holds .real := by
     have h := hc (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul
       (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0))
       (by simp [rule27_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, S4.integrationRec251_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   rcases hkp : intValue? (env "n") with _ | l
   · exfalso
@@ -255,7 +260,7 @@ theorem rule27_nondegenerate_real : rule27_nondegenerate.Holds .real := by
           (l < 0 → env "a" + env "b" * Real.tan (env "d" + env "e" * w) + env "c" *
           Real.tan (env "d" + env "e" * w) ^ 2 ≠ 0) := by
     intro w h
-    simp [rule27_nondegenerate, Defined, eval, Interp.real, hkp, S4.integrationRec251_iv2R] at h ⊢
+    simp [rule27_nondegenerate, Defined, eval, Interp.real, hkp, Toolkit.intValue_real_two] at h ⊢
     tauto
   have hsq : ∀ w, (env "b" + 2 * env "c" * Real.tan (env "d" + env "e" * w)) ^ 2 =
       4 * env "c" *
@@ -281,7 +286,7 @@ theorem rule27_nondegenerate_real : rule27_nondegenerate.Holds .real := by
     simp [Defined, eval, Interp.real, e2p, hx0w] at hB ⊢
     tauto
   · filter_upwards with w
-    simp [rule27_nondegenerate, Defined, eval, recEnv, Interp.real, S4.integrationRec251_ivm1R, hkp, h4l, hcl]
+    simp [rule27_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hkp, h4l, hcl]
     exact hWc
   · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1")
@@ -293,12 +298,12 @@ theorem rule27_nondegenerate_real : rule27_nondegenerate.Holds .real := by
         "x" w) rule27_nondegenerate.result) =
         fun w => ((4 : ℝ) ^ l * env "c" ^ l)⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule27_nondegenerate, eval, recEnv, Interp.real, S4.integrationRec251_ivm1R, hkp]
+      simp [rule27_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hkp]
     have hEF : eval Interp.real (Function.update env "x" t) rule27_nondegenerate.body =
         (env "A" + env "B" * Real.tan (env "d" + env "e" * t)) *
             (env "a" + env "b" * Real.tan (env "d" + env "e" * t) + env "c" *
             Real.tan (env "d" + env "e" * t) ^ 2) ^ l := by
-      simp [rule27_nondegenerate, eval, Interp.real, hkp, S4.integrationRec251_iv2R]
+      simp [rule27_nondegenerate, eval, Interp.real, hkp, Toolkit.intValue_real_two]
     rw [hfun, hEF]
     refine (hΦ'.const_mul _).congr_deriv ?_
     have hX : (env "b" + 2 * env "c" * Real.tan (env "d" + env "e" * t)) ^ (2 * l) =
@@ -318,7 +323,7 @@ theorem rule27_nondegenerate_complex : rule27_nondegenerate.Holds .complex := by
     have h := hc (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul
       (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0))
       (by simp [rule27_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, S4.integrationRec251_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   rcases hkp : intValue? (env "n") with _ | l
   · exfalso
@@ -336,7 +341,7 @@ theorem rule27_nondegenerate_complex : rule27_nondegenerate.Holds .complex := by
           (l < 0 → env "a" + env "b" * Complex.tan (env "d" + env "e" * w) + env "c" *
           Complex.tan (env "d" + env "e" * w) ^ 2 ≠ 0) := by
     intro w h
-    simp [rule27_nondegenerate, Defined, eval, Interp.complex, hkp, S4.integrationRec251_iv2C] at h ⊢
+    simp [rule27_nondegenerate, Defined, eval, Interp.complex, hkp, Toolkit.intValue_complex_two] at h ⊢
     tauto
   have hsq : ∀ w, (env "b" + 2 * env "c" * Complex.tan (env "d" + env "e" * w)) ^ 2 =
       4 * env "c" *
@@ -362,7 +367,7 @@ theorem rule27_nondegenerate_complex : rule27_nondegenerate.Holds .complex := by
     simp [Defined, eval, Interp.complex, e2p, hx0w] at hB ⊢
     tauto
   · filter_upwards with w
-    simp [rule27_nondegenerate, Defined, eval, recEnv, Interp.complex, S4.integrationRec251_ivm1C, hkp, h4l, hcl]
+    simp [rule27_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hkp, h4l, hcl]
     exact hWc
   · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1")
@@ -374,12 +379,12 @@ theorem rule27_nondegenerate_complex : rule27_nondegenerate.Holds .complex := by
         "x" w) rule27_nondegenerate.result) =
         fun w => ((4 : ℂ) ^ l * env "c" ^ l)⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule27_nondegenerate, eval, recEnv, Interp.complex, S4.integrationRec251_ivm1C, hkp]
+      simp [rule27_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hkp]
     have hEF : eval Interp.complex (Function.update env "x" t) rule27_nondegenerate.body =
         (env "A" + env "B" * Complex.tan (env "d" + env "e" * t)) *
             (env "a" + env "b" * Complex.tan (env "d" + env "e" * t) + env "c" *
             Complex.tan (env "d" + env "e" * t) ^ 2) ^ l := by
-      simp [rule27_nondegenerate, eval, Interp.complex, hkp, S4.integrationRec251_iv2C]
+      simp [rule27_nondegenerate, eval, Interp.complex, hkp, Toolkit.intValue_complex_two]
     rw [hfun, hEF]
     refine (hΦ'.const_mul _).congr_deriv ?_
     have hX : (env "b" + 2 * env "c" * Complex.tan (env "d" + env "e" * t)) ^ (2 * l) =
@@ -399,7 +404,7 @@ theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
     have h := hc (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul
       (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0))
       (by simp [rule28_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.real, S4.integrationRec251_iv2R] at h
+    simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two] at h
     linear_combination h
   rcases hkp : intValue? (env "n") with _ | l
   · exfalso
@@ -417,7 +422,7 @@ theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
           (l < 0 → env "a" + env "b" * Real.cot (env "d" + env "e" * w) + env "c" *
           Real.cot (env "d" + env "e" * w) ^ 2 ≠ 0) := by
     intro w h
-    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkp, S4.integrationRec251_iv2R] at h ⊢
+    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkp, Toolkit.intValue_real_two] at h ⊢
     tauto
   have hsq : ∀ w, (env "b" + 2 * env "c" * Real.cot (env "d" + env "e" * w)) ^ 2 =
       4 * env "c" *
@@ -443,7 +448,7 @@ theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
     simp [Defined, eval, Interp.real, e2p, hx0w] at hB ⊢
     tauto
   · filter_upwards with w
-    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.real, S4.integrationRec251_ivm1R, hkp, h4l, hcl]
+    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hkp, h4l, hcl]
     exact hWc
   · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1")
@@ -455,12 +460,12 @@ theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
         "x" w) rule28_nondegenerate.result) =
         fun w => ((4 : ℝ) ^ l * env "c" ^ l)⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule28_nondegenerate, eval, recEnv, Interp.real, S4.integrationRec251_ivm1R, hkp]
+      simp [rule28_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hkp]
     have hEF : eval Interp.real (Function.update env "x" t) rule28_nondegenerate.body =
         (env "A" + env "B" * Real.cot (env "d" + env "e" * t)) *
             (env "a" + env "b" * Real.cot (env "d" + env "e" * t) + env "c" *
             Real.cot (env "d" + env "e" * t) ^ 2) ^ l := by
-      simp [rule28_nondegenerate, eval, Interp.real, hkp, S4.integrationRec251_iv2R]
+      simp [rule28_nondegenerate, eval, Interp.real, hkp, Toolkit.intValue_real_two]
     rw [hfun, hEF]
     refine (hΦ'.const_mul _).congr_deriv ?_
     have hX : (env "b" + 2 * env "c" * Real.cot (env "d" + env "e" * t)) ^ (2 * l) =
@@ -480,7 +485,7 @@ theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
     have h := hc (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul
       (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0))
       (by simp [rule28_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex, S4.integrationRec251_iv2C] at h
+    simp [Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_complex_two] at h
     linear_combination h
   rcases hkp : intValue? (env "n") with _ | l
   · exfalso
@@ -498,7 +503,7 @@ theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
           (l < 0 → env "a" + env "b" * Complex.cot (env "d" + env "e" * w) + env "c" *
           Complex.cot (env "d" + env "e" * w) ^ 2 ≠ 0) := by
     intro w h
-    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkp, S4.integrationRec251_iv2C] at h ⊢
+    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkp, Toolkit.intValue_complex_two] at h ⊢
     tauto
   have hsq : ∀ w, (env "b" + 2 * env "c" * Complex.cot (env "d" + env "e" * w)) ^ 2 =
       4 * env "c" *
@@ -524,7 +529,7 @@ theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
     simp [Defined, eval, Interp.complex, e2p, hx0w] at hB ⊢
     tauto
   · filter_upwards with w
-    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.complex, S4.integrationRec251_ivm1C, hkp, h4l, hcl]
+    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hkp, h4l, hcl]
     exact hWc
   · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1")
@@ -536,12 +541,12 @@ theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
         "x" w) rule28_nondegenerate.result) =
         fun w => ((4 : ℂ) ^ l * env "c" ^ l)⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule28_nondegenerate, eval, recEnv, Interp.complex, S4.integrationRec251_ivm1C, hkp]
+      simp [rule28_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hkp]
     have hEF : eval Interp.complex (Function.update env "x" t) rule28_nondegenerate.body =
         (env "A" + env "B" * Complex.cot (env "d" + env "e" * t)) *
             (env "a" + env "b" * Complex.cot (env "d" + env "e" * t) + env "c" *
             Complex.cot (env "d" + env "e" * t) ^ 2) ^ l := by
-      simp [rule28_nondegenerate, eval, Interp.complex, hkp, S4.integrationRec251_iv2C]
+      simp [rule28_nondegenerate, eval, Interp.complex, hkp, Toolkit.intValue_complex_two]
     rw [hfun, hEF]
     refine (hΦ'.const_mul _).congr_deriv ?_
     have hX : (env "b" + 2 * env "c" * Complex.cot (env "d" + env "e" * t)) ^ (2 * l) =

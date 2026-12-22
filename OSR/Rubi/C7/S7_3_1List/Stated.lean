@@ -7,11 +7,7 @@ public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.Statements.IntegrationRec125
-public import OSR.Toolkit.Statements.IntegrationRec131
-public import OSR.Toolkit.Statements.IntegrationRec158
-public import OSR.Toolkit.Statements.IntegrationRec180
-public import OSR.Toolkit.Statements.IntegrationRec192
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

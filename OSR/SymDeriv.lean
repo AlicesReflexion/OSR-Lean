@@ -437,7 +437,7 @@ theorem sqrt_re_pos {w : ℂ} (hw : w ∈ Complex.slitPlane) : 0 < (sqrt w).re :
 theorem re_pos_of_mul_eq_one {w v : ℂ} (h : w * v = 1) (hs : 0 < (w + v).re) : 0 < w.re := by
   have hv : v = w⁻¹ := (inv_eq_of_mul_eq_one_right h).symm
   by_contra hle
-  push_neg at hle
+  push Not at hle
   have : v.re ≤ 0 := by
     rw [hv, Complex.inv_re]
     exact div_nonpos_of_nonpos_of_nonneg hle (Complex.normSq_nonneg w)

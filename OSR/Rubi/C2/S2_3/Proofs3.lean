@@ -8,8 +8,6 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Trig4Support
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -19,12 +17,12 @@ public import OSR.Rubi.C2.S2_3.Lemmas
 public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec14
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.NextMiscVacuous
-public import OSR.Toolkit.Section2_3
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Syntax
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -183,8 +181,8 @@ theorem rule65_nondegenerate_real : rule65_nondegenerate.Holds .real := by
     trigSimp [rule65_nondegenerate, Defined, eval, hp] at hw
     obtain ⟨k,hk,_⟩ := hw.2.1
     exact ⟨k, (Interp.real.toInt?_eq _ _).mp hk⟩
-  have he : env "e" = 0 := (mul_eq_zero.mp (Toolkit.affine_flat Toolkit.int_sep_real hiF)).resolve_right gd
-  have hh := Toolkit.affine_flat Toolkit.int_sep_real hiG
+  have he : env "e" = 0 := (mul_eq_zero.mp (Toolkit.affine_flat Toolkit.one_le_norm_intCast_real hiF)).resolve_right gd
+  have hh := Toolkit.affine_flat Toolkit.one_le_norm_intCast_real hiG
   have eg (w : ℝ) : env "h"*(env "f"+env "g"*w) = env "h"*env "f" := by
     linear_combination w*hh
   have coeff : (env "f" + -(env "c" * env "g" * (env "d")⁻¹)) * env "h" =
@@ -224,8 +222,8 @@ theorem rule65_nondegenerate_complex : rule65_nondegenerate.Holds .complex := by
     trigSimp [rule65_nondegenerate, Defined, eval, hp] at hw
     obtain ⟨k,hk,_⟩ := hw.2.1
     exact ⟨k, (Interp.complex.toInt?_eq _ _).mp hk⟩
-  have he : env "e" = 0 := (mul_eq_zero.mp (Toolkit.affine_flat Toolkit.int_sep_complex hiF)).resolve_right gd
-  have hh := Toolkit.affine_flat Toolkit.int_sep_complex hiG
+  have he : env "e" = 0 := (mul_eq_zero.mp (Toolkit.affine_flat Toolkit.one_le_norm_intCast_complex hiF)).resolve_right gd
+  have hh := Toolkit.affine_flat Toolkit.one_le_norm_intCast_complex hiG
   have eg (w : ℂ) : env "h"*(env "f"+env "g"*w) = env "h"*env "f" := by
     linear_combination w*hh
   have coeff : (env "f" + -(env "c" * env "g" * (env "d")⁻¹)) * env "h" =
@@ -256,24 +254,24 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at F = 1, G = 1, H = 1, a = 1, b = 1, c = 1, e = 1, f = 1, h = 1, p = 1, r = 1, t = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi23r54_counterexample_real and rubi23r54_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule65_counterexample_real : ¬ rule65.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule65.conditions rule65.body rule65.result rule65.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "F" ∨ s = "G" ∨ s = "H" ∨ s = "a" ∨ s = "b" ∨ s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "h" ∨ s = "p" ∨ s = "r" ∨ s = "t" then 1 else 0) (1 : ℝ) (by simp [rule65, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec14_iv0, Toolkit.integrationRec14_iv1, Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_iv3, Toolkit.integrationRec14_iv4, Toolkit.integrationRec14_ivm1, Toolkit.integrationRec14_ivm2, Toolkit.integrationRec14_ivm3, Toolkit.integrationRec14_ivnat, Toolkit.integrationRec14_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [rule65, Defined, eval, Interp.real, Toolkit.integrationRec14_iv0, Toolkit.integrationRec14_iv1, Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_iv3, Toolkit.integrationRec14_iv4, Toolkit.integrationRec14_ivm1, Toolkit.integrationRec14_ivm2, Toolkit.integrationRec14_ivm3, Toolkit.integrationRec14_ivnat, Toolkit.integrationRec14_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_ivm6, ivex2, ivexm6, ivexm1, ivexm4])
+  refine not_antiderivRecHolds_result (fun s => if s = "F" ∨ s = "G" ∨ s = "H" ∨ s = "a" ∨ s = "b" ∨ s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "h" ∨ s = "p" ∨ s = "r" ∨ s = "t" then 1 else 0) (1 : ℝ) (by simp [rule65, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, ivex2, ivexm6, ivexm1, ivexm4])
+    (Eventually.of_forall fun w => by simp [rule65, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, ivex2, ivexm6, ivexm1, ivexm4])
     (fun h w => w * (((rule65.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "F" ∨ s = "G" ∨ s = "H" ∨ s = "a" ∨ s = "b" ∨ s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "h" ∨ s = "p" ∨ s = "r" ∨ s = "t" then 1 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule65, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule65, Defined, eval, Interp.real, Toolkit.integrationRec14_iv0, Toolkit.integrationRec14_iv1, Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_iv3, Toolkit.integrationRec14_iv4, Toolkit.integrationRec14_ivm1, Toolkit.integrationRec14_ivm2, Toolkit.integrationRec14_ivm3, Toolkit.integrationRec14_ivnat, Toolkit.integrationRec14_ivneg, Toolkit.integrationRec14_ivm6, recEnv] at h <;> norm_num at h
+    simp [rule65, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.intValue_neg_six, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at F = 1, G = 1, H = 1, a = 1, b = 1, c = 1, e = 1, f = 1, h = 1, p = 1, r = 1, t = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi23r54_counterexample_real and rubi23r54_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule65_counterexample_complex : ¬ rule65.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" rule65.conditions rule65.body rule65.result rule65.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "F" ∨ s = "G" ∨ s = "H" ∨ s = "a" ∨ s = "b" ∨ s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "h" ∨ s = "p" ∨ s = "r" ∨ s = "t" then 1 else 0) (1 : ℂ) (by simp [rule65, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec14_iv0, Toolkit.integrationRec14_iv1, Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_iv3, Toolkit.integrationRec14_iv4, Toolkit.integrationRec14_ivm1, Toolkit.integrationRec14_ivm2, Toolkit.integrationRec14_ivm3, Toolkit.integrationRec14_ivnat, Toolkit.integrationRec14_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_ivm6, ivex2, ivexm6, ivexm1, ivexm4])
-    (Eventually.of_forall fun w => by simp [rule65, Defined, eval, Interp.complex, Toolkit.integrationRec14_iv0, Toolkit.integrationRec14_iv1, Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_iv3, Toolkit.integrationRec14_iv4, Toolkit.integrationRec14_ivm1, Toolkit.integrationRec14_ivm2, Toolkit.integrationRec14_ivm3, Toolkit.integrationRec14_ivnat, Toolkit.integrationRec14_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_ivm6, ivex2, ivexm6, ivexm1, ivexm4])
+  refine not_antiderivRecHolds_result (fun s => if s = "F" ∨ s = "G" ∨ s = "H" ∨ s = "a" ∨ s = "b" ∨ s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "h" ∨ s = "p" ∨ s = "r" ∨ s = "t" then 1 else 0) (1 : ℂ) (by simp [rule65, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, ivex2, ivexm6, ivexm1, ivexm4])
+    (Eventually.of_forall fun w => by simp [rule65, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, ivex2, ivexm6, ivexm1, ivexm4])
     (fun h w => w * (((rule65.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "F" ∨ s = "G" ∨ s = "H" ∨ s = "a" ∨ s = "b" ∨ s = "c" ∨ s = "e" ∨ s = "f" ∨ s = "h" ∨ s = "p" ∨ s = "r" ∨ s = "t" then 1 else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
   · simp only [rule65, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule65, Defined, eval, Interp.complex, Toolkit.integrationRec14_iv0, Toolkit.integrationRec14_iv1, Toolkit.integrationRec14_iv2, Toolkit.integrationRec14_iv3, Toolkit.integrationRec14_iv4, Toolkit.integrationRec14_ivm1, Toolkit.integrationRec14_ivm2, Toolkit.integrationRec14_ivm3, Toolkit.integrationRec14_ivnat, Toolkit.integrationRec14_ivneg, Toolkit.integrationRec14_ivm6, recEnv] at h <;> norm_num at h
+    simp [rule65, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.intValue_neg_six, recEnv] at h <;> norm_num at h
 
 end
 
@@ -322,7 +320,7 @@ theorem rubi23r54Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
   refine ⟨⟨hH, hF.mono fun x h => (laws F).2 _ h, hA.mono hB⟩, fun Φ h1 => ⟨⟨Or.inl hd, ?_⟩, ?_⟩⟩
   · rcases rigid G (fun v => h * (f + g * v)) t (by fun_prop) hG with h2 | h2
     · exact h2.2 _
-    · have h3 : h * g = 0 := ((Toolkit.hasDerivAt_linear f g t).const_mul h).unique
+    · have h3 : h * g = 0 := ((Toolkit.hasDerivAt_linear_of f g t).const_mul h).unique
         ((hasDerivAt_const t _).congr_of_eventuallyEq h2)
       have h4 : (f + -(c * g * d⁻¹)) * h = h * (f + g * t) := by
         linear_combination (-(c * d⁻¹) - t) * h3

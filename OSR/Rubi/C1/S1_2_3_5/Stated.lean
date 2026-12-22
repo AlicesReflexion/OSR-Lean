@@ -4,8 +4,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Rule
-public import OSR.Toolkit.Statements.IntegrationRec29
-public import OSR.Toolkit.Statements.IntegrationRec30
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

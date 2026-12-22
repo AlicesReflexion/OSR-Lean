@@ -5,14 +5,13 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import OSR.Calculus
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp47AlgebraWeighted
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec117
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Provenance
 
 @[expose] public section
 noncomputable section
@@ -33,24 +32,6 @@ def Helpers.migrated (legacy rubi : String) : Provenance :=
     sources := [
       { name := Toolkit.Helpers.integrationRec117_repo, locator := legacy, revision := some Toolkit.Helpers.integrationRec117_rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-theorem real_hint : ∀ n : ℤ, n ≠ 0 → 1 ≤ ‖(n : ℝ)‖ := by
-  intro n hn; rw [Int.norm_cast_real, Int.norm_eq_abs]; exact_mod_cast Int.one_le_abs hn
-
-theorem complex_hint : ∀ n : ℤ, n ≠ 0 → 1 ≤ ‖(n : ℂ)‖ := by
-  intro n hn
-  rw [show (n : ℂ) = ((n : ℝ) : ℂ) by push_cast; rfl, Complex.norm_real, Int.norm_cast_real, Int.norm_eq_abs]
-  exact_mod_cast Int.one_le_abs hn
 
 end
 

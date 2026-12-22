@@ -15,6 +15,9 @@ public import OSR.Rubi.C1.S1_2_1_5List.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -41,11 +44,11 @@ theorem listRule7_fractional_counterexample_real :
   obtain ⟨Φ, hΦ⟩ := rec_defined
     listRule7 h (by simp [listRule7, List.lookup])
     (fun s => if s = "a" then 0 else if s = "p" then -3 else if s = "q" then 1 / 2 else 1)
-    (by real_defined [listRule7, S1_2.halves, S1_2.rats])
+    (by real_defined [listRule7, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [listRule7, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [listRule7, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [listRule7, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [listRule7, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -120,12 +123,12 @@ theorem rubi1215r7Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   grind
 
 theorem listRule7_nondegenerate_fractional_real : listRule7_nondegenerate.HoldsF .real :=
-  rubi1215r7Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real S1.section1StatedVariantProofsG_real_ord
+  rubi1215r7Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem listRule7_nondegenerate_fractional_complex : listRule7_nondegenerate.HoldsF
   .complex :=
   rubi1215r7Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
-    S1.section1StatedVariantProofsG_complex_ord
+    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 

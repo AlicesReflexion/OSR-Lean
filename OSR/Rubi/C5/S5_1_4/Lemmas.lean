@@ -4,9 +4,9 @@ public import OSR.Calculus
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.Lp37HalfExponent
-public import OSR.Toolkit.Lp37HalfExponent
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseSine
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ noncomputable section
 namespace OSR.Rubi.S5_1_4
 
 section
-attribute [local simp] _root_.OSR.Toolkit.read_zero _root_.OSR.Toolkit.lp37HalfExponent_read_two _root_.OSR.Toolkit.read_one _root_.OSR.Toolkit.read_negTwo _root_.OSR.Toolkit.read_negThree _root_.OSR.Toolkit.read_negOne _root_.OSR.Toolkit.lp37HalfExponent_readNegHalf _root_.OSR.Toolkit.lp37HalfExponent_readHalf
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_neg_half_eq_none _root_.OSR.Toolkit.intValue_real_half_eq_none
 open OSR.IntegrationNum1 OSR OSR.Calculus Filter Topology
 
 theorem feasible {r : CRule} {ρ : String → ℝ} (h : Toolkit.lp37HalfExponent_Admits r ρ) :

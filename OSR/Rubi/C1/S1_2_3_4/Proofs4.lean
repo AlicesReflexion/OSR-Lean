@@ -6,8 +6,6 @@ public import OSR.Expr
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
 public import OSR.FractionalPower.TrinomialToolkit
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp49AlgebraKernels
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp

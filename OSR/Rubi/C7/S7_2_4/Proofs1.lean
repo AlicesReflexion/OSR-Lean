@@ -16,35 +16,23 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.ReauthRealDerivatives
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C7.S7.Lemmas
 public import OSR.Rubi.C7.S7_1_4.Proofs1
-public import OSR.Rubi.C7.S7_2.Lemmas
-public import OSR.Rubi.C7.S7_2_4.Lemmas
 public import OSR.Rubi.C7.S7_2_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
 public import OSR.Toolkit.InverseHyperbolic
-public import OSR.Toolkit.LocalSimp.Lp37InverseCosh
-public import OSR.Toolkit.LocalSimp.Lp52HyperBoundaries
-public import OSR.Toolkit.LocalSimp.Lp52HyperRoots
-public import OSR.Toolkit.LocalSimp.Next2HyperWitness
-public import OSR.Toolkit.Lp52HyperBoundaries
-public import OSR.Toolkit.Lp52HyperKernel
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Next2HyperProofs
-public import OSR.Toolkit.Next2HyperWitness
-public import OSR.Toolkit.Section4_7StatedCounterexamplesMore
-public import OSR.Toolkit.Section7_2_4StatedArccosh
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.InverseHyperbolicCosine
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -54,7 +42,7 @@ noncomputable section
 namespace OSR.Rubi.S7_2_4
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37InverseCosh_readTwo _root_.OSR.Toolkit.lp37InverseCosh_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
@@ -82,7 +70,7 @@ theorem rule2_source_real : rule2_source.Holds .real := by
     filter_upwards [source] with v hv
     normalise [rule2_source, Defined, eval, Interp.real, hk, kn] at hv
     unpack
-  have interior := S7_2.strictInterior domain
+  have interior := Toolkit.one_lt_mul_of_eventually_one_le domain
   have c0 : env "c" ≠ 0 := by intro hz; norm_num [hz] at interior
   have t0 : t ≠ 0 := by intro hz; norm_num [hz] at interior
   have cut : 0 < (env "c"*t)^2-1 := by nlinarith [sq_nonneg (env "c"*t-1)]
@@ -148,7 +136,7 @@ theorem rule5_source_real : rule5_source.Holds .real := by
     filter_upwards [source] with v hv
     normalise [rule5_source, Defined, eval, Interp.real, hk, kn] at hv
     unpack
-  have interior := S7_2.strictInterior domain
+  have interior := Toolkit.one_lt_mul_of_eventually_one_le domain
   have c0 : env "c" ≠ 0 := by intro hz; norm_num [hz] at interior
   have t0 : t ≠ 0 := by intro hz; norm_num [hz] at interior
   have cut : 0 < (env "c"*t)^2-1 := by nlinarith [sq_nonneg (env "c"*t-1)]
@@ -200,7 +188,7 @@ theorem rule5_source_real : rule5_source.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp52HyperBoundaries_iN2 _root_.OSR.Toolkit.lp52HyperBoundaries_iN1 _root_.OSR.Toolkit.lp52HyperBoundaries_i2 _root_.OSR.Toolkit.lp52HyperBoundaries_i1 _root_.OSR.Toolkit.lp52HyperBoundaries_i0
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -231,7 +219,7 @@ theorem acoshRoot (y:ℝ) (hy:1<y) : Real.sqrt (1+y)*Real.sqrt (-1+y) = Real.sqr
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp52HyperRoots_iN2 _root_.OSR.Toolkit.lp52HyperRoots_iN1 _root_.OSR.Toolkit.lp52HyperRoots_i2 _root_.OSR.Toolkit.lp52HyperRoots_i1 _root_.OSR.Toolkit.lp52HyperRoots_i0
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -365,13 +353,13 @@ macro_rules
 local macro "underGuard" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) |
     (solve | positivity) | grind -ring (ematch := 0))
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readCast _root_.OSR.Toolkit.next2HyperProofs_readMinusOne _root_.OSR.Toolkit.next2HyperProofs_readTwo _root_.OSR.Toolkit.readSucc _root_.OSR.Toolkit.next2HyperProofs_readPred
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readM2
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readP2
-attribute [local simp] _root_.OSR.Toolkit.readPredminus
-attribute [local simp] _root_.OSR.Toolkit.readPredplus
-attribute [local simp] _root_.OSR.Toolkit.readPredtwo
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readNegTwo _root_.OSR.Toolkit.next2HyperProofs_readOne _root_.OSR.Toolkit.readTwoPred
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two_add_neg_one
 local macro "coeffGuard" : tactic => `(tactic| (repeat' apply And.intro) <;> underGuard)
 local macro "reduceDerivative" : tactic =>
   `(tactic| simp only [Int.cast_add, Int.cast_one, add_sub_cancel_right, Pi.mul_apply])
@@ -403,7 +391,7 @@ theorem rubi724r3Nondeg_real : rule3_nondegenerate_proposal.Holds .real := by
   invSimp [Cond.Holds, Defined, eval, Interp.real, ep, en] at g2
   have g3 := hcs _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))
   invSimp [Cond.Holds, Defined, eval, Interp.real, ep, en] at g3
-  have hct := arcosh_interior (c:=env "c") (t:=t) (by
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (c:=env "c") (t:=t) (by
     filter_upwards [hF] with w hw
     invSimp [rule3_nondegenerate_proposal, Toolkit.rubi724r3Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, ep, en] at hw
     clear * - hw
@@ -443,11 +431,11 @@ theorem rubi724r3Nondeg_real : rule3_nondegenerate_proposal.Holds .real := by
     clear hF hcs
     nearGuard
   · invSimp [rule3_nondegenerate_proposal, Toolkit.rubi724r3Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, ep, en]
-    have hq := Toolkit.zp (Toolkit.quad (env "d") (env "e") t) (kp+1) (by intro hj; exact domq (by omega))
+    have hq := Toolkit.zp (Toolkit.hasDerivAt_real_even_quadratic (env "d") (env "e") t) (kp+1) (by intro hj; exact domq (by omega))
     have hv := Toolkit.zp hdV kn (by omega)
     apply ((hq.mul hv).mul_const _).congr_deriv
     reduceDerivative
-    rw [shiftPower domq]
+    rw [Toolkit.real_zpow_add_one_of domq]
     rw [predPower (x:=(env "a"+env "b"*Real.arcosh (env "c"*t))) (k:=kn) (by omega)]
     rw [fact]
     simp only [mul_zpow]
@@ -486,13 +474,13 @@ macro_rules
 local macro "underGuard" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) |
     (solve | positivity) | grind -ring (ematch := 0))
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readCast _root_.OSR.Toolkit.next2HyperProofs_readMinusOne _root_.OSR.Toolkit.next2HyperProofs_readTwo _root_.OSR.Toolkit.readSucc _root_.OSR.Toolkit.next2HyperProofs_readPred
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readM2
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readP2
-attribute [local simp] _root_.OSR.Toolkit.readPredminus
-attribute [local simp] _root_.OSR.Toolkit.readPredplus
-attribute [local simp] _root_.OSR.Toolkit.readPredtwo
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readNegTwo _root_.OSR.Toolkit.next2HyperProofs_readOne _root_.OSR.Toolkit.readTwoPred
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two_add_neg_one
 local macro "coeffGuard" : tactic => `(tactic| (repeat' apply And.intro) <;> underGuard)
 local macro "reduceDerivative" : tactic =>
   `(tactic| simp only [Int.cast_add, Int.cast_one, add_sub_cancel_right, Pi.mul_apply])
@@ -526,7 +514,7 @@ theorem rubi724r4Nondeg_real : rule4_nondegenerate_proposal.Holds .real := by
   invSimp [Cond.Holds, Defined, eval, Interp.real, ep, en] at g3
   have g4 := hcs _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))
   invSimp [Cond.Holds, Defined, eval, Interp.real, ep, en] at g4
-  have hct := arcosh_interior (c:=env "c") (t:=t) (by
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (c:=env "c") (t:=t) (by
     filter_upwards [hF] with w hw
     invSimp [rule4_nondegenerate_proposal, Toolkit.rubi724r4Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, ep, en] at hw
     clear * - hw
@@ -570,13 +558,13 @@ theorem rubi724r4Nondeg_real : rule4_nondegenerate_proposal.Holds .real := by
     clear hF hcs
     nearGuard
   · invSimp [rule4_nondegenerate_proposal, Toolkit.rubi724r4Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, ep, en]
-    have hq1 := Toolkit.zp (Toolkit.lin (env "d1") (env "e1") t) (kp+1) (by intro hj; exact domq1 (by omega))
-    have hq2 := Toolkit.zp (Toolkit.lin (env "d2") (env "e2") t) (kp+1) (by intro hj; exact domq2 (by omega))
+    have hq1 := Toolkit.zp (Toolkit.hasDerivAt_real_linear (env "d1") (env "e1") t) (kp+1) (by intro hj; exact domq1 (by omega))
+    have hq2 := Toolkit.zp (Toolkit.hasDerivAt_real_linear (env "d2") (env "e2") t) (kp+1) (by intro hj; exact domq2 (by omega))
     have hv := Toolkit.zp hdV kn (by omega)
     apply (((hq1.mul hq2).mul hv).mul_const _).congr_deriv
     reduceDerivative
-    rw [shiftPower domq1]
-    rw [shiftPower domq2]
+    rw [Toolkit.real_zpow_add_one_of domq1]
+    rw [Toolkit.real_zpow_add_one_of domq2]
     rw [predPower (x:=(env "a"+env "b"*Real.arcosh (env "c"*t))) (k:=kn) (by omega)]
     rw [fact1,fact2]
     simp only [mul_zpow]
@@ -616,13 +604,13 @@ macro_rules
 local macro "underGuard" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) |
     (solve | positivity) | grind -ring (ematch := 0))
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readCast _root_.OSR.Toolkit.next2HyperProofs_readMinusOne _root_.OSR.Toolkit.next2HyperProofs_readTwo _root_.OSR.Toolkit.readSucc _root_.OSR.Toolkit.next2HyperProofs_readPred
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readM2
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readP2
-attribute [local simp] _root_.OSR.Toolkit.readPredminus
-attribute [local simp] _root_.OSR.Toolkit.readPredplus
-attribute [local simp] _root_.OSR.Toolkit.readPredtwo
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readNegTwo _root_.OSR.Toolkit.next2HyperProofs_readOne _root_.OSR.Toolkit.readTwoPred
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two_add_neg_one
 local macro "coeffGuard" : tactic => `(tactic| (repeat' apply And.intro) <;> underGuard)
 local macro "reduceDerivative" : tactic =>
   `(tactic| simp only [Int.cast_add, Int.cast_one, add_sub_cancel_right, Pi.mul_apply])
@@ -660,7 +648,7 @@ theorem rubi724r6Nondeg_real : rule6_nondegenerate_proposal.Holds .real := by
   invSimp [Cond.Holds, Defined, eval, Interp.real, em, ep, en] at g3
   have g4 := hcs _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))
   invSimp [Cond.Holds, Defined, eval, Interp.real, em, ep, en] at g4
-  have hct := arcosh_interior (c:=env "c") (t:=t) (by
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (c:=env "c") (t:=t) (by
     filter_upwards [hF] with w hw
     invSimp [rule6_nondegenerate_proposal, Toolkit.rubi724r6Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, em, ep, en] at hw
     clear * - hw
@@ -703,14 +691,14 @@ theorem rubi724r6Nondeg_real : rule6_nondegenerate_proposal.Holds .real := by
     clear hF hcs
     nearGuard
   · invSimp [rule6_nondegenerate_proposal, Toolkit.rubi724r6Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, em, ep, en]
-    have hq := Toolkit.zp (Toolkit.quad (env "d") (env "e") t) (kp+1) (by intro hj; exact domq (by omega))
+    have hq := Toolkit.zp (Toolkit.hasDerivAt_real_even_quadratic (env "d") (env "e") t) (kp+1) (by intro hj; exact domq (by omega))
     have hv := Toolkit.zp hdV kn (by omega)
     have hz := Toolkit.zp (Toolkit.smul (env "f") t) (km+1) (by intro hj; exact domz (by omega))
     apply (((hz.mul hq).mul hv).mul_const _).congr_deriv
     reduceDerivative
-    rw [shiftPower domq]
+    rw [Toolkit.real_zpow_add_one_of domq]
     rw [predPower (x:=(env "a"+env "b"*Real.arcosh (env "c"*t))) (k:=kn) (by omega)]
-    rw [shiftPower domz]
+    rw [Toolkit.real_zpow_add_one_of domz]
     rw [fact]
     simp only [mul_zpow]
     generalize (env "a"+env "b"*Real.arcosh (env "c"*t))^(kn-1)=U
@@ -751,13 +739,13 @@ macro_rules
 local macro "underGuard" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) |
     (solve | positivity) | grind -ring (ematch := 0))
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readCast _root_.OSR.Toolkit.next2HyperProofs_readMinusOne _root_.OSR.Toolkit.next2HyperProofs_readTwo _root_.OSR.Toolkit.readSucc _root_.OSR.Toolkit.next2HyperProofs_readPred
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readM2
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readP2
-attribute [local simp] _root_.OSR.Toolkit.readPredminus
-attribute [local simp] _root_.OSR.Toolkit.readPredplus
-attribute [local simp] _root_.OSR.Toolkit.readPredtwo
-attribute [local simp] _root_.OSR.Toolkit.next2HyperProofs_readNegTwo _root_.OSR.Toolkit.next2HyperProofs_readOne _root_.OSR.Toolkit.readTwoPred
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two_add_neg_one
 local macro "coeffGuard" : tactic => `(tactic| (repeat' apply And.intro) <;> underGuard)
 local macro "reduceDerivative" : tactic =>
   `(tactic| simp only [Int.cast_add, Int.cast_one, add_sub_cancel_right, Pi.mul_apply])
@@ -798,7 +786,7 @@ theorem rubi724r19Nondeg_real : rule24_nondegenerate_proposal.Holds .real := by
   invSimp [Cond.Holds, Defined, eval, Interp.real, em, ep, en] at g4
   have g5 := hcs _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))
   invSimp [Cond.Holds, Defined, eval, Interp.real, em, ep, en] at g5
-  have hct := arcosh_interior (c:=env "c") (t:=t) (by
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (c:=env "c") (t:=t) (by
     filter_upwards [hF] with w hw
     invSimp [rule24_nondegenerate_proposal, Toolkit.rubi724r19Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, em, ep, en] at hw
     clear * - hw
@@ -846,17 +834,17 @@ theorem rubi724r19Nondeg_real : rule24_nondegenerate_proposal.Holds .real := by
     clear hF hcs
     nearGuard
   · invSimp [rule24_nondegenerate_proposal, Toolkit.rubi724r19Nondeg, explicitPart, coefficient, eval, Defined, Interp.real, em, ep, en]
-    have hq1 := Toolkit.zp (Toolkit.lin (env "d1") (env "e1") t) (kp+1) (by intro hj; exact domq1 (by omega))
-    have hq2 := Toolkit.zp (Toolkit.lin (env "d2") (env "e2") t) (kp+1) (by intro hj; exact domq2 (by omega))
+    have hq1 := Toolkit.zp (Toolkit.hasDerivAt_real_linear (env "d1") (env "e1") t) (kp+1) (by intro hj; exact domq1 (by omega))
+    have hq2 := Toolkit.zp (Toolkit.hasDerivAt_real_linear (env "d2") (env "e2") t) (kp+1) (by intro hj; exact domq2 (by omega))
     have hv := Toolkit.zp hdV kn (by omega)
     have hz := Toolkit.zp (Toolkit.smul (env "f") t) (km+1) (by intro hj; exact domz (by omega))
     apply ((((hz.mul hq1).mul hq2).mul hv).mul_const _).congr_deriv
     reduceDerivative
-    rw [shiftPower domq1]
-    rw [shiftPower domq2]
+    rw [Toolkit.real_zpow_add_one_of domq1]
+    rw [Toolkit.real_zpow_add_one_of domq2]
     rw [predPower (x:=(env "a"+env "b"*Real.arcosh (env "c"*t))) (k:=kn) (by omega)]
-    rw [shiftPower domz]
-    rw [show km+(2:ℤ)=(km+1)+1 by omega, shiftPower (x:=(env "f"*t)) (k:=km+1) (by intro hh; exact domz (by omega)), shiftPower domz]
+    rw [Toolkit.real_zpow_add_one_of domz]
+    rw [show km+(2:ℤ)=(km+1)+1 by omega, Toolkit.real_zpow_add_one_of (x:=(env "f"*t)) (m:=km+1) (by intro hh; exact domz (by omega)), Toolkit.real_zpow_add_one_of domz]
     rw [fact1,fact2]
     simp only [mul_zpow]
     generalize (env "a"+env "b"*Real.arcosh (env "c"*t))^(kn-1)=U
@@ -877,7 +865,7 @@ theorem rubi724r19Nondeg_real : rule24_nondegenerate_proposal.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.next2HyperWitness_readNegHalf _root_.OSR.Toolkit.next2HyperWitness_readHalf _root_.OSR.Toolkit.ivN3 _root_.OSR.Toolkit.ivN2 _root_.OSR.Toolkit.ivN1 _root_.OSR.Toolkit.next2HyperWitness_iv3 _root_.OSR.Toolkit.next2HyperWitness_iv2 _root_.OSR.Toolkit.next2HyperWitness_iv1 _root_.OSR.Toolkit.next2HyperWitness_iv0
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_half_eq_none _root_.OSR.Toolkit.intValue_real_half_eq_none _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 open Lean.Parser.Tactic
 local syntax "envNorm" simpArgs (location)? : tactic
@@ -1420,15 +1408,15 @@ theorem rule15_fractional_counterexample_real : ¬rule15.HoldsF .real := by
     (by simp [rule15, List.lookup])
     (fun s => if s = "b" then 0 else if s = "c" then 5 else if s = "d" then -1 / 25 else if s = "m"
       then -2 else 1)
-    (by real_defined [rule15, Toolkit.section4_7StatedCounterexamplesMore_halves, Toolkit.section4_7StatedCounterexamplesMore_rats, Toolkit.thirds, Toolkit.defs_more, Toolkit.more_vals])
+    (by real_defined [rule15, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule15, h0, h0.ne', pow_pos h0 2, Toolkit.section4_7StatedCounterexamplesMore_halves, Toolkit.section4_7StatedCounterexamplesMore_rats, Toolkit.thirds,
-        Toolkit.defs_more, Toolkit.more_vals, S7_2.pow_four v]
-      have hn := S7_2.near_facts h1 h2
+      real_defined [rule15, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne,
+        Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
-  real_defined [rule15, substAtF, List.lookup, Toolkit.root_one, Toolkit.section4_7StatedCounterexamplesMore_halves, Toolkit.section4_7StatedCounterexamplesMore_rats,
-    Toolkit.thirds, Toolkit.defs_more, Toolkit.more_vals] at hΦ
+  real_defined [rule15, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
+    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
 
 end
 
@@ -1956,7 +1944,7 @@ theorem c724r19_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
 
 theorem rule24_nondegenerateCorrected_fractional_real : rule24_nondegenerateCorrected.HoldsF .real :=
   c724r19_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real RootPow.real
-    RootMul.real OrdCalc.real S7.real_ord
+    RootMul.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 /-- 7.2.4 #13: splitting into two integrals. -/
 theorem acoshWeightedRoot_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2072,7 +2060,7 @@ theorem acoshWeightedRoot_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule13_fractional_real : rule13.HoldsF .real :=
   acoshWeightedRoot_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
-    OrdCalc.real S7.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -2113,9 +2101,9 @@ theorem pos_of_three_halves {u : ℝ}
     (h : (∃ n, Interp.real.toInt? (3 * 2⁻¹) = some n ∧ (n < 0 → ¬u = 0)) ∨
       0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, (3 * 2⁻¹ : ℝ) = ↑k) : 0 < u := by
   rcases h with ⟨m, hm, -⟩ | h | ⟨-, k, hk⟩
-  · exact absurd ((Interp.real.toInt?_eq _ _).1 hm) (Toolkit.section7_2_4StatedArccosh_not_int_three_halves m)
+  · exact absurd ((Interp.real.toInt?_eq _ _).1 hm) (Toolkit.three_halves_ne_intCast m)
   · exact h
-  · exact absurd hk (Toolkit.section7_2_4StatedArccosh_not_int_three_halves k)
+  · exact absurd hk (Toolkit.three_halves_ne_intCast k)
 
 /-- 7.2.4 #14, recurrence for single factor, `p > 0`, `m < -1`: `(f x)^m √(d + e x²)
   (a + b arcosh(c x))^n`. -/
@@ -2129,13 +2117,13 @@ theorem rule17_fractional_real : rule17.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
     env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨hF0, hQ⟩, hC, hA⟩ := hF
   obtain ⟨hce, hn, hp, hm⟩ := hcs
   change 0 < n at hn
   change 0 < p at hp
   change m < -1 at hm
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have he : e = -(c ^ 2 * d) := by linarith
@@ -2199,7 +2187,7 @@ theorem rule17_fractional_real : rule17.HoldsF .real := by
   have dF : HasDerivAt (fun x => f * x) f t := by simpa using (hasDerivAt_id t).const_mul f
   have dFm := dF.rpow_const (p := m + 1) (Or.inl hfx0)
   have dQp := dQ.rpow_const (p := p) (Or.inl hQ0)
-  have dP := (((arcosh_d ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
+  have dP := (((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dQp dP
   have main := ((((dFm.mul dQp).mul dP).const_mul (f * (m + 1))⁻¹).sub
     (i1.const_mul (2 * -(c ^ 2 * d) * p * (f ^ 2 * (m + 1))⁻¹))).sub
@@ -2247,7 +2235,7 @@ theorem rule18_fractional_real : rule18.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d1" = d1, env "d2" = d2, env "e1" = e1,
     env "e2" = e2, env "f" = f, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨⟨hF0, hQ1⟩, hQ2⟩, hC, hA⟩ := hF
   obtain ⟨he1, he2, hn, hp, hm⟩ := hcs
   change 0 < n at hn
@@ -2267,7 +2255,7 @@ theorem rule18_fractional_real : rule18.HoldsF .real := by
   have hF2 : ∀ᶠ x in 𝓝 t, 0 < f * x ∨ f * x ≠ 0 ∧ ∃ k : ℤ, m + 2 = ↑k := by
     simpa using hFj 2
   subst he1 he2
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have f1 : ∀ x, d1 + c * d1 * x = d1 * (1 + c * x) := fun x => by ring
@@ -2293,9 +2281,9 @@ theorem rule18_fractional_real : rule18.HoldsF .real := by
     · exact h.ne'
     · exact h.1
   have l1 : ∀ x, 1 < c * x → (d1 + c * d1 * x) ^ p = d1 ^ p * (1 + c * x) ^ p := fun x hx => by
-    rw [f1, lsplit (by linarith) k1]
+    rw [f1, Toolkit.real_mul_rpow_of (by linarith) k1]
   have l2 : ∀ x, 1 < c * x → (d2 + -(c * d2) * x) ^ p = (-d2) ^ p * (-1 + c * x) ^ p :=
-    fun x hx => by rw [f2, lsplit (by linarith) k2]
+    fun x hx => by rw [f2, Toolkit.real_mul_rpow_of (by linarith) k2]
   have hA1 : ∀ᶠ x in 𝓝 t, 0 < a + b * Real.arcosh (c * x) ∨
       a + b * Real.arcosh (c * x) ≠ 0 ∧ ∃ k : ℤ, n + -1 = ↑k :=
     hA.mono fun x h => h.imp_right fun h =>
@@ -2336,7 +2324,7 @@ theorem rule18_fractional_real : rule18.HoldsF .real := by
   have dFm := dF.rpow_const (p := m + 1) (Or.inl hfx0)
   have dP1 := dQ1.rpow_const (p := p) (Or.inl q1)
   have dP2 := dQ2.rpow_const (p := p) (Or.inl q2)
-  have dP := (((arcosh_d ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
+  have dP := (((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dP1 dP2 dP
   have main := (((((dFm.mul dP1).mul dP2).mul dP).const_mul (f * (m + 1))⁻¹).sub
     (i1.const_mul (2 * (c * d1) * -(c * d2) * p * (f ^ 2 * (m + 1))⁻¹))).sub
@@ -2402,7 +2390,7 @@ theorem rule25_fractional_real : rule25.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
     env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨hF0, hQ⟩, hC, hA⟩ := hF
   obtain ⟨hce, hn, hp, -, hm⟩ := hcs
   change 0 < n at hn
@@ -2419,7 +2407,7 @@ theorem rule25_fractional_real : rule25.HoldsF .real := by
     simpa using hFj (-1)
   have hF2 : ∀ᶠ x in 𝓝 t, 0 < f * x ∨ f * x ≠ 0 ∧ ∃ k : ℤ, m + -2 = ↑k := by
     simpa using hFj (-2)
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have he : e = -(c ^ 2 * d) := by linarith
@@ -2483,7 +2471,7 @@ theorem rule25_fractional_real : rule25.HoldsF .real := by
   have dF : HasDerivAt (fun x => f * x) f t := by simpa using (hasDerivAt_id t).const_mul f
   have dFm := dF.rpow_const (p := m + -1) (Or.inl hfx0)
   have dQp := dQ.rpow_const (p := p + 1) (Or.inl hQ0)
-  have dP := (((arcosh_d ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
+  have dP := (((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dQp dP
   have main := (((((dFm.const_mul f).mul dQp).mul dP).const_mul (2 * -(c ^ 2 * d) * (p + 1))⁻¹).sub
     (i1.const_mul (f ^ 2 * (m + -1) * (2 * -(c ^ 2 * d) * (p + 1))⁻¹))).sub
@@ -2512,8 +2500,8 @@ theorem rule25_fractional_real : rule25.HoldsF .real := by
       conv_lhs => rw [← h]
       rw [Real.rpow_add_one hfx0, Real.rpow_add_one hfx0]
     simp only [Pi.mul_apply]
-    rw [show m + -1 + -1 = m + -2 by ring, e1, e0, Real.rpow_add_one hQ0, half_pow' hU0,
-      half_pow' hW0, qsplit ht hdk]
+    rw [show m + -1 + -1 = m + -2 by ring, e1, e0, Real.rpow_add_one hQ0, Toolkit.real_rpow_add_half hU0,
+      Toolkit.real_rpow_add_half hW0, qsplit ht hdk]
     have hu' : √(1 + t * c) ^ 2 = 1 + t * c := by rw [mul_comm t c]; exact hu
     have hw' : √(-1 + t * c) ^ 2 = -1 + t * c := by rw [mul_comm t c]; exact hw
     field_simp
@@ -2533,7 +2521,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d1" = d1, env "d2" = d2, env "e1" = e1,
     env "e2" = e2, env "f" = f, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨⟨hF0, hQ1⟩, hQ2⟩, hC, hA⟩ := hF
   obtain ⟨he1, he2, hn, hp, -, hm⟩ := hcs
   change 0 < n at hn
@@ -2551,7 +2539,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
   have hF2 : ∀ᶠ x in 𝓝 t, 0 < f * x ∨ f * x ≠ 0 ∧ ∃ k : ℤ, m + -2 = ↑k := by
     simpa using hFj (-2)
   subst he1 he2
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have f1 : ∀ x, d1 + c * d1 * x = d1 * (1 + c * x) := fun x => by ring
@@ -2577,9 +2565,9 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
     · exact h.ne'
     · exact h.1
   have l1 : ∀ x, 1 < c * x → (d1 + c * d1 * x) ^ p = d1 ^ p * (1 + c * x) ^ p := fun x hx => by
-    rw [f1, lsplit (by linarith) k1]
+    rw [f1, Toolkit.real_mul_rpow_of (by linarith) k1]
   have l2 : ∀ x, 1 < c * x → (d2 + -(c * d2) * x) ^ p = (-d2) ^ p * (-1 + c * x) ^ p :=
-    fun x hx => by rw [f2, lsplit (by linarith) k2]
+    fun x hx => by rw [f2, Toolkit.real_mul_rpow_of (by linarith) k2]
   have hA1 : ∀ᶠ x in 𝓝 t, 0 < a + b * Real.arcosh (c * x) ∨
       a + b * Real.arcosh (c * x) ≠ 0 ∧ ∃ k : ℤ, n + -1 = ↑k :=
     hA.mono fun x h => h.imp_right fun h =>
@@ -2631,7 +2619,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
   have dFm := dF.rpow_const (p := m + -1) (Or.inl hfx0)
   have dP1 := dQ1.rpow_const (p := p + 1) (Or.inl q1)
   have dP2 := dQ2.rpow_const (p := p + 1) (Or.inl q2)
-  have dP := (((arcosh_d ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
+  have dP := (((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dP1 dP2 dP
   have main := ((((((dFm.const_mul f).mul dP1).mul dP2).mul dP).const_mul
     (2 * (c * d1) * -(c * d2) * (p + 1))⁻¹).sub
@@ -2666,7 +2654,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
       rw [Real.rpow_add_one hfx0, Real.rpow_add_one hfx0]
     simp only [Pi.mul_apply]
     rw [show m + -1 + -1 = m + -2 by ring, e1, e0, Real.rpow_add_one q1, Real.rpow_add_one q2,
-      half_pow' hU0, half_pow' hW0, l1 t ht, l2 t ht, f1, f2]
+      Toolkit.real_rpow_add_half hU0, Toolkit.real_rpow_add_half hW0, l1 t ht, l2 t ht, f1, f2]
     field_simp
     ring_nf
     simp only [hu', hw']
@@ -2685,7 +2673,7 @@ theorem rule14_fractional_real : rule14.HoldsF .real := by
     env "e1" = e1, env "e2" = e2,
     env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow_r, def_r, atd_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨⟨⟨hF0, hR1⟩, hR2⟩, hC, hA⟩ := hF
   obtain ⟨he1, he2, hn, hm⟩ := hcs
   change m < -1 at hm
@@ -2703,7 +2691,7 @@ theorem rule14_fractional_real : rule14.HoldsF .real := by
   have hF2 : ∀ᶠ x in 𝓝 t, 0 < f * x ∨ f * x ≠ 0 ∧ ∃ k : ℤ, m + 2 = ↑k := by
     simpa using hFj 2
   subst he1 he2
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have hd1 : 0 ≤ d1 := by
@@ -2751,7 +2739,7 @@ theorem rule14_fractional_real : rule14.HoldsF .real := by
     · exact h.1
   have dF : HasDerivAt (fun x => f * x) f t := by simpa using (hasDerivAt_id t).const_mul f
   have dFm := dF.rpow_const (p := m + 1) (Or.inl hfx0)
-  have dP := (((arcosh_d ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
+  have dP := (((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dP
   have main := ((((dFm.mul (s_d ht)).mul dP).const_mul ((f * (m + 1))⁻¹ * (√d1 * √(-d2)))).sub
     (i1.const_mul (b * c * n * (f * (m + 1))⁻¹ * (√d1 * √(-d2))))).sub
@@ -2794,7 +2782,7 @@ theorem rule7_fractional_real : rule7.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d1" = d1, env "d2" = d2, env "e1" = e1,
     env "e2" = e2, env "f" = f, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨⟨hF0, hQ1⟩, hQ2⟩, hC, hA⟩ := hF
   obtain ⟨he1, he2, hn, hm, hpn⟩ := hcs
   change 0 < n at hn
@@ -2810,7 +2798,7 @@ theorem rule7_fractional_real : rule7.HoldsF .real := by
   have hF1 : ∀ᶠ x in 𝓝 t, 0 < f * x ∨ f * x ≠ 0 ∧ ∃ k : ℤ, m + 1 = ↑k := by
     simpa using hFj 1
   subst he1 he2
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have f1 : ∀ x, d1 + c * d1 * x = d1 * (1 + c * x) := fun x => by ring
@@ -2836,9 +2824,9 @@ theorem rule7_fractional_real : rule7.HoldsF .real := by
     · exact h.ne'
     · exact h.1
   have l1 : ∀ x, 1 < c * x → (d1 + c * d1 * x) ^ p = d1 ^ p * (1 + c * x) ^ p := fun x hx => by
-    rw [f1, lsplit (by linarith) k1]
+    rw [f1, Toolkit.real_mul_rpow_of (by linarith) k1]
   have l2 : ∀ x, 1 < c * x → (d2 + -(c * d2) * x) ^ p = (-d2) ^ p * (-1 + c * x) ^ p :=
-    fun x hx => by rw [f2, lsplit (by linarith) k2]
+    fun x hx => by rw [f2, Toolkit.real_mul_rpow_of (by linarith) k2]
   have hA1 : ∀ᶠ x in 𝓝 t, 0 < a + b * Real.arcosh (c * x) ∨
       a + b * Real.arcosh (c * x) ≠ 0 ∧ ∃ k : ℤ, n + -1 = ↑k :=
     hA.mono fun x h => h.imp_right fun h =>
@@ -2890,7 +2878,7 @@ theorem rule7_fractional_real : rule7.HoldsF .real := by
   have dFm := dF.rpow_const (p := m + 1) (Or.inl hfx0)
   have dP1 := dQ1.rpow_const (p := p + 1) (Or.inl q1)
   have dP2 := dQ2.rpow_const (p := p + 1) (Or.inl q2)
-  have dP := (((arcosh_d ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
+  have dP := (((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a).rpow_const (p := n) (Or.inl hA0)
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dP1 dP2 dP
   have main := ((((dFm.mul dP1).mul dP2).mul dP).const_mul (d1 * d2 * f * (m + 1))⁻¹).add
     (i1.const_mul (b * c * n * (f * (m + 1))⁻¹ * (d1 ^ p * (-d2) ^ p)))
@@ -2917,7 +2905,7 @@ theorem rule7_fractional_real : rule7.HoldsF .real := by
     have eF1 : (f * t) ^ (m + 1) = (f * t) ^ m * (f * t) := Real.rpow_add_one hfx0 m
     simp only [Pi.mul_apply]
     rw [eF1, Real.rpow_add_one q1, Real.rpow_add_one q2,
-      half_pow' hU0, half_pow' hW0, l1 t ht, l2 t ht, f1, f2]
+      Toolkit.real_rpow_add_half hU0, Toolkit.real_rpow_add_half hW0, l1 t ht, l2 t ht, f1, f2]
     have inv : (√(1 + c * t) * √(-1 + c * t))⁻¹ =
         √(1 + c * t) * √(-1 + c * t) * ((1 + c * t) * (-1 + c * t))⁻¹ := by
       field_simp
@@ -2944,7 +2932,7 @@ theorem rule9_fractional_real : rule9.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
     env "m" = m, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow_r, def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨hF0, hQ⟩, hC⟩ := hF
   obtain ⟨hce, ⟨pk, hpk⟩, hp, -, hm⟩ := hcs
   have hpi : p = pk := (Interp.real.toInt?_eq _ _).1 hpk
@@ -2963,7 +2951,7 @@ theorem rule9_fractional_real : rule9.HoldsF .real := by
     simpa using hFj 1
   have hF2 : ∀ᶠ x in 𝓝 t, 0 < f * x ∨ f * x ≠ 0 ∧ ∃ k : ℤ, m + 2 = ↑k := by
     simpa using hFj 2
-  have ht := one_lt_of_ev hC
+  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
   have hC' : ∀ᶠ x in 𝓝 t, 1 < c * x :=
     ((by fun_prop : Continuous fun x : ℝ => c * x).tendsto t).eventually (lt_mem_nhds ht)
   have he : e = -(c ^ 2 * d) := by linarith
@@ -3002,7 +2990,7 @@ theorem rule9_fractional_real : rule9.HoldsF .real := by
   have dF : HasDerivAt (fun x => f * x) f t := by simpa using (hasDerivAt_id t).const_mul f
   have dFm := dF.rpow_const (p := m + 1) (Or.inl hfx0)
   have dQp := dQ.rpow_const (p := p) (Or.inl hQ0)
-  have dA := ((arcosh_d ht).const_mul b).const_add a
+  have dA := ((Toolkit.hasDerivAt_arcosh_const_mul ht).const_mul b).const_add a
   simp only [sub_eq_add_neg, add_neg_cancel_right] at dFm dQp
   have main := ((((dFm.mul dQp).mul dA).const_mul (f * (m + 1))⁻¹).sub
     (i1.const_mul (b * c * (-d) ^ p * (f * (m + 1))⁻¹))).sub

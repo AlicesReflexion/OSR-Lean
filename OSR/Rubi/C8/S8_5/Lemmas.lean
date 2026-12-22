@@ -48,7 +48,6 @@ theorem sinhIntegralCalc_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [H
   exact ⟨fun z => (h [z]).1, fun z => iff_of_true ((h [z]).2.2 trivial) trivial,
     fun z _ => slope_mul Complex.sinh_zero (Heads.hasDerivAt_complexSinhIntegral z)⟩
 
-
 theorem coshIntegral_supported_real : Supported HeadSem.real [Heads.coshIntegral] := by
   simp [Supported, Heads.coshIntegral]
 
@@ -72,7 +71,6 @@ theorem coshIntegralCalc_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [H
   simp only [Ext.Gives, Heads.coshIntegral] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2,
     fun z hz => quotient_mul (Complex.slitPlane_ne_zero hz) (Heads.hasDerivAt_complexCoshIntegral hz)⟩
-
 
 end
 

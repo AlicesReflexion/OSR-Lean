@@ -17,9 +17,8 @@ public import OSR.Rubi.C4.S4_3_3_1.Stated
 public import OSR.Rubi.C4.S4_3_4_1.Stated
 public import OSR.Rubi.C4.S4_3_4_2.Stated
 public import OSR.Rubi.C4.S4_3_9.Stated
-public import OSR.Toolkit.Lp49ElementaryReal
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section4_3
+public import OSR.Toolkit.Tangent
 
 @[expose] public section
 noncomputable section

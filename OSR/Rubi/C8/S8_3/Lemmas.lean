@@ -48,7 +48,6 @@ theorem expIntegralEiCalc_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2,
     fun z hz => quotient_mul (Complex.slitPlane_ne_zero hz) (Heads.hasDerivAt_complexExpIntegralEi hz)⟩
 
-
 /-- `I` reads `ExpIntegralE[n, z]` as `E n z`, defined for `z` in `D n`. -/
 structure ExpIntegralECalc (I : Interp 𝕜) (E : 𝕜 → 𝕜 → 𝕜) (D : 𝕜 → Set 𝕜) : Prop where
   head : ∀ n z, I.ext.head ⟨"rubi1", "ExpIntegralE"⟩ [n, z] = E n z

@@ -4,19 +4,11 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import OSR.Calculus
 public import OSR.Expr
-public import OSR.Handoff.Lp47AlgebraWeighted
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.Statements.IntegrationExpPower
-public import OSR.Toolkit.Statements.IntegrationRec14
-public import OSR.Toolkit.Statements.IntegrationRec29
-public import OSR.Toolkit.Statements.IntegrationRec3
-public import OSR.Toolkit.Statements.IntegrationRec5
-public import OSR.Toolkit.Statements.IntegrationRec6
-public import OSR.Toolkit.Statements.Lp47NestedExponential
-public import OSR.Toolkit.Statements.Lp49ExpSplit
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -44,7 +36,7 @@ def rule98 : CRule where
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
+open OSR OSR.Calculus
 
 def rule83 : CRule where
   id := "integration.release4173_2_3_r83"

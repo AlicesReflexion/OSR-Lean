@@ -4,8 +4,8 @@ public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C5.S5_3_6.Stated
-public import OSR.Toolkit.Lp54AngleProofs
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

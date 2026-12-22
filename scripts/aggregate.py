@@ -9,8 +9,8 @@ on disk.  The file it writes is ignored by git; every `just` recipe that builds 
     python3 scripts/aggregate.py --check    exit 1 if a generated file is missing or out of date
     python3 scripts/aggregate.py modules    write the file, then print every OSR module
 
-It writes `OSR/Generated/All.lean`, which imports every module under `OSR/`; the exporter imports
-it (Lake builds every module without it: the `OSR` library's `globs`).
+It writes `OSR/Generated/All.lean`, which imports every module under `OSR/` except the retired
+records (`RETIRED`); the exporter imports it (Lake builds every module without it: the `OSR` library's `globs`).
 
 There are no catalogue lists any more (core v2).  The Integration rules, their variants
 (`_nondegenerate`, `_corrected`, ...) included, are the rows of `data/layout-v2.tsv`, one row per
@@ -45,12 +45,17 @@ def osr_modules() -> list[str]:
                   if not m.startswith("OSR.Generated."))
 
 
+# Records and statements that no proof uses; they import hundreds of modules (`lake build` still
+# checks them through the library's `globs`).
+RETIRED = ("OSR.Toolkit.RetiredCatalogue", "OSR.Toolkit.RetiredStatements")
+
+
 def all_lean(mods: list[str]) -> str:
-    imports = "".join(f"public import {m}\n" for m in mods)
+    imports = "".join(f"public import {m}\n" for m in mods if m not in RETIRED)
     return f"""module
 
 {imports}
-/-! Every module under `OSR/`. {HEADER} -/
+/-! Every module under `OSR/` that the exporter needs. {HEADER} -/
 """
 
 

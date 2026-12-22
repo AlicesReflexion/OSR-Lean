@@ -14,9 +14,12 @@ public import OSR.Rubi.C7.S7_3_6.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.LocalSimp.Lp50HyperRefutations
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section7_3StatedExpArctanh
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseHyperbolic
+public import OSR.Toolkit.InverseHyperbolicTangent
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -26,7 +29,7 @@ noncomputable section
 namespace OSR.Rubi.S7_3_6
 
 section
-attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.notNegHalfDiv _root_.OSR.Toolkit.notHalf _root_.OSR.Toolkit.notHalfDiv _root_.OSR.Toolkit.lp50HyperRefutations_iN2 _root_.OSR.Toolkit.lp50HyperRefutations_iN1 _root_.OSR.Toolkit.lp50HyperRefutations_i2 _root_.OSR.Toolkit.lp50HyperRefutations_i1 _root_.OSR.Toolkit.lp50HyperRefutations_i0
+attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.intValue_real_neg_half_eq_none _root_.OSR.Toolkit.notHalf _root_.OSR.Toolkit.intValue_real_half_eq_none _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -110,11 +113,11 @@ theorem rubi733r63_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule69_fractional_real : rule69.HoldsF .real :=
-  rubi733r63_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real FunCalc.real S7_3.real_ord
+  rubi733r63_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule69_fractional_complex : rule69.HoldsF .complex :=
   rubi733r63_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    FunCalc.complex S7_3.complex_ord
+    FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 7.3.3 #65: raising `p` by 1. -/
 theorem rubi733r65_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -262,7 +265,7 @@ theorem rule56_fractional_real : rule56.HoldsF .real := by
   simp [rule56, CondF, DefinedF, evalF] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, h2, hu⟩ := hF
   obtain ⟨hcd, hn, hpn⟩ := hcs
   have hw := S7_3.ne_of_inv h2.self_of_nhds
@@ -277,7 +280,7 @@ theorem rule56_fractional_real : rule56.HoldsF .real := by
   refine ⟨⟨⟨h1, h2, hu⟩, Or.inl ⟨a0, p1⟩⟩, ?_⟩
   have e1 := K.hasDerivAt_comp' (f := fun v => c + d * v) h1.self_of_nhds
     (((hasDerivAt_id' t).const_mul d).const_add c)
-  simp only [S7_3.pow_r] at e1
+  simp only [Toolkit.real_pow_eq] at e1
   refine (((((((hasDerivAt_id' t).const_mul a).const_add 1).fun_mul e1).fun_mul
     (S7_3.exp_inv_d n hw hu.self_of_nhds))).mul_const _).congr_deriv ?_
   generalize Real.exp (n * Real.artanh (a * t)⁻¹) = X
@@ -311,7 +314,7 @@ theorem rule67_fractional_real : rule67.HoldsF .real := by
   simp [rule67, CondF, DefinedF, evalF] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨⟨h2, hu⟩, h3⟩ := hF
   obtain ⟨hcd, hn⟩ := hcs
   have hw := S7_3.ne_of_inv h2.self_of_nhds
@@ -345,7 +348,7 @@ theorem rule68_fractional_real : rule68.HoldsF .real := by
   simp [rule68, CondF, DefinedF, evalF] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨⟨h2, hu⟩, h3, h4⟩ := hF
   obtain ⟨hcd, hn⟩ := hcs
   have hw := S7_3.ne_of_inv h2.self_of_nhds
@@ -415,7 +418,7 @@ theorem rule70_fractional_real : rule70.HoldsF .real := by
   simp [rule70, CondF, DefinedF, evalF] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨⟨h2, hu⟩, h3, h4⟩ := hF
   obtain ⟨hcd, hn⟩ := hcs
   have hw := S7_3.ne_of_inv h2.self_of_nhds
@@ -486,7 +489,7 @@ theorem rule75_fractional_real : rule75.HoldsF .real := by
   simp [rule75, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "u" = u at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, h2, hu⟩ := hF
   obtain ⟨hcd, -, k, hk⟩ := hcs
   have hk := (Interp.real.toInt?_eq _ _).1 hk
@@ -530,7 +533,7 @@ theorem rule77_fractional_real : rule77.HoldsF .real := by
   simp [rule77, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "u" = u at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
   obtain ⟨⟨h0, h1⟩, h2, hu⟩ := hF
   obtain ⟨hcd, -, hc, ⟨k, hk⟩, j, hj⟩ := hcs
   have hk := (Interp.real.toInt?_eq _ _).1 hk
@@ -602,7 +605,7 @@ theorem rule72_fractional_real : rule72.HoldsF .real := by
   simp [rule72, CondF, DefinedF, evalF] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S7_3.pow_r, S7_3.def_r, S7_3.exp_r, S7_3.at_r, S7_3.atd_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff] at *
   obtain ⟨h1, h2, hu⟩ := hF
   obtain ⟨hcd, hn, hnp, hn1⟩ := hcs
   have hw := S7_3.ne_of_inv h2.self_of_nhds
@@ -625,7 +628,7 @@ theorem rule72_fractional_real : rule72.HoldsF .real := by
   have e1 := K.hasDerivAt_comp' (f := fun v => c + d * v ^ 2) h1'.self_of_nhds
     ((((hasDerivAt_id' t).fun_pow 2).const_mul d).const_add c)
   have e2 := K.pow_add_one p b0
-  simp only [S7_3.pow_r] at e1 e2
+  simp only [Toolkit.real_pow_eq] at e1 e2
   refine ((((((hasDerivAt_id' t).const_mul (2 * (p + 1) * a)).fun_neg).add_const (-n)).fun_mul
     e1).fun_mul (S7_3.exp_inv_d n hw hu.self_of_nhds)).mul_const _ |>.congr_deriv ?_
   rw [e2]

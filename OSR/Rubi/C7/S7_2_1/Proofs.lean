@@ -11,20 +11,19 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.NextInvSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C7.S7.Lemmas
-public import OSR.Rubi.C7.S7_2.Lemmas
 public import OSR.Rubi.C7.S7_2_1.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.IntegrationRec242
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseHyperbolicCosine
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -92,7 +91,7 @@ theorem rule1_real : rule1.Holds .real := by
   have hpt : ∀ z, Defined Interp.real (Function.update env "x" z) rule1.body → 1 ≤ env "c" * z := by
     intro z hz; simp [rule1, Defined, eval, Interp.real, hk_n] at hz; tauto
   have hstr : ∀ᶠ w in 𝓝 t, 1 < env "c" * w :=
-    hF.eventually_nhds.mono fun w hw => S7_2.strict_Ici (hw.mono fun z hz => hpt z hz)
+    hF.eventually_nhds.mono fun w hw => Toolkit.one_lt_mul_of_eventually_one_le (hw.mono fun z hz => hpt z hz)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule1, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -241,8 +240,8 @@ theorem hasDerivAt_sqrt_prod {c t : ℝ} (h : 1 < c * t) :
       (c ^ 2 * t * (Real.sqrt (1 + c * t) * Real.sqrt (-1 + c * t))⁻¹) t := by
   have h1 : 0 < 1 + c * t := by linarith
   have h2 : 0 < -1 + c * t := by linarith
-  have hS1 := (Real.hasDerivAt_sqrt h1.ne').comp t (Toolkit.integrationRec242_hasDerivAt_lin 1 c t)
-  have hS2 := (Real.hasDerivAt_sqrt h2.ne').comp t (Toolkit.integrationRec242_hasDerivAt_lin (-1) c t)
+  have hS1 := (Real.hasDerivAt_sqrt h1.ne').comp t (Toolkit.hasDerivAt_real_linear 1 c t)
+  have hS2 := (Real.hasDerivAt_sqrt h2.ne').comp t (Toolkit.hasDerivAt_real_linear (-1) c t)
   refine (hS1.mul hS2).congr_deriv ?_
   simp only [Function.comp_apply]
   have e1 : Real.sqrt (1 + c * t) ^ 2 = 1 + c * t := Real.sq_sqrt h1.le
@@ -288,7 +287,7 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
     simp [rule2_nondegenerate, Defined, eval, Interp.real, hkn, hk0] at h
     tauto
   have hA0 := (hD t hF.self_of_nhds).1
-  have hct := S7_2.one_lt_of_eventually_mul (hF.mono fun w hw => (hD w hw).2)
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (hF.mono fun w hw => (hD w hw).2)
   have hnear1 : ∀ᶠ w in 𝓝 t, 1 < env "c" * w :=
     ((continuous_const.mul continuous_id).continuousAt (x := t)).eventually (Ioi_mem_nhds hct)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -298,19 +297,19 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
     have hAw := (hD w hw).1
     have hS1 : 0 < 1 + env "c" * w := by linarith
     have hS2 : 0 < -1 + env "c" * w := by linarith
-    simp [Defined, eval, Interp.real, en1, S7_2.integrationRec242_ivm1R, S7_2.iv2R, hAw, hS1.le, hS2.le, hS1.ne',
+    simp [Defined, eval, Interp.real, en1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, hAw, hS1.le, hS2.le, hS1.ne',
       hS2.ne', hw1.le]
   · filter_upwards [hF, hnear1] with w hw hw1
     have hAw := (hD w hw).1
     have hS1 : 0 < 1 + env "c" * w := by linarith
     have hS2 : 0 < -1 + env "c" * w := by linarith
-    simp [rule2_nondegenerate, Defined, eval, recEnv, Interp.real, en1, S7_2.integrationRec242_ivm1R, S7_2.iv2R, hb, hcz, hn1,
+    simp [rule2_nondegenerate, Defined, eval, recEnv, Interp.real, en1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, hb, hcz, hn1,
       hAw, hS1.le, hS2.le, hw1.le]
   · simp only [rule2_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") (t * (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ (k + 1) *
         (Real.sqrt (1 + env "c" * t) * Real.sqrt (-1 + env "c" * t))⁻¹) t := by
       convert hΦ using 1
-      simp [eval, Interp.real, en1, S7_2.integrationRec242_ivm1R, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+      simp [eval, Interp.real, en1, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.real (recEnv env (rule2_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule2_nondegenerate.result) =
         fun w => Real.sqrt (1 + env "c" * w) * Real.sqrt (-1 + env "c" * w) *
@@ -318,14 +317,14 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
             (env "b" * env "c" * (env "n" + 1))⁻¹ +
           -env "c" * (env "b" * (env "n" + 1))⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule2_nondegenerate, eval, recEnv, Interp.real, en1, S7_2.integrationRec242_ivm1R,
+      simp [rule2_nondegenerate, eval, recEnv, Interp.real, en1, Toolkit.intValue_real_neg_one,
         -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule2_nondegenerate.body =
         (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k := by
       simp [rule2_nondegenerate, eval, Interp.real, hkn]
     rw [hfun, hEF]
     have hR := hasDerivAt_sqrt_prod hct
-    have hA := ((S7_2.hasDerivAt_arcosh_mul hct).const_mul (env "b")).const_add (env "a")
+    have hA := ((Toolkit.hasDerivAt_arcosh_const_mul hct).const_mul (env "b")).const_add (env "a")
     have hP := (hasDerivAt_zpow (k + 1) _ (Or.inl hA0)).comp t hA
     refine (((hR.mul hP).mul_const _).add (hΦ'.const_mul _)).congr_deriv ?_
     simp only [Function.comp_apply]
@@ -366,7 +365,7 @@ theorem rule3_nondegenerate_real : rule3_nondegenerate.Holds .real := by
     simp [rule3_nondegenerate, Defined, eval, Interp.real, hkn] at h
     tauto
   have h0 := (hD t hF.self_of_nhds).1
-  have hct := S7_2.one_lt_of_eventually_mul (hF.mono fun w hw => (hD w hw).2)
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (hF.mono fun w hw => (hD w hw).2)
   have hnear : ∀ᶠ u : ℝ in 𝓝 (env "a" + env "b" * Real.arcosh (env "c" * t)),
       k < 0 → u ≠ 0 := by
     by_cases hk : k < 0
@@ -389,11 +388,11 @@ theorem rule3_nondegenerate_real : rule3_nondegenerate.Holds .real := by
       simp [Defined, eval, Interp.real, (hD w hw).2]
     · rw [hsub]
       filter_upwards [hnear] with u hu
-      simpa [Defined, eval, Interp.real, hkn, S7_2.integrationRec242_ivm1R, hb] using hu
+      simpa [Defined, eval, Interp.real, hkn, Toolkit.intValue_real_neg_one, hb] using hu
   · intro Φ hΦ
     refine ⟨?_, ?_⟩
     · filter_upwards with w
-      simp [rule3_nondegenerate, Defined, eval, Interp.real, substEnv, S7_2.integrationRec242_ivm1R, hb, hcz]
+      simp [rule3_nondegenerate, Defined, eval, Interp.real, substEnv, Toolkit.intValue_real_neg_one, hb, hcz]
     · simp only [rule3_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have harg : -(env "a" * (env "b")⁻¹) +
           (env "a" + env "b" * Real.arcosh (env "c" * t)) * (env "b")⁻¹ =
@@ -402,9 +401,9 @@ theorem rule3_nondegenerate_real : rule3_nondegenerate.Holds .real := by
           ((env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k *
             Real.sinh (Real.arcosh (env "c" * t)))
           (env "a" + env "b" * Real.arcosh (env "c" * t)) := by
-        convert hΦ using 1 <;> simp [substAt, eval, Interp.real, hkn, S7_2.integrationRec242_ivm1R, harg,
+        convert hΦ using 1 <;> simp [substAt, eval, Interp.real, hkn, Toolkit.intValue_real_neg_one, harg,
           -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-      have hA := ((S7_2.hasDerivAt_arcosh_mul hct).const_mul (env "b")).const_add (env "a")
+      have hA := ((Toolkit.hasDerivAt_arcosh_const_mul hct).const_mul (env "b")).const_add (env "a")
       have h := (hΦ'.comp t hA).const_mul (env "b" * env "c")⁻¹
       have hfun : (fun w => eval Interp.real
           (substEnv Interp.real env (rule3_nondegenerate.integrals.map (·.1))
@@ -412,7 +411,7 @@ theorem rule3_nondegenerate_real : rule3_nondegenerate.Holds .real := by
           fun w => (env "b" * env "c")⁻¹ *
             Φ "I1" (env "a" + env "b" * Real.arcosh (env "c" * w)) := by
         funext w
-        simp [rule3_nondegenerate, substEnv, substAt, eval, Interp.real, S7_2.integrationRec242_ivm1R]
+        simp [rule3_nondegenerate, substEnv, substAt, eval, Interp.real, Toolkit.intValue_real_neg_one]
       rw [hfun]
       apply h.congr_deriv
       have hEF : eval Interp.real (Function.update env "x" t) rule3_nondegenerate.body =
@@ -561,7 +560,7 @@ theorem rubi721r2Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule2_nondegenerate_fractional_real : rule2_nondegenerate.HoldsF .real :=
   rubi721r2Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
-    S7.real_ord
+    Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 /-- 7.2.1 #3: rewriting as another integral. -/
 theorem rubi721r3Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

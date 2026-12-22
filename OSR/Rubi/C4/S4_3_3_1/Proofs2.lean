@@ -5,7 +5,6 @@ public import OSR.Calculus
 public import OSR.Export
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.SourceComplexWitness
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -24,12 +23,14 @@ public import OSR.Rubi.C4.S4_3_4_2.Stated
 public import OSR.Rubi.C4.S4_3_9.Proofs1
 public import OSR.Rubi.C4.S4_3_9.Stated
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.ComplexSourcesE
-public import OSR.Toolkit.LocalSimp.Lp40ElementaryProofs
-public import OSR.Toolkit.Lp40ElementaryProofs
-public import OSR.Toolkit.Lp49ElementaryReal
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section4_3
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LogarithmProducts
+public import OSR.Toolkit.Sine
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.Trigonometric
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -39,7 +40,7 @@ noncomputable section
 namespace OSR.Rubi.S4_3_3_1
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sin3_2 _root_.OSR.Toolkit.sin3_1 _root_.OSR.Toolkit.sin2_1 _root_.OSR.Toolkit.sin1_2 _root_.OSR.Toolkit.sin1_1 _root_.OSR.Toolkit.logThree _root_.OSR.Toolkit.complexSourcesE_intAtP9 _root_.OSR.Toolkit.complexSourcesE_intAtP8 _root_.OSR.Toolkit.complexSourcesE_intAtP7 _root_.OSR.Toolkit.complexSourcesE_intAtP6 _root_.OSR.Toolkit.complexSourcesE_intAtP5 _root_.OSR.Toolkit.complexSourcesE_intAtP4 _root_.OSR.Toolkit.complexSourcesE_intAtP3 _root_.OSR.Toolkit.complexSourcesE_intAtP2 _root_.OSR.Toolkit.complexSourcesE_intAtP14 _root_.OSR.Toolkit.complexSourcesE_intAtP13 _root_.OSR.Toolkit.complexSourcesE_intAtP12 _root_.OSR.Toolkit.complexSourcesE_intAtP11 _root_.OSR.Toolkit.complexSourcesE_intAtP10 _root_.OSR.Toolkit.complexSourcesE_intAtP1 _root_.OSR.Toolkit.complexSourcesE_intAtP0 _root_.OSR.Toolkit.complexSourcesE_intAtN9 _root_.OSR.Toolkit.complexSourcesE_intAtN8 _root_.OSR.Toolkit.complexSourcesE_intAtN7 _root_.OSR.Toolkit.complexSourcesE_intAtN6 _root_.OSR.Toolkit.complexSourcesE_intAtN5 _root_.OSR.Toolkit.complexSourcesE_intAtN4 _root_.OSR.Toolkit.complexSourcesE_intAtN3 _root_.OSR.Toolkit.complexSourcesE_intAtN2 _root_.OSR.Toolkit.complexSourcesE_intAtN14 _root_.OSR.Toolkit.complexSourcesE_intAtN13 _root_.OSR.Toolkit.complexSourcesE_intAtN12 _root_.OSR.Toolkit.complexSourcesE_intAtN11 _root_.OSR.Toolkit.complexSourcesE_intAtN10 _root_.OSR.Toolkit.complexSourcesE_intAtN1 _root_.OSR.Toolkit.cos3_2 _root_.OSR.Toolkit.cos3_1 _root_.OSR.Toolkit.cos2_1 _root_.OSR.Toolkit.cos1_2 _root_.OSR.Toolkit.cos1_1 _root_.OSR.Toolkit.complexSourcesE_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesE_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesE_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesE_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.sin3_2 _root_.OSR.Toolkit.sin3_1 _root_.OSR.Toolkit.sin2_1 _root_.OSR.Toolkit.sin1_2 _root_.OSR.Toolkit.complex_sin_one_ne_zero _root_.OSR.Toolkit.logThree _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.cos3_2 _root_.OSR.Toolkit.cos3_1 _root_.OSR.Toolkit.cos2_1 _root_.OSR.Toolkit.cos1_2 _root_.OSR.Toolkit.cos1_1 _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -65,7 +66,7 @@ theorem rule31_counterexample_complex : ¬ rule31.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp40ElementaryProofs_iZeroreal _root_.OSR.Toolkit.lp40ElementaryProofs_iZerocomplex _root_.OSR.Toolkit.lp40ElementaryProofs_iTworeal _root_.OSR.Toolkit.lp40ElementaryProofs_iTwocomplex _root_.OSR.Toolkit.lp40ElementaryProofs_iOnereal _root_.OSR.Toolkit.lp40ElementaryProofs_iOnecomplex _root_.OSR.Toolkit.lp40ElementaryProofs_iNegreal _root_.OSR.Toolkit.lp40ElementaryProofs_iNegcomplex
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_complex_neg_one
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -79,7 +80,7 @@ theorem r4331c27_algebra {K : Type} [Field K] (a b A B w z : K)
   ring
 
 theorem rule27_real : rule27.Holds .real := by
-  apply S4.lp40ElementaryProofs_pair rule27.body (rule27.integrals[0]!).2 (rule27.integrals[1]!).2 (S4.lp40ElementaryProofs_coeff1 rule27.result) (S4.lp40ElementaryProofs_coeff2 rule27.result) (by decide) (by decide)
+  apply Toolkit.holds_of_two_constant_residuals rule27.body (rule27.integrals[0]!).2 (rule27.integrals[1]!).2 (S4.lp40ElementaryProofs_coeff1 rule27.result) (S4.lp40ElementaryProofs_coeff2 rule27.result) (by decide) (by decide)
   intro env guards t h
   have g := guards _ (show rule27.conditions[1]! ∈ rule27.conditions by simp [rule27])
   norm_num [rule27, Cond.Holds, Defined, eval, Interp.real] at g
@@ -92,7 +93,7 @@ theorem rule27_real : rule27.Holds .real := by
   ring
 
 theorem rule27_complex : rule27.Holds .complex := by
-  apply S4.lp40ElementaryProofs_pair rule27.body (rule27.integrals[0]!).2 (rule27.integrals[1]!).2 (S4.lp40ElementaryProofs_coeff1 rule27.result) (S4.lp40ElementaryProofs_coeff2 rule27.result) (by decide) (by decide)
+  apply Toolkit.holds_of_two_constant_residuals rule27.body (rule27.integrals[0]!).2 (rule27.integrals[1]!).2 (S4.lp40ElementaryProofs_coeff1 rule27.result) (S4.lp40ElementaryProofs_coeff2 rule27.result) (by decide) (by decide)
   intro env guards t h
   have g := guards _ (show rule27.conditions[1]! ∈ rule27.conditions by simp [rule27])
   norm_num [rule27, Cond.Holds, Defined, eval, Interp.complex] at g
@@ -287,10 +288,10 @@ theorem r4331c27_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule27_fractional_real : rule27.HoldsF .real :=
-  r4331c27_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.section4_3_real_tand
+  r4331c27_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear
 
 theorem rule27_fractional_complex : rule27.HoldsF .complex :=
-  r4331c27_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_3_complex_tand
+  r4331c27_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
 
 end
 

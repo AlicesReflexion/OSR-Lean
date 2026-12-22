@@ -4,24 +4,17 @@ public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_1_1.Proofs1
 public import OSR.Rubi.C1.S1_2_1_1.Proofs1
-public import OSR.Rubi.C1.S1_4_1.Lemmas
 public import OSR.Rubi.C1.S1_4_1.Stated
 public import OSR.Rule
-public import OSR.Toolkit.Lp47AlgebraProofs
-public import OSR.Toolkit.Lp48AlgebraProofs
-public import OSR.Toolkit.Lp49AlgebraProofs
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_4_1
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.MiscellaneousAlgebraic
 
 @[expose] public section
 noncomputable section
@@ -104,24 +97,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
-
-theorem castN1 (I : Interp K) : I.toInt? (-1:K)=some (-1:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast0 (I : Interp K) : I.toInt? (0:K)=some (0:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast1 (I : Interp K) : I.toInt? (1:K)=some (1:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast2 (I : Interp K) : I.toInt? (2:K)=some (2:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast4 (I : Interp K) : I.toInt? (4:K)=some (4:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast3 (I : Interp K) : I.toInt? (3:K) = some 3 := (I.toInt?_eq _ _).2 (by norm_num)
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
 open Lean.Parser.Tactic
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
@@ -131,15 +106,15 @@ theorem r141c56_failure [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x"
   let sample := fun s:String => if s="b" ∨ s="d" ∨ s="n" then 0 else (1:K)
   let slope := fun hole:String=>eval I (Function.update sample "x" (1:K)) (if hole="I1" then rule56.integrals[0].2 else rule56.integrals[0].2)
   apply not_antiderivRecHolds_result sample (1:K) ?_ ?_ (fun hole v => slope hole*v) ?_ ?_
-  · projectNum [rule56,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4]
+  · projectNum [rule56,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     filter_upwards with z
-    projectNum [rule56,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4] at *
+    projectNum [rule56,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
   · intro j mem
     simp [rule56] at mem
     rcases mem with rfl
     simpa [slope,rule56] using (hasDerivAt_id (1:K)).const_mul _
-  · projectNum [rule56,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4,recEnv]
+  · projectNum [rule56,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four,recEnv]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule56_counterexample_real : ¬rule56.Holds .real := r141c56_failure _
@@ -392,12 +367,12 @@ macro_rules
 theorem r141c52_failure [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x" rule52.conditions rule52.body rule52.result rule52.integrals := by
   let sample := fun s:String => if s="b" ∨ s="d" ∨ s="n" then 0 else (1:K)
   apply not_antiderivRecHolds_integrand sample (1:K) ?_ ?_ ?_
-  · projectNum [rule52,Defined,eval,Cond.Holds,sample,S1_2_1_1.castN1,S1_2_1_1.cast0,S1_2_1_1.cast1,S1_2_1_1.cast2,S1_2_1_1.cast3,S1_2_1_1.cast4]
+  · projectNum [rule52,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     filter_upwards with z
-    projectNum [rule52,Defined,eval,Cond.Holds,sample,S1_2_1_1.castN1,S1_2_1_1.cast0,S1_2_1_1.cast1,S1_2_1_1.cast2,S1_2_1_1.cast3,S1_2_1_1.cast4] at *
+    projectNum [rule52,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
   · refine ⟨rule52.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [rule52,Defined,eval,Cond.Holds,sample,S1_2_1_1.castN1,S1_2_1_1.cast0,S1_2_1_1.cast1,S1_2_1_1.cast2,S1_2_1_1.cast3,S1_2_1_1.cast4]
+    projectNum [rule52,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule52_counterexample_real : ¬rule52.Holds .real := r141c52_failure _
@@ -408,12 +383,12 @@ theorem rule52_counterexample_complex : ¬rule52.Holds .complex := r141c52_failu
 theorem r141c53_failure [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x" rule53.conditions rule53.body rule53.result rule53.integrals := by
   let sample := fun s:String => if s="b" ∨ s="d" ∨ s="n" then 0 else (1:K)
   apply not_antiderivRecHolds_integrand sample (1:K) ?_ ?_ ?_
-  · projectNum [rule53,Defined,eval,Cond.Holds,sample,S1_2_1_1.castN1,S1_2_1_1.cast0,S1_2_1_1.cast1,S1_2_1_1.cast2,S1_2_1_1.cast3,S1_2_1_1.cast4]
+  · projectNum [rule53,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     filter_upwards with z
-    projectNum [rule53,Defined,eval,Cond.Holds,sample,S1_2_1_1.castN1,S1_2_1_1.cast0,S1_2_1_1.cast1,S1_2_1_1.cast2,S1_2_1_1.cast3,S1_2_1_1.cast4] at *
+    projectNum [rule53,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
   · refine ⟨rule53.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [rule53,Defined,eval,Cond.Holds,sample,S1_2_1_1.castN1,S1_2_1_1.cast0,S1_2_1_1.cast1,S1_2_1_1.cast2,S1_2_1_1.cast3,S1_2_1_1.cast4]
+    projectNum [rule53,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule53_counterexample_real : ¬rule53.Holds .real := r141c53_failure _
@@ -481,15 +456,15 @@ theorem r141c34_failure [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x"
   let sample := fun s:String => if s="b" then 0 else (1:K)
   let slope := fun hole:String=>eval I (Function.update sample "x" (1:K)) (if hole="I1" then rule34.integrals[0].2 else rule34.integrals[0].2)
   apply not_antiderivRecHolds_result sample (1:K) ?_ ?_ (fun hole v => slope hole*v) ?_ ?_
-  · projectNum [rule34,Defined,eval,Cond.Holds,sample,S1_1_1_1.castN1,S1_1_1_1.cast0,S1_1_1_1.cast1,S1_1_1_1.cast2,S1_1_1_1.cast3,S1_1_1_1.cast4]
+  · projectNum [rule34,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     filter_upwards with z
-    projectNum [rule34,Defined,eval,Cond.Holds,sample,S1_1_1_1.castN1,S1_1_1_1.cast0,S1_1_1_1.cast1,S1_1_1_1.cast2,S1_1_1_1.cast3,S1_1_1_1.cast4] at *
+    projectNum [rule34,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
   · intro j mem
     simp [rule34] at mem
     rcases mem with rfl
     simpa [slope,rule34] using (hasDerivAt_id (1:K)).const_mul _
-  · projectNum [rule34,Defined,eval,Cond.Holds,sample,S1_1_1_1.castN1,S1_1_1_1.cast0,S1_1_1_1.cast1,S1_1_1_1.cast2,S1_1_1_1.cast3,S1_1_1_1.cast4,recEnv]
+  · projectNum [rule34,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four,recEnv]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule34_counterexample_real : ¬rule34.Holds .real := r141c34_failure _
@@ -555,7 +530,7 @@ theorem r141c42_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have h2n : 2 * non2 = n := by rw [hh]; field_simp
   have hs (x : 𝕜) (hx : P.powDefined x non2) : a1 * a2 + b1 * b2 * P.pow x n =
       (a1 + b1 * P.pow x non2) * (a2 + b2 * P.pow x non2) := by
-    rw [← h2n, (Toolkit.section1_4_1_double combine hx).2]
+    rw [← h2n, (Toolkit.pow_two_mul_eq_sq combine hx).2]
     linear_combination -P.pow x non2 * hrel
   have hp (x : 𝕜) := product a1 a2 b1 b2 (P.pow x non2) p h1 h2 hrel
   have hQ : ∀ᶠ x in 𝓝 t, P.powDefined (a1 * a2 + b1 * b2 * P.pow x n) p :=
@@ -566,10 +541,10 @@ theorem r141c42_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   ring
 
 theorem rule42_fractional_real : rule42.HoldsF .real :=
-  r141c42_holdsF Interp.real PowerExt.real PowerCalc.real real_combine real_product
+  r141c42_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast Toolkit.real_pow_product
 
 theorem rule42_fractional_complex : rule42.HoldsF .complex :=
-  r141c42_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine complex_product
+  r141c42_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product
 
 /-- #43: #42 next to a power of a trinomial. -/
 theorem r141c43_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -593,7 +568,7 @@ theorem r141c43_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have h2n : 2 * non2 = n := by rw [hh]; field_simp
   have hs (x : 𝕜) (hx : P.powDefined x non2) : a1 * a2 + b1 * b2 * P.pow x n =
       (a1 + b1 * P.pow x non2) * (a2 + b2 * P.pow x non2) := by
-    rw [← h2n, (Toolkit.section1_4_1_double combine hx).2]
+    rw [← h2n, (Toolkit.pow_two_mul_eq_sq combine hx).2]
     linear_combination -P.pow x non2 * hrel
   have hp (x : 𝕜) := product a1 a2 b1 b2 (P.pow x non2) p h1 h2 hrel
   have hQ : ∀ᶠ x in 𝓝 t, P.powDefined (a1 * a2 + b1 * b2 * P.pow x n) p :=
@@ -604,10 +579,10 @@ theorem r141c43_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   ring
 
 theorem rule43_fractional_real : rule43.HoldsF .real :=
-  r141c43_holdsF Interp.real PowerExt.real PowerCalc.real real_combine real_product
+  r141c43_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast Toolkit.real_pow_product
 
 theorem rule43_fractional_complex : rule43.HoldsF .complex :=
-  r141c43_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine complex_product
+  r141c43_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product
 
 /-- #46: #42 next to two powers of binomials. -/
 theorem r141c46_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -631,7 +606,7 @@ theorem r141c46_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have h2n : 2 * n2 = n := by rw [hh]; field_simp
   have hs (x : 𝕜) (hx : P.powDefined x n2) : e1 * e2 + f1 * f2 * P.pow x n =
       (e1 + f1 * P.pow x n2) * (e2 + f2 * P.pow x n2) := by
-    rw [← h2n, (Toolkit.section1_4_1_double combine hx).2]
+    rw [← h2n, (Toolkit.pow_two_mul_eq_sq combine hx).2]
     linear_combination -P.pow x n2 * hrel
   have hp (x : 𝕜) := product e1 e2 f1 f2 (P.pow x n2) r h1 h2 hrel
   have hQ : ∀ᶠ x in 𝓝 t, P.powDefined (e1 * e2 + f1 * f2 * P.pow x n) r :=
@@ -642,10 +617,10 @@ theorem r141c46_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   ring
 
 theorem rule46_fractional_real : rule46.HoldsF .real :=
-  r141c46_holdsF Interp.real PowerExt.real PowerCalc.real real_combine real_product
+  r141c46_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast Toolkit.real_pow_product
 
 theorem rule46_fractional_complex : rule46.HoldsF .complex :=
-  r141c46_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine complex_product
+  r141c46_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product
 
 omit [CharZero 𝕜] in
 /-- #52: `c + d x^n = (d / b) (a + b x^n)` when `b c = a d`, inside a power. -/
@@ -702,7 +677,7 @@ theorem r141c53Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I
   obtain ⟨⟨⟨hN, hA⟩, -, hC⟩, hE⟩ := hF
   have hs (x : 𝕜) (hx : P.powDefined x n) : -(a ^ 2 * d * b⁻¹) + b * d * P.pow x (2 * n) =
       (a + b * P.pow x n) * (c + d * P.pow x n) := by
-    rw [(Toolkit.section1_4_1_double combine hx).2]
+    rw [(Toolkit.pow_two_mul_eq_sq combine hx).2]
     field_simp
     linear_combination (-a - b * P.pow x n) * hrel
   have hD := (hN.and (hA.and hC)).mono fun x h => (hs x h.1).symm ▸ K.int_defined _ k
@@ -711,15 +686,15 @@ theorem r141c53Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I
       (e * (-(a ^ 2 * d * b⁻¹) + b * d * P.pow x (2 * n)) ^ k) p by
     rw [hs x h.1, mul_zpow, ← mul_assoc]
     exact h.2
-  refine ⟨⟨⟨⟨Or.inl hb, hN.mono fun x h => (Toolkit.section1_4_1_double combine h).1⟩, hD⟩, hG⟩, fun Φ h1 => ?_⟩
+  refine ⟨⟨⟨⟨Or.inl hb, hN.mono fun x h => (Toolkit.pow_two_mul_eq_sq combine h).1⟩, hD⟩, hG⟩, fun Φ h1 => ?_⟩
   convert h1 using 1
   rw [hs t hN.self_of_nhds, mul_zpow, ← mul_assoc e]
 
 theorem rule53_nondegenerate_fractional_real : rule53_nondegenerate.HoldsF .real :=
-  r141c53Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real real_combine
+  r141c53Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast
 
 theorem rule53_nondegenerate_fractional_complex : rule53_nondegenerate.HoldsF .complex :=
-  r141c53Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine
+  r141c53Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
 
 omit [CharZero 𝕜] in
 /-- #55: the product of two binomials is expanded inside a power. -/
@@ -736,17 +711,17 @@ theorem r141c55_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have hs (x : 𝕜) (hx : P.powDefined x n) :
       a * c * e + (b * c + a * d) * e * P.pow x n + b * d * e * P.pow x (2 * n) =
         e * (a + b * P.pow x n) * (c + d * P.pow x n) := by
-    rw [(Toolkit.section1_4_1_double combine hx).2]
+    rw [(Toolkit.pow_two_mul_eq_sq combine hx).2]
     ring
-  refine ⟨⟨⟨hN, hN.mono fun x h => (Toolkit.section1_4_1_double combine h).1⟩, (hN.and hE).mono fun x h =>
+  refine ⟨⟨⟨hN, hN.mono fun x h => (Toolkit.pow_two_mul_eq_sq combine h).1⟩, (hN.and hE).mono fun x h =>
     (hs x h.1).symm ▸ h.2⟩, fun Φ h1 => ?_⟩
   rwa [hs t hN.self_of_nhds] at h1
 
 theorem rule55_fractional_real : rule55.HoldsF .real :=
-  r141c55_holdsF Interp.real PowerExt.real PowerCalc.real real_combine
+  r141c55_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast
 
 theorem rule55_fractional_complex : rule55.HoldsF .complex :=
-  r141c55_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine
+  r141c55_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
 
 omit [CharZero 𝕜] in
 /-- #56: `(a + b x^n) / (c + d x^n) = b / d` when `b c = a d`, inside a power. -/
@@ -780,11 +755,6 @@ theorem rule56_nondegenerate_fractional_real : rule56_nondegenerate.HoldsF .real
 theorem rule56_nondegenerate_fractional_complex : rule56_nondegenerate.HoldsF .complex :=
   r141c56Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-theorem not_int {x : 𝕜} (q d : ℤ) (hx : (d : 𝕜) * x = q) (hd : ¬d ∣ q) :
-    ¬∃ k : ℤ, x = k := by
-  rintro ⟨k, rfl⟩
-  exact hd ⟨k, by exact_mod_cast hx.symm⟩
-
 /-- #57: at `b = c = d = e = n = 1`, `p = 1/2`, `a = u = 0` and `x = -2` the integrand contains
 `(x / (1 + x))^(1/2)`, a power of `2`, but the integral contains `x^(1/2)`. -/
 theorem rule57_fractional_counterexample_real : ¬rule57.HoldsF .real := by
@@ -810,7 +780,7 @@ theorem rule57_fractional_counterexample_real : ¬rule57.HoldsF .real := by
   have hI := ((h env hcs (-2) hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rule57, DefinedF, evalF, env, PowerExt.real, Interp.real,
     Function.update] at hI
-  have hk := not_int (𝕜 := ℝ) (x := 2⁻¹) 1 2 (by norm_num) (by norm_num)
+  have hk := Toolkit.not_intCast_of_not_dvd (𝕜 := ℝ) (x := 2⁻¹) 1 2 (by norm_num) (by norm_num)
   exact hI.1.2.elim (by norm_num) hk
 
 /-- The same constants over `ℂ`, where the powers are principal. -/
@@ -837,7 +807,7 @@ theorem rule57_fractional_counterexample_complex : ¬rule57.HoldsF .complex := b
   have hI := ((h env hcs (-2) hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rule57, DefinedF, evalF, env, PowerExt.complex, Interp.complex,
     Function.update] at hI
-  have hk := not_int (𝕜 := ℂ) (x := 2⁻¹) 1 2 (by norm_num) (by norm_num)
+  have hk := Toolkit.not_intCast_of_not_dvd (𝕜 := ℂ) (x := 2⁻¹) 1 2 (by norm_num) (by norm_num)
   exact hI.1.2.elim (by simp [Complex.mem_slitPlane_iff]) hk
 
 end

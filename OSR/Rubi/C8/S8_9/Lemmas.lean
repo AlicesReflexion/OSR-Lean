@@ -159,9 +159,6 @@ theorem exp_one_mem_complex : ((Real.exp 1 : ℝ) : ℂ) ∈ Heads.productLogPla
 theorem complexProductLog_exp_one : Heads.complexProductLog (Real.exp 1 : ℝ) = 1 := by
   rw [Heads.complexProductLog_ofReal exp_one_mem_real, realProductLog_exp_one, Complex.ofReal_one]
 
-theorem zero_mem_real : (0 : ℝ) ∈ {x : ℝ | -Real.exp (-1) < x} :=
-  neg_lt_zero.2 (Real.exp_pos (-1))
-
 theorem realProductLog_zero : Heads.realProductLog 0 = 0 := by
   simpa using Heads.realProductLog_eq (y := 0) (by norm_num)
 

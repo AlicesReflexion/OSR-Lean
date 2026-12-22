@@ -23,52 +23,6 @@ public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.BinomialPrimitive
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.Final322LateAlgebra
-public import OSR.Handoff.Final322Mobius
-public import OSR.Handoff.FinalAlgSupport
-public import OSR.Handoff.FinalInverseLocal
-public import OSR.Handoff.FinalInverseSupport
-public import OSR.Handoff.FinalRadicalChart
-public import OSR.Handoff.FinalRadicalDouble
-public import OSR.Handoff.FinalSubst
-public import OSR.Handoff.HyperbolicRepairDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp37LogBoundary
-public import OSR.Handoff.Lp41HyperAngles
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
-public import OSR.Handoff.Lp45ElementaryPowers
-public import OSR.Handoff.Lp45RepeatedQuadraticKernel
-public import OSR.Handoff.Lp46AlgebraKernels
-public import OSR.Handoff.Lp46ElementarySlopes
-public import OSR.Handoff.Lp46LogChain
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
-public import OSR.Handoff.Lp52LogKernel
-public import OSR.Handoff.Lp52LogScale
-public import OSR.Handoff.Lp52LogWeights
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.Next2Rubi676Support
-public import OSR.Handoff.NextInvLocal
-public import OSR.Handoff.NextInvPowers
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.NextOosSupport
-public import OSR.Handoff.ReauthRealDerivatives
-public import OSR.Handoff.SourceComplexWitness
-public import OSR.Handoff.Trig4142Primitive
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.Handoff.TrigPowerShift
-public import OSR.Handoff.TrigRecThree
-public import OSR.Handoff.TrinomialSupport
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -79,17 +33,11 @@ public import OSR.Rubi.C9.S9_1List.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.IntegrationRec37
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp50AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp51AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Provenance
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -163,9 +111,9 @@ theorem constTimesLinearNondeg_holds (I : Interp 𝕜) :
   have hE : ∀ w, eval I (Function.update env "x" w) listRule9_constantTimesLinearNondegenerate.result =
       env "a" * (env "b" + env "c" * w) ^ 2 * (2 * env "c")⁻¹ := by
     intro w
-    simp [listRule9_constantTimesLinearNondegenerate, eval, Toolkit.integrationRec37_toInt?_two, Toolkit.integrationRec37_toInt?_neg_one]
+    simp [listRule9_constantTimesLinearNondegenerate, eval, Toolkit.toInt_two, Toolkit.toInt_neg_one]
   refine ⟨Eventually.of_forall fun w => ?_, ?_⟩
-  · simp [listRule9_constantTimesLinearNondegenerate, Defined, eval, Toolkit.integrationRec37_toInt?_two, Toolkit.integrationRec37_toInt?_neg_one, hc2]
+  · simp [listRule9_constantTimesLinearNondegenerate, Defined, eval, Toolkit.toInt_two, Toolkit.toInt_neg_one, hc2]
   · rw [show (fun w => eval I (Function.update env "x" w) listRule9_constantTimesLinearNondegenerate.result) =
         fun w => env "a" * (env "b" + env "c" * w) ^ 2 * (2 * env "c")⁻¹ from funext hE]
     refine ((((((hasDerivAt_id' t).const_mul (env "c")).const_add (env "b")).pow 2).const_mul

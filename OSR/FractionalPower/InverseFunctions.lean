@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.SymDeriv
-public import OSR.Handoff.ReauthRealDerivatives
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import OSR.Toolkit.RealDerivatives
 
 @[expose] public section
 

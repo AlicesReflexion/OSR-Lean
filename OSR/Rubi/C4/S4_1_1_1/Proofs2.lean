@@ -6,7 +6,6 @@ public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp41ShiftedPower
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -19,14 +18,15 @@ public import OSR.Rubi.C4.S4_1_1_1.Stated
 public import OSR.Rubi.C4.S4_1_1_2.Stated
 public import OSR.Rubi.C4.S4_1_1_3.Stated
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.Lp39ElementaryProofs
-public import OSR.Toolkit.LocalSimp.Lp45ElementaryRec34
-public import OSR.Toolkit.LocalSimp.Lp45ElementaryWitnesses
-public import OSR.Toolkit.LocalSimp.RealSourcesD
-public import OSR.Toolkit.Lp45ElementaryWitnesses
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section4_1_1
-public import OSR.Toolkit.SourceWitness
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Secant
+public import OSR.Toolkit.Sine
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.Trigonometric
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -36,12 +36,12 @@ noncomputable section
 namespace OSR.Rubi.S4_1_1_1
 
 section
-attribute [local simp] _root_.OSR.Toolkit.readTwoC _root_.OSR.Toolkit.lp39ElementaryProofs_readTwo _root_.OSR.Toolkit.readNegOneC _root_.OSR.Toolkit.lp39ElementaryProofs_readNegOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
 theorem rule36_real : rule36.Holds .real := by
-  apply S4_1.replace_one
+  apply Toolkit.replace_one_residual
   intro env h
   have dbl : 2 * env "c" + 2 * env "d" * env "x" = 2 * (env "c" + env "d" * env "x") := by ring
   have base : env "a" + env "b" * Real.sin (2 * env "c" + 2 * env "d" * env "x") * (1/2:ℝ) =
@@ -53,7 +53,7 @@ theorem rule36_real : rule36.Holds .real := by
   exact ⟨h,rfl⟩
 
 theorem rule36_complex : rule36.Holds .complex := by
-  apply S4_1.replace_one
+  apply Toolkit.replace_one_residual
   intro env h
   have dbl : 2 * env "c" + 2 * env "d" * env "x" = 2 * (env "c" + env "d" * env "x") := by ring
   have base : env "a" + env "b" * Complex.sin (2 * env "c" + 2 * env "d" * env "x") * (1/2:ℂ) =
@@ -76,7 +76,7 @@ def rule34_nondegenerate : CRule := { rule34 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp45ElementaryRec34_intZ _root_.OSR.Toolkit.lp45ElementaryRec34_intTh _root_.OSR.Toolkit.lp45ElementaryRec34_intT _root_.OSR.Toolkit.lp45ElementaryRec34_intS _root_.OSR.Toolkit.lp45ElementaryRec34_intO _root_.OSR.Toolkit.lp45ElementaryRec34_intM6 _root_.OSR.Toolkit.lp45ElementaryRec34_intM4 _root_.OSR.Toolkit.lp45ElementaryRec34_intM3 _root_.OSR.Toolkit.lp45ElementaryRec34_intM2 _root_.OSR.Toolkit.lp45ElementaryRec34_intM1 _root_.OSR.Toolkit.lp45ElementaryRec34_intF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -143,7 +143,7 @@ theorem rule34_nondegenerate_real : rule34_nondegenerate.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp45ElementaryWitnesses_intZ _root_.OSR.Toolkit.lp45ElementaryWitnesses_intTh _root_.OSR.Toolkit.lp45ElementaryWitnesses_intT _root_.OSR.Toolkit.lp45ElementaryWitnesses_intS _root_.OSR.Toolkit.lp45ElementaryWitnesses_intO _root_.OSR.Toolkit.lp45ElementaryWitnesses_intM6 _root_.OSR.Toolkit.lp45ElementaryWitnesses_intM4 _root_.OSR.Toolkit.lp45ElementaryWitnesses_intM3 _root_.OSR.Toolkit.lp45ElementaryWitnesses_intM2 _root_.OSR.Toolkit.lp45ElementaryWitnesses_intM1 _root_.OSR.Toolkit.lp45ElementaryWitnesses_intF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -152,7 +152,7 @@ theorem r4111c34_frequency_necessary (extra : List Cond)
     (env : String → ℝ) (gs : ∀ c ∈ rule34.conditions ++ extra, c.Holds .real env) (t : ℝ)
     (source : ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) rule34.body) :
     env "d" ≠ 0 := by
-  obtain ⟨Φ,h⟩ := Toolkit.lp45ElementaryWitnesses_one_defined rule34.body rule34.result rule34.integrals[0]!.2 _ valid env gs t source
+  obtain ⟨Φ,h⟩ := Toolkit.residual_defined_of_holds rule34.body rule34.result rule34.integrals[0]!.2 _ valid env gs t source
   norm_num [rule34, Defined, eval, Interp.real,recEnv] at h
   tauto
 
@@ -171,7 +171,7 @@ theorem rule34_counterexample_real : ¬ rule34.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.realSourcesD_sin_one_pos _root_.OSR.Toolkit.sqrt_sin_one_ne _root_.OSR.Toolkit.realSourcesD_intAtP9 _root_.OSR.Toolkit.realSourcesD_intAtP8 _root_.OSR.Toolkit.realSourcesD_intAtP7 _root_.OSR.Toolkit.realSourcesD_intAtP6 _root_.OSR.Toolkit.realSourcesD_intAtP5 _root_.OSR.Toolkit.realSourcesD_intAtP4 _root_.OSR.Toolkit.realSourcesD_intAtP3 _root_.OSR.Toolkit.realSourcesD_intAtP2 _root_.OSR.Toolkit.realSourcesD_intAtP1 _root_.OSR.Toolkit.realSourcesD_intAtP0 _root_.OSR.Toolkit.realSourcesD_intAtN8 _root_.OSR.Toolkit.realSourcesD_intAtN7 _root_.OSR.Toolkit.realSourcesD_intAtN6 _root_.OSR.Toolkit.realSourcesD_intAtN5 _root_.OSR.Toolkit.realSourcesD_intAtN4 _root_.OSR.Toolkit.realSourcesD_intAtN3 _root_.OSR.Toolkit.realSourcesD_intAtN2 _root_.OSR.Toolkit.realSourcesD_intAtN1 _root_.OSR.Toolkit.realSourcesD_cos_one_pos _root_.OSR.Toolkit.sqrt_cot_ne
+attribute [local simp] _root_.OSR.Toolkit.real_sin_one_pos _root_.OSR.Toolkit.sqrt_sin_one_ne _root_.OSR.Toolkit.intValue_real_nine _root_.OSR.Toolkit.intValue_real_eight _root_.OSR.Toolkit.intValue_real_seven _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_five _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_neg_eight _root_.OSR.Toolkit.intValue_real_neg_seven _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_five _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.real_cos_one_pos _root_.OSR.Toolkit.sqrt_cot_ne
 open OSR OSR.Calculus Filter Topology
 set_option maxErrors 400
 local macro "finish_source" : tactic =>
@@ -179,7 +179,7 @@ local macro "finish_source" : tactic =>
     | assumption
     | positivity
     | (apply (Real.sqrt_pos.mpr _).ne'; first | positivity | linarith)
-    | linarith [_root_.OSR.Toolkit.realSourcesD_sin_one_pos,_root_.OSR.Toolkit.realSourcesD_cos_one_pos,Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<3)]
+    | linarith [_root_.OSR.Toolkit.real_sin_one_pos,_root_.OSR.Toolkit.real_cos_one_pos,Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<3)]
     | nlinarith)
 local macro "source_norm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident, $e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.real, recEnv, substEnv,
@@ -308,8 +308,8 @@ theorem r4111c34Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   have hb1p := hb1.mono fun x h => K.defined_add_one h
   have hg1 : ¬n + 1 = 0 := by grind
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
-  have hs := Toolkit.section4_1_1_hasDerivAt_sin trig c d t
-  have hc := Toolkit.section4_1_1_hasDerivAt_cos trig c d t
+  have hs := Toolkit.hasDerivAt_interp_sin_linear trig c d t
+  have hc := Toolkit.hasDerivAt_interp_cos_linear trig c d t
   refine (((((hc.const_mul _).mul (K.hasDerivAt_comp' (f := fun v => a + b * I.sin (c + d * v))
     hb1p.self_of_nhds ((hs.const_mul _).const_add _))).mul_const _).neg).add
     (h1.const_mul _)).congr_deriv ?_
@@ -329,10 +329,10 @@ theorem r4111c34Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   grind
 
 theorem rule34_nondegenerate_fractional_real : rule34_nondegenerate.HoldsF .real :=
-  r4111c34Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S4_1.section4_1_1_real_trig S4_1.section4_1_1_real_ord
+  r4111c34Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule34_nondegenerate_fractional_complex : rule34_nondegenerate.HoldsF .complex :=
-  r4111c34Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S4_1.section4_1_1_complex_trig S4_1.section4_1_1_complex_ord
+  r4111c34Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 4.1.1.1 #36: rewriting as another integral. -/
 theorem r4111c36_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)

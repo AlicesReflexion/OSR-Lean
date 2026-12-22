@@ -3,8 +3,8 @@ module
 public import OSR.Calculus
 public import OSR.IntegrationFindings
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec98
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Provenance
 
 @[expose] public section
 noncomputable section
@@ -25,13 +25,6 @@ def Helpers.migrated (legacy rubi : String) : Provenance :=
     sources := [
       { name := Toolkit.Helpers.integrationRec98_repo, locator := legacy, revision := some Toolkit.Helpers.integrationRec98_rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
-
-theorem zpow_succ_of (A : ℝ) (k : ℤ) (h : A ≠ 0 ∨ 0 ≤ k) : A ^ (k + 1) = A ^ k * A := by
-  rcases h with h | h
-  · exact zpow_add_one₀ h k
-  · lift k to ℕ using h
-    rw [show ((k : ℤ) + 1) = ((k + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
-      pow_succ]
 
 end
 

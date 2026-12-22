@@ -7,30 +7,21 @@ public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrinomialSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rewrite
-public import OSR.Rubi.C6.S6.Lemmas
 public import OSR.Rubi.C6.S6_1_12.Lemmas
 public import OSR.Rubi.C6.S6_1_12.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.HyperbolicNonzeroB
-public import OSR.Toolkit.IntegrationRec122
-public import OSR.Toolkit.LocalSimp.BoundsHyperbolic
-public import OSR.Toolkit.LocalSimp.IntegrationBounds
-public import OSR.Toolkit.LocalSimp.Lp37Reciprocal
-public import OSR.Toolkit.Lp37Reciprocal
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements.IntegrationBounds
+public import OSR.Toolkit.General
+public import OSR.Toolkit.HyperbolicSine
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.Syntax
 
 @[expose] public section
 noncomputable section
@@ -49,7 +40,7 @@ def rule37 : CRule := { Toolkit.rubi6112r35 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.boundsHyperbolic_readZero _root_.OSR.Toolkit.boundsHyperbolic_readTwo _root_.OSR.Toolkit.readThree _root_.OSR.Toolkit.boundsHyperbolic_readOne _root_.OSR.Toolkit.readMinusThree _root_.OSR.Toolkit.boundsHyperbolic_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r35_counterexample_real). -/
@@ -63,7 +54,7 @@ theorem rule37_counterexample_real : ¬ rule37.Holds .real := by
   · apply Eventually.of_forall
     intro w
     norm_num [rule37, Toolkit.rubi6112r35, Defined, eval, Interp.real, sample,
-      sinh_one_ne, (Real.cosh_pos (1:ℝ)).ne']
+      Toolkit.real_sinh_one_ne_zero, (Real.cosh_pos (1:ℝ)).ne']
   · intro Φ
     norm_num [rule37, Toolkit.rubi6112r35, Defined, eval, Interp.real, recEnv, sample]
 
@@ -79,7 +70,7 @@ def rule38 : CRule := { Toolkit.rubi6112r36 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.boundsHyperbolic_readZero _root_.OSR.Toolkit.boundsHyperbolic_readTwo _root_.OSR.Toolkit.readThree _root_.OSR.Toolkit.boundsHyperbolic_readOne _root_.OSR.Toolkit.readMinusThree _root_.OSR.Toolkit.boundsHyperbolic_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r36_counterexample_real). -/
@@ -93,7 +84,7 @@ theorem rule38_counterexample_real : ¬ rule38.Holds .real := by
   · apply Eventually.of_forall
     intro w
     norm_num [rule38, Toolkit.rubi6112r36, Defined, eval, Interp.real, sample,
-      sinh_one_ne, (Real.cosh_pos (1:ℝ)).ne']
+      Toolkit.real_sinh_one_ne_zero, (Real.cosh_pos (1:ℝ)).ne']
   · intro Φ
     norm_num [rule38, Toolkit.rubi6112r36, Defined, eval, Interp.real, recEnv, sample]
 
@@ -109,7 +100,7 @@ def rule47 : CRule := { Toolkit.rubi6112r43 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.boundsHyperbolic_readZero _root_.OSR.Toolkit.boundsHyperbolic_readTwo _root_.OSR.Toolkit.readThree _root_.OSR.Toolkit.boundsHyperbolic_readOne _root_.OSR.Toolkit.readMinusThree _root_.OSR.Toolkit.boundsHyperbolic_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r43_counterexample_real). -/
@@ -123,7 +114,7 @@ theorem rule47_counterexample_real : ¬ rule47.Holds .real := by
   · apply Eventually.of_forall
     intro w
     norm_num [rule47, Toolkit.rubi6112r43, Defined, eval, Interp.real, sample,
-      sinh_one_ne, (Real.cosh_pos (1:ℝ)).ne']
+      Toolkit.real_sinh_one_ne_zero, (Real.cosh_pos (1:ℝ)).ne']
   · intro Φ
     norm_num [rule47, Toolkit.rubi6112r43, Defined, eval, Interp.real, recEnv, sample]
 
@@ -139,7 +130,7 @@ def rule48 : CRule := { Toolkit.rubi6112r44 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.boundsHyperbolic_readZero _root_.OSR.Toolkit.boundsHyperbolic_readTwo _root_.OSR.Toolkit.readThree _root_.OSR.Toolkit.boundsHyperbolic_readOne _root_.OSR.Toolkit.readMinusThree _root_.OSR.Toolkit.boundsHyperbolic_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r44_counterexample_real). -/
@@ -153,7 +144,7 @@ theorem rule48_counterexample_real : ¬ rule48.Holds .real := by
   · apply Eventually.of_forall
     intro w
     norm_num [rule48, Toolkit.rubi6112r44, Defined, eval, Interp.real, sample,
-      sinh_one_ne, (Real.cosh_pos (1:ℝ)).ne']
+      Toolkit.real_sinh_one_ne_zero, (Real.cosh_pos (1:ℝ)).ne']
   · intro Φ
     norm_num [rule48, Toolkit.rubi6112r44, Defined, eval, Interp.real, recEnv, sample]
 
@@ -547,7 +538,7 @@ theorem rule48_nondegenerate_real : rule48_nondegenerate.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37Reciprocal_readTwo _root_.OSR.Toolkit.lp37Reciprocal_readNeg _root_.OSR.Toolkit.lp37Reciprocal_readInv _root_.OSR.Toolkit.lp37Reciprocal_readCast _root_.OSR.Toolkit.readAddTwo
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.lp37Reciprocal_readNeg _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_add_two
 open OSR OSR.Calculus Filter Topology
 
 theorem rule49_source_real : rule49_source.Holds .real := by
@@ -910,7 +901,7 @@ def rule28 : CRule := { Toolkit.rubi6112r26 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.integrationBounds_iv0 _root_.OSR.Toolkit.integrationBounds_iv1 _root_.OSR.Toolkit.integrationBounds_iv2 _root_.OSR.Toolkit.integrationBounds_iv3 _root_.OSR.Toolkit.integrationBounds_iv4 _root_.OSR.Toolkit.iv5 _root_.OSR.Toolkit.iv6 _root_.OSR.Toolkit.iv7 _root_.OSR.Toolkit.iv8 _root_.OSR.Toolkit.iv9 _root_.OSR.Toolkit.iv10 _root_.OSR.Toolkit.iv11 _root_.OSR.Toolkit.iv12 _root_.OSR.Toolkit.integrationBounds_ivm1 _root_.OSR.Toolkit.integrationBounds_ivm2 _root_.OSR.Toolkit.integrationBounds_ivm3 _root_.OSR.Toolkit.integrationBounds_ivm4 _root_.OSR.Toolkit.integrationBounds_ivm5 _root_.OSR.Toolkit.integrationBounds_ivm6 _root_.OSR.Toolkit.integrationBounds_ivm7 _root_.OSR.Toolkit.integrationBounds_ivm8 _root_.OSR.Toolkit.integrationBounds_ivm9 _root_.OSR.Toolkit.integrationBounds_ivm10 _root_.OSR.Toolkit.integrationBounds_ivm11 _root_.OSR.Toolkit.integrationBounds_ivm12 _root_.OSR.Toolkit.integrationBounds_ivnat _root_.OSR.Toolkit.integrationBounds_ivneg
+attribute [local simp] _root_.OSR.Toolkit.intValue_zero _root_.OSR.Toolkit.intValue_one _root_.OSR.Toolkit.intValue_two _root_.OSR.Toolkit.intValue_three _root_.OSR.Toolkit.intValue_four _root_.OSR.Toolkit.iv5 _root_.OSR.Toolkit.iv6 _root_.OSR.Toolkit.iv7 _root_.OSR.Toolkit.iv8 _root_.OSR.Toolkit.iv9 _root_.OSR.Toolkit.iv10 _root_.OSR.Toolkit.iv11 _root_.OSR.Toolkit.iv12 _root_.OSR.Toolkit.intValue_neg_one _root_.OSR.Toolkit.intValue_neg_two _root_.OSR.Toolkit.intValue_neg_three _root_.OSR.Toolkit.intValue_neg_four _root_.OSR.Toolkit.intValue_neg_five _root_.OSR.Toolkit.intValue_neg_six _root_.OSR.Toolkit.intValue_neg_seven _root_.OSR.Toolkit.intValue_neg_eight _root_.OSR.Toolkit.intValue_neg_nine _root_.OSR.Toolkit.intValue_neg_ten _root_.OSR.Toolkit.intValue_neg_eleven _root_.OSR.Toolkit.intValue_neg_twelve _root_.OSR.Toolkit.intValue_ofNat _root_.OSR.Toolkit.intValue_neg_ofNat
 open Calculus
 open Filter Topology
 set_option linter.unusedSimpArgs false
@@ -952,79 +943,79 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at b = 1, p = 2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 0 (Lean theorems rubi6112r31_counterexample_real and rubi6112r31_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule33_counterexample_real : ¬ rule33.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule33.conditions rule33.body rule33.result rule33.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℝ) (by simp [rule33, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule33, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℝ) (by simp [rule33, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule33, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule33.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) "x" (0 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule33, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule33, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule33, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at b = 1, p = 2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 0 (Lean theorems rubi6112r31_counterexample_real and rubi6112r31_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule33_counterexample_complex : ¬ rule33.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" rule33.conditions rule33.body rule33.result rule33.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℂ) (by simp [rule33, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule33, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℂ) (by simp [rule33, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule33, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule33.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) "x" (0 : ℂ)))).getD 0)) ?_ ?_
   · simp only [rule33, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule33, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule33, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at b = 1, p = 2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 0 (Lean theorems rubi6112r32_counterexample_real and rubi6112r32_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule34_counterexample_real : ¬ rule34.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule34.conditions rule34.body rule34.result rule34.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℝ) (by simp [rule34, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule34, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℝ) (by simp [rule34, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule34, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule34.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) "x" (0 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule34, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule34, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule34, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at b = 1, p = 2 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 0 (Lean theorems rubi6112r32_counterexample_real and rubi6112r32_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule34_counterexample_complex : ¬ rule34.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" rule34.conditions rule34.body rule34.result rule34.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℂ) (by simp [rule34, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule34, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) (0 : ℂ) (by simp [rule34, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule34, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule34.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "b" then 1 else if s = "p" then 2 else 0) "x" (0 : ℂ)))).getD 0)) ?_ ?_
   · simp only [rule34, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule34, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule34, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at a = 1, m = 1, n = 1, p = -3 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorem rubi6112r41_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule45_counterexample_real : ¬ rule45.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule45.conditions rule45.body rule45.result rule45.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "p" then -3 else if s = "a" ∨ s = "m" ∨ s = "n" then 1 else 0) (1 : ℝ) (by simp [rule45, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule45, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "p" then -3 else if s = "a" ∨ s = "m" ∨ s = "n" then 1 else 0) (1 : ℝ) (by simp [rule45, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule45, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule45.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "p" then -3 else if s = "a" ∨ s = "m" ∨ s = "n" then 1 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule45, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule45, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule45, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at m = 1, n = 1, p = -3 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi6112r42_counterexample_real and rubi6112r42_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule46_counterexample_real : ¬ rule46.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule46.conditions rule46.body rule46.result rule46.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "p" then -3 else if s = "m" ∨ s = "n" then 1 else 0) (1 : ℝ) (by simp [rule46, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule46, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "p" then -3 else if s = "m" ∨ s = "n" then 1 else 0) (1 : ℝ) (by simp [rule46, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule46, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule46.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "p" then -3 else if s = "m" ∨ s = "n" then 1 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule46, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule46, Defined, eval, Interp.real, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule46, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at m = 1, n = 1, p = -3 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi6112r42_counterexample_real and rubi6112r42_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule46_counterexample_complex : ¬ rule46.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" rule46.conditions rule46.body rule46.result rule46.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "p" then -3 else if s = "m" ∨ s = "n" then 1 else 0) (1 : ℂ) (by simp [rule46, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
-    (Eventually.of_forall fun w => by simp [rule46, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.integrationRec122_iv2, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.integrationRec122_ivm6⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.integrationRec122_iv2) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+  refine not_antiderivRecHolds_result (fun s => if s = "p" then -3 else if s = "m" ∨ s = "n" then 1 else 0) (1 : ℂ) (by simp [rule46, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
+    (Eventually.of_forall fun w => by simp [rule46, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | (exact ⟨2, by rw [one_add_one_eq_two]; exact Toolkit.intValue_two, by norm_num⟩) | (norm_num <;> first | exact ⟨_, Toolkit.intValue_neg_six⟩ | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℂ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (refine ⟨2, ?_, by norm_num⟩; rw [show (1:ℝ) + 1 = 2 by norm_num]; exact Toolkit.intValue_two) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2)) | (intro h; have h2 := congrArg Complex.exp h; rw [Complex.exp_log (by norm_num), Complex.exp_zero] at h2; norm_num at h2))
     (fun h w => w * (((rule46.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "p" then -3 else if s = "m" ∨ s = "n" then 1 else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
   · simp only [rule46, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule46, Defined, eval, Interp.complex, Toolkit.integrationRec122_iv0, Toolkit.integrationRec122_iv1, Toolkit.integrationRec122_iv2, Toolkit.integrationRec122_iv3, Toolkit.integrationRec122_iv4, Toolkit.integrationRec122_ivm1, Toolkit.integrationRec122_ivm2, Toolkit.integrationRec122_ivm3, Toolkit.integrationRec122_ivm4, Toolkit.integrationRec122_ivm5, Toolkit.integrationRec122_ivm6, Toolkit.integrationRec122_ivm7, Toolkit.integrationRec122_ivm8, Toolkit.integrationRec122_ivm9, Toolkit.integrationRec122_ivm10, Toolkit.integrationRec122_ivm11, Toolkit.integrationRec122_ivm12, Toolkit.integrationRec122_ivnat, Toolkit.integrationRec122_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule46, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_neg_four, Toolkit.intValue_neg_five, Toolkit.intValue_neg_six, Toolkit.intValue_neg_seven, Toolkit.intValue_neg_eight, Toolkit.intValue_neg_nine, Toolkit.intValue_neg_ten, Toolkit.intValue_neg_eleven, Toolkit.intValue_neg_twelve, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 end
 
@@ -1533,11 +1524,11 @@ theorem rubi6112r27_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
 
 theorem rule29_fractional_real : rule29.HoldsF .real :=
   rubi6112r27_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule29_fractional_complex : rule29.HoldsF .complex :=
   rubi6112r27_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 omit [CharZero 𝕜] in
 /-- 6.1.12 #28: rewriting as another integral. -/
@@ -1613,11 +1604,11 @@ theorem rubi6112r28_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
 
 theorem rule30_fractional_real : rule30.HoldsF .real :=
   rubi6112r28_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule30_fractional_complex : rule30.HoldsF .complex :=
   rubi6112r28_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #29: splitting into two integrals. -/
 theorem rubi6112r29_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1778,11 +1769,11 @@ theorem rubi6112r41Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule45_nondegenerate_fractional_real : rule45_nondegenerate.HoldsF .real :=
   rubi6112r41Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    S6.real_ord
+    Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule45_nondegenerate_fractional_complex : rule45_nondegenerate.HoldsF .complex :=
   rubi6112r41Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex S6.complex_ord
+    PowerAlg.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #42: raising `p` by 2. -/
 theorem rubi6112r42Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1853,11 +1844,11 @@ theorem rubi6112r42Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule46_nondegenerate_fractional_real : rule46_nondegenerate.HoldsF .real :=
   rubi6112r42Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    S6.real_ord
+    Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule46_nondegenerate_fractional_complex : rule46_nondegenerate.HoldsF .complex :=
   rubi6112r42Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex S6.complex_ord
+    PowerAlg.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #35: splitting into two integrals. -/
 theorem rubi6112r35Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1959,11 +1950,11 @@ theorem rubi6112r35Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule37_nondegenerate_fractional_real : rule37_nondegenerate.HoldsF .real :=
   rubi6112r35Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule37_nondegenerate_fractional_complex : rule37_nondegenerate.HoldsF .complex :=
   rubi6112r35Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #36: splitting into two integrals. -/
 theorem rubi6112r36Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2065,11 +2056,11 @@ theorem rubi6112r36Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule38_nondegenerate_fractional_real : rule38_nondegenerate.HoldsF .real :=
   rubi6112r36Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule38_nondegenerate_fractional_complex : rule38_nondegenerate.HoldsF .complex :=
   rubi6112r36Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #43: splitting into two integrals. -/
 theorem rubi6112r43Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2172,11 +2163,11 @@ theorem rubi6112r43Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule47_nondegenerate_fractional_real : rule47_nondegenerate.HoldsF .real :=
   rubi6112r43Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule47_nondegenerate_fractional_complex : rule47_nondegenerate.HoldsF .complex :=
   rubi6112r43Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #44: splitting into two integrals. -/
 theorem rubi6112r44Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2279,11 +2270,11 @@ theorem rubi6112r44Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule48_nondegenerate_fractional_real : rule48_nondegenerate.HoldsF .real :=
   rubi6112r44Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule48_nondegenerate_fractional_complex : rule48_nondegenerate.HoldsF .complex :=
   rubi6112r44Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 /-- 6.1.12 #37: splitting into two integrals. -/
 theorem rubi_6_1_12_r37_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2381,11 +2372,11 @@ theorem rubi_6_1_12_r37_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule39_fractional_real : rule39.HoldsF .real :=
   rubi_6_1_12_r37_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord gap_real
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one gap_real
 
 theorem rule39_fractional_complex : rule39.HoldsF .complex :=
   rubi_6_1_12_r37_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord gap_complex
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one gap_complex
 
 /-- 6.1.12 #38: splitting into two integrals. -/
 theorem rubi_6_1_12_r38_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2483,11 +2474,11 @@ theorem rubi_6_1_12_r38_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule40_fractional_real : rule40.HoldsF .real :=
   rubi_6_1_12_r38_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real PowerAlg.real
-    OrdCalc.real S6.real_ord gap_real
+    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one gap_real
 
 theorem rule40_fractional_complex : rule40.HoldsF .complex :=
   rubi_6_1_12_r38_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    PowerAlg.complex OrdCalc.complex S6.complex_ord gap_complex
+    PowerAlg.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one gap_complex
 
 end
 

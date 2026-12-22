@@ -7,9 +7,11 @@ public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C4.S4_1_0_2.Stated
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.RealSourcesC
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SourceWitness
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -19,7 +21,7 @@ noncomputable section
 namespace OSR.Rubi.S4_1_0_2
 
 section
-attribute [local simp] _root_.OSR.Toolkit.realSourcesC_sin_one_pos _root_.OSR.Toolkit.realSourcesC_intAtP9 _root_.OSR.Toolkit.realSourcesC_intAtP8 _root_.OSR.Toolkit.realSourcesC_intAtP7 _root_.OSR.Toolkit.realSourcesC_intAtP6 _root_.OSR.Toolkit.realSourcesC_intAtP5 _root_.OSR.Toolkit.realSourcesC_intAtP4 _root_.OSR.Toolkit.realSourcesC_intAtP3 _root_.OSR.Toolkit.realSourcesC_intAtP2 _root_.OSR.Toolkit.realSourcesC_intAtP1 _root_.OSR.Toolkit.realSourcesC_intAtP0 _root_.OSR.Toolkit.realSourcesC_intAtN8 _root_.OSR.Toolkit.realSourcesC_intAtN7 _root_.OSR.Toolkit.realSourcesC_intAtN6 _root_.OSR.Toolkit.realSourcesC_intAtN5 _root_.OSR.Toolkit.realSourcesC_intAtN4 _root_.OSR.Toolkit.realSourcesC_intAtN3 _root_.OSR.Toolkit.realSourcesC_intAtN2 _root_.OSR.Toolkit.realSourcesC_intAtN1 _root_.OSR.Toolkit.realSourcesC_cos_one_pos
+attribute [local simp] _root_.OSR.Toolkit.real_sin_one_pos _root_.OSR.Toolkit.intValue_real_nine _root_.OSR.Toolkit.intValue_real_eight _root_.OSR.Toolkit.intValue_real_seven _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_five _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_neg_eight _root_.OSR.Toolkit.intValue_real_neg_seven _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_five _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.real_cos_one_pos
 open OSR OSR.Calculus Filter Topology
 set_option maxErrors 400
 local macro "finish_source" : tactic =>
@@ -27,7 +29,7 @@ local macro "finish_source" : tactic =>
     | assumption
     | positivity
     | (apply (Real.sqrt_pos.mpr _).ne'; first | positivity | linarith)
-    | linarith [_root_.OSR.Toolkit.realSourcesC_sin_one_pos,_root_.OSR.Toolkit.realSourcesC_cos_one_pos,Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<3)]
+    | linarith [_root_.OSR.Toolkit.real_sin_one_pos,_root_.OSR.Toolkit.real_cos_one_pos,Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<3)]
     | nlinarith)
 local macro "source_norm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident, $e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.real, recEnv, substEnv,

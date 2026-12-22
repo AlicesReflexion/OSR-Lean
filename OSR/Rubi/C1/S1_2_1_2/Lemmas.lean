@@ -15,16 +15,12 @@ public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.AffineTransfer
-public import OSR.Toolkit.IntegrationRec47
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_2_1_2
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Statements.MixedTransfer
-public import OSR.Toolkit.Statements.PolynomialEndpoints
-public import OSR.Toolkit.Statements.QuadraticHermite
-public import OSR.Toolkit.Statements.TrinomialWeight
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Provenance
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section
@@ -32,17 +28,6 @@ noncomputable section
 /-! # Rubi section 1.2.1.2: lemmas (core v2 layout, docs/core-v2.md) -/
 
 namespace OSR.Rubi.S1_2_1_2
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.FractionalPower.CondF _root_.OSR.FractionalPower.DefinedF _root_.OSR.FractionalPower.evalF _root_.OSR.FractionalPower.PowerExt.real _root_.OSR.FractionalPower.PowerExt.complex _root_.OSR.Interp.real
-  _root_.OSR.Interp.complex Function.update _root_.OSR.Toolkit.Statements.trinomialWeight_coeff _root_.OSR.Toolkit.Statements.trinomialWeight_weight
-  _root_.OSR.Toolkit.Statements.trinomial _root_.OSR.Toolkit.Statements.xn _root_.OSR.Toolkit.Statements.total _root_.OSR.Rubi.S1_2_1_2.rule1
-
-theorem int_two {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] :
-    intValue? (2 : 𝕜) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-end
 
 section
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
@@ -85,7 +70,7 @@ theorem raiseQuadratic (C : Calc I) (cs : List Cond)
   norm_num [listRule13_linearTimesTrinomialPowerHermite, Toolkit.Statements.quadratic, Toolkit.Statements.linearParts_affine, Defined, eval, hp, two] at h0
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals norm_num [listRule13_linearTimesTrinomialPowerHermite, Toolkit.Statements.quadratic, Toolkit.Statements.linearParts_affine, Toolkit.Statements.leading, Toolkit.Statements.quadraticHermite_coeff, Toolkit.Statements.reciprocal, Toolkit.Statements.sTerm, Toolkit.Statements.tTerm,
-    Toolkit.Statements.disc, Toolkit.Statements.raisedQ, Toolkit.Statements.increment, Defined, Ok, d, eval, Expr.varList, hp, Toolkit.affineTransfer_readNext hp, Toolkit.affineTransfer_readInv, two, one, h1, hg]
+    Toolkit.Statements.disc, Toolkit.Statements.raisedQ, Toolkit.Statements.increment, Defined, Ok, d, eval, Expr.varList, hp, Toolkit.affineTransfer_readNext hp, Toolkit.toInt_neg_one, two, one, h1, hg]
   all_goals try solve | grind -ring
   rw [Toolkit.raisePower _ p h0]
   generalize (env "a" + env "b" * t + env "c" * t^2)^p = P
@@ -166,11 +151,6 @@ theorem undefinedResult (I : Interp 𝕜) (F G H : Expr) (cs : List Cond)
   simp only [List.mem_singleton] at hi
   subst i
   simpa [k] using (hasDerivAt_id' t).const_mul k
-
-theorem real_lt (a b : ℝ) : Interp.real.lt a b ↔ a < b := Iff.rfl
-
-theorem complex_lt (a b : ℂ) :
-    Interp.complex.lt a b ↔ a.im = 0 ∧ b.im = 0 ∧ a.re < b.re := Iff.rfl
 
 theorem order_real : ∀ m p : ℝ, Interp.real.lt 0 p → Interp.real.lt (-1) m ∨ m = -1 →
     m + 2 * p + 1 ≠ 0 := by

@@ -8,22 +8,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.IntegrationRec14
-public import OSR.Toolkit.Statements.IntegrationRec161
-public import OSR.Toolkit.Statements.IntegrationRec166
-public import OSR.Toolkit.Statements.IntegrationRec18
-public import OSR.Toolkit.Statements.IntegrationRec190
-public import OSR.Toolkit.Statements.IntegrationRec194
-public import OSR.Toolkit.Statements.IntegrationRec195
-public import OSR.Toolkit.Statements.IntegrationRec196
-public import OSR.Toolkit.Statements.IntegrationRec2
-public import OSR.Toolkit.Statements.IntegrationRec23
-public import OSR.Toolkit.Statements.IntegrationRec3
-public import OSR.Toolkit.Statements.IntegrationRec6
-public import OSR.Toolkit.Statements.IntegrationRecovered
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Statements.LogWeight
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

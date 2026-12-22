@@ -9,12 +9,12 @@ public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
 public import OSR.Interp
 public import OSR.Registry
-public import OSR.Rubi.C7.S7_5_2.Lemmas
 public import OSR.Rubi.C7.S7_5_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section5_7StatedCounterexamples
-public import OSR.Toolkit.Section5_7StatedInverse
+public import OSR.Toolkit.General
+public import OSR.Toolkit.InverseHyperbolic
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -155,10 +155,10 @@ theorem rule17_fractional_real : rule17.HoldsF .real := by
   simp [rule17, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, atd_r, lt_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hF
   have hb : ∀ᶠ x in 𝓝 t, c * (a + b * x ^ n)⁻¹ ≠ 0 :=
-    h3.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+    h3.mono fun x h => Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h
   have c0 : c ≠ 0 := left_ne_zero_of_mul hb.self_of_nhds
   have e : ∀ x : ℝ, a * c⁻¹ + b * x ^ n * c⁻¹ = (c * (a + b * x ^ n)⁻¹)⁻¹ := by
     intro x
@@ -177,10 +177,10 @@ theorem rule18_fractional_real : rule18.HoldsF .real := by
   simp [rule18, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, at_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arcsinh_eq] at *
   obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hF
   have hb : ∀ᶠ x in 𝓝 t, c * (a + b * x ^ n)⁻¹ ≠ 0 :=
-    h3.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+    h3.mono fun x h => Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h
   have c0 : c ≠ 0 := left_ne_zero_of_mul hb.self_of_nhds
   have e : ∀ x : ℝ, a * c⁻¹ + b * x ^ n * c⁻¹ = (c * (a + b * x ^ n)⁻¹)⁻¹ := by
     intro x
@@ -199,17 +199,17 @@ theorem rule21_fractional_real : rule21.HoldsF .real := by
   simp [rule21, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, exp_r, at_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arcsinh_eq, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨⟨h1, h2⟩, -⟩ := hF
   have a0 : a ≠ 0 := left_ne_zero_of_mul
-    (Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
+    (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
   have hb : ∀ᶠ x in 𝓝 t, x ^ p ≠ 0 :=
-    h2.mono fun x h => right_ne_zero_of_mul (Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h)
+    h2.mono fun x h => right_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
   have hm : ∀ᶠ x in 𝓝 t, PowerExt.real.powDefined x (2 * p) ∧ x ^ (2 * p) = (x ^ p) ^ 2 := by
     filter_upwards [h1] with x h
     have h' := PowerAlg.real.mul_int x p 2 h
     rw [mul_comm 2 p]
-    exact ⟨by simpa using h'.1, by simpa [Toolkit.pow_r] using h'.2⟩
+    exact ⟨by simpa using h'.1, by simpa [Toolkit.real_pow_eq] using h'.2⟩
   have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + (a ^ 2 * x ^ (2 * p))⁻¹ := by
     filter_upwards [hm] with x h
     rw [h.2]
@@ -238,17 +238,17 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
   simp [rule26, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "m" = m, env "p" = p at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, exp_r, at_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arcsinh_eq, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h0, ⟨h1, h2⟩, -⟩ := hF
   have a0 : a ≠ 0 := left_ne_zero_of_mul
-    (Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
+    (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h2.self_of_nhds)
   have hb : ∀ᶠ x in 𝓝 t, x ^ p ≠ 0 :=
-    h2.mono fun x h => right_ne_zero_of_mul (Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h)
+    h2.mono fun x h => right_ne_zero_of_mul (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
   have hm : ∀ᶠ x in 𝓝 t, PowerExt.real.powDefined x (2 * p) ∧ x ^ (2 * p) = (x ^ p) ^ 2 := by
     filter_upwards [h1] with x h
     have h' := PowerAlg.real.mul_int x p 2 h
     rw [mul_comm 2 p]
-    exact ⟨by simpa using h'.1, by simpa [Toolkit.pow_r] using h'.2⟩
+    exact ⟨by simpa using h'.1, by simpa [Toolkit.real_pow_eq] using h'.2⟩
   have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + (a ^ 2 * x ^ (2 * p))⁻¹ := by
     filter_upwards [hm] with x h
     rw [h.2]
@@ -271,7 +271,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
     refine ⟨j.1, ?_⟩
     have j2 := j.2
     rw [i.2] at j2
-    simpa [Toolkit.pow_r] using j2
+    simpa [Toolkit.real_pow_eq] using j2
   refine ⟨⟨hs.mono fun x h => h.1, h0, ⟨hm.mono fun x h => h.1, hn⟩,
     hq.mono fun x h => h.le⟩, fun Φ i1 i2 => ⟨Or.inl a0, ?_⟩⟩
   refine ((i1.const_mul a⁻¹).fun_add i2).congr_deriv ?_
@@ -291,12 +291,12 @@ theorem rule22_fractional_real : rule22.HoldsF .real := by
   simp [rule22, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, exp_r, atd_r, lt_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨k, hk⟩ := hcs
   have hk := (Interp.real.toInt?_eq _ _).1 hk
   subst hk
-  have u0 : u ≠ 0 := Toolkit.section5_7StatedInverse_ne_of id h1
+  have u0 : u ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h1
   have u1 : 0 < u := inv_pos.1 (lt_of_lt_of_le one_pos h2)
   have u2 : 0 ≤ 1 + -u := by
     have := (one_le_inv₀ u1).1 h2
@@ -314,7 +314,7 @@ theorem rule22_fractional_real : rule22.HoldsF .real := by
     generalize √((1 + -u) * (1 + u)⁻¹) = R
     field_simp
     ring
-  simp only [e, Real.rpow_intCast, exp_int_mul]
+  simp only [e, Real.rpow_intCast, Toolkit.real_exp_intCast_mul]
   exact ⟨⟨⟨Or.inl u0, Or.inl u3.ne', by positivity⟩, Or.inl (Real.exp_pos _)⟩, fun Φ h => h⟩
 
 /-- 7.5.2 #21: `exp (arsinh u) = u + √(1 + u²)`, to an integer power. -/
@@ -327,15 +327,15 @@ theorem rule23_fractional_real : rule23.HoldsF .real := by
   simp [rule23, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, exp_r, at_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arcsinh_eq, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, -⟩ := hF
   obtain ⟨k, hk⟩ := hcs
   have hk := (Interp.real.toInt?_eq _ _).1 hk
   subst hk
-  have u0 : u ≠ 0 := Toolkit.section5_7StatedInverse_ne_of id h1
+  have u0 : u ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h1
   have e : u⁻¹ + √(1 + (u ^ 2)⁻¹) = Real.exp (Real.arsinh u⁻¹) := by
     rw [Real.exp_arsinh, inv_pow]
-  simp only [e, Real.rpow_intCast, exp_int_mul]
+  simp only [e, Real.rpow_intCast, Toolkit.real_exp_intCast_mul]
   exact ⟨⟨⟨Or.inl u0, Or.inl (pow_ne_zero 2 u0), by positivity⟩, Or.inl (Real.exp_pos _)⟩, fun Φ h
     => h⟩
 
@@ -349,12 +349,12 @@ theorem rule27_fractional_real : rule27.HoldsF .real := by
   simp [rule27, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "m" = m, env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, exp_r, atd_r, lt_r, Toolkit.section5_7StatedInverse_root_r, Toolkit.section5_7StatedInverse_rootDef_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h0, ⟨h1, h2⟩⟩ := hF
   obtain ⟨k, hk⟩ := hcs
   have hk := (Interp.real.toInt?_eq _ _).1 hk
   subst hk
-  have u0 : u ≠ 0 := Toolkit.section5_7StatedInverse_ne_of id h1
+  have u0 : u ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h1
   have u1 : 0 < u := inv_pos.1 (lt_of_lt_of_le one_pos h2)
   have u2 : 0 ≤ 1 + -u := by
     have := (one_le_inv₀ u1).1 h2
@@ -372,7 +372,7 @@ theorem rule27_fractional_real : rule27.HoldsF .real := by
     generalize √((1 + -u) * (1 + u)⁻¹) = R
     field_simp
     ring
-  simp only [e, Real.rpow_intCast, exp_int_mul]
+  simp only [e, Real.rpow_intCast, Toolkit.real_exp_intCast_mul]
   exact ⟨⟨h0, ⟨⟨Or.inl u0, Or.inl u3.ne', by positivity⟩, Or.inl (Real.exp_pos _)⟩⟩, fun Φ h => h⟩
 
 end

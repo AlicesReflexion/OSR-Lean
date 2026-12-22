@@ -16,20 +16,6 @@ namespace OSR.Rubi.S1_2_2_2
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem pow4 (u : ℝ) : PowerExt.real.pow u 4 = u ^ 4 := by
-  change u ^ (4 : ℝ) = u ^ 4
-  exact_mod_cast Real.rpow_natCast u 4
-
-theorem root_r (u : ℝ) : Interp.real.root u 2 = Real.sqrt u := rfl
-
-theorem rootDef_r (u : ℝ) : Interp.real.rootDefined u 2 ↔ 0 ≤ u := by
-  simp [Interp.real, intValue?_eq]
-
-/-- A nonzero base of the power `-1`. -/
-theorem ne_of {u : ℝ} {q : Prop} (hq : q → u ≠ 0)
-    (h : q ∨ (0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k)) : u ≠ 0 :=
-  h.elim hq fun h => h.elim (fun h => h.ne') fun h => h.1
-
 theorem shift_r {u p : ℝ} (k : ℤ) (h : 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, p = k) :
     0 < u ∨ u ≠ 0 ∧ ∃ j : ℤ, p + k = j :=
   h.imp_right fun ⟨h0, j, hj⟩ => ⟨h0, j + k, by rw [hj]; push_cast; ring⟩

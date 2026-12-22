@@ -45,7 +45,7 @@ theorem toPoly_eq [Infinite α] {f : α → α} {p : α[X]} (h : ∀ v, f v = p.
     toPoly f = p := by
   have hp : IsPolyFn f := ⟨p, h⟩
   unfold toPoly
-  rw [dite_cond_eq_true (eq_true hp)]
+  rw [dite_eq_left_of_eq_true (eq_true hp)]
   apply Polynomial.funext
   intro r
   rw [← hp.choose_spec r, h r]

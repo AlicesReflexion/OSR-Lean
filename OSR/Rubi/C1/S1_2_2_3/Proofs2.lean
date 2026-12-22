@@ -17,6 +17,11 @@ public import OSR.Rubi.C1.S1_2_2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.TrinomialProducts
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -99,11 +104,11 @@ theorem rule28_fractional_counterexample_real : ¬rule28.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule28 h (by simp [rule28, List.lookup])
     (fun s => if s = "a" then 0 else if s = "c" then 0 else if s = "p" then 3 / 2 else 1)
-    (by real_defined [rule28, S1_2.halves, S1_2.rats])
+    (by real_defined [rule28, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule28, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule28, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule28, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule28, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.3 #69 fails over `ℝ` at `q = 1 / 2`, with `1` for every other parameter: the integrand
 is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -112,11 +117,11 @@ theorem rule26_fractional_counterexample_real : ¬rule26.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule26 h (by simp [rule26, List.lookup])
     (fun s => if s = "q" then 1 / 2 else 1)
-    (by real_defined [rule26, S1_2.halves, S1_2.rats])
+    (by real_defined [rule26, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule26, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule26, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule26, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule26, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.3 #70 fails over `ℝ` at `c = 0`, `q = 3 / 2`, with `1` for every other parameter: the
 integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -125,11 +130,11 @@ theorem rule27_fractional_counterexample_real : ¬rule27.HoldsF .real := by
   obtain ⟨Φ, hΦ⟩ := rec_defined
     rule27 h (by simp [rule27, List.lookup])
     (fun s => if s = "c" then 0 else if s = "q" then 3 / 2 else 1)
-    (by real_defined [rule27, S1_2.halves, S1_2.rats])
+    (by real_defined [rule27, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule27, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [rule27, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [rule27, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule27, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -145,7 +150,7 @@ theorem rule29_fractional_real : rule29.HoldsF .real := by
   intro env hcs t hF
   simp [rule29, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two, S1.section1StatedQuarticPowers_pow_r, S1.section1StatedQuarticPowers_def_r, S1.four] at *
+  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_rpow_four] at *
   obtain ⟨-, hp, -, hni, -⟩ := hcs
   have hp : 0 < p := hp
   have hQ : ∀ᶠ v in 𝓝 t, 0 < a + c * v ^ 4 :=
@@ -235,11 +240,11 @@ theorem rubi1223r23Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule30_nondegenerate_fractional_real : rule30_nondegenerate.HoldsF .real
   :=
-  rubi1223r23Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_2.section1StatedVariantProofsC_real_ord
+  rubi1223r23Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule30_nondegenerate_fractional_complex : rule30_nondegenerate.HoldsF
   .complex :=
-  rubi1223r23Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_2.section1StatedVariantProofsC_complex_ord
+  rubi1223r23Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -301,11 +306,11 @@ theorem rubi1223r24Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule31_nondegenerate_fractional_real : rule31_nondegenerate.HoldsF .real
   :=
-  rubi1223r24Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1_2.section1StatedVariantProofsC_real_ord
+  rubi1223r24Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule31_nondegenerate_fractional_complex : rule31_nondegenerate.HoldsF
   .complex :=
-  rubi1223r24Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1_2.section1StatedVariantProofsC_complex_ord
+  rubi1223r24Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -395,12 +400,12 @@ theorem rule32_fractional_real : rule32.HoldsF .real := by
   simp [rule32, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨hd, hc⟩ := hcs
   have hp : ∀ᶠ x in 𝓝 t, 0 < a + b * x ^ 2 + c * x ^ 4 :=
-    h2.mono fun x h => pos_of_root (ne_of id h)
-  have hs := hp.mono fun x h => split_b hc hd h
+    h2.mono fun x h => Toolkit.pos_of_sqrt_ne_zero (Toolkit.base_ne_zero_of_neg_one_power id h)
+  have hs := hp.mono fun x h => Toolkit.quartic_factor_signs hc hd h
   have hr : (0 : ℝ) ≤ b ^ 2 + -(4 * a * c) := hd.le
   have hc' : 0 < √(-c) := Real.sqrt_pos.2 (by linarith)
   refine ⟨⟨⟨⟨hr, hs.mono fun x h => h.1.le⟩, hr, hs.mono fun x h => h.2.1.le⟩, ?_⟩,
@@ -423,11 +428,11 @@ theorem rule33_fractional_real : rule33.HoldsF .real := by
   simp [rule33, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨ha, hc⟩ := hcs
   have hp : ∀ᶠ x in 𝓝 t, 0 < a + c * x ^ 4 :=
-    h2.mono fun x h => pos_of_root (ne_of id h)
+    h2.mono fun x h => Toolkit.pos_of_sqrt_ne_zero (Toolkit.base_ne_zero_of_neg_one_power id h)
   have hs := hp.mono fun x h => split_r hc ha h
   have hr : (0 : ℝ) ≤ -(a * c) := by nlinarith
   have hc' : 0 < √(-c) := Real.sqrt_pos.2 (by linarith)
@@ -451,14 +456,14 @@ theorem rule35_fractional_real : rule35.HoldsF .real := by
   simp [rule35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, ⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := ne_of id ha
+  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
   have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
   refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
     ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := ne_of id h2.self_of_nhds
+  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
   generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
   generalize √(c * a⁻¹) = q at *
@@ -475,14 +480,14 @@ theorem rule49_fractional_real : rule49.HoldsF .real := by
   simp [rule49, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, ⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := ne_of id ha
+  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
   have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
   refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
     ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := ne_of id h2.self_of_nhds
+  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
   generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
   generalize √(c * a⁻¹) = q at *
@@ -499,14 +504,14 @@ theorem rule50_fractional_real : rule50.HoldsF .real := by
   simp [rule50, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := ne_of id ha
+  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
   have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
   refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
     ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + c * t ^ 4) ≠ 0 := ne_of id h2.self_of_nhds
+  have s0 : √(a + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
   generalize √(a + c * t ^ 4) = S at *
   generalize √(c * a⁻¹) = q at *
@@ -523,12 +528,12 @@ theorem rule39_fractional_real : rule39.HoldsF .real := by
   simp [rule39, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨hd, -, hc, -⟩ := hcs
   have c0 := hc.ne'
   refine ⟨⟨⟨h1, h2⟩, hd.le, h1, h2⟩, fun Φ i1 i2 => ⟨⟨hd.le, Or.inl c0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := ne_of id h2.self_of_nhds
+  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
   generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
   generalize √(b ^ 2 + -(4 * a * c)) = q at *
@@ -545,12 +550,12 @@ theorem rule40_fractional_real : rule40.HoldsF .real := by
   simp [rule40, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, hc, hd, -⟩ := hcs
   have c0 := hc.ne'
   refine ⟨⟨⟨h1, h2⟩, hd, h1, h2⟩, fun Φ i1 i2 => ⟨⟨hd, Or.inl c0⟩, ?_⟩⟩
-  have s0 : √(a + c * t ^ 4) ≠ 0 := ne_of id h2.self_of_nhds
+  have s0 : √(a + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
   generalize √(a + c * t ^ 4) = S at *
   generalize √(-(a * c)) = q at *
@@ -567,7 +572,7 @@ theorem rule41_fractional_real : rule41.HoldsF .real := by
   simp [rule41, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, def_r, lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   refine ⟨⟨h1, h2⟩, fun Φ i1 i2 => ?_⟩
   refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_

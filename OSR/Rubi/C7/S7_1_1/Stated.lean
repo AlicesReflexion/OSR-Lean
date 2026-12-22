@@ -6,9 +6,7 @@ public import OSR.Calculus
 public import OSR.Expr
 public import OSR.IntegrationFindings
 public import OSR.Rule
-public import OSR.Toolkit.Statements.IntegrationRec124
-public import OSR.Toolkit.Statements.IntegrationRec152
-public import OSR.Toolkit.Statements.IntegrationRec196
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

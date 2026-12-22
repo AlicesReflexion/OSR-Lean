@@ -1,74 +1,95 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Rule
+public import OSR.IntegrationFindings
+public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section
 
+/-! Lemmas shared by the proofs of the logarithmic sections. -/
+
 namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.IntegrationFindings
-open OSR.IntegrationNum1.Helpers (migrated)
+open OSR OSR.Calculus OSR.SymDeriv Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
 
-/-- integration.rubi_3_1_5_r27 with non-degeneracy conditions (numerically checked) -/
-def rubi315r27Nondeg : CRule where
-  id := "integration.rubi_3_1_5_r27_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27"
-  shape := .antiderivSubst; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "q"))) (.pow (.var "x") (.int (-1))))
-  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q"))))]
-  substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
-  independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
-  conditions := [.ne (.var "n") (.int 0)]
-  priority := 19005
-  description := "RUBI 3.1.5 #27"
-  provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#27"
+/-- The trailing factor is unchanged, so only the two weights need comparing. -/
+theorem separate (F H K T : Expr) (cs : List Cond)
+    (hk : "x" ∉ K.varList ∧ ∀ h ∈ ["I1"], h ∉ K.varList)
+    (hweight : ∀ env : String → 𝕜, (∀ c ∈ cs, c.Holds I env) → ∀ t,
+      Defined I (Function.update env "x" t) F →
+      Defined I env K ∧ Defined I (Function.update env "x" t) H ∧
+        eval I (Function.update env "x" t) F = eval I env K * eval I (Function.update env "x" t) H) :
+    AntiderivRecHolds I "x" cs (.app2 .mul F T) (.app2 .mul K (.var "I1")) [("I1", .app2 .mul H T)] := by
+  intro env hcs t hF
+  obtain ⟨hK, _, he⟩ := hweight env hcs t (show Defined I _ F ∧ Defined I _ T from hF.self_of_nhds).1
+  refine ⟨?_, fun Φ hΦ => ?_⟩
+  · intro i hi
+    simp only [List.mem_singleton] at hi
+    subst i
+    filter_upwards [hF] with v hv
+    rw [Defined] at hv
+    exact ⟨(hweight env hcs v hv.1).2.1, hv.2⟩
+  · have h := hΦ ("I1", .app2 .mul H T) (by simp)
+    refine ⟨Eventually.of_forall fun v => ?_, ?_⟩
+    · simp only [List.map_cons, List.map_nil, Defined, (eval_recEnv_const hk.1 hk.2 env Φ v).2, hK, true_and]
+    · have hf : (fun v => eval I (recEnv env ["I1"] Φ "x" v) (.app2 .mul K (.var "I1"))) =
+          fun v => eval I env K * Φ "I1" v := by
+        funext v
+        simp only [eval, (eval_recEnv_const hk.1 hk.2 env Φ v).1]
+        simp [recEnv]
+      simp only [List.map_cons, List.map_nil, hf]
+      rw [eval, he, mul_assoc]
+      exact h.const_mul _
 
-/-- integration.rubi_3_2_2_r4 with non-degeneracy conditions (numerically checked) -/
-def rubi322r4Nondeg : CRule where
-  id := "integration.rubi_3_2_2_r4_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4"
-  shape := .antiderivSubst; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 1))) (.pow (.app2 .mul (.var "g") (.pow (.var "b") (.int (-1)))) (.var "m"))) (.pow (.app2 .mul (.var "i") (.pow (.var "d") (.int (-1)))) (.var "q"))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "x"))) (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2))) (.int (-1)))))]
-  substs := [("I1", (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "A", "B", "n", "p", "m", "mn", "q"]
-  conditions := [.eq (.app2 .add (.var "n") (.var "mn")) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "b") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "g"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "d") (.var "h")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "i"))) (.int 0),
-    .int (.var "m"),
-    .int (.var "q"),
-    .ne (.var "d") (.int 0)]
-  priority := 19000
-  description := "RUBI 3.2.2 #4"
-  provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#4"
+end
 
-/-- integration.rubi_3_2_2_r5 with non-degeneracy conditions (numerically checked) -/
-def rubi322r5Nondeg : CRule where
-  id := "integration.rubi_3_2_2_r5_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5"
-  shape := .antiderivSubst; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.app2 .mul (.app2 .mul (.var "g") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.pow (.var "b") (.int (-1)))) (.var "m"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "i") (.int 2)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.var "i") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.pow (.var "d") (.int (-1)))) (.var "m"))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "m"))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
-  substs := [("I1", (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "A", "B", "m", "n", "p", "q"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "b") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "g"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "d") (.var "h")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "i"))) (.int 0),
-    .eq (.app2 .add (.app2 .add (.var "m") (.var "q")) (.int 2)) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
-  priority := 19642
-  description := "RUBI 3.2.2 #5"
-  provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#5"
+section
+open OSR OSR.Calculus Filter Topology
+
+abbrev lp38CBase_v (s : String) : Expr := .var s
+
+abbrev lp38CBase_add (a b : Expr) : Expr := .app2 .add a b
+
+abbrev lp38CBase_mul (a b : Expr) : Expr := .app2 .mul a b
+
+abbrev z (s : String) : Cond := .eq (lp38CBase_v s) (.int 0)
+
+abbrev eq0 (e : Expr) : Cond := .eq e (.int 0)
+
+/-- Compile a disjunction of two sets of required conditions into ordinary OSR conditions. -/
+def either (p q : List Cond) : List Cond := p.flatMap fun a => q.map (.or a)
+
+def All (env : String → ℂ) (cs : List Cond) : Prop := ∀ c ∈ cs, c.Holds Interp.complex env
+
+theorem either_iff {p q : List Cond} {env : String → ℂ} : All env (either p q) ↔ All env p ∨ All env q := by
+  constructor
+  · intro h
+    by_cases hp : All env p
+    · exact Or.inl hp
+    · right
+      simp only [All,not_forall] at hp
+      obtain ⟨a,ha,na⟩ := hp
+      intro b hb
+      exact (h (.or a b) (List.mem_flatMap.mpr ⟨a,ha,List.mem_map.mpr ⟨b,hb,rfl⟩⟩)).resolve_left na
+  · intro ok c hc
+    obtain ⟨a,ha,hm⟩ := List.mem_flatMap.mp hc
+    obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hm
+    rcases ok with hp|hq
+    · exact Or.inl (hp a ha)
+    · exact Or.inr (hq b hb)
+
+abbrev constFactor (u : Expr) (p : String) : Cond :=
+  eq0 (lp38CBase_add (lp38CBase_v "a") (lp38CBase_mul (lp38CBase_v "b") (.app1 .ln (lp38CBase_mul (lp38CBase_v "c") (.pow u (lp38CBase_v p))))))
+
+def restrict (r : CRule) (suffix : String) (cs : List Cond) : CRule :=
+  {r with id := r.id ++ suffix, conditions := r.conditions ++ cs}
+
+theorem extra {r : CRule} {suffix : String} {cs : List Cond} {env : String → ℂ}
+    (guards : All env (restrict r suffix cs).conditions) : All env cs :=
+  fun c hc => guards c (List.mem_append_right _ hc)
 
 end
 

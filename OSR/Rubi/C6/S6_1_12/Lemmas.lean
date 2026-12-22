@@ -6,8 +6,8 @@ public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.BoundsHyperbolic
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ noncomputable section
 namespace OSR.Rubi.S6_1_12
 
 section
-attribute [local simp] _root_.OSR.Toolkit.boundsHyperbolic_readZero _root_.OSR.Toolkit.boundsHyperbolic_readTwo _root_.OSR.Toolkit.readThree _root_.OSR.Toolkit.boundsHyperbolic_readOne _root_.OSR.Toolkit.readMinusThree _root_.OSR.Toolkit.boundsHyperbolic_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 def sample (p : ℝ) (s : String) : ℝ :=
@@ -40,9 +40,6 @@ theorem badOutput (r : CRule) (shape : r.shape = .antiderivRec) (env : String �
     simp [slope, lookup i hi]
   rw [← eqSlope]
   simpa only [one_mul] using (hasDerivAt_id' (1:ℝ)).mul_const (slope i.1)
-
-theorem sinh_one_ne : Real.sinh (1 : ℝ) ≠ 0 :=
-  (Real.sinh_pos_iff.mpr zero_lt_one).ne'
 
 end
 

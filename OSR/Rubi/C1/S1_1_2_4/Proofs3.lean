@@ -6,17 +6,14 @@ public import OSR.FractionalPower.HalfPowers
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_2_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.Lp42AlgebraScale
-public import OSR.Toolkit.Lp45AlgebraProofs
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section
@@ -78,7 +75,7 @@ theorem r1124c62_proof [CharZero K] (I : Interp K) : AntiderivRecHolds I "x" rul
       · funext z
         esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm,recEnv]
       · esimp [rule62,Defined,eval,im,i2,i3,i4,hm,sm]
-        rw [Toolkit.back2 t jm lower]
+        rw [Toolkit.zpow_eq_zpow_add_neg_two_mul t jm lower]
         obtain ⟨_,ha,hb⟩ := hs
         generalize eA : env "a"+env "b"*t^2 = A at ha ⊢
         generalize eB : env "c"+env "d"*t^2 = B at hb ⊢

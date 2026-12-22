@@ -15,6 +15,8 @@ public import OSR.Rubi.C1.S1_1_2_9.Lemmas
 public import OSR.Rubi.C1.S1_1_2_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -101,7 +103,7 @@ theorem rule110_fractional_real : rule110.HoldsF .real := by
   simp [rule110, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g,
     env "n" = n at *
-  simp only [K.pow_neg_one, K.pow_two, S1.section1StatedRewrites_pow_r, S1.section1StatedRewrites_def_r, S1.root_r, S1.rootDef_r] at *
+  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨k0, hn⟩ := hcs
   rw [Interp.real.toInt?_eq] at hn
   obtain ⟨hU, hR, hS⟩ := hF

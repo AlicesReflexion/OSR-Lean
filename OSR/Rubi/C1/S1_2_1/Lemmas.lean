@@ -9,11 +9,11 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec40
-public import OSR.Toolkit.IntegrationRec48
-public import OSR.Toolkit.LocalSimp.Lp37Algebra
-public import OSR.Toolkit.Lp37Algebra
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Provenance
 
 @[expose] public section
 noncomputable section
@@ -23,7 +23,7 @@ noncomputable section
 namespace OSR.Rubi.S1_2_1
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37Algebra_intTwo _root_.OSR.Toolkit.lp37Algebra_intOne _root_.OSR.Toolkit.lp37Algebra_intM _root_.OSR.Toolkit.intFour _root_.OSR.Toolkit.complexInv
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_neg_one
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
@@ -32,7 +32,7 @@ macro_rules
 
 theorem quadraticDeriv (a b c t : ℝ) :
     HasDerivAt (fun x => a+b*x+c*x^2) (b+ c*(2*t)) t := by
-  simpa [Pi.add_def,mul_assoc] using (Toolkit.lp37Algebra_affineDeriv a b t).add (((hasDerivAt_id t).pow 2).const_mul c)
+  simpa [Pi.add_def,mul_assoc] using (Toolkit.hasDerivAt_real_linear a b t).add (((hasDerivAt_id t).pow 2).const_mul c)
 
 /-- Transport through n/√q; the two polynomial identities separately check
 the domain of the residual and the derivative of the transformed primitive. -/
@@ -69,28 +69,6 @@ theorem quotientChart {Q N : ℝ → ℝ} {qn nn t p k l : ℝ}
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
-
-theorem ivm1R : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-
-theorem ivm1C : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-
-theorem iv2R : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-theorem iv2C : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-
-theorem zmerge {K : Type} [Field K] (X : K) (j k : ℤ) (h : X ≠ 0 ∨ (0 ≤ j ∧ 0 ≤ k)) :
-    X ^ j * X ^ k = X ^ (j + k) := by
-  rcases h with h | ⟨hj, hk⟩
-  · rw [zpow_add₀ h]
-  · lift j to ℕ using hj
-    lift k to ℕ using hk
-    rw [show ((j : ℤ) + k) = ((j + k : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
-      zpow_natCast, pow_add]
-
-end
-
-section
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -117,25 +95,6 @@ def Helpers.integrationRec48_migrated (legacy rubi : String) : Provenance :=
     sources := [
       { name := Toolkit.Helpers.integrationRec48_repo, locator := legacy, revision := some Toolkit.Helpers.integrationRec48_rev, license := some "MIT" },
       { name := "Rubi", locator := rubi, revision := some "4.16.1", license := some "MIT" }] }
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-theorem pow_four (v : ℝ) : PowerExt.real.pow v 4 = v ^ 4 := by
-  change v ^ (4 : ℝ) = v ^ 4
-  rw [← Real.rpow_natCast]
-  norm_num
-
-theorem near_facts {v : ℝ} (h1 : 1 / 2 < v) (h2 : v < 2) :
-    (0 < v ∧ 1 / 4 < v ^ 2 ∧ v ^ 2 < 4) ∧ 0 < v ^ 3 ∧ 1 / 16 < v ^ 4 ∧ v ^ 4 < 4 * v ^ 2 ∧
-      0 < (v - 1 / 2) * (2 - v) := by
-  have h0 : 0 < v := by linarith
-  have h3 : 1 / 4 < v ^ 2 := by nlinarith
-  have h4 : v ^ 2 < 4 := by nlinarith
-  exact ⟨⟨h0, h3, h4⟩, by positivity, by nlinarith, by nlinarith,
-    mul_pos (by linarith) (by linarith)⟩
 
 end
 

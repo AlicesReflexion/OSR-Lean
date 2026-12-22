@@ -9,13 +9,10 @@ public import OSR.Rewrite
 public import OSR.Rubi.C1.S1_1_1_3.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.AffineTransfer
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ScaleReduction
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Statements.LinearSplit
-public import OSR.Toolkit.Statements.LinearTransfer
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -79,24 +76,11 @@ theorem middle (C : Calc I) (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔
   norm_num [Toolkit.Statements.three, Toolkit.Statements.linearParts_affine, Defined, eval, hm, hn, hp] at h0
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals norm_num [Toolkit.Statements.three, Toolkit.Statements.linearParts_affine, Toolkit.Statements.offset, Toolkit.Statements.ratio, Toolkit.Statements.increment, Toolkit.Statements.decrement, Defined, Ok, eval,
-    Expr.varList, hm, hn, hp, Toolkit.affineTransfer_readNext hm, Toolkit.readPrev hn, Toolkit.affineTransfer_readInv, hb]
+    Expr.varList, hm, hn, hp, Toolkit.affineTransfer_readNext hm, Toolkit.readPrev hn, Toolkit.toInt_neg_one, hb]
   all_goals try solve | grind -ring
   rw [Toolkit.raisePower _ m h0.1.1, ← Toolkit.pred_mul _ n (by omega) h0.1.2]
   linear_combination (env "a" + env "b"*t)^m * (env "c" + env "d"*t)^(n + -1) *
     (env "e" + env "f"*t)^p * Toolkit.exchange (env "a") _ (env "c") (env "d") t hb
-
-end
-
-section
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
-
-theorem zsplit {K : Type} [DivisionRing K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
-    X ^ (j + n) = X ^ j * X ^ n := by
-  rcases h with h | h
-  · rw [zpow_add₀ h, zpow_natCast]
-  · lift j to ℕ using h
-    rw [show ((j : ℤ) + n) = ((j + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
-      pow_add]
 
 end
 

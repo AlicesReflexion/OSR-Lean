@@ -7,22 +7,17 @@ public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrinomialSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.RecLin
 public import OSR.Registry
 public import OSR.Rubi.C6.S6_1_12.Stated
-public import OSR.Toolkit.IntegrationRec139
-public import OSR.Toolkit.LocalSimp.Lp37Reciprocal
-public import OSR.Toolkit.Lp37Reciprocal
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -32,7 +27,7 @@ noncomputable section
 namespace OSR.Rubi.S6_1_12
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37Reciprocal_readTwo _root_.OSR.Toolkit.lp37Reciprocal_readNeg _root_.OSR.Toolkit.lp37Reciprocal_readInv _root_.OSR.Toolkit.lp37Reciprocal_readCast _root_.OSR.Toolkit.readAddTwo
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.lp37Reciprocal_readNeg _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_add_two
 open OSR OSR.Calculus Filter Topology
 
 theorem rule5_source_real : rule5_source.Holds .real := by
@@ -82,23 +77,23 @@ theorem rule21_real : rule21.Holds .real := by
   show AntiderivRecHolds Interp.real "x" rule21.conditions rule21.body rule21.result rule21.integrals
   intro env hc t hF
   rcases hk_n : intValue? (env "n") with _ | k_n
-  · exfalso; have h := hF.self_of_nhds; simp [rule21, Defined, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n] at h
+  · exfalso; have h := hF.self_of_nhds; simp [rule21, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at h
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule21, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
-      simp [rule21, Defined, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n] at hw ⊢ <;>
+      simp [rule21, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hw ⊢ <;>
       repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
-  · exact Eventually.of_forall fun w => by simp [rule21, Defined, eval, recEnv, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n]
+  · exact Eventually.of_forall fun w => by simp [rule21, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
   · simp only [rule21, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
     have hb := hF.self_of_nhds
-    simp [rule21, Defined, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n] at hb
+    simp [rule21, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hb
     have hfun : (fun w => eval Interp.real (recEnv env (rule21.integrals.map (·.1)) Φ "x" w) rule21.result) =
         fun w => eval Interp.real env (.app1 .sinh (.var "c")) * Φ "I1" w + eval Interp.real env (.app1 .cosh (.var "c")) * Φ "I2" w := by
-      funext w; simp [rule21, eval, recEnv, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n]
+      funext w; simp [rule21, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
     rw [hfun]
     refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule21, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n]
+    simp [rule21, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
     simp only [Real.sinh_add, Real.cosh_add]
     ring
 
@@ -106,23 +101,23 @@ theorem rule22_real : rule22.Holds .real := by
   show AntiderivRecHolds Interp.real "x" rule22.conditions rule22.body rule22.result rule22.integrals
   intro env hc t hF
   rcases hk_n : intValue? (env "n") with _ | k_n
-  · exfalso; have h := hF.self_of_nhds; simp [rule22, Defined, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n] at h
+  · exfalso; have h := hF.self_of_nhds; simp [rule22, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at h
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule22, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
-      simp [rule22, Defined, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n] at hw ⊢ <;>
+      simp [rule22, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hw ⊢ <;>
       repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
-  · exact Eventually.of_forall fun w => by simp [rule22, Defined, eval, recEnv, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n]
+  · exact Eventually.of_forall fun w => by simp [rule22, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
   · simp only [rule22, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
     have hb := hF.self_of_nhds
-    simp [rule22, Defined, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n] at hb
+    simp [rule22, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hb
     have hfun : (fun w => eval Interp.real (recEnv env (rule22.integrals.map (·.1)) Φ "x" w) rule22.result) =
         fun w => eval Interp.real env (.app1 .cosh (.var "c")) * Φ "I1" w + eval Interp.real env (.app1 .sinh (.var "c")) * Φ "I2" w := by
-      funext w; simp [rule22, eval, recEnv, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n]
+      funext w; simp [rule22, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
     rw [hfun]
     refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule22, eval, Interp.real, Toolkit.integrationRec139_ti0, Toolkit.integrationRec139_ti1, Toolkit.integrationRec139_ti2, Toolkit.integrationRec139_ti3, Toolkit.integrationRec139_ti4, Toolkit.integrationRec139_tim1, Toolkit.integrationRec139_tim2, Toolkit.integrationRec139_tim3, Toolkit.integrationRec139_tim4, hk_n]
+    simp [rule22, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
     simp only [Real.sinh_add, Real.cosh_add]
     ring
 

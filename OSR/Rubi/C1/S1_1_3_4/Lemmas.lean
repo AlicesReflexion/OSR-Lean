@@ -10,10 +10,8 @@ public import OSR.Rubi.C1.S1_1_3_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1StatedRewrites
-public import OSR.Toolkit.Statements.AffineTransfer
-public import OSR.Toolkit.Statements.BinomialSplit
-public import OSR.Toolkit.Statements.MixedTransfer
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -43,45 +41,6 @@ theorem def_add_mul {x m n : ℝ} (k : ℤ) (hm : 0 < x ∨ x ≠ 0 ∧ ∃ j : 
   rcases hn with hx' | ⟨-, i, rfl⟩
   · exact Or.inl hx'
   exact Or.inr ⟨hx, j + i * k, by push_cast; ring⟩
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Toolkit.Statements.ratio _root_.OSR.Toolkit.Statements.offset _root_.OSR.Toolkit.Statements.combine
-  _root_.OSR.Toolkit.Statements.increment _root_.OSR.Toolkit.Statements.monomial _root_.OSR.Toolkit.Statements.factor _root_.OSR.Toolkit.Statements.scaled
-  _root_.OSR.Toolkit.Statements.binomialBody _root_.OSR.Toolkit.Statements.binomialInts
-  _root_.OSR.Rubi.S1_1_3_4.rule55
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
-
-theorem real_combine (u m n : ℝ) (k : ℤ) (hm : PowerExt.real.powDefined u m)
-    (hn : PowerExt.real.powDefined u n) : PowerExt.real.powDefined u (m + n * k) ∧
-    PowerExt.real.pow u (m + n * k) = PowerExt.real.pow u m * PowerExt.real.pow u n ^ k := by
-  by_cases hu : 0 < u
-  · exact ⟨Or.inl hu, (Real.rpow_add hu _ _).trans (by rw [Real.rpow_mul_intCast hu.le]; rfl)⟩
-  obtain ⟨h0, i, rfl⟩ := hm.resolve_left hu
-  obtain ⟨-, j, rfl⟩ := hn.resolve_left hu
-  refine ⟨Or.inr ⟨h0, i + j * k, by push_cast; rfl⟩, ?_⟩
-  rw [← Int.cast_mul, ← Int.cast_add]
-  simp only [PowerCalc.real.pow_int]
-  rw [zpow_add₀ h0, zpow_mul]
-
-theorem complex_combine (u m n : ℂ) (k : ℤ) (hm : PowerExt.complex.powDefined u m)
-    (hn : PowerExt.complex.powDefined u n) : PowerExt.complex.powDefined u (m + n * k) ∧
-    PowerExt.complex.pow u (m + n * k) =
-      PowerExt.complex.pow u m * PowerExt.complex.pow u n ^ k := by
-  refine ⟨?_, (Complex.cpow_add _ _ (PowerCalc.complex.ne_zero _ _ hm)).trans
-    (by rw [mul_comm n, Complex.cpow_int_mul]; rfl)⟩
-  by_cases hu : u ∈ Complex.slitPlane
-  · exact Or.inl hu
-  obtain ⟨h0, i, rfl⟩ := hm.resolve_left hu
-  obtain ⟨-, j, rfl⟩ := hn.resolve_left hu
-  exact Or.inr ⟨h0, i + j * k, by push_cast; rfl⟩
-
-theorem not_int {x : 𝕜} (q d : ℤ) (hx : (d : 𝕜) * x = q) (hd : ¬d ∣ q) :
-    ¬∃ k : ℤ, x = k := by
-  rintro ⟨k, rfl⟩
-  exact hd ⟨k, by exact_mod_cast hx.symm⟩
 
 end
 

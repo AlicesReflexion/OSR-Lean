@@ -12,6 +12,8 @@ public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1_2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -40,8 +42,8 @@ theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
     (by real_defined [rule54])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule54, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule54, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule54] at hΦ
 
@@ -55,8 +57,8 @@ theorem rule55_fractional_counterexample_real : ¬rule55.HoldsF .real := by
     (by real_defined [rule55])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule55, h0, h0.ne', pow_pos h0 2, S1.pow_four v]
-      have hn := S1.near_facts h1 h2
+      real_defined [rule55, h0, h0.ne', pow_pos h0 2, Toolkit.real_pow_four v]
+      have hn := Toolkit.power_bounds_near_one h1 h2
       real_near hn)
   real_defined [rule55] at hΦ
 

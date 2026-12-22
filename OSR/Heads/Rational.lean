@@ -23,7 +23,7 @@ noncomputable def ratValue? (v : α) : Option ℚ :=
 theorem ratValue?_cast (q : ℚ) : ratValue? (q : α) = some q := by
   have h : ∃ r : ℚ, (r : α) = (q : α) := ⟨q, rfl⟩
   unfold ratValue?
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg some (Rat.cast_injective h.choose_spec)
 
 /-- A head on one rational value. -/

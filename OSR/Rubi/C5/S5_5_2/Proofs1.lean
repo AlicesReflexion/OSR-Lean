@@ -13,8 +13,9 @@ public import OSR.Rubi.C5.S5_5.Lemmas
 public import OSR.Rubi.C5.S5_5_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section5_7StatedCounterexamples
-public import OSR.Toolkit.Section5_7StatedInverse
+public import OSR.Toolkit.General
+public import OSR.Toolkit.InverseTrigonometric
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -236,10 +237,10 @@ theorem rule15_fractional_real : rule15.HoldsF .real := by
   simp [rule15, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, S5_5.acos_r, S5_5.acosD_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccos_eq, S5_5.acosD_r] at *
   obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hF
   have hb : ∀ᶠ x in 𝓝 t, c * (a + b * x ^ n)⁻¹ ≠ 0 :=
-    h3.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+    h3.mono fun x h => Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h
   have c0 : c ≠ 0 := left_ne_zero_of_mul hb.self_of_nhds
   have e : ∀ x : ℝ, a * c⁻¹ + b * x ^ n * c⁻¹ = (c * (a + b * x ^ n)⁻¹)⁻¹ := by
     intro x
@@ -258,10 +259,10 @@ theorem rule16_fractional_real : rule16.HoldsF .real := by
   simp [rule16, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "u" = u at *
   simp only [K.pow_neg_one] at *
-  simp only [Toolkit.pow_r, Toolkit.section5_7StatedInverse_def_r, S5_5.asin_r, S5_5.asinD_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arcsin_eq, S5_5.asinD_r] at *
   obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := hF
   have hb : ∀ᶠ x in 𝓝 t, c * (a + b * x ^ n)⁻¹ ≠ 0 :=
-    h3.mono fun x h => Toolkit.section5_7StatedInverse_ne_of (fun h => mul_ne_zero h.1 h.2) h
+    h3.mono fun x h => Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h
   have c0 : c ≠ 0 := left_ne_zero_of_mul hb.self_of_nhds
   have e : ∀ x : ℝ, a * c⁻¹ + b * x ^ n * c⁻¹ = (c * (a + b * x ^ n)⁻¹)⁻¹ := by
     intro x

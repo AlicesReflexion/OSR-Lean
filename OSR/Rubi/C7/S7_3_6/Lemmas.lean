@@ -9,20 +9,15 @@ public import OSR.Calculus
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.NextInvSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.RecLin
 public import OSR.Rubi.Stated.Common
 public import OSR.SymDeriv
-public import OSR.Toolkit.LocalSimp.Lp50HyperAngleExp
-public import OSR.Toolkit.LocalSimp.Lp50HyperRefutations
-public import OSR.Toolkit.Lp40HyperIdentities
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section7
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section
 noncomputable section
@@ -32,7 +27,7 @@ noncomputable section
 namespace OSR.Rubi.S7_3_6
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp50HyperAngleExp_iN2 _root_.OSR.Toolkit.lp50HyperAngleExp_iN1 _root_.OSR.Toolkit.lp50HyperAngleExp_i2 _root_.OSR.Toolkit.lp50HyperAngleExp_i1 _root_.OSR.Toolkit.lp50HyperAngleExp_i0
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -50,7 +45,7 @@ theorem splitValue {a c d n t : ℝ} (p k : ℤ)
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.notNegHalfDiv _root_.OSR.Toolkit.notHalf _root_.OSR.Toolkit.notHalfDiv _root_.OSR.Toolkit.lp50HyperRefutations_iN2 _root_.OSR.Toolkit.lp50HyperRefutations_iN1 _root_.OSR.Toolkit.lp50HyperRefutations_i2 _root_.OSR.Toolkit.lp50HyperRefutations_i1 _root_.OSR.Toolkit.lp50HyperRefutations_i0
+attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.intValue_real_neg_half_eq_none _root_.OSR.Toolkit.notHalf _root_.OSR.Toolkit.intValue_real_half_eq_none _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -94,8 +89,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-theorem lt_r (u v : ℝ) : Interp.real.lt u v ↔ u < v := Iff.rfl
 
 theorem mul_pw {c w p : ℝ} (hc : (∃ k : ℤ, p = k) ∨ 0 < c) (hw : 0 < w) :
     (c * w) ^ p = c ^ p * w ^ p := by

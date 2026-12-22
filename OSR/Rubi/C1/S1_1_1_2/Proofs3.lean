@@ -17,11 +17,11 @@ public import OSR.Rubi.C1.S1_1.Lemmas
 public import OSR.Rubi.C1.S1_1_1_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.Lp37Algebra
-public import OSR.Toolkit.Lp37Algebra
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SourceIdentities
-public import OSR.Toolkit.Statements.IntegrationAcosh
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -31,7 +31,7 @@ noncomputable section
 namespace OSR.Rubi.S1_1_1_2
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp37Algebra_intTwo _root_.OSR.Toolkit.lp37Algebra_intOne _root_.OSR.Toolkit.lp37Algebra_intM _root_.OSR.Toolkit.intFour _root_.OSR.Toolkit.complexInv
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_neg_one
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "normalise" simpArgs (location)? : tactic
@@ -39,7 +39,7 @@ macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem listRule23_source_real : listRule23_source.Holds .real := by
-  apply Toolkit.chain listRule23_source.body (listRule23_source.integrals[0]!).2 (listRule23_source.substs[0]!).2 (Toolkit.lp37Algebra_coefficient listRule23_source.result) (by decide) (by decide)
+  apply Toolkit.substitution_chain_rule listRule23_source.body (listRule23_source.integrals[0]!).2 (listRule23_source.substs[0]!).2 (Toolkit.lp37Algebra_coefficient listRule23_source.result) (by decide) (by decide)
   intro env guards t source
   have g0 := guards _ (show listRule23_source.conditions[0]! ∈ listRule23_source.conditions by simp [listRule23_source])
   have g1 := guards _ (show listRule23_source.conditions[1]! ∈ listRule23_source.conditions by simp [listRule23_source])
@@ -58,7 +58,7 @@ theorem listRule23_source_real : listRule23_source.Holds .real := by
   let P (y : ℝ) := b*c + -(a*d) + d*y^2
   have rep : P u = b*C := by dsimp [P,C]; rw [su]; dsimp [A]; ring
   have p := Toolkit.openPositive (f:=P) (t:=u) (by dsimp [P]; fun_prop) (rep ▸ mul_pos pb posC)
-  have du := (Toolkit.lp37Algebra_affineDeriv a b t).sqrt posA.ne'
+  have du := (Toolkit.hasDerivAt_real_linear a b t).sqrt posA.ne'
   have sqb := (Real.sqrt_pos.mpr pb).ne'
   have squ := (Real.sqrt_pos.mpr posA).ne'
   have sqc := (Real.sqrt_pos.mpr posC).ne'
@@ -85,7 +85,7 @@ macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 theorem listRule22_source_real : listRule22_source.Holds .real := by
-  apply Toolkit.sourceIdentities_sameIntegrand Interp.real
+  apply Toolkit.holds_of_pointwise_integrand Interp.real
   intro env guards w hw
   have i1 : intValue? (-1 : ℝ) = some (-1 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
   have i2 : intValue? (2 : ℝ) = some (2 : ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -203,11 +203,11 @@ theorem listRule10_fractional_counterexample_real : ¬listRule10.HoldsF .real :=
     listRule10 h (by simp [listRule10, List.lookup])
     (fun s => if s = "b" then 0 else if s = "c" then 0 else if s = "m" then -3 else if s = "n" then
       3 / 2 else 1)
-    (by real_defined [listRule10, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
+    (by real_defined [listRule10, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [listRule10, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats])
-  real_defined [listRule10, S1.section1StatedCounterexamplesE_halves, S1.section1StatedCounterexamplesE_rats] at hΦ
+      real_defined [listRule10, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [listRule10, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -265,10 +265,10 @@ theorem rubi1112r11_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem listRule11_fractional_real : listRule11.HoldsF .real :=
-  rubi1112r11_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real S1_1.section1StatedLinear_real_ord
+  rubi1112r11_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem listRule11_fractional_complex : listRule11.HoldsF .complex :=
-  rubi1112r11_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex S1_1.section1StatedLinear_complex_ord
+  rubi1112r11_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 omit [CharZero 𝕜] in
 /-- 1.1.1.2 #12: rewriting as the same integral. -/
@@ -427,12 +427,12 @@ theorem rubi1112r10Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem listRule10_nondegenerate_fractional_real : listRule10_nondegenerate.HoldsF .real
   :=
-  rubi1112r10Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real S1.section1StatedVariantProofsG_real_ord
+  rubi1112r10Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem listRule10_nondegenerate_fractional_complex : listRule10_nondegenerate.HoldsF
   .complex :=
   rubi1112r10Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
-    S1.section1StatedVariantProofsG_complex_ord
+    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 

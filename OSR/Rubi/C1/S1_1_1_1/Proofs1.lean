@@ -24,52 +24,6 @@ public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.BinomialPrimitive
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.Final322LateAlgebra
-public import OSR.Handoff.Final322Mobius
-public import OSR.Handoff.FinalAlgSupport
-public import OSR.Handoff.FinalInverseLocal
-public import OSR.Handoff.FinalInverseSupport
-public import OSR.Handoff.FinalRadicalChart
-public import OSR.Handoff.FinalRadicalDouble
-public import OSR.Handoff.FinalSubst
-public import OSR.Handoff.HyperbolicRepairDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp37LogBoundary
-public import OSR.Handoff.Lp41HyperAngles
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
-public import OSR.Handoff.Lp45ElementaryPowers
-public import OSR.Handoff.Lp45RepeatedQuadraticKernel
-public import OSR.Handoff.Lp46AlgebraKernels
-public import OSR.Handoff.Lp46ElementarySlopes
-public import OSR.Handoff.Lp46LogChain
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
-public import OSR.Handoff.Lp52LogKernel
-public import OSR.Handoff.Lp52LogScale
-public import OSR.Handoff.Lp52LogWeights
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.Next2Rubi676Support
-public import OSR.Handoff.NextInvLocal
-public import OSR.Handoff.NextInvPowers
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.NextOosSupport
-public import OSR.Handoff.ReauthRealDerivatives
-public import OSR.Handoff.SourceComplexWitness
-public import OSR.Handoff.Trig4142Primitive
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.Handoff.TrigPowerShift
-public import OSR.Handoff.TrigRecThree
-public import OSR.Handoff.TrinomialSupport
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -86,22 +40,13 @@ public import OSR.Rubi.C1.S1_4_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.LocalSimp.SourceLogProjection
-public import OSR.Toolkit.Lp49AlgebraProofs
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_1_1_1
-public import OSR.Toolkit.Statements.LinearParts
-public import OSR.Toolkit.Statements.PolynomialEndpoints
-public import OSR.Toolkit.Statements.TrinomialWeight
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp50AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp51AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -199,7 +144,7 @@ theorem rule15_counterexample_real : ¬ rule15.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.sourceLogProjection_readTwo _root_.OSR.Toolkit.sourceLogProjection_readNegOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- A nonzero strict derivative takes neighbourhoods onto neighbourhoods. -/
@@ -536,24 +481,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
-
-theorem castN1 (I : Interp K) : I.toInt? (-1:K)=some (-1:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast0 (I : Interp K) : I.toInt? (0:K)=some (0:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast1 (I : Interp K) : I.toInt? (1:K)=some (1:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast2 (I : Interp K) : I.toInt? (2:K)=some (2:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast4 (I : Interp K) : I.toInt? (4:K)=some (4:ℤ) := (I.toInt?_eq _ _).2 (by norm_num)
-
-theorem cast3 (I : Interp K) : I.toInt? (3:K) = some 3 := (I.toInt?_eq _ _).2 (by norm_num)
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
 open Lean.Parser.Tactic
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
@@ -563,15 +490,15 @@ theorem r1111c9_failure [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x"
   let sample := fun s:String => if s="a" then 0 else (1:K)
   let slope := fun hole:String=>eval I (Function.update sample "x" (1:K)) (if hole="I1" then rule9.integrals[0].2 else rule9.integrals[0].2)
   apply not_antiderivRecHolds_result sample (1:K) ?_ ?_ (fun hole v => slope hole*v) ?_ ?_
-  · projectNum [rule9,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4]
+  · projectNum [rule9,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     filter_upwards with z
-    projectNum [rule9,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4] at *
+    projectNum [rule9,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
   · intro j mem
     simp [rule9] at mem
     rcases mem with rfl
     simpa [slope,rule9] using (hasDerivAt_id (1:K)).const_mul _
-  · projectNum [rule9,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4,recEnv]
+  · projectNum [rule9,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four,recEnv]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule9_counterexample_real : ¬rule9.Holds .real := r1111c9_failure _
@@ -582,12 +509,12 @@ theorem rule9_counterexample_complex : ¬rule9.Holds .complex := r1111c9_failure
 theorem r1111c14_failure [CharZero K] (I : Interp K) : ¬ AntiderivRecHolds I "x" rule14.conditions rule14.body rule14.result rule14.integrals := by
   let sample := fun s:String => if s="mm" then -1 else if s="a" ∨ s="c" ∨ s="n" ∨ s="n2" then 0 else (1:K)
   apply not_antiderivRecHolds_integrand sample (1:K) ?_ ?_ ?_
-  · projectNum [rule14,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4]
+  · projectNum [rule14,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
   ·
     filter_upwards with z
-    projectNum [rule14,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4] at *
+    projectNum [rule14,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four] at *
   · refine ⟨rule14.integrals[0], List.getElem_mem .., ?_⟩
-    projectNum [rule14,Defined,eval,Cond.Holds,sample,castN1,cast0,cast1,cast2,cast3,cast4]
+    projectNum [rule14,Defined,eval,Cond.Holds,sample,Toolkit.toInt_neg_one,Toolkit.toInt_zero,Toolkit.toInt_one,Toolkit.toInt_two,Toolkit.toInt_three,Toolkit.toInt_four]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rule14_counterexample_real : ¬rule14.Holds .real := r1111c14_failure _
@@ -1128,7 +1055,7 @@ theorem r1111c29_singular (I : Interp 𝕜) :
   have i0 : I.toInt? (0:𝕜) = some 0 := (I.toInt?_eq _ _).2 (by simp)
   have i1 : I.toInt? (1:𝕜) = some 1 := (I.toInt?_eq _ _).2 (by simp)
   have im : I.toInt? (-1:𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
-  apply Toolkit.undefinedAtZero I _ _ _ _ (Toolkit.ones ["n", "p", "a"])
+  apply Toolkit.not_holds_of_undefined_constant_result I _ _ _ _ (Toolkit.ones ["n", "p", "a"])
   · simp [Toolkit.r1111c29]
   · intro z
     simp [Toolkit.r1111c29, Defined, eval, Toolkit.ones, i0, i1]

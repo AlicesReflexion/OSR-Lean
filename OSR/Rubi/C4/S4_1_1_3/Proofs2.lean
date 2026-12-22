@@ -11,6 +11,7 @@ public import OSR.Rubi.C4.S4_1.Lemmas
 public import OSR.Rubi.C4.S4_1_1_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section
@@ -58,7 +59,7 @@ theorem rule27_fractional_real : rule27.HoldsF .real := by
   simp [rule27, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m,
     env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two, S4.pow_r, S4.def_r, S4_1.sin_r, S4_1.tan_r, S4_1.tanDef_r] at *
+  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, S4_1.sin_r, S4_1.tan_r, S4_1.tanDef_r] at *
   obtain ⟨-, ⟨j, hj⟩, ⟨k, hk⟩⟩ := hcs
   rw [Interp.real.toInt?_eq] at hj hk
   subst hj
@@ -69,7 +70,7 @@ theorem rule27_fractional_real : rule27.HoldsF .real := by
   have hc2 : ∀ x, Real.cos x ≠ 0 → 0 < 1 + -Real.sin x ^ 2 := fun x hc => by
     rw [S4_1.one_sub_sin]; exact lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hc))
   have hs' : ∀ᶠ x in 𝓝 t, Real.sin (e + f * x) ≠ 0 :=
-    (hC.and hT).mono fun x h => hs _ h.1 (S4.ne_of_def h.2)
+    (hC.and hT).mono fun x h => hs _ h.1 (Toolkit.base_ne_zero_of_powDefined h.2)
   have hq : ∀ᶠ x in 𝓝 t, 0 < 1 + -Real.sin (e + f * x) ^ 2 := hC.mono fun x h => hc2 _ h
   refine ⟨⟨⟨hs'.mono fun x h => Or.inr ⟨h, 2 * k, by push_cast; ring⟩, hA⟩,
     hq.mono fun x h => Or.inl h, hq.mono fun x h => Or.inl (Real.rpow_pos_of_pos h _).ne'⟩,

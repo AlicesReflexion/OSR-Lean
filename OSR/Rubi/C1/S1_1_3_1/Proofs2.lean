@@ -24,10 +24,13 @@ public import OSR.Rubi.C1.S1_2_3_6.Stated
 public import OSR.Rubi.C1.S1_3_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec4
-public import OSR.Toolkit.Lp40AlgebraFolds
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_1_3_1
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -46,7 +49,7 @@ macro_rules
 
 theorem r1131c47_proof (I : Interp K) : AntiderivRecHolds I "x"
     rule47.conditions rule47.body rule47.result rule47.integrals := by
-  apply Toolkit.lp40AlgebraFolds_residual
+  apply Toolkit.holds_of_residual_obligations
   intro env guards t source
   have E0 : ((env "a2"*env "b1")+(env "a1"*env "b2"))=0 := by
     have H := (guards (.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int (0))) (by simp [rule47])).2.2
@@ -138,8 +141,8 @@ theorem binomNegPow_holds [CharZero 𝕜] (I : Interp 𝕜)
   · exfalso
     have h := hF.self_of_nhds
     simp [listRule5, Defined, eval, hkp] at h
-  have hn := Toolkit.integrationRec4_toInt?_val hkn
-  have hp := Toolkit.integrationRec4_toInt?_val hkp
+  have hn := Toolkit.eq_intCast_of_toInt hkn
+  have hp := Toolkit.eq_intCast_of_toInt hkp
   have hneg : n < 0 := by
     simp only [Cond.Holds, Defined, eval, true_and] at hgt
     rw [hn] at hgt
@@ -282,7 +285,7 @@ theorem rule35_fractional_real : rule35.HoldsF .real := by
   intro env hcs t hF
   simp [Toolkit.r1131c35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
-  simp only [S1.section1StatedRewrites_pow_r, S1.section1StatedRewrites_def_r] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
   obtain ⟨⟨n1, hn⟩, -, ⟨k, hk⟩⟩ := hcs
   rw [Interp.real.toInt?_eq] at hn hk
   subst hn hk
@@ -377,94 +380,6 @@ attribute [local simp] _root_.OSR.Rubi.S1_1_3_1.rule1 _root_.OSR.Rubi.S1_2_2_3.l
   _root_.OSR.Rubi.S1_3_1.rule12 _root_.OSR.Rubi.S1_1_3_8.rule32 _root_.OSR.Rubi.S1_1_3_8.rule33
   _root_.OSR.Rubi.S1_2_3_6.rule3 _root_.OSR.Rubi.S1_2_3_6.rule4
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-theorem real_product (e1 e2 f1 f2 y r : ℝ)
-    (h1 : (∃ k, Interp.real.toInt? r = some k) ∨ Interp.real.lt 0 e1)
-    (h2 : (∃ k, Interp.real.toInt? r = some k) ∨ Interp.real.lt 0 e2) (_ : e2 * f1 + e1 * f2 = 0)
-    (d1 : PowerExt.real.powDefined (e1 + f1 * y) r) (d2 : PowerExt.real.powDefined (e2 + f2 * y) r)
-      :
-    PowerExt.real.powDefined ((e1 + f1 * y) * (e2 + f2 * y)) r ∧
-      PowerExt.real.pow ((e1 + f1 * y) * (e2 + f2 * y)) r =
-        PowerExt.real.pow (e1 + f1 * y) r * PowerExt.real.pow (e2 + f2 * y) r := by
-  have n1 := PowerCalc.real.ne_zero _ _ d1
-  have n2 := PowerCalc.real.ne_zero _ _ d2
-  by_cases hr : ∃ k : ℤ, r = k
-  · obtain ⟨k, rfl⟩ := hr
-    simp only [PowerCalc.real.pow_int, mul_zpow, and_true]
-    exact PowerCalc.real.int_defined _ k (mul_ne_zero n1 n2)
-  · have p1 := d1.resolve_right fun h => hr h.2
-    have p2 := d2.resolve_right fun h => hr h.2
-    exact ⟨Or.inl (mul_pos p1 p2), Real.mul_rpow p1.le p2.le⟩
-
-theorem complex_product (e1 e2 f1 f2 y r : ℂ)
-    (h1 : (∃ k, Interp.complex.toInt? r = some k) ∨ Interp.complex.lt 0 e1)
-    (h2 : (∃ k, Interp.complex.toInt? r = some k) ∨ Interp.complex.lt 0 e2)
-    (h : e2 * f1 + e1 * f2 = 0)
-    (d1 : PowerExt.complex.powDefined (e1 + f1 * y) r)
-    (d2 : PowerExt.complex.powDefined (e2 + f2 * y) r) :
-    PowerExt.complex.powDefined ((e1 + f1 * y) * (e2 + f2 * y)) r ∧
-      PowerExt.complex.pow ((e1 + f1 * y) * (e2 + f2 * y)) r =
-        PowerExt.complex.pow (e1 + f1 * y) r * PowerExt.complex.pow (e2 + f2 * y) r := by
-  have n1 := PowerCalc.complex.ne_zero _ _ d1
-  have n2 := PowerCalc.complex.ne_zero _ _ d2
-  by_cases hr : ∃ k : ℤ, r = k
-  · obtain ⟨k, rfl⟩ := hr
-    simp only [PowerCalc.complex.pow_int, mul_zpow, and_true]
-    exact PowerCalc.complex.int_defined _ k (mul_ne_zero n1 n2)
-  have nr : ¬∃ k, Interp.complex.toInt? r = some k := fun ⟨k, hk⟩ =>
-    hr ⟨k, (Interp.complex.toInt?_eq _ _).1 hk⟩
-  have p1 := d1.resolve_right fun h => hr h.2
-  have p2 := d2.resolve_right fun h => hr h.2
-  obtain ⟨-, i1, q1⟩ := h1.resolve_left nr
-  obtain ⟨-, i2, q2⟩ := h2.resolve_left nr
-  simp only [Complex.zero_re] at q1 q2
-  generalize hz : e1 + f1 * y = z at *
-  generalize hw : e2 + f2 * y = w at *
-  -- A positive combination of the two factors is a positive real, so their arguments have
-  -- opposite signs and add up without wrapping around.
-  have hs : e2 * z + e1 * w = 2 * e1 * e2 := by rw [← hz, ← hw]; linear_combination y * h
-  have him : e2.re * z.im + e1.re * w.im = 0 := by
-    simpa [i1, i2] using congrArg Complex.im hs
-  have a1 := Complex.mem_slitPlane_iff_arg.1 p1
-  have a2 := Complex.mem_slitPlane_iff_arg.1 p2
-  have hsum : z.arg + w.arg ∈ Set.Ioo (-Real.pi) Real.pi := by
-    have b1 := Complex.neg_pi_lt_arg z
-    have b2 := Complex.neg_pi_lt_arg w
-    have c1 := lt_of_le_of_ne (Complex.arg_le_pi z) a1.1
-    have c2 := lt_of_le_of_ne (Complex.arg_le_pi w) a2.1
-    rcases le_or_gt 0 z.im with hzi | hzi
-    · have hwi : w.im ≤ 0 := by nlinarith [mul_nonneg q2.le hzi]
-      have := Complex.arg_nonneg_iff.2 hzi
-      rcases hwi.lt_or_eq with hwi | hwi
-      · have := Complex.arg_neg_iff.2 hwi
-        constructor <;> linarith
-      · have hw0 : w.arg = 0 := by
-          rw [Complex.arg_eq_zero_iff]
-          exact ⟨((Complex.mem_slitPlane_iff.1 p2).resolve_right (by simp [hwi])).le, hwi⟩
-        constructor <;> linarith
-    · have hwi : 0 ≤ w.im := by nlinarith [mul_neg_of_pos_of_neg q2 hzi]
-      have := Complex.arg_neg_iff.2 hzi
-      have := Complex.arg_nonneg_iff.2 hwi
-      constructor <;> linarith
-  have hmem : z.arg + w.arg ∈ Set.Ioc (-Real.pi) Real.pi := ⟨hsum.1, hsum.2.le⟩
-  refine ⟨Or.inl (Complex.mem_slitPlane_iff_arg.2 ⟨?_, mul_ne_zero n1 n2⟩), ?_⟩
-  · rw [Complex.arg_mul n1 n2 hmem]
-    exact hsum.2.ne
-  · simp only [PowerExt.complex]
-    rw [Complex.cpow_def_of_ne_zero (mul_ne_zero n1 n2), Complex.cpow_def_of_ne_zero n1,
-      Complex.cpow_def_of_ne_zero n2, Complex.log_mul n1 n2 hmem, ← Complex.exp_add]
-    ring_nf
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S1_1_3_1.rule1 _root_.OSR.Rubi.S1_2_2_3.listRule7
-  _root_.OSR.Rubi.S1_2_2_3.listRule8
-  _root_.OSR.Rubi.S1_2_3_1.rule5 _root_.OSR.Rubi.S1_1_3_7.rule50 _root_.OSR.Rubi.S1_1_3_7.rule51
-  _root_.OSR.Rubi.S1_3_1.rule12 _root_.OSR.Rubi.S1_1_3_8.rule32 _root_.OSR.Rubi.S1_1_3_8.rule33
-  _root_.OSR.Rubi.S1_2_3_6.rule3 _root_.OSR.Rubi.S1_2_3_6.rule4
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
@@ -498,7 +413,7 @@ theorem r1131c47_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     at *
   obtain ⟨hr, h1, h2⟩ := hcs
   obtain ⟨⟨hN, hA⟩, -, hC⟩ := hF
-  have hd (x : 𝕜) (h : P.powDefined x n) := Toolkit.section1_1_3_1_double combine h
+  have hd (x : 𝕜) (h : P.powDefined x n) := Toolkit.pow_two_mul_eq_sq combine h
   have e1 (y : 𝕜) : (a1 + b1 * y) * (a2 + b2 * y) = a1 * a2 + b1 * b2 * y ^ 2 := by
     linear_combination y * hr
   have hp (x : 𝕜) (h3 : P.powDefined (a1 + b1 * P.pow x n) p)
@@ -513,10 +428,10 @@ theorem r1131c47_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     exact (hp t hA.self_of_nhds hC.self_of_nhds).2.symm
 
 theorem rule47_fractional_real : rule47.HoldsF .real :=
-  r1131c47_holdsF Interp.real PowerExt.real PowerCalc.real S1.real_combine real_product
+  r1131c47_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast Toolkit.real_pow_product
 
 theorem rule47_fractional_complex : rule47.HoldsF .complex :=
-  r1131c47_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1.complex_combine complex_product
+  r1131c47_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product
 
 omit [CharZero 𝕜] in
 /-- 1.1.3.1 #56: the substitution `u = 1 / x`. -/

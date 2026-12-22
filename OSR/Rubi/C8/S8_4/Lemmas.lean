@@ -48,7 +48,6 @@ theorem sinIntegralCalc_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [He
   exact ⟨fun z => (h [z]).1, fun z => iff_of_true ((h [z]).2.2 trivial) trivial,
     fun z _ => slope_mul Complex.sin_zero (Heads.hasDerivAt_complexSinIntegral z)⟩
 
-
 theorem cosIntegral_supported_real : Supported HeadSem.real [Heads.cosIntegral] := by
   simp [Supported, Heads.cosIntegral]
 
@@ -72,7 +71,6 @@ theorem cosIntegralCalc_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [He
   simp only [Ext.Gives, Heads.cosIntegral] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2,
     fun z hz => quotient_mul (Complex.slitPlane_ne_zero hz) (Heads.hasDerivAt_complexCosIntegral hz)⟩
-
 
 end
 

@@ -7,22 +7,16 @@ public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrinomialSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C6.S6_1_12.Lemmas
 public import OSR.Rule
-public import OSR.Toolkit.HyperbolicNonzeroB
-public import OSR.Toolkit.IntegrationRec122
-public import OSR.Toolkit.LocalSimp.BoundsHyperbolic
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements.IntegrationBounds
+public import OSR.Toolkit.HyperbolicSine
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -40,7 +34,7 @@ def rule76 : CRule := { Toolkit.rubi6112r68 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.boundsHyperbolic_readZero _root_.OSR.Toolkit.boundsHyperbolic_readTwo _root_.OSR.Toolkit.readThree _root_.OSR.Toolkit.boundsHyperbolic_readOne _root_.OSR.Toolkit.readMinusThree _root_.OSR.Toolkit.boundsHyperbolic_readMinusOne
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
 /-- counterexample: at b = 0 the conditions hold and the integrand is defined near a positive x, but the result contains a negative power of zero (Lean theorem OSR.BoundsHyperbolic.r68_counterexample_real). -/
@@ -54,7 +48,7 @@ theorem rule76_counterexample_real : ¬ rule76.Holds .real := by
   · apply Eventually.of_forall
     intro w
     norm_num [rule76, Toolkit.rubi6112r68, Defined, eval, Interp.real, sample,
-      sinh_one_ne, (Real.cosh_pos (1:ℝ)).ne']
+      Toolkit.real_sinh_one_ne_zero, (Real.cosh_pos (1:ℝ)).ne']
   · intro Φ
     norm_num [rule76, Toolkit.rubi6112r68, Defined, eval, Interp.real, recEnv, sample]
 

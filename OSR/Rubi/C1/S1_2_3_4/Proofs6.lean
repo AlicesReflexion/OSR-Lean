@@ -6,6 +6,7 @@ public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_3_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

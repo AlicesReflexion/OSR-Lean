@@ -25,52 +25,6 @@ public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.BinomialPrimitive
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.Final322LateAlgebra
-public import OSR.Handoff.Final322Mobius
-public import OSR.Handoff.FinalAlgSupport
-public import OSR.Handoff.FinalInverseLocal
-public import OSR.Handoff.FinalInverseSupport
-public import OSR.Handoff.FinalRadicalChart
-public import OSR.Handoff.FinalRadicalDouble
-public import OSR.Handoff.FinalSubst
-public import OSR.Handoff.HyperbolicRepairDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp37LogBoundary
-public import OSR.Handoff.Lp41HyperAngles
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
-public import OSR.Handoff.Lp45ElementaryPowers
-public import OSR.Handoff.Lp45RepeatedQuadraticKernel
-public import OSR.Handoff.Lp46AlgebraKernels
-public import OSR.Handoff.Lp46ElementarySlopes
-public import OSR.Handoff.Lp46LogChain
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
-public import OSR.Handoff.Lp52LogKernel
-public import OSR.Handoff.Lp52LogScale
-public import OSR.Handoff.Lp52LogWeights
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.Next2Rubi676Support
-public import OSR.Handoff.NextInvLocal
-public import OSR.Handoff.NextInvPowers
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.NextOosSupport
-public import OSR.Handoff.ReauthRealDerivatives
-public import OSR.Handoff.SourceComplexWitness
-public import OSR.Handoff.Trig4142Primitive
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.Handoff.TrigPowerShift
-public import OSR.Handoff.TrigRecThree
-public import OSR.Handoff.TrinomialSupport
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -82,20 +36,14 @@ public import OSR.Rubi.C1.S1_1_1_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.IntegrationRec
-public import OSR.Toolkit.IntegrationRec16
-public import OSR.Toolkit.IntegrationRec18
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements.IntegrationRec
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp50AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp51AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Statements
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -151,7 +99,7 @@ macro_rules
 theorem rule31_real : rule31.Holds .real := by
   intro env guards t source
   have H := source.self_of_nhds
-  simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero'] at H
+  simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero'] at H
   have pos : 0 < (env "b")*t := by tauto
   have sq : (Real.sqrt ((env "b")*t))^2 = (env "b")*t := Real.sq_sqrt pos.le
   have fourth : (Real.sqrt ((env "b")*t))^4 = ((env "b")*t)^2 := by rw [show (4:ℕ)=2*2 by decide,pow_mul,sq]
@@ -172,27 +120,27 @@ theorem rule31_real : rule31.Holds .real := by
       intro g eq
       simplifyExpr [rule31] at eq
       subst g
-      simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero'] at hz ⊢
+      simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero'] at hz ⊢
       tauto
     · change ∀ᶠ u in 𝓝 (substAt Interp.real env rule31.substs "x" "I1" t), _
-      have eq : substAt Interp.real env rule31.substs "x" "I1" t=(Real.sqrt ((env "b")*t)) := by simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero']
+      have eq : substAt Interp.real env rule31.substs "x" "I1" t=(Real.sqrt ((env "b")*t)) := by simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero']
       rw [eq]
       filter_upwards [nearH] with u hu
-      simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero']
+      simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero']
       grind
   · intro Φ deriv
     have slope := deriv (rule31.integrals[0]) (by exact List.getElem_mem ..)
-    simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero'] at slope
+    simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero'] at slope
     have dl : HasDerivAt (fun z:ℝ=>(env "b")*z) (env "b") t := by simpa using (hasDerivAt_id t).const_mul (env "b")
     have rt := (Real.hasDerivAt_sqrt pos.ne').comp t dl
     have hh := (slope.comp t rt).const_mul (2*(env "b")⁻¹)
     refine ⟨?_,?_⟩
     · filter_upwards with z
-      simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero',substEnv,nz]
+      simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero',substEnv,nz]
     · convert hh using 1
       · funext z
-        simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero',substEnv,Function.comp_def]
-      · simplifyExpr [rule31,substAt,Defined,eval,Interp.real,S1.i2,S1.i4,S1.im,Real.sqrt_eq_zero',sq,fourth]
+        simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero',substEnv,Function.comp_def]
+      · simplifyExpr [rule31,substAt,Defined,eval,Interp.real,Toolkit.intValue_real_two,Toolkit.intValue_real_four,Toolkit.intValue_real_neg_one,Real.sqrt_eq_zero',sq,fourth]
         rw [show env "d"*(env "b"*t)*(env "b")⁻¹=env "d"*t by field_simp]
         field_simp [*]
 
@@ -213,24 +161,24 @@ theorem pfLinear_holds (I : Interp 𝕜) :
   · simp only [listRule3, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;>
     · filter_upwards [hF] with w hw
-      simp [listRule3, Defined, eval, Toolkit.integrationRec_toInt?_neg_one] at hw ⊢
+      simp [listRule3, Defined, eval, Toolkit.toInt_neg_one] at hw ⊢
       tauto
-  · exact Eventually.of_forall fun _ => by simp [listRule3, Defined, eval, recEnv, Toolkit.integrationRec_toInt?_neg_one, hK]
+  · exact Eventually.of_forall fun _ => by simp [listRule3, Defined, eval, recEnv, Toolkit.toInt_neg_one, hK]
   · simp only [listRule3, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
     have ht := hF.self_of_nhds
-    simp [listRule3, Defined, eval, Toolkit.integrationRec_toInt?_neg_one] at ht
+    simp [listRule3, Defined, eval, Toolkit.toInt_neg_one] at ht
     obtain ⟨hA, hB⟩ := ht
     have hfun : (fun w => eval I (recEnv env (listRule3.integrals.map (·.1)) Φ "x" w)
         listRule3.result) = fun w =>
           env "b" * (env "b" * env "c" + -1 * env "a" * env "d")⁻¹ * Φ "I1" w +
             -1 * env "d" * (env "b" * env "c" + -1 * env "a" * env "d")⁻¹ * Φ "I2" w := by
       funext w
-      simp [listRule3, eval, recEnv, Toolkit.integrationRec_toInt?_neg_one]
+      simp [listRule3, eval, recEnv, Toolkit.toInt_neg_one]
     rw [hfun]
     refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [listRule3, eval, Toolkit.integrationRec_toInt?_neg_one]
+    simp [listRule3, eval, Toolkit.toInt_neg_one]
     field_simp
     ring
 
@@ -266,8 +214,8 @@ theorem integrationRec16_linLinPow_holds [CharZero 𝕜] (I : Interp 𝕜) :
   · exfalso
     have h := hF.self_of_nhds
     simp [listRule4, Defined, eval, hkn] at h
-  have hm := Toolkit.integrationRec16_toInt?_val hkm
-  have hn := Toolkit.integrationRec16_toInt?_val hkn
+  have hm := Toolkit.eq_intCast_of_toInt hkm
+  have hn := Toolkit.eq_intCast_of_toInt hkn
   have hjk : j = -k - 2 := by
     have := hE.2.2
     simp [eval, hm, hn] at this
@@ -299,7 +247,7 @@ theorem integrationRec16_linLinPow_holds [CharZero 𝕜] (I : Interp 𝕜) :
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     obtain ⟨hA, hC⟩ := hD w hw
-    simp [listRule4, Defined, eval, hm, hn, I.toInt?_cast, e1, e2, e3, e4, e5, Toolkit.integrationRec16_toInt?_m1 I, hKv,
+    simp [listRule4, Defined, eval, hm, hn, I.toInt?_cast, e1, e2, e3, e4, e5, Toolkit.toInt_neg_one I, hKv,
       hm1]
     exact ⟨fun h => hA (by omega), fun h => hC (by omega)⟩
   · have hAt : env "a" + env "b" * t ≠ 0 ∨ 0 ≤ k := by
@@ -314,7 +262,7 @@ theorem integrationRec16_linLinPow_holds [CharZero 𝕜] (I : Interp 𝕜) :
         (env "a" + env "b" * w) ^ (k + 1) * (env "c" + env "d" * w) ^ (-k - 2 + 1) *
           ((env "b" * env "c" + -(env "a" * env "d")) * ((k : 𝕜) + 1))⁻¹ := by
       funext w
-      simp [listRule4, eval, hm, hn, I.toInt?_cast, e1, e2, e3, e4, e5, Toolkit.integrationRec16_toInt?_m1 I]
+      simp [listRule4, eval, hm, hn, I.toInt?_cast, e1, e2, e3, e4, e5, Toolkit.toInt_neg_one I]
       try ring_nf
       try simp
     rw [hfun]
@@ -333,7 +281,7 @@ theorem integrationRec16_linLinPow_holds [CharZero 𝕜] (I : Interp 𝕜) :
     refine ((hPA.mul hPC).mul_const _).congr_deriv ?_
     simp only [Function.comp_def, add_sub_cancel_right]
     simp [listRule4, eval, hm, hn, I.toInt?_cast, e1, e2, e3, e4, e5]
-    rw [Toolkit.integrationRec16_zpow_succ_of _ k hAt, Toolkit.integrationRec16_zpow_succ_of _ (-k - 2) hCt]
+    rw [Toolkit.zpow_add_one_of _ k hAt, Toolkit.zpow_add_one_of _ (-k - 2) hCt]
     have hDi := mul_inv_cancel₀ hKv
     have hPi := mul_inv_cancel₀ hm1
     linear_combination ((env "a" + env "b" * t) ^ k * (env "c" + env "d" * t) ^ (-k - 2) *
@@ -367,7 +315,7 @@ theorem linLinRecip_holds [CharZero 𝕜] (I : Interp 𝕜) :
   · simp only [listRule2, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
-    simp [listRule2, Defined, eval, Toolkit.integrationRec18_toInt?_m1 I, Toolkit.integrationRec18_toInt?_2 I] at hw ⊢
+    simp [listRule2, Defined, eval, Toolkit.toInt_neg_one I, Toolkit.toInt_two I] at hw ⊢
     rw [key w]; simpa [not_or] using hw
   · exact Eventually.of_forall fun _ => by simp [listRule2, Defined, recEnv]
   · simp only [listRule2, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -376,7 +324,7 @@ theorem linLinRecip_holds [CharZero 𝕜] (I : Interp 𝕜) :
       funext w; simp [listRule2, eval, recEnv]
     rw [hfun]
     refine hΦ.congr_deriv ?_
-    simp [listRule2, eval, Toolkit.integrationRec18_toInt?_m1 I, Toolkit.integrationRec18_toInt?_2 I]
+    simp [listRule2, eval, Toolkit.toInt_neg_one I, Toolkit.toInt_two I]
     rw [key t, mul_inv, mul_comm]
 
 theorem listRule2_real : listRule2.Holds .real := linLinRecip_holds Interp.real
@@ -399,25 +347,25 @@ local macro "real_near" h:ident : tactic =>
 defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule33_fractional_counterexample_real : ¬rule33.HoldsF .real := by
   intro h
-  have hΦ := S1.section1StatedCounterexamplesG_subst_integral_defined rule33 h
+  have hΦ := Toolkit.substitution_integral_defined rule33 h
     (fun s => if s = "c" then 0 else 1)
-    (by real_defined [rule33, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
+    (by real_defined [rule33, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule33, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
-  real_defined [rule33, substAtF, List.lookup, S1.section1StatedCounterexamplesG_root_one, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats] at hΦ
+      real_defined [rule33, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule33, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.1.1.2 #34 fails over `ℝ` at , with `1` for every other parameter: the integrand is defined
 near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule34_fractional_counterexample_real : ¬rule34.HoldsF .real := by
   intro h
-  have hΦ := S1.section1StatedCounterexamplesG_subst_integral_defined rule34 h
+  have hΦ := Toolkit.substitution_integral_defined rule34 h
     (fun s => 1)
-    (by real_defined [rule34, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
+    (by real_defined [rule34, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule34, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats])
-  real_defined [rule34, substAtF, List.lookup, S1.section1StatedCounterexamplesG_root_one, S1.section1StatedCounterexamplesG_halves, S1.section1StatedCounterexamplesG_rats] at hΦ
+      real_defined [rule34, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [rule34, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 

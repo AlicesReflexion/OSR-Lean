@@ -25,52 +25,6 @@ public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.BinomialPrimitive
-public import OSR.Handoff.BoundsHyperbolicDeriv
-public import OSR.Handoff.CalculusLogCut
-public import OSR.Handoff.Final322LateAlgebra
-public import OSR.Handoff.Final322Mobius
-public import OSR.Handoff.FinalAlgSupport
-public import OSR.Handoff.FinalInverseLocal
-public import OSR.Handoff.FinalInverseSupport
-public import OSR.Handoff.FinalRadicalChart
-public import OSR.Handoff.FinalRadicalDouble
-public import OSR.Handoff.FinalSubst
-public import OSR.Handoff.HyperbolicRepairDeriv
-public import OSR.Handoff.HyperbolicRepairSolve
-public import OSR.Handoff.Lp37LogBoundary
-public import OSR.Handoff.Lp41HyperAngles
-public import OSR.Handoff.Lp41ShiftedPower
-public import OSR.Handoff.Lp42OddWeight
-public import OSR.Handoff.Lp42SquareSubstitution
-public import OSR.Handoff.Lp45ElementaryPowers
-public import OSR.Handoff.Lp45RepeatedQuadraticKernel
-public import OSR.Handoff.Lp46AlgebraKernels
-public import OSR.Handoff.Lp46ElementarySlopes
-public import OSR.Handoff.Lp46LogChain
-public import OSR.Handoff.Lp47AlgebraWeighted
-public import OSR.Handoff.Lp48AlgebraKernels
-public import OSR.Handoff.Lp49AlgebraKernels
-public import OSR.Handoff.Lp52LogKernel
-public import OSR.Handoff.Lp52LogScale
-public import OSR.Handoff.Lp52LogWeights
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.Next2Rubi676Support
-public import OSR.Handoff.NextInvLocal
-public import OSR.Handoff.NextInvPowers
-public import OSR.Handoff.NextInvSupport
-public import OSR.Handoff.NextOosSupport
-public import OSR.Handoff.ReauthRealDerivatives
-public import OSR.Handoff.SourceComplexWitness
-public import OSR.Handoff.Trig4142Primitive
-public import OSR.Handoff.Trig4Support
-public import OSR.Handoff.TrigComplexPrimitive
-public import OSR.Handoff.TrigPowerShift
-public import OSR.Handoff.TrigRecThree
-public import OSR.Handoff.TrinomialSupport
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -85,21 +39,15 @@ public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.LocalSimp.ComplexSourcesC
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ScaleReduction
-public import OSR.Toolkit.ScaleSplit
-public import OSR.Toolkit.Section1_1_3_2
-public import OSR.Toolkit.Statements.LogSquare
-public import OSR.Toolkit.Syntax.Lp46AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp47AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp48AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp49AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp50AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp51AlgebraWitnesses
-public import OSR.Toolkit.Syntax.Lp52AlgebraBounds
-public import OSR.Toolkit.Syntax.NextMiscVacuous
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section
@@ -164,7 +112,7 @@ theorem rule108_nondegenerate_fractional_complex : rule108_nondegenerate.HoldsF 
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.complexSourcesC_intAtP9 _root_.OSR.Toolkit.complexSourcesC_intAtP8 _root_.OSR.Toolkit.complexSourcesC_intAtP7 _root_.OSR.Toolkit.complexSourcesC_intAtP6 _root_.OSR.Toolkit.complexSourcesC_intAtP5 _root_.OSR.Toolkit.complexSourcesC_intAtP4 _root_.OSR.Toolkit.complexSourcesC_intAtP3 _root_.OSR.Toolkit.complexSourcesC_intAtP2 _root_.OSR.Toolkit.complexSourcesC_intAtP14 _root_.OSR.Toolkit.complexSourcesC_intAtP13 _root_.OSR.Toolkit.complexSourcesC_intAtP12 _root_.OSR.Toolkit.complexSourcesC_intAtP11 _root_.OSR.Toolkit.complexSourcesC_intAtP10 _root_.OSR.Toolkit.complexSourcesC_intAtP1 _root_.OSR.Toolkit.complexSourcesC_intAtP0 _root_.OSR.Toolkit.complexSourcesC_intAtN9 _root_.OSR.Toolkit.complexSourcesC_intAtN8 _root_.OSR.Toolkit.complexSourcesC_intAtN7 _root_.OSR.Toolkit.complexSourcesC_intAtN6 _root_.OSR.Toolkit.complexSourcesC_intAtN5 _root_.OSR.Toolkit.complexSourcesC_intAtN4 _root_.OSR.Toolkit.complexSourcesC_intAtN3 _root_.OSR.Toolkit.complexSourcesC_intAtN2 _root_.OSR.Toolkit.complexSourcesC_intAtN14 _root_.OSR.Toolkit.complexSourcesC_intAtN13 _root_.OSR.Toolkit.complexSourcesC_intAtN12 _root_.OSR.Toolkit.complexSourcesC_intAtN11 _root_.OSR.Toolkit.complexSourcesC_intAtN10 _root_.OSR.Toolkit.complexSourcesC_intAtN1 _root_.OSR.Toolkit.complexSourcesC_add_sinh_one_ne _root_.OSR.Toolkit.complexSourcesC_add_sin_one_ne _root_.OSR.Toolkit.complexSourcesC_add_cosh_one_ne _root_.OSR.Toolkit.complexSourcesC_add_cos_one_ne
+attribute [local simp] _root_.OSR.Toolkit.intValue_complex_nine _root_.OSR.Toolkit.intValue_complex_eight _root_.OSR.Toolkit.intValue_complex_seven _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_five _root_.OSR.Toolkit.intValue_complex_four _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_fourteen _root_.OSR.Toolkit.intValue_complex_thirteen _root_.OSR.Toolkit.intValue_complex_twelve _root_.OSR.Toolkit.intValue_complex_eleven _root_.OSR.Toolkit.intValue_complex_ten _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_neg_nine _root_.OSR.Toolkit.intValue_complex_neg_eight _root_.OSR.Toolkit.intValue_complex_neg_seven _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_five _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_fourteen _root_.OSR.Toolkit.intValue_complex_neg_thirteen _root_.OSR.Toolkit.intValue_complex_neg_twelve _root_.OSR.Toolkit.intValue_complex_neg_eleven _root_.OSR.Toolkit.intValue_complex_neg_ten _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.complex_one_add_sinh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_sin_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cosh_one_ne_zero _root_.OSR.Toolkit.complex_one_add_cos_one_ne_zero
 open OSR OSR.Calculus Filter Topology
 local macro "cnorm" r:ident e:ident : tactic =>
   `(tactic| norm_num [$r:ident,$e:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval, _root_.OSR.Interp.complex,
@@ -186,14 +134,6 @@ theorem rule108_counterexample_complex : ¬ rule108.Holds .complex := by
   · source_complex_near rule108 env_rubi_1_1_3_2_r83
   · refine ⟨rule108.integrals[0]!, by simp [rule108], ?_⟩
     cnorm rule108 env_rubi_1_1_3_2_r83
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-theorem zeroCast (I : Interp ℝ) : I.toInt? (0 : ℝ) = some 0 :=
-  (I.toInt?_eq _ _).mpr (by simp)
 
 end
 
@@ -230,7 +170,7 @@ theorem rule108_log_real : rule108_log.Holds .real := by
   norm_num [rule108_log, Cond.Holds, Defined, eval] at ep em
   have h := hF.self_of_nhds
   norm_num [rule108_log, rule108_endpoint, Toolkit.rubi1132r83Lower, Toolkit.scaleReduction_product,
-    Defined, eval, em, S1_1.invCast] at h
+    Defined, eval, em, Toolkit.toInt_real_neg_one] at h
   have hd : env "d" ≠ 0 := by grind
   have ht : t ≠ 0 := by grind
   have pos := mul_self_pos.mpr ht
@@ -238,7 +178,7 @@ theorem rule108_log_real : rule108_log.Holds .real := by
   have logOk : ∀ x, Calc.real.lnOk x ↔ 0 < x := fun _ => Iff.rfl
   refine ⟨?_, ?_, ?_⟩
   all_goals norm_num [rule108_log, rule108_endpoint, Toolkit.rubi1132r83Lower, Toolkit.scaleReduction_product,
-    Toolkit.Statements.halfLog, Ok, d, Defined, eval, Expr.varList, ep, em, S1_1.invCast, zeroCast, logDef, logOk, pos, hd]
+    Toolkit.Statements.halfLog, Ok, d, Defined, eval, Expr.varList, ep, em, Toolkit.toInt_real_neg_one, Toolkit.toInt_real_zero, logDef, logOk, pos, hd]
   field_simp
   ring
 
@@ -397,7 +337,7 @@ theorem rubi1132r83Split_holds (C : Calc I) (hlt : ∀ q r : ℚ, I.lt (q : 𝕜
   all_goals norm_num [rule108_split, Toolkit.rubi1132r83Lower, Toolkit.scaleReduction_product, Toolkit.reduced, Toolkit.scaleSplit_shifted,
     Defined, Ok, eval, Expr.varList, hm, hn, hp, pred, sum, scale]
   all_goals try solve | grind -ring
-  rw [Toolkit.addPowers _ m n (fun h => mul_ne_zero (h0.1 h).1 (h0.1 h).2)
+  rw [Toolkit.zpow_add_of_defined _ m n (fun h => mul_ne_zero (h0.1 h).1 (h0.1 h).2)
       (fun h => mul_ne_zero (h0.2.1 h).1 (h0.2.1 h).2),
     ← Toolkit.pred_mul _ p hpos.ne' h0.2.2]
   ring
@@ -708,10 +648,10 @@ theorem rubi1132r83Split_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   rw [← hzA]
 
 theorem rule108_split_fractional_real : rule108_split.HoldsF .real :=
-  rubi1132r83Split_holdsF Interp.real PowerExt.real PowerCalc.real real_combine
+  rubi1132r83Split_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast
 
 theorem rule108_split_fractional_complex : rule108_split.HoldsF .complex :=
-  rubi1132r83Split_holdsF Interp.complex PowerExt.complex PowerCalc.complex complex_combine
+  rubi1132r83Split_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
 
 /-- #83 at `p = 0`, `m = -1`: the logarithm of `x^2`, which is defined on both half-lines. -/
 theorem rule108_log_fractional_real : rule108_log.HoldsF .real := by

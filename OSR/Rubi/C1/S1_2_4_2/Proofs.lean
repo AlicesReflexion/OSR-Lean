@@ -8,6 +8,7 @@ public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_4_2.Stated
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

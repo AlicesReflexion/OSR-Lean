@@ -24,12 +24,10 @@ public import OSR.Rubi.C4.S4_3_4_2.Stated
 public import OSR.Rubi.C4.S4_3_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.LocalSimp.Lp47ElementaryPowers
-public import OSR.Toolkit.LocalSimp.Lp47ElementaryRepairs
-public import OSR.Toolkit.LocalSimp.Lp47ElementaryWitnesses
-public import OSR.Toolkit.Lp49ElementaryReal
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section4_3
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section
@@ -39,7 +37,7 @@ noncomputable section
 namespace OSR.Rubi.S4_3_2_3
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp47ElementaryRepairs_intZ _root_.OSR.Toolkit.lp47ElementaryRepairs_intTh _root_.OSR.Toolkit.lp47ElementaryRepairs_intT _root_.OSR.Toolkit.lp47ElementaryRepairs_intS _root_.OSR.Toolkit.lp47ElementaryRepairs_intO _root_.OSR.Toolkit.lp47ElementaryRepairs_intM6 _root_.OSR.Toolkit.lp47ElementaryRepairs_intM4 _root_.OSR.Toolkit.lp47ElementaryRepairs_intM3 _root_.OSR.Toolkit.lp47ElementaryRepairs_intM2 _root_.OSR.Toolkit.lp47ElementaryRepairs_intM1 _root_.OSR.Toolkit.lp47ElementaryRepairs_intF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
@@ -50,7 +48,7 @@ def rule5_nondegenerate : CRule := { rule5 with
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp47ElementaryPowers_intZ _root_.OSR.Toolkit.lp47ElementaryPowers_intTh _root_.OSR.Toolkit.lp47ElementaryPowers_intT _root_.OSR.Toolkit.lp47ElementaryPowers_intS _root_.OSR.Toolkit.lp47ElementaryPowers_intO _root_.OSR.Toolkit.lp47ElementaryPowers_intM6 _root_.OSR.Toolkit.lp47ElementaryPowers_intM4 _root_.OSR.Toolkit.lp47ElementaryPowers_intM3 _root_.OSR.Toolkit.lp47ElementaryPowers_intM2 _root_.OSR.Toolkit.lp47ElementaryPowers_intM1 _root_.OSR.Toolkit.lp47ElementaryPowers_intF _root_.OSR.Toolkit.lp47ElementaryPowers_cintZ _root_.OSR.Toolkit.lp47ElementaryPowers_cintTh _root_.OSR.Toolkit.lp47ElementaryPowers_cintT _root_.OSR.Toolkit.lp47ElementaryPowers_cintS _root_.OSR.Toolkit.lp47ElementaryPowers_cintO _root_.OSR.Toolkit.lp47ElementaryPowers_cintM6 _root_.OSR.Toolkit.lp47ElementaryPowers_cintM4 _root_.OSR.Toolkit.lp47ElementaryPowers_cintM3 _root_.OSR.Toolkit.lp47ElementaryPowers_cintM2 _root_.OSR.Toolkit.lp47ElementaryPowers_cintM1 _root_.OSR.Toolkit.lp47ElementaryPowers_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -158,7 +156,7 @@ theorem rule5_nondegenerate_complex : rule5_nondegenerate.Holds .complex := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.lp47ElementaryWitnesses_intZ _root_.OSR.Toolkit.lp47ElementaryWitnesses_intTh _root_.OSR.Toolkit.lp47ElementaryWitnesses_intT _root_.OSR.Toolkit.lp47ElementaryWitnesses_intS _root_.OSR.Toolkit.lp47ElementaryWitnesses_intO _root_.OSR.Toolkit.lp47ElementaryWitnesses_intM6 _root_.OSR.Toolkit.lp47ElementaryWitnesses_intM4 _root_.OSR.Toolkit.lp47ElementaryWitnesses_intM3 _root_.OSR.Toolkit.lp47ElementaryWitnesses_intM2 _root_.OSR.Toolkit.lp47ElementaryWitnesses_intM1 _root_.OSR.Toolkit.lp47ElementaryWitnesses_intF _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintZ _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintTh _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintT _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintS _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintO _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintM6 _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintM4 _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintM3 _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintM2 _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintM1 _root_.OSR.Toolkit.lp47ElementaryWitnesses_cintF
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_six _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_six _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_complex_zero _root_.OSR.Toolkit.intValue_complex_three _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_six _root_.OSR.Toolkit.intValue_complex_one _root_.OSR.Toolkit.intValue_complex_neg_six _root_.OSR.Toolkit.intValue_complex_neg_four _root_.OSR.Toolkit.intValue_complex_neg_three _root_.OSR.Toolkit.intValue_complex_neg_two _root_.OSR.Toolkit.intValue_complex_neg_one _root_.OSR.Toolkit.intValue_complex_four
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 set_option linter.unusedSimpArgs false
@@ -562,10 +560,10 @@ theorem r4323c5Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I
   field_simp
 
 theorem rule5_nondegenerate_fractional_real : rule5_nondegenerate.HoldsF .real :=
-  r4323c5Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.section4_3_real_tri Toolkit.section4_3_real_cot
+  r4323c5Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_quotients Toolkit.real_cot_eq
 
 theorem rule5_nondegenerate_fractional_complex : rule5_nondegenerate.HoldsF .complex :=
-  r4323c5Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.section4_3_complex_tri Toolkit.section4_3_complex_cot
+  r4323c5Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_quotients Toolkit.complex_cot_eq
 
 end
 

@@ -16,9 +16,12 @@ public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1_3_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec17
-public import OSR.Toolkit.IntegrationRec24
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -57,9 +60,9 @@ theorem monoBinomByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
   · exfalso
     have h := hF.self_of_nhds
     simp [rule87, Defined, eval, hkp] at h
-  have hm := Toolkit.integrationRec17_toInt?_val hkm
-  have hn := Toolkit.integrationRec17_toInt?_val hkn
-  have hp := Toolkit.integrationRec17_toInt?_val hkp
+  have hm := Toolkit.eq_intCast_of_toInt hkm
+  have hn := Toolkit.eq_intCast_of_toInt hkn
+  have hp := Toolkit.eq_intCast_of_toInt hkp
   have hppos : 0 < p := by
     simp only [Cond.Holds, Defined, eval, true_and] at hgp
     rw [hp] at hgp
@@ -68,12 +71,12 @@ theorem monoBinomByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
     exact_mod_cast (hlt _ _).1 h'
   have hn0 : (n : 𝕜) ≠ 0 := by
     have := hE.1
-    simp [Defined, eval, hn, Toolkit.integrationRec17_toInt?_m1 I] at this
+    simp [Defined, eval, hn, Toolkit.toInt_neg_one I] at this
     exact_mod_cast this
   have hm1 : (m : 𝕜) + 1 ≠ 0 := by
     intro h0
     have := hE.2.2
-    simp [eval, hm, hn, hp, Toolkit.integrationRec17_toInt?_m1 I, h0] at this
+    simp [eval, hm, hn, hp, Toolkit.toInt_neg_one I, h0] at this
     exact_mod_cast (show p ≠ 0 by omega) this
   have hn0' : n ≠ 0 := by exact_mod_cast hn0
   have hm1' : m + 1 ≠ 0 := by
@@ -101,13 +104,13 @@ theorem monoBinomByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
     subst hi
     filter_upwards [hF] with w hw
     have hw' := hD w hw
-    simp [Defined, eval, hm, hn, hp, I.toInt?_cast, e2, e3, e4, e5, hk0, hk1, Toolkit.integrationRec17_toInt?_m1 I]
+    simp [Defined, eval, hm, hn, hp, I.toInt?_cast, e2, e3, e4, e5, hk0, hk1, Toolkit.toInt_neg_one I]
     exact ⟨fun h => if hm0 : m < 0 then hw'.1 hm0 else hw'.2 (by omega),
       fun h => hw'.2 h⟩
   · filter_upwards [hF] with w hw
     have hw' := hD w hw
     simp [rule87, Defined, eval, recEnv, hm, hn, hp, I.toInt?_cast, e1, e2, e3, e4, e5,
-      hk0, hk1, Toolkit.integrationRec17_toInt?_m1 I, hm1]
+      hk0, hk1, Toolkit.toInt_neg_one I, hm1]
     exact ⟨fun h => hw'.1 (by omega), hw'.2⟩
   · simp only [rule87, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval I (recEnv env (rule87.integrals.map (·.1)) Φ "x" w)
@@ -116,7 +119,7 @@ theorem monoBinomByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
           -1 * env "b" * (n : 𝕜) * ((k : 𝕜) + 1) * ((m : 𝕜) + 1)⁻¹ * Φ "I1" w := by
       funext w
       simp [rule87, eval, recEnv, hm, hn, hp, I.toInt?_cast, e1, e2, e3, e4, e5, z1,
-        Toolkit.integrationRec17_toInt?_m1 I]
+        Toolkit.toInt_neg_one I]
       try ring_nf
       try simp
     rw [hfun]
@@ -188,9 +191,9 @@ theorem monoBinomPairByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
   · exfalso
     have h := hF.self_of_nhds
     simp [rule88, Defined, eval, hkp] at h
-  have hm := Toolkit.integrationRec24_toInt?_val hkm
-  have hn := Toolkit.integrationRec24_toInt?_val hkn
-  have hp := Toolkit.integrationRec24_toInt?_val hkp
+  have hm := Toolkit.eq_intCast_of_toInt hkm
+  have hn := Toolkit.eq_intCast_of_toInt hkn
+  have hp := Toolkit.eq_intCast_of_toInt hkp
   have hab : env "a2" * env "b1" + env "a1" * env "b2" = 0 := by
     simpa [Cond.Holds, Defined, eval] using hE1.2.2
   have hq0 : 0 < q := by
@@ -201,7 +204,7 @@ theorem monoBinomPairByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
     exact_mod_cast (hlt _ _).1 h'
   have hE2' := hE2
   obtain ⟨hD2, -, hv2⟩ := hE2'
-  simp [Defined, eval, Toolkit.integrationRec24_toInt?_neg_one] at hD2 hv2
+  simp [Defined, eval, Toolkit.toInt_neg_one] at hD2 hv2
   have hj0 : j ≠ 0 := by
     rintro rfl
     exact hD2 (by rw [hn]; simp)
@@ -246,7 +249,7 @@ theorem monoBinomPairByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
     exact ⟨fun h => absurd h (by omega), fun h => absurd h (by omega)⟩
   · filter_upwards [hF] with w hw
     have h0 := hX w hw
-    simp [rule88, Defined, eval, recEnv, hkn, hkp, e1, Toolkit.integrationRec24_toInt?_neg_one, h0, hm1]
+    simp [rule88, Defined, eval, recEnv, hkn, hkp, e1, Toolkit.toInt_neg_one, h0, hm1]
     exact ⟨fun h => absurd h (by omega), fun h => absurd h (by omega)⟩
   · simp only [rule88, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht0 := hX t hF.self_of_nhds
@@ -256,7 +259,7 @@ theorem monoBinomPairByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
             (env "a2" + env "b2" * w ^ j) ^ q * (env "m" + 1)⁻¹ +
           -1 * 2 * env "b1" * env "b2" * env "n" * env "p" * (env "m" + 1)⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule88, eval, recEnv, hkn, hkp, e1, Toolkit.integrationRec24_toInt?_neg_one]
+      simp [rule88, eval, recEnv, hkn, hkp, e1, Toolkit.toInt_neg_one]
     rw [hfun]
     have hN := hasDerivAt_zpow j t (Or.inl ht0)
     have hA := (hN.const_mul (env "b1")).const_add (env "a1")
@@ -280,7 +283,7 @@ theorem monoBinomPairByParts_holds [CharZero 𝕜] (I : Interp 𝕜)
     have r3 : t ^ (-(2 * j * q) - 1 + 2 * j) = t ^ (-(2 * j * q) - 1) * t ^ j * t ^ j := by
       rw [zpow_add₀ ht0, show 2 * j = j + j by ring, zpow_add₀ ht0]; ring
     have r4 : ∀ A : 𝕜, A ^ q = A ^ (q - 1) * A := fun A => by
-      have := Toolkit.integrationRec24_zpow_succ_of A (q - 1) (Or.inr (by omega))
+      have := Toolkit.zpow_add_one_of A (q - 1) (Or.inr (by omega))
       rwa [sub_add_cancel] at this
     rw [r1, r2, r3, r4 (env "a1" + env "b1" * t ^ j), r4 (env "a2" + env "b2" * t ^ j)]
     field_simp
@@ -479,11 +482,11 @@ theorem rubi1132r76Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
 
 theorem rule93_nondegenerate_fractional_real : rule93_nondegenerate.HoldsF .real
   :=
-  rubi1132r76Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1.section1StatedVariantProofsB_real_ord
+  rubi1132r76Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem rule93_nondegenerate_fractional_complex : rule93_nondegenerate.HoldsF
   .complex :=
-  rubi1132r76Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1.section1StatedVariantProofsB_complex_ord
+  rubi1132r76Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 end
 

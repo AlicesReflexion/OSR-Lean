@@ -8,10 +8,10 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_2.Lemmas
-public import OSR.Rubi.C1.S1_2_1_4List.Lemmas
 public import OSR.Rubi.C1.S1_2_1_4List.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section
@@ -73,10 +73,10 @@ theorem rubi1214r101_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I 
   grind
 
 theorem listRule101_fractional_real : listRule101.HoldsF .real :=
-  rubi1214r101_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real S1_2.section1StatedQuadratic_real_ord
+  rubi1214r101_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 theorem listRule101_fractional_complex : listRule101.HoldsF .complex :=
-  rubi1214r101_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex S1_2.section1StatedQuadratic_complex_ord
+  rubi1214r101_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
 omit [CharZero 𝕜] in
 /-- 1.2.1.4 #105: rewriting as the same integral. -/
@@ -171,11 +171,11 @@ theorem listRule102_fractional_real : listRule102.HoldsF .real := by
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [section1_2_1_4StatedHalf_def_r, section1_2_1_4StatedHalf_root_r, section1_2_1_4StatedHalf_rootDef_r] at *
+  simp only [Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2, h3⟩ := hF
   obtain ⟨-, -, -, hi⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < f + g * x := h1.mono fun x h => pos_of_half hi h
-  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (section1_2_1_4StatedHalf_ne_of (fun h => mul_ne_zero h.1 h.2) h)
+  have hu : ∀ᶠ x in 𝓝 t, 0 < f + g * x := h1.mono fun x h => Toolkit.pos_of_half_integer_power hi h
+  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
   refine ⟨⟨⟨⟨hu.mono fun x h => h.le, h2⟩, ?_⟩, hu.mono fun x h => Or.inl h,
     hn.mono fun x h => Or.inl h.1⟩, fun Φ i => i.congr_deriv ?_⟩
   · filter_upwards [hu, hn] with x h h'
@@ -183,7 +183,7 @@ theorem listRule102_fractional_real : listRule102.HoldsF .real := by
   have u0 := hu.self_of_nhds
   have s0 := (Real.sqrt_pos.2 u0).ne'
   obtain ⟨n1, n2⟩ := hn.self_of_nhds
-  rw [half_up n u0]
+  rw [Toolkit.real_pow_add_half n u0]
   field_simp
 
 /-- 1.2.1.4 #103: splitting off a square root from a half-integer power. -/
@@ -198,11 +198,11 @@ theorem listRule103_fractional_real : listRule103.HoldsF .real := by
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
     "n" = n at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [section1_2_1_4StatedHalf_def_r, section1_2_1_4StatedHalf_root_r, section1_2_1_4StatedHalf_rootDef_r] at *
+  simp only [Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2, h3⟩ := hF
   obtain ⟨-, -, hi⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < f + g * x := h1.mono fun x h => pos_of_half hi h
-  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (section1_2_1_4StatedHalf_ne_of (fun h => mul_ne_zero h.1 h.2) h)
+  have hu : ∀ᶠ x in 𝓝 t, 0 < f + g * x := h1.mono fun x h => Toolkit.pos_of_half_integer_power hi h
+  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
   refine ⟨⟨⟨⟨hu.mono fun x h => h.le, h2⟩, ?_⟩, hu.mono fun x h => Or.inl h,
     hn.mono fun x h => Or.inl h.1⟩, fun Φ i => i.congr_deriv ?_⟩
   · filter_upwards [hu, hn] with x h h'
@@ -210,7 +210,7 @@ theorem listRule103_fractional_real : listRule103.HoldsF .real := by
   have u0 := hu.self_of_nhds
   have s0 := (Real.sqrt_pos.2 u0).ne'
   obtain ⟨n1, n2⟩ := hn.self_of_nhds
-  rw [half_up n u0]
+  rw [Toolkit.real_pow_add_half n u0]
   field_simp
 
 end

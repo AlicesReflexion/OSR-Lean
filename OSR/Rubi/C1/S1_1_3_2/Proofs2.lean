@@ -14,8 +14,10 @@ public import OSR.Rubi.C1.S1_1_3_2.Lemmas
 public import OSR.Rubi.C1.S1_1_3_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1StatedLinear
-public import OSR.Toolkit.Section1_4_7StatedProducts
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section
@@ -40,29 +42,29 @@ local macro "real_near" h:ident : tactic =>
 defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule32_fractional_counterexample_real : ¬rule32.HoldsF .real := by
   intro h
-  have hΦ := S1.section1StatedCounterexamplesH_rec_integral_defined rule32 h
+  have hΦ := Toolkit.residual_integral_defined rule32 h
     (fun s => if s = "a" then 0 else 1)
-    (by real_defined [rule32, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats, S1.thirds, S1.defs_more, S1.more_vals])
+    (by real_defined [rule32, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule32, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats,
-        S1.thirds, S1.defs_more, S1.more_vals])
-  real_defined [rule32, substAtF, List.lookup, S1.section1StatedCounterexamplesH_root_one, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats,
-    S1.thirds, S1.defs_more, S1.more_vals] at hΦ
+      real_defined [rule32, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
+        Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
+  real_defined [rule32, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
+    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
 
 /-- 1.1.3.2 #34 fails over `ℝ` at `a = 0`, with `1` for every other parameter: the integrand is
 defined near `x = 1`, and the new integrand is not defined at `x = 1`. -/
 theorem rule52_fractional_counterexample_real : ¬rule52.HoldsF .real := by
   intro h
-  have hΦ := S1.section1StatedCounterexamplesH_rec_integral_defined rule52 h
+  have hΦ := Toolkit.residual_integral_defined rule52 h
     (fun s => if s = "a" then 0 else 1)
-    (by real_defined [rule52, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats, S1.thirds, S1.defs_more, S1.more_vals])
+    (by real_defined [rule52, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational, Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [rule52, h0, h0.ne', pow_pos h0 2, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats,
-        S1.thirds, S1.defs_more, S1.more_vals])
-  real_defined [rule52, substAtF, List.lookup, S1.section1StatedCounterexamplesH_root_one, S1.section1StatedCounterexamplesH_halves, S1.section1StatedCounterexamplesH_rats,
-    S1.thirds, S1.defs_more, S1.more_vals] at hΦ
+      real_defined [rule52, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
+        Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values])
+  real_defined [rule52, substAtF, List.lookup, Toolkit.real_root_one_and_four, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational,
+    Toolkit.real_toInt_fractions_ne, Toolkit.real_inverse_hyperbolic_defined, Toolkit.real_hyperbolic_values] at hΦ
 
 end
 
@@ -79,7 +81,7 @@ theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
       rule54.result rule54.integrals at h
   have h' := h (fun s => if s = "a" then 1 else if s = "b" then -1 else 0) ?_ 0 ?_
   · simp [rule54, DefinedF, evalF, recEnv] at h'
-    simp only [PowerCalc.real.pow_neg_one, pow_r, def_r, four] at h'
+    simp only [PowerCalc.real.pow_neg_one, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_rpow_four] at h'
     have h0 := h'.1.2.self_of_nhds
     norm_num at h0
   · simp [rule54, CondF, DefinedF, evalF]
@@ -87,7 +89,7 @@ theorem rule54_fractional_counterexample_real : ¬rule54.HoldsF .real := by
     show -(1 : ℝ)⁻¹ < 0
     norm_num
   · simp [rule54, DefinedF, evalF]
-    simp only [PowerCalc.real.pow_neg_one, pow_r, def_r, four]
+    simp only [PowerCalc.real.pow_neg_one, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_rpow_four]
     exact ⟨near0.mono fun x hx => Or.inr (Or.inl hx),
       near0.mono fun x hx => Or.inl (Real.rpow_pos_of_pos hx _).ne'⟩
 
@@ -181,7 +183,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
   intro env hcs t hF
   simp [rule26, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m at *
-  simp only [K.pow_neg_one, S1.section1StatedQuarticPowers_pow_r, S1.section1StatedQuarticPowers_def_r, S1.four] at *
+  simp only [K.pow_neg_one, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_rpow_four] at *
   obtain ⟨⟨ha, -⟩, ⟨n, hn⟩, hneg⟩ := hcs
   have ha : a ≠ 0 := by rcases ha with h | h | h; exacts [h, h.ne', h.1]
   rw [Interp.real.toInt?_eq] at hn
@@ -233,15 +235,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem pow4 (u : ℝ) : PowerExt.real.pow u 4 = u ^ 4 := by
-  change u ^ (4 : ℝ) = u ^ 4
-  exact_mod_cast Real.rpow_natCast u 4
-
-theorem root_r (u : ℝ) : Interp.real.root u 2 = Real.sqrt u := rfl
-
-theorem rootDef_r (u : ℝ) : Interp.real.rootDefined u 2 ↔ 0 ≤ u := by
-  simp [Interp.real, intValue?_eq]
-
 /-- 1.1.3.2 #96: the integrand is a linear combination of the two integrands. -/
 theorem rule47_fractional_real : rule47.HoldsF .real := by
   have K := PowerCalc.real
@@ -252,11 +245,11 @@ theorem rule47_fractional_real : rule47.HoldsF .real := by
   simp [rule47, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, Toolkit.section1_4_7StatedProducts_def_r, Toolkit.section1_4_7StatedProducts_lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨ha, hl⟩ := hcs
   have q0 := (Real.sqrt_pos.2 hl).ne'
-  have s0 := Toolkit.section1_4_7StatedProducts_ne_of id h2.self_of_nhds
+  have s0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ⟨⟨⟨h1, h2⟩, ⟨ha, hl.le⟩, h1, h2⟩, fun Φ i1 i2 => ⟨⟨⟨ha, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
   refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
   generalize √(b * a⁻¹) = q at *
@@ -274,13 +267,13 @@ theorem rule48_fractional_real : rule48.HoldsF .real := by
   simp [rule48, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, Toolkit.section1_4_7StatedProducts_def_r, Toolkit.section1_4_7StatedProducts_lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨hm, hb⟩ := hcs
   have ha : ¬a = 0 ∨ (0 < a ∨ a ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k) := Or.inl hm.ne
   have hl : 0 < -(b * a⁻¹) := neg_pos.2 (mul_neg_of_pos_of_neg hb (inv_lt_zero.2 hm))
   have q0 := (Real.sqrt_pos.2 hl).ne'
-  have s0 := Toolkit.section1_4_7StatedProducts_ne_of id h2.self_of_nhds
+  have s0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ⟨⟨⟨h1, h2⟩, ⟨ha, hl.le⟩, h1, h2⟩, fun Φ i1 i2 => ⟨⟨⟨ha, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
   refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
   generalize √(-(b * a⁻¹)) = q at *
@@ -298,12 +291,12 @@ theorem rule49_fractional_real : rule49.HoldsF .real := by
   simp [rule49, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, Toolkit.section1_4_7StatedProducts_def_r, Toolkit.section1_4_7StatedProducts_lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨ha, hl'⟩ := hcs
   have hl : 0 < -(b * a⁻¹) := neg_pos.2 hl'
   have q0 := (Real.sqrt_pos.2 hl).ne'
-  have s0 := Toolkit.section1_4_7StatedProducts_ne_of id h2.self_of_nhds
+  have s0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ⟨⟨⟨h1, h2⟩, ⟨ha, hl.le⟩, h1, h2⟩, fun Φ i1 i2 => ⟨⟨⟨ha, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
   refine ((i1.const_mul _).fun_neg.fun_add (i2.const_mul _)).congr_deriv ?_
   generalize √(-(b * a⁻¹)) = q at *

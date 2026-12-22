@@ -5,7 +5,6 @@ public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.WeightedTrinomial
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -19,10 +18,11 @@ public import OSR.Rubi.C1.S1_2_3_1.Stated
 public import OSR.Rubi.C1.S1_2_3_6.Stated
 public import OSR.Rubi.C1.S1_3_1.Stated
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec29
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RubiWeightedFields
-public import OSR.Toolkit.Section1_1_3_1
+public import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section
@@ -97,12 +97,12 @@ theorem rubi1236r3Nondeg_holds (I : Interp 𝕜) :
   have hA : (env "a")*((m:𝕜)+1) ≠ 0 := by simp only [ne_eq, mul_eq_zero, not_or]; tauto
   have domains : ∀ᶠ w in 𝓝 t, (n < 0 → w ≠ 0) ∧ (m < 0 → env "g"*w ≠ 0) ∧ (p < 0 → env "a"+env "b"*w^n+env "c"*(w^n)^2 ≠ 0) := by
     filter_upwards [hF] with w hw
-    norm_num [rule3_nondegenerate, Defined, eval, hn2, hn, hm, hp, h2n, Toolkit.rubiWeightedFields_twice] at hw
+    norm_num [rule3_nondegenerate, Defined, eval, hn2, hn, hm, hp, h2n, Toolkit.zpow_two_mul_eq_sq] at hw
     simp only [ne_eq, mul_eq_zero, not_or]
     tauto
   refine ⟨?_, ?_⟩
   · filter_upwards [domains] with w hw
-    norm_num [rule3_nondegenerate, Defined, eval, hn, hm1, hpp, h2n, Toolkit.rubiWeightedFields_twice, hinv, em]
+    norm_num [rule3_nondegenerate, Defined, eval, hn, hm1, hpp, h2n, Toolkit.zpow_two_mul_eq_sq, hinv, em]
     simp only [ne_eq, mul_eq_zero, not_or] at hw
     grind -ring
   · obtain ⟨ht,hx,hq⟩ := domains.self_of_nhds
@@ -115,7 +115,7 @@ theorem rubi1236r3Nondeg_holds (I : Interp 𝕜) :
         dsimp only [T]
         let y := t^n
         linear_combination -y*coef1 - y^2*coef2)
-    norm_num [rule3_nondegenerate, eval, hn2, hn, hm, hp, hpp, hm1, h2n, h2, hinv, Toolkit.rubiWeightedFields_twice]
+    norm_num [rule3_nondegenerate, eval, hn2, hn, hm, hp, hpp, hm1, h2n, h2, hinv, Toolkit.zpow_two_mul_eq_sq]
     simp only [em]
     dsimp only [T] at hp'
     convert hp' using 1
@@ -195,12 +195,12 @@ theorem rubi1236r4Nondeg_holds (I : Interp 𝕜) :
   have hA : (env "a")*((m:𝕜)+1) ≠ 0 := by simp only [ne_eq, mul_eq_zero, not_or]; tauto
   have domains : ∀ᶠ w in 𝓝 t, (n < 0 → w ≠ 0) ∧ (m < 0 → env "g"*w ≠ 0) ∧ (p < 0 → env "a"+env "b"*w^n+env "c"*(w^n)^2 ≠ 0) := by
     filter_upwards [hF] with w hw
-    norm_num [rule4_nondegenerate, Defined, eval, hn2, hn, hm, hp, h2n, Toolkit.rubiWeightedFields_twice] at hw
+    norm_num [rule4_nondegenerate, Defined, eval, hn2, hn, hm, hp, h2n, Toolkit.zpow_two_mul_eq_sq] at hw
     simp only [ne_eq, mul_eq_zero, not_or]
     tauto
   refine ⟨?_, ?_⟩
   · filter_upwards [domains] with w hw
-    norm_num [rule4_nondegenerate, Defined, eval, hn, hm1, hpp, h2n, Toolkit.rubiWeightedFields_twice, hinv, em]
+    norm_num [rule4_nondegenerate, Defined, eval, hn, hm1, hpp, h2n, Toolkit.zpow_two_mul_eq_sq, hinv, em]
     simp only [ne_eq, mul_eq_zero, not_or] at hw
     grind -ring
   · obtain ⟨ht,hx,hq⟩ := domains.self_of_nhds
@@ -213,7 +213,7 @@ theorem rubi1236r4Nondeg_holds (I : Interp 𝕜) :
         dsimp only [T]
         let y := t^n
         linear_combination (env "b"*env "d"*y + 2*env "c"*env "d"*y^2)*coef1 - ((m:𝕜)+1)*y^2*coef2)
-    norm_num [rule4_nondegenerate, eval, hn2, hn, hm, hp, hpp, hm1, h2n, h2, hinv, Toolkit.rubiWeightedFields_twice]
+    norm_num [rule4_nondegenerate, eval, hn2, hn, hm, hp, hpp, hm1, h2n, h2, hinv, Toolkit.zpow_two_mul_eq_sq]
     simp only [em]
     dsimp only [T] at hp'
     convert hp' using 1
@@ -237,34 +237,34 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at d = 1, e = 1, f = 1, g = 1, m = 1, n = 1, n2 = 2, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1236r3_counterexample_real and rubi1236r3_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule3_counterexample_real : ¬ rule3.Holds .real := by
   show ¬ AntiderivHoldsUnder Interp.real "x" rule3.conditions rule3.body rule3.result
-  refine not_antiderivHoldsUnder (fun s => if s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n" ∨ s = "p" then 1 else if s = "n2" then 2 else 0) (1 : ℝ) (by simp [rule3, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [rule3, Defined, eval, Interp.real, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] <;> first | positivity | norm_num) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n" ∨ s = "p" then 1 else if s = "n2" then 2 else 0) (1 : ℝ) (by simp [rule3, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [rule3, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num) ?_
   intro h
-  simp [rule3, Defined, eval, Interp.real, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] at h <;> norm_num at h
+  simp [rule3, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
 
 /-- counterexample: at d = 1, e = 1, f = 1, g = 1, m = 1, n = 1, n2 = 2, p = 1 and the other metavariables 0 the conditions hold and the integrand is defined everywhere, but the result is not defined at x = 1 (Lean theorems rubi1236r3_counterexample_real and rubi1236r3_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule3_counterexample_complex : ¬ rule3.Holds .complex := by
   show ¬ AntiderivHoldsUnder Interp.complex "x" rule3.conditions rule3.body rule3.result
-  refine not_antiderivHoldsUnder (fun s => if s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n" ∨ s = "p" then 1 else if s = "n2" then 2 else 0) (1 : ℂ) (by simp [rule3, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] <;> first | positivity | norm_num)
-    (Eventually.of_forall fun w => by simp [rule3, Defined, eval, Interp.complex, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] <;> first | positivity | norm_num) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "d" ∨ s = "e" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n" ∨ s = "p" then 1 else if s = "n2" then 2 else 0) (1 : ℂ) (by simp [rule3, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (Eventually.of_forall fun w => by simp [rule3, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num) ?_
   intro h
-  simp [rule3, Defined, eval, Interp.complex, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] at h <;> norm_num at h
+  simp [rule3, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
 
 /-- counterexample: at c = -2, f = -2, g = -2, m = -2, n = -1, n2 = -2, p = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorems rubi1236r4_counterexample_real and rubi1236r4_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule4_counterexample_real : ¬ rule4.Holds .real := by
   show ¬ AntiderivHoldsUnder Interp.real "x" rule4.conditions rule4.body rule4.result
-  refine not_antiderivHoldsUnder (fun s => if s = "n" then -1 else if s = "c" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n2" ∨ s = "p" then -2 else 0) (1 : ℝ) (by simp [rule4, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] <;> first | positivity | norm_num)
-    (by filter_upwards [eventually_ne_nhds (show (1 : ℝ) ≠ 0 by norm_num)] with w hw; simp [rule4, Defined, eval, Interp.real, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg, hw] <;> first | positivity | norm_num) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "n" then -1 else if s = "c" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n2" ∨ s = "p" then -2 else 0) (1 : ℝ) (by simp [rule4, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (by filter_upwards [eventually_ne_nhds (show (1 : ℝ) ≠ 0 by norm_num)] with w hw; simp [rule4, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat, hw] <;> first | positivity | norm_num) ?_
   intro h
-  simp [rule4, Defined, eval, Interp.real, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] at h <;> norm_num at h
+  simp [rule4, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
 
 /-- counterexample: at c = -2, f = -2, g = -2, m = -2, n = -1, n2 = -2, p = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorems rubi1236r4_counterexample_real and rubi1236r4_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule4_counterexample_complex : ¬ rule4.Holds .complex := by
   show ¬ AntiderivHoldsUnder Interp.complex "x" rule4.conditions rule4.body rule4.result
-  refine not_antiderivHoldsUnder (fun s => if s = "n" then -1 else if s = "c" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n2" ∨ s = "p" then -2 else 0) (1 : ℂ) (by simp [rule4, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] <;> first | positivity | norm_num)
-    (by filter_upwards [eventually_ne_nhds (show (1 : ℂ) ≠ 0 by norm_num)] with w hw; simp [rule4, Defined, eval, Interp.complex, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg, hw] <;> first | positivity | norm_num) ?_
+  refine not_antiderivHoldsUnder (fun s => if s = "n" then -1 else if s = "c" ∨ s = "f" ∨ s = "g" ∨ s = "m" ∨ s = "n2" ∨ s = "p" then -2 else 0) (1 : ℂ) (by simp [rule4, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (by filter_upwards [eventually_ne_nhds (show (1 : ℂ) ≠ 0 by norm_num)] with w hw; simp [rule4, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat, hw] <;> first | positivity | norm_num) ?_
   intro h
-  simp [rule4, Defined, eval, Interp.complex, Toolkit.integrationRec29_iv0, Toolkit.integrationRec29_iv1, Toolkit.integrationRec29_iv2, Toolkit.integrationRec29_iv3, Toolkit.integrationRec29_iv4, Toolkit.integrationRec29_ivm1, Toolkit.integrationRec29_ivm2, Toolkit.integrationRec29_ivm3, Toolkit.integrationRec29_ivnat, Toolkit.integrationRec29_ivneg, Toolkit.integrationRec29_ivexnat, Toolkit.integrationRec29_ivexneg] at h <;> norm_num at h
+  simp [rule4, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.exists_intValue_ofNat, Toolkit.exists_intValue_neg_ofNat] at h <;> norm_num at h
 
 end
 
@@ -301,12 +301,12 @@ theorem rubi1236r3Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   have hXi := hX.mono fun x h => K.defined_add_one h
   have hTi := hT.mono fun x h => K.defined_add_one h
   refine ⟨⟨⟨hXi, ⟨hN, hN2⟩, hTi⟩, Or.inl ⟨⟨ha, hg⟩, hm⟩⟩, ?_⟩
-  refine ((((K.hasDerivAt_scale hXi.self_of_nhds).const_mul d).mul (Toolkit.section1_1_3_1_hasDerivAt_trinomial K hN0
+  refine ((((K.hasDerivAt_scale hXi.self_of_nhds).const_mul d).mul (Toolkit.hasDerivAt_pow_trinomial K hN0
     hN2.self_of_nhds hTi.self_of_nhds)).mul_const _).congr_deriv ?_
   rw [K.pow_add_one p hT0, K.pow_add_one m hX0]
   generalize P.pow (a + b * P.pow t n + c * P.pow t (2 * n)) p = U
   generalize P.pow (g * t) m = W
-  rw [(Toolkit.section1_1_3_1_double combine hN0).2] at hT0 ⊢
+  rw [(Toolkit.pow_two_mul_eq_sq combine hN0).2] at hT0 ⊢
   generalize P.pow t n = X at *
   have key : d * ((m + 1) * (a + b * X + c * X ^ 2) + (p + 1) *
     (b * (n * X) + c * (2 * n * X ^ 2))) = a * (m + 1) * (d + e * X + f * X ^ 2) := by
@@ -320,10 +320,10 @@ theorem rubi1236r3Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
     field_simp
 
 theorem rule3_nondegenerate_fractional_real : rule3_nondegenerate.HoldsF .real :=
-  rubi1236r3Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1.real_combine
+  rubi1236r3Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast
 
 theorem rule3_nondegenerate_fractional_complex : rule3_nondegenerate.HoldsF .complex :=
-  rubi1236r3Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1.complex_combine
+  rubi1236r3Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
 
 omit [CharZero 𝕜] in
 /-- 1.2.3.6 #4: the same with `e = 0`. -/
@@ -347,12 +347,12 @@ theorem rubi1236r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   have hXi := hX.mono fun x h => K.defined_add_one h
   have hTi := hT.mono fun x h => K.defined_add_one h
   refine ⟨⟨⟨hXi, ⟨hN, hN2⟩, hTi⟩, Or.inl ⟨⟨ha, hg⟩, hm⟩⟩, ?_⟩
-  refine ((((K.hasDerivAt_scale hXi.self_of_nhds).const_mul d).mul (Toolkit.section1_1_3_1_hasDerivAt_trinomial K hN0
+  refine ((((K.hasDerivAt_scale hXi.self_of_nhds).const_mul d).mul (Toolkit.hasDerivAt_pow_trinomial K hN0
     hN2.self_of_nhds hTi.self_of_nhds)).mul_const _).congr_deriv ?_
   rw [K.pow_add_one p hT0, K.pow_add_one m hX0]
   generalize P.pow (a + b * P.pow t n + c * P.pow t (2 * n)) p = U
   generalize P.pow (g * t) m = W
-  rw [(Toolkit.section1_1_3_1_double combine hN0).2] at hT0 ⊢
+  rw [(Toolkit.pow_two_mul_eq_sq combine hN0).2] at hT0 ⊢
   generalize P.pow t n = X at *
   have key : d * ((m + 1) * (a + b * X + c * X ^ 2) + (p + 1) *
     (b * (n * X) + c * (2 * n * X ^ 2))) = a * (m + 1) * (d + f * X ^ 2) := by
@@ -366,10 +366,10 @@ theorem rubi1236r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
     field_simp
 
 theorem rule4_nondegenerate_fractional_real : rule4_nondegenerate.HoldsF .real :=
-  rubi1236r4Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real S1.real_combine
+  rubi1236r4Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_pow_add_mul_intCast
 
 theorem rule4_nondegenerate_fractional_complex : rule4_nondegenerate.HoldsF .complex :=
-  rubi1236r4Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex S1.complex_combine
+  rubi1236r4Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_pow_add_mul_intCast
 
 end
 

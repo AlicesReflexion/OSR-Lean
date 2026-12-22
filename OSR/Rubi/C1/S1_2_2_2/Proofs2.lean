@@ -14,17 +14,16 @@ public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2.Lemmas
-public import OSR.Rubi.C1.S1_2_2.Lemmas
 public import OSR.Rubi.C1.S1_2_2_2.Lemmas
 public import OSR.Rubi.C1.S1_2_2_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.IntegrationRec11
-public import OSR.Toolkit.IntegrationRec25
-public import OSR.Toolkit.IntegrationRec5
-public import OSR.Toolkit.IntegrationRec56
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Section1_2_2StatedQuartic
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrinomialProducts
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -65,13 +64,13 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at a = 1, b = 1, d = 1, m = 4 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorems rubi1222r19_counterexample_real and rubi1222r19_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule28_counterexample_real : ¬ rule28.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule28.conditions rule28.body rule28.result rule28.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "b" ∨ s = "d" then 1 else if s = "m" then 4 else 0) (1 : ℝ) (by simp [rule28, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec11_iv0, Toolkit.integrationRec11_iv1, Toolkit.integrationRec11_iv2, Toolkit.integrationRec11_iv3, Toolkit.integrationRec11_iv4, Toolkit.integrationRec11_ivm1, Toolkit.integrationRec11_ivm2, Toolkit.integrationRec11_ivm3, Toolkit.integrationRec11_ivnat, Toolkit.integrationRec11_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec11_iv2, Toolkit.integrationRec11_ivm6, Toolkit.integrationRec11_ivex2, Toolkit.integrationRec11_ivexm6, Toolkit.integrationRec11_ivexm1, Toolkit.integrationRec11_ivexm4])
-    (Eventually.of_forall fun w => by simp [rule28, Defined, eval, Interp.real, Toolkit.integrationRec11_iv0, Toolkit.integrationRec11_iv1, Toolkit.integrationRec11_iv2, Toolkit.integrationRec11_iv3, Toolkit.integrationRec11_iv4, Toolkit.integrationRec11_ivm1, Toolkit.integrationRec11_ivm2, Toolkit.integrationRec11_ivm3, Toolkit.integrationRec11_ivnat, Toolkit.integrationRec11_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec11_iv2, Toolkit.integrationRec11_ivm6, Toolkit.integrationRec11_ivex2, Toolkit.integrationRec11_ivexm6, Toolkit.integrationRec11_ivexm1, Toolkit.integrationRec11_ivexm4])
+  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "b" ∨ s = "d" then 1 else if s = "m" then 4 else 0) (1 : ℝ) (by simp [rule28, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
+    (Eventually.of_forall fun w => by simp [rule28, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
     (fun h w => w * (((rule28.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "a" ∨ s = "b" ∨ s = "d" then 1 else if s = "m" then 4 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule28, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule28, Defined, eval, Interp.real, Toolkit.integrationRec11_iv0, Toolkit.integrationRec11_iv1, Toolkit.integrationRec11_iv2, Toolkit.integrationRec11_iv3, Toolkit.integrationRec11_iv4, Toolkit.integrationRec11_ivm1, Toolkit.integrationRec11_ivm2, Toolkit.integrationRec11_ivm3, Toolkit.integrationRec11_ivnat, Toolkit.integrationRec11_ivneg, Toolkit.integrationRec11_ivm6, recEnv] at h <;> norm_num at h
+    simp [rule28, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.intValue_neg_six, recEnv] at h <;> norm_num at h
 
 end
 
@@ -88,13 +87,13 @@ theorem rule28_counterexample_complex : ¬ rule28.Holds .complex := by
   have hq : ∀ᶠ w in 𝓝 (1 : ℂ), 1 + w ^ 2 ≠ 0 := by
     have hc : ContinuousAt (fun w : ℂ => 1 + w ^ 2) 1 := by fun_prop
     exact hc.eventually_ne (by norm_num)
-  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "b" ∨ s = "d" then 1 else if s = "m" then 4 else 0) (1 : ℂ) (by simp [rule28, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec25_iv0, Toolkit.integrationRec25_iv1, Toolkit.integrationRec25_iv2, Toolkit.integrationRec25_iv3, Toolkit.integrationRec25_iv4, Toolkit.integrationRec25_ivm1, Toolkit.integrationRec25_ivm2, Toolkit.integrationRec25_ivm3, Toolkit.integrationRec25_ivnat, Toolkit.integrationRec25_ivneg] <;> first | positivity | norm_num [Toolkit.integrationRec25_iv2, Toolkit.integrationRec25_ivm6, Toolkit.integrationRec25_ivex2, Toolkit.integrationRec25_ivexm6, Toolkit.integrationRec25_ivexm1, Toolkit.integrationRec25_ivexm4])
-    (by filter_upwards [hq] with w hw2; simp [rule28, Defined, eval, Interp.complex, Toolkit.integrationRec25_iv0, Toolkit.integrationRec25_iv1, Toolkit.integrationRec25_iv2, Toolkit.integrationRec25_iv3, Toolkit.integrationRec25_iv4, Toolkit.integrationRec25_ivm1, Toolkit.integrationRec25_ivm2, Toolkit.integrationRec25_ivm3, Toolkit.integrationRec25_ivnat, Toolkit.integrationRec25_ivneg, hw2])
+  refine not_antiderivRecHolds_result (fun s => if s = "a" ∨ s = "b" ∨ s = "d" then 1 else if s = "m" then 4 else 0) (1 : ℂ) (by simp [rule28, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num [Toolkit.intValue_two, Toolkit.intValue_neg_six, Toolkit.exists_intValue_two_nonneg, Toolkit.exists_intValue_neg_six, Toolkit.exists_intValue_neg_one, Toolkit.exists_intValue_neg_four])
+    (by filter_upwards [hq] with w hw2; simp [rule28, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, hw2])
     (fun h w => w * (((rule28.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "a" ∨ s = "b" ∨ s = "d" then 1 else if s = "m" then 4 else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
   · simp only [rule28, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule28, Defined, eval, Interp.complex, Toolkit.integrationRec25_iv0, Toolkit.integrationRec25_iv1, Toolkit.integrationRec25_iv2, Toolkit.integrationRec25_iv3, Toolkit.integrationRec25_iv4, Toolkit.integrationRec25_ivm1, Toolkit.integrationRec25_ivm2, Toolkit.integrationRec25_ivm3, Toolkit.integrationRec25_ivnat, Toolkit.integrationRec25_ivneg, Toolkit.integrationRec25_ivm6, recEnv] at h <;> norm_num at h
+    simp [rule28, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, Toolkit.intValue_neg_six, recEnv] at h <;> norm_num at h
 
 end
 
@@ -108,24 +107,24 @@ open OSR OSR.Calculus Filter Topology
 /-- counterexample: at b = -2, d = 1, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorems rubi1222r17_counterexample_real and rubi1222r17_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule26_counterexample_real : ¬ rule26.Holds .real := by
   show ¬ AntiderivRecHolds Interp.real "x" rule26.conditions rule26.body rule26.result rule26.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "b" ∨ s = "m" then -2 else if s = "d" then 1 else 0) (1 : ℝ) (by simp [rule26, Cond.Holds, Defined, eval, Interp.real, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg] <;> first | positivity | norm_num)
-    (by filter_upwards [eventually_ne_nhds (show (1 : ℝ) ≠ 0 by norm_num)] with w hw; simp [rule26, Defined, eval, Interp.real, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg, hw] <;> first | positivity | norm_num)
+  refine not_antiderivRecHolds_result (fun s => if s = "b" ∨ s = "m" then -2 else if s = "d" then 1 else 0) (1 : ℝ) (by simp [rule26, Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (by filter_upwards [eventually_ne_nhds (show (1 : ℝ) ≠ 0 by norm_num)] with w hw; simp [rule26, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, hw] <;> first | positivity | norm_num)
     (fun h w => w * (((rule26.integrals.lookup h).map (eval Interp.real (Function.update (fun s => if s = "b" ∨ s = "m" then -2 else if s = "d" then 1 else 0) "x" (1 : ℝ)))).getD 0)) ?_ ?_
   · simp only [rule26, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule26, Defined, eval, Interp.real, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule26, Defined, eval, Interp.real, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 /-- counterexample: at b = -2, d = 1, m = -2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 1, but the result is not defined at x = 1 (Lean theorems rubi1222r17_counterexample_real and rubi1222r17_counterexample_complex). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
 theorem rule26_counterexample_complex : ¬ rule26.Holds .complex := by
   show ¬ AntiderivRecHolds Interp.complex "x" rule26.conditions rule26.body rule26.result rule26.integrals
-  refine not_antiderivRecHolds_result (fun s => if s = "b" ∨ s = "m" then -2 else if s = "d" then 1 else 0) (1 : ℂ) (by simp [rule26, Cond.Holds, Defined, eval, Interp.complex, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg] <;> first | positivity | norm_num)
-    (by filter_upwards [eventually_ne_nhds (show (1 : ℂ) ≠ 0 by norm_num)] with w hw; simp [rule26, Defined, eval, Interp.complex, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg, hw] <;> first | positivity | norm_num)
+  refine not_antiderivRecHolds_result (fun s => if s = "b" ∨ s = "m" then -2 else if s = "d" then 1 else 0) (1 : ℂ) (by simp [rule26, Cond.Holds, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat] <;> first | positivity | norm_num)
+    (by filter_upwards [eventually_ne_nhds (show (1 : ℂ) ≠ 0 by norm_num)] with w hw; simp [rule26, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, hw] <;> first | positivity | norm_num)
     (fun h w => w * (((rule26.integrals.lookup h).map (eval Interp.complex (Function.update (fun s => if s = "b" ∨ s = "m" then -2 else if s = "d" then 1 else 0) "x" (1 : ℂ)))).getD 0)) ?_ ?_
   · simp only [rule26, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     all_goals (simp [List.lookup]; exact hasDerivAt_mul_const _)
   · intro h
-    simp [rule26, Defined, eval, Interp.complex, Toolkit.integrationRec5_iv0, Toolkit.integrationRec5_iv1, Toolkit.integrationRec5_iv2, Toolkit.integrationRec5_iv3, Toolkit.integrationRec5_iv4, Toolkit.integrationRec5_ivm1, Toolkit.integrationRec5_ivm2, Toolkit.integrationRec5_ivm3, Toolkit.integrationRec5_ivnat, Toolkit.integrationRec5_ivneg, recEnv] at h <;> norm_num at h
+    simp [rule26, Defined, eval, Interp.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_three, Toolkit.intValue_four, Toolkit.intValue_neg_one, Toolkit.intValue_neg_two, Toolkit.intValue_neg_three, Toolkit.intValue_ofNat, Toolkit.intValue_neg_ofNat, recEnv] at h <;> norm_num at h
 
 end
 
@@ -146,7 +145,7 @@ theorem rubi1222r17Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     simpa [Cond.Holds, Defined, eval] using h
   have hW2 : env "a" * env "d" ^ 2 ≠ 0 := by
     have h := hc (.ne (.app2 .mul (.var "a") (.pow (.var "d") (.int 2))) (.int 0)) (by simp [rule26_nondegenerate])
-    simpa [Cond.Holds, Defined, eval, Toolkit.integrationRec56_toInt?_two] using h
+    simpa [Cond.Holds, Defined, eval, Toolkit.toInt_two] using h
   have hgm := hc (.gt (.int (-1)) (.var "m")) (by simp [rule26_nondegenerate])
   rcases hkm : I.toInt? (env "m") with _ | k
   · exfalso
@@ -164,7 +163,7 @@ theorem rubi1222r17Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
   have hD : ∀ w, Defined I (Function.update env "x" w) rule26_nondegenerate.body →
       env "d" * w ≠ 0 ∧ (env "a" + env "b" * w ^ 2 + env "c" * w ^ 4) ≠ 0 := by
     intro w h
-    simp [rule26_nondegenerate, Defined, eval, hkm, Toolkit.integrationRec56_toInt?_two, Toolkit.integrationRec56_toInt?_four, Toolkit.integrationRec56_toInt?_neg_one] at h
+    simp [rule26_nondegenerate, Defined, eval, hkm, Toolkit.toInt_two, Toolkit.toInt_four, Toolkit.toInt_neg_one] at h
     have h1 := h.1 (by omega)
     refine ⟨?_, ?_⟩ <;> first | exact h.2 | (simp only [ne_eq, mul_eq_zero, not_or]; tauto) | tauto
   have ht := hD t hF.self_of_nhds
@@ -175,7 +174,7 @@ theorem rubi1222r17Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     obtain ⟨hd0, hQ0⟩ := hD w hw
     have hd0' := hd0
     simp only [ne_eq, mul_eq_zero, not_or] at hd0'
-    simp [Defined, eval, hkm2, Toolkit.integrationRec56_toInt?_two, Toolkit.integrationRec56_toInt?_four, Toolkit.integrationRec56_toInt?_neg_one, hd0', hQ0]
+    simp [Defined, eval, hkm2, Toolkit.toInt_two, Toolkit.toInt_four, Toolkit.toInt_neg_one, hd0', hQ0]
     first | done | omega | tauto
   · filter_upwards [hF] with w hw
     obtain ⟨hd0, hQ0⟩ := hD w hw
@@ -184,15 +183,15 @@ theorem rubi1222r17Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     have hW1' := hW1
     have hW2' := hW2
     simp only [ne_eq, mul_eq_zero, not_or, pow_eq_zero_iff, OfNat.ofNat_ne_zero, not_false_eq_true] at hW1' hW2'
-    simp [rule26_nondegenerate, Defined, eval, recEnv, hkm1, Toolkit.integrationRec56_toInt?_two, Toolkit.integrationRec56_toInt?_neg_one, hd0']
+    simp [rule26_nondegenerate, Defined, eval, recEnv, hkm1, Toolkit.toInt_two, Toolkit.toInt_neg_one, hd0']
     first | done | tauto | simp_all
   · simp only [rule26_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "d" * t) ^ (k + 2) * (env "b" + env "c" * t ^ 2) * (env "a" + env "b" * t ^ 2 + env "c" * t ^ 4)⁻¹) t := by
       convert hΦ using 1
-      simp [eval, hkm2, Toolkit.integrationRec56_toInt?_two, Toolkit.integrationRec56_toInt?_four, Toolkit.integrationRec56_toInt?_neg_one]
+      simp [eval, hkm2, Toolkit.toInt_two, Toolkit.toInt_four, Toolkit.toInt_neg_one]
       try ring
     have hEF : eval I (Function.update env "x" t) rule26_nondegenerate.body = (env "d" * t) ^ k * (env "a" + env "b" * t ^ 2 + env "c" * t ^ 4)⁻¹ := by
-      simp [rule26_nondegenerate, eval, hkm, Toolkit.integrationRec56_toInt?_two, Toolkit.integrationRec56_toInt?_four, Toolkit.integrationRec56_toInt?_neg_one]
+      simp [rule26_nondegenerate, eval, hkm, Toolkit.toInt_two, Toolkit.toInt_four, Toolkit.toInt_neg_one]
     set u1 := (env "a" * env "d" * (env "m" + 1))⁻¹ with hu1_def
     set u2 := (env "a" * env "d" ^ 2)⁻¹ with hu2_def
     have hU1 : env "a" * env "d" * (env "m" + 1) * u1 = 1 := by rw [hu1_def]; exact mul_inv_cancel₀ hW1
@@ -200,7 +199,7 @@ theorem rubi1222r17Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q 
     have hfun : (fun w => eval I (recEnv env (rule26_nondegenerate.integrals.map (·.1)) Φ "x" w) rule26_nondegenerate.result) =
         fun w => (env "d" * w) ^ (k + 1) * u1 + -1 * u2 * Φ "I1" w := by
       funext w
-      simp [rule26_nondegenerate, eval, recEnv, hkm1, Toolkit.integrationRec56_toInt?_two, Toolkit.integrationRec56_toInt?_neg_one, hu1_def, hu2_def]
+      simp [rule26_nondegenerate, eval, recEnv, hkm1, Toolkit.toInt_two, Toolkit.toInt_neg_one, hu1_def, hu2_def]
       try ring
     rw [hfun, hEF]
     refine (((HasDerivAt.comp t (hasDerivAt_zpow (k + 1) _ (Or.inl ht.1)) ((hasDerivAt_id' t).const_mul (env "d"))).mul_const u1).add (hΦ'.const_mul _)).congr_deriv ?_
@@ -274,11 +273,11 @@ theorem listRule3_fractional_counterexample_real : ¬listRule3.HoldsF .real := b
   have hΦ := plain_defined
     listRule3 h
     (fun s => if s = "a" then 0 else if s = "b" then 0 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [listRule3, S1_2.halves, S1_2.rats])
+    (by real_defined [listRule3, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [listRule3, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [listRule3, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [listRule3, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [listRule3, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 /-- 1.2.2.2 #4 fails over `ℝ` at `a = 0` and `b = 0`, `p = -3 / 2`, with `1` for every other
 parameter: the integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
@@ -287,11 +286,11 @@ theorem listRule4_fractional_counterexample_real : ¬listRule4.HoldsF .real := b
   have hΦ := plain_defined
     listRule4 h
     (fun s => if s = "a" then 0 else if s = "b" then 0 else if s = "p" then -3 / 2 else 1)
-    (by real_defined [listRule4, S1_2.halves, S1_2.rats])
+    (by real_defined [listRule4, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
     (fun v h1 h2 => by
       have h0 : 0 < v := by linarith
-      real_defined [listRule4, h0, h0.ne', pow_pos h0 2, S1_2.halves, S1_2.rats])
-  real_defined [listRule4, S1_2.halves, S1_2.rats] at hΦ
+      real_defined [listRule4, h0, h0.ne', pow_pos h0 2, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational])
+  real_defined [listRule4, Toolkit.real_toInt_halves_ne, Toolkit.halves_are_rational] at hΦ
 
 end
 
@@ -308,7 +307,7 @@ theorem rule31_fractional_real : rule31.HoldsF .real := by
   simp [rule31, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, S1.section1StatedFactoring_def_r, S1.lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, -, -, hd⟩ := hcs
   obtain ⟨c0, hq, hr, hf⟩ := quartic hd
@@ -317,7 +316,7 @@ theorem rule31_fractional_real : rule31.HoldsF .real := by
   have hA : ∀ᶠ x in 𝓝 t, √(a * c⁻¹) + -(√(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x) + x ^ 2 ≠ 0 ∧
       √(a * c⁻¹) + √(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x + x ^ 2 ≠ 0 := by
     filter_upwards [h2] with x h
-    have h := ne_of id h
+    have h := Toolkit.base_ne_zero_of_neg_one_power id h
     rw [hf] at h
     exact mul_ne_zero_iff.1 (right_ne_zero_of_mul h)
   have r0 := (Real.sqrt_pos.2 hr).ne'
@@ -327,7 +326,7 @@ theorem rule31_fractional_real : rule31.HoldsF .real := by
       fun Φ i1 i2 => ⟨⟨⟨⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, Or.inl ⟨c0, r0⟩⟩, ?_⟩⟩
   refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
   obtain ⟨n1, n2⟩ := hA.self_of_nhds
-  have t0 := S1.ne_def h1.self_of_nhds
+  have t0 := Toolkit.base_ne_zero_of_powDefined h1.self_of_nhds
   have hp : PowerExt.real.pow t m = PowerExt.real.pow t (m + -1) * t ^ 1 :=
     PowerCalc.real.pow_eq (p := m + -1) 1 t0 (by push_cast; ring)
   rw [hp, hf]
@@ -351,7 +350,7 @@ theorem rule30_fractional_real : rule30.HoldsF .real := by
   simp [rule30, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [pow4, S1.section1StatedFactoring_def_r, S1.lt_r, root_r, rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, -, -, hd⟩ := hcs
   obtain ⟨c0, hq, hr, hf⟩ := quartic hd
@@ -360,7 +359,7 @@ theorem rule30_fractional_real : rule30.HoldsF .real := by
   have hA : ∀ᶠ x in 𝓝 t, √(a * c⁻¹) + -(√(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x) + x ^ 2 ≠ 0 ∧
       √(a * c⁻¹) + √(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x + x ^ 2 ≠ 0 := by
     filter_upwards [h2] with x h
-    have h := ne_of id h
+    have h := Toolkit.base_ne_zero_of_neg_one_power id h
     rw [hf] at h
     exact mul_ne_zero_iff.1 (right_ne_zero_of_mul h)
   have r0 := (Real.sqrt_pos.2 hr).ne'
@@ -371,7 +370,7 @@ theorem rule30_fractional_real : rule30.HoldsF .real := by
       i1 i2 => ⟨⟨⟨⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, Or.inl ⟨c0, r0⟩⟩, ?_⟩⟩
   refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
   obtain ⟨n1, n2⟩ := hA.self_of_nhds
-  have t0 := S1.ne_def h1.self_of_nhds
+  have t0 := Toolkit.base_ne_zero_of_powDefined h1.self_of_nhds
   have hp : PowerExt.real.pow t m = PowerExt.real.pow t (m + -3) * t ^ 3 :=
     PowerCalc.real.pow_eq (p := m + -3) 3 t0 (by push_cast; ring)
   rw [hp, hf]
@@ -499,29 +498,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem pos_of_root {u : ℝ} (h : √u ≠ 0) : 0 < u :=
-  Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg u) h.symm)
-
-theorem split_b {a b c x : ℝ} (hc : c < 0) (hd : 0 < b ^ 2 + -(4 * a * c))
-    (h : 0 < a + b * x ^ 2 + c * x ^ 4) :
-    0 < b + √(b ^ 2 + -(4 * a * c)) + 2 * c * x ^ 2 ∧
-    0 < -b + √(b ^ 2 + -(4 * a * c)) + -(2 * c * x ^ 2) ∧
-    √(b + √(b ^ 2 + -(4 * a * c)) + 2 * c * x ^ 2) *
-      √(-b + √(b ^ 2 + -(4 * a * c)) + -(2 * c * x ^ 2)) =
-      2 * √(-c) * √(a + b * x ^ 2 + c * x ^ 4) := by
-  have hq := Real.sqrt_pos.2 hd
-  have hq2 := Real.sq_sqrt hd.le
-  generalize √(b ^ 2 + -(4 * a * c)) = q at *
-  have e : (b + q + 2 * c * x ^ 2) * (-b + q + -(2 * c * x ^ 2)) =
-      2 ^ 2 * (-c) * (a + b * x ^ 2 + c * x ^ 4) := by
-    linear_combination hq2
-  have hc' : 0 < -c := by linarith
-  obtain ⟨h1, h2⟩ := Toolkit.section1_2_2StatedQuartic_both_pos (by rw [e]; positivity) (by linarith :
-    0 < (b + q + 2 * c * x ^ 2) + (-b + q + -(2 * c * x ^ 2)))
-  refine ⟨h1, h2, ?_⟩
-  rw [← Real.sqrt_mul h1.le, e, Real.sqrt_mul (by positivity), Real.sqrt_mul (by positivity),
-    Real.sqrt_sq (by norm_num)]
-
 /-- 1.2.2.2 #28: the square root of the quartic is a product of two square roots. -/
 theorem rule34_fractional_real : rule34.HoldsF .real := by
   have K := PowerCalc.real
@@ -532,12 +508,12 @@ theorem rule34_fractional_real : rule34.HoldsF .real := by
   simp [rule34, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S1_2_2.pow4, S1_2_2.def_r, S1_2_2.lt_r, S1_2_2.root_r, S1_2_2.rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨hd, hc⟩ := hcs
   have hp : ∀ᶠ x in 𝓝 t, 0 < a + b * x ^ 2 + c * x ^ 4 :=
-    h2.mono fun x h => pos_of_root (S1_2_2.ne_of id h)
-  have hs := hp.mono fun x h => split_b hc hd h
+    h2.mono fun x h => Toolkit.pos_of_sqrt_ne_zero (Toolkit.base_ne_zero_of_neg_one_power id h)
+  have hs := hp.mono fun x h => Toolkit.quartic_factor_signs hc hd h
   have hr : (0 : ℝ) ≤ b ^ 2 + -(4 * a * c) := hd.le
   have hc' : 0 < √(-c) := Real.sqrt_pos.2 (by linarith)
   refine ⟨⟨⟨⟨hr, hs.mono fun x h => h.1.le⟩, hr, hs.mono fun x h => h.2.1.le⟩, ?_⟩,
@@ -560,12 +536,12 @@ theorem rule36_fractional_real : rule36.HoldsF .real := by
   simp [rule36, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S1_2_2.pow4, S1_2_2.def_r, S1_2_2.lt_r, S1_2_2.root_r, S1_2_2.rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨hd, -, hc⟩ := hcs
   have c0 := hc.ne'
   refine ⟨⟨⟨h1, h2⟩, hd.le, h1, h2⟩, fun Φ i1 i2 => ⟨⟨hd.le, Or.inl c0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := S1_2_2.ne_of id h2.self_of_nhds
+  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
   generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
   generalize √(b ^ 2 + -(4 * a * c)) = q at *
@@ -582,14 +558,14 @@ theorem rule35_fractional_real : rule35.HoldsF .real := by
   simp [rule35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S1_2_2.pow4, S1_2_2.def_r, S1_2_2.lt_r, S1_2_2.root_r, S1_2_2.rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, ⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := S1_2_2.ne_of id ha
+  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
   have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
   refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
     ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := S1_2_2.ne_of id h2.self_of_nhds
+  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
   generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
   generalize √(c * a⁻¹) = q at *
@@ -606,14 +582,14 @@ theorem rule41_fractional_real : rule41.HoldsF .real := by
   simp [rule41, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S1_2_2.pow4, S1_2_2.def_r, S1_2_2.lt_r, S1_2_2.root_r, S1_2_2.rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   obtain ⟨h1, h2⟩ := hF
   obtain ⟨-, ha, hl⟩ := hcs
-  have a0 : a ≠ 0 := S1_2_2.ne_of id ha
+  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
   have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
   refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
     ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := S1_2_2.ne_of id h2.self_of_nhds
+  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
   refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
   generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
   generalize √(c * a⁻¹) = q at *
@@ -630,7 +606,7 @@ theorem rule29_fractional_real : rule29.HoldsF .real := by
   simp [rule29, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c at *
   simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [S1_2_2.pow4, S1_2_2.def_r, S1_2_2.lt_r, S1_2_2.root_r, S1_2_2.rootDef_r] at *
+  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
   have h1 := hF
   obtain ⟨-, hl⟩ := hcs
   have c0 := right_ne_zero_of_mul hl.ne'

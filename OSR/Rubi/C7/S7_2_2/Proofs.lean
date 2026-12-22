@@ -11,22 +11,22 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.Handoff.BinomialOpen
-public import OSR.Handoff.Next2ArcoshDomain
-public import OSR.Handoff.Next2HyperSupport
-public import OSR.Handoff.NextInvSupport
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C7.S7.Lemmas
-public import OSR.Rubi.C7.S7_2.Lemmas
 public import OSR.Rubi.C7.S7_2_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.LocalSimp.Next2Rubi722R5
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.InverseHyperbolic
+public import OSR.Toolkit.InverseHyperbolicCosine
+public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section
@@ -59,7 +59,7 @@ def rule5_nondegenerate : CRule where
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.next2Rubi722R5_readTwo _root_.OSR.Toolkit.next2Rubi722R5_readPlus _root_.OSR.Toolkit.next2Rubi722R5_readMinusOne _root_.OSR.Toolkit.next2Rubi722R5_readMinus _root_.OSR.Toolkit.next2Rubi722R5_readCast
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_add_neg_one _root_.OSR.Toolkit.intValue_real_intCast
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.Next2 OSR.BinomialProducts Filter Topology
 open Lean.Parser.Tactic
 local syntax "ruleSimp" simpArgs (location)? : tactic
@@ -87,7 +87,7 @@ theorem rule5_nondegenerate_real : rule5_nondegenerate.Holds .real := by
   ruleSimp [rule5_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en] at g1 g2 g3
   have mpos : 0 < m := by exact_mod_cast g1
   have nneg : n < -2 := by exact_mod_cast g2
-  have ct := arcosh_interior (c:=env "c") (t:=t) (by
+  have ct := Toolkit.one_lt_mul_of_eventually_one_le (c:=env "c") (t:=t) (by
     filter_upwards [hF] with w hw
     ruleSimp [rule5_nondegenerate, Defined, eval, Interp.real, em, en] at hw
     tauto)
@@ -128,9 +128,9 @@ theorem rule5_nondegenerate_real : rule5_nondegenerate.Holds .real := by
     have dv := (hasDerivAt_zpow (n+1) _ (Or.inl v0)).comp t dA
     apply ((((dx.mul dp).mul dn).mul dv).mul_const _).congr_deriv
     ruleSimp [Pi.mul_apply, Function.comp_apply, Int.cast_add, Int.cast_one, add_sub_cancel_right]
-    rw [NextInv.shiftPower (x:=t) (k:=m) (by omega),
+    rw [Toolkit.real_zpow_add_one_of (x:=t) (m:=m) (by omega),
       NextInv.predPower (x:=t) (k:=m) (by omega),
-      NextInv.shiftPower (x:=env "a"+env "b"*Real.arcosh (env "c"*t)) (k:=n) (fun _ => v0)]
+      Toolkit.real_zpow_add_one_of (x:=env "a"+env "b"*Real.arcosh (env "c"*t)) (m:=n) (fun _ => v0)]
     generalize t^(m-1)=M
     generalize (env "a"+env "b"*Real.arcosh (env "c"*t))^n=N
     generalize (env "a"+env "b"*Real.arcosh (env "c"*t))=A
@@ -230,7 +230,7 @@ theorem rule3_real : rule3.Holds .real := by
   have hpt : ∀ z, Defined Interp.real (Function.update env "x" z) rule3.body → 1 ≤ env "c" * z := by
     intro z hz; simp [rule3, Defined, eval, Interp.real, hk_n, hk_m, m1] at hz; tauto
   have hstr : ∀ᶠ w in 𝓝 t, 1 < env "c" * w :=
-    hF.eventually_nhds.mono fun w hw => S7_2.strict_Ici (hw.mono fun z hz => hpt z hz)
+    hF.eventually_nhds.mono fun w hw => Toolkit.one_lt_mul_of_eventually_one_le (hw.mono fun z hz => hpt z hz)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule3, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -503,7 +503,7 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
     · simp only [ne_eq, mul_eq_zero, not_or]; tauto
     · tauto
   have hd0 := (hD t hF.self_of_nhds).1
-  have hct := S7_2.one_lt_of_eventually_mul (hF.mono fun w hw => (hD w hw).2)
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (hF.mono fun w hw => (hD w hw).2)
   have hnear1 : ∀ᶠ w in 𝓝 t, 1 < env "c" * w :=
     ((continuous_const.mul continuous_id).continuousAt (x := t)).eventually (Ioi_mem_nhds hct)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -515,14 +515,14 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
     have hS1 : 0 < 1 + env "c" * w := by linarith
     have hS2 : 0 < -1 + env "c" * w := by linarith
     simp only [ne_eq, mul_eq_zero, not_or] at hdw'
-    simp [Defined, eval, Interp.real, em1, ep1, S7_2.integrationRec242_ivm1R, S7_2.iv2R, hk1, hS1.le, hS2.le, hS1.ne',
+    simp [Defined, eval, Interp.real, em1, ep1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, hk1, hS1.le, hS2.le, hS1.ne',
       hS2.ne', hw1.le]
     tauto
   · filter_upwards [hF] with w hw
     have hdw := (hD w hw).1
     have hdw' : j + 1 < 0 → env "d" * w ≠ 0 := fun h => hdw (hj1' h)
     simp only [ne_eq, mul_eq_zero, not_or] at hdw'
-    simp [rule2_nondegenerate, Defined, eval, recEnv, Interp.real, em1, hkp, S7_2.integrationRec242_ivm1R, hd, hm1, hk0,
+    simp [rule2_nondegenerate, Defined, eval, recEnv, Interp.real, em1, hkp, Toolkit.intValue_real_neg_one, hd, hm1, hk0,
       (hD w hw).2]
     tauto
   · simp only [rule2_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -530,7 +530,7 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
         (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ (k - 1) *
         (Real.sqrt (1 + env "c" * t) * Real.sqrt (-1 + env "c" * t))⁻¹) t := by
       convert hΦ using 1
-      simp [eval, Interp.real, em1, ep1, S7_2.integrationRec242_ivm1R, -mul_eq_mul_left_iff,
+      simp [eval, Interp.real, em1, ep1, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
         -mul_eq_mul_right_iff]
     have hfun : (fun w => eval Interp.real (recEnv env (rule2_nondegenerate.integrals.map (·.1)) Φ
         "x" w) rule2_nondegenerate.result) =
@@ -538,13 +538,13 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
             (env "a" + env "b" * Real.arcosh (env "c" * w)) ^ k * (env "d" * (env "m" + 1))⁻¹ +
           -env "b" * env "c" * env "n" * (env "d" * (env "m" + 1))⁻¹ * Φ "I1" w := by
       funext w
-      simp [rule2_nondegenerate, eval, recEnv, Interp.real, em1, hkp, S7_2.integrationRec242_ivm1R,
+      simp [rule2_nondegenerate, eval, recEnv, Interp.real, em1, hkp, Toolkit.intValue_real_neg_one,
         -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
     have hEF : eval Interp.real (Function.update env "x" t) rule2_nondegenerate.body =
         (env "d" * t) ^ j * (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k := by
       simp [rule2_nondegenerate, eval, Interp.real, hkm, hkp]
     rw [hfun, hEF]
-    have hA := ((S7_2.hasDerivAt_arcosh_mul hct).const_mul (env "b")).const_add (env "a")
+    have hA := ((Toolkit.hasDerivAt_arcosh_const_mul hct).const_mul (env "b")).const_add (env "a")
     have hor : env "d" * t ≠ 0 ∨ 0 ≤ j + 1 := by
       by_cases hj : j < 0
       · exact Or.inl (hd0 hj)
@@ -601,7 +601,7 @@ theorem rule6_nondegenerate_real : rule6_nondegenerate.Holds .real := by
     simp [rule6_nondegenerate, Defined, eval, Interp.real, hkm, hkn, hj0] at h
     tauto
   have h0 := (hD t hF.self_of_nhds).1
-  have hct := S7_2.one_lt_of_eventually_mul (hF.mono fun w hw => (hD w hw).2)
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (hF.mono fun w hw => (hD w hw).2)
   have hnear : ∀ᶠ u : ℝ in 𝓝 (env "a" + env "b" * Real.arcosh (env "c" * t)),
       k < 0 → u ≠ 0 := by
     by_cases hk : k < 0
@@ -624,11 +624,11 @@ theorem rule6_nondegenerate_real : rule6_nondegenerate.Holds .real := by
       simp [Defined, eval, Interp.real, (hD w hw).2]
     · rw [hsub]
       filter_upwards [hnear] with u hu
-      simpa [Defined, eval, Interp.real, hkn, hkm, hj0, S7_2.integrationRec242_ivm1R, hb] using hu
+      simpa [Defined, eval, Interp.real, hkn, hkm, hj0, Toolkit.intValue_real_neg_one, hb] using hu
   · intro Φ hΦ
     refine ⟨?_, ?_⟩
     · filter_upwards with w
-      simp [rule6_nondegenerate, Defined, eval, Interp.real, substEnv, S7_2.integrationRec242_ivm1R, em1, hj1, hW]
+      simp [rule6_nondegenerate, Defined, eval, Interp.real, substEnv, Toolkit.intValue_real_neg_one, em1, hj1, hW]
     · simp only [rule6_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have harg : -(env "a" * (env "b")⁻¹) +
           (env "a" + env "b" * Real.arcosh (env "c" * t)) * (env "b")⁻¹ =
@@ -637,9 +637,9 @@ theorem rule6_nondegenerate_real : rule6_nondegenerate.Holds .real := by
           ((env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k *
             Real.cosh (Real.arcosh (env "c" * t)) ^ j * Real.sinh (Real.arcosh (env "c" * t)))
           (env "a" + env "b" * Real.arcosh (env "c" * t)) := by
-        convert hΦ using 1 <;> simp [substAt, eval, Interp.real, hkn, hkm, S7_2.integrationRec242_ivm1R, harg,
+        convert hΦ using 1 <;> simp [substAt, eval, Interp.real, hkn, hkm, Toolkit.intValue_real_neg_one, harg,
           -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-      have hA := ((S7_2.hasDerivAt_arcosh_mul hct).const_mul (env "b")).const_add (env "a")
+      have hA := ((Toolkit.hasDerivAt_arcosh_const_mul hct).const_mul (env "b")).const_add (env "a")
       have h := (hΦ'.comp t hA).const_mul (env "b" * env "c" ^ (j + 1))⁻¹
       have hfun : (fun w => eval Interp.real
           (substEnv Interp.real env (rule6_nondegenerate.integrals.map (·.1))
@@ -647,7 +647,7 @@ theorem rule6_nondegenerate_real : rule6_nondegenerate.Holds .real := by
           fun w => (env "b" * env "c" ^ (j + 1))⁻¹ *
             Φ "I1" (env "a" + env "b" * Real.arcosh (env "c" * w)) := by
         funext w
-        simp [rule6_nondegenerate, substEnv, substAt, eval, Interp.real, S7_2.integrationRec242_ivm1R, em1]
+        simp [rule6_nondegenerate, substEnv, substAt, eval, Interp.real, Toolkit.intValue_real_neg_one, em1]
       rw [hfun]
       apply h.congr_deriv
       have hEF : eval Interp.real (Function.update env "x" t) rule6_nondegenerate.body =
@@ -682,10 +682,10 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
       (k < 0 → env "a" + env "b" * Real.arcosh (env "c" * w) ≠ 0) ∧ 1 ≤ env "c" * w ∧
         w ≠ 0 := by
     intro w h
-    simp [rule1_nondegenerate, Defined, eval, Interp.real, hkn, S7_2.integrationRec242_ivm1R] at h
+    simp [rule1_nondegenerate, Defined, eval, Interp.real, hkn, Toolkit.intValue_real_neg_one] at h
     tauto
   have h0 := (hD t hF.self_of_nhds).1
-  have hct := S7_2.one_lt_of_eventually_mul (hF.mono fun w hw => (hD w hw).2.1)
+  have hct := Toolkit.one_lt_mul_of_eventually_one_le (hF.mono fun w hw => (hD w hw).2.1)
   have ht0 := (hD t hF.self_of_nhds).2.2
   have hcz : env "c" ≠ 0 := by
     intro h; rw [h, zero_mul] at hct; linarith
@@ -711,11 +711,11 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
       simp [Defined, eval, Interp.real, (hD w hw).2.1]
     · rw [hsub]
       filter_upwards [hnear] with u hu
-      simpa [Defined, eval, Interp.real, hkn, S7_2.integrationRec242_ivm1R, hb] using hu
+      simpa [Defined, eval, Interp.real, hkn, Toolkit.intValue_real_neg_one, hb] using hu
   · intro Φ hΦ
     refine ⟨?_, ?_⟩
     · filter_upwards with w
-      simp [rule1_nondegenerate, Defined, eval, Interp.real, substEnv, S7_2.integrationRec242_ivm1R, hb]
+      simp [rule1_nondegenerate, Defined, eval, Interp.real, substEnv, Toolkit.intValue_real_neg_one, hb]
     · simp only [rule1_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have harg : -(env "a" * (env "b")⁻¹) +
           (env "a" + env "b" * Real.arcosh (env "c" * t)) * (env "b")⁻¹ =
@@ -724,9 +724,9 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
           ((env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k *
             Real.tanh (Real.arcosh (env "c" * t)))
           (env "a" + env "b" * Real.arcosh (env "c" * t)) := by
-        convert hΦ using 1 <;> simp [substAt, eval, Interp.real, hkn, S7_2.integrationRec242_ivm1R, harg,
+        convert hΦ using 1 <;> simp [substAt, eval, Interp.real, hkn, Toolkit.intValue_real_neg_one, harg,
           -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-      have hA := ((S7_2.hasDerivAt_arcosh_mul hct).const_mul (env "b")).const_add (env "a")
+      have hA := ((Toolkit.hasDerivAt_arcosh_const_mul hct).const_mul (env "b")).const_add (env "a")
       have h := (hΦ'.comp t hA).const_mul (env "b")⁻¹
       have hfun : (fun w => eval Interp.real
           (substEnv Interp.real env (rule1_nondegenerate.integrals.map (·.1))
@@ -734,12 +734,12 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
           fun w => (env "b")⁻¹ *
             Φ "I1" (env "a" + env "b" * Real.arcosh (env "c" * w)) := by
         funext w
-        simp [rule1_nondegenerate, substEnv, substAt, eval, Interp.real, S7_2.integrationRec242_ivm1R]
+        simp [rule1_nondegenerate, substEnv, substAt, eval, Interp.real, Toolkit.intValue_real_neg_one]
       rw [hfun]
       apply h.congr_deriv
       have hEF : eval Interp.real (Function.update env "x" t) rule1_nondegenerate.body =
           (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k * t⁻¹ := by
-        simp [rule1_nondegenerate, eval, Interp.real, hkn, S7_2.integrationRec242_ivm1R]
+        simp [rule1_nondegenerate, eval, Interp.real, hkn, Toolkit.intValue_real_neg_one]
       rw [hEF, Real.tanh_arcosh hct.le,
         show (env "c" * t) ^ 2 - 1 = (1 + env "c" * t) * (-1 + env "c" * t) by ring,
         Real.sqrt_mul (by linarith)]
@@ -1091,7 +1091,7 @@ theorem rubi722r5Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
 
 theorem rule5_nondegenerate_fractional_real : rule5_nondegenerate.HoldsF .real :=
   rubi722r5Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real CoshCalc.real
-    OrdCalc.real S7.real_ordb
+    OrdCalc.real Toolkit.real_ne_of_two_lt_or_lt_neg_two
 
 end
 
