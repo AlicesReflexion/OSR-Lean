@@ -24,6 +24,11 @@ def rule32 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))))))]
   independent := ["e", "f", "m", "F", "v0", "v1", "vn"]
+  conditions := [.ne (.var "v1") (.int 0),
+    .ne (.var "vn") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203342
   description := "Rubi 4.17.3.0 2.3 #32"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#32"
@@ -39,6 +44,8 @@ def rule105 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app1 .exp (.app2 .add (.app2 .mul (.fn "v" (.args [(.var "x")])) (.app1 .ln (.var "F"))) (.app2 .mul (.fn "w" (.args [(.var "x")])) (.app1 .ln (.var "G")))))))]
   independent := ["F", "G"]
+  conditions := [.ne (.var "F") (.int 1),
+    .ne (.var "G") (.int 1)]
   priority := 203412
   description := "RUBI 2.3 #104"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:104" "2 Exponentials/2.3 Miscellaneous exponentials.m#104"
@@ -54,7 +61,11 @@ def listRule28 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))))))]
   independent := ["u0", "u1", "m", "F", "v0", "v1", "vn"]
-  conditions := [.ne (.var "u1") (.int 0)]
+  conditions := [.ne (.var "v1") (.int 0),
+    .ne (.var "vn") (.int 0),
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "F") (.int 1)]
   priority := 203426
   description := "RUBI 2.3 #28"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:28" "2 Exponentials/2.3 Miscellaneous exponentials.m#28"

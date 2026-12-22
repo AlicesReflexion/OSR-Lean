@@ -24,6 +24,7 @@ def rule4 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app1 .ln (.app2 .mul (.var "c") (.var "x"))) (.int (-1))))
   result := (.app2 .mul (.head ⟨"rubi1", "LogIntegral"⟩ (.args [(.app2 .mul (.var "c") (.var "x"))])) (.pow (.var "c") (.int (-1))))
   independent := ["c"]
+  conditions := [.ne (.var "c") (.int 0)]
   priority := 203435
   description := "RUBI 3.1.1 #4"
   provenance := migrated "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4" "3 Logarithms/3.1.1 (a+b log(c x^n))^p.m#4"

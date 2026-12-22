@@ -24,6 +24,10 @@ def rule7 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sec (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.pow (.var "x") (.var "un"))))))) (.var "p")))]
   independent := ["a", "b", "u0", "u1", "un", "p"]
+  conditions := [.ne (.var "u1") (.int 0),
+    .ne (.var "un") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205424
   description := "RUBI 4.5.11 #7"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p:7" "4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p.m#7"
@@ -39,6 +43,10 @@ def rule8 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.pow (.var "x") (.var "un"))))))) (.var "p")))]
   independent := ["a", "b", "u0", "u1", "un", "p"]
+  conditions := [.ne (.var "u1") (.int 0),
+    .ne (.var "un") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205425
   description := "RUBI 4.5.11 #8"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p:8" "4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p.m#8"
@@ -54,6 +62,12 @@ def rule15 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sec (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.pow (.var "x") (.var "un"))))))) (.var "p"))))]
   independent := ["e", "m", "a", "b", "u0", "u1", "un", "p"]
+  conditions := [.ne (.var "u1") (.int 0),
+    .ne (.var "un") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205432
   description := "RUBI 4.5.11 #15"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p:15" "4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p.m#15"
@@ -69,6 +83,12 @@ def rule16 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.pow (.var "x") (.var "un"))))))) (.var "p"))))]
   independent := ["e", "m", "a", "b", "u0", "u1", "un", "p"]
+  conditions := [.ne (.var "u1") (.int 0),
+    .ne (.var "un") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205433
   description := "RUBI 4.5.11 #16"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p:16" "4 Trig functions/4.5 Secant/4.5.11 (e x)^m (a+b sec(c+d x^n))^p.m#16"

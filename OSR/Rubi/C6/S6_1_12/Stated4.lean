@@ -25,6 +25,8 @@ def rule19 : CRule where
   body := (.app2 .mul (.app1 .sinh (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1))))
   result := (.app2 .mul (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))])) (.pow (.var "n") (.int (-1))))
   independent := ["d", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 206636
   description := "RUBI 6.1.12 #17"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:17" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#17"
@@ -39,6 +41,8 @@ def rule20 : CRule where
   body := (.app2 .mul (.app1 .cosh (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1))))
   result := (.app2 .mul (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))])) (.pow (.var "n") (.int (-1))))
   independent := ["d", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 206637
   description := "RUBI 6.1.12 #18"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:18" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#18"

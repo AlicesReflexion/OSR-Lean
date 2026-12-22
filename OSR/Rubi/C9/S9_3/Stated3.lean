@@ -25,7 +25,8 @@ def rule37 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.var "x")])))]
   substs := [("I1", (.pow (.var "x") (.app2 .add (.var "m") (.int 1))))]
   independent := ["m"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0)]
   priority := 208174
   description := "RUBI 9.4 #8"
   provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:8" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#8"
@@ -44,6 +45,9 @@ def rule44 : CRule where
   conditions := [.nint (.var "p"),
     .int (.var "n"),
     .gt (.int 0) (.var "n"),
+    .ne (.var "v1") (.int 0),
+    .ne (.var "vn") (.int 0),
+    .ne (.var "b") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208181
   description := "RUBI 9.4 #13"
@@ -63,6 +67,10 @@ def rule45 : CRule where
   conditions := [.nint (.var "p"),
     .int (.var "n"),
     .gt (.int 0) (.var "n"),
+    .ne (.var "v1") (.int 0),
+    .ne (.var "vn") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "m") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208182
   description := "RUBI 9.4 #14"

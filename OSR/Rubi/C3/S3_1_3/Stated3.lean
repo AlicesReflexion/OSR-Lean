@@ -24,7 +24,10 @@ def rule5 : CRule where
   body := (.app2 .mul (.app1 .ln (.app2 .mul (.var "c") (.var "x"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int (-1)))) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.int 2), (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x")))])))
   independent := ["c", "d", "e"]
-  conditions := [.eq (.app2 .add (.var "e") (.app2 .mul (.var "c") (.var "d"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.var "e") (.app2 .mul (.var "c") (.var "d"))) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 203452
   description := "RUBI 3.1.3 #2"
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#2"

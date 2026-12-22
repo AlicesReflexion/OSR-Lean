@@ -27,7 +27,14 @@ def rule46 : CRule where
   independent := ["d", "e", "f", "m", "a", "b", "c", "n", "p"]
   conditions := [.int (.var "p"),
     .gt (.var "p") (.int 0),
-    .eq (.app2 .mul (.var "d") (.var "e")) (.int 1)]
+    .eq (.app2 .mul (.var "d") (.var "e")) (.int 1),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203527
   description := "RUBI 3.1.5 #32"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:32" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#32"
@@ -45,7 +52,12 @@ def rule53 : CRule where
     ("I2", (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
   independent := ["k", "e", "q", "a", "b", "c", "n"]
   conditions := [.int (.var "k"),
-    .gt (.var "k") (.int 0)]
+    .gt (.var "k") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203534
   description := "RUBI 3.1.5 #36"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:36" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#36"
@@ -61,6 +73,12 @@ def rule54 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.fn "k" (.args [(.var "x")])), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
   independent := ["e", "q", "a", "b", "c", "n", "p"]
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203535
   description := "RUBI 3.1.5 #37"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:37" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#37"
@@ -76,7 +94,12 @@ def rule55 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.int 1)), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "q") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "q") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.int 1)), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.var "x") (.int (-1)))))]
   independent := ["k", "e", "q", "a", "b", "c", "n", "p"]
-  conditions := [.gt (.var "p") (.int 0)]
+  conditions := [.gt (.var "p") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203536
   description := "RUBI 3.1.5 #38"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:38" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#38"
@@ -92,7 +115,12 @@ def rule56 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "k"), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "q")) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.var "x") (.int (-1)))))]
   independent := ["k", "e", "q", "a", "b", "c", "n", "p"]
-  conditions := [.gt (.int (-1)) (.var "p")]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203537
   description := "RUBI 3.1.5 #39"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:39" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#39"
@@ -110,7 +138,14 @@ def rule57 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "k") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))]))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
   independent := ["d", "m", "k", "e", "q", "a", "b", "c", "n"]
   conditions := [.int (.var "k"),
-    .gt (.var "k") (.int 0)]
+    .gt (.var "k") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 203538
   description := "RUBI 3.1.5 #40"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:40" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#40"
@@ -126,6 +161,14 @@ def rule58 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.fn "k" (.args [(.var "x")])), (.app2 .mul (.var "e") (.pow (.var "x") (.var "q")))]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
   independent := ["d", "m", "e", "q", "a", "b", "c", "n", "p"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203539
   description := "RUBI 3.1.5 #41"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:41" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#41"

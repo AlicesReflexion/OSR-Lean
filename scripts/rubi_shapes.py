@@ -15,6 +15,9 @@ one finding for each reading (docs/fork-changes.md, "Structural tests"):
   is then w g(x).  `FunctionOfTrig[u, x]` is the linear term e + f x, f != 0, that u depends on.
 * A test that only chooses between rules, or that the rule's identity does not need, is dropped.
 
+`nonzero` gives the conditions that a wildcard is not 0 where RUBI's pattern cannot bind it to 0
+(docs/fork-changes.md, "Nonzero conditions"), for these rules and for those with a special function.
+
 It also reads `ReplaceAll[u, x -> t]`, `Sum` with an integer index, `GCD`, and the derivative
 f'[x] of a function f where a rule with these tests uses them.
 """
@@ -78,6 +81,98 @@ def names(t) -> set:
 def times(*xs):
     xs = [a for a in xs if a != 1]
     return xs[0] if len(xs) == 1 else ["Multiply", *xs] if xs else 1
+
+
+def nonzero_wildcards(P) -> list:
+    """The wildcards of the pattern that no instance binds to 0, in pattern order: Mathematica
+    evaluates 0 u to 0, u^0 to 1, and 0 + u to u, so a factor, an exponent, and a term `a_`
+    without a default are never 0.  A term `a_.` can be (its default is 0), and so can the base
+    of a power (0^x stays as it is) and any other argument."""
+    out: dict[str, None] = {}
+
+    def visit(t):
+        if not isinstance(t, list):
+            return
+        for i, a in enumerate(t[1:]):
+            if isinstance(a, str) and a[0].isalpha() and a[-1] in "_." and (
+                    t[0] == "Multiply" or (t[0] == "Power" and i == 1)
+                    or (t[0] == "Add" and a.endswith("_") and a[-2] != ".")):
+                out[name(a)] = None
+            visit(a)
+    visit(P)
+    return list(out)
+
+
+def bases(P) -> list:
+    """The wildcards of the pattern that are the base of a power, as F in F^(c x): Mathematica
+    evaluates 1^u to 1, so no instance binds one to 1."""
+    out: dict[str, None] = {}
+    for t in walk(P):
+        if isinstance(t, list) and t[0] == "Power" and isinstance(t[1], str) and t[1].endswith("_") \
+                and not isinstance(t[2], int):
+            out[name(t[1])] = None
+    return list(out)
+
+
+def excludes_zero(c, v) -> bool:
+    """The condition c, on the wildcard v alone, already excludes 0."""
+    if not isinstance(c, list):
+        return False
+    h, a = c[0], c[1:]
+    if h == "Not":
+        return a[0] in (["IntegerQ", v], ["RationalQ", v], ["EqQ", v, 0])
+    if not a or a[0] != v:
+        return False
+    if h in ("FractionQ", "HalfIntegerQ", "PosQ", "NegQ"):
+        return len(a) == 1
+    if len(a) != 2 or not isinstance(a[1], int):
+        return False
+    k = a[1]
+    return (h in ("GtQ", "IGtQ") and k >= 0 or h in ("LtQ", "ILtQ") and k <= 0
+            or h in ("GeQ", "IGeQ") and k > 0 or h in ("LeQ", "ILeQ") and k < 0 or h == "NeQ" and k == 0
+            or h == "EqQ" and k != 0)
+
+
+def nonzero(pattern, P, cs: list, R, x: str, functions: set, linear: dict) -> tuple[list, list]:
+    """The conditions v != 0 for the parameters that RUBI's `pattern` cannot bind to 0, P != 0 for
+    such a polynomial P whose degree the rule uses, and v != 1 for `bases`; and their findings.  P, cs, and R are the
+    rule as it is stated, `functions` its function metavariables, and `linear` the wildcards read
+    as linear terms."""
+    vs, polys, same, notes = [], [], {}, []
+    candidates = [v for v in nonzero_wildcards(pattern) if v != x]
+    for v in candidates:
+        if v in functions:
+            term = next((c[1] for c in cs if c[0] == "PolyQ" and v in names(["List", c[1]])), None)
+            if term is not None and any(isinstance(t, list) and t[0] == "Expon" and t[1] == term
+                                        for t in walk(["List", R, *cs])):
+                polys.append((v, ["Coeff", term, x, ["Expon", term, x]]))
+        elif v not in linear and v in names(P) and not any(excludes_zero(c, v) for c in cs):
+            vs.append(v)
+    for c in cs:  # EqQ[n2, 2 n]: n2 != 0 follows from n != 0
+        if isinstance(c, list) and c[0] == "EqQ" and isinstance(c[1], str) and isinstance(c[2], list) \
+                and len(c[2]) == 3 and c[2][0] == "Multiply" and isinstance(c[2][1], int) \
+                and c[2][1] != 0 and isinstance(c[2][2], str):
+            same[c[1]] = c[2][2]
+    vs = [v for v in vs if same.get(v) not in candidates]
+    if vs:
+        notes.append(
+            f"nonzero: RUBI's pattern cannot match with {' or '.join(v + ' = 0' for v in vs)}, because "
+            "Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the "
+            f"{'condition' if len(vs) == 1 else 'conditions'} {', '.join(v + ' ≠ 0' for v in vs)}, "
+            "which RUBI's rule leaves to its pattern.")
+    for v, _ in polys:
+        notes.append(
+            f"nonzero: RUBI's pattern has {v} as a factor and cannot match with {v} = 0, and the rule "
+            f"uses the degree of {v}; so the statement has the condition that the leading coefficient of "
+            f"{v} is not 0.")
+    ones = [v for v in bases(pattern) if v != x and v not in functions and v not in linear
+            and v in names(P)]
+    for v in ones:
+        notes.append(
+            f"nonzero: RUBI's pattern has a power with the base {v} and cannot match with {v} = 1, "
+            f"because Mathematica evaluates 1^u to 1; so the statement has the condition {v} ≠ 1.")
+    return ([["NeQ", v, 0] for v in vs] + [["NeQ", t, 0] for _, t in polys]
+            + [["NeQ", v, 1] for v in ones]), notes
 
 
 def is_reciprocal(t) -> bool:
@@ -365,12 +460,13 @@ class Shapes:
                             and t[1] == v else t)
                 self.bind(v, term)
                 self.cs.append(["FreeQ", ["List", *ps], self.x])
+                self.cs += [["NeQ", p, 0] for p in ps[1:]]
                 self.notes.append(
                     f"shape: RUBI's {c[0]}[{v}, x] says that {v} is equivalent to {infix(term)} with "
                     f"{', '.join(ps[:-1])}, and {ps[-1]} free of x; {v} is stated so, with these as new "
-                    "parameters. More general than RUBI's test, which also asks for nonzero exponents and "
-                    "coefficients. A counterexample refutes the rule as RUBI applies it only if they are "
-                    "nonzero.")
+                    f"parameters, and the conditions {', '.join(p + ' ≠ 0' for p in ps[1:])}, which RUBI's "
+                    "test asks for too. At least as general as RUBI's test, which accepts only the terms it "
+                    "can write so.")
 
     # -------------------------------------------------------------- dropped tests
 

@@ -28,7 +28,14 @@ def rule13 : CRule where
     .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0),
     .gt (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int 0),
-    .gt (.app2 .add (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1))))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))) (.int 0)]
+    .gt (.app2 .add (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1))))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))) (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 202588
   description := "Rubi 4.17.3.0 1.2.2.7 #13"
   provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m#13"
@@ -47,7 +54,13 @@ def rule14 : CRule where
     .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0),
     .gt (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int 0),
-    .gt (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))) (.int 0)]
+    .gt (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))) (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 202589
   description := "Rubi 4.17.3.0 1.2.2.7 #14"
   provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m#14"
@@ -66,7 +79,14 @@ def rule15 : CRule where
     .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0),
     .gt (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int 0),
-    .gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1))))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1)))))]
+    .gt (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1))))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 202590
   description := "Rubi 4.17.3.0 1.2.2.7 #15"
   provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m#15"
@@ -85,7 +105,13 @@ def rule16 : CRule where
     .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0),
     .gt (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int 0),
-    .gt (.int 0) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1)))))]
+    .gt (.int 0) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 202591
   description := "Rubi 4.17.3.0 1.2.2.7 #16"
   provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m#16"
@@ -104,7 +130,14 @@ def listRule31 : CRule where
     .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
     .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 202651
   description := "RUBI 1.2.2.7 #31"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p:31" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m#31"
@@ -122,7 +155,13 @@ def listRule32 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
     .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0)]
+    .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "A") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "B") (.int 2)))) (.int 0),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
   priority := 202652
   description := "RUBI 1.2.2.7 #32"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p:32" "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m#32"

@@ -29,7 +29,13 @@ def rule7 : CRule where
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.var "n"),
     .int (.var "p"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205380
   description := "RUBI 4.5.9 #19"
   provenance := migratedList "rubi:4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p:19" "4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p.m#19"
@@ -50,7 +56,13 @@ def rule8 : CRule where
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.var "n"),
     .int (.var "p"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205381
   description := "RUBI 4.5.9 #20"
   provenance := migratedList "rubi:4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p:20" "4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p.m#20"
@@ -70,7 +82,13 @@ def rule9 : CRule where
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205382
   description := "RUBI 4.5.9 #21"
   provenance := migratedList "rubi:4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p:21" "4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p.m#21"
@@ -90,7 +108,13 @@ def rule10 : CRule where
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205383
   description := "RUBI 4.5.9 #22"
   provenance := migratedList "rubi:4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p:22" "4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p.m#22"
@@ -111,7 +135,14 @@ def rule17 : CRule where
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.var "n"),
     .int (.var "p"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205390
   description := "RUBI 4.5.9 #23"
   provenance := migratedList "rubi:4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p:23" "4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p.m#23"
@@ -132,7 +163,14 @@ def rule18 : CRule where
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .int (.var "n"),
     .int (.var "p"),
-    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0)]
+    .ne (.fn "f" (.args [(.var "d"), (.var "e")])) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 205391
   description := "RUBI 4.5.9 #24"
   provenance := migratedList "rubi:4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p:24" "4 Trig functions/4.5 Secant/4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p.m#24"

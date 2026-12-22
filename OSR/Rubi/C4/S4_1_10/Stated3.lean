@@ -25,7 +25,9 @@ def rule4 : CRule where
   body := (.app2 .mul (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))
   result := (.app2 .mul (.head ⟨"rubi1", "SinIntegral"⟩ (.args [(.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))])) (.pow (.var "d") (.int (-1))))
   independent := ["e", "f", "c", "d"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 204507
   description := "RUBI 4.1.10 #4"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:4" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#4"
@@ -40,7 +42,9 @@ def rule7 : CRule where
   body := (.app2 .mul (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))
   result := (.app2 .mul (.head ⟨"rubi1", "CosIntegral"⟩ (.args [(.app2 .add (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi)) (.pow (.int 2) (.int (-1))))) (.app2 .mul (.var "f") (.var "x")))])) (.pow (.var "d") (.int (-1))))
   independent := ["e", "f", "c", "d"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi)) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi)) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 204510
   description := "RUBI 4.1.10 #7"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:7" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#7"

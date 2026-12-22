@@ -26,6 +26,7 @@ def rule12 : CRule where
   body := (.head ⟨"rubi1", "LogGamma"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
   result := (.app2 .mul (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.int (-2)), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.pow (.var "b") (.int (-1))))
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207997
   description := "RUBI 8.6 #10"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:10" "8 Special functions/8.6 Gamma functions.m#10"
@@ -42,7 +43,9 @@ def rule13 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.int (-2)), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207998
   description := "RUBI 8.6 #11"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:11" "8 Special functions/8.6 Gamma functions.m#11"
@@ -58,6 +61,9 @@ def rule14 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.head ⟨"rubi1", "LogGamma"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["c", "d", "m", "a", "b"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207999
   description := "RUBI 8.6 #12"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:12" "8 Special functions/8.6 Gamma functions.m#12"
@@ -72,6 +78,7 @@ def rule15 : CRule where
   body := (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.var "n"), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
   result := (.app2 .mul (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.pow (.var "b") (.int (-1))))
   independent := ["n", "a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 208000
   description := "RUBI 8.6 #13"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:13" "8 Special functions/8.6 Gamma functions.m#13"
@@ -87,7 +94,9 @@ def rule16 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "m")) (.pow (.var "b") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["c", "d", "m", "n", "a", "b"]
-  conditions := [.gt (.var "m") (.int 0)]
+  conditions := [.gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208001
   description := "RUBI 8.6 #14"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:14" "8 Special functions/8.6 Gamma functions.m#14"
@@ -103,7 +112,9 @@ def rule17 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.var "n"), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.app2 .add (.var "n") (.int 1)), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["c", "d", "m", "n", "a", "b"]
-  conditions := [.gt (.int (-1)) (.var "m")]
+  conditions := [.gt (.int (-1)) (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208002
   description := "RUBI 8.6 #15"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:15" "8 Special functions/8.6 Gamma functions.m#15"
@@ -119,6 +130,9 @@ def rule18 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.var "n"), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["c", "d", "m", "n", "a", "b"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208003
   description := "RUBI 8.6 #16"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:16" "8 Special functions/8.6 Gamma functions.m#16"
@@ -133,6 +147,8 @@ def rule19 : CRule where
   body := (.app2 .mul (.pow (.head ⟨"hypergeo0", "gamma"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n")) (.head ⟨"rubi1", "PolyGamma"⟩ (.args [(.int 0), (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))
   result := (.app2 .mul (.pow (.head ⟨"hypergeo0", "gamma"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.var "n")) (.pow (.app2 .mul (.var "b") (.var "n")) (.int (-1))))
   independent := ["a", "b", "n"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 208004
   description := "RUBI 8.6 #17"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:17" "8 Special functions/8.6 Gamma functions.m#17"

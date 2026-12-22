@@ -32,7 +32,7 @@ theorem rule9_holdsF (K : PowerCalc I P) (ic : IntegralCalc I ⟨"rubi1", "SinhI
   simp [rule9, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, ic.head, ic.dom,
     K.pow_two, K.pow_neg_one, fd] at hcs hF ⊢
   generalize env "m" = m, env "b" = b at *
-  have hm := h1 m hcs.2
+  have hm := h1 m hcs.2.1
   obtain ⟨hp, hD⟩ := hF
   have hp1 : ∀ᶠ v in 𝓝 t, P.powDefined v (m + 1) := hp.mono fun v hv => by
     simpa using K.shift_defined v m 1 hv
@@ -55,7 +55,7 @@ theorem rule10_holdsF (K : PowerCalc I P) (ic : IntegralCalc I ⟨"rubi1", "Cosh
   simp [rule10, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, ic.head, ic.dom,
     K.pow_two, K.pow_neg_one, fd] at hcs hF ⊢
   generalize env "m" = m, env "b" = b at *
-  have hm := h1 m hcs.2
+  have hm := h1 m hcs.2.1
   obtain ⟨hp, hD⟩ := hF
   have hp1 : ∀ᶠ v in 𝓝 t, P.powDefined v (m + 1) := hp.mono fun v hv => by
     simpa using K.shift_defined v m 1 hv

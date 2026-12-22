@@ -37,7 +37,7 @@ theorem rule31_holdsF (K : PowerCalc I P) (ic : IntegralCalc I ⟨"rubi1", "CosI
   have ht := K.ne_zero _ _ hm.self_of_nhds
   have he := left_ne_zero_of_mul ht
   have hx := right_ne_zero_of_mul ht
-  have hm1 : m + 1 ≠ 0 := fun h => hcs (eq_neg_of_add_eq_zero_left h)
+  have hm1 : m + 1 ≠ 0 := fun h => hcs.1 (eq_neg_of_add_eq_zero_left h)
   have hs : ∀ᶠ v in 𝓝 t, P.powDefined (e * v) (m + 1) := hm.mono fun v hv => by
     simpa using K.shift_defined (e * v) m 1 hv
   have hi : ∀ᶠ v in 𝓝 t, (¬d = 0 ∧ ¬a + b * I.ln (c * P.pow v n) = 0) ∨

@@ -25,6 +25,8 @@ def rule1 : CRule where
   body := (.app1 .sin (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.int 2))))
   result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.int 2)) (.pow (.app2 .mul (.var "f") (.app2 .root (.var "d") (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "FresnelS"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int 2) (.pow (.const .pi) (.int (-1)))) (.int 2)) (.app2 .root (.var "d") (.int 2))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))])))
   independent := ["d", "e", "f"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 204559
   description := "RUBI 4.1.12 #1"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:1" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#1"
@@ -39,6 +41,8 @@ def rule2 : CRule where
   body := (.app1 .cos (.app2 .mul (.var "d") (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.int 2))))
   result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.int 2)) (.pow (.app2 .mul (.var "f") (.app2 .root (.var "d") (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "FresnelC"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int 2) (.pow (.const .pi) (.int (-1)))) (.int 2)) (.app2 .root (.var "d") (.int 2))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))])))
   independent := ["d", "e", "f"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 204560
   description := "RUBI 4.1.12 #2"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:2" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#2"

@@ -27,7 +27,9 @@ def rule1 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p"))) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "p") (.pow (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.int 1) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int (-1)))))]
   independent := ["c", "a", "b", "p"]
-  conditions := [.gt (.int (-1)) (.var "p")]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208042
   description := "RUBI 8.9 #1"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:1" "8 Special functions/8.9 Product logarithm function.m#1"
@@ -43,7 +45,10 @@ def rule2 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p"))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "p")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p")) (.pow (.app2 .add (.int 1) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int (-1)))))]
   independent := ["c", "a", "b", "p"]
-  conditions := [.ge (.var "p") (.int (-1))]
+  conditions := [.ge (.var "p") (.int (-1)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208043
   description := "RUBI 8.9 #2"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:2" "8 Special functions/8.9 Product logarithm function.m#2"
@@ -61,7 +66,12 @@ def rule3 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   independent := ["e", "f", "m", "c", "a", "b", "p"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208044
   description := "RUBI 8.9 #3"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:3" "8 Special functions/8.9 Product logarithm function.m#3"
@@ -78,7 +88,11 @@ def rule4 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.var "p")) (.pow (.app2 .add (.int 1) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.int (-1)))))]
   independent := ["c", "a", "n", "p"]
   conditions := [.or (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1))) (.int (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
-    .or (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1))) (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))) (.int (-1)))]
+    .or (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1))) (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))) (.int (-1))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208045
   description := "RUBI 8.9 #4"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:4" "8 Special functions/8.9 Product logarithm function.m#4"
@@ -97,7 +111,11 @@ def rule5 : CRule where
   conditions := [.or (.int (.var "p")) (.int (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
     .or (.int (.var "p")) (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))) (.int (-1))),
     .or (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int (-1))) (.int (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
-    .or (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int (-1))) (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))) (.int (-1)))]
+    .or (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int (-1))) (.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))) (.int (-1))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208046
   description := "RUBI 8.9 #5"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:5" "8 Special functions/8.9 Product logarithm function.m#5"
@@ -115,7 +133,10 @@ def rule6 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "a", "n", "p"]
   conditions := [.int (.var "n"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208047
   description := "RUBI 8.9 #6"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:6" "8 Special functions/8.9 Product logarithm function.m#6"
@@ -140,7 +161,12 @@ def rule7 : CRule where
     .or (.int (.app2 .mul (.int 2) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))))) (.gt (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1)) (.int 0)),
     .or (.gt (.app2 .mul (.int 2) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))) (.int 0)) (.nint (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
     .or (.gt (.app2 .mul (.int 2) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))) (.int 0)) (.int (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1))),
-    .or (.gt (.app2 .mul (.int 2) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))) (.int 0)) (.gt (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1)) (.int 0))]
+    .or (.gt (.app2 .mul (.int 2) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))) (.int 0)) (.gt (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1)) (.int 0)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208048
   description := "RUBI 8.9 #7"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:7" "8 Special functions/8.9 Product logarithm function.m#7"
@@ -164,7 +190,12 @@ def rule8 : CRule where
     .or (.or (.eq (.var "m") (.int (-1))) (.int (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.gt (.int 0) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))),
     .or (.or (.eq (.var "m") (.int (-1))) (.gt (.int 0) (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.nint (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
     .or (.or (.eq (.var "m") (.int (-1))) (.gt (.int 0) (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))),
-    .or (.or (.eq (.var "m") (.int (-1))) (.gt (.int 0) (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.gt (.int 0) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))))]
+    .or (.or (.eq (.var "m") (.int (-1))) (.gt (.int 0) (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.gt (.int 0) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208049
   description := "RUBI 8.9 #8"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:8" "8 Special functions/8.9 Product logarithm function.m#8"
@@ -181,6 +212,9 @@ def rule9 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.fn "p" (.args [(.var "x")])))) (.pow (.app2 .add (.int 1) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.app2 .add (.fn "p" (.args [(.var "x")])) (.int 1)))) (.pow (.app2 .add (.int 1) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.int (-1)))))]
   independent := ["m", "c", "a"]
+  conditions := [.ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 208050
   description := "RUBI 8.9 #9"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:9" "8 Special functions/8.9 Product logarithm function.m#9"
@@ -200,7 +234,11 @@ def rule10 : CRule where
   conditions := [.int (.var "n"),
     .gt (.int 0) (.var "n"),
     .int (.var "m"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 208051
   description := "RUBI 8.9 #10"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:10" "8 Special functions/8.9 Product logarithm function.m#10"
@@ -215,6 +253,8 @@ def rule11 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))) (.int (-1))))
   result := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int (-1))))
   independent := ["d", "a", "b"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208052
   description := "RUBI 8.9 #11"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:11" "8 Special functions/8.9 Product logarithm function.m#11"
@@ -230,6 +270,8 @@ def rule12 : CRule where
   result := (.app2 .add (.app2 .mul (.var "d") (.var "x")) (.app2 .mul (.int (-1)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))) (.int (-1)))))]
   independent := ["a", "b", "d"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208053
   description := "RUBI 8.9 #12"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:12" "8 Special functions/8.9 Product logarithm function.m#12"
@@ -245,7 +287,10 @@ def rule13 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "b") (.var "d")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "p")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))) (.int (-1)))))]
   independent := ["c", "a", "b", "p", "d"]
-  conditions := [.gt (.var "p") (.int 0)]
+  conditions := [.gt (.var "p") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208054
   description := "RUBI 8.9 #13"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:13" "8 Special functions/8.9 Product logarithm function.m#13"
@@ -260,7 +305,9 @@ def rule15 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.const .pi) (.var "c")) (.int 2)) (.head ⟨"rubi1", "Erfi"⟩ (.args [(.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1))))]))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.int (-1))))
   independent := ["c", "a", "b", "d"]
-  conditions := [.gt (.var "c") (.int 0)]
+  conditions := [.gt (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208056
   description := "RUBI 8.9 #15"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:15" "8 Special functions/8.9 Product logarithm function.m#15"
@@ -275,7 +322,9 @@ def rule16 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi)) (.var "c")) (.int 2)) (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1))))]))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.int (-1))))
   independent := ["c", "a", "b", "d"]
-  conditions := [.gt (.int 0) (.var "c")]
+  conditions := [.gt (.int 0) (.var "c"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208057
   description := "RUBI 8.9 #16"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:16" "8 Special functions/8.9 Product logarithm function.m#16"
@@ -291,7 +340,10 @@ def rule17 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))) (.int (-1)))))]
   independent := ["c", "a", "b", "p", "d"]
-  conditions := [.gt (.int (-1)) (.var "p")]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208058
   description := "RUBI 8.9 #17"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:17" "8 Special functions/8.9 Product logarithm function.m#17"
@@ -309,7 +361,11 @@ def rule19 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   independent := ["e", "f", "m", "d", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 208060
   description := "RUBI 8.9 #19"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:19" "8 Special functions/8.9 Product logarithm function.m#19"
@@ -327,7 +383,13 @@ def rule20 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   independent := ["e", "f", "m", "c", "a", "b", "p", "d"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208061
   description := "RUBI 8.9 #20"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:20" "8 Special functions/8.9 Product logarithm function.m#20"
@@ -345,7 +407,9 @@ def rule21 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "a", "n"]
   conditions := [.int (.var "n"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 208062
   description := "RUBI 8.9 #21"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:21" "8 Special functions/8.9 Product logarithm function.m#21"
@@ -360,7 +424,12 @@ def rule22 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.var "d") (.int (-1))))
   independent := ["c", "a", "n", "p", "d"]
-  conditions := [.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1))]
+  conditions := [.eq (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208063
   description := "RUBI 8.9 #22"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:22" "8 Special functions/8.9 Product logarithm function.m#22"
@@ -377,7 +446,12 @@ def rule24 : CRule where
   independent := ["c", "a", "n", "p", "d"]
   conditions := [.int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
     .eq (.var "p") (.app2 .add (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.var "n") (.int (-1))))),
-    .gt (.app2 .mul (.var "c") (.var "n")) (.int 0)]
+    .gt (.app2 .mul (.var "c") (.var "n")) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208065
   description := "RUBI 8.9 #24"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:24" "8 Special functions/8.9 Product logarithm function.m#24"
@@ -394,7 +468,12 @@ def rule25 : CRule where
   independent := ["c", "a", "n", "p", "d"]
   conditions := [.int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
     .eq (.var "p") (.app2 .add (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.var "n") (.int (-1))))),
-    .gt (.int 0) (.app2 .mul (.var "c") (.var "n"))]
+    .gt (.int 0) (.app2 .mul (.var "c") (.var "n")),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208066
   description := "RUBI 8.9 #25"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:25" "8 Special functions/8.9 Product logarithm function.m#25"
@@ -411,7 +490,11 @@ def rule26 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))) (.int (-1)))))]
   independent := ["c", "a", "n", "p", "d"]
   conditions := [.gt (.var "n") (.int 0),
-    .gt (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 1)) (.int 0)]
+    .gt (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 1)) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208067
   description := "RUBI 8.9 #26"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:26" "8 Special functions/8.9 Product logarithm function.m#26"
@@ -428,7 +511,11 @@ def rule27 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))) (.int (-1)))))]
   independent := ["c", "a", "n", "p", "d"]
   conditions := [.gt (.var "n") (.int 0),
-    .gt (.int 0) (.app2 .add (.app2 .mul (.var "n") (.var "p")) (.int 1))]
+    .gt (.int 0) (.app2 .add (.app2 .mul (.var "n") (.var "p")) (.int 1)),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208068
   description := "RUBI 8.9 #27"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:27" "8 Special functions/8.9 Product logarithm function.m#27"
@@ -446,7 +533,11 @@ def rule28 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "a", "n", "p", "d"]
   conditions := [.int (.var "n"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208069
   description := "RUBI 8.9 #28"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:28" "8 Special functions/8.9 Product logarithm function.m#28"
@@ -462,7 +553,9 @@ def rule29 : CRule where
   result := (.app2 .add (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "m")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])) (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))))) (.int (-1)))))]
   independent := ["m", "d", "a"]
-  conditions := [.gt (.var "m") (.int 0)]
+  conditions := [.gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 208070
   description := "RUBI 8.9 #29"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:29" "8 Special functions/8.9 Product logarithm function.m#29"
@@ -477,6 +570,8 @@ def rule30 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))))) (.int (-1))))
   result := (.app2 .mul (.app1 .ln (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.pow (.var "d") (.int (-1))))
   independent := ["d", "a"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 208071
   description := "RUBI 8.9 #30"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:30" "8 Special functions/8.9 Product logarithm function.m#30"
@@ -492,7 +587,9 @@ def rule31 : CRule where
   result := (.app2 .add (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.int (-1)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))) (.int (-1)))))]
   independent := ["m", "d", "a"]
-  conditions := [.gt (.int (-1)) (.var "m")]
+  conditions := [.gt (.int (-1)) (.var "m"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 208072
   description := "RUBI 8.9 #31"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:31" "8 Special functions/8.9 Product logarithm function.m#31"
@@ -507,6 +604,9 @@ def rule33 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))))) (.int (-1))))
   result := (.app2 .mul (.app1 .ln (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1))))
   independent := ["d", "a", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 208074
   description := "RUBI 8.9 #33"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:33" "8 Special functions/8.9 Product logarithm function.m#33"
@@ -526,7 +626,10 @@ def rule34 : CRule where
   conditions := [.int (.var "m"),
     .int (.var "n"),
     .gt (.int 0) (.var "n"),
-    .ne (.var "m") (.int (-1))]
+    .ne (.var "m") (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 208075
   description := "RUBI 8.9 #34"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:34" "8 Special functions/8.9 Product logarithm function.m#34"
@@ -541,6 +644,11 @@ def rule35 : CRule where
   body := (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.var "p")) (.pow (.app2 .mul (.var "x") (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))))) (.int (-1))))
   result := (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.var "p")) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "n")) (.var "p")) (.int (-1))))
   independent := ["c", "a", "n", "p", "d"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208076
   description := "RUBI 8.9 #35"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:35" "8 Special functions/8.9 Product logarithm function.m#35"
@@ -556,7 +664,13 @@ def rule36 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1))))
   independent := ["m", "c", "a", "n", "p", "d"]
   conditions := [.ne (.var "m") (.int (-1)),
-    .eq (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.int (-1))]
+    .eq (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.int (-1)),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208077
   description := "RUBI 8.9 #36"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:36" "8 Special functions/8.9 Product logarithm function.m#36"
@@ -574,7 +688,13 @@ def rule38 : CRule where
   conditions := [.ne (.var "m") (.int (-1)),
     .int (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
     .eq (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.int (-1)),
-    .gt (.app2 .mul (.var "c") (.pow (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))) (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.var "c") (.pow (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))) (.int (-1)))) (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208079
   description := "RUBI 8.9 #38"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:38" "8 Special functions/8.9 Product logarithm function.m#38"
@@ -592,7 +712,13 @@ def rule39 : CRule where
   conditions := [.ne (.var "m") (.int (-1)),
     .int (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
     .eq (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.int (-1)),
-    .gt (.int 0) (.app2 .mul (.var "c") (.pow (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))) (.int (-1))))]
+    .gt (.int 0) (.app2 .mul (.var "c") (.pow (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))) (.int (-1)))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208080
   description := "RUBI 8.9 #39"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:39" "8 Special functions/8.9 Product logarithm function.m#39"
@@ -609,7 +735,13 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))) (.int (-1)))))]
   independent := ["m", "c", "a", "n", "p", "d"]
   conditions := [.ne (.var "m") (.int (-1)),
-    .gt (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1)]
+    .gt (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208081
   description := "RUBI 8.9 #40"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:40" "8 Special functions/8.9 Product logarithm function.m#40"
@@ -626,7 +758,13 @@ def rule41 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))) (.int (-1)))))]
   independent := ["m", "c", "a", "n", "p", "d"]
   conditions := [.ne (.var "m") (.int (-1)),
-    .gt (.int 0) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))]
+    .gt (.int 0) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208082
   description := "RUBI 8.9 #41"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:41" "8 Special functions/8.9 Product logarithm function.m#41"
@@ -645,7 +783,12 @@ def rule43 : CRule where
   independent := ["m", "c", "a", "n", "p", "d"]
   conditions := [.ne (.var "m") (.int (-1)),
     .int (.var "m"),
-    .gt (.int 0) (.var "n")]
+    .gt (.int 0) (.var "n"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 208084
   description := "RUBI 8.9 #43"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:43" "8 Special functions/8.9 Product logarithm function.m#43"

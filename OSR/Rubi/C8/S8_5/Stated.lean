@@ -25,6 +25,7 @@ def rule1 : CRule where
   body := (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.var "b") (.int (-1)))))
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207958
   description := "RUBI 8.5 #1"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:1" "8 Special functions/8.5 Hyperbolic integral functions.m#1"
@@ -39,6 +40,7 @@ def rule2 : CRule where
   body := (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.var "b") (.int (-1)))))
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207959
   description := "RUBI 8.5 #2"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:2" "8 Special functions/8.5 Hyperbolic integral functions.m#2"
@@ -54,7 +56,10 @@ def rule5 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1)))))]
   independent := ["c", "d", "m", "a", "b"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207962
   description := "RUBI 8.5 #5"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:5" "8 Special functions/8.5 Hyperbolic integral functions.m#5"
@@ -70,7 +75,10 @@ def rule6 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1)))))]
   independent := ["c", "d", "m", "a", "b"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207963
   description := "RUBI 8.5 #6"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:6" "8 Special functions/8.5 Hyperbolic integral functions.m#6"
@@ -86,6 +94,7 @@ def rule7 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.int 2))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207964
   description := "RUBI 8.5 #7"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:7" "8 Special functions/8.5 Hyperbolic integral functions.m#7"
@@ -101,6 +110,7 @@ def rule8 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.int 2))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))]
   independent := ["a", "b"]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207965
   description := "RUBI 8.5 #8"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:8" "8 Special functions/8.5 Hyperbolic integral functions.m#8"
@@ -117,7 +127,8 @@ def rule9 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .sinh (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["m", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207966
   description := "RUBI 8.5 #9"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:9" "8 Special functions/8.5 Hyperbolic integral functions.m#9"
@@ -134,7 +145,8 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .cosh (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))]))))]
   independent := ["m", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207967
   description := "RUBI 8.5 #10"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:10" "8 Special functions/8.5 Hyperbolic integral functions.m#10"
@@ -152,7 +164,10 @@ def rule11 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.int 2))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207968
   description := "RUBI 8.5 #11"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:11" "8 Special functions/8.5 Hyperbolic integral functions.m#11"
@@ -170,7 +185,10 @@ def rule12 : CRule where
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])) (.int 2))))]
   independent := ["c", "d", "m", "a", "b"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 207969
   description := "RUBI 8.5 #12"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:12" "8 Special functions/8.5 Hyperbolic integral functions.m#12"
@@ -186,6 +204,8 @@ def rule15 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "b") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.app1 .sinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207970
   description := "RUBI 8.5 #13"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:13" "8 Special functions/8.5 Hyperbolic integral functions.m#13"
@@ -201,6 +221,8 @@ def rule16 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "b") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.app1 .cosh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207971
   description := "RUBI 8.5 #14"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:14" "8 Special functions/8.5 Hyperbolic integral functions.m#14"
@@ -218,7 +240,10 @@ def rule17 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207972
   description := "RUBI 8.5 #15"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:15" "8 Special functions/8.5 Hyperbolic integral functions.m#15"
@@ -236,7 +261,10 @@ def rule18 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207973
   description := "RUBI 8.5 #16"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:16" "8 Special functions/8.5 Hyperbolic integral functions.m#16"
@@ -254,7 +282,10 @@ def rule19 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207974
   description := "RUBI 8.5 #17"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:17" "8 Special functions/8.5 Hyperbolic integral functions.m#17"
@@ -272,7 +303,10 @@ def rule20 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207975
   description := "RUBI 8.5 #18"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:18" "8 Special functions/8.5 Hyperbolic integral functions.m#18"
@@ -288,6 +322,8 @@ def rule21 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "b") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.app1 .sinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207976
   description := "RUBI 8.5 #19"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:19" "8 Special functions/8.5 Hyperbolic integral functions.m#19"
@@ -303,6 +339,8 @@ def rule22 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "b") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.app1 .cosh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207977
   description := "RUBI 8.5 #20"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:20" "8 Special functions/8.5 Hyperbolic integral functions.m#20"
@@ -320,7 +358,10 @@ def rule23 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207978
   description := "RUBI 8.5 #21"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:21" "8 Special functions/8.5 Hyperbolic integral functions.m#21"
@@ -338,7 +379,10 @@ def rule24 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+    .gt (.var "m") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207979
   description := "RUBI 8.5 #22"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:22" "8 Special functions/8.5 Hyperbolic integral functions.m#22"
@@ -356,7 +400,10 @@ def rule25 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207980
   description := "RUBI 8.5 #23"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:23" "8 Special functions/8.5 Hyperbolic integral functions.m#23"
@@ -374,7 +421,10 @@ def rule26 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))))]
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"),
-    .gt (.int (-1)) (.var "m")]
+    .gt (.int (-1)) (.var "m"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 207981
   description := "RUBI 8.5 #24"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:24" "8 Special functions/8.5 Hyperbolic integral functions.m#24"
@@ -390,6 +440,10 @@ def rule27 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .sinh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int (-1)))))]
   independent := ["d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207982
   description := "RUBI 8.5 #25"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:25" "8 Special functions/8.5 Hyperbolic integral functions.m#25"
@@ -405,6 +459,10 @@ def rule28 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .cosh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int (-1)))))]
   independent := ["d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207983
   description := "RUBI 8.5 #26"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:26" "8 Special functions/8.5 Hyperbolic integral functions.m#26"
@@ -420,7 +478,13 @@ def rule30 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "SinhIntegral"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sinh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int (-1)))))]
   independent := ["e", "m", "d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207985
   description := "RUBI 8.5 #28"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:28" "8 Special functions/8.5 Hyperbolic integral functions.m#28"
@@ -436,7 +500,13 @@ def rule31 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "CoshIntegral"⟩ (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))]))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cosh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.int (-1)))))]
   independent := ["e", "m", "d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "m") (.int (-1))]
+  conditions := [.ne (.var "m") (.int (-1)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   priority := 207986
   description := "RUBI 8.5 #29"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:29" "8 Special functions/8.5 Hyperbolic integral functions.m#29"

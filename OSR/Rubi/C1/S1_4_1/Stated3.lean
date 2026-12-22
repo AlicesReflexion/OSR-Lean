@@ -24,6 +24,8 @@ def rule11 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m")) (.fn "u" (.args [(.var "x")]))))]
   independent := ["c", "m"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "m") (.int 0)]
   priority := 203144
   description := "RUBI 9.1 #13"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:13" "9 Miscellaneous/9.1 Integrand simplification rules.m#13"

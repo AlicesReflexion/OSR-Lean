@@ -19,10 +19,10 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 
 theorem rule6_v2fractional_real : CRule.HoldsFX rule6.heads rule6 .real :=
-  ⟨by simp [Supported, rule6.heads, Heads.polyQ, Heads.exponent], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
+  ⟨by simp [Supported, rule6.heads, Heads.polyQ, Heads.coefficient, Heads.exponent], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
 
 theorem rule6_v2fractional_complex : CRule.HoldsFX rule6.heads rule6 .complex :=
-  ⟨by simp [Supported, rule6.heads, Heads.polyQ, Heads.exponent], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
+  ⟨by simp [Supported, rule6.heads, Heads.polyQ, Heads.coefficient, Heads.exponent], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
 
 end
 

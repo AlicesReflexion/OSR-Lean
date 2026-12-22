@@ -26,7 +26,10 @@ def rule29 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.pow (.int 2) (.int (-1))))) (.pow (.fn "e" (.args [(.var "c"), (.var "d")])) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .ne (.fn "e" (.args [(.var "c"), (.var "d")])) (.int 0)]
+    .ne (.fn "e" (.args [(.var "c"), (.var "d")])) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 203862
   description := "RUBI 4.1.1.1 #32"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:32" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#32"
@@ -44,7 +47,10 @@ def rule30 : CRule where
   substs := [("I1", (.app2 .mul (.app1 .tan (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.pow (.int 2) (.int (-1))))) (.pow (.fn "e" (.args [(.var "c"), (.var "d")])) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .ne (.fn "e" (.args [(.var "c"), (.var "d")])) (.int 0)]
+    .ne (.fn "e" (.args [(.var "c"), (.var "d")])) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 203863
   description := "RUBI 4.1.1.1 #33"
   provenance := migratedList "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:33" "4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m#33"

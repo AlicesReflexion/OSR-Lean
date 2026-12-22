@@ -26,7 +26,11 @@ def rule39 : CRule where
   independent := ["A", "B", "e", "f", "a", "b"]
   conditions := [.gt (.var "b") (.int 0),
     .gt (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2)))) (.int 0),
-    .eq (.var "A") (.var "B")]
+    .eq (.var "A") (.var "B"),
+    .ne (.var "A") (.int 0),
+    .ne (.var "B") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "a") (.int 0)]
   priority := 204207
   description := "RUBI 4.1.3.1 #39"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):39" "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#39"

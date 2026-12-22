@@ -36,7 +36,7 @@ theorem rule2_holdsF (K : PowerCalc I P) (ec : ExpIntegralECalc I Eₙ Dₙ) :
     K.pow_neg_one] at hcs hF ⊢
   generalize env "m" = m, env "n" = n, env "b" = b at *
   obtain ⟨hp, hD⟩ := hF
-  obtain ⟨hmn, hk, hm⟩ := hcs
+  obtain ⟨hmn, hk, hm, -⟩ := hcs
   have hD1 : ∀ᶠ v in 𝓝 t, b * v ∈ Dₙ (n + 1) := hD.mono fun v => ec.add_one m n hmn hk hm _
   have hp1 : ∀ᶠ v in 𝓝 t, P.powDefined v (m + -1) := hp.mono fun v hv => by
     simpa using K.shift_defined v m (-1) hv
@@ -66,7 +66,7 @@ theorem rule4_holdsF (K : PowerCalc I P) (ec : ExpIntegralECalc I Eₙ Dₙ) (oc
     K.pow_neg_one] at hcs hF ⊢
   generalize env "m" = m, env "n" = n, env "b" = b at *
   obtain ⟨hp, hD⟩ := hF
-  have hm : m + 1 ≠ 0 := fun h => oc _ _ hcs.2.2 (eq_neg_of_add_eq_zero_left h)
+  have hm : m + 1 ≠ 0 := fun h => oc _ _ hcs.2.2.1 (eq_neg_of_add_eq_zero_left h)
   have hD1 : ∀ᶠ v in 𝓝 t, b * v ∈ Dₙ (n + -1) := hD.mono fun v => ec.sub_one n _
   have hp1 : ∀ᶠ v in 𝓝 t, P.powDefined v (m + 1) := hp.mono fun v hv => by
     simpa using K.shift_defined v m 1 hv
@@ -108,7 +108,7 @@ theorem rule15_holdsF (K : PowerCalc I P) (ic : IntegralCalc I ⟨"rubi1", "ExpI
   simp [rule15, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, ic.head, ic.dom,
     K.pow_two, K.pow_neg_one] at hcs hF ⊢
   generalize env "m" = m, env "b" = b at *
-  have hm := h1 m hcs.2
+  have hm := h1 m hcs.2.1
   obtain ⟨hp, hD⟩ := hF
   have hp1 : ∀ᶠ v in 𝓝 t, P.powDefined v (m + 1) := hp.mono fun v hv => by
     simpa using K.shift_defined v m 1 hv

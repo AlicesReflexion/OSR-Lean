@@ -26,7 +26,11 @@ def rule1 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.fn "Pn" (.args [(.app2 .mul (.app2 .add (.var "x") (.app2 .mul (.int (-1)) (.var "g"))) (.pow (.var "h") (.int (-1))))])) (.var "p"))))]
   substs := [("I1", (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))))]
   independent := ["g", "h", "m", "p"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])]
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args []),
+    .ne (.var "g") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203118
   description := "RUBI 1.3.4 #1"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:1" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#1"
@@ -45,7 +49,9 @@ def rule2 : CRule where
   independent := ["u0", "u1", "m", "p"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args []),
     .ne (.var "u0") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203119
   description := "RUBI 1.3.4 #2"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:2" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#2"
@@ -64,7 +70,12 @@ def rule3 : CRule where
   independent := ["g", "h", "m", "p", "q"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []))]
+    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])),
+    .ne (.var "g") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203120
   description := "RUBI 1.3.4 #3"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:3" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#3"
@@ -85,7 +96,10 @@ def rule4 : CRule where
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])),
     .ne (.var "u0") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0)]
   priority := 203121
   description := "RUBI 1.3.4 #4"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:4" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#4"
@@ -106,7 +120,13 @@ def rule5 : CRule where
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Rn" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Rn" (.args [(.var "x")]))]) (.args []))]
+    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Rn" (.args [(.var "x")]))]) (.args [])),
+    .ne (.var "g") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 203122
   description := "RUBI 1.3.4 #5"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:5" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#5"
@@ -129,7 +149,11 @@ def rule6 : CRule where
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Rn" (.args [(.var "x")]))]) (.args [])),
     .ne (.var "u0") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "r") (.int 0)]
   priority := 203123
   description := "RUBI 1.3.4 #6"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:6" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#6"
@@ -146,7 +170,11 @@ def rule9 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.fn "Pn" (.args [(.app2 .mul (.app2 .add (.var "x") (.app2 .mul (.int (-1)) (.var "g"))) (.pow (.var "h") (.int (-1))))])) (.var "p"))))]
   substs := [("I1", (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))))]
   independent := ["g", "h", "m", "p"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args [])]
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args []),
+    .ne (.var "g") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203124
   description := "RUBI 1.3.4 #9"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:9" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#9"
@@ -165,7 +193,9 @@ def rule10 : CRule where
   independent := ["u0", "u1", "m", "p"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pn" (.args [(.var "x")]))]) (.args []),
     .ne (.var "u0") (.int 0),
-    .ne (.var "u1") (.int 0)]
+    .ne (.var "u1") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "p") (.int 0)]
   priority := 203125
   description := "RUBI 1.3.4 #10"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:10" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#10"
@@ -186,7 +216,9 @@ def rule11 : CRule where
     .gt (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "v" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 0)])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "v" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.int 0),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [])) (.int 2),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0)]
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 203126
   description := "RUBI 1.3.4 #11"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:11" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#11"

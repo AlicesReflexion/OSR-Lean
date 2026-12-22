@@ -34,7 +34,7 @@ theorem rule4_holdsF (K : PowerCalc I P) (gc : IncompleteGammaCalc I Γ Dₐ) :
   generalize env "n" = n, env "b" = b at *
   obtain ⟨hD, hx⟩ := hF
   have ht : t ≠ 0 := K.ne_of_closed_neg_one hx.self_of_nhds
-  have hD1 := gc.sub_one n hcs.1 hcs.2
+  have hD1 := gc.sub_one n hcs.1 hcs.2.1
   refine ⟨by simp [hD1, hx], fun Φ hΦ => ⟨by simp [hD1], ?_⟩⟩
   obtain ⟨g', hg, hs⟩ := gc.step _ _ (hD1 (b * t))
   have H := (hg.comp t ((hasDerivAt_id' t).const_mul b)).fun_neg.fun_add (hΦ.const_mul (n + -1))
@@ -59,7 +59,7 @@ theorem rule5_holdsF (K : PowerCalc I P) (gc : IncompleteGammaCalc I Γ Dₐ) (o
   generalize env "n" = n, env "b" = b at *
   obtain ⟨hD, hx⟩ := hF
   have ht : t ≠ 0 := K.ne_of_closed_neg_one hx.self_of_nhds
-  have hn : n ≠ 0 := oc _ _ hcs.2
+  have hn : n ≠ 0 := oc _ _ hcs.2.1
   have hD1 : ∀ᶠ v in 𝓝 t, b * v ∈ Dₐ (n + 1) := hD.mono fun v => gc.add_one n _
   refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
   obtain ⟨g', hg, hs⟩ := gc.step _ _ hD.self_of_nhds

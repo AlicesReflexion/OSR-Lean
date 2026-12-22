@@ -26,7 +26,8 @@ def rule6 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1))))) (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticE"⟩ (.args [(.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app1 .arctan (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")))), (.int 2)])))
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 200393
   description := "RUBI 1.1.3.1 #8"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:8" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#8"
@@ -42,7 +43,8 @@ def rule20 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 1) (.pow (.int 4) (.int (-1))))) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticE"⟩ (.args [(.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app1 .arcsin (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")))), (.int 2)])))
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1))))]
+    .gt (.int 0) (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))),
+    .ne (.var "b") (.int 0)]
   priority := 200407
   description := "RUBI 1.1.3.1 #26"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:26" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#26"
@@ -58,7 +60,8 @@ def rule23 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1))))) (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticF"⟩ (.args [(.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app1 .arctan (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")))), (.int 2)])))
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0)]
+    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0),
+    .ne (.var "b") (.int 0)]
   priority := 200410
   description := "RUBI 1.1.3.1 #29"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:29" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#29"
@@ -74,7 +77,8 @@ def rule24 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1))))) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticF"⟩ (.args [(.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app1 .arcsin (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")))), (.int 2)])))
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1))))]
+    .gt (.int 0) (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))),
+    .ne (.var "b") (.int 0)]
   priority := 200411
   description := "RUBI 1.1.3.1 #30"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:30" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#30"
