@@ -33,6 +33,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
 public import OSR.Toolkit.ReciprocalSubstitution
+public import OSR.Toolkit.QuotientWeight
 
 @[expose] public section
 noncomputable section
@@ -494,6 +495,83 @@ theorem rule50_fractional_real : CRule.HoldsF rule50 .real :=
 
 theorem rule50_fractional_complex : CRule.HoldsF rule50 .complex :=
   rule50_substF PowerCalc.complex PowerAlg.complex PowerReciprocal.complex
+
+end
+
+/-! Rules of 1.1.3 and 4.1.3 with one more condition over ℝ -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rule39_nondegenerate_fractional_real : CRule.HoldsF rule39_nondegenerate .real :=
+  antiderivSubstHoldsF_deriv (by decide) fun env H₀ => by
+    have ha₀ : env "a" ≠ 0 := value_ne_zero (e := .var "a") (H₀ _ (List.mem_of_getElem? (i := 1)
+      rfl))
+    have hb₀ : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 2)
+      rfl))
+    have hn₀ : env "n" ≠ 0 := value_ne_zero (e := .var "n") (H₀ _ (List.mem_of_getElem? (i := 3)
+      rfl))
+    have he : (∃ k : ℤ, env "n" * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, env "n" = k :=
+      (show CondF Interp.real PowerExt.real env (.or (.int (.app2 .mul (.var "n") (.pow (.int 2)
+        (.int (-1))))) (.nint (.var "n"))) from (H₀ _ (List.mem_of_getElem? (i := 5) rfl))).imp
+        (fun h => by simpa [evalF, RealRule.pow_eq, Real.rpow_neg_one] using RealRule.int h) fun h
+          => RealRule.not_int (e := .var "n") h
+    have hp : (env "n")⁻¹ + env "p" = 0 := by
+      have := (H₀ _ (List.mem_of_getElem? (i := 0) rfl))
+      simp only [CondF, evalF, RealRule.pow_eq, RealRule.casts, Real.rpow_neg_one, one_mul] at this
+      simpa using this.2.2
+    refine ⟨fun w => (env "n")⁻¹ * (w ^ (1 : ℝ) * (w ^ env "n") ^ env "p" * (w ^ (0 : ℝ))⁻¹), fun v
+      => v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹, fun v hF => ?_⟩
+    dsimp only [rule39_nondegenerate] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
+      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
+      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true] at hF ⊢
+    obtain ⟨k₁, k₂⟩ := hF
+    have hv : v ≠ 0 := k₁.elim (fun h => h.ne') fun h => h.1
+    have hP := RealRule.even_pow_pos he k₁
+    have hQ : env "a" + env "b" * v ^ env "n" ≠ 0 := k₂.elim (fun h => h.ne') fun h => h.1
+    obtain ⟨q₁, q₂⟩ := RealRule.quotient_rpow hP k₂
+    have hy : v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹ ≠ 0 := mul_ne_zero hP.ne'
+      (inv_ne_zero hQ)
+    have q₃ : (v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹) ^ env "p" ≠ 0 := fun h =>
+      (Real.rpow_pos_of_pos hP (env "p")).ne' (by rw [← q₁, h, zero_mul])
+    have hD := RealRule.hasStrictDerivAt_quotient (a := env "a") (b := env "b") (n := env "n") hv hQ
+    have hD₀ : env "n" * v ^ env "n" * v⁻¹ * env "a" * ((env "a" + env "b" * v ^ env "n") ^ 2)⁻¹ ≠ 0
+      := mul_ne_zero (mul_ne_zero
+      (mul_ne_zero (mul_ne_zero hn₀ hP.ne') (inv_ne_zero hv)) ha₀) (inv_ne_zero (pow_ne_zero 2 hQ))
+    have e₁ : 1 + -1 * env "b" * (v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹) = env "a" *
+      (env "a" + env "b" * v ^ env "n")⁻¹ := by
+      field_simp
+      ring
+    have h₁ : env "a" * (env "a" + env "b" * v ^ env "n")⁻¹ ≠ 0 := mul_ne_zero ha₀ (inv_ne_zero hQ)
+    have k₃ : 0 < v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹ ∨ v ^ env "n" * (env "a" + env
+      "b" * v ^ env "n")⁻¹ ≠ 0 ∧
+        ∃ k : ℤ, env "p" + 1 = k := q₂.imp_right fun h => ⟨h.1, h.2.imp' (· + 1) fun k h => by
+      rw [h]
+      push_cast
+      rfl⟩
+    have h₂ : (0 : ℝ) = 1 + env "n" * env "p" := by
+      field_simp at hp
+      linarith
+    rw [e₁, Real.rpow_add_one hy]
+    refine ⟨RealRule.hasDerivAt_weight hv hP.ne' (by simp) h₂, ⟨k₁, k₁, hQ⟩, fun E hE hx => ?_,
+      ⟨k₃, mul_ne_zero (mul_ne_zero q₃ hy) h₁⟩, _, hD, hD₀, ?_⟩
+    · rw [hx, hE "a" (by decide) (by decide), hE "b" (by decide) (by decide), hE "n" (by decide) (by
+      decide), hE "p" (by decide) (by decide)]
+      refine ⟨⟨⟨⟨k₁, k₂⟩, ⟨k₁, k₁, hQ⟩, q₂⟩, hn₀⟩, ?_⟩
+      rw [← q₁, Real.rpow_one, Real.rpow_zero]
+      ring
+    · rw [← q₁, Real.rpow_one, Real.rpow_zero]
+      generalize (v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹) ^ env "p" = Z at *
+      generalize (env "a" + env "b" * v ^ env "n") ^ env "p" = R at *
+      generalize env "a" + env "b" * v ^ env "n" = Q at *
+      have := hP.ne'
+      generalize v ^ env "n" = P at *
+      field_simp
 
 end
 
