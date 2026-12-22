@@ -60,6 +60,7 @@ import json
 import pathlib
 import re
 import sys
+from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -143,10 +144,10 @@ UNSUPPORTED_WHY = {
                 "written, not only on its value",
     "IntPart": "IntPart[u] is the sum of the integer terms of u, which depends on how u is written, "
                "not only on its value",
+    "HypergeometricPFQ": "uses HypergeometricPFQ with more upper than lower parameters, which has a cut "
+                         "from z = 1 and no semantics in OSR",
     "PiecewiseLinearQ": "PiecewiseLinearQ[u, x] says that the derivative of u is constant between "
                         "jumps, which the rule needs and OSR has no condition for",
-    "Hypergeometric2F1": "uses Hypergeometric2F1; Mathlib has its power series (convergent for "
-                         "|z| < 1) but not Rubi's analytic continuation, and v1 has no symbol for it",
 }
 
 # ---- core v2 (docs/core-v2.md)
@@ -188,6 +189,8 @@ HEADS = {
     "rubi1#BesselJ": ("OSR.Heads.besselJ", "OSR.Heads.BesselJ", ("real", "complex")),
     "rubi1#HypergeometricPFQ": ("OSR.Heads.hypergeometricPFQ", "OSR.Heads.HypergeometricPFQ",
                                 ("real", "complex")),
+    "rubi1#Hypergeometric2F1": ("OSR.Heads.hypergeometric2F1", "OSR.Heads.Hypergeometric2F1",
+                                ("real", "complex")),
     "nums1#gamma": ("OSR.Heads.eulerGamma", "OSR.Heads.EulerGamma", ("real", "complex")),
     "calculus1#diff": ("OSR.Heads.derivative", "OSR.Heads.Derivative", ("real", "complex")),
 }
@@ -225,6 +228,10 @@ def _by_parts(section: str, function: str, factor: str) -> dict:
 EXCLUDED_POINTS = {
     **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
     **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
+    "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:10": (
+        ["Cos[Add[c, Multiply[d, x]]]"],
+        "RUBI's result has the factor cos(c + d x)/Sqrt[cos(c + d x)^2], which changes sign and has no "
+        "value where cos(c + d x) = 0, although (b sin(c + d x))^n can have one."),
     "rubi:8 Special functions/8.10 Bessel functions:3": (
         ["Add[a, Multiply[b, x]]"],
         "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "
@@ -578,6 +585,38 @@ def _v1_view(ctx: Ctx) -> Ctx:
     return v
 
 
+def is_successor(c, b) -> bool:
+    """Whether c = b + 1, for terms that are polynomials in their other subterms."""
+    def poly(t) -> dict:
+        if isinstance(t, list) and t[0] == "Add":
+            out: dict = {}
+            for u in t[1:]:
+                for k, v in poly(u).items():
+                    out[k] = out.get(k, 0) + v
+            return {k: v for k, v in out.items() if v}
+        if isinstance(t, list) and t[0] == "Multiply":
+            out = {(): Fraction(1)}
+            for u in t[1:]:
+                p, new = poly(u), {}
+                for k, v in out.items():
+                    for l, w in p.items():
+                        m = tuple(sorted(k + l))
+                        new[m] = new.get(m, 0) + v * w
+                out = {k: v for k, v in new.items() if v}
+            return out
+        try:
+            n = Fraction(str(t))
+        except ValueError:
+            if isinstance(t, list) and t[0] == "Power" and t[2] in (-1, "-1"):
+                try:
+                    return {(): 1 / Fraction(str(t[1]))}
+                except ValueError:
+                    pass
+            return {(repr(t),): Fraction(1)}
+        return {(): n} if n else {}
+    return poly(c) == poly(["Add", b, "1"])
+
+
 def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
     """Core v2 readings of a compound term, or None for the v1 reading."""
     c = lambda u: conv(u, ctx, in_result, point)  # noqa: E731
@@ -607,6 +646,11 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         if len(upper) > len(lower):
             raise Unsupported(head, f"{head} with more upper than lower parameters")
         return ("head", "rubi1#" + head, [("int", len(upper))] + [c(a) for a in upper + lower + [args[2]]])
+    if head == "Hypergeometric2F1" and len(args) == 4:
+        # OSR/Heads/Hypergeometric2F1.lean defines it for c = b + 1 and c = a + 1
+        if not (is_successor(args[2], args[1]) or is_successor(args[2], args[0])):
+            raise Unsupported(head, f"{head}[a, b, c, z] with c neither a + 1 nor b + 1")
+        return ("head", "rubi1#" + head, [c(a) for a in args])
     if head in ("PolynomialQuotient", "PolynomialRemainder") and len(args) == 3 and is_x(args[2], ctx):
         return ("bind", "rubi1#" + head, ctx.x, [c(args[0]), c(args[1])], [("var", ctx.x)])
     if head in ("Coeff", "Coefficient") and len(args) == 3 and is_x(args[1], ctx) and not (
