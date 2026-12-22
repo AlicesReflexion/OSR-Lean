@@ -35,7 +35,8 @@ VALUES = {
 }
 # RUBI's rules whose FreeQ test leaves out an exponent: rule -> the exponent.
 NOT_FREE = {"4.5.9 #25": "p", "4.5.9 #26": "p", "3.4 #33": "q", "3.4 #38": "q", "5.3.2 #23": "m",
-            "5.3.2 #24": "m", "1.1.2.9 #154": "p", "1.2.1.3 #8": "p", "1.2.1.3 #153": "p", "1.2.3.4 #89": "q"}
+            "5.3.2 #24": "m", "1.1.2.9 #154": "p", "1.2.1.3 #8": "p", "1.2.1.3 #153": "p", "1.2.3.4 #89": "q",
+            "9.2 #16": "n"}
 # RUBI's rules whose result names a symbol u that the pattern does not bind.
 STRAY_FACTOR = {"4.1.9 #3", "4.1.9 #4", "4.5.9 #3", "4.5.9 #4"}
 # Rules whose converted form lost the Int of the result (and the F of MemberQ in the last two).
@@ -390,6 +391,16 @@ class Readings(Shapes):
             self.R = rewrite(self.R, lambda t: 1 if t == "u" else t)
             self.note("correction: the residual integrand of RUBI's rule has the factor u, which its pattern "
                       "does not bind, so RUBI's result contains the symbol u; stated without it.")
+
+    def misprint(self):
+        """8.1 #69: the condition for g + h x to be a multiple of d + e x."""
+        if self.key == "8.1 #69":
+            c = next(c for c in self.cs if c[0] == "EqQ")
+            self.cs[self.cs.index(c)] = term("EqQ[e*g - d*h, 0]")
+            self.cs.append(["FreeQ", ["List", "h"], self.x])
+            self.note(f"correction: RUBI's rule has {infix(c)} and no FreeQ test for h, and its result does not "
+                      "contain h. The result is right where g + h x is a multiple of d + e x, that is, where "
+                      "e g - d h = 0; stated with that condition and with h free of x.")
 
     def two_forms(self):
         """9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]."""
@@ -944,7 +955,7 @@ class Readings(Shapes):
         first = (self.terms, self.unevaluated, self.guard_integral, self.lost_int, self.constants, self.locals_first,
                  self.flatten, self.positive_index, self.weaker, self.earlier, self.integrals_of_sums, self.root_of_quotient,
                  self.symbolic_roots, self.unit_powers, self.written_twice, self.alternatives, self.missing_freeq,
-                 self.stray_factor, self.two_forms, self.common_factor, self.rational_root, self.lowest_power,
+                 self.stray_factor, self.misprint, self.two_forms, self.common_factor, self.rational_root, self.lowest_power,
                  self.divides, self.derivative_divides, self.bound_wildcards, self.polylog_argument,
                  self.constant_difference, self.named_functions, self.piecewise_linear, self.rational_functions,
                  self.derived_factor, self.linear_pairs, self.quotient_of_linears, self.generalized_remainder, self.integers,

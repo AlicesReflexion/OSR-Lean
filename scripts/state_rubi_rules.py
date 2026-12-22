@@ -2094,7 +2094,9 @@ def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | N
     """The rule with the readings of scripts/rubi_readings.py, or the reason why it has none."""
     if reason.what in PROGRAMS or reason.what in SPECIAL_FUNCTIONS - {"Binomial", "Factorial"}:
         raise reason
-    return translate(*src, v2=True, shapes=True, earlier=earlier, readings=legacy)
+    d = translate(*src, v2=True, shapes=True, earlier=earlier, readings=legacy)
+    d["conditions"] = without_repeats(d["conditions"])
+    return d
 
 
 def translate_rule(src, legacy: str) -> dict:
@@ -2120,6 +2122,19 @@ def translate_rule(src, legacy: str) -> dict:
     if legacy in EXCLUDED_POINTS:
         exclude_points(d, *EXCLUDED_POINTS[legacy])
     return d
+
+
+def without_repeats(conditions: list) -> list:
+    """The conditions, each once, and each alternative of a condition once."""
+    def literals(c):
+        return literals(c[1]) + literals(c[2]) if c[0] == "or" else [c]
+    out = []
+    for c in conditions:
+        lits = list({repr(l): l for l in literals(c)}.values())
+        for l in lits[1:]:
+            lits[0] = ("or", lits[0], l)
+        out.append(lits[0])
+    return list({repr(c): c for c in out}.values())
 
 
 def exclude_points(d: dict, terms: list, why: str) -> None:
