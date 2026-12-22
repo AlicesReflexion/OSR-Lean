@@ -188,3 +188,8 @@ integration.rubi_1_1_2_2_r29	complex	The conditions say -1 < p < 0, p is not -1/
 integration.rubi_1_1_4_1_r4	complex	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive. An order condition over ℂ says that both sides are real.
 integration.rubi_4_1_5_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_1_5_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_6_r15	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_6_r16	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_1_6_r17	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r15	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.

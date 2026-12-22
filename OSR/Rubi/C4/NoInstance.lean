@@ -9,12 +9,14 @@ public import OSR.Rubi.C4.S4_1_5.Stated3
 public import OSR.Rubi.C4.S4_1_5.Stated4
 public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.C4.S4_1_6.Stated3
+public import OSR.Rubi.C4.S4_1_6.Stated4
 public import OSR.Rubi.C4.S4_3_10.Proofs1
 public import OSR.Rubi.C4.S4_3_10.Stated
 public import OSR.Rubi.C4.S4_3_10.Stated2
 public import OSR.Rubi.C4.S4_3_1_1.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Stated2
+public import OSR.Rubi.C4.S4_3_1_2.Stated3
 public import OSR.Rubi.C4.S4_3_2_1.Stated
 public import OSR.Rubi.C4.S4_3_3_1.Proofs1
 public import OSR.Rubi.C4.S4_3_3_1.Stated
@@ -207,6 +209,18 @@ theorem rule18_no_real_instance : rule18.NoRealInstance [] := by
   have eq : env "a" = -√(env "b"^2 + env "c"^2) := by linarith
   exact h0 (by rw [eq]; linarith [r2, neg_sq (√(env "b"^2 + env "c"^2))])
 
+theorem rule21_no_real_instance : rule21.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 6) rfl)
+
+theorem rule22_no_real_instance : rule22.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 5) rfl)
+
+theorem rule23_no_real_instance : rule23.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 5) rfl)
+
 end OSR.Rubi.S4_1_6
 
 namespace OSR.Rubi.S4_3_1_1
@@ -308,6 +322,14 @@ theorem rule33_no_real_instance : rule33.NoRealInstance [] :=
 theorem rule7_no_real_instance : rule7.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 6) rfl)
+
+theorem rule11_no_real_instance : rule11.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 6) rfl)
+
+theorem rule15_no_real_instance : rule15.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 30) rfl)
 
 end OSR.Rubi.S4_3_1_2
 
