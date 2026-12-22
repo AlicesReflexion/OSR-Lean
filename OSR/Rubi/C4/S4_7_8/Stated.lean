@@ -136,6 +136,8 @@ def rule49_sinXLogTimesLog : CRule where
   body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.sin Toolkit.Statements.Helpers.xLog) (Toolkit.Statements.Helpers.integrationRec_ln (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Toolkit.Statements.Helpers.integrationRec_x))
   result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.cos Toolkit.Statements.Helpers.xLog)) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "a"))) (Toolkit.Statements.Helpers.neg (Toolkit.Statements.Helpers.integrationRec_v "I1"))
   integrals := [("I1", Toolkit.Statements.Helpers.sin Toolkit.Statements.Helpers.xLog)]
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   independent := ["a", "b"]; priority := 220
   description := "Antiderivative of sin(a x log(b x)) log(b x)"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.integrationRec_trigLog}:45" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#45"
@@ -147,6 +149,8 @@ def rule50_cosXLogTimesLog : CRule where
   body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.cos Toolkit.Statements.Helpers.xLog) (Toolkit.Statements.Helpers.integrationRec_ln (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Toolkit.Statements.Helpers.integrationRec_x))
   result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.sin Toolkit.Statements.Helpers.xLog) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "a"))) (Toolkit.Statements.Helpers.neg (Toolkit.Statements.Helpers.integrationRec_v "I1"))
   integrals := [("I1", Toolkit.Statements.Helpers.cos Toolkit.Statements.Helpers.xLog)]
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
   independent := ["a", "b"]; priority := 230
   description := "Antiderivative of cos(a x log(b x)) log(b x)"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.integrationRec_trigLog}:46" "4 Trig functions/4.7 Miscellaneous/4.7.8 u trig(a+b log(c x^n))^p.m#46"

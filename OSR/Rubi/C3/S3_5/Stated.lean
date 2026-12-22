@@ -182,6 +182,11 @@ def rule4 : CRule where
   x := "x"; body := Toolkit.Statements.Helpers.integration_mul Helpers.logLogLinear (Toolkit.Statements.Helpers.integration_inv Toolkit.Statements.Helpers.integration_x)
   result := Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul Toolkit.Statements.Helpers.integration_logDxn Helpers.logLogLinear) (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_v "n")))
     (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (.int (-1)) (Toolkit.Statements.Helpers.integration_v "b")) (Toolkit.Statements.Helpers.integration_v "p")) (Toolkit.Statements.Helpers.integration_ln Toolkit.Statements.Helpers.integration_x))
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "n", "p"]; priority := 40
   description := "Antiderivative of (a + b log(c log(d x^n)^p))/x"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.integration_logMisc}:2" "3 Logarithms/3.5 Miscellaneous logarithms.m#2"
@@ -202,6 +207,10 @@ def rule3_logPowerLog : CRule where
   x := "x"; body := Helpers.logLog
   result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.integrationRec_x Helpers.logLog) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "n")) (Toolkit.Statements.Helpers.integrationRec_v "p")) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
   integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_logDxn))]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
   independent := ["c", "d", "n", "p"]; priority := 200
   description := "Integration by parts of log(c log(d x^n)^p)"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.integrationRec_logMisc}:1" "3 Logarithms/3.5 Miscellaneous logarithms.m#1"

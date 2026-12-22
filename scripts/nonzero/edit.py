@@ -58,7 +58,12 @@ def set_conditions(b: Block, value: str) -> str:
             end -= 1
         return text[:m.end()] + value + text[end:]
     if re.search(r"CRule\s+where\b", text):
-        return text.replace("\n  priority :=", f"\n  conditions := {value}\n  priority :=", 1)
+        first = "priority" if "\n  priority :=" in text else "independent"
+        out = re.sub(rf"\n  (?={first} :=)",
+                     lambda _: f"\n  conditions := {value}\n  ", text, count=1)
+        if out == text:
+            raise ValueError(f"no place for the conditions of {b.name}")
+        return out
     if WITH.search(text):
         k = text.rindex("}")
         return text[:k].rstrip() + f",\n  conditions := {value} }}" + text[k + 1:]

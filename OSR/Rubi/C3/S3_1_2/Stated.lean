@@ -166,6 +166,9 @@ def rule1_logLinearOverX : CRule where
   x := "x"; body := Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.logCxn "c" "n"))) (Toolkit.Statements.Helpers.integration_inv Toolkit.Statements.Helpers.integration_x)
   result := Toolkit.Statements.Helpers.integration_mul (.pow (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.logCxn "c" "n"))) (.int 2))
     (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (.int 2) (Toolkit.Statements.Helpers.integration_v "b")) (Toolkit.Statements.Helpers.integration_v "n")))
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
   independent := ["a", "b", "c", "n"]; priority := 30
   description := "Antiderivative of (a + b log(c x^n))/x"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.logMono}:1" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#1"

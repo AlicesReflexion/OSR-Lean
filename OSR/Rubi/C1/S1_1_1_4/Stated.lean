@@ -290,6 +290,12 @@ def listRule17_linearFactorOverLinear : CRule where
   result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "h") (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "b"))) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
     (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") (Toolkit.Statements.Helpers.integrationRec_v "g")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "a")) (Toolkit.Statements.Helpers.integrationRec_v "h"))) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "b"))) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
   integrals := [("I1", Toolkit.Statements.Helpers.twoPow), ("I2", Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.twoPow (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "a") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Toolkit.Statements.Helpers.integrationRec_x))))]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "h") (.int 0),
+    .ne (.var "b") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "h", "n", "p"]; priority := 410
   description := "Split (g + h x)/(a + b x) under the integral"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.lin4}:17" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#17"

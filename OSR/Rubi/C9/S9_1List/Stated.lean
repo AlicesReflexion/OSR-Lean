@@ -50,6 +50,9 @@ def listRule9_constantTimesLinear : CRule where
   body := Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "c") Toolkit.Statements.Helpers.integration_x))
   result := Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "a") (.pow (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "c") Toolkit.Statements.Helpers.integration_x)) (.int 2)))
     (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_mul (.int 2) (Toolkit.Statements.Helpers.integration_v "c")))
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0)]
   independent := ["a", "b", "c"]; priority := 60
   description := "Antiderivative of a constant times a linear function"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Toolkit.Statements.Helpers.simplification}:9" "9 Miscellaneous/9.1 Integrand simplification rules.m#9"
