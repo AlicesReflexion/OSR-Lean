@@ -89,6 +89,103 @@ theorem rule78_v2fractional_real : CRule.HoldsFX rule78.heads rule78 .real :=
 theorem rule78_v2fractional_complex : CRule.HoldsFX rule78.heads rule78 .complex :=
   ⟨by simp [Supported, rule78.heads], fun E _ => rule78_linear (Laws.complexWith E)⟩
 
+theorem rule7_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule7, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, -, H1, H2, ⟨k2, rfl⟩, H3⟩ := hc
+  obtain ⟨H4, H5, H6⟩ := hF
+  have hp1 := L.int_pow (v := a + b * x) (e := (k1 : 𝕜)) (r := (a + b
+      * x) ^ k1) k1 (L.pow.ne_zero _ _ H5)
+      (by ring) (rfl)
+  have hp2 := L.int_pow (v := a + b * x) (e := (k1 : 𝕜) * (k2 : 𝕜)) (r := (a + b * x) ^ (k1
+      * k2)) (k1 * k2) ((L.pow.ne_zero _ _ H5))
+      (by push_cast; ring) (rfl)
+  simp only [hp1.2, hp2.2] at H6 ⊢
+  have hz1 : ((a + b * x) ^ k1) ^ k2 = (a + b * x) ^ (k1 * k2) := by
+    rw [← zpow_mul, show k1 * k2 = k1 * k2 by ring]
+  have hp3 := L.int_pow (v := (a + b * x) ^ k1) (e := (k2 : 𝕜)) (r := (a + b * x) ^ (k1
+      * k2)) k2 (L.pow.ne_zero _ _ H6)
+      (by ring) (hz1)
+  simp only [hp3.2, and_true]
+  exact ⟨H4, hp2.1⟩
+
+theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real :=
+  ⟨by simp [Supported, rule7.heads], fun E _ => rule7_linear (Laws.realWith E)⟩
+
+theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
+  ⟨by simp [Supported, rule7.heads], fun E _ => rule7_linear (Laws.complexWith E)⟩
+
+theorem rule30_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule30, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.cast_zero] at hc hF ⊢
+  generalize env "r" = r, env "p" = p at *
+  obtain ⟨-, ⟨k1, rfl⟩, ⟨k2, rfl⟩, Hg1, H1⟩ := hc
+  obtain ⟨⟨⟨H2, H3⟩, H4⟩, H5⟩ := hF
+  have hp1 := L.int_pow (v := x) (e := (k2 : 𝕜)) (r := x ^ k2) k2 (L.pow.ne_zero _ _ H2)
+      (by ring) (rfl)
+  have hp2 := L.int_pow (v := x) (e := (k1 : 𝕜) * (k2 : 𝕜)) (r := x ^ (k1 * k2)) (k1
+      * k2) ((L.pow.ne_zero _ _ H2))
+      (by push_cast; ring) (rfl)
+  simp only [hp1.2, hp2.2] at H4 ⊢
+  have hz1 : (x ^ k2) ^ k1 = x ^ (k1 * k2) := by
+    rw [← zpow_mul, show k2 * k1 = k1 * k2 by ring]
+  have hn1 : I.ext.fn "Px" [x] ≠ 0 := fun h => (L.pow.ne_zero _ _ H4) (by linear_combination x ^ k2 * h)
+  have hp3 := L.int_pow (v := x ^ k2 * I.ext.fn "Px" [x]) (e := (k1 : 𝕜)) (r := x ^ (k1 * k2)
+      * I.ext.fn "Px" [x] ^ k1) k1 (L.pow.ne_zero _ _ H4)
+      (by ring) (by
+      rw [show x ^ k2 * I.ext.fn "Px" [x] = x ^ k2 * I.ext.fn "Px" [x] by ring, mul_zpow, hz1])
+  have hp4 := L.int_pow (v := I.ext.fn "Px" [x]) (e := (k1 : 𝕜)) (r := I.ext.fn "Px" [x] ^ k1) k1 (hn1)
+      (by ring) (rfl)
+  simp only [hp3.2, hp4.2, and_true]
+  exact ⟨⟨hp2.1, H3, hp4.1⟩, H5⟩
+
+theorem rule30_v2fractional_real : CRule.HoldsFX rule30.heads rule30 .real :=
+  ⟨by simp [Supported, rule30.heads, Heads.polyQ], fun E _ => rule30_linear (Laws.realWith E)⟩
+
+theorem rule30_v2fractional_complex : CRule.HoldsFX rule30.heads rule30 .complex :=
+  ⟨by simp [Supported, rule30.heads, Heads.polyQ], fun E _ => rule30_linear (Laws.complexWith E)⟩
+
+theorem rule79_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule79.conditions rule79.body rule79.result rule79.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule79, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_one, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, -, H1, H2, ⟨k2, rfl⟩, H3⟩ := hc
+  obtain ⟨H4, H5, H6⟩ := hF
+  have hp1 := L.int_pow (v := a + b * x ^ 2) (e := (k1 : 𝕜)) (r := (a + b
+      * x ^ 2) ^ k1) k1 (L.pow.ne_zero _ _ H5)
+      (by ring) (rfl)
+  have hp2 := L.int_pow (v := a + b * x ^ 2) (e := (k1 : 𝕜) * (k2 : 𝕜)) (r := (a + b
+      * x ^ 2) ^ (k1 * k2)) (k1 * k2) ((L.pow.ne_zero _ _ H5))
+      (by push_cast; ring) (rfl)
+  simp only [hp1.2, hp2.2] at H6 ⊢
+  have hz1 : ((a + b * x ^ 2) ^ k1) ^ k2 = (a + b * x ^ 2) ^ (k1 * k2) := by
+    rw [← zpow_mul, show k1 * k2 = k1 * k2 by ring]
+  have hp3 := L.int_pow (v := (a + b * x ^ 2) ^ k1) (e := (k2 : 𝕜)) (r := (a + b * x ^ 2) ^ (k1
+      * k2)) k2 (L.pow.ne_zero _ _ H6)
+      (by ring) (hz1)
+  simp only [hp3.2, and_true]
+  exact ⟨H4, hp2.1⟩
+
+theorem rule79_v2fractional_real : CRule.HoldsFX rule79.heads rule79 .real :=
+  ⟨by simp [Supported, rule79.heads], fun E _ => rule79_linear (Laws.realWith E)⟩
+
+theorem rule79_v2fractional_complex : CRule.HoldsFX rule79.heads rule79 .complex :=
+  ⟨by simp [Supported, rule79.heads], fun E _ => rule79_linear (Laws.complexWith E)⟩
+
 end
 
 /-! Roots of a quotient of linear terms -/

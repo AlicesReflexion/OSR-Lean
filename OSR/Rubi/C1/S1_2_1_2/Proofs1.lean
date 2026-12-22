@@ -1220,7 +1220,7 @@ theorem OSR.Rubi.S1_2_1_2.listRule67_complex : OSR.Rubi.S1_2_1_2.listRule67.Hold
 namespace OSR.Rubi.S1_2_1_2
 
 section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 theorem rule24_linear [CharZero 𝕜] (L : Laws I P) :
@@ -1271,6 +1271,75 @@ theorem rule24_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule24_fractional_real : rule24.HoldsF .real := rule24_linear Laws.real
 
 theorem rule24_fractional_complex : rule24.HoldsF .complex := rule24_linear Laws.complex
+
+/-- Integrate the release rule as printed under its source conditions., with a e^2 - c d^2 ≠ 0. -/
+def rule9_nondegenerate : CRule where
+  id := "integration.release4173_1_2_1_2_r9_nondegenerate"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:9"
+  x := "x"
+  shape := .antiderivRec
+  body := (.app2 .mul (.int (1)) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2)))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-4)) (.var "b")) (.var "c")) (.pow (.app2 .mul (.var "d") (.app2 .add (.pow (.var "b") (.int (2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (4))) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int (2))) (.pow (.app2 .mul (.pow (.var "d") (.int (2))) (.app2 .add (.pow (.var "b") (.int (2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (4))) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.int (1)) (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.var "x"))) (.int (-1))))), ("I2", (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))) (.int (-1)))))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int (0)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "d") (.int 2)))) (.int 0)]
+  independent := ["a", "b", "c", "d", "e"]
+  priority := 1142
+  description := "Integrate the release rule as printed under its source conditions."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#9", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+theorem rule9_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule9_nondegenerate.conditions rule9_nondegenerate.body rule9_nondegenerate.result rule9_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule9_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5⟩ := hc
+  have hn1 : -e ≠ 0 := fun h => H2 (by linear_combination -h)
+  obtain rfl : b = (-1) * 2 * c * d / -e := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  have hn2 : d + e * x ≠ 0 := fun h => hF (by
+    rw [show (d + e * x) * (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) = (d + e * x) * ((a * e + 2 * c * d * x + c * e * x ^ 2) / e) by (field_simp <;> ring), h, zero_mul])
+  have hn3 : (-1) * 2 * c * d / -e + 2 * c * x ≠ 0 := by
+    rw [show (-1) * 2 * c * d / -e + 2 * c * x = (2 * c * (d + e * x)) / (e) by (field_simp <;> ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn2)) (H2)
+  have hn4 : a * e + 2 * c * d * x + c * e * x ^ 2 ≠ 0 := fun h => hF (by
+    rw [show (d + e * x) * (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) = (a * e + 2 * c * d * x + c * e * x ^ 2) * ((d + e * x) / e) by (field_simp <;> ring), h, zero_mul])
+  have hn5 : a + (-1) * 2 * c * d / -e * x + c * x ^ 2 ≠ 0 := by
+    rw [show a + (-1) * 2 * c * d / -e * x + c * x ^ 2 = ((a * e + 2 * c * d * x + c * e * x ^ 2)) / (e) by (field_simp <;> ring)]
+    exact div_ne_zero (hn4) (H2)
+  have hn6 : a * e ^ 2 - c * d ^ 2 ≠ 0 := fun h => H5 (by linear_combination h)
+  have hn7 : d * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) ≠ 0 := by
+    rw [show d * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) = ((-4) * c * d * (a * e ^ 2 - c * d ^ 2)) / (e ^ 2) by (field_simp <;> ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H1)) (hn6)) (pow_ne_zero _ H2)
+  have hn8 : d ^ 2 * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) ≠ 0 := by
+    rw [show d ^ 2 * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) = ((-4) * c * d ^ 2 * (a * e ^ 2 - c * d ^ 2)) / (e ^ 2) by (field_simp <;> ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (pow_ne_zero _ H1)) (hn6)) (pow_ne_zero _ H2)
+  refine ⟨⟨hn3, hn5⟩, ⟨hn7, hn8⟩, ?_⟩
+  have hn9 : ((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c ≠ 0 := by
+    rw [show ((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c = ((-4) * c * (a * e ^ 2 - c * d ^ 2)) / (e ^ 2) by (field_simp <;> ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn6)) (pow_ne_zero _ H2)
+  have hn10 : d + e * x ≠ 0 := fun h => hn2 (by linear_combination h)
+  generalize eD1 : ((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c = D1 at *
+  generalize eD2 : (-1) * 2 * c * d / -e + 2 * c * x = D2 at *
+  generalize eD3 : a + (-1) * 2 * c * d / -e * x + c * x ^ 2 = D3 at *
+  generalize eD4 : d + e * x = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  field_simp
+  ring
+
+theorem rule9_nondegenerate_fractional_real : rule9_nondegenerate.HoldsF .real := rule9_nondegenerate_linear Laws.real
+
+theorem rule9_nondegenerate_fractional_complex : rule9_nondegenerate.HoldsF .complex := rule9_nondegenerate_linear Laws.complex
 
 end
 

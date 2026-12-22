@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
@@ -172,6 +173,58 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
+end
+
+end OSR.Rubi.S2_3
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S2_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem listRule61_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule61.conditions listRule61.body listRule61.result listRule61.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule61, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "F" = F, env "v0" = v0, env "v1" = v1, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, ⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.shift (v := F) (e := -1 * (v0 + v1 * x)) (r := (P.pow F (v0 + v1
+      * x))⁻¹) (-1) 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp2 := L.shift (v := F) (e := 2 * (v0 + v1 * x)) (r := P.pow F (v0 + v1 * x) ^ 2) 2 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  simp only [hp1.2, hp2.2] at H9 ⊢
+  have hx1 : P.pow F (v0 + v1 * x) ≠ 0 := (L.pow_ne H7)
+  have hn1 : P.pow F (v0 + v1 * x) ^ 2 * b + P.pow F (v0 + v1 * x) * a + c ≠ 0 := fun h => H9 (by
+    rw [show a + b * P.pow F (v0 + v1 * x) + c * (P.pow F (v0 + v1 * x))⁻¹ = (P.pow F (v0 + v1
+        * x) ^ 2 * b + P.pow F (v0 + v1 * x) * a + c) * (1 / P.pow F (v0 + v1
+        * x)) by (generalize P.pow F (v0 + v1 * x) = X1 at *; field_simp; ring), h, zero_mul])
+  have hn2 : c + a * P.pow F (v0 + v1 * x) + b * P.pow F (v0 + v1
+      * x) ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  refine ⟨⟨⟨H6, H7⟩, ⟨H7, hp2.1⟩, hn2⟩, ?_⟩
+  generalize P.pow F (v0 + v1 * x) = X1 at *
+  generalize I.ext.fn "u" [x] = X2 at *
+  generalize eD1 : c + a * X1 + b * X1 ^ 2 = D1 at *
+  generalize eD2 : a + b * X1 + c * X1⁻¹ = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem listRule61_v2fractional_real : CRule.HoldsFX listRule61.heads listRule61 .real :=
+  ⟨by simp [Supported, listRule61.heads], fun E _ => listRule61_linear (Laws.realWith E)⟩
+
+theorem listRule61_v2fractional_complex : CRule.HoldsFX listRule61.heads listRule61 .complex :=
+  ⟨by simp [Supported, listRule61.heads], fun E _ => listRule61_linear (Laws.complexWith E)⟩
 
 end
 

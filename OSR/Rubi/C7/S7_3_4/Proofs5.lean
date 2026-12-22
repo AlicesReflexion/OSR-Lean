@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationRoots
+public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -1433,7 +1435,7 @@ theorem OSR.Rubi.S7_3_4.rule106_listRule98_real : OSR.Rubi.S7_3_4.rule106_listRu
 namespace OSR.Rubi.S7_3_4
 
 section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 theorem rule121_linear [CharZero 𝕜] (L : Laws I P) :
@@ -1494,6 +1496,179 @@ theorem rule122_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule122_fractional_real : rule122.HoldsF .real := rule122_linear Laws.real
 
 theorem rule122_fractional_complex : rule122.HoldsF .complex := rule122_linear Laws.complex
+
+/-- RUBI 7.3.1 #125, with -e d^(-1) ≥ 0. -/
+def rule115_nondegenerate : CRule where
+  id := "integration.rubi_7_3_1_r125_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:125"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "d") (.int 2))) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "d") (.int 2))) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2))) (.var "x"))) (.int 2)) (.int (-1))))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2)) (.var "x"))) (.int 2)) (.int (-1)))))]
+  independent := ["a", "b", "c", "p", "d", "e"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ge (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 0)]
+  priority := 207458
+  description := "RUBI 7.3.1 #125"
+  provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:125" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p.m#125"
+
+theorem rule115_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule115_nondegenerate.conditions rule115_nondegenerate.body rule115_nondegenerate.result rule115_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule115_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, H1, H2, H3, H4, H5, Hg2⟩ := hc
+  obtain ⟨⟨H6, H7⟩, H8⟩ := hF
+  have hn1 : a + I.fn .arctanh (c * x)
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H7) (by linear_combination h)
+  have hp1 := L.int_pow (v := a + b * I.fn .arctanh (c
+      * x)) (e := (k1 : 𝕜)) (r := (a + I.fn .arctanh (c * x) * b) ^ k1) k1 (L.pow.ne_zero _ _ H7)
+      (by ring) (by
+      rw [show a + b * I.fn .arctanh (c * x) = (a + I.fn .arctanh (c * x) * b) by ring, ])
+  simp only [hp1.2]
+  have hq_1 : d * I.root (-1 * e * d⁻¹) 2 ^ 2 = -e := by
+    rw [L.root_sq _ (L.root_of_nonneg _ Hg2)]; field_simp
+  have hn2 : x * I.root (-1 * e * d⁻¹) 2 - 1 ≠ 0 := fun h => H8 (by
+    linear_combination (d ^ 2 * (x * I.root (-1 * e * d⁻¹) 2 - 1) * (x * I.root (-1 * e
+        * d⁻¹) 2 + 1) ^ 2) * h + -(x ^ 2 * (d * x ^ 2 * I.root (-1 * e * d⁻¹) 2 ^ 2 - 2 * d - e
+        * x ^ 2)) * hq_1)
+  have hn3 : (1 + -1 * I.root (-1 * e * d⁻¹) 2 * x) ^ 2 ≠ 0 := by
+    rw [show (1 + -1 * I.root (-1 * e * d⁻¹) 2 * x) ^ 2 = (x * I.root (-1 * e
+        * d⁻¹) 2 - 1) ^ 2 by ring]
+    exact pow_ne_zero _ hn2
+  have hn4 : x * I.root (-1 * e * d⁻¹) 2 + 1 ≠ 0 := fun h => H8 (by
+    linear_combination (d ^ 2 * (x * I.root (-1 * e * d⁻¹) 2 - 1) ^ 2 * (x * I.root (-1 * e
+        * d⁻¹) 2 + 1)) * h + -(x ^ 2 * (d * x ^ 2 * I.root (-1 * e * d⁻¹) 2 ^ 2 - 2 * d - e
+        * x ^ 2)) * hq_1)
+  have hn5 : (1 + I.root (-1 * e * d⁻¹) 2 * x) ^ 2 ≠ 0 := by
+    rw [show (1 + I.root (-1 * e * d⁻¹) 2 * x) ^ 2 = (x * I.root (-1 * e * d⁻¹) 2 + 1) ^ 2 by ring]
+    exact pow_ne_zero _ hn4
+  have hn6 : 4 * d ^ 2 * I.root (-1 * e * d⁻¹) 2 ≠ 0 := by
+    rw [show 4 * d ^ 2 * I.root (-1 * e * d⁻¹) 2 = 4 * I.root (-1 * e * d⁻¹) 2 * d ^ 2 by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne (L.root_of_nonneg _ Hg2) (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (inv_ne_zero (H3)))))) (pow_ne_zero _ H3)
+  refine ⟨⟨⟨⟨H6, hp1.1⟩, ⟨H3, (L.root_of_nonneg _ Hg2)⟩, hn3⟩, ⟨H6, hp1.1⟩, ⟨H3,
+      (L.root_of_nonneg _ Hg2)⟩, hn5⟩, ⟨⟨⟨H3, (L.root_of_nonneg _ Hg2)⟩, hn6⟩, ⟨H3,
+      (L.root_of_nonneg _ Hg2)⟩, hn6⟩, ?_⟩
+  have hx1 : (a + I.fn .arctanh (c * x) * b) ^ k1 ≠ 0 := (zpow_ne_zero k1 hn1)
+  have hx2 : I.root (-1 * e
+      * d⁻¹) 2 ≠ 0 := (L.root_ne (L.root_of_nonneg _ Hg2) (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (inv_ne_zero (H3))))
+  have hn7 : 1 + -1 * I.root (-1 * e * d⁻¹) 2 * x ≠ 0 := fun h => hn2 (by linear_combination -h)
+  have hn8 : 1 + I.root (-1 * e * d⁻¹) 2 * x ≠ 0 := fun h => hn4 (by linear_combination h)
+  have hn9 : d + e * x ^ 2 ≠ 0 := fun h => H8 (by linear_combination (d + e * x ^ 2) * h)
+  have hn10 : d + e * x ^ 2 ≠ 0 := fun h => hn9 (by linear_combination h)
+  have hs1 : d * I.root (-1 * e * d⁻¹) 2 ^ 2 = -e := by
+    rw [L.root_sq _ (L.root_of_nonneg _ Hg2)]; field_simp
+  generalize I.fn .arctanh (c * x) = X1 at *
+  generalize (a + X1 * b) ^ k1 = X2 at *
+  generalize I.root (-1 * e * d⁻¹) 2 = X3 at *
+  obtain rfl : e = -(d * X3 ^ 2) := by linear_combination hs1
+  generalize eD1 : 1 + -1 * X3 * x = D1 at *
+  generalize eD2 : 1 + X3 * x = D2 at *
+  generalize eD3 : d + (-(d * X3 ^ 2)) * x ^ 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule115_nondegenerate_fractional_real : rule115_nondegenerate.HoldsF .real := rule115_nondegenerate_linear Laws.real
+
+theorem rule115_nondegenerate_fractional_complex : rule115_nondegenerate.HoldsF .complex := rule115_nondegenerate_linear Laws.complex
+
+/-- RUBI 7.3.1 #126, with -e d^(-1) ≥ 0. -/
+def rule116_nondegenerate : CRule where
+  id := "integration.rubi_7_3_1_r126_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:126"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "d") (.int 2))) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "d") (.int 2))) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2))) (.var "x"))) (.int 2)) (.int (-1))))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 2)) (.var "x"))) (.int 2)) (.int (-1)))))]
+  independent := ["a", "b", "c", "p", "d", "e"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ge (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "d") (.int (-1)))) (.int 0)]
+  priority := 207459
+  description := "RUBI 7.3.1 #126"
+  provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:126" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p.m#126"
+
+theorem rule116_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule116_nondegenerate.conditions rule116_nondegenerate.body rule116_nondegenerate.result rule116_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule116_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, H1, H2, H3, H4, H5, Hg2⟩ := hc
+  obtain ⟨⟨⟨H6, H7⟩, H8⟩, H9⟩ := hF
+  have hn1 : a + I.fn .arctanh (c * x)⁻¹
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination h)
+  have hp1 := L.int_pow (v := a + b * I.fn .arctanh (c
+      * x)⁻¹) (e := (k1 : 𝕜)) (r := (a + I.fn .arctanh (c * x)⁻¹
+      * b) ^ k1) k1 (L.pow.ne_zero _ _ H8)
+      (by ring) (by
+      rw [show a + b * I.fn .arctanh (c * x)⁻¹ = (a + I.fn .arctanh (c * x)⁻¹ * b) by ring, ])
+  simp only [hp1.2]
+  have hq_1 : d * I.root (-1 * e * d⁻¹) 2 ^ 2 = -e := by
+    rw [L.root_sq _ (L.root_of_nonneg _ Hg2)]; field_simp
+  have hn2 : x * I.root (-1 * e * d⁻¹) 2 - 1 ≠ 0 := fun h => H9 (by
+    linear_combination (d ^ 2 * (x * I.root (-1 * e * d⁻¹) 2 - 1) * (x * I.root (-1 * e
+        * d⁻¹) 2 + 1) ^ 2) * h + -(x ^ 2 * (d * x ^ 2 * I.root (-1 * e * d⁻¹) 2 ^ 2 - 2 * d - e
+        * x ^ 2)) * hq_1)
+  have hn3 : (1 + -1 * I.root (-1 * e * d⁻¹) 2 * x) ^ 2 ≠ 0 := by
+    rw [show (1 + -1 * I.root (-1 * e * d⁻¹) 2 * x) ^ 2 = (x * I.root (-1 * e
+        * d⁻¹) 2 - 1) ^ 2 by ring]
+    exact pow_ne_zero _ hn2
+  have hn4 : x * I.root (-1 * e * d⁻¹) 2 + 1 ≠ 0 := fun h => H9 (by
+    linear_combination (d ^ 2 * (x * I.root (-1 * e * d⁻¹) 2 - 1) ^ 2 * (x * I.root (-1 * e
+        * d⁻¹) 2 + 1)) * h + -(x ^ 2 * (d * x ^ 2 * I.root (-1 * e * d⁻¹) 2 ^ 2 - 2 * d - e
+        * x ^ 2)) * hq_1)
+  have hn5 : (1 + I.root (-1 * e * d⁻¹) 2 * x) ^ 2 ≠ 0 := by
+    rw [show (1 + I.root (-1 * e * d⁻¹) 2 * x) ^ 2 = (x * I.root (-1 * e * d⁻¹) 2 + 1) ^ 2 by ring]
+    exact pow_ne_zero _ hn4
+  have hn6 : 4 * d ^ 2 * I.root (-1 * e * d⁻¹) 2 ≠ 0 := by
+    rw [show 4 * d ^ 2 * I.root (-1 * e * d⁻¹) 2 = 4 * I.root (-1 * e * d⁻¹) 2 * d ^ 2 by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne (L.root_of_nonneg _ Hg2) (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (inv_ne_zero (H3)))))) (pow_ne_zero _ H3)
+  refine ⟨⟨⟨⟨⟨H6, H7⟩, hp1.1⟩, ⟨H3, (L.root_of_nonneg _ Hg2)⟩, hn3⟩, ⟨⟨H6, H7⟩, hp1.1⟩, ⟨H3,
+      (L.root_of_nonneg _ Hg2)⟩, hn5⟩, ⟨⟨⟨H3, (L.root_of_nonneg _ Hg2)⟩, hn6⟩, ⟨H3,
+      (L.root_of_nonneg _ Hg2)⟩, hn6⟩, ?_⟩
+  have hx1 : (a + I.fn .arctanh (c * x)⁻¹ * b) ^ k1 ≠ 0 := (zpow_ne_zero k1 hn1)
+  have hx2 : I.root (-1 * e
+      * d⁻¹) 2 ≠ 0 := (L.root_ne (L.root_of_nonneg _ Hg2) (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (inv_ne_zero (H3))))
+  have hn7 : 1 + -1 * I.root (-1 * e * d⁻¹) 2 * x ≠ 0 := fun h => hn2 (by linear_combination -h)
+  have hn8 : 1 + I.root (-1 * e * d⁻¹) 2 * x ≠ 0 := fun h => hn4 (by linear_combination h)
+  have hn9 : d + e * x ^ 2 ≠ 0 := fun h => H9 (by linear_combination (d + e * x ^ 2) * h)
+  have hn10 : d + e * x ^ 2 ≠ 0 := fun h => hn9 (by linear_combination h)
+  have hs1 : d * I.root (-1 * e * d⁻¹) 2 ^ 2 = -e := by
+    rw [L.root_sq _ (L.root_of_nonneg _ Hg2)]; field_simp
+  generalize I.fn .arctanh (c * x)⁻¹ = X1 at *
+  generalize (a + X1 * b) ^ k1 = X2 at *
+  generalize I.root (-1 * e * d⁻¹) 2 = X3 at *
+  obtain rfl : e = -(d * X3 ^ 2) := by linear_combination hs1
+  generalize eD1 : 1 + -1 * X3 * x = D1 at *
+  generalize eD2 : 1 + X3 * x = D2 at *
+  generalize eD3 : d + (-(d * X3 ^ 2)) * x ^ 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule116_nondegenerate_fractional_real : rule116_nondegenerate.HoldsF .real := rule116_nondegenerate_linear Laws.real
+
+theorem rule116_nondegenerate_fractional_complex : rule116_nondegenerate.HoldsF .complex := rule116_nondegenerate_linear Laws.complex
 
 end
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -669,9 +670,13 @@ def rule97 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "g") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g"]
+  excluded := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]
   priority := 1311
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#97", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule97` uses, with their registered meanings. -/
+noncomputable def rule97.heads : List OSR.HeadSem := []
 
 def rule108 : CRule where
   id := "integration.release4173_1_2_1_3_r108"

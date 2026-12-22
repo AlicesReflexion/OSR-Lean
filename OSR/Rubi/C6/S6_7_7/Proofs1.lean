@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -2137,3 +2139,83 @@ theorem OSR.Rubi.S6_7_7.rule8_fractional_real : OSR.Rubi.S6_7_7.rule8.HoldsF .re
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S6_7_7.rule8_nondegenerate) rfl []
     (by simp [OSR.Rubi.S6_7_7.rule8, OSR.Rubi.S6_7_7.rule8_nondegenerate]) (by simp)
     OSR.Rubi.S6_7_7.rule8_nondegenerate_fractional_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S6_7_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule11_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule11, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "F" = F, env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
+      env "n" = n at *
+  obtain ⟨⟨k1, rfl⟩, H1, H2, H3, H4, H5⟩ := hc
+  simp only [L.fn.tanh_eq, L.fn.cosh_exp, L.fn.sinh_exp] at hF ⊢
+  obtain ⟨H6, H7, H8⟩ := hF
+  have hc_1 := L.fn.tanh_ne _ H7
+  rw [L.fn.cosh_exp] at hc_1
+  have hx1 : I.exp (d + e * x) ≠ 0 := (L.fn.exp_ne _)
+  have hn1 : I.exp (d + e * x) ^ 2 + 1 ≠ 0 := fun h => hc_1 (by
+    rw [show (I.exp (d + e * x) + (I.exp (d + e * x))⁻¹) * 2⁻¹ = (I.exp (d + e * x) ^ 2 + 1)
+        * (1 / (2 * I.exp (d + e * x))) by (generalize I.exp (d + e * x) = X1 at *; field_simp), h,
+        zero_mul])
+  have hn2 : I.exp (d + e * x) - 1 ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by
+    rw [show (I.exp (d + e * x) - (I.exp (d + e * x))⁻¹) * 2⁻¹ * ((I.exp (d + e
+        * x) + (I.exp (d + e * x))⁻¹) * 2⁻¹)⁻¹ = (I.exp (d + e * x) - 1) * ((I.exp (d + e
+        * x) + 1) / (I.exp (d + e
+        * x) ^ 2 + 1)) by (generalize I.exp (d + e * x) = X1 at *; field_simp; ring), h, zero_mul])
+  have hn3 : I.exp (d + e * x) + 1 ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by
+    rw [show (I.exp (d + e * x) - (I.exp (d + e * x))⁻¹) * 2⁻¹ * ((I.exp (d + e
+        * x) + (I.exp (d + e * x))⁻¹) * 2⁻¹)⁻¹ = (I.exp (d + e * x) + 1) * ((I.exp (d + e
+        * x) - 1) / (I.exp (d + e
+        * x) ^ 2 + 1)) by (generalize I.exp (d + e * x) = X1 at *; field_simp; ring), h, zero_mul])
+  have hz1 : (I.exp (d + e * x) ^ 2 + 1) ^ (-k1) = ((I.exp (d + e
+      * x) ^ 2 + 1) ^ k1)⁻¹ := zpow_shift (n := k1) hn1 (-1) 0 (by ring) (by simp only [zpow_neg,
+      zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp1 := L.int_pow (v := (I.exp (d + e * x) - (I.exp (d + e * x))⁻¹) * 2⁻¹ * ((I.exp (d + e
+      * x) + (I.exp (d + e * x))⁻¹) * 2⁻¹)⁻¹) (e := (k1 : 𝕜)) (r := (I.exp (d + e * x) - 1) ^ k1
+      * (I.exp (d + e * x) + 1) ^ k1 * ((I.exp (d + e
+      * x) ^ 2 + 1) ^ k1)⁻¹) k1 (L.pow.ne_zero _ _ H8)
+      (by ring) (by
+      rw [show (I.exp (d + e * x) - (I.exp (d + e * x))⁻¹) * 2⁻¹ * ((I.exp (d + e
+          * x) + (I.exp (d + e * x))⁻¹) * 2⁻¹)⁻¹ = (I.exp (d + e * x) - 1) * (I.exp (d + e
+          * x) + 1) * (I.exp (d + e
+          * x) ^ 2 + 1) ^ (-1 : ℤ) by (generalize I.exp (d + e * x) = X1 at *; field_simp; ring),
+          mul_zpow, mul_zpow, ← zpow_mul (I.exp (d + e * x) ^ 2 + 1),
+          show (-1 : ℤ) * k1 = -k1 by ring, hz1])
+  have he1 : I.exp (2 * (d + e * x)) = I.exp (d + e * x) ^ 2 := by
+    rw [show 2 * (d + e * x) = d + e * x + (d + e * x) by ring, L.fn.exp_add]; ring
+  simp only [he1]
+  have hn4 : -1 + I.exp (d + e * x) ^ 2 ≠ 0 := by
+    rw [show -1 + I.exp (d + e * x) ^ 2 = (I.exp (d + e * x) - 1) * (I.exp (d + e * x) + 1) by ring]
+    exact mul_ne_zero (hn2) (hn3)
+  have hp2 := L.int_pow (v := -1 + I.exp (d + e * x) ^ 2) (e := (k1 : 𝕜)) (r := (I.exp (d + e
+      * x) - 1) ^ k1 * (I.exp (d + e * x) + 1) ^ k1) k1 (hn4)
+      (by ring) (by
+      rw [show -1 + I.exp (d + e * x) ^ 2 = (I.exp (d + e * x) - 1) * (I.exp (d + e
+          * x) + 1) by ring, mul_zpow])
+  have hn5 : 1 + I.exp (d + e * x) ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hp3 := L.int_pow (v := 1 + I.exp (d + e * x) ^ 2) (e := (k1 : 𝕜)) (r := (I.exp (d + e
+      * x) ^ 2 + 1) ^ k1) k1 (hn5)
+      (by ring) (by
+      rw [show 1 + I.exp (d + e * x) ^ 2 = (I.exp (d + e * x) ^ 2 + 1) by ring, ])
+  simp only [hp1.2, hp2.2, hp3.2]
+  refine ⟨⟨⟨H6, hp2.1⟩, hp3.1, (zpow_ne_zero k1 hn1)⟩, ?_⟩
+  ring
+
+theorem rule11_fractional_real : rule11.HoldsF .real := rule11_linear NearLaws.real
+
+theorem rule11_fractional_complex : rule11.HoldsF .complex := rule11_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S6_7_7

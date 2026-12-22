@@ -1,5 +1,8 @@
 module
 
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeakerConditions
+public import OSR.Rubi.C1.S1_2_2_4.Proofs6
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -18,7 +21,6 @@ public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1_2_6.Proofs
 public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_2_3.Proofs5
-public import OSR.Rubi.C1.S1_2_2_4.Proofs6
 public import OSR.Rubi.C1.S1_2_2_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
@@ -31,7 +33,6 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
-public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1500,3 +1501,68 @@ theorem OSR.Rubi.S1_2_2_4.rule100_real : OSR.Rubi.S1_2_2_4.rule100.Holds .real :
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_2_4.rule100_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_2_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- Integrate the release rule as printed under its source conditions., with c d^2 + a e^2 ≠ 0. -/
+def rule84_nondegenerate : CRule where
+  id := "integration.release4173_1_2_2_4_r84_nondegenerate"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:84"
+  x := "x"
+  shape := .antiderivRec
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int (4))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (2))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "f") (.int (2))) (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int (2)))) (.app2 .mul (.var "a") (.pow (.var "e") (.int (2))))) (.int (-1)))) (.var "I1")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.pow (.var "f") (.int (2)))) (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int (2)))) (.app2 .mul (.var "a") (.pow (.var "e") (.int (2))))) (.int (-1)))) (.var "I2"))))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int (2))))) (.app2 .add (.app2 .mul (.var "a") (.var "e")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "x") (.int (2)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int (4))))) (.var "p")))), ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int (2))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int (4))))) (.app2 .add (.var "p") (.int (1))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int (2))))) (.int (-1)))))]
+  conditions := [.gt (.int (-1)) (.var "p"), .gt (.var "m") (.int (0)),
+    .ne (.var "f") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)]
+  independent := ["a", "c", "d", "e", "f", "m", "p"]
+  priority := 1690
+  description := "Integrate the release rule as printed under its source conditions."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#84", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+theorem rule84_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule84_nondegenerate.conditions rule84_nondegenerate.body rule84_nondegenerate.result rule84_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule84_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "a" = a, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨-, Hg1, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + -1 * 2) (r := P.pow (f * x) m * ((f * x) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have hp2 := L.shift (v := a + c * x ^ 4) (e := p + 1) (r := P.pow (a + c * x ^ 4) p * (a + c * x ^ 4)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  simp only [hp1.2, hp2.2, and_true]
+  refine ⟨⟨⟨hp1.1, H8⟩, ⟨hp1.1, hp2.1⟩, H9⟩, ⟨H6, H6⟩, ?_⟩
+  have hn1 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H7) (by linear_combination f * h)
+  generalize P.pow (f * x) m = X1 at *
+  generalize P.pow (a + c * x ^ 4) p = X2 at *
+  generalize eD1 : c * d ^ 2 + a * e ^ 2 = D1 at *
+  generalize eD2 : d + e * x ^ 2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule84_nondegenerate_fractional_real : rule84_nondegenerate.HoldsF .real := rule84_nondegenerate_linear Laws.real
+
+theorem rule84_nondegenerate_fractional_complex : rule84_nondegenerate.HoldsF .complex := rule84_nondegenerate_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_2_4

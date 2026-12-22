@@ -132,6 +132,25 @@ theorem rule50_v2fractional_real : CRule.HoldsFX rule50.heads rule50 .real :=
 theorem rule50_v2fractional_complex : CRule.HoldsFX rule50.heads rule50 .complex :=
   ⟨by simp [Supported, rule50.heads], fun E _ => rule50_linear (Laws.complexWith E)⟩
 
+theorem rule62_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule62.conditions rule62.body rule62.result rule62.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule62, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, -, H1, H2⟩ := hc
+  obtain ⟨⟨H3, H4⟩, ⟨H5, H6⟩, H7⟩ := hF
+  exact ⟨⟨H3, H4⟩, ⟨H3, H6⟩, H7⟩
+
+theorem rule62_v2fractional_real : CRule.HoldsFX rule62.heads rule62 .real :=
+  ⟨by simp [Supported, rule62.heads, Heads.polyQ], fun E _ => rule62_linear (Laws.realWith E)⟩
+
+theorem rule62_v2fractional_complex : CRule.HoldsFX rule62.heads rule62 .complex :=
+  ⟨by simp [Supported, rule62.heads, Heads.polyQ], fun E _ => rule62_linear (Laws.complexWith E)⟩
+
 end
 
 end OSR.Rubi.S9_3

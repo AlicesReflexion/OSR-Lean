@@ -1,5 +1,8 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombinationRoots
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -518,3 +521,88 @@ theorem OSR.Rubi.S1_1_3_7.rule51_real : OSR.Rubi.S1_1_3_7.rule51.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_1_3_7.rule51_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule34_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule34.conditions rule34.body rule34.result rule34.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule34, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat,
+    pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b at *
+  obtain ⟨⟨⟨⟨-, H2⟩, -⟩, -⟩, H5, H6, H7, H8⟩ := hc
+  obtain ⟨H10, H11⟩ := hF
+  replace H2 := H2.resolve_left (Laws.not_int 1 3 (by decide) (by norm_num))
+  refine ⟨⟨⟨H10, H11⟩, ⟨(L.root_ofNat 3), H7, Or.inr H2⟩, H10, H11⟩, ⟨⟨⟨⟨H7,
+      Or.inr H2⟩, (L.root_ofNat 3)⟩, ⟨H7, Or.inr H2⟩,
+      mul_ne_zero (by norm_num) (pow_ne_zero _ ((L.pow_ne H2)))⟩, ⟨H7,
+      Or.inr H2⟩,
+      mul_ne_zero (by norm_num) (pow_ne_zero _ ((L.pow_ne H2)))⟩, ?_⟩
+  have hx1 : P.pow (b * a⁻¹) 3⁻¹ ≠ 0 := (L.pow_ne H2)
+  generalize I.root (a + b * x ^ 6) 2 = X1 at *
+  generalize P.pow (b * a⁻¹) 3⁻¹ = X2 at *
+  generalize I.root 3 2 = X3 at *
+  field_simp
+  ring
+
+theorem rule34_fractional_real : rule34.HoldsF .real := rule34_linear NearLaws.real
+
+theorem rule34_fractional_complex : rule34.HoldsF .complex := rule34_linear NearLaws.complex
+
+/-- RUBI 1.1.3.7 #7, with b a^(-1) > 0. -/
+def rule36_nondegenerate : CRule where
+  id := "integration.rubi_1_1_3_7_r7_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p:7"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 8)))) (.int 2)) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 4) (.int (-1)))) (.var "c"))) (.pow (.app2 .mul (.int 2) (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 4) (.int (-1))))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 4) (.int (-1))))) (.var "c")))) (.pow (.app2 .mul (.int 2) (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 4) (.int (-1))))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 4) (.int (-1)))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 8)))) (.int 2)) (.int (-1))))),
+    ("I2", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 4) (.int (-1))))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 8)))) (.int 2)) (.int (-1)))))]
+  independent := ["c", "d", "a", "b"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int 4))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "d") (.int 4)))) (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0)]
+  priority := 201365
+  description := "RUBI 1.1.3.7 #7"
+  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p:7" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p.m#7"
+
+theorem rule36_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule36_nondegenerate.conditions rule36_nondegenerate.body rule36_nondegenerate.result rule36_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule36_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, Hg1⟩ := hc
+  obtain ⟨H7, H8⟩ := hF
+  refine ⟨⟨⟨⟨H4, Or.inr (L.pow_of_pos Hg1)⟩, H7, H8⟩, ⟨H4, Or.inr (L.pow_of_pos Hg1)⟩, H7, H8⟩,
+      ⟨⟨⟨H4, Or.inr (L.pow_of_pos Hg1)⟩, ⟨H4, Or.inr (L.pow_of_pos Hg1)⟩,
+      mul_ne_zero (by norm_num) ((L.pow_ne (L.pow_of_pos Hg1)))⟩, ⟨H4, Or.inr (L.pow_of_pos Hg1)⟩,
+      ⟨H4, Or.inr (L.pow_of_pos Hg1)⟩, mul_ne_zero (by norm_num) ((L.pow_ne (L.pow_of_pos Hg1)))⟩,
+      ?_⟩
+  have hx1 : P.pow (b * a⁻¹) 4⁻¹ ≠ 0 := (L.pow_ne (L.pow_of_pos Hg1))
+  generalize P.pow (b * a⁻¹) 4⁻¹ = X1 at *
+  generalize I.root (a + b * x ^ 8) 2 = X2 at *
+  field_simp
+  ring
+
+theorem rule36_nondegenerate_fractional_real : rule36_nondegenerate.HoldsF .real := rule36_nondegenerate_linear Laws.real
+
+theorem rule36_nondegenerate_fractional_complex : rule36_nondegenerate.HoldsF .complex := rule36_nondegenerate_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_1_3_7

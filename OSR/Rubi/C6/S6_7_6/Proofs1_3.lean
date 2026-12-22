@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -542,6 +544,51 @@ theorem rule13_fractional_real : rule13.HoldsF .real :=
 theorem rule13_fractional_complex : rule13.HoldsF .complex :=
   rubi676r13_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
     OrdCalc.complex
+
+end
+
+end OSR.Rubi.S6_7_6
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S6_7_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule16_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule16.conditions rule16.body rule16.result rule16.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule16, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.false_eq_true, false_and, false_or, Int.cast_ofNat, Int.cast_zero,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "n" = n at *
+  obtain ⟨-, ⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨⟨h1, h2, -⟩, h3, -⟩ := hF
+  have hs := L.fn.csch_ne _ h2
+  have hc := L.fn.sech_ne _ h3
+  have h4 : I.fn .sinh (2 * a + 2 * b * x) =
+      2 * (I.fn .sinh (a + b * x) * I.fn .cosh (a + b * x)) := by
+    rw [show 2 * a + 2 * b * x = a + b * x + (a + b * x) by ring, L.sinh_add]
+    ring
+  have h5 : I.fn .sinh (2 * a + 2 * b * x) ≠ 0 :=
+    h4 ▸ mul_ne_zero two_ne_zero (mul_ne_zero hs hc)
+  simp only [L.fn.csch_eq, L.fn.sech_eq]
+  have p1 := L.int_pow (e := (k : 𝕜)) k (inv_ne_zero hs) rfl rfl
+  have p2 := L.int_pow (e := (k : 𝕜)) k (inv_ne_zero hc) rfl rfl
+  have p3 := L.int_pow (e := (k : 𝕜)) k (inv_ne_zero h5) rfl rfl
+  have p4 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
+  rw [p1.2, p2.2, p3.2, p4.2, h4]
+  refine ⟨⟨h1, L.fn.csch_of _ h5, h4 ▸ p3.1⟩, p4.1, ?_⟩
+  rw [mul_inv, mul_inv, mul_zpow, mul_zpow, inv_zpow (2 : 𝕜)]
+  have h6 : (2 : 𝕜) ^ k ≠ 0 := zpow_ne_zero k two_ne_zero
+  field_simp
+
+theorem rule16_fractional_real : rule16.HoldsF .real := rule16_linear FunLaws.real
+
+theorem rule16_fractional_complex : rule16.HoldsF .complex := rule16_linear FunLaws.complex
 
 end
 

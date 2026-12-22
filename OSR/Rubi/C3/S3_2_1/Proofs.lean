@@ -1401,6 +1401,31 @@ theorem rule25_fractional_real : rule25.HoldsF .real := rule25_linear Laws.real
 
 theorem rule25_fractional_complex : rule25.HoldsF .complex := rule25_linear Laws.complex
 
+theorem rule5_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule5.conditions rule5.body rule5.result rule5.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule5, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_zero] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "e" = e, env "a" = a, env "b" = b, env "n" = n,
+      env "c" = c, env "d" = d, env "mn" = mn, env "p" = p at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : mn = -n := by linear_combination hq1
+  obtain ⟨⟨⟨H8, H9⟩, H10⟩, H11⟩ := hF
+  have hp1 := L.shift (v := c + d * x) (e := n) (r := (P.pow (c + d * x) (-n))⁻¹) (-1) 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2]
+  have hx1 : P.pow (c + d * x) (-n) ≠ 0 := (L.pow_ne H9)
+  have ha1 : e * P.pow (a + b * x) n * (P.pow (c + d * x) (-n))⁻¹⁻¹ = e * P.pow (a + b * x) n
+      * P.pow (c + d * x) (-n) := by field_simp
+  simp only [ha1]
+  exact ⟨⟨⟨⟨H8, hp1.1, inv_ne_zero ((L.pow_ne H9))⟩, H10⟩, H11⟩, trivial⟩
+
+theorem rule5_fractional_real : rule5.HoldsF .real := rule5_linear Laws.real
+
+theorem rule5_fractional_complex : rule5.HoldsF .complex := rule5_linear Laws.complex
+
 end
 
 end OSR.Rubi.S3_2_1

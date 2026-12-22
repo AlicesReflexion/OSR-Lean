@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -444,6 +446,41 @@ theorem rule51_fractional_real : CRule.HoldsF rule51 .real :=
 
 theorem rule51_fractional_complex : CRule.HoldsF rule51 .complex :=
   antiderivSubstHoldsF_linear PowerCalc.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+end
+
+end OSR.Rubi.S1_1_1_2
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_1_2
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule30_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule30, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hq, hs, -⟩ := hc
+  obtain ⟨⟨h1, h2⟩, h0⟩ := hF
+  have h3 : I.lt 0 ((a + c) * 2⁻¹) := L.lt_mul _ _ hs (L.lt_inv _ (L.lt_ofNat 2))
+  have h4 := L.root_conj (a + b * x) (c + d * x) ((a + c) * 2⁻¹) ((a + c) * 2⁻¹) h3 h3
+    (by linear_combination x * (a + c) * 2⁻¹ * hq)
+  have h5 := h4.1.2 ⟨h1, h2⟩
+  rw [← h4.2 h5] at h0 ⊢
+  rw [show a * c + -1 * b * (a + -1 * c) * x + -1 * b ^ 2 * x ^ 2 = (a + b * x) * (c + d * x) by
+    linear_combination (-(a * x) - b * x ^ 2) * hq]
+  exact ⟨⟨h5, h0⟩, rfl⟩
+
+theorem rule30_fractional_real : rule30.HoldsF .real := rule30_linear NearLaws.real
+
+theorem rule30_fractional_complex : rule30.HoldsF .complex := rule30_linear NearLaws.complex
 
 end
 

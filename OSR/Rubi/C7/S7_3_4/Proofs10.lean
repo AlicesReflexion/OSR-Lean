@@ -1,5 +1,8 @@
 module
 
+public import OSR.Registry
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C7.S7_3_4.Stated4
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLogArcs
@@ -337,6 +340,108 @@ theorem rule136_v2fractional_complex : CRule.HoldsFX rule136.heads rule136 .comp
     fun E hE => rule136_holdsF (PowerCalc.complexWith E) (invCalc_complexWith E)
       (PolyLogCalc.complex (hE.single (by simp [rule136.heads])))
       (readsAgree_complex (by simp [rule136.heads]) hE) (readsDifferentiable_complex (by simp [rule136.heads]) hE)⟩
+
+end
+
+end OSR.Rubi.S7_3_4
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S7_3_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule123_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule123.conditions rule123.body rule123.result rule123.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule123, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and,
+    false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hF
+  obtain ⟨h5, h6, h7⟩ := L.inv.arctanh_ln _ h2
+  rw [neg_one_mul (I.ext.fn "u" [x]), h7]
+  exact ⟨⟨⟨⟨⟨h1, h5⟩, h3⟩, h4⟩, ⟨⟨h1, h6⟩, h3⟩, h4⟩, by ring⟩
+
+theorem rule123_v2fractional_real : CRule.HoldsFX rule123.heads rule123 .real :=
+  ⟨by simp [Supported, rule123.heads, Heads.agree], fun E _ => rule123_linear (FunLaws.realWith E)⟩
+
+theorem rule123_v2fractional_complex : CRule.HoldsFX rule123.heads rule123 .complex :=
+  ⟨by simp [Supported, rule123.heads, Heads.agree],
+      fun E _ => rule123_linear (FunLaws.complexWith E)⟩
+
+theorem rule124_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule124.conditions rule124.body rule124.result rule124.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule124, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and,
+    false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hF
+  obtain ⟨h5, h6, h7⟩ := L.inv.arctanh_ln _ h2
+  rw [show -1 * 1 * (I.ext.fn "u" [x])⁻¹ = -(I.ext.fn "u" [x])⁻¹ by ring,
+    one_mul (I.ext.fn "u" [x])⁻¹, h7]
+  exact ⟨⟨⟨⟨⟨h1, h5⟩, h3⟩, h4⟩, ⟨⟨h1, h6⟩, h3⟩, h4⟩, by ring⟩
+
+theorem rule124_v2fractional_real : CRule.HoldsFX rule124.heads rule124 .real :=
+  ⟨by simp [Supported, rule124.heads, Heads.agree], fun E _ => rule124_linear (FunLaws.realWith E)⟩
+
+theorem rule124_v2fractional_complex : CRule.HoldsFX rule124.heads rule124 .complex :=
+  ⟨by simp [Supported, rule124.heads, Heads.agree],
+      fun E _ => rule124_linear (FunLaws.complexWith E)⟩
+
+theorem rule125_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule125.conditions rule125.body rule125.result rule125.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule125, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and,
+    false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hF
+  obtain ⟨h5, h6, h7⟩ := L.inv.arctanh_ln _ h2
+  rw [neg_one_mul (I.ext.fn "u" [x]), h7]
+  exact ⟨⟨⟨⟨⟨h1, h5⟩, h3⟩, h4⟩, ⟨⟨h1, h6⟩, h3⟩, h4⟩, by ring⟩
+
+theorem rule125_v2fractional_real : CRule.HoldsFX rule125.heads rule125 .real :=
+  ⟨by simp [Supported, rule125.heads, Heads.agree], fun E _ => rule125_linear (FunLaws.realWith E)⟩
+
+theorem rule125_v2fractional_complex : CRule.HoldsFX rule125.heads rule125 .complex :=
+  ⟨by simp [Supported, rule125.heads, Heads.agree],
+      fun E _ => rule125_linear (FunLaws.complexWith E)⟩
+
+theorem rule126_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule126.conditions rule126.body rule126.result rule126.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule126, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and,
+    false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "e" = e at *
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hF
+  obtain ⟨h5, h6, h7⟩ := L.inv.arctanh_ln _ h2
+  rw [show -1 * 1 * (I.ext.fn "u" [x])⁻¹ = -(I.ext.fn "u" [x])⁻¹ by ring,
+    one_mul (I.ext.fn "u" [x])⁻¹, h7]
+  exact ⟨⟨⟨⟨⟨h1, h5⟩, h3⟩, h4⟩, ⟨⟨h1, h6⟩, h3⟩, h4⟩, by ring⟩
+
+theorem rule126_v2fractional_real : CRule.HoldsFX rule126.heads rule126 .real :=
+  ⟨by simp [Supported, rule126.heads, Heads.agree], fun E _ => rule126_linear (FunLaws.realWith E)⟩
+
+theorem rule126_v2fractional_complex : CRule.HoldsFX rule126.heads rule126 .complex :=
+  ⟨by simp [Supported, rule126.heads, Heads.agree],
+      fun E _ => rule126_linear (FunLaws.complexWith E)⟩
 
 end
 

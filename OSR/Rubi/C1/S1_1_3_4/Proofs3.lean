@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -571,3 +573,48 @@ theorem OSR.Rubi.S1_1_3_4.rule55_real : OSR.Rubi.S1_1_3_4.rule55.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_3_4.rule55_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_3_4.rule55, OSR.Rubi.S1_1_3_4.rule55_nondegenerate]) (by simp)
     OSR.Rubi.S1_1_3_4.rule55_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule54_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule54.conditions rule54.body rule54.result rule54.integrals := by
+  refine L.linear_near [] (by decide) fun env hc x hN => ?_
+  simp only [rule54, Away, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  have hF := hN.self_of_nhds
+  obtain ⟨H6, H7⟩ := hF
+  have hr1 : c + d * x ^ 4 ≠ 0 := L.radicand_pow (a := c) (b := d) 3 (f := fun y => c + d * y ^ 4)
+      (hN.mono fun y hy => by
+      obtain ⟨H, _⟩ := hy
+      exact H) (fun y => by ring) H2 H3
+  have hn2 : (a + b * x ^ 4) * I.root (c + d * x ^ 4) 2 ≠ 0 := by
+    rw [show (a + b * x ^ 4) * I.root (c + d * x ^ 4) 2 = I.root (c + d * x ^ 4) 2 * (a + b
+        * x ^ 4) by ring]
+    exact mul_ne_zero ((L.root_ne H6 hr1)) (H7)
+  refine ⟨⟨⟨H6, (L.root_ne H6 hr1)⟩, H6, hn2⟩, ⟨H5, H5⟩, ?_⟩
+  have hx1 : I.root (c + d * x ^ 4) 2 ≠ 0 := (L.root_ne H6 hr1)
+  have hs1 := L.root_sq _ H6
+  generalize I.root (c + d * x ^ 4) 2 = X1 at *
+  obtain rfl : c = -(d * x ^ 4) + X1 ^ 2 := by linear_combination -hs1
+  generalize eD1 : a + b * x ^ 4 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule54_fractional_real : rule54.HoldsF .real := rule54_linear NearLaws.real
+
+theorem rule54_fractional_complex : rule54.HoldsF .complex := rule54_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_1_3_4
