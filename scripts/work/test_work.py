@@ -9,13 +9,46 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
 import claims  # noqa: E402
+import extra_conditions  # noqa: E402
 import fullform as ff  # noqa: E402
 import layout  # noqa: E402
 import scratch  # noqa: E402
 import work_lists  # noqa: E402
 
 D = dt.date
+
+
+def om(symbol: str, *args) -> dict:
+    """symbol(args) as OpenMath JSON; a string is a variable, a number an integer."""
+    cd, name = symbol.split("#")
+    return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": cd, "name": name}, "arguments": [
+        a if isinstance(a, dict) else {"kind": "OMI", "integer": a} if isinstance(a, int)
+        else {"kind": "OMV", "name": a} for a in args]}
+
+
+class ExtraConditions(unittest.TestCase):
+    def extra(self, base: list, variant: list, marker: str = "strengthened: x") -> str:
+        rules = [{"id": "r1", "legacy_id": "l", "conditions": base, "findings": []},
+                 {"id": "r1_more", "legacy_id": "l", "conditions": variant, "findings": [marker]}]
+        return extra_conditions.extra_text(rules[1], {r["id"]: r for r in rules})
+
+    def test_added_condition_is_named(self):
+        b, d = om("relation1#neq", "b", 0), om("relation1#neq", om("arith1#plus", "m", 1), 0)
+        self.assertEqual(self.extra([b], [b, d]), "m + 1 ≠ 0")
+
+    def test_condition_that_follows_is_not_extra(self):
+        b, d = om("relation1#neq", "b", 0), om("relation1#gt", "d", 0)
+        product = om("relation1#neq", om("arith1#times", "b", "d"), 0)
+        self.assertEqual(self.extra([b, d], [product, om("logic1#or", b, om("relation1#eq", "m", 0))]), "")
+        self.assertEqual(self.extra([b], [product]), "b d ≠ 0")
+
+    def test_points_left_out_are_not_extra(self):
+        self.assertEqual(self.extra([], [om("osr1#off_cut_real", "x")]), "")
+
+    def test_other_variants_have_none(self):
+        self.assertEqual(self.extra([], [om("relation1#neq", "b", 0)], "corrected: x"), "")
 
 
 class FullForm(unittest.TestCase):
