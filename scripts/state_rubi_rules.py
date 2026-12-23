@@ -242,6 +242,10 @@ _LN_X_ZERO = _JUMPS + (" For a = 0 the logarithm drops out and over C nothing ne
               "zero_constant.  For a != 0 the result jumps by 2 pi i a on the whole cut, for all b and "
               "c, since its other terms are analytic there (an argument by hand, not proved in Lean); by it the "
               "two together give the exact range.")
+_JUMPS_U = (" The condition on u has two solutions, and they are treated differently on the cut: for one of them the "
+            "arctanh in the integrand has no value there, so nothing more is left out; for the other the "
+            "result jumps (both checked numerically at 12 random points, not proved in Lean), so the "
+            "exclusion is necessary.")
 BRANCH_CUTS = {
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
@@ -283,7 +287,11 @@ BRANCH_CUTS = {
         ("8.6 Gamma functions", (18,))) for n in ns},
     **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
        f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": (["x"], ["x"], _LN_X, _LN_X_ZERO) for n in (3, 4)},
+    **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+       f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": ([], ["u"], _LN_CUT, _JUMPS_U) for n in range(137, 141)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
+    **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
+       ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
     "rubi:8 Special functions/8.9 Product logarithm function:30": (
         ["ProductLog[Multiply[a, x]]"], ["ProductLog[Multiply[a, x]]"],
         "the result contains the logarithm of ProductLog[a x], which has no value over R where "
@@ -2638,10 +2646,18 @@ def case_condition(legacy: str) -> tuple | None:
     return None
 
 
+def function_names(e) -> set[str]:
+    """The function metavariables of an expression."""
+    if not isinstance(e, (tuple, list)):
+        return set()
+    return ({e[1]} if e and e[0] == "fn" else set()).union(*map(function_names, e))
+
+
 def domain_terms(d: dict, terms: list, table: str) -> list:
     """The `terms` (FullForm) of `table`, which name points left out of the rule."""
     ctx = Ctx(d["x"])
     ctx.v2 = True
+    ctx.funcs = function_names(d["body"])
     if not d["v2"]:  # points left out are themselves a core v2 construct
         d["v2"], d["heads"] = True, []
     out = [conv(si.parse_full_form(t), ctx, False) for t in terms]

@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.Nonconstant
 public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.ReductionDerivative
 public import OSR.Toolkit.ReductionFormula
 public import Mathlib.Analysis.Complex.CauchyIntegral
@@ -114,6 +115,33 @@ theorem mem_slitPlane_of_punctured {u : ℂ → ℂ} {t : ℂ} (hd : ∀ᶠ v in
     · have h4 : (s : ℂ) = 1 := mul_right_cancel₀ h0 (hs1.trans (one_mul _).symm)
       exact absurd (Complex.ofReal_injective (h4.trans Complex.ofReal_one.symm)) hs2.ne'
 
+/-- A differentiable `u` with `(1 - u)² = (1 - 2/(1 + k v))²`, as in RUBI's rules for `arctanh(c x)`, is not
+constant near any point. -/
+theorem Varies.of_sq_eq {u : ℂ → ℂ} {t k : ℂ} (hk : k ≠ 0)
+    (hd : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ u v) (h1 : ∀ᶠ v in 𝓝 t, 1 + k * v ≠ 0)
+    (h : ∀ᶠ v in 𝓝 t, (1 - u v) ^ 2 = (1 - 2 * (1 + k * v)⁻¹) ^ 2) : Varies t u := by
+  refine .of_nonconstant hd fun hc => ?_
+  have hf : ∀ v, 1 + k * v ≠ 0 →
+      HasDerivAt (fun v => 1 - 2 * (1 + k * v)⁻¹) (2 * (k * ((1 + k * v)⁻¹) ^ 2)) v := fun v hv => by
+    refine (((((hasDerivAt_id' v).const_mul k).const_add 1).fun_inv hv).const_mul 2
+      |>.const_sub 1).congr_deriv ?_
+    field_simp
+  have h2 : ∀ᶠ v in 𝓝 t, (1 - 2 * (1 + k * v)⁻¹) ^ 2 = (1 - u t) ^ 2 := by
+    filter_upwards [h, hc] with v hv hcv
+    rw [← hv, hcv]
+  have h3 : ∀ᶠ v in 𝓝 t, k * v = 1 := by
+    filter_upwards [eventually_eventually_nhds.2 h2, h1] with v hv hv1
+    have h4 := ((hf v hv1).fun_pow 2).unique ((hasDerivAt_const v _).congr_of_eventuallyEq hv)
+    have h5 : 1 - 2 * (1 + k * v)⁻¹ = 0 := by
+      have h6 : 2 * (k * ((1 + k * v)⁻¹) ^ 2) ≠ 0 :=
+        mul_ne_zero two_ne_zero (mul_ne_zero hk (pow_ne_zero _ (inv_ne_zero hv1)))
+      simpa [h6, hk, hv1] using h4
+    field_simp at h5
+    linear_combination h5
+  have h7 := (((hasDerivAt_id' t).const_mul k).unique
+    ((hasDerivAt_const t 1).congr_of_eventuallyEq h3))
+  exact hk (by simpa using h7)
+
 /-- For `a ≠ 0`, `a v` is not an integer at the other points near `t`. -/
 theorem eventually_mul_ne_int {a : ℂ} (ha : a ≠ 0) (t : ℂ) :
     ∀ᶠ v in 𝓝[≠] t, ¬∃ k : ℤ, a * v = k := by
@@ -136,6 +164,19 @@ theorem ReadsDerivative.offLog {E : Ext ℂ} (h : ReadsDerivative (Interp.comple
 
 theorem ReadsDifferentiable.offLog {E : Ext ℂ}
     (h : ReadsDifferentiable (Interp.complex.withExt E)) : ReadsDifferentiable (offLog E) := h
+
+theorem ReadsAgree.offLog {E : Ext ℂ} (h : ReadsAgree (Interp.complex.withExt E)) :
+    ReadsAgree (offLog E) := h
+
+theorem invCalc_offLog (E : Ext ℂ) : InvCalc (offLog E) :=
+  let L := invCalc_complexWith E
+  ⟨L.root_sq, L.root, L.root_nhds, L.arctanh_ne, L.arctanh, L.arctanh_nhds, L.arcsinh_root, L.arcsinh,
+    L.arcsinh_nhds, L.arccos_iff, L.arcsin_root, L.arcsin, L.arccos, L.arcsin_nhds, L.arcsin_ne⟩
+
+/-- What the rules for `PolyLog[2, 1 - u]` ask of `ln`. -/
+theorem ln_offLog_polyLog {E : Ext ℂ} (z : ℂ) (h : (offLog E).lnDefined z) :
+    z ≠ 0 ∧ 1 - z ∈ Heads.polyLogPlane ∧ HasDerivAt (offLog E).ln z⁻¹ z :=
+  ⟨Complex.slitPlane_ne_zero h, one_sub_mem_polyLogPlane z h, (LogCalc.offLog E).ln z h⟩
 
 theorem Invertible.lnOffLog (E : Ext ℂ) : Invertible (offLog E).ln (offLog E).lnDefined :=
   ⟨Complex.exp, fun _ hz => ⟨Complex.exp_log (Complex.slitPlane_ne_zero hz),
@@ -194,6 +235,15 @@ def onFunctions (names : List OMSymbol) (l : List (Expr × Expr)) : List Cond :=
 section
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
   {x : String} {cs cs' : List Cond} {F G : Expr} {ints : List (String × Expr)}
+
+/-- More conditions. -/
+theorem antiderivHoldsUnderF_append (h : AntiderivHoldsUnderF I P x cs F G) :
+    AntiderivHoldsUnderF I P x (cs ++ cs') F G :=
+  fun env hc => h env fun c hm => hc c (List.mem_append_left _ hm)
+
+theorem antiderivRecHoldsF_append (h : AntiderivRecHoldsF I P x cs F G ints) :
+    AntiderivRecHoldsF I P x (cs ++ cs') F G ints :=
+  fun env hc => h env fun c hm => hc c (List.mem_append_left _ hm)
 
 /-- A rule holds under conditions that imply its own wherever the integrand is defined. -/
 theorem antiderivRecHoldsF_conditions (h : AntiderivRecHoldsF I P x cs F G ints)

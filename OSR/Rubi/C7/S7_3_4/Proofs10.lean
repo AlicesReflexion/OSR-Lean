@@ -7,6 +7,7 @@ public import OSR.Rubi.C7.S7_3_4.Stated4
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 noncomputable section
@@ -63,6 +64,35 @@ theorem rule129_v2fractional_real : CRule.HoldsFX rule129.heads rule129 .real :=
       (readsAgree_real (by simp [rule129.heads]) hE) (readsDifferentiable_real (by simp [rule129.heads]) hE)
       (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
 
+/-- RUBI 7.3.1 #137, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
+`(1 - u)² = (1 - 2/(1 + c x))²`. -/
+theorem rule129_v2fractional_complex : CRule.HoldsFX rule129.heads rule129 .complex :=
+  holdsFX_offCut (by decide)
+    (by simp [Supported, rule129.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
+    (fun E hE => by
+      have K := PowerCalc.complexWith E
+      have ha := readsAgree_complex (by simp [rule129.heads]) hE
+      have hd := readsDifferentiable_complex (by simp [rule129.heads]) hE
+      refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
+      simp [rule129, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
+        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+      obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
+      obtain ⟨⟨⟨-, -⟩, hu, -⟩, hq⟩ := hF
+      subst he
+      have h1 : ∀ᶠ v in 𝓝 t, 1 + env "c" * v ≠ 0 := hq.mono fun v hv h => by
+        refine hv.elim id (K.ne_zero _ _) ?_
+        linear_combination v ^ 2 * he0 + env "d" * (1 - env "c" * v) * h
+      refine ⟨hu.mono fun v h => by simp [DefinedF, DefinedArgsF, evalF, evalArgsF, h],
+        (Varies.of_sq_eq (k := env "c") hc
+          (hu.eventually_nhds.mono fun v h => hdu v h) h1 ?_).congr fun v => by simp [evalF, evalArgsF]⟩
+      filter_upwards [hu, h1] with v h h1
+      have h3 := hag v h (by simpa using h1)
+      linear_combination h3)
+    fun E hE => rule129_holdsF (Laws.offLog E).pow (invCalc_offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule129.heads])))
+      (readsAgree_complex (by simp [rule129.heads]) hE).offLog
+      (readsDifferentiable_complex (by simp [rule129.heads]) hE).offLog one_sub_mem_polyLogPlane
+
 /-- RUBI 7.3.1 #138, in any interpretation with these laws. -/
 theorem rule130_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     (pl : PolyLogCalc I Lis DLis) (ha : ReadsAgree I) (hd : ReadsDifferentiable I)
@@ -103,6 +133,35 @@ theorem rule130_v2fractional_real : CRule.HoldsFX rule130.heads rule130 .real :=
       (readsAgree_real (by simp [rule130.heads]) hE) (readsDifferentiable_real (by simp [rule130.heads]) hE)
       (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
 
+/-- RUBI 7.3.1 #138, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
+`(1 - u)² = (1 - 2/(1 + c x))²`. -/
+theorem rule130_v2fractional_complex : CRule.HoldsFX rule130.heads rule130 .complex :=
+  holdsFX_offCut (by decide)
+    (by simp [Supported, rule130.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
+    (fun E hE => by
+      have K := PowerCalc.complexWith E
+      have ha := readsAgree_complex (by simp [rule130.heads]) hE
+      have hd := readsDifferentiable_complex (by simp [rule130.heads]) hE
+      refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
+      simp [rule130, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
+        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+      obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
+      obtain ⟨⟨⟨⟨-, -⟩, -⟩, hu, -⟩, hq⟩ := hF
+      subst he
+      have h1 : ∀ᶠ v in 𝓝 t, 1 + env "c" * v ≠ 0 := hq.mono fun v hv h => by
+        refine hv.elim id (K.ne_zero _ _) ?_
+        linear_combination v ^ 2 * he0 + env "d" * (1 - env "c" * v) * h
+      refine ⟨hu.mono fun v h => by simp [DefinedF, DefinedArgsF, evalF, evalArgsF, h],
+        (Varies.of_sq_eq (k := env "c") hc
+          (hu.eventually_nhds.mono fun v h => hdu v h) h1 ?_).congr fun v => by simp [evalF, evalArgsF]⟩
+      filter_upwards [hu, h1] with v h h1
+      have h3 := hag v h (by simpa using h1)
+      linear_combination h3)
+    fun E hE => rule130_holdsF (Laws.offLog E).pow (invCalc_offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule130.heads])))
+      (readsAgree_complex (by simp [rule130.heads]) hE).offLog
+      (readsDifferentiable_complex (by simp [rule130.heads]) hE).offLog one_sub_mem_polyLogPlane
+
 /-- RUBI 7.3.1 #139, in any interpretation with these laws. -/
 theorem rule131_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     (pl : PolyLogCalc I Lis DLis) (ha : ReadsAgree I) (hd : ReadsDifferentiable I)
@@ -140,6 +199,36 @@ theorem rule131_v2fractional_real : CRule.HoldsFX rule131.heads rule131 .real :=
       (PolyLogCalc.real (hE.single (by simp [rule131.heads])))
       (readsAgree_real (by simp [rule131.heads]) hE) (readsDifferentiable_real (by simp [rule131.heads]) hE)
       (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
+
+/-- RUBI 7.3.1 #139, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
+`(1 - u)² = (1 - 2/(1 - c x))²`. -/
+theorem rule131_v2fractional_complex : CRule.HoldsFX rule131.heads rule131 .complex :=
+  holdsFX_offCut (by decide)
+    (by simp [Supported, rule131.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
+    (fun E hE => by
+      have K := PowerCalc.complexWith E
+      have ha := readsAgree_complex (by simp [rule131.heads]) hE
+      have hd := readsDifferentiable_complex (by simp [rule131.heads]) hE
+      refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
+      simp [rule131, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
+        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+      obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
+      obtain ⟨⟨⟨-, -⟩, hu, -⟩, hq⟩ := hF
+      subst he
+      have h1 : ∀ᶠ v in 𝓝 t, 1 + -env "c" * v ≠ 0 := hq.mono fun v hv h => by
+        refine hv.elim id (K.ne_zero _ _) ?_
+        linear_combination v ^ 2 * he0 + env "d" * (1 + env "c" * v) * h
+      refine ⟨hu.mono fun v h => by simp [DefinedF, DefinedArgsF, evalF, evalArgsF, h],
+        (Varies.of_sq_eq (k := -env "c") (neg_ne_zero.2 hc)
+          (hu.eventually_nhds.mono fun v h => hdu v h) h1 ?_).congr fun v => by simp [evalF, evalArgsF]⟩
+      filter_upwards [hu, h1] with v h h1
+      have h3 := hag v h (by simpa using h1)
+      simp only [neg_mul] at h3 ⊢
+      linear_combination h3)
+    fun E hE => rule131_holdsF (Laws.offLog E).pow (invCalc_offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule131.heads])))
+      (readsAgree_complex (by simp [rule131.heads]) hE).offLog
+      (readsDifferentiable_complex (by simp [rule131.heads]) hE).offLog one_sub_mem_polyLogPlane
 
 /-- RUBI 7.3.1 #140, in any interpretation with these laws. -/
 theorem rule132_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
@@ -180,6 +269,36 @@ theorem rule132_v2fractional_real : CRule.HoldsFX rule132.heads rule132 .real :=
       (PolyLogCalc.real (hE.single (by simp [rule132.heads])))
       (readsAgree_real (by simp [rule132.heads]) hE) (readsDifferentiable_real (by simp [rule132.heads]) hE)
       (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
+
+/-- RUBI 7.3.1 #140, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
+`(1 - u)² = (1 - 2/(1 - c x))²`. -/
+theorem rule132_v2fractional_complex : CRule.HoldsFX rule132.heads rule132 .complex :=
+  holdsFX_offCut (by decide)
+    (by simp [Supported, rule132.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
+    (fun E hE => by
+      have K := PowerCalc.complexWith E
+      have ha := readsAgree_complex (by simp [rule132.heads]) hE
+      have hd := readsDifferentiable_complex (by simp [rule132.heads]) hE
+      refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
+      simp [rule132, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
+        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+      obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
+      obtain ⟨⟨⟨⟨-, -⟩, -⟩, hu, -⟩, hq⟩ := hF
+      subst he
+      have h1 : ∀ᶠ v in 𝓝 t, 1 + -env "c" * v ≠ 0 := hq.mono fun v hv h => by
+        refine hv.elim id (K.ne_zero _ _) ?_
+        linear_combination v ^ 2 * he0 + env "d" * (1 + env "c" * v) * h
+      refine ⟨hu.mono fun v h => by simp [DefinedF, DefinedArgsF, evalF, evalArgsF, h],
+        (Varies.of_sq_eq (k := -env "c") (neg_ne_zero.2 hc)
+          (hu.eventually_nhds.mono fun v h => hdu v h) h1 ?_).congr fun v => by simp [evalF, evalArgsF]⟩
+      filter_upwards [hu, h1] with v h h1
+      have h3 := hag v h (by simpa using h1)
+      simp only [neg_mul] at h3 ⊢
+      linear_combination h3)
+    fun E hE => rule132_holdsF (Laws.offLog E).pow (invCalc_offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule132.heads])))
+      (readsAgree_complex (by simp [rule132.heads]) hE).offLog
+      (readsDifferentiable_complex (by simp [rule132.heads]) hE).offLog one_sub_mem_polyLogPlane
 
 /-- RUBI 7.3.1 #141, in any interpretation with these laws. -/
 theorem rule133_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
