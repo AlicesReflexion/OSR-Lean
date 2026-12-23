@@ -4675,6 +4675,14 @@
 =4674	independence: The source explicitly requires a, b, d, e, f, n free of x.
 =4675	strengthened: append e ≠ 0 and (b c ≠ 0 or F > 0); RUBI's pattern implies both, since it has b ≠ 0, c ≠ 0, and e ≠ 0.
 =4676	range: e ≠ 0 is necessary: for e = 0 the result divides by 0. The second condition always holds over ℝ; over ℂ it is only sufficient.
+=4677	strengthened: x is not on the branch cut of the power. There is no other condition.
+=4678	strengthened: append c ≠ 0 and n ≠ 0; RUBI's pattern implies both.
+=4679	excluded: points where c x^n is on the branch cut (-∞, 0] of the logarithm. There ln(c x^n) has a value but no derivative.
+=4680	range: c = 0 gives no value to the logarithm, so c ≠ 0 excludes nothing. n ≠ 0 is sufficient: for n = 0 the integrand is constant, and c may lie on the cut at every x.
+=4681	strengthened: the condition that the inner function is differentiable where the integrand has a value (osr1#differentiable) is appended. It is written on a sum with a term 0 g, where g is the other factor of the integrand; this adds nothing to the value and asks nothing where g has no value. An arbitrary function can have a value and a corner, such as 1 + |x|; then the derivative in the next integrand has no value, and the rule as written is false. Rubi means elementary functions.
+=4682	strengthened: the conditions that the inner functions v and w are differentiable where the integrand has a value (osr1#differentiable) are appended, one for each factor. Each is written on a sum with a term 0 g, where g is the rest of the integrand; this adds nothing to the value and asks nothing where g has no value. An arbitrary function can have a value and a corner, such as 1 + |x|; then the derivative in one of the next integrands has no value, and the rule as written is false. Rubi means elementary functions.
+=4683	domain: proved over ℝ only. Over ℂ the logarithm and the arctangent have values on their branch cuts but no derivatives there, so the result need not be an antiderivative at every point where the integrand has a value. No counterexample is recorded for the complex domain.
+=4684	domain: proved over ℂ only. Over ℝ the integrand has a value at the end points of the domain of the inverse function, where the next integrand has a zero denominator. No counterexample is recorded for the real domain.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4672
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -12538,12 +12546,17 @@ integration.rubi_3_5_r13	=2397	=2398	=2592	syntactic: RUBI's MatchQ[v, Condition
 integration.rubi_3_5_r24	=2397	=2574	=2399	=2633	=13	=2634	=2282	=2221
 integration.rubi_3_5_r27	=2397	=2574	=2399	=2633	=13	conditions: RUBI's InverseFunctionFreeQ[u, x]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2282	=2221	matching: the optional wildcards a., b. and m. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=3299
 integration.rubi_3_5_r40	=2397	=2574	=2399	=2633	=2498	=13	conditions: RUBI's QuadraticQ[Qx, x]; InverseFunctionFreeQ[u, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=4098	=2282	=2221	=1670
+integration.rubi_3_5_r40_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S3_5.rule35_differentiable_necessary).	=4480
 integration.rubi_3_5_r28	=2397	=2574	=2399	=2633	=13	=2634	=2282	=2221	=1655	=3658
 integration.release4173_3_5_r37	=2397	=2574	=2583	=2635	=2498	=13	=2634	=2282	=2221	=1670
+integration.release4173_3_5_r37_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S3_5.rule37_differentiable_necessary).	=4480
 integration.rubi_3_5_r29	=2397	=2574	=2636	=2637	=13	=2638	=2282	=2221
 integration.release4173_3_5_r40	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2221	=1670
+integration.release4173_3_5_r40_differentiable	=4682	condition: it is exact: the rule holds for the functions in it if and only if both are satisfied (proved in Lean: OSR.Rubi.S3_5.rule40_differentiable_necessary).	=4683
 integration.rubi_3_5_r41	=2397	=2574	=2583	=2635	=2498	=13	=2634	=2282	=2601	=1670
+integration.rubi_3_5_r41_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S3_5.listRule41_differentiable_necessary).	=4480
 integration.rubi_3_5_r43	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2601	=1670
+integration.rubi_3_5_r43_differentiable	=4682	condition: it is exact: the rule holds for the functions in it if and only if both are satisfied (proved in Lean: OSR.Rubi.S3_5.listRule43_differentiable_necessary).	=4683
 integration.rubi_4_1_0_1_r24	=2397	=2398	=2405	=13	=1781	=2035	range: the statement has Or[IntegerQ[n], Or[Not[IntegerQ[m]], GtQ[Multiply[a, b], 0]]] in place of RUBI's tests (Not[IntegerQ[m]]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.	=4545
 integration.rubi_4_1_0_2_r13	=2397	=2398	=2402	=13	=1781	=848	=4561
 integration.rubi_4_1_0_2_r28	=2397	=2398	=2402	=13	=1781	=848	=4561
@@ -12947,9 +12960,13 @@ integration.rubi_5_1_5_r52	=2397	=2398	=2498	=13	=2748	=85	=2587	=1670	=1858	=39
 integration.rubi_5_1_5_r53	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=37	=3184
 integration.rubi_5_1_5_r54	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=37	=3184
 integration.release4173_5_1_6_r42	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=6	=3155
+integration.release4173_5_1_6_r42_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_1_6.rule42_differentiable_necessary).	=4684
 integration.release4173_5_1_6_r43	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=6	=3155
+integration.release4173_5_1_6_r43_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_1_6.rule43_differentiable_necessary).	=4684
 integration.rubi_5_1_6_r42	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2601	=1670	=6	=3155
+integration.rubi_5_1_6_r42_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_1_6.listRule42_differentiable_necessary).	=4684
 integration.rubi_5_1_6_r43	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2601	=1670	=6	=3155
+integration.rubi_5_1_6_r43_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_1_6.listRule43_differentiable_necessary).	=4684
 integration.rubi_5_3_1_r3	=2397	=2584	=13	=2236	=127	=1664	=37	=3184
 integration.rubi_5_3_1_r4	=2397	=2584	=13	=2236	=127	=1664	=37	=3184
 integration.rubi_5_3_1_r9	=2397	=2404	=13	=2755	=127	=1670	=1666	=37	=3184
@@ -13109,14 +13126,21 @@ integration.rubi_5_3_7_r67	=2397	=2574	=2399	=2633	=13	=2634	=2282	=2221
 integration.rubi_5_3_7_r68	=2397	=2574	=2399	=2633	=13	=2634	=2282	=2221
 integration.release4173_5_3_7_r73	=2397	=2574	=2583	=2802	=2498	=13	=2803	=2282	=2221	=1670	=6	=3155
 integration.release4173_5_3_7_r74	=2397	=2574	=2583	=2804	=2498	=13	=2805	=2282	=2221	=1670	=6	=3155
+integration.release4173_5_3_7_r74_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_3_7.rule74_differentiable_necessary).	=4483
 integration.rubi_5_3_7_r72	=2397	=2574	=2636	=2637	=13	=2638	=2282	=2221
 integration.rubi_5_3_7_r73	=2397	=2574	=2636	=2637	=13	=2638	=2282	=2221
 integration.release4173_5_3_7_r78	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2221	=1670
+integration.release4173_5_3_7_r78_differentiable	=4682	condition: it is exact: the rule holds for the functions in it if and only if both are satisfied (proved in Lean: OSR.Rubi.S5_3_7.rule78_differentiable_necessary).	=4683
 integration.release4173_5_3_7_r79	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2221	=1670
+integration.release4173_5_3_7_r79_differentiable	=4682	condition: it is exact: the rule holds for the functions in it if and only if both are satisfied (proved in Lean: OSR.Rubi.S5_3_7.rule79_differentiable_necessary).	=4683
 integration.rubi_5_3_7_r76	=2397	=2574	=2583	=2802	=2498	=13	=2803	=2282	=2601	=1670	=6	=3155
+integration.rubi_5_3_7_r76_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_3_7.listRule76_differentiable_necessary).	=4483
 integration.rubi_5_3_7_r77	=2397	=2574	=2583	=2804	=2498	=13	=2805	=2282	=2601	=1670	=6	=3155
+integration.rubi_5_3_7_r77_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_3_7.listRule77_differentiable_necessary).	=4483
 integration.rubi_5_3_7_r78	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2601	=1670
+integration.rubi_5_3_7_r78_differentiable	=4682	condition: it is exact: the rule holds for the functions in it if and only if both are satisfied (proved in Lean: OSR.Rubi.S5_3_7.listRule78_differentiable_necessary).	=4683
 integration.rubi_5_3_7_r79	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2601	=1670
+integration.rubi_5_3_7_r79_differentiable	=4682	condition: it is exact: the rule holds for the functions in it if and only if both are satisfied (proved in Lean: OSR.Rubi.S5_3_7.listRule79_differentiable_necessary).	=4683
 integration.rubi_5_5_1_r11	=2397	=2584	=13	=26	=3183
 integration.rubi_5_5_1_r12	=2397	=2584	=13	=26	=3183
 integration.release4173_5_5_1_r15	=2397	=2398	=2498	=13	=2806	=71	=2221	=1670	=2208	=3876
@@ -13212,9 +13236,11 @@ integration.rubi_7_1_5_r25	=2397	=2398	=2498	=13	=2814	=120	=2587	=1670	=2747	=3
 integration.rubi_7_1_5_r26	=2397	=2398	=2498	=13	=2748	=85	=2587	=1670	=1858	=3984
 integration.rubi_7_1_5_r27	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=37	=3184
 integration.release4173_7_1_6_r19	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=6	=3155
+integration.release4173_7_1_6_r19_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_1_6.rule19_differentiable_necessary).
 integration.rubi_7_1_6_r19	=2397	=2417	=2399	=13	=2815	=77	=2271	=3898
 integration.rubi_7_1_6_r20	=2397	=2417	=2399	=13	=2816	=104	=2273	=3975
 integration.rubi_7_1_6_r21	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2601	=1670	=6	=3155
+integration.rubi_7_1_6_r21_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_1_6.listRule21_differentiable_necessary).
 integration.rubi_7_2_2_r4	=2397	=2398	=2665	=13	=2734	=104	=1258	=476	=3184
 integration.release4173_7_2_3_r7	=2397	=2398	=2498	=13	=578	=71	=2221	=1670	=1258	=553	=3360
 integration.release4173_7_2_3_r21	=2397	=2398	=2498	=13	=2735	=71	=2221	=1670	=1258	=553	=3433
@@ -13251,9 +13277,11 @@ integration.rubi_7_2_5_r27	=2397	=2398	=2498	=13	=2819	=120	=2587	=1670	=1258	=2
 integration.rubi_7_2_5_r28	=2397	=2398	=2498	=13	=2748	=85	=2587	=1670	=1258	=1858	=3984
 integration.rubi_7_2_5_r29	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=1258	=37	=3184
 integration.release4173_7_2_6_r24	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=1258	=6	=3155
+integration.release4173_7_2_6_r24_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_2_6.rule24_differentiable_necessary).	=4684
 integration.rubi_7_2_6_r24	=2397	=2417	=2399	=13	=2815	=77	=1258	=2271	=3898
 integration.rubi_7_2_6_r25	=2397	=2417	=2399	=13	=2816	=104	=1258	=2273	=3975
 integration.rubi_7_2_6_r26	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2601	=1670	=1258	=6	=3155
+integration.rubi_7_2_6_r26_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_2_6.listRule26_differentiable_necessary).	=4684
 integration.rubi_7_3_1_old_r9	=2397	=2404	=13	=2755	=127	=1670	=1666	=37	=3184
 integration.rubi_7_3_1_old_r10	=2397	=2404	=13	=2755	=127	=1670	=1666	=37	=3184
 integration.rubi_7_3_1_r178	=2397	=2398	=2399	=2821	=13	=2822	=1765	=2772
@@ -13316,9 +13344,13 @@ integration.rubi_7_3_4_r64	=2397	=2584	=13	=2834	=85	=680	=3452
 integration.rubi_7_3_4_misc_r65	=2397	=2574	=2399	=2633	=13	=2634	=2282	=2221
 integration.rubi_7_3_4_misc_r66	=2397	=2574	=2399	=2633	=13	=2634	=2282	=2221
 integration.release4173_7_3_7_r71	=2397	=2574	=2583	=2835	=2498	=13	=2836	=2282	=2221	=1670	=6	=3155
+integration.release4173_7_3_7_r71_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_3_7.rule71_differentiable_necessary).
 integration.release4173_7_3_7_r72	=2397	=2574	=2583	=2837	=2498	=13	=2838	=2282	=2221	=1670	=6	=3155
+integration.release4173_7_3_7_r72_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_3_7.rule72_differentiable_necessary).
 integration.rubi_7_3_7_r71	=2397	=2574	=2583	=2835	=2498	=13	=2836	=2282	=2601	=1670	=6	=3155
+integration.rubi_7_3_7_r71_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_3_7.listRule71_differentiable_necessary).
 integration.rubi_7_3_7_r72	=2397	=2574	=2583	=2837	=2498	=13	=2838	=2282	=2601	=1670	=6	=3155
+integration.rubi_7_3_7_r72_differentiable	=4681	condition: it is exact: the rule holds for the functions in it if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_3_7.listRule72_differentiable_necessary).
 integration.release4173_7_5_1_r15	=2397	=2398	=2498	=13	=2806	=71	=2221	=1670	=1258	=2208	=3876
 integration.release4173_7_5_1_r16	=2397	=2398	=2498	=13	=2806	=71	=2221	=1670	=2208	=3876
 integration.release4173_7_5_1_r33	=2397	=2398	=2399	=2629	=2498	=13	=2221	=1670	=1258	=37	=3184
@@ -15354,3 +15386,9 @@ integration.release4173_4_5_1_2_r84_nondegenerate	strengthened: append n ∈ ℤ
 integration.release4173_3_5_r41_defined	strengthened: u^(a ln f) has a value. This is the only condition; a ≠ 0 and f ≠ 1 are not needed.	range: exact: the new integrand is this power, so without the condition the right side has no value.	=1449
 integration.rubi_3_1_2_r11_nondegenerate	strengthened: m q ∈ ℤ, or n ∉ ℤ, or q ∉ ℤ, or d (-1)^q < 0; no other condition is needed. Then x^(m q) has a value wherever the integrand (d x^q)^m (a + b ln(c x^n))^p has one.	range: sufficient. Otherwise q is an integer, m q is not, and (d x^q)^m can have a value for negative x, where x^(m q) has none; over ℂ the formula fails only at such points x on the branch cut. Over ℝ the logarithm excludes negative x if c (-1)^n < 0, so the rule holds then as well.
 integration.release4173_1_1_2_3_r18_nondegenerate	strengthened: append a ≠ 0, which RUBI's pattern implies. The condition is necessary: for a = 0 the result divides by 0.	range: exact.	=1314
+integration.release4173_1_1_2_6_r19_off_cut	=4677	excluded: points x on the negative real axis. There x^m has no value for m ∉ ℤ, while the integrand can have one if g is not positive.	range: exact up to these points. The variant for m ∈ ℤ or g > 0 needs no point left out.	=1350
+integration.rubi_3_1_2_r11_off_cut	=4677	excluded: points x on the negative real axis. There x^(m q) has no value for m q ∉ ℤ, while the integrand can have one.	range: exact up to these points. The other variant gives conditions under which no point is left out.
+integration.release4173_4_1_1_1_r10_off_cut	strengthened: append d ≠ 0; only this condition is needed.	excluded: points where sin(c + d x) is on the branch cut (-∞, 0]. There sin(c + d x)^n has no value for n ∉ ℤ, while the integrand can have one if b is not positive.	range: sufficient. For d = 0 the sine is constant and may lie on the cut at every x. RUBI's pattern does not match d = 0. The variant for n ∈ ℤ or b > 0 needs no point left out.	=1295
+integration.release4173_4_5_1_2_r84_off_cut	strengthened: append f ≠ 0. The condition a^2 - b^2 ≠ 0 is not needed.	excluded: points where sin(e + f x) is on the branch cut (-∞, 0]. There sin(e + f x)^n has no value for n ∉ ℤ, while the integrand can have one if d is not positive.	range: sufficient. For f = 0 the sine is constant and may lie on the cut at every x. RUBI's pattern does not match f = 0. The variant for n ∈ ℤ or d > 0 needs no point left out.	=4674
+integration.rubi_6_7_8_r3_off_cut	=4678	=4679	=4680
+integration.rubi_6_7_8_r4_off_cut	=4678	=4679	=4680
