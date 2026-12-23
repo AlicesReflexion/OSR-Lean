@@ -289,14 +289,14 @@ end OSR.Rubi.S1_2_2_7
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
 theorem OSR.Rubi.S1_2_2_7.listRule15_fractional_complex : OSR.Rubi.S1_2_2_7.listRule15.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_7.rule21_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_2_7.listRule15, OSR.Rubi.S1_2_2_7.rule21_nondegenerate, OSR.Rubi.S1_2_2_7.rule21]) (by simp)
-    OSR.Rubi.S1_2_2_7.rule21_nondegenerate_fractional_complex
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_7.rule21) rfl []
+    (by simp [OSR.Rubi.S1_2_2_7.listRule15, OSR.Rubi.S1_2_2_7.rule21]) (by simp)
+    OSR.Rubi.S1_2_2_7.rule21_fractional_complex
 
 theorem OSR.Rubi.S1_2_2_7.listRule15_fractional_real : OSR.Rubi.S1_2_2_7.listRule15.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_7.rule21_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_2_7.listRule15, OSR.Rubi.S1_2_2_7.rule21_nondegenerate, OSR.Rubi.S1_2_2_7.rule21]) (by simp)
-    OSR.Rubi.S1_2_2_7.rule21_nondegenerate_fractional_real
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_7.rule21) rfl []
+    (by simp [OSR.Rubi.S1_2_2_7.listRule15, OSR.Rubi.S1_2_2_7.rule21]) (by simp)
+    OSR.Rubi.S1_2_2_7.rule21_fractional_real
 
 /-! ### Results that are linear combinations of integrals -/
 
