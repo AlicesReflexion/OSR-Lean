@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -30,15 +29,17 @@ public import OSR.Rubi.C4.S4_5_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Secant
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Secant
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
 
 @[expose] public section
@@ -754,6 +755,49 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule21_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule21.conditions rule21.body rule21.result rule21.integrals := by
+  refine L.reduction (derivative% rule21) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule21, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "g" = g, env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "c" = c,
+      env "d" = d at *
+  obtain ⟨H1, hq1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨⟨H8, H9⟩, H10, H11⟩, H12, H13⟩ := hF
+  replace H9 := H9.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hr1 := L.root_of_half _ _ 2 H9 (by push_cast; ring)
+  have hp1 := L.half_pow (v := g * I.fn .csc (e + f * x)) (e := 3 * 2⁻¹) (r := I.root
+      (g * I.fn .csc (e + f * x)) 2 * (g * I.fn .csc (e + f * x))) 1 H9
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨⟨H12, hr1⟩, H12, H11⟩, ⟨⟨H12, hr1⟩, H12, H11⟩, H12, H13⟩, ⟨H7, H7⟩, ?_⟩
+  generalize I.fn .csc (e + f * x) = X1 at *
+  generalize I.root (g * X1) 2 = X2 at *
+  generalize I.root (a + b * X1) 2 = X3 at *
+  generalize eD1 : c + d * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule21_fractional_real : rule21.HoldsF .real := rule21_reduction Laws.real
+
+theorem rule21_fractional_complex : rule21.HoldsF .complex := rule21_reduction Laws.complex
 
 end
 

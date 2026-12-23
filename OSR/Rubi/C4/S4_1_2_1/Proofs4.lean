@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -24,19 +23,21 @@ public import OSR.Rubi.C4.S4_1_2.Lemmas
 public import OSR.Rubi.C4.S4_1_2_1.Stated
 public import OSR.Rubi.C4.S4_1_2_2.Stated
 public import OSR.Rubi.C4.S4_1_2_3.Stated
+public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Sine
-public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1087,6 +1088,48 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule90_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule90.conditions rule90.body rule90.result rule90.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule90, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "f" = f, env "a" = a, env "b" = b at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  obtain ⟨H5, H6, H7⟩ := hF
+  replace H5 := H5.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hn1 := L.of_root_ne H6 H7
+  have hr1 := L.root_of_half _ _ 2 H5 (by push_cast; ring)
+  have hp1 := L.half_pow (v := d * I.sin (e + f * x)) (e := 3 * 2⁻¹) (r := I.root (d * I.sin
+      (e + f * x)) 2 * (d * I.sin (e + f * x))) 1 H5
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨hr1, H6, H7⟩, hr1, H6, H7⟩, ⟨mul_ne_zero (by norm_num) (H4), mul_ne_zero (by norm_num)
+      (H4)⟩, ?_⟩
+  generalize I.sin (e + f * x) = X1 at *
+  generalize I.root (d * X1) 2 = X2 at *
+  generalize I.root (a + b * X1) 2 = X3 at *
+  field_simp
+  ring
+
+theorem rule90_fractional_real : rule90.HoldsF .real := rule90_linear Laws.real
+
+theorem rule90_fractional_complex : rule90.HoldsF .complex := rule90_linear Laws.complex
 
 end
 

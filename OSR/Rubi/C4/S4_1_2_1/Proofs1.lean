@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -25,16 +24,18 @@ public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.RealTrigRule
 public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.RealTrigRule
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -3368,6 +3369,279 @@ theorem rule22_v2fractional_real : CRule.HoldsFX rule22.heads rule22 .real :=
       rw [← t]
       field_simp
       linear_combination -T * s₂⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule2_listRule2_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule2_listRule2.conditions rule2_listRule2.body
+        rule2_listRule2.result rule2_listRule2.integrals := by
+  refine L.reduction (derivative% rule2_listRule2) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule2_listRule2, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  refine ⟨hF, ⟨H4, H4⟩, ?_⟩
+  generalize I.sin (e + f * x) = X1 at *
+  generalize eD1 : c + d * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule2_listRule2_fractional_real : rule2_listRule2.HoldsF .real :=
+    rule2_listRule2_reduction Laws.real
+
+theorem rule2_listRule2_fractional_complex : rule2_listRule2.HoldsF .complex :=
+    rule2_listRule2_reduction Laws.complex
+
+theorem rule6_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule6.conditions rule6.body rule6.result rule6.integrals := by
+  refine L.reduction (derivative% rule6) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule6, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "c" = c,
+      env "d" = d, env "n" = n at *
+  obtain ⟨hq1, hq2, ⟨k1, hi1⟩, Hg1, Ho1, -, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain rfl : m = (k1 : 𝕜) + 1 / 2 := by linear_combination hi1
+  obtain rfl : c = -(a * d) / b := (eq_div_iff (H2)).2 (by linear_combination hq1)
+  obtain ⟨H7, H8⟩ := hF
+  have hr1 := L.root_of_half _ _ (k1 + 1) H7 (by push_cast; ring)
+  have hb1 : (a + b * I.sin (e + f * x)) ^ k1 = (a + b * I.sin (e + f * x)) ^ k1 := rfl
+  have hp1 := L.half_pow (v := a + b * I.sin (e + f * x)) (e := (k1 : 𝕜) + 1 / 2) (r := I.root
+      (a + b * I.sin (e + f * x)) 2 * (a + b * I.sin (e + f * x)) ^ k1) k1 H7
+      (by push_cast; ring) (by
+          rw [hb1] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz1 : (a + b * I.sin (e + f * x)) ^ (k1 - 1) = (a + b * I.sin (e + f * x)) ^ k1 *
+      (a + b * I.sin (e + f * x))⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H7) 1 (-1) (by ring)
+      (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb2 : (a + b * I.sin (e + f * x)) ^ (k1 - 1) = (a + b * I.sin (e + f * x)) ^ k1 *
+      (a + b * I.sin (e + f * x))⁻¹ := hz1
+  have hp2 := L.half_pow (v := a + b * I.sin (e + f * x)) (e := (k1 : 𝕜) + 1 / 2 + -1 * 1) (r :=
+      I.root (a + b * I.sin (e + f * x)) 2 * ((a + b * I.sin (e + f * x)) ^ k1 * (a + b * I.sin
+      (e + f * x))⁻¹)) (k1 - 1) (L.root_pow _ _ hr1 (L.pow.ne_zero _ _ H7))
+      (by push_cast; ring) (by
+          rw [hb2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz2 : (a + b * I.sin (e + f * x)) ^ (k1 - 2) = (a + b * I.sin (e + f * x)) ^ k1 *
+      ((a + b * I.sin (e + f * x)) ^ 2)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H7) 1 (-2)
+      (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb3 : (a + b * I.sin (e + f * x)) ^ (k1 - 2) = (a + b * I.sin (e + f * x)) ^ k1 *
+      ((a + b * I.sin (e + f * x)) ^ 2)⁻¹ := hz2
+  have hp3 := L.half_pow (v := a + b * I.sin (e + f * x)) (e := (k1 : 𝕜) + 1 / 2 + -1 * 1 + -1)
+      (r := I.root (a + b * I.sin (e + f * x)) 2 * ((a + b * I.sin (e + f * x)) ^ k1 *
+      ((a + b * I.sin (e + f * x)) ^ 2)⁻¹)) (k1 - 2) (L.root_pow _ _ hr1 (L.pow.ne_zero _ _ H7))
+      (by push_cast; ring) (by
+          rw [hb3] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hp4 := L.shift (v := -(a * d) / b + d * I.sin (e + f * x)) (e := n + -1) (r := P.pow
+      (-(a * d) / b + d * I.sin (e + f * x)) n * (-(a * d) / b + d * I.sin (e + f * x))⁻¹) 1
+      (-1) H8 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp5 := L.shift (v := -(a * d) / b + d * I.sin (e + f * x)) (e := n + 1) (r := P.pow
+      (-(a * d) / b + d * I.sin (e + f * x)) n * (-(a * d) / b + d * I.sin (e + f * x))) 1 1 H8 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
+  have hn1 : 2 * n + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 1 1 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : f * (2 * n + 1) ≠ 0 := by
+    rw [show f * (2 * n + 1) = f * (2 * n + 1) by ring]
+    exact mul_ne_zero (H3) (hn1)
+  have hn3 : d * (2 * n + 1) ≠ 0 := by
+    rw [show d * (2 * n + 1) = d * (2 * n + 1) by ring]
+    exact mul_ne_zero (H6) (hn1)
+  refine ⟨⟨hp2.1, hp5.1⟩, ⟨⟨⟨hp2.1, H8⟩, hn2⟩, hn3⟩, ?_⟩
+  refine eq_of_relation ((P.pow (-(a * d) / b + d * I.sin (e + f * x)) n * (a + b * I.sin
+      (e + f * x)) ^ k1 * b ^ 2 * I.root (a + b * I.sin (e + f * x)) 2 * (2 * a * n - 2 * a *
+      (k1 : 𝕜) + a + 2 * b * n * I.sin (e + f * x) + 2 * b * I.sin (e + f * x) *
+      (k1 : 𝕜) - b * I.sin (e + f * x))) / ((2 * n + 1) * (a - b * I.sin (e + f * x)) *
+      (a + b * I.sin (e + f * x)) ^ 2)) (L.fn.cos_sq_eq (e + f * x)) ?_
+  refine eq_of_relation ((-(P.pow (-(a * d) / b + d * I.sin (e + f * x)) n * (a + b * I.sin
+      (e + f * x)) ^ k1 * I.root (a + b * I.sin (e + f * x)) 2 * (2 * a * n - 2 * a *
+      (k1 : 𝕜) + a + 2 * b * n * I.sin (e + f * x) + 2 * b * I.sin (e + f * x) *
+      (k1 : 𝕜) - b * I.sin (e + f * x)))) / ((2 * n + 1) * (a - b * I.sin (e + f * x)) *
+      (a + b * I.sin (e + f * x)) ^ 2)) hq2 ?_
+  have hx1 : a + b * I.sin (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ H7)
+  have hx2 : -(a * d) / b + d * I.sin (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ H8)
+  have hn4 : 2 * n + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn5 : a - b * I.sin (e + f * x) ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by
+    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hn6 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn5 (by linear_combination h)
+  generalize I.sin (e + f * x) = X1 at *
+  generalize P.pow (-(a * d) / b + d * X1) n = X2 at *
+  generalize I.root (a + b * X1) 2 = X3 at *
+  generalize (a + b * X1) ^ k1 = X4 at *
+  generalize I.cos (e + f * x) = X5 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  generalize eD2 : -(a * d) / b + d * X1 = D2 at *
+  generalize eD3 : 2 * n + 1 = D3 at *
+  generalize eD4 : a - b * X1 = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  field_simp
+  ring
+
+theorem rule6_fractional_real : rule6.HoldsF .real := rule6_reduction Laws.real .real
+
+theorem rule6_fractional_complex : rule6.HoldsF .complex := rule6_reduction Laws.complex .complex
+
+theorem rule10_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule10.conditions rule10.body rule10.result rule10.integrals := by
+  refine L.reduction (derivative% rule10) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule10, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "c" = c,
+      env "d" = d, env "n" = n at *
+  obtain ⟨hq1, hq2, ⟨k1, hi1⟩, Ho1, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain rfl : m = -n + (k1 : 𝕜) - 1 := by linear_combination hi1
+  obtain rfl : c = -(a * d) / b := (eq_div_iff (H3)).2 (by linear_combination hq1)
+  obtain ⟨H9, H10⟩ := hF
+  have hp1 := L.shift (v := a + b * I.sin (e + f * x)) (e := -n + (k1 : 𝕜) - 1 + -1) (r := P.pow
+      (a + b * I.sin (e + f * x)) (-n + (k1 : 𝕜) - 1) * (a + b * I.sin (e + f * x))⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp2 := L.shift (v := -(a * d) / b + d * I.sin (e + f * x)) (e := n + -1) (r := P.pow
+      (-(a * d) / b + d * I.sin (e + f * x)) n * (-(a * d) / b + d * I.sin (e + f * x))⁻¹) 1
+      (-1) H10 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp3 := L.shift (v := a + b * I.sin (e + f * x)) (e := -n + (k1 : 𝕜) - 1 + 1) (r := P.pow
+      (a + b * I.sin (e + f * x)) (-n + (k1 : 𝕜) - 1) * (a + b * I.sin (e + f * x))) 1 1 H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, hp3.2, and_true]
+  have hn1 : 2 * n - 2 * (k1 : 𝕜) + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by
+      linear_combination (-1 / 2) * h)
+  have hn2 : a * f * (2 * (-n + (k1 : 𝕜) - 1) + 1) ≠ 0 := by
+    rw [show a * f * (2 * (-n + (k1 : 𝕜) - 1) + 1) = (-1) * a * f * (2 * n - 2 *
+        (k1 : 𝕜) + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (H4)) (hn1)
+  have hn3 : a * (2 * (-n + (k1 : 𝕜) - 1) + 1) ≠ 0 := by
+    rw [show a * (2 * (-n + (k1 : 𝕜) - 1) + 1) = (-1) * a * (2 * n - 2 * (k1 : 𝕜) + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (hn1)
+  refine ⟨⟨hp3.1, H10⟩, ⟨⟨⟨H9, H10⟩, hn2⟩, hn3⟩, ?_⟩
+  refine eq_of_relation ((P.pow (-(a * d) / b + d * I.sin (e + f * x)) n * P.pow (a + b * I.sin
+      (e + f * x)) (-n + (k1 : 𝕜) - 1) * b ^ 2 * (2 * a * n - a * (k1 : 𝕜) + a + b * I.sin
+      (e + f * x) * (k1 : 𝕜) - b * I.sin (e + f * x))) / (a * (2 * n - 2 * (k1 : 𝕜) + 1) *
+      (a - b * I.sin (e + f * x)) * (a + b * I.sin (e + f * x)))) (L.fn.cos_sq_eq (e + f * x)) ?_
+  refine eq_of_relation ((-(P.pow (-(a * d) / b + d * I.sin (e + f * x)) n * P.pow (a + b * I.sin
+      (e + f * x)) (-n + (k1 : 𝕜) - 1) * (2 * a * n - a * (k1 : 𝕜) + a + b * I.sin (e + f * x) *
+      (k1 : 𝕜) - b * I.sin (e + f * x)))) / (a * (2 * n - 2 * (k1 : 𝕜) + 1) * (a - b * I.sin
+      (e + f * x)) * (a + b * I.sin (e + f * x)))) hq2 ?_
+  have hx1 : a + b * I.sin (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ H9)
+  have hx2 : -(a * d) / b + d * I.sin (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn4 : 2 * (-n + (k1 : 𝕜) - 1) + 1 ≠ 0 := fun h => hn1 (by linear_combination -h)
+  rw [show 2 * n - 2 * (k1 : 𝕜) + 1 = -1 * (2 * (-n + (k1 : 𝕜) - 1) + 1) by ring]
+  have hn5 : a - b * I.sin (e + f * x) ≠ 0 := fun h => (L.pow.ne_zero _ _ H10) (by
+    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hn6 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn5 (by linear_combination h)
+  generalize I.sin (e + f * x) = X1 at *
+  generalize P.pow (-(a * d) / b + d * X1) n = X2 at *
+  generalize P.pow (a + b * X1) (-n + (k1 : 𝕜) - 1) = X3 at *
+  generalize I.cos (e + f * x) = X4 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  generalize eD2 : -(a * d) / b + d * X1 = D2 at *
+  generalize eD3 : 2 * (-n + (k1 : 𝕜) - 1) + 1 = D3 at *
+  generalize eD4 : a - b * X1 = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  field_simp
+  ring
+
+theorem rule10_fractional_real : rule10.HoldsF .real := rule10_reduction Laws.real
+
+theorem rule10_fractional_complex : rule10.HoldsF .complex := rule10_reduction Laws.complex
+
+theorem rule20_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule20.conditions rule20.body rule20.result rule20.integrals := by
+  refine L.reduction (derivative% rule20) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule20, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "c" = c,
+      env "d" = d at *
+  obtain ⟨H1, H2, Hg1, ⟨k1, hi1⟩, H3, H4, H5, H6⟩ := hc
+  obtain rfl : m = (k1 : 𝕜) / 2 := by linear_combination (1 / 2) * hi1
+  have hp1 := L.shift (v := a + b * I.sin (e + f * x)) (e := (k1 : 𝕜) / 2 + -1) (r := P.pow
+      (a + b * I.sin (e + f * x)) ((k1 : 𝕜) / 2) * (a + b * I.sin (e + f * x))⁻¹) 1 (-1) hF rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp2 := L.shift (v := a + b * I.sin (e + f * x)) (e := (k1 : 𝕜) / 2 + -1 * 1) (r := P.pow
+      (a + b * I.sin (e + f * x)) ((k1 : 𝕜) / 2) * (a + b * I.sin (e + f * x))⁻¹) 1 (-1) hF rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, and_true]
+  have hn1 : (k1 : 𝕜) + 2 ≠ 0 := fun h => O.combination _ _ _ _ 1 1 2 (by decide) Hg1 Hg1
+      (by push_cast; linear_combination h)
+  have hn2 : f * ((k1 : 𝕜) / 2 + 1) ≠ 0 := by
+    rw [show f * ((k1 : 𝕜) / 2 + 1) = (1 / 2) * f * ((k1 : 𝕜) + 2) by (field_simp <;> ring)]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (H5)) (hn1)
+  have hn3 : (k1 : 𝕜) / 2 + 1 ≠ 0 := by
+    rw [show (k1 : 𝕜) / 2 + 1 = (1 / 2) * ((k1 : 𝕜) + 2) by (field_simp <;> ring)]
+    exact mul_ne_zero (by norm_num) (hn1)
+  refine ⟨hp2.1, ⟨⟨hF, hn2⟩, hn3⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (a + b * I.sin (e + f * x)) ((k1 : 𝕜) / 2) * b * d * (k1 : 𝕜))) /
+      (((k1 : 𝕜) + 2) * (a + b * I.sin (e + f * x)))) (L.fn.cos_sq_eq (e + f * x)) ?_
+  have hx1 : a + b * I.sin (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ hF)
+  rw [show (k1 : 𝕜) + 2 = 2 * ((k1 : 𝕜) / 2 + 1) by ring]
+  generalize I.sin (e + f * x) = X1 at *
+  generalize P.pow (a + b * X1) ((k1 : 𝕜) / 2) = X2 at *
+  generalize I.cos (e + f * x) = X3 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  generalize eD2 : (k1 : 𝕜) / 2 + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem rule20_fractional_real : rule20.HoldsF .real := rule20_reduction Laws.real .real
+
+theorem rule20_fractional_complex : rule20.HoldsF .complex := rule20_reduction Laws.complex .complex
 
 end
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -31,15 +30,17 @@ public import OSR.Rubi.C4.S4_3_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.MonomialCarry
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
-public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section
@@ -1639,6 +1640,86 @@ theorem rule45_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
 
 theorem rule45_fractional_complex : CRule.HoldsF rule45 .complex :=
   rule45_substF PowerCalc.complex FunCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule32_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule32.conditions rule32.body rule32.result rule32.integrals := by
+  refine L.reduction (derivative% rule32) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule32, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "c" = c, env "d" = d at *
+  obtain ⟨H1, hq1, H2⟩ := hc
+  obtain ⟨⟨H3, H4⟩, H5⟩ := hF
+  have hn1 : a + b * I.tan (e + f * x) ≠ 0 := fun h => H5 (by
+      linear_combination (c + d * I.tan (e + f * x)) * h)
+  have hn2 : a + b * I.tan (e + f * x) ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn3 : c + d * I.tan (e + f * x) ≠ 0 := fun h => H5 (by
+      linear_combination (a + b * I.tan (e + f * x)) * h)
+  have hn4 : c + d * I.tan (e + f * x) ≠ 0 := fun h => hn3 (by linear_combination h)
+  refine ⟨⟨⟨H4, hn2⟩, H4, hn4⟩, ⟨H1, H1⟩, ?_⟩
+  generalize I.tan (e + f * x) = X1 at *
+  generalize eD1 : b * c + -1 * a * d = D1 at *
+  generalize eD2 : a + b * X1 = D2 at *
+  generalize eD3 : c + d * X1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule32_fractional_complex : rule32.HoldsF .complex := rule32_reduction Laws.complex
+
+theorem rule35_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule35.conditions rule35.body rule35.result rule35.integrals := by
+  refine L.reduction (derivative% rule35) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule35, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "c" = c, env "d" = d at *
+  obtain ⟨H1, hq1, H2, H3, H4, H5, H6⟩ := hc
+  have hv1 : a * c - b * d ≠ 0 := fun h => mul_ne_zero (pow_ne_zero 2 H3) H2 (by
+      linear_combination (a * c + b * d) * h + d ^ 2 * hq1)
+  obtain ⟨⟨H7, H8⟩, H9, H10⟩ := hF
+  replace H8 := H8.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hr1 := L.root_of_half _ _ 2 H8 (by push_cast; ring)
+  have hp1 := L.half_pow (v := a + b * I.tan (e + f * x)) (e := 3 * 2⁻¹) (r := I.root
+      (a + b * I.tan (e + f * x)) 2 * (a + b * I.tan (e + f * x))) 1 H8
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  have hn1 : a * c + -1 * b * d ≠ 0 := fun h => hv1 (by linear_combination h)
+  refine ⟨⟨⟨H9, hr1⟩, ⟨H9, H9, hr1⟩, H9, H10⟩, ⟨hn1, mul_ne_zero (H3) (H2)⟩, ?_⟩
+  refine eq_of_relation ((2 * d * I.root (a + b * I.tan (e + f * x)) 2 * (a * c ^ 2 * I.tan
+      (e + f * x) + a * c * d + a * d ^ 2 * I.tan (e + f * x) - b * c * d * I.tan (e + f * x))) /
+      (a * (c + d * I.tan (e + f * x)) * (a * c - b * d) * (c ^ 2 + d ^ 2))) hq1 ?_
+  rw [show a * c - b * d = a * c + -1 * b * d by ring]
+  generalize I.tan (e + f * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  generalize eD1 : a * c + -1 * b * d = D1 at *
+  generalize eD2 : c ^ 2 + d ^ 2 = D2 at *
+  generalize eD3 : c + d * X1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule35_fractional_complex : rule35.HoldsF .complex := rule35_reduction Laws.complex
 
 end
 

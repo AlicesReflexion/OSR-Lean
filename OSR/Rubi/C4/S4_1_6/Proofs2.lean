@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -22,14 +21,16 @@ public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -5285,6 +5286,188 @@ theorem rule39_nondegenerate_fractional_real : rule39_nondegenerate.HoldsF .real
 theorem rule39_nondegenerate_fractional_complex : rule39_nondegenerate.HoldsF .complex :=
   rubi416r33Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
     OrdCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule44_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule44.conditions rule44.body rule44.result rule44.integrals := by
+  refine L.reduction (derivative% rule44) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule44, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "C" = C, env "a" = a,
+      env "b" = b, env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  have hn1 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := fun h => hF
+      (by linear_combination (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) * h)
+  have hn2 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := fun h => hn1
+      (by linear_combination h)
+  refine ⟨hn2, ⟨mul_ne_zero (mul_ne_zero (H4) (H1)) (hn2), H1⟩, ?_⟩
+  refine eq_of_relation ((-(A * b ^ 2) - A * c ^ 2 + B * a * b + C * a * c) / ((a + b * I.cos
+      (d + e * x) + c * I.sin (d + e * x)) ^ 2 * (a ^ 2 - b ^ 2 - c ^ 2))) (L.fn.cos_sq_eq
+      (d + e * x)) ?_
+  rw [show a ^ 2 - b ^ 2 - c ^ 2 = a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 by ring]
+  generalize I.cos (d + e * x) = X1 at *
+  generalize I.sin (d + e * x) = X2 at *
+  generalize eD1 : a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 = D1 at *
+  generalize eD2 : a + b * X1 + c * X2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule44_fractional_real : rule44.HoldsF .real := rule44_reduction Laws.real
+
+theorem rule44_fractional_complex : rule44.HoldsF .complex := rule44_reduction Laws.complex
+
+theorem rule45_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule45.conditions rule45.body rule45.result rule45.integrals := by
+  refine L.reduction (derivative% rule45) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule45, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "C" = C, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5, H6⟩ := hc
+  have hn1 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := fun h => hF
+      (by linear_combination (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) * h)
+  have hn2 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := fun h => hn1
+      (by linear_combination h)
+  refine ⟨hn2, ⟨mul_ne_zero (mul_ne_zero (H4) (H1)) (hn2), H1⟩, ?_⟩
+  refine eq_of_relation ((-(A * b ^ 2) - A * c ^ 2 + C * a * c) / ((a + b * I.cos
+      (d + e * x) + c * I.sin (d + e * x)) ^ 2 * (a ^ 2 - b ^ 2 - c ^ 2))) (L.fn.cos_sq_eq
+      (d + e * x)) ?_
+  rw [show a ^ 2 - b ^ 2 - c ^ 2 = a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 by ring]
+  generalize I.cos (d + e * x) = X1 at *
+  generalize I.sin (d + e * x) = X2 at *
+  generalize eD1 : a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 = D1 at *
+  generalize eD2 : a + b * X1 + c * X2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule45_fractional_real : rule45.HoldsF .real := rule45_reduction Laws.real
+
+theorem rule45_fractional_complex : rule45.HoldsF .complex := rule45_reduction Laws.complex
+
+theorem rule46_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule46.conditions rule46.body rule46.result rule46.integrals := by
+  refine L.reduction (derivative% rule46) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule46, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨H1, H2, H3, H4, H5, H6⟩ := hc
+  have hn1 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := fun h => hF
+      (by linear_combination (a + b * I.cos (d + e * x) + c * I.sin (d + e * x)) * h)
+  have hn2 : a + b * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := fun h => hn1
+      (by linear_combination h)
+  refine ⟨hn2, ⟨mul_ne_zero (mul_ne_zero (H4) (H1)) (hn2), H1⟩, ?_⟩
+  refine eq_of_relation ((-(A * b ^ 2) - A * c ^ 2 + B * a * b) / ((a + b * I.cos
+      (d + e * x) + c * I.sin (d + e * x)) ^ 2 * (a ^ 2 - b ^ 2 - c ^ 2))) (L.fn.cos_sq_eq
+      (d + e * x)) ?_
+  rw [show a ^ 2 - b ^ 2 - c ^ 2 = a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 by ring]
+  generalize I.cos (d + e * x) = X1 at *
+  generalize I.sin (d + e * x) = X2 at *
+  generalize eD1 : a ^ 2 + -1 * b ^ 2 + -1 * c ^ 2 = D1 at *
+  generalize eD2 : a + b * X1 + c * X2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule46_fractional_real : rule46.HoldsF .real := rule46_reduction Laws.real
+
+theorem rule46_fractional_complex : rule46.HoldsF .complex := rule46_reduction Laws.complex
+
+theorem rule41_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule41.conditions rule41.body rule41.result rule41.integrals := by
+  refine L.reduction (derivative% rule41) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule41, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "C" = C, env "a" = a,
+      env "b" = b, env "c" = c at *
+  obtain ⟨H1, hq1, H2, H3, H4, H5, H6⟩ := hc
+  have hn1 : -B ≠ 0 := fun h => H2 (by linear_combination -h)
+  obtain rfl : b = (-(A * a) + C * c) / -B := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  have hn2 : A * a * I.cos (d + e * x) + B * a + B * c * I.sin (d + e * x) - C * c * I.cos
+      (d + e * x) ≠ 0 := fun h => hF (by
+    rw [show (a + (-(A * a) + C * c) / -B * I.cos (d + e * x) + c * I.sin (d + e * x)) ^ 2 =
+        (A * a * I.cos (d + e * x) + B * a + B * c * I.sin (d + e * x) - C * c * I.cos
+        (d + e * x)) * ((A * a * I.cos (d + e * x) + B * a + B * c * I.sin
+        (d + e * x) - C * c * I.cos (d + e * x)) / B ^ 2) by
+        (generalize I.sin (d + e * x) = X2 at *; generalize I.cos
+          (d + e * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hn3 : A ^ 2 * a ^ 2 - 2 * A * C * a * c - B ^ 2 * a ^ 2 + B ^ 2 * c ^ 2 + C ^ 2 * c ^ 2 ≠ 0
+      := fun h => H1 (by
+    rw [show a ^ 2 + -1 * ((-(A * a) + C * c) / -B) ^ 2 + -1 * c ^ 2 =
+        (A ^ 2 * a ^ 2 - 2 * A * C * a * c - B ^ 2 * a ^ 2 + B ^ 2 * c ^ 2 + C ^ 2 * c ^ 2) *
+        (-1 / B ^ 2) by (field_simp <;> ring), h, zero_mul])
+  have hn4 : e * (a ^ 2 + -1 * ((-(A * a) + C * c) / -B) ^ 2 + -1 * c ^ 2) * (a +
+      (-(A * a) + C * c) / -B * I.cos (d + e * x) + c * I.sin (d + e * x)) ≠ 0 := by
+    rw [show e * (a ^ 2 + -1 * ((-(A * a) + C * c) / -B) ^ 2 + -1 * c ^ 2) * (a +
+        (-(A * a) + C * c) / -B * I.cos (d + e * x) + c * I.sin (d + e * x)) = ((-1) * e *
+        (A * a * I.cos (d + e * x) + B * a + B * c * I.sin (d + e * x) - C * c * I.cos
+        (d + e * x)) * (A ^ 2 * a ^ 2 - 2 * A * C * a * c - B ^ 2 * a ^ 2 + B ^ 2 * c ^ 2 + C ^ 2 *
+        c ^ 2)) / (B ^ 3) by
+        (generalize I.sin (d + e * x) = X2 at *; generalize I.cos
+          (d + e * x) = X1 at *; field_simp <;> ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H3)) (hn2)) (hn3))
+        (pow_ne_zero _ H2)
+  refine ⟨hn4, ?_⟩
+  refine eq_of_relation ((A * B ^ 2) / (A * a * I.cos (d + e * x) + B * a + B * c * I.sin
+      (d + e * x) - C * c * I.cos (d + e * x)) ^ 2) (L.fn.cos_sq_eq (d + e * x)) ?_
+  have hn5 : a + (-(A * a) + C * c) / -B * I.cos (d + e * x) + c * I.sin (d + e * x) ≠ 0 := by
+    rw [show a + (-(A * a) + C * c) / -B * I.cos (d + e * x) + c * I.sin (d + e * x) =
+        ((A * a * I.cos (d + e * x) + B * a + B * c * I.sin (d + e * x) - C * c * I.cos
+        (d + e * x))) / (B) by
+        (generalize I.sin (d + e * x) = X2 at *; generalize I.cos
+          (d + e * x) = X1 at *; field_simp <;> ring)]
+    exact div_ne_zero (hn2) (H2)
+  have hn6 : A * a * I.cos (d + e * x) + B * a + B * c * I.sin (d + e * x) - C * c * I.cos
+      (d + e * x) ≠ 0 := fun h => hn2 (by linear_combination h)
+  generalize I.cos (d + e * x) = X1 at *
+  generalize I.sin (d + e * x) = X2 at *
+  generalize eD1 : a ^ 2 + -1 * ((-(A * a) + C * c) / -B) ^ 2 + -1 * c ^ 2 = D1 at *
+  generalize eD2 : a + (-(A * a) + C * c) / -B * X1 + c * X2 = D2 at *
+  generalize eD3 : A * a * X1 + B * a + B * c * X2 - C * c * X1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule41_fractional_real : rule41.HoldsF .real := (rule41_reduction Laws.real).noIntegrals
+
+theorem rule41_fractional_complex : rule41.HoldsF .complex :=
+    (rule41_reduction Laws.complex).noIntegrals
 
 end
 
