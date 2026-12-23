@@ -4484,6 +4484,13 @@
 =4483	domain: proved over ℝ only. Over ℂ, transc1#arctan has a value on the branch cut but no derivative there, so the result need not be an antiderivative at every point where the integrand has a value. No counterexample is recorded for the complex domain.
 =4484	strengthened: the condition e^2 n^2 - b^2 c^2 ln(F)^2 ≠ 0 (relation1#neq) is appended; the result divides by this expression. The rule's own condition in Rubi's source has the opposite sign, e^2 n^2 + b^2 c^2 ln(F)^2 ≠ 0, which allows a zero denominator (e = 1, n = -2, b c ln(F) = 2). Rubi's answers to the inputs tried were right, those with a zero denominator included, because other rules take them. The condition is necessary: at F = exp(1), a = 0, b = 2, c = 1, d = 0, e = 1, n = -2, x = 1/3 the integrand has a value over ℝ and the result divides by 0.
 =4485	corrected: both terms of the result have the factor 1/f, which Rubi's rule lacks. The rule for arctan in the same place of section 5.3.4 has it, and without it the rule fails for f ≠ 1.
+=4486	domain: proved over ℝ only. Over ℂ, transc1#ln and transc1#arctan have a value on the branch cuts but no derivative there, so the result need not be an antiderivative at every point where the integrand has a value. No counterexample is recorded for the complex domain.
+=4487	domain: proved over ℂ only. Over ℝ the integrand has a value at the end points of the domain of the inverse function, where the result has a zero denominator. No counterexample is recorded for the real domain.
+=4488	strengthened: the condition that the inner function is differentiable where the integrand has a value (osr1#differentiable) is appended. An arbitrary function can have a value and a corner, such as 1 + |x|; then the derivative in the result has no value, and the rule as written is false. Rubi means elementary functions.
+=4489	condition: the condition is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean outside the repository).
+=4490	condition: the condition is sufficient; it is not known to be necessary.
+=4491	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean outside the repository).
+=4492	condition: it is sufficient; it is not known to be necessary.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -14669,8 +14676,8 @@ integration.rubi_3_5_r36	=2397	=2398	proportional terms: RUBI's EqQ[D[Px/Qx, x],
 integration.rubi_3_5_r37	=2397	=2417	=4219	=4193	=4220	syntactic: RUBI's SumQ[ExpandIntegrand[(a + b Log[c (P[x]/Q[x])^p])^n, P1[x]/Q1[x], x]] only chooses this rule over others, and the identity does not rely on it; the tests of form in it are read as satisfied. More general than RUBI's rule: a counterexample refutes the rule as RUBI applies it only if it also passes it.	=3677	=13	=4221	=77	=1664	=1670	=4217
 integration.rubi_3_5_r38	=2397	=2417	=4219	=4193	=4220	syntactic: RUBI's SumQ[ExpandIntegrand[(P1[x]/Q1[x]) (a + b Log[c (P[x]/Q[x])^p])^n, x]] only chooses this rule over others, and the identity does not rely on it; the tests of form in it are read as satisfied. More general than RUBI's rule: a counterexample refutes the rule as RUBI applies it only if it also passes it.	=3677	=13	=4221	=77	=1664	=1670	=4217
 integration.rubi_3_5_r39	=2397	=2398	=3104	restated: fractional powers of a linear term: RUBI's SubstForFractionalPowerOfLinear[u, x] finds a linear term d + e x whose fractional powers, with the common denominator n, occur in u, and writes u as a function of (d + e x)^(1/n). RFx and the argument of the logarithm are stated as f and g of it, function metavariables, for all d, e ≠ 0, and integers n > 1. More general than RUBI's rule: any f and g, not only one RUBI can find.	=13	=4204
-integration.rubi_3_5_r25	=2397	=4222	=2399	=4223	=4215	=13	=4224	=2282	=4225
-integration.rubi_3_5_r26	=2397	=4222	=2399	derivative: RUBI asks that D[u, x]/u is a rational function. The identity needs only that u is differentiable where it is defined (osr1#differentiable), and is stated so. More general than RUBI's rule.	syntactic: RUBI's Or[NeQ[a, 0], Not[And[BinomialQ[u, x], EqQ[BinomialDegree[u, x]^2, 1]]]] only chooses this rule over others, and the identity does not rely on it; the tests of form in it are read as satisfied. More general than RUBI's rule: a counterexample refutes the rule as RUBI applies it only if it also passes it.	=3155	=13	conditions: RUBI's RationalFunctionQ[Multiply[D[u, x], Power[u, -1]], x]; Or[NeQ[a, 0], Not[And[BinomialQ[u, x], EqQ[Power[BinomialDegree[u, x], 2], 1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2282	=2221	=6
+integration.rubi_3_5_r25	=2397	=4222	=2399	=4223	=4215	=13	=4224	=2282	=4225	=4480
+integration.rubi_3_5_r26	=2397	=4222	=2399	derivative: RUBI asks that D[u, x]/u is a rational function. The identity needs only that u is differentiable where it is defined (osr1#differentiable), and is stated so. More general than RUBI's rule.	syntactic: RUBI's Or[NeQ[a, 0], Not[And[BinomialQ[u, x], EqQ[BinomialDegree[u, x]^2, 1]]]] only chooses this rule over others, and the identity does not rely on it; the tests of form in it are read as satisfied. More general than RUBI's rule: a counterexample refutes the rule as RUBI applies it only if it also passes it.	=3155	=13	conditions: RUBI's RationalFunctionQ[Multiply[D[u, x], Power[u, -1]], x]; Or[NeQ[a, 0], Not[And[BinomialQ[u, x], EqQ[Power[BinomialDegree[u, x], 2], 1]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2282	=2221	=6	unproved: the result has ln(a + b x), which over ℝ has no value where a + b x < 0 and over ℂ has no derivative on its branch cut, although the integrand can have a value there.
 integration.release4173_3_5_r38	=2397	=4222	=2583	=4223	=4215	=2629	=2498	=13	=4224	=2282	=4225	=1670
 integration.rubi_3_5_r44	=2397	=2398	=4188	restated: function of a logarithm: RUBI's FunctionOfLog[x u, x] writes x u as f(Log[a x^n]). u is stated as f(Log[a x^n])/x, f being a function metavariable, for all nonzero a and n. More general than RUBI's rule: any function f, not only one RUBI can find.	=13	=3065
 integration.rubi_3_5_r42	=2397	=4222	=2583	=4223	=4215	=2629	=2498	=13	=4224	=2282	helpers: RUBI's Dist, Simplify, and SimplifyIntegrand are read as the value they compute (Dist[u, v] and ExpandIntegrand[u, v, x] as u v, Unintegrable[u, x] as the residual integral of u, the others as their first argument).	=1670
@@ -15077,3 +15084,26 @@ integration.rubi_6_7_7_r13_nondegenerate	=4484
 integration.rubi_6_7_7_r14_nondegenerate	=4484
 integration.rubi_7_3_1_r93_corrected	=4485
 integration.rubi_7_3_4_r73_corrected	=4485
+integration.rubi_3_5_r24_differentiable	=4488	=4491	=4480
+integration.rubi_5_3_7_r67_differentiable	=4488	=4491	=4483
+integration.rubi_5_3_7_r68_differentiable	=4488	=4491	=4483
+integration.rubi_5_1_6_r38_differentiable	=4488	=4491	=4487
+integration.rubi_5_1_6_r39_differentiable	=4488	=4491	=4487
+integration.rubi_7_1_6_r17_differentiable	=4488	=4491
+integration.rubi_7_2_6_r22_differentiable	=4488	=4491	=4487
+integration.rubi_7_3_4_misc_r65_differentiable	=4488	=4491
+integration.rubi_7_3_4_misc_r66_differentiable	=4488	=4491
+integration.rubi_3_5_r27_differentiable	=4488	=4492	=4480
+integration.rubi_5_3_7_r69_differentiable	=4488	=4492	=4483
+integration.rubi_5_3_7_r70_differentiable	=4488	=4492	=4483
+integration.rubi_5_1_6_r40_differentiable	=4488	=4492	=4487
+integration.rubi_5_1_6_r41_differentiable	=4488	=4492	=4487
+integration.rubi_7_1_6_r18_differentiable	=4488	=4492
+integration.rubi_7_2_6_r23_differentiable	=4488	=4492	=4487
+integration.rubi_7_3_4_misc_r67_differentiable	=4488	=4492
+integration.rubi_7_3_4_r68_differentiable	=4488	=4492
+integration.rubi_3_5_r29_differentiable	=4488	=4492	=4480
+integration.rubi_5_3_7_r72_differentiable	=4488	=4492	=4486
+integration.rubi_5_3_7_r73_differentiable	=4488	=4492	=4486
+integration.rubi_3_5_r28_differentiable	=4488	=4492	=4480
+integration.release4173_5_3_7_r73_differentiable	=4488	=4492	=4483
