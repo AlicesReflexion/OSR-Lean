@@ -2168,19 +2168,19 @@ theorem rule104_real : rule104.Holds .real := by
   have m2 : intValue? (env "m"+(2)) = some (m+(2)) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
   have reg (z:ℝ) (h : Defined Interp.real (Function.update env "x" z) rule104.body) :
       env "c" ≠ 0 ∧ z ≠ 0 ∧ (q < 0 → env "d"+env "e"*z^2 ≠ 0) := by
-    norm_num [rule104,Defined,eval,Interp.real,hq,hm,hp] at h
+    norm_num [rule104,Defined,eval,Interp.real,hq,hm,hp,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two] at h
     grind
   obtain ⟨hc,ht,hQ⟩ := reg t source.self_of_nhds
   refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
   · intro j hj
     simp only [rule104,List.mem_cons,List.not_mem_nil,or_false] at hj
     rcases hj with rfl|rfl <;> filter_upwards [source] with z h <;> have hz := reg z h <;>
-      norm_num [rule104,Defined,eval,Interp.real,hq,hp,hm,q1,m2] at h ⊢ <;> grind
+      norm_num [rule104,Defined,eval,Interp.real,hq,hp,hm,q1,m2,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two] at h ⊢ <;> grind
   · filter_upwards with z
-    norm_num [rule104,Defined,eval,Interp.real,recEnv,hd]
+    norm_num [rule104,Defined,eval,Interp.real,recEnv,hd,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two]
   · have s₁ := slopes _ (show rule104.integrals[0]! ∈ rule104.integrals by simp [rule104])
     have s₂ := slopes _ (show rule104.integrals[1]! ∈ rule104.integrals by simp [rule104])
-    norm_num [rule104,Defined,eval,Interp.real,recEnv,hm,hp,hq,q1,m2] at s₁ s₂ ⊢
+    norm_num [rule104,Defined,eval,Interp.real,recEnv,hm,hp,hq,q1,m2,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two] at s₁ s₂ ⊢
     apply ((s₁.const_mul (env "d")⁻¹).add (s₂.const_mul (env "e"*(env "d")⁻¹)).neg).congr_deriv
     have qstep : (env "d"+env "e"*t^2)^(q+1) = (env "d"+env "e"*t^2)^q*(env "d"+env "e"*t^2) := by
       by_cases hz : env "d"+env "e"*t^2 = 0
@@ -2206,7 +2206,7 @@ theorem rule120_linear [CharZero 𝕜] (L : Laws I P) :
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
       env "b" = b, env "c" = c at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule120_fractional_real : rule120.HoldsF .real := rule120_linear Laws.real

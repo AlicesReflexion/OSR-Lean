@@ -381,7 +381,7 @@ theorem rule36_linear [CharZero 𝕜] (L : Laws I P) :
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "F" = F₀, env "c" = c, env "a" = a, env "b" = b, env "h" = h, env "i" = i₀,
       env "d" = d, env "e" = e, env "f" = f, env "g" = g at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule36_fractional_real : rule36.HoldsF .real := rule36_linear Laws.real
@@ -401,7 +401,7 @@ theorem rule37_linear [CharZero 𝕜] (L : Laws I P) :
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "F" = F₀, env "c" = c, env "a" = a, env "b" = b, env "h" = h, env "i" = i₀,
       env "d" = d, env "e" = e, env "f" = f, env "g" = g at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule37_fractional_real : rule37.HoldsF .real := rule37_linear Laws.real

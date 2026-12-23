@@ -1365,7 +1365,7 @@ theorem rule66_linear [CharZero 𝕜] (L : Laws I P) :
   generalize env "A" = A, env "B" = B, env "m" = m, env "d" = d, env "e" = e, env "n" = n,
       env "q" = q, env "a" = a, env "b" = b, env "c" = c, env "n2" = n2, env "p" = p at *
   subst hc
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule66_fractional_real : rule66.HoldsF .real := rule66_linear Laws.real
@@ -1386,7 +1386,7 @@ theorem rule67_linear [CharZero 𝕜] (L : Laws I P) :
   generalize env "A" = A, env "B" = B, env "m" = m, env "d" = d, env "e" = e, env "n" = n,
       env "q" = q, env "a" = a, env "c" = c, env "n2" = n2, env "p" = p at *
   subst hc
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule67_fractional_real : rule67.HoldsF .real := rule67_linear Laws.real

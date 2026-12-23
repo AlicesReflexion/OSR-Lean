@@ -4113,12 +4113,18 @@ theorem rule22_splitPowerLinearLogOverX_linear [CharZero 𝕜] (L : Laws I P) :
   have h0 := L.pow.ne_zero _ _ H
   have hx : x ≠ 0 := by tauto
   simp only [L.dom_sub_one, L.pow_sub_one h0]
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   field_simp
 
 theorem rule22_splitPowerLinearLogOverX_fractional_real : rule22_splitPowerLinearLogOverX.HoldsF .real := rule22_splitPowerLinearLogOverX_linear Laws.real
 
 theorem rule22_splitPowerLinearLogOverX_fractional_complex : rule22_splitPowerLinearLogOverX.HoldsF .complex := rule22_splitPowerLinearLogOverX_linear Laws.complex
+
+theorem rule22_splitPowerLinearLogOverXMonomial_fractional_real : rule22_splitPowerLinearLogOverXMonomial.HoldsF .real :=
+  rule22_splitPowerLinearLogOverX_fractional_real
+
+theorem rule22_splitPowerLinearLogOverXMonomial_fractional_complex : rule22_splitPowerLinearLogOverXMonomial.HoldsF .complex :=
+  rule22_splitPowerLinearLogOverX_fractional_complex
 
 end
 end OSR.Rubi.S3_1_4

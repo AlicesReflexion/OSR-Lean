@@ -2300,7 +2300,7 @@ theorem rule17_binomialRatioNegativePower_reduction [CharZero 𝕜] (L : Laws I 
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
     one_ne_zero, neg_eq_zero, Smooth] at hc hF ⊢
   generalize env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b at *
-  obtain ⟨H1, H2⟩ := hF
+  obtain ⟨H1, -, H2⟩ := hF
   have hx := L.pow.ne_zero _ _ H1
   have hW := L.alg.ne_zero _ _ H1
   have h1 := L.shift (v := x) (e := -n) (r := (P.pow x n)⁻¹) (-1) 0 H1 rfl (by push_cast; ring)
@@ -2309,6 +2309,7 @@ theorem rule17_binomialRatioNegativePower_reduction [CharZero 𝕜] (L : Laws I 
   have hD : b + a * (P.pow x n)⁻¹ ≠ 0 := fun h => H2 (by field_simp at h; linear_combination h)
   refine ⟨by tauto, by tauto, ?_⟩
   generalize P.pow x n = W at *
+  have hE : b * W + a ≠ 0 := fun h => H2 (by linear_combination h)
   field_simp
   ring
 

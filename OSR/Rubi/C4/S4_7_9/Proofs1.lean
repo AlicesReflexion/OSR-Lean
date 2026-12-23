@@ -2426,8 +2426,7 @@ theorem rule9_linear [CharZero 𝕜] (L : Laws I P) :
   generalize I.cos (c + d * x) = C at *
   generalize P.pow (e + f * x) m = W at *
   field_simp
-  trace_state
-  sorry
+  linear_combination -(W * V * a * b) * hs - W * V * S * hc
 
 theorem rule9_fractional_real : rule9.HoldsF .real := rule9_linear Laws.real
 
@@ -2464,8 +2463,7 @@ theorem rule10_linear [CharZero 𝕜] (L : Laws I P) :
   generalize I.sin (c + d * x) = C at *
   generalize P.pow (e + f * x) m = W at *
   field_simp
-  trace_state
-  sorry
+  linear_combination -(W * V * a * b) * hs - W * V * S * hc
 
 theorem rule10_fractional_real : rule10.HoldsF .real := rule10_linear Laws.real
 

@@ -87,7 +87,7 @@ theorem rule52_linear [CharZero 𝕜] (L : Laws I P) :
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "A" = A, env "B" = B, env "m" = m, env "a" = a, env "b" = b, env "n" = n,
       env "p" = p, env "c" = c, env "d" = d, env "q" = q at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule52_fractional_real : rule52.HoldsF .real := rule52_linear Laws.real

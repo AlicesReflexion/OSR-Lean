@@ -1063,7 +1063,7 @@ theorem rule145_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule145_fractional_real : rule145.HoldsF .real := rule145_linear Laws.real
@@ -1084,7 +1084,7 @@ theorem rule143_linear [CharZero 𝕜] (L : Laws I P) (V : InvValues I) :
   generalize env "d" = d, env "m" = m, env "c" = c, env "n" = n at *
   obtain ⟨⟨⟨H1, H2⟩, H3⟩, H4⟩ := hF
   obtain ⟨h1, h2, h3⟩ := V.arctanh_ln _ (by tauto)
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   rw [h3]
   ring
 

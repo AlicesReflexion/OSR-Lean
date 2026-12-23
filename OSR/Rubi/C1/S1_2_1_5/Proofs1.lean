@@ -3394,7 +3394,7 @@ theorem rule23_linear [CharZero 𝕜] (L : Laws I P) :
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "g" = g, env "h" = h, env "a" = a, env "c" = c, env "p" = p, env "d" = d,
       env "f" = f, env "q" = q at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule23_fractional_real : rule23.HoldsF .real := rule23_linear Laws.real

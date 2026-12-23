@@ -433,7 +433,7 @@ theorem rule54_linear [CharZero 𝕜] (L : Laws I P) :
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n,
       env "f" = f, env "g" = g, env "h" = h, env "i" = i₀, env "j" = j, env "m" = m at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   ring
 
 theorem rule54_fractional_real : rule54.HoldsF .real := rule54_linear Laws.real

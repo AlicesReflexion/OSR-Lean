@@ -3222,7 +3222,7 @@ theorem rule27_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "c" = c, env "d" = d, env "n" = n at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   rw [L.fn.sin_add]
   ring
 
@@ -3242,7 +3242,7 @@ theorem rule28_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "c" = c, env "d" = d, env "n" = n at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   rw [L.fn.cos_add]
   ring
 
@@ -3262,7 +3262,7 @@ theorem rule41_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   rw [show 2 * a + b * P.pow x n = 2 * (a + b * P.pow x n * 2⁻¹) by ring, L.fn.cos_two]
   ring
 
@@ -3282,7 +3282,7 @@ theorem rule42_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
     one_ne_zero, neg_eq_zero] at hF ⊢
   generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n at *
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, ?_⟩
   rw [show 2 * a + b * P.pow x n = 2 * (a + b * P.pow x n * 2⁻¹) by ring, L.fn.cos_two]
   linear_combination -P.pow x m * L.fn.sq (a + b * P.pow x n * 2⁻¹)
 
