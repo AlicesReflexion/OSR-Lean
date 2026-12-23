@@ -1084,9 +1084,9 @@ integration.rubi_4_5_4_2_r30	*	-	exact	exact
 integration.rubi_4_1_2_1_r18	all	EqQ[Multiply[Multiply[m, d], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[f, 0]; NeQ[Add[m, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_1_2_1_r18	*	-	exact	exact	
 integration.rubi_4_1_2_1_r3	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[m]	-	-	RUBI's other tests only choose between rules. For m = 0 the formula also holds without the first two conditions, but not where cos(e + f x) = 0.
-integration.rubi_4_1_2_1_r3	*	-	exact	exact	
+integration.rubi_4_1_2_1_r3	*	-	sufficient	sufficient	The formula also holds for some other parameters with m = 0 or f = 0.
 integration.rubi_4_1_3_1_r2	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[m]	-	-	RUBI's other tests only choose between rules. For m = 0 the formula also holds without the first two conditions, but not where cos(e + f x) = 0.
-integration.rubi_4_1_3_1_r2	*	-	sufficient	exact	
+integration.rubi_4_1_3_1_r2	*	-	sufficient	sufficient	The formula also holds for some other parameters with m = 0 or f = 0.
 integration.rubi_4_1_4_2_r11	all	EqQ[Multiply[Multiply[m, C], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[f, 0]; EqQ[Multiply[Multiply[m, C], Add[Multiply[b, c], Multiply[a, d]]], 0]; NeQ[d, 0]; NeQ[Add[Add[m, n], 2], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_1_4_2_r11	*	-	exact	exact	
 integration.rubi_4_1_4_2_r12	all	EqQ[Multiply[Multiply[m, C], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Multiply[Multiply[m, C], Add[Multiply[b, c], Multiply[a, d]]], 0]; NeQ[f, 0]; NeQ[Add[Add[m, n], 2], 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
