@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -25,6 +24,7 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 
@@ -585,6 +585,27 @@ theorem rule139_v2fractional_complex : CRule.HoldsFX rule139.heads rule139 .comp
   holdsFX_offCut (by decide) (by simp [Supported, rule139.heads])
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ => rule139_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule144_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule144.conditions rule144.body rule144.result rule144.integrals :=
+        by
+  refine L.reduction (derivative% rule144) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule144, Conds, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+      not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+      and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const,
+      zpow_neg, zpow_ofNat, pow_one, Smooth] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
+  obtain ⟨⟨⟨H1, H2⟩, H3, H4⟩, H5⟩ := hF
+  refine ⟨⟨⟨⟨H1, H2⟩, (L.pow.ne_zero _ _ H1)⟩, ⟨⟨H1, H2⟩, H3, H4⟩, (L.pow.ne_zero _ _ H1)⟩, ?_⟩
+  ring
+
+theorem rule144_fractional_complex : rule144.HoldsF .complex := rule144_reduction Laws.complex
 
 end
 

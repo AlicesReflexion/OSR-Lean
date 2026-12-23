@@ -1,8 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombinationArctan
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -24,13 +21,17 @@ public import OSR.Rubi.C5.S5_3_7.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombinationArctan
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1715,6 +1716,28 @@ theorem rule25_linear [CharZero 𝕜] (L : ArctanLaws I P) :
   ring
 
 theorem rule25_fractional_real : rule25.HoldsF .real := rule25_linear ArctanLaws.real
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule12_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
+  refine L.reduction (derivative% rule12) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule12, Conds, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+      not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+      Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+      zpow_ofNat, pow_one, Smooth] at hc hF ⊢
+  generalize env "u" = u, env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "m" = m at *
+  obtain ⟨⟨⟨⟨H1, H2⟩, H3⟩, H4⟩, H5⟩ := hF
+  rw [show (c * (a + b * P.pow x n)⁻¹)⁻¹ = a * c⁻¹ + b * P.pow x n * c⁻¹ by
+      rw [mul_inv, inv_inv]; ring] at *
+  have H6 : c ≠ 0 := left_ne_zero_of_mul H3
+  exact ⟨⟨⟨⟨H6, H1, H6⟩, H4⟩, H5⟩, rfl⟩
+
+theorem rule12_fractional_complex : rule12.HoldsF .complex := rule12_reduction Laws.complex
 
 end
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -27,6 +26,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
@@ -3944,6 +3944,58 @@ theorem rule7_listRule6Section3_1_5_v2fractional_complex :
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ =>
       rule7_listRule6Section3_1_5_reduction (Laws.offLog E) (ScaleLaws.offLog E) (LogCalc.offLog E)
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule1_powerInverseLinearLog_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule1_powerInverseLinearLog.conditions
+        rule1_powerInverseLinearLog.body rule1_powerInverseLinearLog.result
+        rule1_powerInverseLinearLog.integrals := by
+  refine L.reduction (derivative% rule1_powerInverseLinearLog) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule1_powerInverseLinearLog, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+      String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+      ite_true, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+      Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Smooth] at hc hF ⊢
+  generalize env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b,
+      env "c" = c, env "n" = n, env "p" = p at *
+  obtain ⟨rfl, k1, hi1⟩ := hc
+  obtain rfl : m = (k1 : 𝕜) := by linear_combination hi1
+  obtain ⟨⟨H1, H2, H3⟩, ⟨H4, H5⟩, H6⟩ := hF
+  have hp1 := L.int_pow (v := x) (e := (k1 : 𝕜)) (r := x ^ k1) k1 (L.pow.ne_zero _ _ H1)
+      (by ring) (rfl)
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H1)
+  have hn1 : d * x + e ≠ 0 := fun h => (L.pow.ne_zero _ _ H3) (by
+    rw [show d + e * x⁻¹ = (d * x + e) * (1 / x) by field_simp, h, zero_mul])
+  have hz1 : x ^ (-k1) = (x ^ k1)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H1) (-1) 0 (by ring)
+      (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp2 := L.int_pow (v := d + e * x⁻¹) (e := (k1 : 𝕜)) (r := (d * x + e) ^ k1 * (x ^ k1)⁻¹) k1
+      (L.pow.ne_zero _ _ H3)
+      (by ring) (by
+      rw [show d + e * x⁻¹ = (d * x + e) * x ^ (-1 : ℤ) by
+          field_simp, mul_zpow, ← zpow_mul x, show (-1 : ℤ) * k1 = -k1 by ring, hz1])
+  have hn2 : e + d * x ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hp3 := L.int_pow (v := e + d * x) (e := (k1 : 𝕜)) (r := (d * x + e) ^ k1) k1 (hn2)
+      (by ring) (by
+      rw [show e + d * x = (d * x + e) by ring, ])
+  simp only [hp1.2, hp2.2, hp3.2]
+  refine ⟨⟨hp3.1, ⟨H4, H5⟩, H6⟩, ?_⟩
+  have hx2 : x ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow.ne_zero _ _ H1))
+  generalize P.pow x n = X1 at *
+  generalize x ^ k1 = X2 at *
+  generalize (d * x + e) ^ k1 = X3 at *
+  generalize I.ln (c * X1) = X4 at *
+  generalize P.pow (a + b * X4) p = X5 at *
+  field_simp
+
+theorem rule1_powerInverseLinearLog_fractional_real : rule1_powerInverseLinearLog.HoldsF .real :=
+    rule1_powerInverseLinearLog_reduction Laws.real
+
+theorem rule1_powerInverseLinearLog_fractional_complex : rule1_powerInverseLinearLog.HoldsF
+    .complex := rule1_powerInverseLinearLog_reduction Laws.complex
 
 end
 

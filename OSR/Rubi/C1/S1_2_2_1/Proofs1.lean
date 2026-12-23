@@ -1,8 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Basic.Real.Sign
 public import OSR.Calculus
 public import OSR.Expr
@@ -24,10 +21,14 @@ public import OSR.Rule
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section
@@ -1366,6 +1367,51 @@ theorem rule5_corrected_v2fractional_real :
 theorem rule5_corrected_v2fractional_complex :
     CRule.HoldsFX rule5_corrected.heads rule5_corrected .complex :=
   ⟨by simp [Supported, rule5_corrected.heads], fun E _ => rule5_corrected_linear (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule3_weight [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule3.conditions rule3.body rule3.result rule3.integrals := by
+  refine antiderivRecHoldsF_weight (by decide) (by decide) fun env hc x hF => ?_
+  have hq := (L.cond env _).1 (hc (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul
+      (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by
+      simp [rule3]))
+  have hp := (L.cond env _).1 (hc (.int (.var "p")) (by simp [rule3]))
+  have h0 := (L.cond env _).1 (hc (.ne (.var "c") (.int 0)) (by simp [rule3]))
+  have hn := (L.cond env _).1 (hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by
+      simp [rule3]))
+  simp only [rule3, L.read] at hF ⊢
+  simp [Dom, val, CondVal, Expr.closed] at hq hp h0 hn hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "n2" = n2, env "p" = p,
+      env "u" = u at *
+  obtain ⟨k, rfl⟩ := hp
+  subst hn
+  obtain ⟨⟨h1, h3⟩, h2⟩ := hF
+  have hz := (L.alg.mul_int _ _ 2 h1).2
+  rw [show n * ((2 : ℤ) : 𝕜) = 2 * n by push_cast; ring] at hz
+  rw [hz] at h2 ⊢
+  generalize P.pow x n = y at *
+  have e : a + b * y + c * y ^ (2 : ℤ) = c⁻¹ * (b * 2⁻¹ + c * y) ^ 2 := by
+    field_simp; norm_cast; linear_combination -hq
+  have h4 := L.pow.ne_zero _ _ h2
+  rw [e] at h4
+  have h5 : b * 2⁻¹ + c * y ≠ 0 := fun h => h4 (by rw [h]; simp)
+  have h6 : P.pow (b * 2⁻¹ + c * y) (2 * k) = ((b * 2⁻¹ + c * y) ^ 2) ^ k := by
+    rw [show (2 : 𝕜) * k = ((2 * k : ℤ) : 𝕜) by push_cast; rfl, L.pow.pow_int, zpow_mul]; norm_cast
+  have h7 : P.powDefined (b * 2⁻¹ + c * y) (2 * k) :=
+    L.pow.defined_of_eq k (L.pow.int_defined _ k h5) (by ring)
+  have h8 := zpow_ne_zero k h0
+  refine ⟨⟨L.pow.int_defined _ k h0, by rwa [L.pow.pow_int]⟩, ⟨h1, h7⟩, ?_, hasDerivAt_const _ _⟩
+  rw [e, h6, L.pow.pow_int, L.pow.pow_int, mul_zpow, inv_zpow]
+  field_simp
+
+theorem rule3_fractional_real : rule3.HoldsF .real := rule3_weight Laws.real
+
+theorem rule3_fractional_complex : rule3.HoldsF .complex := rule3_weight Laws.complex
 
 end
 

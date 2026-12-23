@@ -21,12 +21,14 @@ public import OSR.Rubi.C1.S1_1_1_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
+public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LiteralSubstitution
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
@@ -650,6 +652,39 @@ theorem listRule59_nondegenerate_fractional_real : listRule59_nondegenerate.Hold
 
 theorem listRule59_nondegenerate_fractional_complex : listRule59_nondegenerate.HoldsF .complex :=
     listRule59_nondegenerate_reduction Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem listRule50_reduction [CharZero 𝕜] (L : Laws I P) (S : ScaleLaws I P) (U : Unscale I P)
+    (Q : OppositeProd I P) :
+    AntiderivRecHoldsF I P "x" listRule50.conditions listRule50.body listRule50.result
+        listRule50.integrals := by
+  refine L.reduction (derivative% listRule50) rfl (by decide) fun env hc x hF => ?_
+  simp only [listRule50, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+      ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and,
+      and_true, Bool.false_eq_true, false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_zero,
+      IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n,
+      env "f" = f, env "p" = p at *
+  obtain ⟨hq1, rfl, hb1, hb2⟩ := hc
+  obtain ⟨⟨H2, H3⟩, H4⟩ := hF
+  have hm1 : PowerIs P (a * c + b * d * x ^ 2) n (P.pow (a + b * x) n * P.pow (c + d * x) n) :=
+      Q.linear L S U hq1 hb1 hb2 H2 H3
+  have hp1 := L.shift (v := a * c + b * d * x ^ 2) (e := n) (r := P.pow (a + b * x) n * P.pow
+      (c + d * x) n) 1 0 hm1.1 rfl
+      (by push_cast; ring) (by rw [hm1.2] <;> simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, and_true]
+  exact ⟨hp1.1, H4⟩
+
+theorem listRule50_fractional_real : listRule50.HoldsF .real :=
+    listRule50_reduction Laws.real .real .real .real
+
+theorem listRule50_fractional_complex : listRule50.HoldsF .complex :=
+    listRule50_reduction Laws.complex .complex .complex .complex
 
 end
 

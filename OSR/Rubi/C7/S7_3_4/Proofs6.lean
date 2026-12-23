@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -21,12 +20,14 @@ public import OSR.Rubi.C7.S7_3.Lemmas
 public import OSR.Rubi.C7.S7_3_4.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.InverseHyperbolicTangent
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -997,6 +998,30 @@ theorem rubi731r150_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
 theorem rule142_listRule150Section7_3_1_fractional_real : rule142_listRule150Section7_3_1.HoldsF .real :=
   rubi731r150_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real InvValues.real
     LogCalc.real
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule144_listRule152Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule144_listRule152Section7_3_1.conditions
+        rule144_listRule152Section7_3_1.body rule144_listRule152Section7_3_1.result
+        rule144_listRule152Section7_3_1.integrals := by
+  refine L.reduction (derivative% rule144_listRule152Section7_3_1) rfl
+      (by decide) fun env hc x hF => ?_
+  simp only [rule144_listRule152Section7_3_1, Conds, Doms, Dom, val, withHoles, Expr.closed,
+      String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+      ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or,
+      Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Smooth] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
+  obtain ⟨⟨⟨H1, H2⟩, H3, H4⟩, H5⟩ := hF
+  refine ⟨⟨⟨⟨H1, H2⟩, (L.pow.ne_zero _ _ H1)⟩, ⟨⟨H1, H2⟩, H3, H4⟩, (L.pow.ne_zero _ _ H1)⟩, ?_⟩
+  ring
+
+theorem rule144_listRule152Section7_3_1_fractional_complex : rule144_listRule152Section7_3_1.HoldsF
+    .complex := rule144_listRule152Section7_3_1_reduction Laws.complex
 
 end
 
