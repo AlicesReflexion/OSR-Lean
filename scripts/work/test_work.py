@@ -114,6 +114,18 @@ class ProvedAsWritten(unittest.TestCase):
         self.assertEqual(status_inventory.only_with(counted, extra, "R"), "a ≠ 0")
         self.assertEqual(status_inventory.only_with(counted, extra, "C"), "")  # r2 is proved without it
 
+    def test_a_proof_off_a_real_cut_is_on_part_of_the_domain(self):
+        rule = {"conditions": [{"cd": "osr1", "name": "off_cut_real"}]}
+        for proved in ("p", "pv"):
+            self.assertEqual(status_inventory.on_part_of_domain(rule, proved), "pd")
+            self.assertEqual(status_inventory.on_part_of_domain({"conditions": []}, proved), proved)
+        self.assertEqual(status_inventory.on_part_of_domain(rule, "u"), "u")
+        part, variant = {"id": "r1", "R": "pd"}, {"id": "r1_nondegenerate", "R": "p"}
+        extra = {("r1_nondegenerate", "R"): "a ≠ 0"}
+        self.assertTrue(status_inventory.variant_only([part, variant], extra, "R"))
+        self.assertFalse(status_inventory.variant_only([part, variant], {}, "R"))
+        self.assertFalse(status_inventory.variant_only([variant], extra, "R"))
+
     def test_not_examined_and_proved_is_an_error(self):
         stated, real = "NeQ[a, 0]", "can have no value"
         notes = state_rubi_rules.added_notes(stated, real, "not examined")
