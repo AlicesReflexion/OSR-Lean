@@ -1847,53 +1847,6 @@ end OSR.Rubi.S3_1_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_1_2.rule1_logLinearOverX_real : OSR.Rubi.S3_1_2.rule1_logLinearOverX.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_2.rule1_logLinearOverXNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_2.rule1_logLinearOverX, OSR.Rubi.S3_1_2.rule1_logLinearOverXNondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule1_logLinearOverX])
-      have h1 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule1_logLinearOverX])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_2.rule1_logLinearOverXNondegenerate_real
-
-theorem OSR.Rubi.S3_1_2.rule4_powerLogLinear_fractional_real : OSR.Rubi.S3_1_2.rule4_powerLogLinear.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_2.rule4_powerLogLinearNondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.var "d") (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Rubi.S3_1_2.rule4_powerLogLinearNondegenerate, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v])
-      have h1 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_2.rule4_powerLogLinearNondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_1_2.rule4_powerLogLinear_real : OSR.Rubi.S3_1_2.rule4_powerLogLinear.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_2.rule4_powerLogLinearNondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.var "d") (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Rubi.S3_1_2.rule4_powerLogLinearNondegenerate, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v])
-      have h1 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule4_powerLogLinear, OSR.Toolkit.Statements.Helpers.neMinusOne, OSR.Toolkit.Statements.Helpers.integration_v])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_2.rule4_powerLogLinearNondegenerate_real
-
 theorem OSR.Rubi.S3_1_2.rule2_fractional_real : OSR.Rubi.S3_1_2.rule2.HoldsF .real :=
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_2.rule2_nondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "n")) (.int 0))]
     (by simp [OSR.Rubi.S3_1_2.rule2, OSR.Rubi.S3_1_2.rule2_nondegenerate]) (by

@@ -120,9 +120,13 @@ def rule13 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 12023
   description := "RUBI 5.3.6 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec168_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:13" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#13"
+
+/-- The heads `rule13` uses, with their registered meanings. -/
+noncomputable def rule13.heads : List OSR.HeadSem := []
 
 end
 
@@ -145,9 +149,13 @@ def rule57 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15606
   description := "RUBI 5.3.6 #55"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:55" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#55"
+
+/-- The heads `rule57` uses, with their registered meanings. -/
+noncomputable def rule57.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #60 -/
 def rule62 : CRule where

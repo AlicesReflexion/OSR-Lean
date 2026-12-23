@@ -505,4 +505,43 @@ theorem rule25_v2fractional_real : CRule.HoldsFX rule25.heads rule25 .real :=
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule1_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
+  refine L.reduction (derivative% rule1) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule1, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, Smooth, List.map_cons,
+    List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "p" = p at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  have hs : I.cos (e + f * x) ≠ 0 := L.fn.tan_ne _ (by tauto)
+  have hb₀ : a + b * I.tan (e + f * x) ^ 2 =
+      a * I.fn .sec (e + f * x) ^ 2 := by
+    linear_combination a * L.fn.tan_sq_sec hs - I.tan (e + f * x) ^ 2 * hc.1
+  simp only [hb₀] at hF ⊢
+  have ht := L.fn.sec_of _ hs
+  refine ⟨by tauto, ?_⟩
+  first
+    | trivial
+    | ring1
+    | exact ⟨by tauto, by ring1⟩
+
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => rule1_reduction (Laws.realWith E)⟩
+
+theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => rule1_reduction (Laws.complexWith E)⟩
+
+end
+
 end OSR.Rubi.S4_3_7

@@ -25,7 +25,7 @@ public import OSR.Toolkit.PowerSuccSubstitution
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
-public import OSR.Toolkit.QuotientWeight
+public import OSR.Toolkit.SubstitutionRange
 
 @[expose] public section
 noncomputable section
@@ -588,11 +588,12 @@ theorem rule97_nondegenerate_fractional_real : CRule.HoldsF rule97_nondegenerate
       rfl))
     have hn₀ : env "n" ≠ 0 := value_ne_zero (e := .var "n") (H₀ _ (List.mem_of_getElem? (i := 4)
       rfl))
-    have he : (∃ k : ℤ, env "n" * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, env "n" = k :=
-      (show CondF Interp.real PowerExt.real env (.or (.int (.app2 .mul (.var "n") (.pow (.int 2)
-        (.int (-1))))) (.nint (.var "n"))) from (H₀ _ (List.mem_of_getElem? (i := 6) rfl))).imp
-        (fun h => by simpa [evalF, RealRule.pow_eq, Real.rpow_neg_one] using RealRule.int h) fun h
-          => RealRule.not_int (e := .var "n") h
+    have he : ((∃ k : ℤ, env "n" * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, env "n" = k) ∨ (¬ ∃ k : ℤ, env "m" = k) ∨ (∃ k : ℤ, env "p" = k) ∨
+        env "a" < 0 ∧ 0 < env "b" := by
+      have h := (RealRule.cond_pair (a := "a") (b := "b")).1
+        ⟨H₀ _ (List.mem_of_getElem? (i := 6) rfl), H₀ _ (List.mem_of_getElem? (i := 7) rfl)⟩
+      rw [RealRule.cond_even_or₂ (m := "m") (n := "n") (p := "p")] at h
+      tauto
     have hk : ∃ k : ℤ, (env "m" + 1) * (env "n")⁻¹ + env "p" = k := by
       simpa [evalF, RealRule.pow_eq, Real.rpow_neg_one] using RealRule.int (H₀ _
         (List.mem_of_getElem? (i := 0) rfl))
@@ -608,17 +609,19 @@ theorem rule97_nondegenerate_fractional_real : CRule.HoldsF rule97_nondegenerate
       not_false_eq_true] at hF ⊢
     obtain ⟨k₀, k₁, k₂⟩ := hF
     have hv : v ≠ 0 := k₁.elim (fun h => h.ne') fun h => h.1
-    have hP := RealRule.even_pow_pos he k₁
+    have hP' : v ^ env "n" ≠ 0 := RealRule.rpow_ne (k₁.symm.imp_left And.right) hv
+    have hP := RealRule.quotient_base (he.elim (fun h => .inl (RealRule.even_pow_pos h k₁)) fun h =>
+      h.imp_left fun h => Real.rpow_pos_of_pos (RealRule.pos_of_not_int h k₀) _) hP' k₂
     have hQ : env "a" + env "b" * v ^ env "n" ≠ 0 := k₂.elim (fun h => h.ne') fun h => h.1
-    obtain ⟨q₁, q₂⟩ := RealRule.quotient_rpow hP k₂
-    have hy : v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹ ≠ 0 := mul_ne_zero hP.ne'
+    obtain ⟨q₁, q₂⟩ := RealRule.quotient_power hP k₂
+    have hy : v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹ ≠ 0 := mul_ne_zero hP'
       (inv_ne_zero hQ)
     have q₃ : (v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹) ^ env "p" ≠ 0 := fun h =>
-      (Real.rpow_pos_of_pos hP (env "p")).ne' (by rw [← q₁, h, zero_mul])
+      RealRule.rpow_ne (hP.symm.imp_left And.right) hP' (by rw [← q₁, h, zero_mul])
     have hD := RealRule.hasStrictDerivAt_quotient (a := env "a") (b := env "b") (n := env "n") hv hQ
     have hD₀ : env "n" * v ^ env "n" * v⁻¹ * env "a" * ((env "a" + env "b" * v ^ env "n") ^ 2)⁻¹ ≠ 0
       := mul_ne_zero (mul_ne_zero
-      (mul_ne_zero (mul_ne_zero hn₀ hP.ne') (inv_ne_zero hv)) ha₀) (inv_ne_zero (pow_ne_zero 2 hQ))
+      (mul_ne_zero (mul_ne_zero hn₀ hP') (inv_ne_zero hv)) ha₀) (inv_ne_zero (pow_ne_zero 2 hQ))
     have e₁ : 1 + -1 * env "b" * (v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹) = env "a" *
       (env "a" + env "b" * v ^ env "n")⁻¹ := by
       field_simp
@@ -639,7 +642,7 @@ theorem rule97_nondegenerate_fractional_real : CRule.HoldsF rule97_nondegenerate
       ^ ((env "m" + 1) * (env "n")⁻¹ + env "p"))⁻¹ * (env "a" * (env "a" + env "b" * v ^ env "n")⁻¹)
       ≠ 0 := mul_ne_zero (mul_ne_zero a₁ (inv_ne_zero a₂)) h₁
     rw [e₁, Real.rpow_add_one h₁, RealRule.div_int hk]
-    refine ⟨RealRule.hasDerivAt_weight hv hP.ne' r₃ rfl, ⟨k₁, k₁, hQ⟩, fun E hE hx => ?_,
+    refine ⟨RealRule.hasDerivAt_weight hv hP' r₃ rfl, ⟨k₁, k₁, hQ⟩, fun E hE hx => ?_,
       ⟨⟨hn₀, s₁⟩, ⟨hn₀, .inr ⟨h₁, hk₁⟩⟩, a₃⟩, _, hD, hD₀, ?_⟩
     · rw [hx, hE "a" (by decide) (by decide), hE "b" (by decide) (by decide), hE "n" (by decide) (by
       decide), hE "p" (by decide) (by decide), hE "m" (by decide) (by decide)]
@@ -656,9 +659,57 @@ theorem rule97_nondegenerate_fractional_real : CRule.HoldsF rule97_nondegenerate
       generalize v ^ (env "m" + env "n" * env "p") = D at *
       generalize v ^ env "m" = E at *
       generalize env "a" + env "b" * v ^ env "n" = Q at *
-      have := hP.ne'
+      have := hP'
       generalize v ^ env "n" = P at *
       field_simp
+
+/-- The range of the rule is exact: with RUBI's conditions, it holds for these parameters only. -/
+theorem rule97_nondegenerate_range (env : String → ℝ)
+    (H₀ : ∀ c ∈ rule97.conditions, CondF Interp.real PowerExt.real env c) :
+    AntiderivSubstAt Interp.real PowerExt.real "x" env rule97.body rule97.result
+        rule97.integrals rule97.substs ↔
+      ((∃ k : ℤ, env "n" * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, env "n" = k) ∨ (¬ ∃ k : ℤ, env "m" = k) ∨ (∃ k : ℤ, env "p" = k) ∨
+        env "a" < 0 ∧ 0 < env "b" := by
+  constructor
+  · intro h
+    by_contra hr
+    simp only [not_or] at hr
+    have ha₀ : env "a" ≠ 0 := value_ne_zero (e := .var "a") (H₀ _ (List.mem_of_getElem? (i := 2)
+      rfl))
+    have hb₀ : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 3)
+      rfl))
+    obtain ⟨v, hv, h₁, h₂⟩ := RealRule.exists_neg_quotient (not_or.2 hr.1) ha₀ hb₀ hr.2.2.2
+    have hd := AntiderivSubstAt.defined h (t := v) (by
+      filter_upwards [RealRule.eventually_quotient (not_or.2 hr.1) hv h₂] with w hw
+      dsimp only [rule97]
+      simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_bin,
+        RealRule.def_pow, evalF, RealRule.pow_eq, Function.update_self, Function.update_of_ne,
+        true_and, ne_eq]
+      exact ⟨.inr ⟨hw.1, not_not.1 hr.2.1⟩, hw.2.1, .inl hw.2.2⟩)
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int,
+      RealRule.def_bin, RealRule.def_inv, RealRule.def_pow, evalF, RealRule.casts,
+      RealRule.pow_eq, RealRule.evals, Function.update_self, Function.update_of_ne, true_and,
+      and_true, mul_one, ne_eq] at hd
+    have hy := RealRule.quotient_neg h₁ h₂
+    obtain ⟨k, hk⟩ : ∃ k : ℤ, (env "m" + 1) * (env "n")⁻¹ + env "p" = k := by
+      simpa [evalF, RealRule.pow_eq, Real.rpow_neg_one] using RealRule.int (H₀ _
+        (List.mem_of_getElem? (i := 0) rfl))
+    obtain ⟨i, hi⟩ := (hd.1.2.resolve_left hy.not_gt).2
+    exact hr.2.2.1 ⟨k - i - 1, by push_cast; linarith⟩
+  · intro h
+    refine antiderivSubstHoldsF_iff.1 rule97_nondegenerate_fractional_real env fun c hc => ?_
+    obtain ⟨h₁, h₂⟩ := (RealRule.cond_pair (a := "a") (b := "b")).2 (Or.imp_left
+      (RealRule.cond_even_or₂ (m := "m") (n := "n") (p := "p")).2 (by tauto))
+    simp only [rule97_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact H₀ _ (List.mem_of_getElem? (i := 0) rfl)
+    · exact H₀ _ (List.mem_of_getElem? (i := 1) rfl)
+    · exact H₀ _ (List.mem_of_getElem? (i := 2) rfl)
+    · exact H₀ _ (List.mem_of_getElem? (i := 3) rfl)
+    · exact H₀ _ (List.mem_of_getElem? (i := 4) rfl)
+    · exact H₀ _ (List.mem_of_getElem? (i := 5) rfl)
+    · exact h₁
+    · exact h₂
 
 end
 

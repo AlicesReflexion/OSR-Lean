@@ -916,7 +916,8 @@ def rule97_nondegenerate : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0),
-    .or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))]
+    .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.or (.nint (.var "m")) (.int (.var "p")))) (.gt (.int 0) (.var "a")),
+    .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.or (.nint (.var "m")) (.int (.var "p")))) (.gt (.var "b") (.int 0))]
   priority := 201122
   description := "Rubi 4.17.3.0 1.1.3.2 #97"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p.m#97"

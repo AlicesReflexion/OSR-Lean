@@ -163,33 +163,47 @@ def Helpers.logMono : String := "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n)
 
 /-- `Int[(a + b Log[c x^n])/x, x] := (a + b Log[c x^n])^2/(2 b n)`. -/
 def rule1_logLinearOverX : CRule where
-  id := "integration.log_linear_over_x"; legacyId := some s!"{Helpers.logMono}:1"; shape := .antideriv
-  x := "x"; body := Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.logCxn "c" "n"))) (Toolkit.Statements.Helpers.integration_inv Toolkit.Statements.Helpers.integration_x)
-  result := Toolkit.Statements.Helpers.integration_mul (.pow (Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_v "a") (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "b") (Toolkit.Statements.Helpers.logCxn "c" "n"))) (.int 2))
-    (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (.int 2) (Toolkit.Statements.Helpers.integration_v "b")) (Toolkit.Statements.Helpers.integration_v "n")))
+  id := "integration.log_linear_over_x"
+  legacyId := some "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:1"
+  shape := .antideriv
+  x := "x"
+  body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.var "x") (.int (-1))))
+  result := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2)) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "n")) (.int (-1))))
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
-  independent := ["a", "b", "c", "n"]; priority := 30
+  independent := ["a", "b", "c", "n"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 30
   description := "Antiderivative of (a + b log(c x^n))/x"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.logMono}:1" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#1"
+
+/-- The heads `rule1_logLinearOverX` uses, with their registered meanings. -/
+noncomputable def rule1_logLinearOverX.heads : List OSR.HeadSem := []
 
 /-- `Int[(d x)^m (a + b Log[c x^n]), x] := (d x)^(m+1) (a + b Log[c x^n])/(d (m+1))
 - b n (d x)^(m+1)/(d (m+1)^2)` for `m ≠ -1`. -/
 def rule4_powerLogLinear : CRule where
-  id := "integration.power_log_linear"; legacyId := some s!"{Helpers.logMono}:4"; shape := .antideriv
-  x := "x"; body := Toolkit.Statements.Helpers.integration_mul (.pow (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "d") Toolkit.Statements.Helpers.integration_x) (Toolkit.Statements.Helpers.integration_v "m")) Toolkit.Statements.Helpers.logLinear
-  result := Toolkit.Statements.Helpers.integration_add (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (.pow (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "d") Toolkit.Statements.Helpers.integration_x) (Toolkit.Statements.Helpers.succ "m")) Toolkit.Statements.Helpers.logLinear) (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "d") (Toolkit.Statements.Helpers.succ "m"))))
-    (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_mul (.int (-1)) (Toolkit.Statements.Helpers.integration_v "b")) (Toolkit.Statements.Helpers.integration_v "n")) (.pow (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "d") Toolkit.Statements.Helpers.integration_x) (Toolkit.Statements.Helpers.succ "m")))
-      (Toolkit.Statements.Helpers.integration_inv (Toolkit.Statements.Helpers.integration_mul (Toolkit.Statements.Helpers.integration_v "d") (Toolkit.Statements.Helpers.integration_sq (Toolkit.Statements.Helpers.succ "m")))))
-  independent := ["a", "b", "c", "d", "m", "n"]; conditions := [Toolkit.Statements.Helpers.neMinusOne "m",
+  id := "integration.power_log_linear"
+  legacyId := some "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:4"
+  shape := .antideriv
+  x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .mul (.var "d") (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.int (-1)))))
+  independent := ["a", "b", "c", "d", "m", "n"]
+  conditions := [.ne (.var "m") (.int (-1)),
     .ne (.var "d") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]; priority := 90
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 90
   description := "Antiderivative of (d x)^m (a + b log(c x^n))"
   provenance := Toolkit.Statements.Helpers.integration_migrated s!"{Helpers.logMono}:4" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#4"
+
+/-- The heads `rule4_powerLogLinear` uses, with their registered meanings. -/
+noncomputable def rule4_powerLogLinear.heads : List OSR.HeadSem := []
 
 end
 

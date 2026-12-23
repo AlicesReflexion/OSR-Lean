@@ -797,4 +797,581 @@ theorem rule6_nondegenerate_v2fractional_real : CRule.HoldsFX rule6_nondegenerat
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule11_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
+  refine L.reduction (derivative% rule11) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule11, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "B" = B at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.fn .sec (a + b * x)) (e := n + -1 * 1) (r := P.pow (c * I.fn .sec
+      (a + b * x)) n * (c * I.fn .sec (a + b * x))⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H6, hp1.1⟩, H6⟩, ?_⟩
+  refine eq_of_relation (-(P.pow (c * I.fn .sec (a + b * x)) n * B * u)) (L.fn.cos_sec
+      (a + b * x)) ?_
+  have hx1 : I.fn .sec (a + b * x) ≠ 0 := (L.fn.sec_ne_zero H6)
+  generalize I.fn .sec (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.cos (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rule11_v2fractional_real : CRule.HoldsFX rule11.heads rule11 .real :=
+  ⟨by simp [Supported, rule11.heads], fun E _ => rule11_reduction (Laws.realWith E)⟩
+
+theorem rule11_v2fractional_complex : CRule.HoldsFX rule11.heads rule11 .complex :=
+  ⟨by simp [Supported, rule11.heads], fun E _ => rule11_reduction (Laws.complexWith E)⟩
+
+theorem rule12_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
+  refine L.reduction (derivative% rule12) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule12, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "B" = B at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.fn .csc (a + b * x)) (e := n + -1 * 1) (r := P.pow (c * I.fn .csc
+      (a + b * x)) n * (c * I.fn .csc (a + b * x))⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H6, hp1.1⟩, H6⟩, ?_⟩
+  refine eq_of_relation (-(P.pow (c * I.fn .csc (a + b * x)) n * B * u)) (L.fn.sin_csc
+      (a + b * x)) ?_
+  have hx1 : I.fn .csc (a + b * x) ≠ 0 := (L.fn.csc_ne_zero H6)
+  generalize I.fn .csc (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.sin (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rule12_v2fractional_real : CRule.HoldsFX rule12.heads rule12 .real :=
+  ⟨by simp [Supported, rule12.heads], fun E _ => rule12_reduction (Laws.realWith E)⟩
+
+theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
+  ⟨by simp [Supported, rule12.heads], fun E _ => rule12_reduction (Laws.complexWith E)⟩
+
+theorem rule15_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule15.conditions rule15.body rule15.result rule15.integrals := by
+  refine L.reduction (derivative% rule15) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule15, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "B" = B,
+      env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.fn .sec (a + b * x)) (e := n + -1 * 2) (r := P.pow (c * I.fn .sec
+      (a + b * x)) n * ((c * I.fn .sec (a + b * x)) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H6, hp1.1⟩, H6, H6⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (c * I.fn .sec (a + b * x)) n * u * (B * I.fn .sec
+      (a + b * x) + C * I.cos (a + b * x) * I.fn .sec (a + b * x) + C))) / I.fn .sec (a + b * x))
+      (L.fn.cos_sec (a + b * x)) ?_
+  have hx1 : I.fn .sec (a + b * x) ≠ 0 := (L.fn.sec_ne_zero H6)
+  generalize I.fn .sec (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.cos (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rule15_v2fractional_real : CRule.HoldsFX rule15.heads rule15 .real :=
+  ⟨by simp [Supported, rule15.heads], fun E _ => rule15_reduction (Laws.realWith E)⟩
+
+theorem rule15_v2fractional_complex : CRule.HoldsFX rule15.heads rule15 .complex :=
+  ⟨by simp [Supported, rule15.heads], fun E _ => rule15_reduction (Laws.complexWith E)⟩
+
+theorem rule16_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule16.conditions rule16.body rule16.result rule16.integrals := by
+  refine L.reduction (derivative% rule16) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule16, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "B" = B,
+      env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.fn .csc (a + b * x)) (e := n + -1 * 2) (r := P.pow (c * I.fn .csc
+      (a + b * x)) n * ((c * I.fn .csc (a + b * x)) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H6, hp1.1⟩, H6, H6⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (c * I.fn .csc (a + b * x)) n * u * (B * I.fn .csc
+      (a + b * x) + C * I.fn .csc (a + b * x) * I.sin (a + b * x) + C))) / I.fn .csc (a + b * x))
+      (L.fn.sin_csc (a + b * x)) ?_
+  have hx1 : I.fn .csc (a + b * x) ≠ 0 := (L.fn.csc_ne_zero H6)
+  generalize I.fn .csc (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.sin (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rule16_v2fractional_real : CRule.HoldsFX rule16.heads rule16 .real :=
+  ⟨by simp [Supported, rule16.heads], fun E _ => rule16_reduction (Laws.realWith E)⟩
+
+theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex :=
+  ⟨by simp [Supported, rule16.heads], fun E _ => rule16_reduction (Laws.complexWith E)⟩
+
+theorem rule17_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals := by
+  refine L.reduction (derivative% rule17) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule17, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.fn .sec (a + b * x)) (e := n + -1 * 2) (r := P.pow (c * I.fn .sec
+      (a + b * x)) n * ((c * I.fn .sec (a + b * x)) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H6, hp1.1⟩, H6⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (c * I.fn .sec (a + b * x)) n * C * u * (I.cos
+      (a + b * x) * I.fn .sec (a + b * x) + 1))) / I.fn .sec (a + b * x)) (L.fn.cos_sec
+      (a + b * x)) ?_
+  have hx1 : I.fn .sec (a + b * x) ≠ 0 := (L.fn.sec_ne_zero H6)
+  generalize I.fn .sec (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.cos (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
+  ⟨by simp [Supported, rule17.heads], fun E _ => rule17_reduction (Laws.realWith E)⟩
+
+theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
+  ⟨by simp [Supported, rule17.heads], fun E _ => rule17_reduction (Laws.complexWith E)⟩
+
+theorem rule18_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
+  refine L.reduction (derivative% rule18) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule18, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.fn .csc (a + b * x)) (e := n + -1 * 2) (r := P.pow (c * I.fn .csc
+      (a + b * x)) n * ((c * I.fn .csc (a + b * x)) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H6, hp1.1⟩, H6⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (c * I.fn .csc (a + b * x)) n * C * u * (I.fn .csc
+      (a + b * x) * I.sin (a + b * x) + 1))) / I.fn .csc (a + b * x)) (L.fn.sin_csc (a + b * x)) ?_
+  have hx1 : I.fn .csc (a + b * x) ≠ 0 := (L.fn.csc_ne_zero H6)
+  generalize I.fn .csc (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.sin (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rule18_v2fractional_real : CRule.HoldsFX rule18.heads rule18 .real :=
+  ⟨by simp [Supported, rule18.heads], fun E _ => rule18_reduction (Laws.realWith E)⟩
+
+theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex :=
+  ⟨by simp [Supported, rule18.heads], fun E _ => rule18_reduction (Laws.complexWith E)⟩
+
+theorem rule23_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule23.conditions rule23.body rule23.result rule23.integrals := by
+  refine L.reduction (derivative% rule23) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule23, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "a" = a, env "b" = b, env "n" = n, env "B" = B, env "n1" = n1,
+      env "C" = C, env "n2" = n2 at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨rfl, rfl, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨⟨H8, H9⟩, H10, H11⟩, H12, H13⟩ := hF
+  have hp1 := L.shift (v := I.fn .sec (a + b * x)) (e := n + 1) (r := P.pow (I.fn .sec
+      (a + b * x)) n * I.fn .sec (a + b * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp2 := L.shift (v := I.fn .sec (a + b * x)) (e := n + 2) (r := P.pow (I.fn .sec
+      (a + b * x)) n * I.fn .sec (a + b * x) ^ 2) 1 2 H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, and_true]
+  refine ⟨⟨⟨H12, H9⟩, H12, H12⟩, ?_⟩
+  ring
+
+theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real :=
+  ⟨by simp [Supported, rule23.heads], fun E _ => rule23_reduction (Laws.realWith E)⟩
+
+theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
+  ⟨by simp [Supported, rule23.heads], fun E _ => rule23_reduction (Laws.complexWith E)⟩
+
+theorem rule24_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule24.conditions rule24.body rule24.result rule24.integrals := by
+  refine L.reduction (derivative% rule24) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule24, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "a" = a, env "b" = b, env "n" = n, env "B" = B, env "n1" = n1,
+      env "C" = C, env "n2" = n2 at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨rfl, rfl, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨⟨H8, H9⟩, H10, H11⟩, H12, H13⟩ := hF
+  have hp1 := L.shift (v := I.fn .csc (a + b * x)) (e := n + 1) (r := P.pow (I.fn .csc
+      (a + b * x)) n * I.fn .csc (a + b * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp2 := L.shift (v := I.fn .csc (a + b * x)) (e := n + 2) (r := P.pow (I.fn .csc
+      (a + b * x)) n * I.fn .csc (a + b * x) ^ 2) 1 2 H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, and_true]
+  refine ⟨⟨⟨H12, H9⟩, H12, H12⟩, ?_⟩
+  ring
+
+theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
+  ⟨by simp [Supported, rule24.heads], fun E _ => rule24_reduction (Laws.realWith E)⟩
+
+theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
+  ⟨by simp [Supported, rule24.heads], fun E _ => rule24_reduction (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule13.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul
+          (.var "b") (.var "x")))) (.int (-1)))) rule13.body)
+      rule13.result rule13.integrals := by
+  refine L.reduction (derivative% rule13) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule13, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "A" = A, env "B" = B at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.2
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  refine ⟨⟨(L.fn.sec_of _ hF), (L.fn.sec_of _ hF), inv_ne_zero (hF)⟩, ?_⟩
+  generalize I.cos (a + b * x) = X1 at *
+  field_simp
+  ring
+
+theorem rule13_v2fractional_real : CRule.HoldsFX rule13.heads rule13 .real :=
+  ⟨by
+      simp [Supported, rule13.heads], fun E _ => ⟨excludedIsolatedF_cos (FunCalc.realWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule13_reduction (Laws.realWith E)).away_one _)⟩⟩
+
+theorem rule13_v2fractional_complex : CRule.HoldsFX rule13.heads rule13 .complex :=
+  ⟨by
+      simp [Supported, rule13.heads], fun E _ => ⟨excludedIsolatedF_cos (FunCalc.complexWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule13_reduction (Laws.complexWith E)).away_one _)⟩⟩
+
+theorem rule14_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule14.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul
+          (.var "b") (.var "x")))) (.int (-1)))) rule14.body)
+      rule14.result rule14.integrals := by
+  refine L.reduction (derivative% rule14) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule14, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "A" = A, env "B" = B at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.2
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  refine ⟨⟨(L.fn.csc_of _ hF), (L.fn.csc_of _ hF), inv_ne_zero (hF)⟩, ?_⟩
+  generalize I.sin (a + b * x) = X1 at *
+  field_simp
+  ring
+
+theorem rule14_v2fractional_real : CRule.HoldsFX rule14.heads rule14 .real :=
+  ⟨by
+      simp [Supported, rule14.heads], fun E _ => ⟨excludedIsolatedF_sin (FunCalc.realWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule14_reduction (Laws.realWith E)).away_one _)⟩⟩
+
+theorem rule14_v2fractional_complex : CRule.HoldsFX rule14.heads rule14 .complex :=
+  ⟨by
+      simp [Supported, rule14.heads], fun E _ => ⟨excludedIsolatedF_sin (FunCalc.complexWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule14_reduction (Laws.complexWith E)).away_one _)⟩⟩
+
+theorem rule19_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule19.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul
+          (.var "b") (.var "x")))) (.int (-1)))) rule19.body)
+      rule19.result rule19.integrals := by
+  refine L.reduction (derivative% rule19) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule19, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "A" = A, env "B" = B, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.2
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  refine ⟨⟨⟨(L.fn.sec_of _ hF), (L.fn.sec_of _ hF)⟩, (L.fn.sec_of _ hF), pow_ne_zero _ (inv_ne_zero
+      (hF))⟩, ?_⟩
+  generalize I.cos (a + b * x) = X1 at *
+  field_simp
+  ring
+
+theorem rule19_v2fractional_real : CRule.HoldsFX rule19.heads rule19 .real :=
+  ⟨by
+      simp [Supported, rule19.heads], fun E _ => ⟨excludedIsolatedF_cos (FunCalc.realWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 1) rfl)),
+    ((rule19_reduction (Laws.realWith E)).away_one _)⟩⟩
+
+theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex :=
+  ⟨by
+      simp [Supported, rule19.heads], fun E _ => ⟨excludedIsolatedF_cos (FunCalc.complexWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 1) rfl)),
+    ((rule19_reduction (Laws.complexWith E)).away_one _)⟩⟩
+
+theorem rule20_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule20.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul
+          (.var "b") (.var "x")))) (.int (-1)))) rule20.body)
+      rule20.result rule20.integrals := by
+  refine L.reduction (derivative% rule20) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule20, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "A" = A, env "B" = B, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.2
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  refine ⟨⟨⟨(L.fn.csc_of _ hF), (L.fn.csc_of _ hF)⟩, (L.fn.csc_of _ hF), pow_ne_zero _ (inv_ne_zero
+      (hF))⟩, ?_⟩
+  generalize I.sin (a + b * x) = X1 at *
+  field_simp
+  ring
+
+theorem rule20_v2fractional_real : CRule.HoldsFX rule20.heads rule20 .real :=
+  ⟨by
+      simp [Supported, rule20.heads], fun E _ => ⟨excludedIsolatedF_sin (FunCalc.realWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 1) rfl)),
+    ((rule20_reduction (Laws.realWith E)).away_one _)⟩⟩
+
+theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex :=
+  ⟨by
+      simp [Supported, rule20.heads], fun E _ => ⟨excludedIsolatedF_sin (FunCalc.complexWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 1) rfl)),
+    ((rule20_reduction (Laws.complexWith E)).away_one _)⟩⟩
+
+theorem rule21_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule21.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul
+          (.var "b") (.var "x")))) (.int (-1)))) rule21.body)
+      rule21.result rule21.integrals := by
+  refine L.reduction (derivative% rule21) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule21, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "A" = A, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.2
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  refine ⟨⟨(L.fn.sec_of _ hF), (L.fn.sec_of _ hF), pow_ne_zero _ (inv_ne_zero (hF))⟩, ?_⟩
+  generalize I.cos (a + b * x) = X1 at *
+  field_simp
+  ring
+
+theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
+  ⟨by
+      simp [Supported, rule21.heads], fun E _ => ⟨excludedIsolatedF_cos (FunCalc.realWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule21_reduction (Laws.realWith E)).away_one _)⟩⟩
+
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  ⟨by
+      simp [Supported, rule21.heads], fun E _ => ⟨excludedIsolatedF_cos (FunCalc.complexWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule21_reduction (Laws.complexWith E)).away_one _)⟩⟩
+
+theorem rule22_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule22.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul
+          (.var "b") (.var "x")))) (.int (-1)))) rule22.body)
+      rule22.result rule22.integrals := by
+  refine L.reduction (derivative% rule22) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule22, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "A" = A, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.2
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  refine ⟨⟨(L.fn.csc_of _ hF), (L.fn.csc_of _ hF), pow_ne_zero _ (inv_ne_zero (hF))⟩, ?_⟩
+  generalize I.sin (a + b * x) = X1 at *
+  field_simp
+  ring
+
+theorem rule22_v2fractional_real : CRule.HoldsFX rule22.heads rule22 .real :=
+  ⟨by
+      simp [Supported, rule22.heads], fun E _ => ⟨excludedIsolatedF_sin (FunCalc.realWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule22_reduction (Laws.realWith E)).away_one _)⟩⟩
+
+theorem rule22_v2fractional_complex : CRule.HoldsFX rule22.heads rule22 .complex :=
+  ⟨by
+      simp [Supported, rule22.heads], fun E _ => ⟨excludedIsolatedF_sin (FunCalc.complexWith E)
+        (by decide) (by decide)
+    fun _ hc => ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+    ((rule22_reduction (Laws.complexWith E)).away_one _)⟩⟩
+
+end
+
 end OSR.Rubi.S4_7_3

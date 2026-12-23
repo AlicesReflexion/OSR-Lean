@@ -972,11 +972,6 @@ end OSR.Rubi.S7_2_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S7_2_2.rule1_real : OSR.Rubi.S7_2_2.rule1.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_2_2.rule1_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S7_2_2.rule1, OSR.Rubi.S7_2_2.rule1_nondegenerate]) (by simp)
-    OSR.Rubi.S7_2_2.rule1_nondegenerate_real
-
 theorem OSR.Rubi.S7_2_2.rule2_fractional_real : OSR.Rubi.S7_2_2.rule2.HoldsF .real :=
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S7_2_2.rule2_nondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [OSR.Rubi.S7_2_2.rule2, OSR.Rubi.S7_2_2.rule2_nondegenerate]) (by

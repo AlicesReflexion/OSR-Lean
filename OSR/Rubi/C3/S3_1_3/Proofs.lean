@@ -1255,8 +1255,3 @@ end OSR.Rubi.S3_1_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_1_3.rule8_logPowerOverLinearSquare_real : OSR.Rubi.S3_1_3.rule8_logPowerOverLinearSquare.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_3.rule8_logPowerOverLinearSquareNondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_1_3.rule8_logPowerOverLinearSquare, OSR.Rubi.S3_1_3.rule8_logPowerOverLinearSquareNondegenerate]) (by simp)
-    OSR.Rubi.S3_1_3.rule8_logPowerOverLinearSquareNondegenerate_real
-

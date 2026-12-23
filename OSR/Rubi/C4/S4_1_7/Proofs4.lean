@@ -526,4 +526,79 @@ theorem rule74_v2fractional_real : CRule.HoldsFX rule74.heads rule74 .real :=
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
+  refine L.reduction (derivative% rule8) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule8, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, Smooth, List.map_cons,
+    List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "p" = p at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  have hb₀ : a + b * I.sin (e + f * x) ^ 2 =
+      a * I.cos (e + f * x) ^ 2 := by
+    linear_combination I.sin (e + f * x) ^ 2 * hc.1 - a * L.fn.sq (e + f * x)
+  simp only [hb₀] at hF ⊢
+  refine ⟨by tauto, ?_⟩
+  first
+    | trivial
+    | ring1
+    | exact ⟨by tauto, by ring1⟩
+
+theorem rule8_v2fractional_real : CRule.HoldsFX rule8.heads rule8 .real :=
+  ⟨by simp [Supported, rule8.heads], fun E _ => rule8_reduction (Laws.realWith E)⟩
+
+theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex :=
+  ⟨by simp [Supported, rule8.heads], fun E _ => rule8_reduction (Laws.complexWith E)⟩
+
+theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
+  refine L.reduction (derivative% rule7) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule7, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, Smooth, List.map_cons,
+    List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "p" = p at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  have hb₀ : a + b * I.sin (e + f * x) ^ 2 =
+      a * I.cos (e + f * x) ^ 2 := by
+    linear_combination I.sin (e + f * x) ^ 2 * hc.1 - a * L.fn.sq (e + f * x)
+  simp only [hb₀] at hF ⊢
+  obtain ⟨-, ⟨k, rfl⟩, -⟩ := hc
+  have hp : P.powDefined (a * I.cos (e + f * x) ^ 2) k := by tauto
+  have h₀ := L.pow.ne_zero _ _ hp
+  have h₁ : a ≠ 0 := left_ne_zero_of_mul h₀
+  have h₂ : I.cos (e + f * x) ≠ 0 := fun h => h₀ (by rw [h]; ring)
+  have e₂ := L.pow.int_defined a k h₁
+  have e₃ := L.pow.int_defined (I.cos (e + f * x)) (2 * k) h₂
+  have e₄ := L.pow.pow_int (I.cos (e + f * x)) (2 * k)
+  rw [show ((2 * k : ℤ) : 𝕜) = 2 * k by push_cast; rfl] at e₃ e₄
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [e₄, L.pow.pow_int, L.pow.pow_int, mul_zpow, zpow_mul, zpow_ofNat]
+  ring
+
+theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real :=
+  ⟨by simp [Supported, rule7.heads], fun E _ => rule7_reduction (Laws.realWith E)⟩
+
+theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
+  ⟨by simp [Supported, rule7.heads], fun E _ => rule7_reduction (Laws.complexWith E)⟩
+
+end
+
 end OSR.Rubi.S4_1_7
