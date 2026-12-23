@@ -54,7 +54,7 @@ theorem pfPower_holds (I : Interp 𝕜) :
     AntiderivRecHolds I "x" rule22.conditions rule22.body rule22.result
       rule22.integrals := by
   intro env hc t hF
-  have hK := hc (.ne Toolkit.Statements.Helpers.detBC (.int 0)) (by simp [rule22])
+  have hK := hc (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rule22])
   simp [Cond.Holds, Defined, eval] at hK
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule22, List.mem_cons, List.not_mem_nil, or_false] at hi

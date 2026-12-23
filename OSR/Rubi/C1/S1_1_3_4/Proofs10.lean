@@ -140,7 +140,7 @@ theorem pfPowerWeighted_holds (I : Interp 𝕜) :
     AntiderivRecHolds I "x" rule71.conditions rule71.body
       rule71.result rule71.integrals := by
   intro env hc t hF
-  have hK := hc (.ne Toolkit.Statements.Helpers.detBC (.int 0)) (by simp [rule71])
+  have hK := hc (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rule71])
   simp [Cond.Holds, Defined, eval] at hK
   rcases hm : I.toInt? (env "m") with _ | m
   · exfalso
