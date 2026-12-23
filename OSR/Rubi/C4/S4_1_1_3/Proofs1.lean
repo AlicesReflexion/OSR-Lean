@@ -1617,10 +1617,10 @@ theorem rule10_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
   generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m at *
   obtain ⟨hq1, ⟨k1, hi1⟩, Ho1, H1⟩ := hc
   obtain rfl : m = (k1 : 𝕜) + 1 / 2 := by linear_combination hi1
-  have hw1 : a ≠ 0 := fun h => (L.pow.ne_zero _ _ hF.2.2) (by
+  have hw1 : a ≠ 0 := fun h => (L.pow.ne_zero _ _ hF.1) (by
       rw [h, (pow_eq_zero_iff two_ne_zero).1 (show b ^ 2 = 0 by linear_combination a * h - hq1)];
         ring)
-  have hw2 : b ≠ 0 := fun h => (L.pow.ne_zero _ _ hF.2.2) (by
+  have hw2 : b ≠ 0 := fun h => (L.pow.ne_zero _ _ hF.1) (by
       rw [h, (pow_eq_zero_iff two_ne_zero).1 (show a ^ 2 = 0 by linear_combination hq1 + b * h)];
         ring)
   obtain ⟨H2, H3, H4⟩ := hF
@@ -1720,7 +1720,7 @@ theorem rule11_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
   generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m at *
   obtain ⟨hq1, ⟨k1, hi1⟩, -, H1⟩ := hc
   obtain rfl : m = (k1 : 𝕜) + 1 / 2 := by linear_combination hi1
-  have hw1 : a ≠ 0 := fun h => (L.pow.ne_zero _ _ hF.2.2) (by
+  have hw1 : a ≠ 0 := fun h => (L.pow.ne_zero _ _ hF.1) (by
       rw [h, (pow_eq_zero_iff two_ne_zero).1 (show b ^ 2 = 0 by linear_combination a * h - hq1)];
         ring)
   obtain ⟨H2, H3, H4⟩ := hF
