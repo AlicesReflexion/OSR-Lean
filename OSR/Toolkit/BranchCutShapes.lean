@@ -26,9 +26,15 @@ def FreeOf (x : String) : Expr → Bool
   | .app2 _ a b | .pow a b => FreeOf x a && FreeOf x b
   | _ => false
 
-/-- The condition `n ≠ 0`. -/
+/-- `n` is a factor. -/
+def HasFactor (n : String) : Expr → Bool
+  | .var m => decide (m = n)
+  | .app2 .mul a b => HasFactor n a || HasFactor n b
+  | _ => false
+
+/-- The condition `n ≠ 0`, or that a product with the factor `n` is not zero. -/
 def Cond.saysNonzero (n : String) : Cond → Bool
-  | .ne (.var m) (.int 0) => decide (m = n)
+  | .ne e (.int 0) => HasFactor n e
   | _ => false
 
 /-- Not zero by the conditions. -/
@@ -63,6 +69,15 @@ theorem evalF_freeOf (v : ℂ) : ∀ e : Expr, FreeOf x e = true →
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 h
     simp only [evalF, evalF_freeOf v a h1, evalF_freeOf v b h2]
 
+theorem evalF_factor {n : String} : ∀ e : Expr, HasFactor n e = true →
+    evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env e ≠ 0 → env n ≠ 0
+  | .var m, h, h0 => by
+    obtain rfl : m = n := of_decide_eq_true h
+    exact h0
+  | .app2 .mul a b, h, h0 =>
+    (Bool.or_eq_true_iff.1 h).elim (fun h => evalF_factor a h (left_ne_zero_of_mul h0))
+      fun h => evalF_factor b h (right_ne_zero_of_mul h0)
+
 theorem evalF_nonzero
     (hcs : ∀ c ∈ cs, CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env c) :
     ∀ e : Expr, Nonzero cs e = true →
@@ -71,8 +86,7 @@ theorem evalF_nonzero
     obtain ⟨c, hc, h⟩ := List.any_eq_true.1 h
     unfold Cond.saysNonzero at h
     split at h
-    · obtain rfl := of_decide_eq_true h
-      exact ne_of_condF hcs _ hc
+    · exact evalF_factor _ h (by simpa [evalF] using (hcs _ hc).2.2)
     · cases h
   | .int k, h => by simpa [evalF] using of_decide_eq_true h
   | .app2 .mul a b, h => by
@@ -157,9 +171,12 @@ theorem moves_sound
     exact h.imp_left fun ⟨_, n, h5, h6⟩ => ⟨n, (intValue?_eq _ _).1 h5, h6⟩
 
 /-- An entry of `CRule.offCutComplex` whose cut is thin by its shape: the argument of a logarithm
-in `F`, or `1 + z²` for the argument `z` of an arctangent in `F`. -/
+in `F`, or `1 + z²` for the argument `z` of an arctangent in `F`. A constant factor of the argument of a
+logarithm is not zero, because the logarithm has a value. -/
 def ThinShape (cs : List Cond) (x : String) (F : Expr) : Expr → Bool
   | .app2 .add (.int 1) (.pow z (.int 2)) => Moves cs x z && Within z F
+  | .app2 .mul c e => (Moves cs x (.app2 .mul c e) && Within (.app2 .mul c e) F) ||
+      (FreeOf x c && Moves cs x e && Within (.app1 .ln (.app2 .mul c e)) F)
   | e => Moves cs x e && Within e F
 
 /-- **Cuts that are thin by their shape**; `by decide` proves the hypothesis. -/
@@ -177,6 +194,18 @@ theorem cutThin_of_moves {F : Expr} {es : List Expr} (h : es.all (ThinShape cs x
         (Varies.one_add_sq h3 (h4.not_const _)).congr fun v => ?_⟩
       · exact (intValue?_eq _ _).2 (by simp [evalF])
       · simp [evalF, (PowerCalc.complexWith E).pow_two]
+    · rename_i c e
+      rw [Bool.or_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true] at h1
+      rcases h1 with h1 | ⟨⟨hc, he⟩, hw⟩
+      · have h2 := hF.mono fun _ hd => (definedF_within F h1.2).1 hd
+        exact ⟨h2, (moves_sound hcs _ h1.1 h2).2⟩
+      · have h2 := hF.mono fun _ hd => (definedF_within F hw).1 hd
+        have h3 := h2.self_of_nhds.2
+        have h4 := (moves_sound hcs e he (h2.mono fun v h => h.1.2)).2
+        refine ⟨h2.mono fun v h => h.1, ?_⟩
+        simp only [evalF, fun v => evalF_freeOf (E := E) (env := env) v c hc]
+        refine h4.const_mul fun h0 => h3 ?_
+        simp only [evalF, evalF_freeOf t c hc, h0, zero_mul]
     · rw [Bool.and_eq_true] at h1
       have h2 := hF.mono fun _ hd => (definedF_within F h1.2).1 hd
       exact ⟨h2, (moves_sound hcs e h1.1 h2).2⟩

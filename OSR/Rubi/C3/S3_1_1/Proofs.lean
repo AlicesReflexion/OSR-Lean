@@ -548,36 +548,3 @@ end OSR.Rubi.S3_1_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_1_1.rule3_fractional_real : OSR.Rubi.S3_1_1.rule3.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_1.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_1.rule3, OSR.Rubi.S3_1_1.rule3_nondegenerate]) (by
-      intro env h
-      have h0 := h (.gt (.int (-1)) (.var "p")) (by simp [OSR.Rubi.S3_1_1.rule3])
-      have h1 := h (.int (.app2 .mul (.int 2) (.var "p"))) (by simp [OSR.Rubi.S3_1_1.rule3])
-      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_1.rule3])
-      have h3 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_1_1.rule3])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_1.rule3_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_1_1.rule3_real : OSR.Rubi.S3_1_1.rule3.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_1.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_1.rule3, OSR.Rubi.S3_1_1.rule3_nondegenerate]) (by
-      intro env h
-      have h0 := h (.gt (.int (-1)) (.var "p")) (by simp [OSR.Rubi.S3_1_1.rule3])
-      have h1 := h (.int (.app2 .mul (.int 2) (.var "p"))) (by simp [OSR.Rubi.S3_1_1.rule3])
-      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_1.rule3])
-      have h3 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_1_1.rule3])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_1.rule3_nondegenerate_real

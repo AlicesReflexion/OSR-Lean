@@ -23,6 +23,7 @@ public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.Toolkit
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -364,9 +365,13 @@ def rule23 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3840
   description := "RUBI 3.5 #16"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:16" "3 Logarithms/3.5 Miscellaneous logarithms.m#16"
+
+/-- The heads `rule23` uses, with their registered meanings. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 def rule24 : CRule where
   id := "integration.rubi_3_5_r17"; legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:17"
@@ -454,9 +459,13 @@ def rule28 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3880
   description := "RUBI 3.5 #21"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:21" "3 Logarithms/3.5 Miscellaneous logarithms.m#21"
+
+/-- The heads `rule28` uses, with their registered meanings. -/
+noncomputable def rule28.heads : List OSR.HeadSem := []
 
 def rule29 : CRule where
   id := "integration.rubi_3_5_r22"; legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:22"
@@ -494,9 +503,13 @@ def rule30 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "q") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3900
   description := "RUBI 3.5 #23"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:23" "3 Logarithms/3.5 Miscellaneous logarithms.m#23"
+
+/-- The heads `rule30` uses, with their registered meanings. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
 
 end
 

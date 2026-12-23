@@ -853,9 +853,13 @@ def rule111_listRule103 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9622
   description := "RUBI 5.3.4 #103"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:103" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#103"
+
+/-- The heads `rule111_listRule103` uses, with their registered meanings. -/
+noncomputable def rule111_listRule103.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #11 -/
 def rule15 : CRule where
@@ -873,9 +877,13 @@ def rule15 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9623
   description := "RUBI 5.3.4 #11"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:11" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#11"
+
+/-- The heads `rule15` uses, with their registered meanings. -/
+noncomputable def rule15.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #115 -/
 def rule127_listRule115 : CRule where
@@ -913,9 +921,13 @@ def rule21 : CRule where
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9625
   description := "RUBI 5.3.4 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:15" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#15"
+
+/-- The heads `rule21` uses, with their registered meanings. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #23 -/
 def rule29_listRule23 : CRule where
@@ -931,9 +943,13 @@ def rule29_listRule23 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9626
   description := "RUBI 5.3.4 #23"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:23" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#23"
+
+/-- The heads `rule29_listRule23` uses, with their registered meanings. -/
+noncomputable def rule29_listRule23.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #27 -/
 def rule33 : CRule where
@@ -950,9 +966,13 @@ def rule33 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9627
   description := "RUBI 5.3.4 #27"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:27" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#27"
+
+/-- The heads `rule33` uses, with their registered meanings. -/
+noncomputable def rule33.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #3 -/
 def rule3 : CRule where
@@ -990,9 +1010,13 @@ def rule37_listRule31 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9629
   description := "RUBI 5.3.4 #31"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:31" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#31"
+
+/-- The heads `rule37_listRule31` uses, with their registered meanings. -/
+noncomputable def rule37_listRule31.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #33 -/
 def rule39_listRule33 : CRule where
@@ -1053,9 +1077,13 @@ def rule55 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9632
   description := "RUBI 5.3.4 #47"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:47" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#47"
+
+/-- The heads `rule55` uses, with their registered meanings. -/
+noncomputable def rule55.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #55 -/
 def rule63_listRule55 : CRule where
@@ -1097,9 +1125,13 @@ def rule67_listRule59 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9634
   description := "RUBI 5.3.4 #59"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:59" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#59"
+
+/-- The heads `rule67_listRule59` uses, with their registered meanings. -/
+noncomputable def rule67_listRule59.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #61 -/
 def rule69 : CRule where
@@ -1148,9 +1180,13 @@ def rule71_listRule63 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9701
   description := "RUBI 5.3.4 #63"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:63" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#63"
+
+/-- The heads `rule71_listRule63` uses, with their registered meanings. -/
+noncomputable def rule71_listRule63.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #65 -/
 def rule73 : CRule where
@@ -1166,9 +1202,13 @@ def rule73 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9702
   description := "RUBI 5.3.4 #65"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:65" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#65"
+
+/-- The heads `rule73` uses, with their registered meanings. -/
+noncomputable def rule73.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #67 -/
 def rule75 : CRule where
@@ -1187,9 +1227,13 @@ def rule75 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9703
   description := "RUBI 5.3.4 #67"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:67" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#67"
+
+/-- The heads `rule75` uses, with their registered meanings. -/
+noncomputable def rule75.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #69 -/
 def rule77_listRule69 : CRule where
@@ -1210,9 +1254,13 @@ def rule77_listRule69 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9704
   description := "RUBI 5.3.4 #69"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:69" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#69"
+
+/-- The heads `rule77_listRule69` uses, with their registered meanings. -/
+noncomputable def rule77_listRule69.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #71 -/
 def rule79_listRule71 : CRule where
@@ -1259,9 +1307,13 @@ def rule81_listRule73 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9706
   description := "RUBI 5.3.4 #73"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:73" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#73"
+
+/-- The heads `rule81_listRule73` uses, with their registered meanings. -/
+noncomputable def rule81_listRule73.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #75 -/
 def rule83_listRule75 : CRule where
@@ -1323,9 +1375,13 @@ def rule13 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 9709
   description := "RUBI 5.3.4 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:9" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#9"
+
+/-- The heads `rule13` uses, with their registered meanings. -/
+noncomputable def rule13.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #93 -/
 def rule101 : CRule where
@@ -1663,9 +1719,13 @@ def rule30 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15601
   description := "RUBI 5.3.4 #24"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:24" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#24"
+
+/-- The heads `rule30` uses, with their registered meanings. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #60 -/
 def rule68 : CRule where
@@ -1683,9 +1743,13 @@ def rule68 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15602
   description := "RUBI 5.3.4 #60"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:60" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#60"
+
+/-- The heads `rule68` uses, with their registered meanings. -/
+noncomputable def rule68.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #76 -/
 def rule84 : CRule where
@@ -1728,9 +1792,13 @@ def rule54 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15608
   description := "RUBI 5.3.4 #46"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:46" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#46"
+
+/-- The heads `rule54` uses, with their registered meanings. -/
+noncomputable def rule54.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #62 -/
 def rule70 : CRule where
@@ -1747,9 +1815,13 @@ def rule70 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15609
   description := "RUBI 5.3.4 #62"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:62" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#62"
+
+/-- The heads `rule70` uses, with their registered meanings. -/
+noncomputable def rule70.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #16 -/
 def rule22 : CRule where
@@ -1765,9 +1837,13 @@ def rule22 : CRule where
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15614
   description := "RUBI 5.3.4 #16"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:16" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#16"
+
+/-- The heads `rule22` uses, with their registered meanings. -/
+noncomputable def rule22.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #34 -/
 def rule40 : CRule where
@@ -1830,9 +1906,13 @@ def rule74 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15617
   description := "RUBI 5.3.4 #66"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:66" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#66"
+
+/-- The heads `rule74` uses, with their registered meanings. -/
+noncomputable def rule74.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #74 -/
 def rule82 : CRule where
@@ -1853,9 +1933,13 @@ def rule82 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15618
   description := "RUBI 5.3.4 #74"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:74" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#74"
+
+/-- The heads `rule82` uses, with their registered meanings. -/
+noncomputable def rule82.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #104 -/
 def rule112 : CRule where
@@ -1870,9 +1954,13 @@ def rule112 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15619
   description := "RUBI 5.3.4 #104"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:104" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#104"
+
+/-- The heads `rule112` uses, with their registered meanings. -/
+noncomputable def rule112.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #48 -/
 def rule56 : CRule where
@@ -1890,9 +1978,13 @@ def rule56 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15622
   description := "RUBI 5.3.4 #48"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:48" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#48"
+
+/-- The heads `rule56` uses, with their registered meanings. -/
+noncomputable def rule56.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #72 -/
 def rule80 : CRule where

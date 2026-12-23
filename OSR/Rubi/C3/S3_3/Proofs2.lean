@@ -1713,34 +1713,6 @@ theorem OSR.Rubi.S3_3.rule49_powerTwoLogLinear_real : OSR.Rubi.S3_3.rule49_power
         | grind)
     OSR.Rubi.S3_3.rule49_powerTwoLogLinearNondegenerate_real
 
-theorem OSR.Rubi.S3_3.rule39_fractional_real : OSR.Rubi.S3_3.rule39.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_3.rule39_nondegenerate) rfl [(.ne (.app2 .mul (.int 2) (.var "m")) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule39, OSR.Rubi.S3_3.rule39_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_3.rule39])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule39_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_3.rule39_real : OSR.Rubi.S3_3.rule39.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_3.rule39_nondegenerate) rfl [(.ne (.app2 .mul (.int 2) (.var "m")) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule39, OSR.Rubi.S3_3.rule39_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_3.rule39])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule39_nondegenerate_real
-
 theorem OSR.Rubi.S3_3.rule47_complex : OSR.Rubi.S3_3.rule47.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_3.rule47_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_3.rule47, OSR.Rubi.S3_3.rule47_nondegenerate]) (by simp)

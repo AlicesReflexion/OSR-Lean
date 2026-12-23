@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.C8.S8_8.Stated
+public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerBase
 public import OSR.Toolkit.SubstitutionRule
@@ -245,7 +247,10 @@ def rule10_nondegenerate : CRule where
   independent := ["c", "m", "r", "n", "a", "b", "p", "q"]
   conditions := [.gt (.var "r") (.int 0),
     .ne (.var "p") (.int 0),
-    .ne (.var "q") (.int 0)]
+    .ne (.var "q") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "m") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "m")))]
   priority := 208024
   description := "RUBI 8.8 #9"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:9" "8 Special functions/8.8 Polylogarithm function.m#9"
@@ -260,7 +265,7 @@ theorem rule10_nondegenerate_holdsF (K : PowerCalc I P) (lc : PolyLogCalc I L D)
   intro env hcs t hF
   simp [rule10_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, lc.head, lc.dom, K.pow_neg_one] at hcs hF ⊢
   generalize env "c" = c, env "m" = m, env "r" = r, env "n" = n, env "a" = a, env "b" = b, env "p" = p, env "q" = q at *
-  obtain ⟨-, hp0, hq0⟩ := hcs
+  obtain ⟨-, hp0, hq0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hm, hl⟩, hr⟩, ⟨hp, hq⟩, hD⟩, hx⟩ := hF
   have ht := K.ne_zero _ _ hp.self_of_nhds
   have hr' := hr.mono fun _ h => K.defined_add_neg_one h
@@ -286,6 +291,13 @@ theorem rule10_nondegenerate_v2fractional_real :
     CRule.HoldsFX rule10_nondegenerate.heads rule10_nondegenerate .real :=
   ⟨polyLog_supported_real, fun E hE => rule10_nondegenerate_holdsF (PowerCalc.realWith E) (PolyLogCalc.real hE)
     (PowerAlg.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cut of `ln(c x^m)`, over ℂ. -/
+theorem rule10_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule10_nondegenerate.heads rule10_nondegenerate .complex :=
+  holdsFX_offCut (by decide) polyLog_supported_complex (fun _ _ => cutThin_of_moves (by decide))
+    fun E hE => rule10_nondegenerate_holdsF (Laws.offLog E).pow (PolyLogCalc.offLog hE)
+      (Laws.offLog E).alg (LogCalc.offLog E)
 
 theorem rule11_holdsF (K : PowerCalc I P) (lc : PolyLogCalc I L D) (A : PowerAlg I P) :
     AntiderivRecHoldsF I P "x" rule11.conditions rule11.body

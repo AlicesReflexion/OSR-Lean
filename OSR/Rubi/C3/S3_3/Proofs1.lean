@@ -1830,42 +1830,6 @@ theorem OSR.Rubi.S3_3.rule1_real : OSR.Rubi.S3_3.rule1.Holds .real :=
     (by simp [OSR.Rubi.S3_3.rule1, OSR.Rubi.S3_3.rule1_nondegenerate]) (by simp)
     OSR.Rubi.S3_3.rule1_nondegenerate_real
 
-theorem OSR.Rubi.S3_3.rule12_listRule12_fractional_real : OSR.Rubi.S3_3.rule12_listRule12.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_3.rule12_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule12_listRule12, OSR.Rubi.S3_3.rule12_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h1 := h (.gt (.int (-1)) (.var "p")) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h3 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h4 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule12_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_3.rule12_listRule12_real : OSR.Rubi.S3_3.rule12_listRule12.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_3.rule12_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule12_listRule12, OSR.Rubi.S3_3.rule12_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h1 := h (.gt (.int (-1)) (.var "p")) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h2 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h3 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      have h4 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_3.rule12_listRule12])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule12_nondegenerate_real
-
 theorem OSR.Rubi.S3_3.rule14_complex : OSR.Rubi.S3_3.rule14.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_3.rule14_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_3.rule14, OSR.Rubi.S3_3.rule14_nondegenerate]) (by simp)
@@ -1906,38 +1870,3 @@ theorem OSR.Rubi.S3_3.rule23_real : OSR.Rubi.S3_3.rule23.Holds .real :=
     (by simp [OSR.Rubi.S3_3.rule23, OSR.Rubi.S3_3.rule23_nondegenerate]) (by simp)
     OSR.Rubi.S3_3.rule23_nondegenerate_real
 
-theorem OSR.Rubi.S3_3.rule25_listRule22_fractional_real : OSR.Rubi.S3_3.rule25_listRule22.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_3.rule25_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "g") (.var "r")) (.app2 .add (.var "q") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule25_listRule22, OSR.Rubi.S3_3.rule25_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "m") (.app2 .add (.var "r") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h1 := h (.ne (.var "q") (.int (-1))) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h2 := h (.ne (.var "g") (.int 0)) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h3 := h (.ne (.var "r") (.int 0)) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h4 := h (.ne (.var "q") (.int 0)) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule25_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_3.rule25_listRule22_real : OSR.Rubi.S3_3.rule25_listRule22.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_3.rule25_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "g") (.var "r")) (.app2 .add (.var "q") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule25_listRule22, OSR.Rubi.S3_3.rule25_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "m") (.app2 .add (.var "r") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h1 := h (.ne (.var "q") (.int (-1))) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h2 := h (.ne (.var "g") (.int 0)) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h3 := h (.ne (.var "r") (.int 0)) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      have h4 := h (.ne (.var "q") (.int 0)) (by simp [OSR.Rubi.S3_3.rule25_listRule22])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule25_nondegenerate_real
