@@ -176,6 +176,7 @@ def rule57_nondegenerate : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.app2 .add (.var "m") (.int 1)) (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203538
   description := "RUBI 3.1.5 #40"
   provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:40" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#40"

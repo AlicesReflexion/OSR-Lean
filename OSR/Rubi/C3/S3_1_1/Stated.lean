@@ -23,6 +23,7 @@ public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.Toolkit
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.IntegrationRec172
@@ -125,9 +126,13 @@ def rule3 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 2060
   description := "RUBI 3.1.1 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec6_migrated "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:3" "3 Logarithms/3.1.1 (a+b log(c x^n))^p.m#3"
+
+/-- The heads `rule3` uses, with their registered meanings. -/
+noncomputable def rule3.heads : List OSR.HeadSem := []
 
 end
 
