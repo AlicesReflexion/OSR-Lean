@@ -41,6 +41,9 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ConstantAngle
 
 @[expose] public section
 noncomputable section
@@ -1949,6 +1952,52 @@ theorem rule42_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (Mo : Mono
 
 theorem rule42_nondegenerate_fractional_real : rule42_nondegenerate.HoldsF .real :=
     rule42_nondegenerate_reduction Laws.real .real
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule32_source_reduction [CharZero 𝕜] (L : Laws I P) (W : SineEdge I) :
+    AntiderivRecHoldsF I P "x" rule32_source.conditions rule32_source.body rule32_source.result rule32_source.integrals := by
+  refine L.reduction_near (derivative% rule32_source) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule32_source, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF hN ⊢
+  generalize env "A" = A, env "C" = C, env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H2, H5, H6, H7⟩ := hc
+  obtain ⟨H8, H9⟩ := hF
+  refine ⟨⟨H8, H8, H9⟩, ⟨mul_ne_zero (H6) (H7), mul_ne_zero (H6) (H7)⟩, ?_⟩
+  have hn1 : a - b ≠ 0 := fun h => H2 (by linear_combination (a + b) * h)
+  have hn2 : a + b ≠ 0 := fun h => H2 (by linear_combination (a - b) * h)
+  have hn3 : a ^ 2 - b ^ 2 ≠ 0 := by
+    rw [show a ^ 2 - b ^ 2 = (a - b) * (a + b) by ring]
+    exact mul_ne_zero (hn1) (hn2)
+  have hn4 : a + b * I.sin (e + f * x) ≠ 0 := fun h => W.ne_zero_or a b e f x H5 hn3
+      (hN.mono fun v hv => Eq.mp (congrArg (I.rootDefined · 2) (by ring)) hv.1) (by linear_combination 1 * h)
+  have hn5 : a + b * I.sin (e + f * x) ≠ 0 := fun h => hn4 (by linear_combination h)
+  have hx1 : I.root (a + b * I.sin (e + f * x)) 2 ≠ 0 := (L.root_ne H8 hn5)
+  have hn6 : c + d * I.sin (e + f * x) ≠ 0 := fun h => H9 (by linear_combination I.root (a + b * I.sin (e + f * x)) 2 * h)
+  have hn7 : c + d * I.sin (e + f * x) ≠ 0 := fun h => hn6 (by linear_combination h)
+  have hs1 := L.root_sq _ H8
+  generalize I.sin (e + f * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  obtain rfl : a = -(b * X1) + X2 ^ 2 := by linear_combination -hs1
+  generalize eD1 : c + d * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule32_source_fractional_real : rule32_source.HoldsF .real := rule32_source_reduction Laws.real .real
+
+theorem rule32_source_fractional_complex : rule32_source.HoldsF .complex := rule32_source_reduction Laws.complex .complex
 
 end
 

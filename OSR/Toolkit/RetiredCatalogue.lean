@@ -3701,42 +3701,6 @@ def integrationLp36_variants : List CEntry := [
     proofs := [(.real, ``Rubi.S4_1_6.rule43_nondegenerate_real), (.complex, ``Rubi.S4_1_6.rule43_nondegenerate_complex)],
     findings := [
       "strengthened: append (e ≠ 0) after the conditions of integration.rubi_4_1_6_r37. At e=0 the result divides by zero although the source is defined in a neighbourhood. A separate witness checks a nonzero integrand for each repaired statement on each carrier."] },
-  { rule := Rubi.S4_1_2_3.rule13_sourceNondegenerate, ruleDecl := ``Rubi.S4_1_2_3.rule13_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_1_2_3.rule13_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: append (c ≠ 0) after the conditions of integration.source_4_1_2_3_r13. Removing the appended inequality recovers the source refutation; the audit also exhibits a nonempty guarded input.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_1_2_3.rule20_sourceNondegenerate, ruleDecl := ``Rubi.S4_1_2_3.rule20_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_1_2_3.rule20_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: append (a ≠ 0) after the conditions of integration.source_4_1_2_3_r20. Removing the appended inequality recovers the source refutation; the audit also exhibits a nonempty guarded input.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_1_2_3.rule7_sourceNondegenerate, ruleDecl := ``Rubi.S4_1_2_3.rule7_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_1_2_3.rule7_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: append (c ≠ 0) after the conditions of integration.source_4_1_2_3_r7. Removing the single appended condition gives exactly the refuted original. The variant has a Lean-checked nonempty input.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_1_3_1.rule41_sourceNondegenerate, ruleDecl := ``Rubi.S4_1_3_1.rule41_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_1_3_1.rule41_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: append (d ≠ 0) after the conditions of integration.source_4_1_3_1_r41. Removing the appended inequality recovers the source refutation; the audit also exhibits a nonempty guarded input.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_5_1_4.rule14_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_1_4.rule14_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_5_1_4.rule14_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: append (a ≠ 0) after the conditions of integration.source_4_5_1_4_r14. Removing the appended inequality recovers the source refutation; the audit also exhibits a nonempty guarded input.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_5_4_1.rule11_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_4_1.rule11_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_5_4_1.rule11_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: append (b ≠ 0) after the conditions of integration.source_4_5_4_1_r11. Removing the appended inequality recovers the source refutation; the audit also exhibits a nonempty guarded input.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
   { rule := Rubi.S5_1_2.rule4_sourceNondegenerate, ruleDecl := ``Rubi.S5_1_2.rule4_sourceNondegenerate,
     proofs := [(.real, ``Rubi.S5_1_2.rule4_sourceNondegenerate_real)],
     unproved := [.complex],
@@ -6716,12 +6680,6 @@ def integrationLp37_variants : List CEntry := [
     proofs := [(.complex, ``Rubi.S6_7_8.rule4_nondegenerate_complex), (.real, ``Rubi.S6_7_8.rule4_nondegenerate_real)],
     findings := [
       "strengthened: An integer frequency is single-valued across the log cut. A constant log input gives the other branch."] },
-  { rule := Rubi.S4_1_2_3.rule17_sourceNondegenerate, ruleDecl := ``Rubi.S4_1_2_3.rule17_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_1_2_3.rule17_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: A nonconstant phase cannot realize a neighbourhood minimum at a simple zero of the radicand. The appended guard removes the singular constant phase.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
   { rule := Rubi.S4_1_2_3.rule21_sourceNondegenerate, ruleDecl := ``Rubi.S4_1_2_3.rule21_sourceNondegenerate,
     proofs := [(.real, ``Rubi.S4_1_2_3.rule21_sourceNondegenerate_real)],
     unproved := [.complex],
@@ -6746,35 +6704,11 @@ def integrationLp37_variants : List CEntry := [
     findings := [
       "strengthened: Append e = 0. The original guard supplies c,d ≠ 0. The cotangent source ensures that the zero-coefficient logarithm is defined throughout the neighbourhood. The derivative of d times the residual primitive is the source.",
       "domain: proved over ℂ only; the real domain is unproved."] },
-  { rule := Rubi.S4_5_1_2.rule43_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_1_2.rule43_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_5_1_2.rule43_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: The appended guard removes the singular constant-phase case. At a nonconstant phase a neighbourhood minimum at zero would force a²=b². The residual denominators are therefore nonzero on the source neighbourhood.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_5_2_1.rule14_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_2_1.rule14_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_5_2_1.rule14_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: The appended guard removes the singular constant-phase case. At a nonconstant phase a neighbourhood minimum at zero would force a²=b². The residual denominators are therefore nonzero on the source neighbourhood.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
   { rule := Rubi.S4_5_2_1.rule30_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_2_1.rule30_sourceNondegenerate,
     proofs := [(.real, ``Rubi.S4_5_2_1.rule30_sourceNondegenerate_real)],
     unproved := [.complex],
     findings := [
       "strengthened: A stationary phase and a nonzero cosine keep the residual coefficient constant and its cotangent denominator nonzero on the source neighbourhood.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_5_2_1.rule34_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_2_1.rule34_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_5_2_1.rule34_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: The appended guard removes the singular constant-phase case. At a nonconstant phase a neighbourhood minimum at zero would force a²=b². The residual denominators are therefore nonzero on the source neighbourhood.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S4_5_2_2.rule32_sourceNondegenerate, ruleDecl := ``Rubi.S4_5_2_2.rule32_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S4_5_2_2.rule32_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: The appended guard removes the singular constant-phase case. At a nonconstant phase a neighbourhood minimum at zero would force a²=b². The residual denominators are therefore nonzero on the source neighbourhood.",
       "domain: proved over ℝ only; the complex domain is unproved."] },
   { rule := Rubi.S7_3_7.rule37_sourceNondegenerate, ruleDecl := ``Rubi.S7_3_7.rule37_sourceNondegenerate,
     proofs := [(.real, ``Rubi.S7_3_7.rule37_sourceNondegenerate_real)],

@@ -27,10 +27,7 @@ def rule5 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n")))))),
     ("I2", (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))]
   independent := ["c", "d", "e", "f", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 2),
-    .ne (.var "d") (.int 0),
-    .ne (.var "f") (.int 0)]
+  conditions := []
   priority := 204563
   description := "RUBI 4.1.12 #5"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:5" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#5"
@@ -47,10 +44,7 @@ def rule6 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n")))))),
     ("I2", (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))]
   independent := ["c", "d", "e", "f", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 2),
-    .ne (.var "d") (.int 0),
-    .ne (.var "f") (.int 0)]
+  conditions := []
   priority := 204564
   description := "RUBI 4.1.12 #6"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:6" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#6"
@@ -151,9 +145,7 @@ def rule15 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n")))))),
     ("I2", (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))]
   independent := ["c", "d", "e", "f", "n"]
-  conditions := [.ne (.var "d") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 204573
   description := "RUBI 4.1.12 #13"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:13" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#13"
@@ -170,9 +162,7 @@ def rule16 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n")))))),
     ("I2", (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))))))]
   independent := ["c", "d", "e", "f", "n"]
-  conditions := [.ne (.var "d") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 204574
   description := "RUBI 4.1.12 #14"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:14" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#14"
@@ -257,11 +247,7 @@ def rule39 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n"))))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n")))))))]
   independent := ["e", "m", "c", "d", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := []
   priority := 204597
   description := "RUBI 4.1.12 #37"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:37" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#37"
@@ -278,11 +264,7 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n"))))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n")))))))]
   independent := ["e", "m", "c", "d", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := []
   priority := 204598
   description := "RUBI 4.1.12 #38"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:38" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#38"
@@ -649,10 +631,7 @@ def rule73 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n"))))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n")))))))]
   independent := ["e", "m", "c", "d", "n"]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 204631
   description := "RUBI 4.1.12 #65"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:65" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#65"
@@ -669,10 +648,7 @@ def rule74 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n"))))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .add (.app2 .mul (.var "c") (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .mul (.app2 .mul (.var "d") (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.var "x") (.var "n")))))))]
   independent := ["e", "m", "c", "d", "n"]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 204632
   description := "RUBI 4.1.12 #66"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:66" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#66"

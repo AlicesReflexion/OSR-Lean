@@ -104,9 +104,7 @@ def rule13 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))),
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.app1 .exp (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))]
   independent := ["c", "d", "m", "e", "f"]
-  conditions := [.ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "f") (.int 0)]
+  conditions := []
   priority := 204516
   description := "RUBI 4.1.10 #13"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:13" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#13"

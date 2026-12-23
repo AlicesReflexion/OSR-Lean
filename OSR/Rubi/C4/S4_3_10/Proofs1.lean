@@ -40,6 +40,8 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -916,6 +918,50 @@ theorem rule10_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
   ring
 
 theorem rule10_fractional_complex : rule10.HoldsF .complex := rule10_reduction Laws.complex .complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule23_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule23.conditions rule23.body rule23.result rule23.integrals := by
+  refine L.reduction (derivative% rule23) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule23, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b, env "e" = e, env "f" = f at *
+  have hq1 := hc
+  obtain ⟨⟨H5, H6⟩, H7⟩ := hF
+  have hn1 := L.of_root_ne H6 H7
+  have H2 : a ≠ 0 := by
+    rintro rfl
+    have hb : b = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linear_combination hq1)
+    exact hn1 (by rw [hb, zero_mul, add_zero])
+  have hp1 := L.half_pow (v := a + b * I.tan (e + f * x)) (e := 3 * 2⁻¹) (r := I.root (a + b * I.tan (e + f * x)) 2 * (a + b * I.tan (e + f * x))) 1 (L.root_pow _ _ H6 hn1)
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H5, H6⟩, (L.fn.sec_of _ (L.fn.tan_ne _ H5)), ⟨H5, Or.inr hp1.1⟩, mul_ne_zero (H7) (hn1)⟩, mul_ne_zero (by norm_num) (H2), ?_⟩
+  have hs1 := L.root_sq _ H6
+  refine eq_of_relation ((c + d * x) / (2 * a * I.root (a + b * I.tan (e + f * x)) 2)) hs1 ?_
+  refine eq_of_relation ((I.tan (e + f * x) ^ 2 * (c + d * x)) / (2 * a * I.root (a + b * I.tan (e + f * x)) 2 * (a + b * I.tan (e + f * x)))) hq1 ?_
+  refine eq_of_relation ((-(a * (c + d * x))) / (2 * I.root (a + b * I.tan (e + f * x)) 2 * (a + b * I.tan (e + f * x)))) (L.fn.tan_sq_sec (L.fn.tan_ne _ H5)) ?_
+  generalize I.tan (e + f * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  generalize I.fn .sec (e + f * x) = X3 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule23_fractional_complex : rule23.HoldsF .complex := rule23_reduction Laws.complex
 
 end
 
