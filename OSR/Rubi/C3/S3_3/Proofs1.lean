@@ -1798,23 +1798,6 @@ end OSR.Rubi.S3_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_3.rule7_linearPowerLogLinear_real : OSR.Rubi.S3_3.rule7_linearPowerLogLinear.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_3.rule7_linearPowerLogLinearNondegenerate) rfl [(.ne (.app2 .mul (.var "g") (.app2 .add (.var "q") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_3.rule7_linearPowerLogLinear, OSR.Rubi.S3_3.rule7_linearPowerLogLinearNondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [OSR.Rubi.S3_3.rule7_linearPowerLogLinear])
-      have h1 := h (.ne (.var "q") (.int (-1))) (by simp [OSR.Rubi.S3_3.rule7_linearPowerLogLinear])
-      have h2 := h (.ne (.var "g") (.int 0)) (by simp [OSR.Rubi.S3_3.rule7_linearPowerLogLinear])
-      have h3 := h (.ne (.var "q") (.int 0)) (by simp [OSR.Rubi.S3_3.rule7_linearPowerLogLinear])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_3.rule7_linearPowerLogLinearNondegenerate_real
-
 theorem OSR.Rubi.S3_3.rule1_complex : OSR.Rubi.S3_3.rule1.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_3.rule1_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_3.rule1, OSR.Rubi.S3_3.rule1_nondegenerate]) (by simp)

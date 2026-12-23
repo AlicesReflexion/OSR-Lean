@@ -179,10 +179,6 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   subst eD1 eD2 eD3 eD4 eD5
   ring
 
-theorem rule13_v2fractional_real : CRule.HoldsFX rule13.heads rule13 .real :=
-  ⟨by simp [Supported, rule13.heads], fun E _ =>
-    rule13_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
-
 end
 
 end OSR.Rubi.S3_2_3

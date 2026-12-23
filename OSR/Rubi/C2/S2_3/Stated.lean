@@ -219,9 +219,13 @@ def rule95 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "F") (.int 1)]
   independent := ["F", "a", "b", "c", "d", "e", "n"]
+  offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n"))))]
   priority := 2776
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "2 Exponentials/2.3 Miscellaneous exponentials.m#95", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule95` uses, with their registered meanings. -/
+noncomputable def rule95.heads : List OSR.HeadSem := []
 
 end
 

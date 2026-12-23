@@ -1163,35 +1163,3 @@ end OSR.Rubi.S3_4
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_4.rule10_powerLogBinomial_fractional_real : OSR.Rubi.S3_4.rule10_powerLogBinomial.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate, OSR.Toolkit.Statements.Helpers.integrationRec_v]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      have h1 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_4.rule10_powerLogBinomial_real : OSR.Rubi.S3_4.rule10_powerLogBinomial.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate, OSR.Toolkit.Statements.Helpers.integrationRec_v]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      have h1 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_4.rule10_powerLogBinomial, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate_real
-

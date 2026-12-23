@@ -680,9 +680,13 @@ def rule7_linearPowerLogLinear : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 530
   description := "integration.linear_power_log_linear"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:7" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#7"
+
+/-- The heads `rule7_linearPowerLogLinear` uses, with their registered meanings. -/
+noncomputable def rule7_linearPowerLogLinear.heads : List OSR.HeadSem := []
 
 /-- integration.power_log_monomial_log_linear -/
 def rule38_powerLogMonomialLogLinear : CRule where
@@ -703,9 +707,13 @@ def rule38_powerLogMonomialLogLinear : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))), (.app2 .mul (.var "f") (.pow (.var "x") (.var "m")))]
   priority := 540
   description := "integration.power_log_monomial_log_linear"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:30" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#30"
+
+/-- The heads `rule38_powerLogMonomialLogLinear` uses, with their registered meanings. -/
+noncomputable def rule38_powerLogMonomialLogLinear.heads : List OSR.HeadSem := []
 
 /-- integration.log_monomial_log_linear_over_x -/
 def rule37_logMonomialLogLinearOverX : CRule where
@@ -722,9 +730,13 @@ def rule37_logMonomialLogLinearOverX : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))), (.app2 .mul (.var "f") (.pow (.var "x") (.var "m")))]
   priority := 550
   description := "integration.log_monomial_log_linear_over_x"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:29" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#29"
+
+/-- The heads `rule37_logMonomialLogLinearOverX` uses, with their registered meanings. -/
+noncomputable def rule37_logMonomialLogLinearOverX.heads : List OSR.HeadSem := []
 
 /-- integration.power_two_log_linear -/
 def rule49_powerTwoLogLinear : CRule where
@@ -742,9 +754,13 @@ def rule49_powerTwoLogLinear : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "g") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 570
   description := "integration.power_two_log_linear"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:39" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#39"
+
+/-- The heads `rule49_powerTwoLogLinear` uses, with their registered meanings. -/
+noncomputable def rule49_powerTwoLogLinear.heads : List OSR.HeadSem := []
 
 /-- integration.two_log_linear -/
 def rule44_twoLogLinear : CRule where

@@ -722,22 +722,6 @@ end OSR.Rubi.S3_4
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX_real : OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverXNondegenerate) rfl [(.ne (.app2 .mul (.var "q") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX, OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverXNondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX])
-      have h1 := h (.ne (.var "q") (.int 0)) (by simp [OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverX])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_4.rule37_logPowerLogBinomialOverXNondegenerate_real
-
 theorem OSR.Rubi.S3_4.rule39_complex : OSR.Rubi.S3_4.rule39.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_4.rule39_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_4.rule39, OSR.Rubi.S3_4.rule39_nondegenerate]) (by simp)

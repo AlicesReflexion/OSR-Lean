@@ -170,9 +170,13 @@ def rule8_logPowerOverLinearSquare : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 490
   description := "integration.log_power_over_linear_square"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:5" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#5"
+
+/-- The heads `rule8_logPowerOverLinearSquare` uses, with their registered meanings. -/
+noncomputable def rule8_logPowerOverLinearSquare.heads : List OSR.HeadSem := []
 
 /-- Antiderivative of (a + b log(c x))/(d + e x) -/
 def rule6 : CRule where

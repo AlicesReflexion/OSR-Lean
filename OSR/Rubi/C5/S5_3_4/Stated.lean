@@ -1692,9 +1692,13 @@ def rule160_listRule144 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 11898
   description := "RUBI 5.3.4 #144"
   provenance := Toolkit.Statements.Helpers.integrationRec159_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:144" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#144"
+
+/-- The heads `rule160_listRule144` uses, with their registered meanings. -/
+noncomputable def rule160_listRule144.heads : List OSR.HeadSem := []
 
 end
 

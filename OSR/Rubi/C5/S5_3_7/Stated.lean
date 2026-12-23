@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -386,9 +387,13 @@ def rule49_listRule47 : CRule where
     .gt (.var "m") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)))]
   priority := 9715
   description := "RUBI 5.3.7 #47"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:47" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#47"
+
+/-- The heads `rule49_listRule47` uses, with their registered meanings. -/
+noncomputable def rule49_listRule47.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.7 #49 -/
 def rule51 : CRule where
@@ -402,9 +407,13 @@ def rule51 : CRule where
     .gt (.var "m") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app1 .coth (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)))]
   priority := 9716
   description := "RUBI 5.3.7 #49"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:49" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#49"
+
+/-- The heads `rule51` uses, with their registered meanings. -/
+noncomputable def rule51.heads : List OSR.HeadSem := []
 
 end
 
