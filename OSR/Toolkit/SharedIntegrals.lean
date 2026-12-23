@@ -338,4 +338,35 @@ theorem Laws.shared_factor [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
     rw [e]
     exact (b3.const_mul (-1)).congr_deriv (by ring)
 
+/-- If a rule by parts holds, its second integrand is defined near every point where the integrand
+is: at one point, both integrands always have an antiderivative, a linear function.  With this a
+condition on a function `u` of the rule is shown to be necessary. -/
+theorem shared_defined {cs : List Cond} {F G H K : Expr}
+    (h : AntiderivSharedHoldsF I P "x" cs F G [("I1", H), ("I2", K)])
+    (hH : holeFree ["I1", "I2"] H = true) (hK : holeFree ["I2"] K = true) (env : String → 𝕜)
+    (hc : ∀ c ∈ cs, CondF I P env c) (t : 𝕜)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) F) :
+    ∃ Φ : String → 𝕜 → 𝕜, ∀ᶠ v in 𝓝 t, DefinedF I P (recEnv env ["I1", "I2"] Φ "x" v) K := by
+  have line : ∀ c : 𝕜, HasDerivAt (fun v => c * v) c t := fun c => by
+    simpa using (hasDerivAt_id t).const_mul c
+  let Ψ : String → 𝕜 → 𝕜 := fun _ v => evalF I P (Function.update env "x" t) H * v
+  let k := evalF I P (recEnv env ["I1", "I2"] Ψ "x" t) K
+  let Φ : String → 𝕜 → 𝕜 := fun n => if n = "I2" then fun v => k * v else Ψ n
+  have e : evalF I P (recEnv env ["I1", "I2"] Φ "x" t) K = k := by
+    refine evalF_congr I P K fun n hn => ?_
+    have h' := List.all_eq_true.1 hK n hn
+    simp only [Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not,
+      List.mem_singleton] at h'
+    by_cases hx : n = "x"
+    · subst hx
+      simp [recEnv]
+    · simp [recEnv, Function.update_of_ne hx, Φ, h']
+  refine ⟨Φ, (h env hc t hF Φ fun i hi => ?_).1 ("I2", K) (by simp)⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
+  rcases hi with rfl | rfl
+  · simp only [List.map_cons, List.map_nil, (read_holeFree hH env Φ t).1]
+    exact line _
+  · simp only [List.map_cons, List.map_nil, e]
+    exact line k
+
 end OSR.Toolkit
