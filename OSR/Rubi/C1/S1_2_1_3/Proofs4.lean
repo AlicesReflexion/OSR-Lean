@@ -64,12 +64,6 @@ theorem rubi1213r144_holdsF (I : Interp 𝕜) (P : PowerExt I) :
   intro env _ t source
   simpa [rule81, DefinedF, evalF, recEnv] using source
 
-theorem rubi1213r144_holdsF (I : Interp 𝕜) (P : PowerExt I) :
-    AntiderivRecHoldsF I P "x" rule81.conditions rule81.body
-      rule81.result rule81.integrals := by
-  intro env _ t source
-  simpa [rule81, DefinedF, evalF, recEnv] using source
-
 theorem rule81_fractional_real : rule81.HoldsF .real :=
   rubi1213r144_holdsF Interp.real PowerExt.real
 
