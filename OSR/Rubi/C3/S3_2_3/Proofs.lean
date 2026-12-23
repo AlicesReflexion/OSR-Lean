@@ -22,6 +22,7 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.InverseFunctionPowers
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Provenance

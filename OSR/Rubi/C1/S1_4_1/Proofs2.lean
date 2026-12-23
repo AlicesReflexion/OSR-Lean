@@ -20,6 +20,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MiscellaneousAlgebraic
 public import OSR.Toolkit.OpenSubstitution
 public import OSR.Toolkit.OppositeArguments
+public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
