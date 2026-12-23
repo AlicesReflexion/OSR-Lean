@@ -764,7 +764,6 @@ theorem rule77_source_reduction [CharZero 𝕜] (L : Laws I P) (W2 : CosecantEdg
   have hd_hs2 : X1 ≠ 0 := by simp only [ne_eq, mul_eq_zero, neg_eq_zero, OfNat.ofNat_ne_zero, one_ne_zero, pow_eq_zero_iff, not_false_eq_true, or_self, *]
   obtain rfl : d = X3 ^ 2 / X1 := (eq_div_iff hd_hs2).2 (by linear_combination -hs2)
   field_simp
-  field_simp
   ring
 
 theorem rule77_source_fractional_real : rule77_source.HoldsF .real := rule77_source_reduction Laws.real .real

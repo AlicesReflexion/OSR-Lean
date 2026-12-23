@@ -28,6 +28,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -2421,9 +2422,9 @@ theorem rule4_reduction [CharZero 𝕜] (L : Laws I P) :
   generalize env "c" = c, env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
   obtain ⟨⟨H4, H5⟩, H6, H7⟩ := hF
   have hp3 := L.shift (v := I.tan (a + b * x)) (e := p + -1 * 2) (r := P.pow (I.tan (a + b * x)) p * (I.tan (a + b * x) ^ 2)⁻¹) 1 (-2) H7 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   have hp4 := L.shift (v := I.sin (a + b * x)) (e := n + -1 * 2) (r := P.pow (I.sin (a + b * x)) n * (I.sin (a + b * x) ^ 2)⁻¹) 1 (-2) H5 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp3.2, hp4.2, and_true]
   refine ⟨⟨⟨⟨H4, H5⟩, H6, hp3.1⟩, ⟨H4, hp4.1⟩, H6, H7⟩, ?_⟩
   refine eq_of_relation ((-(P.pow (c + d * x) m * P.pow (I.sin (a + b * x)) n * P.pow (I.tan (a + b * x)) p * (I.sin (a + b * x) - 1) * (I.sin (a + b * x) + 1) * (I.cos (a + b * x) * I.tan (a + b * x) + I.sin (a + b * x)))) / (I.cos (a + b * x) * I.sin (a + b * x) ^ 2 * I.tan (a + b * x) ^ 2)) (L.fn.tan_eq (a + b * x)) ?_
@@ -2464,9 +2465,9 @@ theorem rule5_reduction [CharZero 𝕜] (L : Laws I P) :
   generalize env "c" = c, env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
   obtain ⟨⟨H4, H5⟩, H6, H7⟩ := hF
   have hp3 := L.shift (v := I.fn .cot (a + b * x)) (e := p + -1 * 2) (r := P.pow (I.fn .cot (a + b * x)) p * (I.fn .cot (a + b * x) ^ 2)⁻¹) 1 (-2) H7 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   have hp4 := L.shift (v := I.cos (a + b * x)) (e := n + -1 * 2) (r := P.pow (I.cos (a + b * x)) n * (I.cos (a + b * x) ^ 2)⁻¹) 1 (-2) H5 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp3.2, hp4.2, and_true]
   refine ⟨⟨⟨⟨H4, H5⟩, H6, hp3.1⟩, ⟨H4, hp4.1⟩, H6, H7⟩, ?_⟩
   refine eq_of_relation ((-(P.pow (c + d * x) m * P.pow (I.cos (a + b * x)) n * P.pow (I.fn .cot (a + b * x)) p * (I.cos (a + b * x) - 1) * (I.cos (a + b * x) + 1) * (I.cos (a + b * x) + I.fn .cot (a + b * x) * I.sin (a + b * x)))) / (I.sin (a + b * x) * I.cos (a + b * x) ^ 2 * I.fn .cot (a + b * x) ^ 2)) (L.fn.cot_eq (a + b * x)) ?_

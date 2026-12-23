@@ -812,17 +812,39 @@ theorem rule31_source_reduction [CharZero 𝕜] (L : Laws I P) :
   subst eD1
   ring
 
+/-- The zeros of `c + d csc (e + f x)` are isolated, unless this is 0 for all `x`. -/
+theorem rule31_source_isolated (C : FunCalc I) :
+    ExcludedIsolatedF I P "x" rule31_source.conditions rule31_source.body rule31_source.excluded := by
+  intro env hcs t hF e he
+  obtain rfl := List.mem_singleton.1 he
+  have h1 := hcs _ (List.mem_of_getElem? (i := 0) rfl)
+  have h2 := hcs _ (List.mem_of_getElem? (i := 1) rfl)
+  simp only [CondF, DefinedF, evalF, true_and, Int.cast_zero, ne_eq] at h1 h2
+  have hs : ∀ᶠ v in 𝓝[≠] t, I.fnDefined .csc (env "e" + env "f" * v) :=
+    (hF.mono fun v hv => by
+      simp [rule31_source, DefinedF, evalF] at hv; tauto).filter_mono nhdsWithin_le_nhds
+  have h : ∀ᶠ v in 𝓝[≠] t, env "c" + env "d" * I.fn .csc (env "e" + env "f" * v) ≠ 0 := by
+    by_cases hd : env "d" = 0
+    · exact .of_forall fun v => by rw [hd, zero_mul, add_zero]; tauto
+    by_cases hf : env "f" = 0
+    · exact .of_forall fun v => by rw [hf, zero_mul, add_zero]; tauto
+    by_cases hc : env "c" = 0
+    · filter_upwards [hs] with v hv
+      rw [hc, zero_add]
+      exact mul_ne_zero hd (C.csc_ne_zero hv)
+    filter_upwards [C.sine_sum_isolated (env "d") (env "e") hc hf t, C.sin_isolated (env "e") hf t]
+      with v hv hv'
+    exact C.csc_sum_of_sine hv' hv
+  filter_upwards [h, hs] with v hv hv'
+  exact ⟨by simpa [DefinedF, evalF] using hv', by simpa [evalF] using hv⟩
+
 theorem rule31_source_v2fractional_real : CRule.HoldsFX rule31_source.heads rule31_source .real :=
-  ⟨by simp [Supported, rule31_source.heads], fun E _ => ⟨excludedIsolatedF_cosecant_sum (FunCalc.realWith E) (by decide) (by decide) (by decide)
-    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl)),
-      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
-    ((rule31_source_reduction (Laws.realWith E)).away_one _)⟩⟩
+  ⟨by simp [Supported, rule31_source.heads], fun E _ => ⟨rule31_source_isolated (FunCalc.realWith E),
+    (rule31_source_reduction (Laws.realWith E)).away_one _⟩⟩
 
 theorem rule31_source_v2fractional_complex : CRule.HoldsFX rule31_source.heads rule31_source .complex :=
-  ⟨by simp [Supported, rule31_source.heads], fun E _ => ⟨excludedIsolatedF_cosecant_sum (FunCalc.complexWith E) (by decide) (by decide) (by decide)
-    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl)),
-      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
-    ((rule31_source_reduction (Laws.complexWith E)).away_one _)⟩⟩
+  ⟨by simp [Supported, rule31_source.heads], fun E _ => ⟨rule31_source_isolated (FunCalc.complexWith E),
+    (rule31_source_reduction (Laws.complexWith E)).away_one _⟩⟩
 
 end
 

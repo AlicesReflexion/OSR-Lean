@@ -3983,7 +3983,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem rule31_listRule31_reduction (L : Laws I P) :
+theorem rule31_listRule31_reduction [CharZero 𝕜] (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule31_listRule31.conditions rule31_listRule31.body rule31_listRule31.result rule31_listRule31.integrals := by
   refine L.reduction (derivative% rule31_listRule31) rfl (by decide) fun env hc x hF => ?_
   simp only [rule31_listRule31, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,

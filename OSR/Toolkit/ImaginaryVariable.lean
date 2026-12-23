@@ -52,7 +52,7 @@ def imaginaryOnlyCond (z : String) : Cond → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b => imaginaryOnly z a && imaginaryOnly z b
   | .int a | .nint a | .rat a | .nrat a => imaginaryOnly z a
   | .or c d => imaginaryOnlyCond z c && imaginaryOnlyCond z d
-  | .pred _ _ _ _ => false
+  | .pred _ _ _ _ | .defined _ => false
 
 /-- The rule with `z` in place of the imaginary unit, and the condition `z ^ 2 = -1`. -/
 def _root_.OSR.Calculus.CRule.imaginaryVar (r : CRule) (z : String) : CRule := { r with

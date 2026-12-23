@@ -658,9 +658,11 @@ theorem rule21_no_real_instance : rule21.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 2) rfl)
 
-theorem rule23_no_real_instance : rule23.NoRealInstance [] :=
-  CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
-    (List.mem_of_getElem? (i := 2) rfl)
+theorem rule23_no_real_instance : rule23.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  obtain ⟨h1, h2⟩ := sumSq_iff.1 (hc (sumSq "a" "b") (List.mem_of_getElem? (i := 0) rfl))
+  simp only [rule23, DefinedF, evalF, ↓evalF_two, ↓evalF_neg_one, ↓definedF_two, ↓definedF_neg_one] at hv
+  simp [intValue?_eq, Interp.real, Interp.withExt, h1, h2] at hv
 
 theorem rule16_no_real_instance : rule16.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
