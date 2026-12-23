@@ -558,7 +558,7 @@ theorem rule37_reduction [CharZero 𝕜] (L : Laws I P) (W2 : CosecantEdge I) :
   have hn7 := L.of_root_ne hr1 (L.root_ne hr1 (L.pow.ne_zero _ _ H13))
   have hn8 : I.root (a + b * I.fn .csc (e + f * x)) 2 * (I.root (c + d * I.fn .csc (e + f * x)) 2 * (c + d * I.fn .csc (e + f * x))) ≠ 0 := by
     rw [show I.root (a + b * I.fn .csc (e + f * x)) 2 * (I.root (c + d * I.fn .csc (e + f * x)) 2 * (c + d * I.fn .csc (e + f * x))) = I.root (a + b * I.fn .csc (e + f * x)) 2 * I.root (c + d * I.fn .csc (e + f * x)) 2 * (c + I.fn .csc (e + f * x) * d) by ring]
-    exact mul_ne_zero (mul_ne_zero ((L.root_ne H11 hn5)) ((L.root_ne hr1 (L.pow.ne_zero _ _ H13)))) (hn7)
+    exact mul_ne_zero (mul_ne_zero ((L.root_ne H11 hn5)) ((L.root_ne hr1 (L.pow.ne_zero _ _ H13)))) (fun h => hn7 (by linear_combination h))
   refine ⟨⟨⟨H12, ⟨⟨H12, H11⟩, H12, hr1⟩, hn6⟩, ⟨H12, H12⟩, ⟨⟨H12, H11⟩, H12, Or.inr hp1.1⟩, hn8⟩, ⟨hn10, hn10⟩, ?_⟩
   have hx1 : I.root (a + b * I.fn .csc (e + f * x)) 2 ≠ 0 := (L.root_ne H11 hn5)
   have hx2 : I.root (c + d * I.fn .csc (e + f * x)) 2 ≠ 0 := (L.root_ne hr1 (L.pow.ne_zero _ _ H13))
