@@ -124,16 +124,14 @@ theorem shared_term (n : String) (hn : n ≠ "x" ∧ n ≠ "I1" ∧ n ≠ "I2") 
     List.not_mem_nil, or_false, ite_false]
   simp
 
-/-- **Integration by parts with an integral in the next integrand.**  The result is
-`V u + T` with `u = ∫ H` and `T` a multiple of `∫ K`, where `K` contains `u`.  At every point where
-the integrand is defined, `V H` must be the integrand, and `V' y + T' = 0` for every value `y`
-of `u`. -/
-theorem Laws.shared_reduction [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
-    {F V V' H K T T' R : Expr}
+/-- `shared_reduction`, where `T` is any term that is differentiated as a multiple of `∫ K`.  The result is
+`V u + T` with `u = ∫ H`, and `K` contains `u`. -/
+theorem Laws.shared_core [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
+    {F V V' H K T R : Expr}
     (hR : R = .app2 .add (.app2 .mul V (.var "I1")) T ∨
       R = .app2 .add (.app2 .mul (.var "I1") V) T)
-    (hV : derivE "x" [] V = some V') (hT : derivE "x" ["I2"] T = some T')
-    (hx : (constExps "x" V = true ∧ constExps "x" T = true) ∧
+    (hV : derivE "x" [] V = some V')
+    (hx : constExps "x" V = true ∧
       holeFree ["I1", "I2"] V = true ∧ holeFree ["I1", "I2"] H = true ∧
         holeFree ["I2"] K = true ∧ holeFree ["I1"] T = true)
     (h : ∀ env : String → 𝕜, Conds I P env cs → ∀ x : 𝕜,
@@ -143,14 +141,14 @@ theorem Laws.shared_reduction [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
         (Dom I P (Function.update env "x" x) H ∧
           Dom I P (Function.update (Function.update env "x" x) "I1" y) K) ∧
         (Dom I P (Function.update env "x" x) V ∧ Smooth I P "x" (Function.update env "x" x) V) ∧
-        (Dom I P (Function.update (Function.update env "x" x) "I2" z) T ∧
-          Smooth I P "x" (Function.update (Function.update env "x" x) "I2" z) T) ∧
         val I P (Function.update env "x" x) V * val I P (Function.update env "x" x) H =
           val I P (Function.update env "x" x) F ∧
-        val I P (Function.update env "x" x) V' * y +
-          val I P (Function.update (Function.update env "x" x) "I2" z) T' = 0) :
+        ∃ w, val I P (Function.update env "x" x) V' * y + w = 0 ∧
+          ∀ Φ : String → 𝕜 → 𝕜, HasDerivAt (Φ "I2") z x →
+            HasDerivAt (fun v => val I P (recEnv env ["I2"] Φ "x" v) T) w x ∧
+              ∀ᶠ v in 𝓝 x, Dom I P (recEnv env ["I2"] Φ "x" v) T) :
     AntiderivSharedHoldsF I P "x" cs F R [("I1", H), ("I2", K)] := by
-  obtain ⟨⟨xV, xT⟩, fV, fH, fK, fT⟩ := hx
+  obtain ⟨xV, fV, fH, fK, fT⟩ := hx
   intro env hc t hF Φ hΦ
   have hc' : ∀ cs : List Cond, (∀ c ∈ cs, CondF I P env c) → Conds I P env cs := by
     intro cs
@@ -204,16 +202,10 @@ theorem Laws.shared_reduction [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
   have h1 := hΦ ("I1", H) (List.mem_cons_self ..)
   have h2 := hΦ ("I2", K) (List.mem_cons_of_mem _ (List.mem_singleton.2 rfl))
   simp only [List.map_cons, List.map_nil, (L.read _ _).1, (near fH t).1, (rK t).1] at h1 h2
-  obtain ⟨-, ⟨v1, v2⟩, ⟨t1, t2⟩, e1, e2⟩ := key t hF'.self_of_nhds hF'
+  obtain ⟨-, ⟨v1, v2⟩, e1, w, e2, hw⟩ := key t hF'.self_of_nhds hF'
   obtain ⟨a1, a2⟩ := L.derivE_spec (holes := []) (ρ := Function.update env "x" t) env Φ t (by simp)
     (fun n hn _ => Function.update_of_ne hn _ _) (by simp) V V' hV v1 v2 (ExpSmooth.of_const _ xV)
-  obtain ⟨b1, b2⟩ := L.derivE_spec (holes := ["I2"]) (ρ := Function.update
-      (Function.update env "x" t) "I2"
-        (val I P (Function.update (Function.update env "x" t) "I1" (Φ "I1" t)) K)) env Φ t
-    (by simp)
-    (fun n hn hn' => by
-      rw [Function.update_of_ne (by simpa using hn'), Function.update_of_ne hn])
-    (by simpa using h2) T T' hT t1 t2 (ExpSmooth.of_const _ xT)
+  obtain ⟨b1, b2⟩ := hw Φ h2
   have rV : ∀ v, recEnv env [] Φ "x" v = Function.update env "x" v := fun v => by simp [recEnv]
   simp only [rV] at a1 a2
   simp only [List.map_cons, List.map_nil]
@@ -243,5 +235,107 @@ theorem Laws.shared_reduction [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
     simp only [e, (L.read _ _).1]
     refine h3.congr_deriv ?_
     linear_combination e1 + e2
+
+/-- **Integration by parts with an integral in the next integrand.**  The result is
+`V u + T` with `u = ∫ H` and `T` a multiple of `∫ K`, where `K` contains `u`.  At every point where
+the integrand is defined, `V H` must be the integrand, and `V' y + T' = 0` for every value `y`
+of `u`. -/
+theorem Laws.shared_reduction [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
+    {F V V' H K T T' R : Expr}
+    (hR : R = .app2 .add (.app2 .mul V (.var "I1")) T ∨
+      R = .app2 .add (.app2 .mul (.var "I1") V) T)
+    (hV : derivE "x" [] V = some V') (hT : derivE "x" ["I2"] T = some T')
+    (hx : (constExps "x" V = true ∧ constExps "x" T = true) ∧
+      holeFree ["I1", "I2"] V = true ∧ holeFree ["I1", "I2"] H = true ∧
+        holeFree ["I2"] K = true ∧ holeFree ["I1"] T = true)
+    (h : ∀ env : String → 𝕜, Conds I P env cs → ∀ x : 𝕜,
+      Dom I P (Function.update env "x" x) F →
+      (∀ᶠ v in 𝓝 x, Dom I P (Function.update env "x" v) F) → ∀ y z : 𝕜,
+        z = val I P (Function.update (Function.update env "x" x) "I1" y) K →
+        (Dom I P (Function.update env "x" x) H ∧
+          Dom I P (Function.update (Function.update env "x" x) "I1" y) K) ∧
+        (Dom I P (Function.update env "x" x) V ∧ Smooth I P "x" (Function.update env "x" x) V) ∧
+        (Dom I P (Function.update (Function.update env "x" x) "I2" z) T ∧
+          Smooth I P "x" (Function.update (Function.update env "x" x) "I2" z) T) ∧
+        val I P (Function.update env "x" x) V * val I P (Function.update env "x" x) H =
+          val I P (Function.update env "x" x) F ∧
+        val I P (Function.update env "x" x) V' * y +
+          val I P (Function.update (Function.update env "x" x) "I2" z) T' = 0) :
+    AntiderivSharedHoldsF I P "x" cs F R [("I1", H), ("I2", K)] := by
+  refine L.shared_core hR hV ⟨hx.1.1, hx.2⟩ fun env hc x hF hN y z hz => ?_
+  obtain ⟨a1, a2, ⟨t1, t2⟩, a3, a4⟩ := h env hc x hF hN y z hz
+  refine ⟨a1, a2, a3, _, a4, fun Φ h2 => ?_⟩
+  exact L.derivE_spec (holes := ["I2"])
+    (ρ := Function.update (Function.update env "x" x) "I2" z) env Φ x (by simp)
+    (fun n hn hn' => by
+      rw [Function.update_of_ne (by simpa using hn'), Function.update_of_ne hn])
+    (by simpa using h2) T T' hT t1 t2 (ExpSmooth.of_const _ hx.1.2)
+
+/-- `shared_reduction`, where the coefficient `C` of the last integral contains the variable and
+has the derivative `C' = 0`; it is constant between two points where it is not defined. -/
+theorem Laws.shared_factor [CharZero 𝕜] (L : Laws I P) {cs : List Cond}
+    {F V V' H K C C' T R : Expr}
+    (hR : R = .app2 .add (.app2 .mul V (.var "I1")) T ∨
+      R = .app2 .add (.app2 .mul (.var "I1") V) T)
+    (hV : derivE "x" [] V = some V') (hT : derivE "x" [] C = some C')
+    (hx : (constExps "x" V = true ∧ constExps "x" C = true ∧ holeFree ["I2"] C = true) ∧
+      holeFree ["I1", "I2"] V = true ∧ holeFree ["I1", "I2"] H = true ∧
+        holeFree ["I2"] K = true ∧ holeFree ["I1"] T = true)
+    (s : 𝕜) (hs : s = 1 ∧ T = .app2 .mul C (.var "I2") ∨
+      s = -1 ∧ T = .app2 .mul (.int (-1)) (.app2 .mul C (.var "I2")))
+    (h : ∀ env : String → 𝕜, Conds I P env cs → ∀ x : 𝕜,
+      Dom I P (Function.update env "x" x) F →
+      (∀ᶠ v in 𝓝 x, Dom I P (Function.update env "x" v) F) → ∀ y z : 𝕜,
+        z = val I P (Function.update (Function.update env "x" x) "I1" y) K →
+        (Dom I P (Function.update env "x" x) H ∧
+          Dom I P (Function.update (Function.update env "x" x) "I1" y) K) ∧
+        (Dom I P (Function.update env "x" x) V ∧ Smooth I P "x" (Function.update env "x" x) V) ∧
+        (Dom I P (Function.update env "x" x) C ∧ Smooth I P "x" (Function.update env "x" x) C) ∧
+        val I P (Function.update env "x" x) V * val I P (Function.update env "x" x) H =
+          val I P (Function.update env "x" x) F ∧
+        val I P (Function.update env "x" x) C' = 0 ∧
+        val I P (Function.update env "x" x) V' * y +
+          s * (val I P (Function.update env "x" x) C * z) = 0) :
+    AntiderivSharedHoldsF I P "x" cs F R [("I1", H), ("I2", K)] := by
+  refine L.shared_core hR hV ⟨hx.1.1, hx.2⟩ fun env hc x hF hN y z hz => ?_
+  obtain ⟨a1, a2, ⟨t1, t2⟩, a3, a4, a5⟩ := h env hc x hF hN y z hz
+  refine ⟨a1, a2, a3, _, a5, fun Φ h2 => ?_⟩
+  obtain ⟨b1, b2⟩ := L.derivE_spec (holes := []) (ρ := Function.update env "x" x) env Φ x
+    (by simp) (fun n hn _ => Function.update_of_ne hn _ _) (by simp) C C' hT t1 t2
+    (ExpSmooth.of_const _ hx.1.2.1)
+  have rC : ∀ v, recEnv env [] Φ "x" v = Function.update env "x" v := fun v => by simp [recEnv]
+  simp only [rC, a4] at b1 b2
+  have near : ∀ v, val I P (recEnv env ["I2"] Φ "x" v) C = val I P (Function.update env "x" v) C ∧
+      (Dom I P (recEnv env ["I2"] Φ "x" v) C ↔ Dom I P (Function.update env "x" v) C) := by
+    intro v
+    refine L.val_congr C fun n hn => ?_
+    have h' := List.all_eq_true.1 hx.1.2.2 n hn
+    simp only [Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not] at h'
+    by_cases hx : n = "x"
+    · subst hx
+      simp [recEnv]
+    · simp only [recEnv, Function.update_of_ne hx, h', ite_false]
+  have r2 : ∀ v, recEnv env ["I2"] Φ "x" v "I2" = Φ "I2" v := fun v => by simp [recEnv]
+  have b3 := b1.mul h2
+  rcases hs with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · refine ⟨?_, b2.mono fun v hv => ⟨(near v).2.2 hv, trivial⟩⟩
+    have e : (fun v => val I P (recEnv env ["I2"] Φ "x" v) (.app2 .mul C (.var "I2"))) =
+        fun v => val I P (Function.update env "x" v) C * Φ "I2" v := by
+      funext v
+      change val I P _ C * recEnv env ["I2"] Φ "x" v "I2" = _
+      rw [(near v).1, r2]
+    rw [e]
+    exact b3.congr_deriv (by ring)
+  · refine ⟨?_, b2.mono fun v hv => ⟨trivial, (near v).2.2 hv, trivial⟩⟩
+    have e : (fun v => val I P (recEnv env ["I2"] Φ "x" v)
+          (.app2 .mul (.int (-1)) (.app2 .mul C (.var "I2")))) =
+        fun v => -1 * (val I P (Function.update env "x" v) C * Φ "I2" v) := by
+      funext v
+      change ((-1 : ℤ) : 𝕜) * (val I P _ C * recEnv env ["I2"] Φ "x" v "I2") = _
+      rw [(near v).1, r2]
+      push_cast
+      ring
+    rw [e]
+    exact (b3.const_mul (-1)).congr_deriv (by ring)
 
 end OSR.Toolkit
