@@ -2,8 +2,10 @@ module
 
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_5.Stated3
+public import OSR.Toolkit.BracketMoves
 public import OSR.Toolkit.ConstantFactor
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.RealPowers
@@ -789,6 +791,23 @@ theorem rule58_v2fractional_real : CRule.HoldsFX rule58.heads rule58 .real :=
 
 theorem rule58_v2fractional_complex : CRule.HoldsFX rule58.heads rule58 .complex :=
   ⟨by simp [Supported, rule58.heads], fun E _ => rule58_reduction (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rule35_v2fractional_real : CRule.HoldsFX rule35.heads rule35 .real :=
+  ⟨by simp [Supported, rule35.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
+
+theorem rule35_v2fractional_complex : CRule.HoldsFX rule35.heads rule35 .complex :=
+  ⟨by simp [Supported, rule35.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
+
+theorem rule36_v2fractional_real : CRule.HoldsFX rule36.heads rule36 .real :=
+  ⟨by simp [Supported, rule36.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
+
+theorem rule36_v2fractional_complex : CRule.HoldsFX rule36.heads rule36 .complex :=
+  ⟨by simp [Supported, rule36.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 end
 
