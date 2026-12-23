@@ -1844,8 +1844,10 @@ theorem rule88_reduction [CharZero 𝕜] (L : Laws I P) :
       (b ^ k1)⁻¹) k1 (H7)
       (by push_cast; ring) (by
       rw [show -(a * d) / b = (-1 : 𝕜) * a * d * b ^ (-1 : ℤ) by
-          (first | (field_simp <;> ring1) | (rw [← div_eq_mul_inv,
-            div_eq_iff hw0]; field_simp <;> ring1)), mul_zpow, mul_zpow, mul_zpow, ← zpow_mul b,
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1),
+            mul_zpow, mul_zpow, mul_zpow, ← zpow_mul b,
             show (-1 : ℤ) * k1 = -k1 by ring, hz8])
   have hp5 := L.int_pow (v := I.cos (e + f * x)) (e := 2 * (k1 : 𝕜)) (r := (I.cos
       (e + f * x) ^ k1) ^ 2) (2 * k1) (hn2)
@@ -2002,8 +2004,10 @@ theorem rule89_reduction [CharZero 𝕜] (L : Laws I P) :
       (b ^ k1)⁻¹) k1 (H7)
       (by push_cast; ring) (by
       rw [show -(a * d) / b = (-1 : 𝕜) * a * d * b ^ (-1 : ℤ) by
-          (first | (field_simp <;> ring1) | (rw [← div_eq_mul_inv,
-            div_eq_iff hw0]; field_simp <;> ring1)), mul_zpow, mul_zpow, mul_zpow, ← zpow_mul b,
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1),
+            mul_zpow, mul_zpow, mul_zpow, ← zpow_mul b,
             show (-1 : ℤ) * k1 = -k1 by ring, hz8])
   have hp5 := L.int_pow (v := I.sin (e + f * x)) (e := 2 * (k1 : 𝕜)) (r := (I.sin
       (e + f * x) ^ k1) ^ 2) (2 * k1) (hn2)
