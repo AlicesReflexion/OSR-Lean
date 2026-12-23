@@ -8,6 +8,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.Statements
+public import OSR.HeadSemantics
 
 @[expose] public section
 noncomputable section
@@ -1012,9 +1013,13 @@ def rule20 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 205237
   description := "RUBI 4.5.3.1 #20"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):20" "4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m#20"
+
+/-- The heads `rule20` uses, with their registered meanings. -/
+noncomputable def rule20.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.5.3.1 #21 -/
 def rule21 : CRule where
