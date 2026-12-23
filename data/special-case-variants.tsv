@@ -50,3 +50,5 @@ integration.power_sin_log_nondegenerate_periodic_log_phase	n = 0 or exp(2 π b d
 integration.power_cos_log_nondegenerate_periodic_log_phase	n = 0 or exp(2 π b d) = 1
 integration.rubi_7_3_1_u_r3_zero_constant	a = 0
 integration.rubi_7_3_1_u_r4_zero_constant	a = 0
+integration.rubi_8_3_r22_integer_shift	b d n an integer
+integration.rubi_8_6_r20_integer_shift	b d n an integer

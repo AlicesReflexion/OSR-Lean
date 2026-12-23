@@ -297,9 +297,13 @@ def rule15 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3720
   description := "RUBI 3.1.4 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:10" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#10"
+
+/-- The heads `rule15` uses, with their registered meanings. -/
+noncomputable def rule15.heads : List OSR.HeadSem := []
 
 def rule4_listRule2 : CRule where
   id := "integration.rubi_3_1_4_r2"; legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:2"
@@ -319,9 +323,13 @@ def rule4_listRule2 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3730
   description := "RUBI 3.1.4 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:2" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#2"
+
+/-- The heads `rule4_listRule2` uses, with their registered meanings. -/
+noncomputable def rule4_listRule2.heads : List OSR.HeadSem := []
 
 def rule32 : CRule where
   id := "integration.rubi_3_1_4_r22"; legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:22"
@@ -343,9 +351,13 @@ def rule32 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3740
   description := "RUBI 3.1.4 #22"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:22" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#22"
+
+/-- The heads `rule32` uses, with their registered meanings. -/
+noncomputable def rule32.heads : List OSR.HeadSem := []
 
 def rule4_listRule3Section3_1_5 : CRule where
   id := "integration.rubi_3_1_5_r3"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:3"
@@ -365,9 +377,13 @@ def rule4_listRule3Section3_1_5 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 3750
   description := "RUBI 3.1.5 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:3" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#3"
+
+/-- The heads `rule4_listRule3Section3_1_5` uses, with their registered meanings. -/
+noncomputable def rule4_listRule3Section3_1_5.heads : List OSR.HeadSem := []
 
 end
 
@@ -674,9 +690,13 @@ def rule18_listRule12 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 1750
   description := "RUBI 3.1.4 #12"
   provenance := Toolkit.Statements.Helpers.integrationRec5_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:12" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#12"
+
+/-- The heads `rule18_listRule12` uses, with their registered meanings. -/
+noncomputable def rule18_listRule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.4 #13 -/
 def rule19_listRule13 : CRule where
@@ -696,9 +716,13 @@ def rule19_listRule13 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 1760
   description := "RUBI 3.1.4 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec5_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:13" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#13"
+
+/-- The heads `rule19_listRule13` uses, with their registered meanings. -/
+noncomputable def rule19_listRule13.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.4 #18 -/
 def rule25_listRule18 : CRule where
@@ -763,9 +787,13 @@ def rule18_listRule8Section3_1_5 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 1810
   description := "RUBI 3.1.5 #8"
   provenance := Toolkit.Statements.Helpers.integrationRec5_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:8" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#8"
+
+/-- The heads `rule18_listRule8Section3_1_5` uses, with their registered meanings. -/
+noncomputable def rule18_listRule8Section3_1_5.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.5 #9 -/
 def rule19_listRule9Section3_1_5 : CRule where
@@ -785,9 +813,13 @@ def rule19_listRule9Section3_1_5 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 1820
   description := "RUBI 3.1.5 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec5_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:9" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#9"
+
+/-- The heads `rule19_listRule9Section3_1_5` uses, with their registered meanings. -/
+noncomputable def rule19_listRule9Section3_1_5.heads : List OSR.HeadSem := []
 
 end
 
