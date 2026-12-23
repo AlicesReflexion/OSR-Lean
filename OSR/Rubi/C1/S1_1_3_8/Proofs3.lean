@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
@@ -86,6 +87,38 @@ theorem rule30_v2fractional_real : CRule.HoldsFX rule30.heads rule30 .real :=
 theorem rule30_v2fractional_complex : CRule.HoldsFX rule30.heads rule30 .complex :=
   ⟨by simp [Supported, rule30.heads, Heads.polyQ],
       fun E _ => rule30_linear (NearLaws.complexWith E)⟩
+
+theorem listRule8_linear [CharZero 𝕜] (L : NearLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning) :
+    AntiderivRecHoldsF I P "x" listRule8.conditions listRule8.body listRule8.result listRule8.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule8, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
+  obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, hc0, -⟩ := hc
+  obtain ⟨⟨hD, -⟩, h4⟩ := hF
+  have r := quotient_mul_of_coeff hP hQ hC (g := ⟨fun v => v, fun _ => True⟩) h1 h2
+    (fun _ => ⟨trivial, rfl⟩) x
+  dsimp only [Heads.polynomialQuotient] at r
+  have p1 := L.shift (e := m + 1) 1 1 hD rfl (by push_cast; ring) rfl
+  rw [p1.2, zpow_one, zpow_one]
+  refine ⟨⟨⟨p1.1, ⟨⟨s1, x, trivial⟩, r.1⟩⟩, h4⟩, hc0, ?_⟩
+  field_simp
+  linear_combination P.pow (d * x) m * P.pow (a + b * P.pow x n) p * r.2
+
+theorem listRule8_v2fractional_real : CRule.HoldsFX listRule8.heads listRule8 .real :=
+  ⟨by simp [Supported, listRule8.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.coefficient],
+      fun E hE => listRule8_linear (NearLaws.realWith E) (hE Heads.polyQ (by simp [listRule8.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [listRule8.heads]) _ rfl) (hE Heads.coefficient (by simp [listRule8.heads]) _ rfl)⟩
+
+theorem listRule8_v2fractional_complex : CRule.HoldsFX listRule8.heads listRule8 .complex :=
+  ⟨by simp [Supported, listRule8.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.coefficient],
+      fun E hE => listRule8_linear (NearLaws.complexWith E) (hE Heads.polyQ (by simp [listRule8.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [listRule8.heads]) _ rfl) (hE Heads.coefficient (by simp [listRule8.heads]) _ rfl)⟩
 
 end
 

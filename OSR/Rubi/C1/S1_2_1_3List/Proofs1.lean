@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -3703,6 +3704,42 @@ theorem listRule28_fractional_real : listRule28.HoldsF .real := listRule28_reduc
 
 theorem listRule28_fractional_complex : listRule28.HoldsF .complex :=
     listRule28_reduction Laws.complex
+
+theorem listRule23_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" listRule23.conditions listRule23.body listRule23.result listRule23.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [listRule23, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq,
+    ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "c" = c, env "p" = p at *
+  obtain ⟨hq, -, -, -, rfl, -, hd, he, ha, hc0⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := L.pow.ne_zero _ _ h1
+  have h4 := L.pow.ne_zero _ _ h2
+  have e1 : (d + e * x) * (a * e + c * d * x) = d * e * (a + c
+      * x ^ 2) := by linear_combination x * hq
+  have h5 : a * e + c * d * x ≠ 0 :=
+    right_ne_zero_of_mul (e1 ▸ mul_ne_zero (mul_ne_zero hd he) h4)
+  have hm : (-1 : 𝕜) = ((-1 : ℤ) : 𝕜) := by push_cast; rfl
+  have p1 := L.int_pow (-1) h3 hm rfl
+  have p2 := L.int_pow (-1) h5 hm rfl
+  have p3 := L.int_pow (-1) hd hm rfl
+  have p4 := L.int_pow (-1) he hm rfl
+  have p5 := L.shift (e := -1 + p) 1 (-1) h2 rfl (by push_cast; ring) rfl
+  refine ⟨⟨p5.1, p2.1, L.pow_ne p2.1⟩, ⟨p3.1, p4.1⟩, ?_⟩
+  rw [p1.2, p2.2, p3.2, p4.2, p5.2, zpow_one]
+  simp only [zpow_neg_one, inv_inv]
+  generalize P.pow (a + c * x ^ 2) p = X at *
+  generalize eA : d + e * x = A at *
+  generalize eB : a + c * x ^ 2 = B at *
+  field_simp
+  linear_combination X * x * e1
+
+theorem listRule23_fractional_real : listRule23.HoldsF .real := listRule23_linear NearLaws.real
+
+theorem listRule23_fractional_complex : listRule23.HoldsF .complex := listRule23_linear NearLaws.complex
 
 end
 

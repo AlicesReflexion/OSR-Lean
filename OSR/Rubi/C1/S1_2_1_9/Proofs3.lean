@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
@@ -173,6 +174,90 @@ theorem rule4_v2fractional_real : CRule.HoldsFX rule4.heads rule4 .real :=
 
 theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex :=
   ⟨by simp [Supported, rule4.heads, Heads.polyQ], fun E _ => rule4_linear (Laws.complexWith E)⟩
+
+theorem rule16_linear [CharZero 𝕜] (L : PolyLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning)
+    (hX : I.ext.Gives Heads.exponent.sym Heads.exponMeaning) :
+    AntiderivRecHoldsF I P "x" rule16.conditions rule16.body rule16.result rule16.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule16, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
+  obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -, hK, -⟩ := hc
+  obtain ⟨-, hD⟩ := hF
+  have hf := (hP _ _).1 h1
+  have hv := eval_two hC hf ((natDegree_eq hX 2 (by rw [Nat.cast_ofNat]; exact h2)).trans_lt (by decide)) x
+  obtain ⟨d0, d1, d2, -⟩ := coeff_defined hC hf
+  dsimp only [Heads.coefficient] at hv d0 d1 d2
+  simp only [s1, d0, d1, d2, true_and, and_true]
+  rw [hv]
+  generalize I.ext.bind _ [fun v => I.ext.fn "Px" [v]] [0] = c0 at *
+  generalize I.ext.bind _ [fun v => I.ext.fn "Px" [v]] [1] = c1 at *
+  generalize I.ext.bind _ [fun v => I.ext.fn "Px" [v]] [2] = c2 at *
+  obtain ⟨hA, hB⟩ := mul_ne_zero_iff.1 hD
+  refine ⟨⟨hA, hB⟩, ⟨hK, hK⟩, ?_⟩
+  generalize eK : c ^ 2 * d ^ 2 + -1 * b * c * d * e + a * c * e ^ 2 + b ^ 2 * d * f + -1 * 2 * a
+      * c * d * f +
+      -1 * a * b * e * f + a ^ 2 * f ^ 2 = K at *
+  generalize eA : a + b * x + c * x ^ 2 = A at *
+  generalize eB : d + e * x + f * x ^ 2 = B at *
+  field_simp
+  subst eK eA eB
+  ring
+
+theorem rule16_v2fractional_real : CRule.HoldsFX rule16.heads rule16 .real :=
+  ⟨by simp [Supported, rule16.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E hE => rule16_linear (PolyLaws.realWith E) (hE Heads.polyQ (by simp [rule16.heads]) _ rfl) (hE Heads.coefficient (by simp [rule16.heads]) _ rfl) (hE Heads.exponent (by simp [rule16.heads]) _ rfl)⟩
+
+theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex :=
+  ⟨by simp [Supported, rule16.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E hE => rule16_linear (PolyLaws.complexWith E) (hE Heads.polyQ (by simp [rule16.heads]) _ rfl) (hE Heads.coefficient (by simp [rule16.heads]) _ rfl) (hE Heads.exponent (by simp [rule16.heads]) _ rfl)⟩
+
+theorem rule17_linear [CharZero 𝕜] (L : PolyLaws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning)
+    (hX : I.ext.Gives Heads.exponent.sym Heads.exponMeaning) :
+    AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule17, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
+    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    DefinedArgsF, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "f" = f at *
+  obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -, hK, -⟩ := hc
+  obtain ⟨-, hD⟩ := hF
+  have hf := (hP _ _).1 h1
+  have hv := eval_two hC hf ((natDegree_eq hX 2 (by rw [Nat.cast_ofNat]; exact h2)).trans_lt (by decide)) x
+  obtain ⟨d0, d1, d2, -⟩ := coeff_defined hC hf
+  dsimp only [Heads.coefficient] at hv d0 d1 d2
+  simp only [s1, d0, d1, d2, true_and, and_true]
+  rw [hv]
+  generalize I.ext.bind _ [fun v => I.ext.fn "Px" [v]] [0] = c0 at *
+  generalize I.ext.bind _ [fun v => I.ext.fn "Px" [v]] [1] = c1 at *
+  generalize I.ext.bind _ [fun v => I.ext.fn "Px" [v]] [2] = c2 at *
+  obtain ⟨hA, hB⟩ := mul_ne_zero_iff.1 hD
+  refine ⟨⟨hA, hB⟩, ⟨hK, hK⟩, ?_⟩
+  generalize eK : c ^ 2 * d ^ 2 + b ^ 2 * d * f + -1 * 2 * a * c * d * f + a ^ 2 * f ^ 2 = K at *
+  generalize eA : a + b * x + c * x ^ 2 = A at *
+  generalize eB : d + f * x ^ 2 = B at *
+  field_simp
+  subst eK eA eB
+  ring
+
+theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
+  ⟨by simp [Supported, rule17.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E hE => rule17_linear (PolyLaws.realWith E) (hE Heads.polyQ (by simp [rule17.heads]) _ rfl) (hE Heads.coefficient (by simp [rule17.heads]) _ rfl) (hE Heads.exponent (by simp [rule17.heads]) _ rfl)⟩
+
+theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
+  ⟨by simp [Supported, rule17.heads, Heads.polyQ, Heads.coefficient, Heads.exponent],
+      fun E hE => rule17_linear (PolyLaws.complexWith E) (hE Heads.polyQ (by simp [rule17.heads]) _ rfl) (hE Heads.coefficient (by simp [rule17.heads]) _ rfl) (hE Heads.exponent (by simp [rule17.heads]) _ rfl)⟩
 
 end
 

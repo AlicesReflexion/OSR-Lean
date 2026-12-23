@@ -300,7 +300,7 @@ EXCLUDED_POINTS = {
         (_TRINOMIAL + "1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", *_D_MINUS_E_X):
             (119, 120, 126),
         (_TRINOMIAL + "1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p", *_D_MINUS_E_X):
-            (1, 2, 5, 6, 12, 13),
+            (1, 2, 5, 6, 12, 13, 20, 21),
         (_TRINOMIAL + "1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p",
          "d - e x^n", "Add[d, Multiply[-1, e, Power[x, n]]]"): (34,),
         ("rubi@" + RELEASE + ":1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/"
@@ -316,10 +316,13 @@ EXCLUDED_POINTS = {
          "Add[Multiply[a, Power[c, 2]], Multiply[Add[Multiply[b, Power[c, 2]], Multiply[-1, "
          "Power[d, 2]]], Power[x, Multiply[2, n]]]]"): (5,),
         (_MISCELLANEOUS, *_A_MINUS_B_X): (6,),
+        (_MISCELLANEOUS, "c - d x", "Add[c, Multiply[-1, d, x]]"): (44, 45),
         (_MISCELLANEOUS, "c - d x^n", "Add[c, Multiply[-1, d, Power[x, n]]]"): (46,),
         ("rubi@" + RELEASE + ":1 Algebraic functions/1.4 Miscellaneous/"
          "1.4.3 Miscellaneous algebraic functions.m", "c^2 - a e^2 + c d x^n",
-         "Add[Power[c, 2], Multiply[-1, a, Power[e, 2]], Multiply[c, d, Power[x, n]]]"): (63,)}),
+         "Add[Power[c, 2], Multiply[-1, a, Power[e, 2]], Multiply[c, d, Power[x, n]]]"): (63,),
+        (_ALGEBRAIC + "1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions",
+         "c - d x^n", "Add[c, Multiply[-1, d, Power[x, n]]]"): (104,)}),
     **_unknown_functions(
         "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:{}",
         "Multiply[c, Add[a, Multiply[b, x]]]",
@@ -357,6 +360,10 @@ EXCLUDED_POINTS = {
         ["Cos[Add[e, Multiply[f, x]]]"],
         "RUBI's result has the factor Sqrt[Cos[e + f x]^2]/Cos[e + f x], which changes sign and has no "
         "value where Cos[e + f x] = 0, although the integrand can have one.") for n in (37, 40)},
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:18": (
+        ["Add[b, Multiply[2, c, x]]"],
+        "RUBI's result has the denominator b + 2*c*x, so it has no value where b + 2*c*x = 0, "
+        "although the integrand has one there if a - b^2/(4*c) > 0."),
     "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:32": (
         ["x"],
         "RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, "

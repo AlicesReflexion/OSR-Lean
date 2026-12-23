@@ -9,6 +9,8 @@ public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.DenominatorOf
+public import OSR.Toolkit.ScaledRoot
 
 @[expose] public section
 noncomputable section
@@ -987,6 +989,68 @@ theorem rule63_v2fractional_real : CRule.HoldsFX rule63.heads rule63 .real :=
 theorem rule63_v2fractional_complex : CRule.HoldsFX rule63.heads rule63 .complex :=
   ⟨by simp [Supported, rule63.heads], fun E _ =>
     rule63_reduction (Laws.complexWith E) (.complexWith E)⟩
+
+end
+
+/-! Roots of `x` and `c x` in rules with two linear terms -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+/-- The root of `x` whose index is the denominator of `2 n`, times `x ^ m`. -/
+theorem rule80_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+    (A : PowerAlg I P) (L : PowerRoot P) (D : ReadsDenominator I) :
+    AntiderivSubstHoldsF I P rule80.x rule80.conditions rule80.body rule80.result
+      rule80.integrals rule80.substs := by
+  refine antiderivSubstHoldsF_twice K A L D (by decide)
+    (fun _ hc => (hc _ (List.mem_of_getElem? (i := 1) rfl)).2) fun env v y k j hk hy hd hp hn => ?_
+  have hc : ∀ s, s ≠ "x" → Agree I P (Function.update env "x" v) (Function.update env "x" y)
+      (.var s) (.var s) := fun s hs =>
+    .var ((Function.update_of_ne hs _ _).trans (Function.update_of_ne hs _ _).symm)
+  refine .mul_right ?_ (.pow (.app2 .add (hc "a2" (by decide)) (.app2 .mul (hc "b2" (by decide)) hn))
+    (hc "p" (by decide)) (by decide))
+  refine .mul_right ?_ (.pow (.app2 .add (hc "a1" (by decide)) (.app2 .mul (hc "b1" (by decide)) hn))
+    (hc "p" (by decide)) (by decide))
+  intro h
+  obtain ⟨d₁, e₁⟩ := hd _ rfl
+  obtain ⟨h₀, h₀'⟩ := hp "m" (by decide) (by simpa [Expr.closed, evalF] using h.2.2)
+  obtain ⟨d₂, e₂⟩ := shifted_pow (k := j) (e := .app2 .add (.app2 .mul (den twice)
+    (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.int (-1)) (.int 1)))
+    K (Function.update_self "x" y env) hy ⟨⟨d₁, trivial, trivial⟩, trivial, trivial⟩ (by
+      simp only [eval_add, eval_mul, eval_int, eval_var, e₁]
+      rw [Function.update_of_ne (by decide), hk]
+      push_cast
+      ring) h₀
+  refine ⟨d₂, ?_⟩
+  rw [e₂, h₀', show evalF I P (Function.update env "x" v) (.pow (.var "x") (.var "m")) =
+    P.pow v (env "m") by simp [evalF]]
+  field_simp
+
+theorem rule80_v2fractional_real : CRule.HoldsFX rule80.heads rule80 .real :=
+  ⟨by simp [Supported, rule80.heads, Heads.denominator], fun E hE => rule80_substF
+    (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E) (PowerRoot.realWith E)
+    (hE Heads.denominator (by simp [rule80.heads]) _ rfl)⟩
+
+theorem rule80_v2fractional_complex : CRule.HoldsFX rule80.heads rule80 .complex :=
+  ⟨by simp [Supported, rule80.heads, Heads.denominator], fun E hE => rule80_substF
+    (PowerCalc.complexWith E) (Toolkit.PowerAlg.complexWith E) (PowerRoot.complexWith E)
+    (hE Heads.denominator (by simp [rule80.heads]) _ rfl)⟩
+
+/-- The powers of `x` in terms of `y ^ k = c x`, over ℝ. -/
+theorem rule66_v2fractional_real : CRule.HoldsFX rule66.heads rule66 .real :=
+  ⟨by simp [Supported, rule66.heads, Heads.denominator], fun E hE =>
+    antiderivSubstHoldsF_root (g := .app2 .mul (.var "c") (.var "x")) (m := "m")
+      (PowerCalc.realWith E) (Toolkit.PowerAlg.realWith E)
+      (hE Heads.denominator (by simp [rule66.heads]) _ rfl)
+      (.inr (.inl ⟨"c", by decide, by decide, fun _ hc =>
+        ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 5) rfl)), rfl, rfl⟩)) (by decide)
+      (fun _ hc => (hc _ (List.mem_of_getElem? (i := 3) rfl)).2) fun env hc q v y w r =>
+      have hm : ¬ ∃ k : ℤ, env "m" = k := fun ⟨k, h⟩ =>
+        (hc (.nint (.var "m")) (List.mem_of_getElem? (i := 4) rfl)).2 ⟨k, ((Interp.real.withExt E).toInt?_eq _ _).2 h⟩
+      .mul_right (.mul_right (.root_pow (PowerCalc.realWith E) r)
+        (.pow (.app2 _ (.var rfl) (.scaled_pow r hm (by decide))) (.var rfl) (by decide)))
+        (.pow (.app2 _ (.var rfl) (.scaled_pow r hm (by decide))) (.var rfl) (by decide))⟩
 
 end
 

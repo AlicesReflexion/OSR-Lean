@@ -1,5 +1,9 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -18,8 +22,6 @@ public import OSR.Rule
 public import OSR.Toolkit.General
 public import OSR.Toolkit.Hyperbolic
 public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSR.Toolkit.ReductionExponent
@@ -27,7 +29,6 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
-public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
 
 @[expose] public section
@@ -2218,6 +2219,49 @@ theorem rule11_linear [CharZero 𝕜] (L : NearLaws I P) :
 theorem rule11_fractional_real : rule11.HoldsF .real := rule11_linear NearLaws.real
 
 theorem rule11_fractional_complex : rule11.HoldsF .complex := rule11_linear NearLaws.complex
+
+theorem rule12_linear [CharZero 𝕜] (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule12, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "F" = F, env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
+      env "n" = n at *
+  obtain ⟨⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨h1, h2, h3⟩ := hF
+  have hs := L.fn.coth_ne _ h2
+  have h4 := L.pow.ne_zero _ _ h3
+  rw [L.fn.coth_eq] at h4
+  have hch := left_ne_zero_of_mul h4
+  have h5 : I.exp (2 * (d + e * x)) = I.exp (d + e * x) * I.exp (d + e * x) := by
+    rw [← L.fn.exp_add]; exact congrArg I.exp (by ring)
+  have h6 := L.fn.exp_ne (d + e * x)
+  have e1 : 1 + I.exp (2 * (d + e * x)) = 2 * I.exp (d + e * x) * I.fn .cosh (d + e * x) := by
+    rw [h5, L.fn.cosh_exp]; field_simp; ring
+  have e2 : -1 + I.exp (2 * (d + e * x)) = 2 * I.exp (d + e * x) * I.fn .sinh (d + e * x) := by
+    rw [h5, L.fn.sinh_exp]; field_simp; ring
+  have h7 := mul_ne_zero (mul_ne_zero two_ne_zero h6) hch
+  have h8 := mul_ne_zero (mul_ne_zero two_ne_zero h6) hs
+  rw [e1, e2, L.fn.coth_eq]
+  have p1 := L.int_pow (e := (k : 𝕜)) k h7 rfl rfl
+  have p2 := L.int_pow (e := (k : 𝕜)) k h8 rfl rfl
+  have p3 := L.int_pow (e := (k : 𝕜)) k h4 rfl rfl
+  rw [p1.2, p2.2, p3.2]
+  refine ⟨⟨⟨h1, p1.1⟩, p2.1, zpow_ne_zero k h8⟩, ?_⟩
+  rw [mul_zpow, mul_zpow _ (I.fn .sinh _), mul_zpow _ (I.fn .sinh _)⁻¹, inv_zpow]
+  have h9 := zpow_ne_zero k (mul_ne_zero two_ne_zero h6)
+  have h10 := zpow_ne_zero k hs
+  generalize (2 * I.exp (d + e * x)) ^ k = W at *
+  generalize I.fn .sinh (d + e * x) ^ k = S at *
+  generalize I.fn .cosh (d + e * x) ^ k = C at *
+  field_simp
+
+theorem rule12_fractional_real : rule12.HoldsF .real := rule12_linear FunLaws.real
+
+theorem rule12_fractional_complex : rule12.HoldsF .complex := rule12_linear FunLaws.complex
 
 end
 
