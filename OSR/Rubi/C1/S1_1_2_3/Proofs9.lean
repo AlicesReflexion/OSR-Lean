@@ -1,5 +1,8 @@
 module
 
+public import OSR.Toolkit.ErrorFunctions
+public import OSR.Toolkit.Elliptic
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C1.S1_1_2_3.Stated3
 public import OSR.Rubi.C1.S1_1_2_3.Stated4
 public import OSR.Toolkit.EllipticReal
@@ -533,5 +536,249 @@ theorem rule49_v2fractional_complex : CRule.HoldsFX rule49.heads rule49 .complex
     (ReadsE.complex hE) (RootSub.complex E) InvCalc.complex.root⟩
 
 end slit
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem sin_arctan_sq_complex {y : ℂ} (h : 1 + y ^ 2 ≠ 0) :
+    Complex.sin (Complex.arctan y) ^ 2 = y ^ 2 * (1 + y ^ 2)⁻¹ := by
+  have h1 : y ≠ Complex.I := fun e => h (by rw [e, Complex.I_sq]; ring)
+  have h2 : y ≠ -Complex.I := fun e => h (by rw [e, neg_sq, Complex.I_sq]; ring)
+  have ht := Complex.tan_arctan h1 h2
+  have h0 : Complex.cos (Complex.arctan y) ≠ 0 := fun h0 => by
+    have hy : y = 0 := by rw [← ht, Complex.tan, h0, div_zero]
+    rw [hy, show Complex.arctan 0 = 0 by simpa using (Complex.ofReal_arctan 0).symm,
+      Complex.cos_zero] at h0
+    exact one_ne_zero h0
+  have hs : Complex.sin (Complex.arctan y) = y * Complex.cos (Complex.arctan y) := by
+    nth_rw 2 [← ht]
+    exact (Complex.tan_mul_cos h0).symm
+  have hp := Complex.sin_sq_add_cos_sq (Complex.arctan y)
+  rw [eq_mul_inv_iff_mul_eq₀ h]
+  rw [hs] at hp ⊢
+  linear_combination y ^ 2 * hp
+
+/-- `√A/(√C √(c A/(a C)))` is locally constant. -/
+theorem hasDerivAt_root_ratio {α γ ω : ℂ → ℂ} {a c k A' C' t : ℂ} (ha : a ≠ 0) (hk : k ≠ 0)
+    (hα : α t ≠ 0) (hγ : γ t ≠ 0) (hω : ω t ≠ 0)
+    (hw : ω t ^ 2 = c * α t ^ 2 * (a * γ t ^ 2)⁻¹) (dα : HasDerivAt α (2⁻¹ * (α t)⁻¹ * A') t)
+    (dγ : HasDerivAt γ (2⁻¹ * (γ t)⁻¹ * C') t)
+    (dω : HasDerivAt ω (2⁻¹ * (ω t)⁻¹ * (c * (A' * γ t ^ 2 - α t ^ 2 * C') *
+      (a * γ t ^ 4)⁻¹)) t) :
+    HasDerivAt (fun v => α v * (k * γ v * ω v)⁻¹) 0 t := by
+  refine (dα.fun_mul (((dγ.const_mul k).fun_mul dω).fun_inv
+    (mul_ne_zero (mul_ne_zero hk hγ) hω))).congr_deriv ?_
+  have h : 2⁻¹ * (α t)⁻¹ * A' * (k * γ t * ω t)⁻¹ + α t * (-(k * (2⁻¹ * (γ t)⁻¹ * C') * ω t +
+      k * γ t * (2⁻¹ * (ω t)⁻¹ * (c * (A' * γ t ^ 2 - α t ^ 2 * C') * (a * γ t ^ 4)⁻¹))) /
+        (k * γ t * ω t) ^ 2) = (A' * γ t ^ 2 - α t ^ 2 * C') *
+          (ω t ^ 2 - c * α t ^ 2 * (a * γ t ^ 2)⁻¹) * (2 * k * α t * γ t ^ 3 * ω t ^ 3)⁻¹ := by
+    field_simp
+    ring
+  rw [h, hw, sub_self, mul_zero, zero_mul]
+
+/-- `rule43` over ℂ, off the branch cuts of the arctangent and of the last square root. -/
+theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex := by
+  refine ⟨by simp [Supported, rule43.heads, Heads.ellipticF], fun E hE => ?_⟩
+  have K := PowerCalc.complexWith E
+  have R := RootCalc.complex E
+  have key : ∀ (env : String → ℂ) (v : ℂ), DefinedF (Interp.complex.withExt E)
+      (PowerExt.complexWith E) (Function.update env "x" v) rule43.body →
+      (Interp.complex.withExt E).rootDefined (env "a" + env "b" * v ^ 2) 2 ∧
+      (Interp.complex.withExt E).rootDefined (env "c" + env "d" * v ^ 2) 2 ∧
+      env "a" + env "b" * v ^ 2 ≠ 0 ∧ env "c" + env "d" * v ^ 2 ≠ 0 := fun env v hv => by
+    simp only [rule43, DefinedF, evalF, Function.update_self, ne_eq, String.reduceEq,
+      not_false_eq_true, Function.update_of_ne, Int.cast_ofNat, K.pow_two, true_and,
+      Int.cast_neg, Int.cast_one] at hv
+    have h0 := hv.2.elim (fun ⟨_, n, h, h'⟩ => h' (by
+      have h := (intValue?_eq _ _).1 h
+      have : n = -1 := by exact_mod_cast h.symm
+      omega)) (K.ne_zero _ _)
+    have hA := hv.1.1.2
+    have hC := hv.1.2.2
+    refine ⟨hA, hC, fun h => left_ne_zero_of_mul h0 ?_, fun h => right_ne_zero_of_mul h0 ?_⟩
+    · have := R.sq _ hA
+      rw [h] at this ⊢
+      exact pow_eq_zero_iff two_ne_zero |>.1 this
+    · have := R.sq _ hC
+      rw [h] at this ⊢
+      exact pow_eq_zero_iff two_ne_zero |>.1 this
+  refine ⟨show CutThin _ _ "x" rule43.conditions rule43.body _ from
+    CutThin.cons (cutThin_of_varies fun env hcs t hF e he => ?_) fun env hcs t hF => ?_, ?_⟩
+  · obtain rfl := List.mem_singleton.1 he
+    have hc := ne_of_condF hcs "c" (by simp [rule43])
+    have hd := ne_of_condF hcs "d" (by simp [rule43])
+    exact ⟨.of_forall fun v => by simp [DefinedF, evalF, hc],
+      (((Varies.sq t).const_mul (mul_ne_zero hd (inv_ne_zero hc))).const_add 1).congr fun v => by
+        simp [evalF, K.pow_two, K.pow_neg_one]⟩
+  · have hCD : ∀ {env : String → ℂ} {t : ℂ}, env "a" ≠ 0 → (∀ᶠ v in 𝓝 t,
+        DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v)
+          (cutAway rule43.body [.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d")
+            (.pow (.var "c") (.int (-1)))) (.pow (.var "x") (.int 2)))])) →
+        (∀ᶠ v in 𝓝 t, env "c" + env "d" * v ^ 2 ≠ 0) ∧
+        ∀ᶠ v in 𝓝 t, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E)
+          (Function.update env "x" v) (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.var "a")
+            (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))) (.pow (.app2 .mul (.var "a")
+              (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))))
+                (.int (-1)))) := fun {env t} ha hF => by
+      have hC := hF.mono fun v hv => (key env v ((definedF_cutAway_complex _ _).1 hv).1).2.2.2
+      exact ⟨hC, hC.mono fun v hv => by simp [DefinedF, evalF, K.pow_two, ha, hv]⟩
+    have ha := ne_of_condF hcs "a" (by simp [rule43])
+    obtain ⟨hC, hD⟩ := hCD ha hF
+    by_cases h : env "b" * env "c" + -(env "a" * env "d") = 0
+    · refine Eventually.frequently ?_
+      filter_upwards [eventually_eventually_nhds.2 hF, eventually_eventually_nhds.2 hD,
+        eventually_eventually_nhds.2 hC] with s h1 h2 h3
+      filter_upwards [h1, h2, h3] with v h1 h2 h3
+      refine (definedF_cutAway_complex _ _).2 ⟨h1, fun e he => ?_⟩
+      obtain rfl := List.mem_singleton.1 he
+      refine ⟨h2, ?_⟩
+      have h4 : env "c" * (env "a" + env "b" * v ^ 2) * (env "a" * (env "c" + env "d" * v ^ 2))⁻¹
+          = 1 := by
+        rw [mul_inv_eq_one₀ (mul_ne_zero ha h3)]
+        linear_combination v ^ 2 * h
+      simp [evalF, K.pow_two, K.pow_neg_one, h4, -mul_inv_rev]
+    · -- the same conditions and `b c ≠ a d`
+      refine cutThin_of_varies (cs := .ne (.app2 .add (.app2 .mul (.var "b") (.var "c"))
+        (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int 0) :: rule43.conditions)
+        (fun env hcs t hF e he => ?_) env
+        (List.forall_mem_cons.2 ⟨by simpa [CondF, DefinedF, evalF] using h, hcs⟩) t hF
+      obtain rfl := List.mem_singleton.1 he
+      obtain ⟨h, hcs⟩ := List.forall_mem_cons.1 hcs
+      have ha := ne_of_condF hcs "a" (by simp [rule43])
+      have hc := ne_of_condF hcs "c" (by simp [rule43])
+      obtain ⟨hC, hD⟩ := hCD ha hF
+      exact ⟨hD, (Varies.quadratic_ratio ha hc (by simpa [CondF, DefinedF, evalF] using h)
+        hC).congr fun v => by simp [evalF, K.pow_two, K.pow_neg_one]⟩
+  · change AntiderivHoldsUnderF _ _ "x" rule43.conditions (cutAway rule43.body _) rule43.result
+    refine antiderivHoldsUnderF_cutAway half_complex fun env hcs t hF => ?_
+    have ha := ne_of_condF hcs "a" (by simp [rule43])
+    have hc := ne_of_condF hcs "c" (by simp [rule43])
+    have hd := ne_of_condF hcs "d" (by simp [rule43])
+    have hb := ne_of_condF hcs "b" (by simp [rule43])
+    have rF := ReadsF.complex hE
+    have hdc : (Interp.complex.withExt E).rootDefined (env "d" * (env "c")⁻¹) 2 := by
+      have := hcs (rule43.conditions[0]) (by simp [rule43])
+      simp only [rule43, CondF, DefinedF, evalF, List.getElem_cons_zero, Int.cast_neg,
+        Int.cast_one, K.pow_neg_one, Int.cast_zero] at this
+      exact (R.pos _ this.2.2).1
+    set r := (Interp.complex.withExt E).root (env "d" * (env "c")⁻¹) 2 with hr
+    have hr2 : r ^ 2 = env "d" * (env "c")⁻¹ := R.sq _ hdc
+    have hr0 : r ≠ 0 := fun h => mul_ne_zero hd (inv_ne_zero hc) (by rw [← hr2, h]; ring)
+    let A := fun v : ℂ => env "a" + env "b" * v ^ 2
+    let C := fun v : ℂ => env "c" + env "d" * v ^ 2
+    let w := fun v : ℂ => env "c" * A v * (env "a" * C v)⁻¹
+    let rt := fun u : ℂ => (Interp.complex.withExt E).root u 2
+    have hall : ∀ᶠ v in 𝓝 t, ((Interp.complex.withExt E).rootDefined (A v) 2 ∧
+        (Interp.complex.withExt E).rootDefined (C v) 2 ∧ A v ≠ 0 ∧ C v ≠ 0) ∧
+        w v ∈ Complex.slitPlane ∧ 1 + (r * v) ^ 2 ∈ Complex.slitPlane := hF.mono fun v hv => by
+      have h1 := (hv.2 _ (List.mem_pair.2 (.inl rfl))).2
+      have h2 := (hv.2 _ (List.mem_pair.2 (.inr rfl))).2
+      refine ⟨key env v hv.1, by simpa [evalF, K.pow_two, K.pow_neg_one, w, A, C] using h1, ?_⟩
+      rw [mul_pow, hr2]
+      simpa [evalF, K.pow_two, K.pow_neg_one] using h2
+    have hsin : ∀ v, C v ≠ 0 → 1 + (r * v) ^ 2 ∈ Complex.slitPlane →
+        1 - (1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹) *
+          Complex.sin (Complex.arctan (r * v)) ^ 2 = w v := fun v hCv hv => by
+      have h0 := Complex.slitPlane_ne_zero hv
+      have e : 1 + (r * v) ^ 2 = C v * (env "c")⁻¹ := by
+        rw [mul_pow, hr2]; simp only [C]; field_simp
+      rw [sin_arctan_sq_complex h0, e, mul_pow, hr2]
+      simp only [w, A]
+      have hCv' : env "c" + env "d" * v ^ 2 ≠ 0 := hCv
+      simp only [C]
+      field_simp
+      ring
+    have rdef : ∀ u ∈ Complex.slitPlane, (Interp.complex.withExt E).rootDefined u 2 := fun u hu => by
+      exact ⟨(intValue?_eq _ _).2 (by norm_num), Or.inl hu⟩
+    have dom : ∀ v, C v ≠ 0 → w v ∈ Complex.slitPlane → 1 + (r * v) ^ 2 ∈ Complex.slitPlane →
+        Heads.ComplexEllipticFDomain (Complex.arctan (r * v))
+          (1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹) := fun v h1 h2 h3 => by
+      refine ⟨(hsin v h1 h3).symm ▸ h2, fun h => absurd (add_eq_left.1 h) ?_⟩
+      exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by simp) hb) hc) (inv_ne_zero (mul_ne_zero ha hd))
+    obtain ⟨⟨hA, hC, hA0, hC0⟩, hw, h1⟩ := hall.self_of_nhds
+    have hw0 := Complex.slitPlane_ne_zero hw
+    have sA : rt (A t) ^ 2 = A t := R.sq _ hA
+    have sC : rt (C t) ^ 2 = C t := R.sq _ hC
+    have sw : rt (w t) ^ 2 = w t := R.sq _ (rdef _ hw)
+    have nz : ∀ {u : ℂ}, rt u ^ 2 = u → u ≠ 0 → rt u ≠ 0 := fun h h0 e => h0 (by rw [← h, e]; ring)
+    have nA := nz sA hA0
+    have nC := nz sC hC0
+    have nw := nz sw hw0
+    have dA : HasDerivAt A (env "b" * (2 * t)) t := by
+      exact ((((hasDerivAt_id' t).fun_pow 2).const_mul (env "b")).const_add (env "a")).congr_deriv
+        (by simp)
+    have dC : HasDerivAt C (env "d" * (2 * t)) t := by
+      exact ((((hasDerivAt_id' t).fun_pow 2).const_mul (env "d")).const_add (env "c")).congr_deriv
+        (by simp)
+    have dw : HasDerivAt w (env "c" * (env "b" * (2 * t) * C t - A t * (env "d" * (2 * t))) *
+        (env "a" * C t ^ 2)⁻¹) t := by
+      refine ((dA.const_mul (env "c")).fun_mul ((dC.const_mul (env "a")).fun_inv
+        (mul_ne_zero ha hC0))).congr_deriv ?_
+      field_simp
+      ring
+    have H0 := hasDerivAt_root_ratio (α := fun v => rt (A v)) (γ := fun v => rt (C v))
+      (ω := fun v => rt (w v)) (k := env "a" * r) (c := env "c") ha (mul_ne_zero ha hr0) nA nC nw
+      (by rw [sw, sA, sC]) ((R.deriv _ hA hA0).comp t dA) ((R.deriv _ hC hC0).comp t dC)
+      (((R.deriv _ (rdef _ hw) hw0).comp t dw).congr_deriv (by
+        simp only [rt] at sA sC ⊢
+        rw [show rt (C t) ^ 4 = (rt (C t) ^ 2) ^ 2 by ring]
+        simp only [rt]
+        rw [sA, sC]))
+    have H1 := (Heads.hasDerivAt_complexEllipticF (dom t hC0 hw h1)).comp t
+      ((hasDerivAt_arctan_complex h1).comp t ((hasDerivAt_id' t).const_mul r))
+    have hres : ∀ v, evalF (Interp.complex.withExt E) (PowerExt.complexWith E)
+        (Function.update env "x" v) rule43.result = rt (A v) * (env "a" * r * rt (C v) * rt (w v))⁻¹ *
+          Heads.complexEllipticF (Complex.arctan (r * v))
+            (1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹) := fun v => by
+      simp only [rule43, evalF, evalArgsF, rF.val, Function.update_self, ne_eq, String.reduceEq,
+        not_false_eq_true, Function.update_of_ne, K.pow_two, K.pow_neg_one, Int.cast_ofNat,
+        Int.cast_neg, Int.cast_one, ← hr]
+      rfl
+    refine ⟨hall.mono fun v hv => ?_, ?_⟩
+    · obtain ⟨⟨h1, h2, h3, h4⟩, h5, h6⟩ := hv
+      have h7 := dom v h4 h5 h6
+      have w1 : env "a" + env "b" * v ^ 2 ≠ 0 := h3
+      have w2 : env "c" + env "d" * v ^ 2 ≠ 0 := h4
+      have nz : ∀ {u : ℂ}, rt u ^ 2 = u → u ≠ 0 → rt u ≠ 0 := fun h h0 e =>
+        h0 (by rw [← h, e]; ring)
+      have w3 : (Interp.complex.withExt E).root (env "c" + env "d" * v ^ 2) 2 ≠ 0 :=
+        nz (R.sq _ h2) h4
+      have w4 : (Interp.complex.withExt E).rootDefined (env "c" * (env "a" + env "b" * v ^ 2) *
+          (env "a" * (env "c" + env "d" * v ^ 2))⁻¹) 2 := rdef _ h5
+      have w5 : (Interp.complex.withExt E).root (env "c" * (env "a" + env "b" * v ^ 2) *
+          (env "a" * (env "c" + env "d" * v ^ 2))⁻¹) 2 ≠ 0 :=
+        nz (R.sq _ w4) (Complex.slitPlane_ne_zero h5)
+      have w6 : (Interp.complex.withExt E).arctanDefined (r * v) := by
+        have h := Complex.slitPlane_ne_zero h6
+        constructor <;> intro h' <;> rw [h'] at h <;> simp at h
+      have w8 : (Interp.complex.withExt E).rootDefined (env "a" + env "b" * v ^ 2) 2 := h1
+      have w9 : (Interp.complex.withExt E).rootDefined (env "c" + env "d" * v ^ 2) 2 := h2
+      have h7' : Heads.ComplexEllipticFDomain ((Interp.complex.withExt E).arctan (r * v))
+        (1 + -(env "b" * env "c" * (env "a" * env "d")⁻¹)) := by
+        rw [show 1 + -(env "b" * env "c" * (env "a" * env "d")⁻¹) =
+          1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹ by ring]
+        exact h7
+      simp only [rule43, DefinedF, DefinedArgsF, evalF, evalArgsF, rF.dom, Function.update_self,
+        ne_eq, String.reduceEq, not_false_eq_true, Function.update_of_ne, K.pow_two,
+        K.pow_neg_one, Int.cast_ofNat, Int.cast_neg, Int.cast_one, ← hr]
+      simp [Expr.closed, w1, w2, w3, w4, w5, w6, w8, w9, h7', hdc, ha, hc, hd, hr0, -mul_inv_rev]
+    · refine ((H0.fun_mul H1).congr_deriv ?_).congr_of_eventuallyEq (.of_forall hres)
+      have hb : evalF (Interp.complex.withExt E) (PowerExt.complexWith E)
+          (Function.update env "x" t) rule43.body = (rt (A t) * rt (C t))⁻¹ := by
+        simp [rule43, evalF, K.pow_two, K.pow_neg_one, rt, A, C]
+      rw [hb, hsin t hC0 h1, zero_mul, zero_add]
+      change _ * ((rt (w t))⁻¹ * ((1 + (r * t) ^ 2)⁻¹ * (r * 1))) = _
+      have e1 : 1 + (r * t) ^ 2 = rt (C t) ^ 2 * (env "c")⁻¹ := by
+        rw [sC, mul_pow, hr2]; simp only [C]; field_simp
+      have e2 : rt (w t) ^ 2 = env "c" * rt (A t) ^ 2 * (env "a" * rt (C t) ^ 2)⁻¹ := by
+        rw [sw, sA, sC]
+      rw [e1]
+      calc _ = rt (A t) * env "c" * (env "a" * rt (C t) ^ 3)⁻¹ * (rt (w t) ^ 2)⁻¹ := by field_simp
+        _ = _ := by rw [e2]; field_simp
+
+end
 
 end OSR.Rubi.S1_1_2_3

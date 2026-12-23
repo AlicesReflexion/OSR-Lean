@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_1_3.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
@@ -55,6 +56,24 @@ theorem rule5_v2fractional_real :
     CRule.HoldsFX rule5.heads rule5 .real :=
   ⟨polyLog_supported_real, fun E hE => rule5_holdsF (PowerCalc.realWith E) (PolyLogCalc.real hE) (LogCalc.realWith E)
     (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule5` over ℂ, off the branch cuts. -/
+theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
+  holdsFX_offCut (by decide) polyLog_supported_complex
+    (fun E _ => cutThin_within (x := "x") (by decide) fun env hcs t hF e he => by
+      obtain rfl := List.mem_singleton.1 he
+      have hc := ne_of_condF hcs "c" (by simp [rule5])
+      exact ((Varies.var t).const_mul hc).congr fun v => by simp [evalF, PowerExt.complexWith])
+    fun E hE => rule5_holdsF (Laws.offLog E).pow (PolyLogCalc.offLog hE) (LogCalc.offLog E)
+      one_sub_mem_polyLogPlane
 
 end
 

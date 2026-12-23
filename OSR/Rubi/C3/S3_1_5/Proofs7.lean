@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_1_5.Stated3
 public import OSR.Toolkit.ExcludedArguments
 public import OSR.Toolkit.ExponentialBase
@@ -152,6 +153,38 @@ theorem rule57_nondegenerate_v2fractional_real : CRule.HoldsFX rule57_nondegener
     fun E hE => rule57_nondegenerate_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E)
         (LogCalc.realWith E)
       (PolyLogCalc.real (hE.single (by simp [rule57_nondegenerate.heads, rule57.heads])))⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule46` over ℂ, off the branch cuts. -/
+theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule46.heads, Heads.polyLog])
+    (fun E _ => cutThin_within (x := "x") (by decide) fun env hcs t hF e he => by
+      have hd := ne_of_condF hcs "d" (by simp [rule46])
+      have hf := ne_of_condF hcs "f" (by simp [rule46])
+      have hm := ne_of_condF hcs "m" (by simp [rule46])
+      have hc := ne_of_condF hcs "c" (by simp [rule46])
+      have hn := ne_of_condF hcs "n" (by simp [rule46])
+      rcases List.mem_pair.1 he with rfl | rfl
+      · exact ((((((Varies.var t).pow hm (by simpa [evalF] using (powDefined_of_definedF (n := "m") (.var "x") (by decide) (hF _ (by decide))))).const_mul
+          hf).const_add (env "e")).const_mul hd).congr fun v => by simp [evalF, PowerExt.complexWith])
+      · exact varies_mul_pow (by decide) (by decide) hc hn (hF _ (by decide)))
+    fun E hE => rule46_holdsF (Laws.offLog E).pow (Laws.offLog E).alg (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule46.heads]))) one_sub_mem_polyLogPlane
+
+/-- `rule53` over ℂ, off the branch cuts. -/
+theorem rule53_v2fractional_complex : CRule.HoldsFX rule53.heads rule53 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule53.heads, Heads.polyLog])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule53]) (by simp [rule53])
+      (by decide) (by decide))
+    fun E hE => rule53_holdsF (Laws.offLog E).pow (Laws.offLog E).alg (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule53.heads])))
 
 end
 

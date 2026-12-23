@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_1_5.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
@@ -124,6 +125,30 @@ theorem rule58_v2fractional_real :
 theorem rule58_v2fractional_complex :
     CRule.HoldsFX rule58.heads rule58 .complex :=
   ⟨polyLog_supported_complex, fun _ hE => rule58_holdsF (PolyLogCalc.complex hE)⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule55` over ℂ, off the branch cuts. -/
+theorem rule55_v2fractional_complex : CRule.HoldsFX rule55.heads rule55 .complex :=
+  holdsFX_offCut (by decide) polyLog_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule55]) (by simp [rule55])
+      (by decide) (by decide))
+    fun E hE => rule55_holdsF (Laws.offLog E).pow (PolyLogCalc.offLog hE) (Laws.offLog E).alg
+      (LogCalc.offLog E)
+
+/-- `rule56` over ℂ, off the branch cuts. -/
+theorem rule56_v2fractional_complex : CRule.HoldsFX rule56.heads rule56 .complex :=
+  holdsFX_offCut (by decide) polyLog_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule56]) (by simp [rule56])
+      (by decide) (by decide))
+    fun E hE => rule56_holdsF (Laws.offLog E).pow (PolyLogCalc.offLog hE) (Laws.offLog E).alg
+      (LogCalc.offLog E) (OrdCalc.offLog E)
 
 end
 

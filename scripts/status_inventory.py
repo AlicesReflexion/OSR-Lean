@@ -65,12 +65,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # that covers every exponent: a v1 record whose exponents are all integers
 # (`exponent_class`), or a proof under the non-integer power extension
 # (`integration.<name>.json` beside the v1 files). Other v1 proofs give
-# "i"/"iv", proved for integer exponents only.
+# "i"/"iv", proved for integer exponents only. "pd" is a proof over ℝ of a rule that leaves out a
+# branch cut (`CRule.offCutReal`): there the cut is an interval, so the rule covers a part of the line.
 LABELS = {
     "p": "fully proved",
     "pv": "fully proved, mapping provisional",
     "i": "proved for integer exponents only",
     "iv": "proved for integer exponents only, mapping provisional",
+    "pd": "proved on part of the domain",
     "u": "unproved",
     "x": "unsupported",
     "na": "not applicable",
@@ -79,8 +81,8 @@ LABELS = {
     "nm": "non-integer powers, not yet stated",
     "ns": "not started",
 }
-RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "u": 3, "x": 2, "na": 1.8, "b": 1.5, "r": 1}
-ORDER = ["p", "pv", "i", "iv", "r", "b", "u", "x", "na", "nm", "ns"]
+RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "pd": 3.5, "u": 3, "x": 2, "na": 1.8, "b": 1.5, "r": 1}
+ORDER = ["p", "pv", "i", "iv", "pd", "r", "b", "u", "x", "na", "nm", "ns"]
 INTEGER_ONLY = {"p": "i", "pv": "iv"}
 KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
 DOMAINS = {"real": "R", "complex": "C"}
@@ -503,6 +505,17 @@ def excluded_points(rule: dict) -> str:
     return ""
 
 
+def branch_cuts(rule: dict, status: dict) -> str:
+    """`where 1 - c x is not 0 or a negative real number` for a rule that leaves out a branch cut
+    (written by scripts/Export.lean), for each domain in which the rule is proved."""
+    out = []
+    for f in rule.get("findings") or []:
+        if (m := re.match(r"branch cut over ([RC]): stated (where .*?);", f)) and status[m[1]] in (
+                "p", "pv", "pd"):
+            out.append(f"over {SYMBOL[m[1]]} {m[2]}")
+    return ", and ".join(out)
+
+
 def first_finding(rule: dict) -> str:
     f = rule.get("findings") or ""
     if isinstance(f, list):
@@ -592,6 +605,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 exponent_classes[d][cls] += 1
                 if cls == "free":
                     status[d] = INTEGER_ONLY[status[d]]
+        if status["R"] in ("p", "pv") and uses_symbol(rule.get("conditions"), "osr1", "off_cut_real"):
+            status["R"] = "pd"
         recs_of[node].append({
             "id": rule["id"].removeprefix("integration."),
             "R": status["R"],
@@ -604,6 +619,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             recs_of[node][-1]["w"] = where
         if rule["id"] in ranges:
             recs_of[node][-1]["g"] = ranges[rule["id"]]
+        if cut := branch_cuts(rule, status):
+            recs_of[node][-1]["w"] = ", and ".join(filter(None, [recs_of[node][-1].get("w"), cut]))
     # Extension records: proofs of v1 catalogue rules under the non-integer
     # power extension, which covers every exponent.
     ext_names = []
@@ -863,16 +880,18 @@ def range_note(m: dict) -> str:
 
 def table_head(m: dict, first: str) -> list[str]:
     extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
-    return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted | ℝ unproved "
+    part = " | ℝ proved on part of the domain" if m["rubi"]["R"].get("pd") else ""
+    return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only{part} | ℝ refuted | ℝ unproved "
             f"| ℝ unsupported | ℝ not applicable{extra} | ℂ proved "
             "| ℂ integer exponents only | ℂ refuted | ℂ refuted, may hold at ordinary points | ℂ unproved | ℂ unsupported | ℂ not applicable |",
-            "|---|" + "--:|" * (15 + len(unstated(m)))]
+            "|---|" + "--:|" * (15 + len(unstated(m)) + bool(part))]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
     R, C = k["R"], k["C"]
     extra = "".join(f" | {fmt(R.get(s, 0))}" for s in unstated(m))
-    return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))} | {fmt(R.get('r', 0))} "
+    part = f" | {fmt(R.get('pd', 0))}" if m["rubi"]["R"].get("pd") else ""
+    return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))}{part} | {fmt(R.get('r', 0))} "
             f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))} | {fmt(R.get('na', 0))}{extra} "
             f"| {fmt(proved(C))} | {fmt(integer_only(C))} "
             f"| {fmt(C.get('r', 0))} | {fmt(C.get('b', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))} | {fmt(C.get('na', 0))} |")
@@ -969,6 +988,8 @@ def readme_status(data: dict) -> str:
         "|---|--:|--:|",
         f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
         f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
+        *([f"| Proved on part of the domain | {fmt(R.get('pd', 0))} | {fmt(C.get('pd', 0))} |"]
+          if R.get("pd") or C.get("pd") else []),
         f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
         f"| Refuted, but may hold at ordinary points | {fmt(R.get('b', 0))} | {fmt(C.get('b', 0))} |",
         f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",

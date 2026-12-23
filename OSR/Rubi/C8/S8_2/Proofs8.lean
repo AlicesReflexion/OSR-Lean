@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C8.S8_2.Stated
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.MathlibImports
@@ -134,6 +135,22 @@ theorem rule55_holdsF (K : PowerCalc I P)
 theorem rule55_v2fractional_real : CRule.HoldsFX rule55.heads rule55 .real :=
   ⟨by simp [Supported, rule55.heads, Heads.fresnelC], fun E hE => rule55_holdsF (PowerCalc.realWith E) (LogCalc.realWith E)
     (IsFresnelC.real (by simp [rule55.heads]) hE)⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule51` over ℂ, off the branch cuts. -/
+theorem rule51_v2fractional_complex : CRule.HoldsFX rule51.heads rule51 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule51.heads, Heads.fresnelS])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule51]) (by simp [rule51])
+      (by decide) (by decide))
+    fun E hE => let H := IsFresnelS.complex (by simp [rule51.heads]) hE
+      rule51_holdsF (Laws.offLog E).pow (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
 
 end
 

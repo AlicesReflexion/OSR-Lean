@@ -26,7 +26,7 @@ def headFree : Expr → Bool
 /-- `headFree` for a condition. -/
 def headFreeCond : Cond → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b => headFree a && headFree b
-  | .int a | .nint a | .rat a | .nrat a => headFree a
+  | .int a | .nint a | .rat a | .nrat a | .defined a => headFree a
   | .or c d => headFreeCond c && headFreeCond d
   | .pred _ _ _ _ => false
 
@@ -87,6 +87,7 @@ theorem condF_withExt (A : String → ℝ) : ∀ {c : Cond}, headFreeCond c = tr
     have h₄ := evalF_withExt E A h.2
     simp only [CondF, h₁, h₂, h₃, h₄] at h'
     exact h'
+  | .defined a, h, h' => (definedF_withExt E A h).1 h'
   | .int a, h, h' | .nint a, h, h' | .rat a, h, h' | .nrat a, h, h' => by
     have h₁ := definedF_withExt E A (e := a) h
     have h₃ := evalF_withExt E A (e := a) h

@@ -26,6 +26,8 @@ every interpretation giving those symbols their registered meaning.
 | `Expr.bind s x bodies args` | core | a head applied to functions of the bound variable (`PolynomialQuotient[P, Q, x]`, `Coeff[P, x, k]`, `D[u, x]`, `Sum`) |
 | `Cond.pred s x bodies args` | core | a predicate head (`PolyQ[P, x]`, functional `EqQ`, compound `FreeQ`) |
 | `Cond.nrat a` | core | `Not[RationalQ[a]]`, read on values like the existing `nint` |
+| `Cond.defined a` | core | `a` has a value; nothing is said about which |
+| `CRule.excluded`, `CRule.offCutReal`, `CRule.offCutComplex` | core | points the rule leaves out: isolated zeros, and branch cuts |
 | `Interp.ext : Ext α` | core | the open part of an interpretation (one field, default "nothing interpreted") |
 | `HeadSem`, `Meaning` | core | the type of a head's meaning (value and domain per domain, or a predicate) |
 | `OSR/Heads/<Name>.lean` | one per head | the meaning of one head, importing only the Mathlib it needs |
@@ -185,6 +187,75 @@ for such a rule. It exports each expression as the condition
 so must not apply the rule. The exporter also writes the finding `excluded points:`,
 and the status page shows `where c + d x ≠ 0` next to the rule. Must-fail tests:
 `OSRTest/ExcludedPoints.lean`.
+
+### Branch cuts
+
+Many results contain a function with a branch cut where the integrand has a value.
+`ln(x)` is an antiderivative of `1/x`, but for `x < 0` it has no value over ℝ,
+and over ℂ it has no derivative there. `PolyLog[2, c x]` has a cut where `c x`
+is in `[1, ∞)`. These points are not isolated, so `excluded` can't leave them
+out. Such a rule lists the expressions that have to stay off the cut `(-∞, 0]`,
+in the open and for each domain: `offCutReal := [x]` and `offCutComplex := [x]`,
+or `[1 - c x]`. The two lists can differ: `arctan` has a branch cut over ℂ only.
+A domain with an empty list has the ordinary statement, by definition.
+
+An expression is *off the cut* where it is defined and is neither `0` nor a
+negative real number: over ℝ it is positive, and over ℂ it lies in the slit plane
+`ℂ \ (-∞, 0]`. Those are the points where every power of it has a value, which is
+how the statement says it (`cutAway` adds `0 e^(1/2)` to the integrand).
+`HoldsFX` then says two things:
+
+1. the ordinary statement holds at every `t` near which the integrand is defined
+   and every listed expression is off the cut;
+2. enough is left:
+   - over ℂ (`CutThin`), for every choice of the parameters that the conditions
+     allow, the points left out contain no open region: near every point where the
+     integrand is defined there are covered points as close as one likes;
+   - over ℝ (`CutCovers`) a cut is an interval, so that would be false. Instead,
+     for every allowed choice of the parameters for which the integrand is defined
+     on some open interval, some open interval is covered.
+
+So an exclusion that covers everything is refuted in both domains, and over ℂ one
+that hides a region is refuted too (`OSRTest/BranchCuts.lean`). A rule that is
+wrong off the cut is false, as before. Over ℝ part 2 doesn't bound how much is
+left out, so the page has to say it: a rule proved this way over ℝ has the status
+"proved on part of the domain" and never "fully proved". Over ℂ it counts as
+proved, like a rule with isolated points left out. Next to the rule the page shows
+`over ℝ where x > 0` and `over ℂ where x is not 0 or a negative real number`.
+
+What to list, and what to write in the note:
+
+- List the weakest exclusion that is true. If the formula holds on a part of the
+  cut, keep that part: for example, a power needs its base off the cut only if
+  the exponent is not an integer.
+- If the formula also fails at points off the cut, the rule is still false. Leave
+  it unproved.
+- Say "exactly" only if the formula fails, or has no value, at the points left
+  out, and say whether that was proved in Lean or checked numerically.
+
+Only `HoldsFX` reads the fields. The exporter writes each expression as the
+condition `osr1#off_cut_real(λx. e)` or `osr1#off_cut_complex(λx. e)`, which
+restricts the use of the rule over that domain: a consumer that doesn't know it
+can't decide it, and so must not apply the rule. It also writes the findings `branch cut over R:` and
+`branch cut over C:`.
+
+The lemmas for proofs are in `OSR/Toolkit/BranchCuts.lean`. `cutThin_within` proves
+part 2 over ℂ from "each listed expression occurs in the integrand and isn't
+locally constant". Most results have their cuts from `ln` and `arctan` only.
+For them `holdsFX_offCut` in `OSR/Toolkit/BranchCutLogarithm.lean` takes the
+proof that the rule already has over ℝ, if that proof is written for any
+interpretation with the usual laws (`LogCalc`, `ArctanCalc`, `PolyLogCalc`), and
+gives the statement over ℂ off the cuts.
+
+### The condition "has a value"
+
+`Cond.defined a` (`osr1#defined(a)`) says that `a` is defined, and nothing about
+its value. A rule needs it where a parameter term must have a value, but the
+integrand doesn't already force it, such as `ln(F)` for a parameter `F`. Writing
+`a = a` instead means the same in Lean, but a reader of the export would simplify
+that to true. In the extension `fractional_powers/1` it is read with the
+definedness of that extension. The reference rewriter decides it only for closed
+rational terms: `1/2` has a value, and for `1/0` it doesn't decide.
 
 ## 4. The imaginary unit
 

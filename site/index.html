@@ -114,6 +114,7 @@ footer p{font-size:14px;color:var(--dim)}
 <div id="def-p"><b>Fully proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined wherever the integrand is and its derivative is the integrand, for every exponent: over ℝ every real exponent, over ℂ every complex exponent. The proof uses only Lean's standard axioms. A few rules leave out isolated points, such as x = -c/d where a remaining integrand divides by c + d x; the condition is shown next to the rule. <span id="ranges"></span></div>
 <div id="def-i"><b>Proved for integer exponents only</b>The proof covers only instances where every exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about values such as m = 1/2. <b>To help:</b> prove it for every exponent under the non-integer power extension. This is the most valuable open work.</div>
 <div id="def-pv"><b>Mapping provisional</b>Proved, but the meaning given to one of the rule's symbols is still under review: a function OSR defines itself, such as <code>Erf</code> or <code>ProductLog</code>; or, over ℂ, a condition such as a &gt; 0, which ℂ has no order for, or an inverse function or square root whose Mathlib definition may differ from the standard one on its branch cut.</div>
+<div id="def-pd" hidden><b>Proved on part of the domain (ℝ only)</b>The result has a function with a branch cut, such as log x for the integrand 1/x, and over ℝ the cut is an interval where the result has no value. The rule says where it holds, for example "where x &gt; 0", and is proved there; it claims nothing at the other points. Over ℂ the points left out form curves and contain no open region, so there a rule of this kind counts as proved, with the points left out shown next to it.</div>
 <div id="def-r"><b>Refuted</b>Lean proves the rule false as stated on its own. This is not always an error in Rubi: some rules fail only because Rubi's logarithms are complex, or only for values that Rubi never passes to the rule. <b>To help:</b> add a variant with the missing condition, or a corrected result, and prove it.</div>
 <div id="def-b"><b>Refuted, but may hold at ordinary points (ℂ only)</b>Lean proves the rule false as stated, but the known failure is on a branch cut or at an isolated point. For example, log x is not an antiderivative of 1/x at x = -1, because the complex logarithm jumps there. Numerical tests found no clear failure elsewhere, or found no values to test; that is not a proof. <b>To help:</b> state and prove a version that leaves those points out, or find a failure at an ordinary point.</div>
 <div id="def-u"><b>Unproved</b>Stated, with no proof or refutation yet. Most were stated mechanically from Rubi's rule data; their findings say how each Rubi construct was read, and a <em>heuristic</em> finding names a Rubi test that has no fixed mathematical meaning and is left out of the statement. A rule whose integrand needs non-integer powers is proved under the non-integer power extension, since its v1 statement says nothing. A proof over ℝ does not carry over to ℂ: the complex logarithm, powers, and inverse functions have branch cuts. <b>To help:</b> prove or refute it.</div>
@@ -172,7 +173,7 @@ footer p{font-size:14px;color:var(--dim)}
 
 <script>
 {
-const COLOR={p:'var(--pr)',pv:'var(--pv)',i:'repeating-linear-gradient(135deg,var(--pr) 0 3px,var(--pi) 3px 6px)',iv:'repeating-linear-gradient(135deg,var(--pv) 0 3px,var(--piv) 3px 6px)',r:'var(--rf)',b:'repeating-linear-gradient(135deg,var(--rf) 0 3px,var(--un) 3px 6px)',u:'var(--un)',x:'var(--ux)',na:'repeating-linear-gradient(135deg,var(--ux) 0 2px,var(--bg) 2px 6px)',nm:'var(--nm)',ns:'var(--ns)'};
+const COLOR={p:'var(--pr)',pv:'var(--pv)',i:'repeating-linear-gradient(135deg,var(--pr) 0 3px,var(--pi) 3px 6px)',iv:'repeating-linear-gradient(135deg,var(--pv) 0 3px,var(--piv) 3px 6px)',pd:'repeating-linear-gradient(135deg,var(--pr) 0 3px,var(--un) 3px 6px)',r:'var(--rf)',b:'repeating-linear-gradient(135deg,var(--rf) 0 3px,var(--un) 3px 6px)',u:'var(--un)',x:'var(--ux)',na:'repeating-linear-gradient(135deg,var(--ux) 0 2px,var(--bg) 2px 6px)',nm:'var(--nm)',ns:'var(--ns)'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(n||0).toLocaleString('en-US');
@@ -187,7 +188,7 @@ function setTheme(light){if(light)root.dataset.theme='light';else delete root.da
 setTheme(root.dataset.theme==='light');
 $('theme').addEventListener('click',()=>setTheme(root.dataset.theme!=='light'));
 
-const DEF={p:'def-p',pv:'def-pv',i:'def-i',iv:'def-pv',r:'def-r',b:'def-b',u:'def-u',x:'def-x',na:'def-na',nm:'def-nm',ns:'def-ns'};
+const DEF={p:'def-p',pv:'def-pv',i:'def-i',iv:'def-pv',pd:'def-pd',r:'def-r',b:'def-b',u:'def-u',x:'def-x',na:'def-na',nm:'def-nm',ns:'def-ns'};
 const chip=s=>`<a class="st term" href="#${DEF[s]}"><i style="background:${COLOR[s]}"></i>${esc(L[s])}</a>`;
 function bar(name,d,c,t){
   const parts=ORDER.filter(s=>c[s]);
@@ -200,7 +201,7 @@ function chartRow(name,sub,k){
 const pF=c=>(c.p||0)+(c.pv||0),pI=c=>(c.i||0)+(c.iv||0);
 function secCounts(k){
   const R=k.R,C=k.C,o=[];
-  o.push(`ℝ: ${fmt(pF(R))} proved, ${fmt(pI(R))} integer exponents only, ${fmt(R.r)} refuted, ${fmt(R.u)} unproved, ${fmt(R.x)} unsupported`+(R.na?`, ${fmt(R.na)} not applicable`:'')+(R.nm?`, ${fmt(R.nm)} with non-integer powers not yet stated`:'')+(R.ns?`, ${fmt(R.ns)} not started`:''));
+  o.push(`ℝ: ${fmt(pF(R))} proved, ${fmt(pI(R))} integer exponents only${R.pd?`, ${fmt(R.pd)} on part of the domain`:''}, ${fmt(R.r)} refuted, ${fmt(R.u)} unproved, ${fmt(R.x)} unsupported`+(R.na?`, ${fmt(R.na)} not applicable`:'')+(R.nm?`, ${fmt(R.nm)} with non-integer powers not yet stated`:'')+(R.ns?`, ${fmt(R.ns)} not started`:''));
   o.push(`ℂ: ${fmt(pF(C))} proved, ${fmt(pI(C))} integer exponents only, ${fmt(C.r)} refuted${C.b?`, ${fmt(C.b)} refuted but may hold at ordinary points`:''}, ${fmt(C.u)} unproved, ${fmt(C.x)} unsupported`+(C.na?`, ${fmt(C.na)} not applicable`:''));
   return o.join('; ');
 }
@@ -238,10 +239,10 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   if(m.ranges)$('ranges').textContent=`A proof shows that the conditions are sufficient. Tests with sampled values, not proofs, show them to be exact, so that the formula fails for all other parameters, for ${fmt(m.ranges.R.exact)} of these rules over ℝ and ${fmt(m.ranges.C.exact)} over ℂ, and only known to be sufficient for ${fmt(m.ranges.R.sufficient)} and ${fmt(m.ranges.C.sufficient)}; for the others this has not been examined.`;
   const ST=rows.filter(r=>r.recs).length;
   $('why-refuted').textContent=fmt(R.r);
-  for(const s of ['nm','ns'])$(DEF[s]).hidden=!(R[s]||C[s]);
+  for(const s of ['pd','nm','ns'])$(DEF[s]).hidden=!(R[s]||C[s]);
   $('scope').innerHTML=`<b>Every rule OSR can express is stated:</b> ${fmt(ST)} of Rubi's ${fmt(N)} rules (${pct(ST,N)}%). Over ℝ, ${fmt(R.u||0)} of them are still <a class="term" href="#def-u">unproved</a>; most of those were stated mechanically from Rubi's rule data. The other ${fmt(N-ST)} use a function or a Rubi construct that OSR has no semantics for yet (<a class="term" href="#def-x">unsupported</a>). The open work is proving and refuting the stated rules: extending proofs that cover integer exponents only to every exponent, proving the mechanically stated rules, proving rules over ℂ, and correcting refuted ones.`;
   $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: over ℝ, ${pct(PR,N)}% proved for every real exponent, ${pct(IR,N)}% for integer exponents only, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, ${pct(R.x||0,N)}% unsupported, and ${pct(R.na||0,N)}% not applicable.`;
-  const cols=[['p','fully proved',PR,pF(C)],['i','integer exponents only',IR,pI(C)],['r','refuted',R.r,C.r],...((C.b||0)||(R.b||0)?[['b','refuted, may hold at ordinary points',R.b||0,C.b||0]]:[]),['u','unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['x','unsupported',R.x||0,C.x||0]]:[]),...((C.na||0)||(R.na||0)?[['na','not applicable',R.na||0,C.na||0]]:[]),...((R.nm||0)||(C.nm||0)?[['nm','not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['ns','not started',R.ns,C.ns]]:[])];
+  const cols=[['p','fully proved',PR,pF(C)],['i','integer exponents only',IR,pI(C)],...(R.pd?[['pd','proved on part of the domain',R.pd,C.pd||0]]:[]),['r','refuted',R.r,C.r],...((C.b||0)||(R.b||0)?[['b','refuted, may hold at ordinary points',R.b||0,C.b||0]]:[]),['u','unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['x','unsupported',R.x||0,C.x||0]]:[]),...((C.na||0)||(R.na||0)?[['na','not applicable',R.na||0,C.na||0]]:[]),...((R.nm||0)||(C.nm||0)?[['nm','not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['ns','not started',R.ns,C.ns]]:[])];
   const prov=n=>n?`<a class="term" href="#def-pv">${fmt(n)} mapping provisional</a>`:'';
   const sub={R:[prov(R.pv),prov(R.iv)],C:[prov(C.pv),prov(C.iv)]};
   const cell=(k,n,l,s)=>`<div class="fig"><b>${fmt(n)}</b><span><a class="term" href="#${DEF[k]}">${l}</a>${s?`<small>${s}</small>`:''}</span></div>`;

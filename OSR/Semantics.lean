@@ -703,6 +703,12 @@ open OSR.Semantics.Helpers
       { domain := d, leanConst := ``Set.range, assurance := .reviewed,
         definedness := "constant",
         justification := "The rational numbers of the carrier, Set.range Rat.cast (ℚ embeds in ℝ and ℂ)." } },
+  { symbol := ⟨"osr1", "defined"⟩, arity := 1,
+    fragment := "conditions only: the argument has a value (Cond.defined)",
+    interpretations := [Domain.real, Domain.complex].map fun d =>
+      { domain := d, leanConst := ``Defined, assurance := .provisional,
+        definedness := "holds exactly where the argument is defined",
+        justification := "The fragment's own definedness (OSR.Defined, and DefinedF in the extension fractional_powers/1). A consumer must not replace the condition by true." } },
   { symbol := ⟨"relation1", "gt"⟩, arity := 2,
     fragment := "conditions only; over ℂ between real values only",
     interpretations := [

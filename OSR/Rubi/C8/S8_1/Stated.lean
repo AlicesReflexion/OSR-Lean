@@ -179,6 +179,8 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.var "b") (.var "x"))])) (.pow (.var "x") (.int (-1)))))]
   independent := ["b"]
   conditions := [.ne (.var "b") (.int 0)]
+  offCutReal := [(.var "x")]
+  offCutComplex := [(.var "x")]
   priority := 207789
   description := "RUBI 8.1 #11"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:11" "8 Special functions/8.1 Error functions.m#11"
@@ -821,6 +823,7 @@ def rule49 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207827
   description := "RUBI 8.1 #49"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:49" "8 Special functions/8.1 Error functions.m#49"
