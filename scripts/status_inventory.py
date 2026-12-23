@@ -473,6 +473,16 @@ def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-varian
     return dict(x.split("\t") for x in lines if x and not x.startswith("#"))
 
 
+def load_ranges(path: pathlib.Path = ROOT / "data" / "condition-ranges.tsv") -> dict[str, dict[str, str]]:
+    """Rule id -> {"R": "exact" or "sufficient", "C": ...}, from its row for the whole rule."""
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        c = line.split("\t")
+        if line and not line.startswith("#") and c[1] == "*":
+            out[c[0]] = {d: v for d, v in zip("RC", c[3:5]) if v != "-"}
+    return out
+
+
 def uses_symbol(x, cd: str, name: str) -> bool:
     if isinstance(x, dict):
         return (x.get("cd") == cd and x.get("name") == name) or any(uses_symbol(v, cd, name) for v in x.values())
@@ -560,6 +570,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
     special, no_instance = load_special_points(), load_no_instance()
+    ranges = load_ranges()
     excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
@@ -591,6 +602,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         })
         if where := excluded_points(rule):
             recs_of[node][-1]["w"] = where
+        if rule["id"] in ranges:
+            recs_of[node][-1]["g"] = ranges[rule["id"]]
     # Extension records: proofs of v1 catalogue rules under the non-integer
     # power extension, which covers every exponent.
     ext_names = []
@@ -661,6 +674,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                         row[d] = "r"
                 elif any(r.get("ext") and r.get(d) == "b" for r in counted) and row[d] == "u":
                     row[d] = "b"
+            row["g"] = {d: found for d in "RC" if row[d] in ("p", "pv") and (
+                found := min((r["g"][d] for r in counted if d in r.get("g", {})), default=""))}
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -731,6 +746,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         "extensions": ext_names,
         "extension_records": sum(len(d["records"]) for d in extensions or []),
         "extension_refuted": {d: sum(1 for r in main_rows if r.get("xr" + d)) for d in "RC"},
+        "ranges": {d: {k: sum(1 for r in main_rows if r[d] in ("p", "pv") and r.get("g", {}).get(d, "") == k)
+                       for k in ("exact", "sufficient", "")} for d in "RC"},
         "kinds": KINDS,
         "order": ORDER,
         "rubi": counts(main_rows),
@@ -753,6 +770,8 @@ def compact(row: dict, sec_index: dict) -> dict:
         out["why"] = row["why"]
     if row["recs"]:
         out["recs"] = row["recs"]
+    if row.get("g"):
+        out["g"] = row["g"]
     x = "".join(d for d in "RC" if row.get("x" + d))
     if x:
         out["x"] = x
@@ -831,6 +850,17 @@ def unstated(m: dict) -> list[str]:
     return [k for k in ("nm", "ns") if m["rubi"]["R"].get(k)]
 
 
+def range_note(m: dict) -> str:
+    """For how many proved rules the exact range of the parameters is known."""
+    R, C = m["ranges"]["R"], m["ranges"]["C"]
+    return ("A proof shows that a rule's conditions are sufficient, not that they are necessary. "
+            f"For {fmt(R['exact'])} of the proved rules over ℝ and {fmt(C['exact'])} over ℂ, tests with sampled "
+            "values, not proofs, show that the conditions are exact: the formula fails for all other parameters. "
+            f"They are only known to be sufficient for {fmt(R['sufficient'])} over ℝ and {fmt(C['sufficient'])} "
+            f"over ℂ. The other {fmt(R[''])} and {fmt(C[''])} have not been examined "
+            "(`data/condition-ranges.tsv`).")
+
+
 def table_head(m: dict, first: str) -> list[str]:
     extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
     return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only | ℝ refuted | ℝ unproved "
@@ -885,7 +915,7 @@ def status_md(data: dict) -> str:
         if r or c:
             lines.append(f"| {m['labels'][k]} | {fmt(r)} | {fmt(c)} |")
     lines.append(f"| **total** | {fmt(t['total'])} | {fmt(t['total'])} |")
-    lines += ["", exponent_note(m)]
+    lines += ["", exponent_note(m), "", range_note(m)]
     lines += [
         "",
         "## By chapter",

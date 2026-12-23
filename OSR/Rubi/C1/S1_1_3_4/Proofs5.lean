@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.Stated.Common
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
@@ -1485,6 +1486,56 @@ theorem rule40_v2fractional_real : CRule.HoldsFX rule40.heads rule40 .real :=
 theorem rule40_v2fractional_complex : CRule.HoldsFX rule40.heads rule40 .complex :=
   ⟨by simp [Supported, rule40.heads], fun E _ =>
     rule40_reduction (Laws.complexWith E) (.complexWith E)⟩
+
+end
+
+end OSR.Rubi.S1_1_3_4
+
+/-! ### Corrected rules that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- The first integral has (a + b x^n)^p for the list's (a + b x^n)^(p - 1). -/
+def rule45_corrected : CRule where
+  id := "integration.rubi_1_1_3_4_r48_corrected"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:48"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")))),
+    ("I2", (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "n", "p", "c", "d"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  priority := 201235
+  description := "RUBI 1.1.3.4 #48"
+  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:48" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#48"
+
+theorem rule45_corrected_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule45_corrected.conditions rule45_corrected.body
+      rule45_corrected.result rule45_corrected.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule45_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d at *
+  obtain ⟨⟨hx, hp⟩, hx', hD⟩ := hF
+  have hq := L.shift 1 1 hp rfl (e := p + 1) (by push_cast; ring) rfl
+  have hB := L.pow.ne_zero _ _ hp
+  refine ⟨⟨⟨hx, hp⟩, ⟨hx, hq.1⟩, hx, hD⟩, ⟨hc, hc⟩, ?_⟩
+  rw [hq.2, zpow_one, zpow_one]
+  linear_combination (x * P.pow (a + b * P.pow x n) p) * ((c + d * P.pow x n)⁻¹ * mul_inv_cancel₀ hc -
+    b * (b * c + -1 * a * d)⁻¹ * mul_inv_cancel₀ hD)
+
+theorem rule45_corrected_fractional_real : rule45_corrected.HoldsF .real := rule45_corrected_linear Laws.real
+
+theorem rule45_corrected_fractional_complex : rule45_corrected.HoldsF .complex := rule45_corrected_linear Laws.complex
 
 end
 

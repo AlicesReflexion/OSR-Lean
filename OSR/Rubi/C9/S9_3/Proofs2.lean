@@ -46,7 +46,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-/-- RUBI 9.3 #51 of the release, with a^2 - b^2 c ≠ 0, where a x^m ≠ b Sqrt[c x^n]. -/
+/-- RUBI 9.3 #51 of the release, with a^2 ≠ b^2 c or 2 m ≠ n, where a x^m ≠ b Sqrt[c x^n]. -/
 def rule51_nondegenerate : CRule where
   id := "integration.release4173_9_3_r51_nondegenerate"
   legacyId := rule51.legacyId
@@ -55,24 +55,19 @@ def rule51_nondegenerate : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "u") (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int 2))))) (.pow (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "m")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.var "c")) (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["a", "b", "c", "m", "n", "u"]
-  conditions := [.ne (.var "u") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.var "c"))) (.int 0)]
+  conditions := [.or (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.var "c"))) (.int 0))
+      (.ne (.app2 .mul (.int 2) (.var "m")) (.var "n"))]
   excluded := [(.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int 2))))]
   priority := rule51.priority + 1
-  description := "RUBI 9.3 #51 of the release, with a^2 - b^2 c ≠ 0, where a x^m ≠ b Sqrt[c x^n]"
+  description := "RUBI 9.3 #51 of the release, with a^2 ≠ b^2 c or 2 m ≠ n, where a x^m ≠ b Sqrt[c x^n]"
   provenance := { rule51.provenance with method := .derived }
 
 /-- The heads `rule51_nondegenerate` uses, with their registered meanings. -/
 noncomputable def rule51_nondegenerate.heads : List OSR.HeadSem := []
 
-/-- `a^2 x^(2 m) - b^2 c x^n` has isolated zeros if `a^2 ≠ b^2 c`. -/
-theorem rule51_denominator [CharZero 𝕜] (L : NearLaws I P) {a b c m n x : 𝕜} (ha : a ≠ 0)
-    (hK : a ^ 2 + -1 * b ^ 2 * c ≠ 0) (hm : ∀ᶠ y in 𝓝 x, P.powDefined y m)
+/-- `a^2 x^(2 m) - b^2 c x^n` has isolated zeros if `a^2 ≠ b^2 c` or `2 m ≠ n`. -/
+theorem rule51_denominator [CharZero 𝕜] (L : NearLaws I P) {a b c m n x : 𝕜} (ha : a ≠ 0 ∨ b ^ 2 * c ≠ 0)
+    (hK : a ^ 2 + -1 * b ^ 2 * c ≠ 0 ∨ 2 * m ≠ n) (hm : ∀ᶠ y in 𝓝 x, P.powDefined y m)
     (hn : ∀ᶠ y in 𝓝 x, P.powDefined y n) :
     ∀ᶠ y in 𝓝[≠] x, a ^ 2 * P.pow y m ^ 2 - b ^ 2 * c * P.pow y n ≠ 0 := by
   have hp : ∀ y, P.powDefined y m → P.powDefined y n → P.powDefined y (2 * m - n) ∧
@@ -86,8 +81,11 @@ theorem rule51_denominator [CharZero 𝕜] (L : NearLaws I P) {a b c m n x : �
     by_cases h : 2 * m - n = 0
     · refine Eventually.of_forall fun y => ?_
       rw [h, show P.pow y 0 = 1 by simpa using L.pow.pow_int y 0]
-      exact fun h0 => hK (by linear_combination h0)
-    · filter_upwards [L.eventually_ne_zero_pow (-(b ^ 2 * c)) (pow_ne_zero 2 ha) h
+      exact fun h0 => hK.elim (· (by linear_combination h0)) (· (by linear_combination h))
+    · by_cases ha0 : a = 0
+      · subst ha0
+        exact Eventually.of_forall fun y h0 => ha.elim (· rfl) (· (by linear_combination -h0))
+      filter_upwards [L.eventually_ne_zero_pow (-(b ^ 2 * c)) (pow_ne_zero 2 ha0) h
         (hp x hm.self_of_nhds hn.self_of_nhds).1] with y hy h0
       exact hy (by linear_combination h0)
   filter_upwards [key, hm.filter_mono nhdsWithin_le_nhds, hn.filter_mono nhdsWithin_le_nhds]
@@ -103,8 +101,14 @@ theorem rule51_nondegenerate_isolated [CharZero 𝕜] (L : NearLaws I P) :
     Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_ofNat,
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
   generalize env "u" = u, env "a" = a, env "m" = m, env "b" = b, env "c" = c, env "n" = n at *
-  obtain ⟨-, ha, -, -, -, -, hK⟩ := hc
-  filter_upwards [hN.filter_mono nhdsWithin_le_nhds, rule51_denominator L ha hK
+  have ha : a ≠ 0 ∨ b ^ 2 * c ≠ 0 := by
+    by_contra! h
+    obtain ⟨⟨-, -, h4⟩, h5⟩ := hN.self_of_nhds
+    refine h5 ?_
+    rw [h.1, zero_mul, zero_add]
+    refine (pow_eq_zero_iff two_ne_zero).1 ?_
+    rw [mul_pow, L.root_sq _ h4, ← mul_assoc, h.2, zero_mul]
+  filter_upwards [hN.filter_mono nhdsWithin_le_nhds, rule51_denominator L ha hc
     (hN.mono fun _ h => h.1.1) (hN.mono fun _ h => h.1.2.1)] with y hy h1
   obtain ⟨⟨h2, h3, h4⟩, -⟩ := hy
   have h5 := L.root_sq _ h4

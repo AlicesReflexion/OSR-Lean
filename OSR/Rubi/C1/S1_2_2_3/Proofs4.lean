@@ -315,40 +315,6 @@ theorem rule84_fractional_real : rule84.HoldsF .real := by
   field_simp
   linear_combination (d * e * t ^ 2) * hc
 
-/-- 1.2.2.3 #r1223c82: partial fractions in `x²`. -/
-theorem rule82_fractional_real : rule82.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule82.conditions
-    rule82.body rule82.result
-      rule82.integrals
-  intro env hcs t hF
-  simp [rule82, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨hE, hl, -⟩ := hcs
-  have hp : ∀ᶠ x in 𝓝 t, d + e * x ^ 2 ≠ 0 ∧ √(a + c * x ^ 4) ≠ 0 :=
-    h2.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  have q2 := Real.sq_sqrt hl.le
-  have c0 : c ≠ 0 := by
-    rintro rfl
-    simp at hl
-  have hD : c * d + e * √(-(a * c)) ≠ 0 := by
-    intro h
-    apply hE
-    refine (mul_eq_zero.1 (?_ : c * (c * d ^ 2 + a * e ^ 2) = 0)).resolve_left c0
-    linear_combination (c * d - e * √(-(a * c))) * h + e ^ 2 * q2
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl h.2⟩, hl.le, h1, h2⟩,
-    fun Φ i1 i2 => ⟨⟨hl.le, Or.inl hD⟩, ?_⟩⟩
-  obtain ⟨d0, s0⟩ := hp.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
-  generalize √(a + c * t ^ 4) = S at *
-  clear q2
-  generalize √(-(a * c)) = q at *
-  field_simp
-  ring
-
 end
 
 end OSR.Rubi.S1_2_2_3
@@ -715,6 +681,42 @@ theorem rule98_fractional_real : rule98.HoldsF .real := rule98_reduction Laws.re
 
 theorem rule98_fractional_complex : rule98.HoldsF .complex :=
     rule98_reduction Laws.complex .complex .complex
+
+end
+
+end OSR.Rubi.S1_2_2_3
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_2_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule82_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule82.conditions rule82.body rule82.result rule82.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule82, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨hr, hD⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  refine ⟨⟨⟨h1, hs⟩, hr, h1, h2⟩, ⟨⟨hr, hD⟩, hr, hD⟩, ?_⟩
+  generalize I.root (a + c * x ^ 4) 2 = s at *
+  generalize I.root (-1 * a * c) 2 = q at *
+  field_simp
+  ring
+
+theorem rule82_fractional_real : rule82.HoldsF .real := rule82_linear Laws.real
+
+theorem rule82_fractional_complex : rule82.HoldsF .complex := rule82_linear Laws.complex
 
 end
 

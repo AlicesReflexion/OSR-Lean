@@ -209,7 +209,9 @@ Done means all of the following:
 - No `sorry`, `admit`, `native_decide`, new `axiom`, or metaprogramming. Every
   theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`.
 - Never change a rule's statement: pattern, result, conditions, id, or
-  `legacyId`. Never edit generated files.
+  `legacyId`. Never edit generated files. Only the conditions can change, and only
+  through `data/condition-ranges.tsv`: a statement has the weakest conditions
+  known to be true, not RUBI's tests, which often only choose between rules.
 - No vacuous proofs: a variant's conditions must be satisfiable, and a v1
   proof of a rule whose conditions allow no integer exponent proves nothing
   (prove `HoldsF` instead).

@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationRoots
+public import OSR.Toolkit.PowerSplit
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombination
 public import OSR.Calculus
@@ -176,6 +178,85 @@ theorem rule64_linear [CharZero 𝕜] (L : NearLaws I P) :
 theorem rule64_fractional_real : rule64.HoldsF .real := rule64_linear NearLaws.real
 
 theorem rule64_fractional_complex : rule64.HoldsF .complex := rule64_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_1_2_7
+
+/-! ### Corrected rules that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_2_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- The result has the factor a^(-1/3) for the list's a^(1/3). -/
+def rule53_corrected : CRule where
+  id := "integration.rubi_1_2_1_2_r123_corrected"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:123"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1))))
+  result := (.app2 .mul (.pow (.var "a") (.app2 .mul (.int (-1)) (.pow (.int 3) (.int (-1))))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 3)) (.var "e")) (.var "x")) (.pow (.var "d") (.int (-1))))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 3) (.var "e")) (.var "x")) (.pow (.var "d") (.int (-1))))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1)))))]
+  independent := ["d", "e", "a", "c"]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int 9) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
+    .ne (.var "d") (.int 0),
+    .gt (.var "a") (.int 0)]
+  priority := 200686
+  description := "RUBI 1.2.1.2 #123"
+  provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:123" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#123"
+
+theorem third_not_int [CharZero 𝕜] (n : ℤ) : (1 * 3⁻¹ : 𝕜) ≠ n := by
+  intro h
+  have h1 : (3 * n : 𝕜) = 1 := by rw [← h]; norm_num
+  have h2 : (3 * n : ℤ) = 1 := by exact_mod_cast h1
+  omega
+
+theorem rule53_corrected_linear [CharZero 𝕜] (L : Laws I P)
+    (pos : ∀ u v p, I.lt 0 u → P.powDefined v p → P.powDefined (u * v) p)
+    (inv : ∀ u, I.lt 0 u → I.lt 0 u⁻¹)
+    (split : ∀ z p, P.powDefined ((1 - z) * (1 + z)) p → P.powDefined (1 - z) p ∧
+      P.powDefined (1 + z) p ∧ P.pow ((1 - z) * (1 + z)) p = P.pow (1 - z) p * P.pow (1 + z) p) :
+    AntiderivRecHoldsF I P "x" rule53_corrected.conditions rule53_corrected.body
+      rule53_corrected.result rule53_corrected.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule53_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨h9, hd, ha⟩ := hc
+  obtain ⟨hT, hne⟩ := hF
+  replace hT := hT.resolve_left fun ⟨n, h, _⟩ => third_not_int n h
+  obtain ⟨hD, -⟩ := mul_ne_zero_iff.1 hne
+  have ha1 := L.pow_of_pos (p := 1 * 3⁻¹) ha
+  have ha0 := L.pow.ne_zero _ _ ha1
+  have hu : (1 - 3 * e * x * d⁻¹) * (1 + 3 * e * x * d⁻¹) = a⁻¹ * (a + c * x ^ 2) := by
+    field_simp
+    linear_combination -x ^ 2 * h9
+  have hu1 : P.powDefined ((1 - 3 * e * x * d⁻¹) * (1 + 3 * e * x * d⁻¹)) (1 * 3⁻¹) := by
+    rw [hu]
+    exact pos _ _ _ (inv _ ha) hT
+  have hT' : a + c * x ^ 2 = a * ((1 - 3 * e * x * d⁻¹) * (1 + 3 * e * x * d⁻¹)) := by
+    rw [hu, mul_inv_cancel_left₀ ha0]
+  obtain ⟨-, e1⟩ := L.alg.mul_base a _ (1 * 3⁻¹) (.inr ha) (hT' ▸ hT) hu1
+  obtain ⟨d1, d2, e2⟩ := split _ _ hu1
+  obtain ⟨d3, e3⟩ := L.shift (-1) 0 ha1 rfl (e := -1 * 3⁻¹) (by push_cast; ring) rfl
+  have hs : (1 + -1 * 3 * e * x * d⁻¹ : 𝕜) = 1 - 3 * e * x * d⁻¹ := by ring
+  rw [hs, hT', e1, e2, e3, zpow_zero, zpow_neg_one, mul_one]
+  refine ⟨⟨⟨⟨hd, .inr d1⟩, hd, .inr d2⟩, mul_ne_zero (mul_ne_zero hD (L.pow_ne d1)) (L.pow_ne d2)⟩,
+    .inr d3, ?_⟩
+  simp only [mul_inv]
+  ring
+
+theorem rule53_corrected_fractional_real : rule53_corrected.HoldsF .real :=
+  rule53_corrected_linear Laws.real pos_mul_real inv_pos_real split_one_sub_sq_real
+
+theorem rule53_corrected_fractional_complex : rule53_corrected.HoldsF .complex :=
+  rule53_corrected_linear Laws.complex pos_mul_complex inv_pos_complex split_one_sub_sq_complex
 
 end
 

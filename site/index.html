@@ -111,7 +111,7 @@ footer p{font-size:14px;color:var(--dim)}
 <h2>What each status means</h2>
 <p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof. A variant that covers only a special case, such as one with two parameters equal, does not count.</p>
 <div class="cols">
-<div id="def-p"><b>Fully proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined wherever the integrand is and its derivative is the integrand, for every exponent: over ℝ every real exponent, over ℂ every complex exponent. The proof uses only Lean's standard axioms. A few rules leave out isolated points, such as x = -c/d where a remaining integrand divides by c + d x; the condition is shown next to the rule.</div>
+<div id="def-p"><b>Fully proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined wherever the integrand is and its derivative is the integrand, for every exponent: over ℝ every real exponent, over ℂ every complex exponent. The proof uses only Lean's standard axioms. A few rules leave out isolated points, such as x = -c/d where a remaining integrand divides by c + d x; the condition is shown next to the rule. <span id="ranges"></span></div>
 <div id="def-i"><b>Proved for integer exponents only</b>The proof covers only instances where every exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about values such as m = 1/2. <b>To help:</b> prove it for every exponent under the non-integer power extension. This is the most valuable open work.</div>
 <div id="def-pv"><b>Mapping provisional</b>Proved, but the meaning given to one of the rule's symbols is still under review: a function OSR defines itself, such as <code>Erf</code> or <code>ProductLog</code>; or, over ℂ, a condition such as a &gt; 0, which ℂ has no order for, or an inverse function or square root whose Mathlib definition may differ from the standard one on its branch cut.</div>
 <div id="def-r"><b>Refuted</b>Lean proves the rule false as stated on its own. This is not always an error in Rubi: some rules fail only because Rubi's logarithms are complex, or only for values that Rubi never passes to the rule. <b>To help:</b> add a variant with the missing condition, or a corrected result, and prove it.</div>
@@ -144,6 +144,7 @@ footer p{font-size:14px;color:var(--dim)}
 <label for="ch">Chapter<select id="ch"></select></label>
 <label for="fr">Over ℝ<select id="fr"></select></label>
 <label for="fc">Over ℂ<select id="fc"></select></label>
+<label for="rg">Range over ℝ<select id="rg"><option value="">Any</option><option value="exact">Exact (sampled)</option><option value="sufficient">Only sufficient</option><option value="none">Not yet examined</option></select></label>
 <label for="src">Source<select id="src"><option value="">All</option><option value="s">In the rule list</option><option value="r">Release only</option></select></label>
 </div>
 <p class="small dim" id="count" aria-live="polite"></p>
@@ -203,9 +204,12 @@ function secCounts(k){
   o.push(`ℂ: ${fmt(pF(C))} proved, ${fmt(pI(C))} integer exponents only, ${fmt(C.r)} refuted${C.b?`, ${fmt(C.b)} refuted but may hold at ordinary points`:''}, ${fmt(C.u)} unproved, ${fmt(C.x)} unsupported`+(C.na?`, ${fmt(C.na)} not applicable`:''));
   return o.join('; ');
 }
+const pr=s=>s==='p'||s==='pv';
+const RANGE={exact:'conditions exact (sampled)',sufficient:'conditions sufficient'};
+const range=(r,d)=>pr(r[d])?`<br><span class="dim small">${RANGE[r.g?.[d]]||'range not examined'}</span>`:'';
 function render(){
-  const q=$('q').value.trim().toLowerCase().replace(/\s*#\s*/g,'#'),ch=$('ch').value,fr=$('fr').value,fc=$('fc').value,sr=$('src').value;
-  view=rows.filter(r=>(!ch||String(D.sections[r.s].ch)===ch)&&(!fr||r.R===fr)&&(!fc||r.C===fc)&&(!sr||(sr==='r')===r._r)&&(!q||r._q.includes(q)));
+  const q=$('q').value.trim().toLowerCase().replace(/\s*#\s*/g,'#'),ch=$('ch').value,fr=$('fr').value,fc=$('fc').value,sr=$('src').value,rg=$('rg').value;
+  view=rows.filter(r=>(!ch||String(D.sections[r.s].ch)===ch)&&(!fr||r.R===fr)&&(!fc||r.C===fc)&&(!rg||pr(r.R)&&(r.g?.R||'none')===rg)&&(!sr||(sr==='r')===r._r)&&(!q||r._q.includes(q)));
   const pages=Math.max(1,Math.ceil(view.length/PER));
   page=Math.min(page,pages-1);
   $('count').textContent=`${fmt(view.length)} of ${fmt(rows.length)} rules match.`;
@@ -220,7 +224,7 @@ function render(){
     const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code>${x.ext?` <span class="dim">(non-integer power extension)</span>`:''}${x.xc?` <span class="dim">(only ${esc(x.xc)}, a special case; not counted)</span>`:''} · ℝ ${esc(x.R?L[x.R]:'no record')} · ℂ ${esc(x.C?L[x.C]:'no record')}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
     const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
     const where=[...new Set(recs.map(x=>x.w).filter(Boolean))].map(w=>`<br><span class="small">Stated only ${esc(w)}</span>`).join('');
-    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${where}${also}</td><td data-l="Over ℝ">${chip(r.R)}</td><td data-l="Over ℂ">${chip(r.C)}</td><td data-l="Records">${detail}</td></tr>`;
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${where}${also}</td><td data-l="Over ℝ">${chip(r.R)}${range(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${range(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
   $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
@@ -231,6 +235,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   const m=d.meta,t=m.rubi,R=t.R,C=t.C,N=t.total;
   const PR=pF(R),IR=pI(R);
   $('title').textContent=`${fmt(PR)} of Rubi's ${fmt(N)} integration rules are proved in Lean over the reals.`;
+  if(m.ranges)$('ranges').textContent=`A proof shows that the conditions are sufficient. Tests with sampled values, not proofs, show them to be exact, so that the formula fails for all other parameters, for ${fmt(m.ranges.R.exact)} of these rules over ℝ and ${fmt(m.ranges.C.exact)} over ℂ, and only known to be sufficient for ${fmt(m.ranges.R.sufficient)} and ${fmt(m.ranges.C.sufficient)}; for the others this has not been examined.`;
   const ST=rows.filter(r=>r.recs).length;
   $('why-refuted').textContent=fmt(R.r);
   for(const s of ['nm','ns'])$(DEF[s]).hidden=!(R[s]||C[s]);
@@ -251,7 +256,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   const opts=k=>'<option value="">Any</option>'+ORDER.filter(s=>rows.some(r=>r[k]===s)).map(s=>`<option value="${s}">${esc(L[s])}</option>`).join('');
   $('fr').innerHTML=opts('R');$('fc').innerHTML=opts('C');
   $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rule entries outside v1, most of them unsupported)${EXT?`, the ${fmt(m.extension_records)} records of the non-integer power extension`:''}, the rules of the Rubi 4.17.3.0 release (${fmt(m.release_rules)}), and Rubi's later rule list (${fmt(m.list_rules)}). A rule found more than once, in both lists or twice in one, is one row: rules with the same pattern, conditions, and result, up to the names of pattern variables, are the same rule. Each row sits at its section and number in the 4.17.3.0 release; a rule the release lacks keeps its 4.16.1 number, or else its number in the list, and the row shows its other locators after "also". Rules marked release only have no number in the list. Expand a row's records to see the Lean theorems and the first finding.`;
-  ['q','ch','fr','fc','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
+  ['q','ch','fr','fc','rg','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
   $('prev').addEventListener('click',()=>{page--;render();$('rules').scrollIntoView()});
   $('next').addEventListener('click',()=>{page++;render();$('rules').scrollIntoView()});
   render();

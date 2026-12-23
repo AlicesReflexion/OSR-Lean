@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -43,7 +45,6 @@ public import OSR.Toolkit.Tangent
 public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -186,7 +187,7 @@ theorem r4342c22_algebra {K : Type} [Field K] (a b A B C w z : K)
 theorem rule22_real : rule22.Holds .real := by
   apply Toolkit.holds_of_two_constant_residuals rule22.body (rule22.integrals[0]!).2 (rule22.integrals[1]!).2 (S4.lp40ElementaryProofs_coeff1 rule22.result) (S4.lp40ElementaryProofs_coeff2 rule22.result) (by decide) (by decide)
   intro env guards t h
-  have g := guards _ (show rule22.conditions[1]! ∈ rule22.conditions by simp [rule22])
+  have g := guards _ (show rule22.conditions[0]! ∈ rule22.conditions by simp [rule22])
   norm_num [rule22, Cond.Holds, Defined, eval, Interp.real] at g
   norm_num [rule22, S4.lp40ElementaryProofs_coeff1, S4.lp40ElementaryProofs_coeff2, Toolkit.lp40ElementaryProofs_leftFactor, Defined, eval, Interp.real, g] at h ⊢
   have hn := h.2.2
@@ -2249,42 +2250,6 @@ theorem rule15_nondegenerate_fractional_complex : rule15_nondegenerate.HoldsF .c
   rubi4342r15Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
 
 omit [CharZero 𝕜] in
-/-- 4.3.4.2 #22: splitting into two integrals. -/
-theorem r4342c22_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (tand : ∀ a b t, I.tanDefined (a + b * t) →
-      HasDerivAt (fun v => I.tan (a + b * v)) ((1 + I.tan (a + b * t) ^ 2) * b) t) :
-    AntiderivRecHoldsF I P "x" rule22.conditions rule22.body
-      rule22.result rule22.integrals := by
-  intro env hcs t hF
-  simp [rule22, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b, env "c" = c, env
-    "d" = d, env "e" = e, env "f" = f, env "n" = n at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨⟨hb1, hb2⟩, hb3⟩, hb4, hb5⟩ := hF
-  obtain ⟨hn1, hn2, hn3, -, -⟩ := hcs
-  have hb20 := K.ne_zero _ _ hb2.self_of_nhds
-  have hb50 := K.ne_of_closed_neg_one hb5.self_of_nhds
-  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
-  refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-  generalize P.pow (c + d * I.tan (e + f * t)) n = V
-  generalize I.tan (e + f * t) = tn at *
-  generalize hz2 : c + d * tn = z2 at *
-  generalize hz5 : a + b * tn = z5 at *
-  generalize hw1 : b * c + -(a * d) = w1 at *
-  generalize hw2 : a ^ 2 + b ^ 2 = w2 at *
-  generalize hw3 : c ^ 2 + d ^ 2 = w3 at *
-  field_simp
-  subst hw1 hw2 hw3 hz2 hz5
-  clear hn1 hn2 hn3 hb20 hb50
-  grind
-
-theorem rule22_fractional_real : rule22.HoldsF .real :=
-  r4342c22_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.hasDerivAt_real_interp_tan_linear
-
-theorem rule22_fractional_complex : rule22.HoldsF .complex :=
-  r4342c22_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.hasDerivAt_complex_interp_tan_linear
-
-omit [CharZero 𝕜] in
 /-- 4.3.4.2 #23: splitting into two integrals. -/
 theorem r4342c23_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (tand : ∀ a b t, I.tanDefined (a + b * t) →
@@ -3445,3 +3410,43 @@ theorem OSR.Rubi.S4_3_4_2.rule7_listRule7_real : OSR.Rubi.S4_3_4_2.rule7_listRul
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_3_4_2.rule7_nondegenerate_real
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S4_3_4_2
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- 4.3.4.2 #22: splitting into two integrals. -/
+theorem r4342c22_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule22.conditions rule22.body
+      rule22.result rule22.integrals := by
+  intro env hcs t hF
+  simp [rule22, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b, env "c" = c, env
+    "d" = d, env "e" = e, env "f" = f, env "n" = n at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨⟨⟨hb1, hb2⟩, hb3⟩, hb4, hb5⟩ := hF
+  have hb50 := K.ne_of_closed_neg_one hb5.self_of_nhds
+  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
+  refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
+  generalize P.pow (c + d * I.tan (e + f * t)) n = V
+  generalize I.tan (e + f * t) = tn at *
+  generalize hz5 : a + b * tn = z5 at *
+  generalize hw2 : a ^ 2 + b ^ 2 = w2 at *
+  field_simp
+  subst hw2 hz5
+  clear hcs hb50
+  grind
+
+theorem rule22_fractional_real : rule22.HoldsF .real :=
+  r4342c22_holdsF Interp.real PowerExt.real PowerCalc.real
+
+theorem rule22_fractional_complex : rule22.HoldsF .complex :=
+  r4342c22_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+end OSR.Rubi.S4_3_4_2

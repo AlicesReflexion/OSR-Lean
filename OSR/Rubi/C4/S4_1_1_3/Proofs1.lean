@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -44,7 +46,6 @@ public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -403,7 +404,6 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
     (intValue?_eq _ _).mpr (by nextCast)
   have idx7 : intValue? (3 : ℝ) = some (3) :=
     (intValue?_eq _ _).mpr (by nextCast)
-
 
   have guard0 := hcs (rule1_nondegenerate.conditions[0]!) (by simp [rule1_nondegenerate])
   norm_num [rule1_nondegenerate, Cond.Holds, Defined, eval, Interp.real, ep, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7] at guard0
@@ -848,57 +848,6 @@ theorem rule12_fractional_real : rule12.HoldsF .real :=
 theorem rule12_fractional_complex : rule12.HoldsF .complex :=
   r4113c12_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
     Toolkit.complex_ne_of_one_lt_or_lt_neg_one
-
-/-- 4.1.1.3 #13: splitting into two integrals. -/
-theorem r4113c13_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧
-      ∀ z, I.sin z ^ 2 + I.cos z ^ 2 = 1)
-    (tri : (∀ z, I.tan z = I.sin z * (I.cos z)⁻¹) ∧ (∀ z, I.fn .sec z = (I.cos z)⁻¹) ∧
-      (∀ z, I.fn .csc z = (I.sin z)⁻¹) ∧ (∀ z, I.cos z ≠ 0 → I.fnDefined .sec z) ∧
-      ∀ z, I.tanDefined z → I.cos z ≠ 0) :
-    AntiderivRecHoldsF I P "x" rule13.conditions rule13.body
-      rule13.result rule13.integrals := by
-  intro env hcs t hF
-  simp [rule13, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
-  simp only [e4] at *
-  obtain ⟨hb1, hb2, hb3⟩ := hF
-  obtain ⟨he1, -, -⟩ := hcs
-  have hb10 := K.ne_zero _ _ hb1.self_of_nhds
-  have hb30 := K.ne_of_closed_neg_one hb3.self_of_nhds
-  have hE1 : ∀ᶠ x in 𝓝 t, ¬(I.sin (e + f * x)) ^ 4 = 0 ∨ P.powDefined ((I.sin (e + f * x)) ^ 4)
-    (-1) := by
-    filter_upwards [hb1, hb3] with x hb1' hb3'
-    left
-    have hb1'' := K.ne_zero _ _ hb1'
-    have hb3'' := K.ne_of_closed_neg_one hb3'
-    simp only [tri.1, tri.2.1, tri.2.2.1] at *
-    grind
-  refine ⟨by tauto, fun Φ h1 h2 => ?_⟩
-  have hs := Toolkit.hasDerivAt_interp_sin_linear trig e f t
-  have hc := Toolkit.hasDerivAt_interp_cos_linear trig e f t
-  have hc0 : I.cos (e + f * t) ≠ 0 := fun h => hb30 (by simp [tri.1, h])
-  have hs0 : I.sin (e + f * t) ≠ 0 := fun h => hb30 (by simp [tri.1, h])
-  refine (h1.add h2).congr_deriv ?_
-  generalize P.pow (a + b * I.sin (e + f * t)) m = U
-  simp only [tri.1, tri.2.1, tri.2.2.1] at *
-  have hsc := trig.2.2 (e + f * t)
-  generalize I.sin (e + f * t) = sn at *
-  generalize I.cos (e + f * t) = cs at *
-  generalize hz1 : a + b * sn = z1 at *
-  clear trig
-  field_simp
-  subst hz1
-  clear hb10 hb30 tri hc0 hs0
-  grind
-
-theorem rule13_fractional_real : rule13.HoldsF .real :=
-  r4113c13_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
-
-theorem rule13_fractional_complex : rule13.HoldsF .complex :=
-  r4113c13_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
 /-- 4.1.1.3 #18: rewriting as another integral. -/
 theorem r4113c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -2157,3 +2106,65 @@ theorem OSR.Rubi.S4_1_1_3.rule3_real : OSR.Rubi.S4_1_1_3.rule3.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_1_3.rule3_nondegenerate_real
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S4_1_1_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- 4.1.1.3 #13: splitting into two integrals. -/
+theorem r4113c13_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧
+      ∀ z, I.sin z ^ 2 + I.cos z ^ 2 = 1)
+    (tri : (∀ z, I.tan z = I.sin z * (I.cos z)⁻¹) ∧ (∀ z, I.fn .sec z = (I.cos z)⁻¹) ∧
+      (∀ z, I.fn .csc z = (I.sin z)⁻¹) ∧ (∀ z, I.cos z ≠ 0 → I.fnDefined .sec z) ∧
+      ∀ z, I.tanDefined z → I.cos z ≠ 0) :
+    AntiderivRecHoldsF I P "x" rule13.conditions rule13.body
+      rule13.result rule13.integrals := by
+  intro env hcs t hF
+  simp [rule13, DefinedF, evalF, recEnv] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
+  simp only [e4] at *
+  obtain ⟨hb1, hb2, hb3⟩ := hF
+  have hb10 := K.ne_zero _ _ hb1.self_of_nhds
+  have hb30 := K.ne_of_closed_neg_one hb3.self_of_nhds
+  have hE1 : ∀ᶠ x in 𝓝 t, ¬(I.sin (e + f * x)) ^ 4 = 0 ∨ P.powDefined ((I.sin (e + f * x)) ^ 4)
+    (-1) := by
+    filter_upwards [hb1, hb3] with x hb1' hb3'
+    left
+    have hb1'' := K.ne_zero _ _ hb1'
+    have hb3'' := K.ne_of_closed_neg_one hb3'
+    simp only [tri.1, tri.2.1, tri.2.2.1] at *
+    grind
+  refine ⟨by tauto, fun Φ h1 h2 => ?_⟩
+  have hs := Toolkit.hasDerivAt_interp_sin_linear trig e f t
+  have hc := Toolkit.hasDerivAt_interp_cos_linear trig e f t
+  have hc0 : I.cos (e + f * t) ≠ 0 := fun h => hb30 (by simp [tri.1, h])
+  have hs0 : I.sin (e + f * t) ≠ 0 := fun h => hb30 (by simp [tri.1, h])
+  refine (h1.add h2).congr_deriv ?_
+  generalize P.pow (a + b * I.sin (e + f * t)) m = U
+  simp only [tri.1, tri.2.1, tri.2.2.1] at *
+  have hsc := trig.2.2 (e + f * t)
+  generalize I.sin (e + f * t) = sn at *
+  generalize I.cos (e + f * t) = cs at *
+  generalize hz1 : a + b * sn = z1 at *
+  clear trig
+  field_simp
+  subst hz1
+  clear hb10 hb30 tri hc0 hs0
+  grind
+
+theorem rule13_fractional_real : rule13.HoldsF .real :=
+  r4113c13_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
+
+theorem rule13_fractional_complex : rule13.HoldsF .complex :=
+  r4113c13_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
+
+end
+
+end OSR.Rubi.S4_1_1_3

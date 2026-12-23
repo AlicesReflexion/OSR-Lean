@@ -468,6 +468,22 @@ REAL_EMPTY = {row[0]: row[2] for row in (
     (ROOT / "data" / "no-instance.tsv").read_text(encoding="utf-8").splitlines()
     if line and not line.startswith("#")) if row[1] == "real"}
 MARKER = "\u0001"
+RANGES_PATH = ROOT / "data" / "condition-ranges.tsv"
+
+
+def load_ranges(path: pathlib.Path = RANGES_PATH) -> dict[str, list[tuple[str, ...]]]:
+    """data/condition-ranges.tsv: rule id -> its rows (test, stated, real, complex, reason)."""
+    out = collections.defaultdict(list)
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            i, *cells = line.split("\t")
+            if len(cells) != 5:
+                raise ValueError(f"{path.name}: {i} has {len(cells) + 1} columns, not 6")
+            out[i].append(tuple(cells))
+    return dict(out)
+
+
+RANGES = load_ranges()
 
 
 def omsym(s: str) -> str:
@@ -1634,7 +1650,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         P, constraints, R = shaped.P, shaped.cs, shaped.R
         ctx.with_used = shaped.with_used
         ctx.used |= shaped.used
-    rubi_pattern, nonzero_notes = si.parse_full_form(pattern), []
+    rubi_pattern, conditions_nz, nonzero_notes = si.parse_full_form(pattern), [], []
     constraints = linear_variables(P, constraints, R, ctx)
     P, constraints, R, tied = tied_variables(P, constraints, R, ctx)
     # With[{q = e, …}, body] and Condition[body, c] in the result
@@ -1797,6 +1813,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         "v2": v2, "heads": heads_used, "domains": domains,
         "funcs": [f for f in funcs_used if not (shaped and f in shaped.witnesses)],
         "shapes": (shaped.notes if shaped else []) + nonzero_notes + ([earlier[1]] if earlier else []),
+        "pattern_conditions": conditions_nz,
         "integer_parts": list(ctx.integer_parts.values()),
         "syntactic": st.syntactic, "integrability": st.integrability, "inlined": st.inlined, "expansions": sorted(ctx.expansions), "shared": shared,
     }
@@ -2393,8 +2410,11 @@ def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | N
     return d
 
 
-def translate_rule(src, legacy: str) -> dict:
-    """The rule (pattern, conditions, result) as rule data, with the first readings that state it."""
+def translate_rule(src, legacy: str, rule: str | None = None) -> dict:
+    """The rule (pattern, conditions, result) as rule data, with the first readings that state it.
+    With `rule`, its id, the tests that data/condition-ranges.tsv names are left out or replaced."""
+    if rule in RANGES:
+        return ranged_rule(src, legacy, rule)
     try:
         d = translate(*src, earlier=case_condition(legacy))
         if legacy not in EXCLUDED_POINTS:
@@ -2419,6 +2439,122 @@ def translate_rule(src, legacy: str) -> dict:
     if legacy in EXCLUDED_POINTS:
         exclude_points(d, *EXCLUDED_POINTS[legacy])
     return d
+
+
+def ranged_rule(src, legacy: str, rule: str) -> dict:
+    """The rule with the conditions of its rows in data/condition-ranges.tsv."""
+    pattern, conditions, result = src
+    added, whole_pattern = [], False
+    for test, stated, *_ in RANGES[rule]:
+        new = [] if stated == "-" else stated.split("; ")
+        if test == "*":
+            continue
+        if test in ("+", "pattern", "all"):
+            added += new
+            whole_pattern |= test != "+"
+            if test == "all":
+                free = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "FreeQ"]
+                conditions = ff(["List", *free])
+        elif test in conditions or test in result:
+            new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
+            conditions, result = (t.replace(test, new) for t in (conditions, result))
+        else:
+            raise ValueError(f"{RANGES_PATH.name}: {rule} has no test {test}")
+    d = translate_rule((pattern, conditions, result), legacy)
+    ctx = Ctx("x")
+    ctx.v2 = True
+
+    def literal(t):
+        if t[0] == "Or":
+            return ("or", literal(t[1]), literal(t[2]))
+        if t[0] == "IntegerQ":
+            return ("int", conv(t[1], ctx, False))
+        if t[0] == "Defined":  # `.eq u u` until there is a condition for it
+            return ("eq", conv(t[1], ctx, False), conv(t[1], ctx, False))
+        a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
+        return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
+                "LtQ": ("gt", b, a), "LeQ": ("ge", b, a)}[t[0]]
+    if whole_pattern:
+        left_out = [literal(t) for t in d["pattern_conditions"]]
+        d["conditions"] = [c for c in d["conditions"] if c not in left_out]
+    d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
+    d["conditions"] = d["conditions"] + d["ranged"]
+    return d
+
+
+def range_notes(rows: list, rubi_tests: str) -> list[str]:
+    """The notes of a rule for its rows in data/condition-ranges.tsv."""
+    out = []
+    for test, stated, real, complex_, why in rows:
+        said = "no condition" if stated == "-" else and_list(stated.split("; "))
+        if test == "*":
+            for name, value in (("ℝ", real), ("ℂ", complex_)):
+                if value == "exact":
+                    out.append(f"range over {name}: exact, by samples (scripts/check_ranges.py), not proved. {why}")
+                elif value == "sufficient":
+                    out.append(f"range over {name}: sufficient; not known to be necessary.")
+        elif test == "+":
+            out.append(f"range: {said} is not one of RUBI's tests. {why}")
+        elif test == "pattern":
+            out.append(f"range: of the conditions that RUBI's pattern implies, the formula needs {said}. {why}")
+        elif test == "all":
+            out.append(f"range: the statement has {said} in place of RUBI's tests ({rubi_tests}) and of "
+                       f"the nonzero parameters of its pattern. {why}")
+        elif stated == "-":
+            out.append(f"range: RUBI's test {test} is left out. {why}")
+        else:
+            out.append(f"range: RUBI's test {test} is replaced by {said}. {why}")
+    return out
+
+
+def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
+    """The file, the text, and the conditions of a rule's statement, from its row in
+    data/layout-v2.tsv."""
+    name = row[4].rsplit(".", 1)[-1]
+    for module in (row[2], row[3]):  # a variant can be stated with its proof
+        path = ROOT / (module.replace(".", "/") + ".lean")
+        text = path.read_text(encoding="utf-8")
+        for form in (r" where\n(?:(?!\n\n).)*?\n  conditions := (\[.*?\])\n  \w+ :=.*?(?=\n\n)",
+                     r" :=\s*\{ ?[\w.]+ with(?:(?!\n\n).)*? conditions := (.*?) ?\}(?=\n\n)"):
+            if m := re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule{form}", text, re.M | re.S):
+                return path, m[0], m[1]
+    raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
+
+
+def ranged_files(files: dict, layout: list[list[str]]) -> None:
+    """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
+    rows = {c[0]: c for c in layout}
+    list_idx = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
+    rel_idx = load_tsv_index(ROOT / "data" / "rubi-release-rules.tsv")
+    notes = rule_notes.read()
+
+    def flat(t):
+        return re.sub(r"\.int\((-?\d+)\)", r".int\1", re.sub(r"\s+", "", t)).replace("]++[", ",")
+    for i, rs in RANGES.items():
+        if i not in rows:
+            raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
+        path, text, old = stated_rule(rows[i])
+        main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("_nondegenerate")])[1]
+        legacy = re.search(r'legacyId := some "([^"]*)"', main)[1]
+        where, n = legacy.split(":", 1)[1].rsplit(":", 1)
+        src = (rel_idx[(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@")
+               else list_idx[(where, int(n))])
+        d, rubi = translate_rule(src[1:], legacy, i), translate_rule(src[1:], legacy)
+        # A condition of the rule that the statement did without stays out.
+        keep = [c for c in d["conditions"]
+                if c in d["ranged"] or c not in rubi["conditions"] or flat(lean_cond(c)) in flat(old)]
+        new = "[" + ",\n    ".join(lean_cond(c) for c in keep) + "]"
+        if flat(old) != flat(new):
+            whole = files.get(path) or path.read_text(encoding="utf-8")
+            files[path] = whole.replace(text, text.replace(old, new))
+        gone = ["range"] + ([] if d["signs"] else ["signs: "]) + (
+            ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
+            ["conditions: "] if any(r[0] == "all" for r in rs) else [])
+        notes[i] = [x for x in notes.get(i, []) if not x.startswith(tuple(gone))] + range_notes(
+            rs, rubi["conditions_text"])
+    if RANGES:
+        notes = {i: [x.strip() for x in xs] for i, xs in notes.items()}
+        files[rule_notes.PATH] = rule_notes.render(notes, rule_notes.keys())
 
 
 def without_repeats(conditions: list) -> list:
@@ -2469,7 +2605,7 @@ def generate(export_dir: pathlib.Path):
         kind, path, n = r.name_loc
         src = rel_idx[(path, n)] if kind == "r" else list_idx[(path, n)]
         try:
-            d = translate_rule(src[1:], r.legacy)
+            d = translate_rule(src[1:], r.legacy, r.id)
             if d["undecided"]:
                 raise Unsupported("undecided test", undecided_reason(d["undecided"]))
             if d["v2"]:
@@ -2537,7 +2673,10 @@ def main(argv=None) -> int:
     ap.add_argument("--report", action="store_true", help="print counts per category")
     a = ap.parse_args(argv)
     targets, stated, unsupported, layout = generate(a.export)
-    files = {p: text for p, text in render_all(stated, unsupported, layout).items()
+    files = render_all(stated, unsupported, layout)
+    if not stated:
+        ranged_files(files, layout)
+    files = {p: text for p, text in files.items()
              if not p.exists() or p.read_text(encoding="utf-8") != text}
     if a.report or not (a.write or a.check):
         print_report(targets, stated, unsupported)

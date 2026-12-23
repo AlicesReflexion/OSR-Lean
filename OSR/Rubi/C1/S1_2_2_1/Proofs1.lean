@@ -1288,3 +1288,85 @@ theorem rule4_fractional_complex : rule4.HoldsF .complex := rule4_linear NearLaw
 end
 
 end OSR.Rubi.S1_2_2_1
+
+/-! ### Corrected rules that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_2_2_1
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- The condition n2 = 2 n is added, which the result assumes, and n, n2, and q are free of x, as in 1.2.2.1 #4. -/
+def rule5_corrected : CRule where
+  id := "integration.release4173_1_2_2_1_r5_corrected"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:5"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.pow (.var "e") (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.pow (.var "c") (.app2 .mul (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))))))]
+  independent := ["d", "e", "n", "q", "a", "b", "c", "n2", "p"]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+    .eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0),
+    .int (.app2 .mul (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0)]
+  priority := 202177
+  description := "Rubi 4.17.3.0 1.2.2.1 #5"
+  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m#5"
+
+/-- The heads `rule5_corrected` uses, with their registered meanings. -/
+noncomputable def rule5_corrected.heads : List OSR.HeadSem := []
+
+theorem rule5_corrected_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule5_corrected.conditions rule5_corrected.body
+      rule5_corrected.result rule5_corrected.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule5_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "n" = n, env "q" = q, env "a" = a, env "b" = b, env "c" = c, env "n2" = n2, env "p" = p at *
+  obtain ⟨rfl, hb, hd, ⟨k, hk⟩, hc0, he⟩ := hc
+  obtain ⟨⟨hu, hx, hE⟩, hx2, hT⟩ := hF
+  have hq : q = ((2 * k + 1 : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hk
+  have hE0 := L.pow.ne_zero _ _ hE
+  have h2 := L.pow_two_mul hx
+  have e1 := L.int_pow (e := q) (2 * k + 1) hE0 hq rfl
+  have e2 := L.int_pow (e := q + -1 * 1) (2 * k) he (by rw [hq]; push_cast; ring) rfl
+  have e3 := L.int_pow (e := (q + -1 * 1) * 2⁻¹) k hc0 hk rfl
+  have e4 := L.shift 1 k hT rfl (e := p + (q + -1 * 1) * 2⁻¹) (by rw [hk]; push_cast; ring) rfl
+  have hck : c ^ k ≠ 0 := zpow_ne_zero k hc0
+  refine ⟨⟨⟨hu, hx⟩, hx2, e4.1⟩, ⟨e2.1, e3.1, by rw [e3.2]; exact hck⟩, ?_⟩
+  rw [e1.2, e2.2, e3.2, e4.2, zpow_one, h2]
+  generalize P.pow x n = X at *
+  have h4 : c * d ^ 2 = a * e ^ 2 := by
+    refine mul_left_cancel₀ (mul_ne_zero (by norm_num : (4 : 𝕜) ≠ 0) hc0) ?_
+    linear_combination (2 * c * d + b * e) * hd + e ^ 2 * hb
+  have h5 : e ^ 2 * (a + b * X + c * X ^ 2) = c * (d + e * X) ^ 2 := by
+    linear_combination -h4 - e * X * hd
+  have h6 : e ^ (2 * k) * (a + b * X + c * X ^ 2) ^ k = c ^ k * (d + e * X) ^ (2 * k) := by
+    rw [zpow_mul, zpow_mul, zpow_ofNat, zpow_ofNat, ← mul_zpow, ← mul_zpow]
+    exact congrArg (· ^ k) h5
+  rw [zpow_add_one₀ hE0]
+  generalize P.pow (a + b * X + c * X ^ 2) p = V
+  generalize (a + b * X + c * X ^ 2) ^ k = T at h6 ⊢
+  generalize (d + e * X) ^ (2 * k) = D at h6 ⊢
+  generalize e ^ (2 * k) = G at h6 ⊢
+  field_simp
+  linear_combination (I.ext.fn "u" [x] * V) * h6
+
+theorem rule5_corrected_v2fractional_real :
+    CRule.HoldsFX rule5_corrected.heads rule5_corrected .real :=
+  ⟨by simp [Supported, rule5_corrected.heads], fun E _ => rule5_corrected_linear (Laws.realWith E)⟩
+
+theorem rule5_corrected_v2fractional_complex :
+    CRule.HoldsFX rule5_corrected.heads rule5_corrected .complex :=
+  ⟨by simp [Supported, rule5_corrected.heads], fun E _ => rule5_corrected_linear (Laws.complexWith E)⟩
+
+end
+
+end OSR.Rubi.S1_2_2_1

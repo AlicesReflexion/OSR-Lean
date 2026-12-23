@@ -247,6 +247,10 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
   `legacyId`, in `Stated.lean`, `Stated2.lean`, or anywhere. If a rule is false, refute it and
   add a variant. If the transcription is wrong, open a
   [rule problem](https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=rule-problem.yml).
+  Only the conditions can change: a theorem should say exactly when the formula holds, and
+  RUBI's tests often only choose between rules. `data/condition-ranges.tsv` lists the rules
+  whose statement has other conditions than RUBI's tests, or whose range was examined, and
+  `python3 scripts/state_rubi_rules.py --write` brings the statement and its note in step.
 - No vacuous proofs. A proof that works because the hypotheses can never hold
   proves nothing. Examples are a variant whose added condition contradicts the
   others, or a v1 proof of a rule whose conditions no integer exponent meets
