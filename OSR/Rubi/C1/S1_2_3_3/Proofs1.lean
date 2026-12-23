@@ -631,24 +631,31 @@ theorem rubi1233r21_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbc0 := K.ne_of_closed_neg_one hbc.self_of_nhds
-  refine ⟨by tauto, fun Φ h1 h2 => ?_⟩
+  have hd : (∀ᶠ x in 𝓝 t, P.powDefined x (2 * n)) ∧
+      ∀ᶠ x in 𝓝 t, ¬a + c * P.pow x (2 * n) = 0 ∨ P.powDefined (a + c * P.pow x (2 * n)) (-1) := by
+    rcases hcs with rfl | rfl
+    · exact ⟨hbb, hbc⟩
+    · exact ⟨hba.mono fun v hv =>
+        (PowerAlg.combo K al (2) (0) (0) (2 * n) hv hv (by push_cast; ring)).1,
+        .of_forall fun v => .inl (by simpa using hbc0)⟩
+  refine ⟨⟨hd, hba, hd⟩, fun Φ h1 h2 => ?_⟩
   refine ((h1.const_mul _).fun_add (h2.const_mul _)).congr_deriv ?_
   have hbaw := al.ne_zero _ _ hba.self_of_nhds
+  have hs2 : P.pow t (2 * n) = P.pow t n ^ 2 := by
+    have h := (PowerAlg.combo K al (2) (0) (0) (2 * n) hba.self_of_nhds hba.self_of_nhds
+      (by push_cast; ring)).2
+    rw [h]
+    simp only [zpow_ofNat, mul_one, pow_zero]
   have hsq : c * P.pow t n2 = c * P.pow t n ^ 2 := by
     rcases hcs with he1 | hc0
-    · have h := (PowerAlg.combo K al (2) (0) (0) (2 * n) hba.self_of_nhds hba.self_of_nhds
-        (by push_cast; ring)).2
-      rw [he1, h]
-      simp only [zpow_ofNat, mul_one, pow_zero]
+    · rw [he1, hs2]
     · simp [hc0]
   rw [hsq] at hbc0 ⊢
-  clear hba hbb hbc h1 h2 hsq hcs
+  rw [hs2]
+  clear hba hbb hbc h1 h2 hsq hs2 hcs hd
   generalize P.pow t n = W2 at *
   generalize hz3 : a + c * W2 ^ 2 = z3 at *
-  generalize hw1 : c * d ^ 2 + a * e ^ 2 = w1 at *
   field_simp
-  subst hz3 hw1
-  ring
 
 theorem rule22_fractional_real : rule22.HoldsF .real :=
   rubi1233r21_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real

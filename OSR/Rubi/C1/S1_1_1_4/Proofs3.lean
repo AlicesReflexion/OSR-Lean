@@ -2447,7 +2447,7 @@ theorem listRule4_real : listRule4.Holds .real := by
     (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
   have h0 := hF.self_of_nhds
   simp [listRule4, Defined, eval, hem, hen, Interp.toInt?_cast] at h0
-  try casesm* _ ∧ _
+  obtain ⟨hpa, hpb⟩ := h0
   have hcm := hcs (.ne (.app2 .add (.var "m") (.int 1)) (.int 0)) (by simp [listRule4])
   have hcb := hcs (.ne (.var "b") (.int 0)) (by simp [listRule4])
   have hcn := hcs (.ne (.app2 .add (.var "m") (.int 2)) (.int 0)) (by simp [listRule4])
@@ -2455,22 +2455,23 @@ theorem listRule4_real : listRule4.Holds .real := by
     (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [listRule4])
   simp [Cond.Holds, Defined, eval, h2] at hcm hcb hcn hcd
   have hc2 := And.intro (And.intro (And.intro hcb hcd) hcm) hcn
+  clear hcm hcb hcn hcd
   try simp only [hem] at hc2
+  have hpa1 : km + 1 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpa2 : km + 2 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpb1 : kn + 1 < 0 → ¬env "c" + env "d" * t = 0 := fun h => hpb (by omega)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp [Defined, eval, hm1, h2, hc2, hem]
   · simp [eval, Ok, Expr.varList, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨(lt_or_ge (km + 1) 0).imp hpa1 id, (lt_or_ge (kn + 1) 0).imp hpb1 id⟩
   · simp [Defined, eval, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨hpa1, hpb1⟩
   · simp [Calc.real, listRule4, eval, Ok, Expr.varList, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨(lt_or_ge (km + 2) 0).imp hpa2 id, (lt_or_ge kn 0).imp hpb id⟩
   · simp [listRule4, Defined, eval, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨hpa2, hpb⟩
   · simp [listRule4, eval, d, hm1, h2, hm11, hn3, hn21, hn31, hem, hqm2, hqm4, hen, hqn2, Interp.toInt?_cast]
-    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := by
-      rcases lt_or_ge (km) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
+    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := (lt_or_ge km 0).imp hpa id
     try rw [show (env "a" + (env "b" * t)) ^ (km + 1) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 1 from by
       have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 1 hz0
       rwa [show km + ((1 : ℕ) : ℤ) = km + 1 by push_cast; ring] at this]
@@ -2478,10 +2479,7 @@ theorem listRule4_real : listRule4.Holds .real := by
       have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 2 hz0
       rwa [show km + ((2 : ℕ) : ℤ) = km + 2 by push_cast; ring] at this]
     try generalize (env "a" + (env "b" * t)) ^ (km) = P0
-    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := by
-      rcases lt_or_ge (kn) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
+    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := (lt_or_ge kn 0).imp hpb id
     try rw [show (env "c" + (env "d" * t)) ^ (kn + 1) = (env "c" + (env "d" * t)) ^ (kn) * (env "c" + (env "d" * t)) ^ 1 from by
       have := Toolkit.zpow_add_natCast_of_divisionRing ((env "c" + (env "d" * t))) (kn) 1 hz1
       rwa [show kn + ((1 : ℕ) : ℤ) = kn + 1 by push_cast; ring] at this]
@@ -2639,7 +2637,7 @@ theorem listRule4_complex : listRule4.Holds .complex := by
     (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
   have h0 := hF.self_of_nhds
   simp [listRule4, Defined, eval, hem, hen, Interp.toInt?_cast] at h0
-  try casesm* _ ∧ _
+  obtain ⟨hpa, hpb⟩ := h0
   have hcm := hcs (.ne (.app2 .add (.var "m") (.int 1)) (.int 0)) (by simp [listRule4])
   have hcb := hcs (.ne (.var "b") (.int 0)) (by simp [listRule4])
   have hcn := hcs (.ne (.app2 .add (.var "m") (.int 2)) (.int 0)) (by simp [listRule4])
@@ -2647,22 +2645,23 @@ theorem listRule4_complex : listRule4.Holds .complex := by
     (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [listRule4])
   simp [Cond.Holds, Defined, eval, h2] at hcm hcb hcn hcd
   have hc2 := And.intro (And.intro (And.intro hcb hcd) hcm) hcn
+  clear hcm hcb hcn hcd
   try simp only [hem] at hc2
+  have hpa1 : km + 1 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpa2 : km + 2 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpb1 : kn + 1 < 0 → ¬env "c" + env "d" * t = 0 := fun h => hpb (by omega)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp [Defined, eval, hm1, h2, hc2, hem]
   · simp [eval, Ok, Expr.varList, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨(lt_or_ge (km + 1) 0).imp hpa1 id, (lt_or_ge (kn + 1) 0).imp hpb1 id⟩
   · simp [Defined, eval, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨hpa1, hpb1⟩
   · simp [Calc.complex, listRule4, eval, Ok, Expr.varList, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨(lt_or_ge (km + 2) 0).imp hpa2 id, (lt_or_ge kn 0).imp hpb id⟩
   · simp [listRule4, Defined, eval, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
+    exact ⟨hpa2, hpb⟩
   · simp [listRule4, eval, d, hm1, h2, hm11, hn3, hn21, hn31, hem, hqm2, hqm4, hen, hqn2, Interp.toInt?_cast]
-    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := by
-      rcases lt_or_ge (km) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
+    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := (lt_or_ge km 0).imp hpa id
     try rw [show (env "a" + (env "b" * t)) ^ (km + 1) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 1 from by
       have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 1 hz0
       rwa [show km + ((1 : ℕ) : ℤ) = km + 1 by push_cast; ring] at this]
@@ -2670,10 +2669,7 @@ theorem listRule4_complex : listRule4.Holds .complex := by
       have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 2 hz0
       rwa [show km + ((2 : ℕ) : ℤ) = km + 2 by push_cast; ring] at this]
     try generalize (env "a" + (env "b" * t)) ^ (km) = P0
-    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := by
-      rcases lt_or_ge (kn) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
+    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := (lt_or_ge kn 0).imp hpb id
     try rw [show (env "c" + (env "d" * t)) ^ (kn + 1) = (env "c" + (env "d" * t)) ^ (kn) * (env "c" + (env "d" * t)) ^ 1 from by
       have := Toolkit.zpow_add_natCast_of_divisionRing ((env "c" + (env "d" * t))) (kn) 1 hz1
       rwa [show kn + ((1 : ℕ) : ℤ) = kn + 1 by push_cast; ring] at this]
