@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -1192,7 +1193,15 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   subst eD1 eD2
   ring
 
-theorem rule9_fractional_real : rule9.HoldsF .real := rule9_reduction Laws.real .real
+theorem rule9_v2fractional_real : CRule.HoldsFX rule9.heads rule9 .real :=
+  ⟨by simp [Supported, rule9.heads], fun E _ =>
+    rule9_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule9.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule9_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 theorem rule12_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
     AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
@@ -1230,7 +1239,15 @@ theorem rule12_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   subst eD1
   ring
 
-theorem rule12_fractional_real : rule12.HoldsF .real := rule12_reduction Laws.real .real
+theorem rule12_v2fractional_real : CRule.HoldsFX rule12.heads rule12 .real :=
+  ⟨by simp [Supported, rule12.heads], fun E _ =>
+    rule12_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule12.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule12_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 end
 

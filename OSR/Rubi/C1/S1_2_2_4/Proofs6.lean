@@ -1055,7 +1055,7 @@ variable [CharZero 𝕜]
 
 /-- 1.2.2.4 #63: splitting into two integrals. -/
 theorem rubi1224r63_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
+    (ic : InvCalc I) :
     AntiderivRecHoldsF I P "x" listRule63.conditions
       listRule63.body listRule63.result
       listRule63.integrals := by
@@ -1066,9 +1066,7 @@ theorem rubi1224r63_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, hn2, ⟨hn3, ho1⟩, he1⟩ := hcs
-  have hn3 := K.ne_of_closed_neg_one hn3
-  have ho1n := oc.ne _ _ ho1
+  obtain ⟨hk1, hk2⟩ := hcs
   have hba2 := ic.root_sq _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -1091,15 +1089,14 @@ theorem rubi1224r63_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem listRule63_fractional_real : listRule63.HoldsF .real :=
-  rubi1224r63_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
+  rubi1224r63_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real
 
 theorem listRule63_fractional_complex : listRule63.HoldsF .complex :=
   rubi1224r63_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    OrdCalc.complex
 
 /-- 1.2.2.4 #64: splitting into two integrals. -/
 theorem rubi1224r64_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
+    (ic : InvCalc I) :
     AntiderivRecHoldsF I P "x" listRule64.conditions
       listRule64.body listRule64.result
       listRule64.integrals := by
@@ -1110,9 +1107,7 @@ theorem rubi1224r64_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ⟨hn2, ho1⟩, he1⟩ := hcs
-  have hn2 := K.ne_of_closed_neg_one hn2
-  have ho1n := oc.ne _ _ ho1
+  obtain ⟨hk1, hk2⟩ := hcs
   have hba2 := ic.root_sq _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -1134,15 +1129,14 @@ theorem rubi1224r64_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem listRule64_fractional_real : listRule64.HoldsF .real :=
-  rubi1224r64_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
+  rubi1224r64_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real
 
 theorem listRule64_fractional_complex : listRule64.HoldsF .complex :=
   rubi1224r64_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    OrdCalc.complex
 
 /-- 1.2.2.4 #65: splitting into two integrals. -/
 theorem rubi1224r65_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
+    (ic : InvCalc I) :
     AntiderivRecHoldsF I P "x" listRule65.conditions
       listRule65.body listRule65.result
       listRule65.integrals := by
@@ -1153,9 +1147,7 @@ theorem rubi1224r65_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ⟨hn2, ho1⟩, he1⟩ := hcs
-  have hn2 := K.ne_of_closed_neg_one hn2
-  have ho1n := oc.ne _ _ ho1
+  have hk1 := hcs
   have hba2 := ic.root_sq _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -1177,15 +1169,14 @@ theorem rubi1224r65_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem listRule65_fractional_real : listRule65.HoldsF .real :=
-  rubi1224r65_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
+  rubi1224r65_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real
 
 theorem listRule65_fractional_complex : listRule65.HoldsF .complex :=
   rubi1224r65_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    OrdCalc.complex
 
 /-- 1.2.2.4 #66: splitting into two integrals. -/
 theorem rubi1224r66_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
+    (ic : InvCalc I) :
     AntiderivRecHoldsF I P "x" listRule66.conditions
       listRule66.body listRule66.result
       listRule66.integrals := by
@@ -1196,9 +1187,7 @@ theorem rubi1224r66_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨⟨hn1, ho1⟩, he1⟩ := hcs
-  have hn1 := K.ne_of_closed_neg_one hn1
-  have ho1n := oc.ne _ _ ho1
+  have hk1 := hcs
   have hba2 := ic.root_sq _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -1219,11 +1208,10 @@ theorem rubi1224r66_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem listRule66_fractional_real : listRule66.HoldsF .real :=
-  rubi1224r66_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
+  rubi1224r66_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real
 
 theorem listRule66_fractional_complex : listRule66.HoldsF .complex :=
   rubi1224r66_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    OrdCalc.complex
 
 end
 

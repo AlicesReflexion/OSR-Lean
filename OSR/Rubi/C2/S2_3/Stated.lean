@@ -1240,9 +1240,7 @@ def rule110 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))))) (.var "n")) (.pow (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") (.var "x"))) (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "F", "c", "d", "e", "f", "g", "n", "A", "B", "C"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "e")) (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "C")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))))) (.int 0),
-    .or (.nint (.var "n")) (.ge (.int 0) (.var "n"))]
+  conditions := []
   priority := 203417
   description := "RUBI 2.3 #88"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:88" "2 Exponentials/2.3 Miscellaneous exponentials.m#88"
@@ -1255,9 +1253,7 @@ def rule111 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.app2 .mul (.var "c") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2))) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2)) (.int (-1))))))) (.var "n")) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "C") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "F", "c", "d", "e", "f", "g", "n", "A", "C"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
-    .or (.nint (.var "n")) (.ge (.int 0) (.var "n"))]
+  conditions := []
   priority := 203418
   description := "RUBI 2.3 #89"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:89" "2 Exponentials/2.3 Miscellaneous exponentials.m#89"

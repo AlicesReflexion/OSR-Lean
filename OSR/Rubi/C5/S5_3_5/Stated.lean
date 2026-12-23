@@ -376,7 +376,7 @@ def rule3 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p")))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206348
   description := "RUBI 5.3.5 #3"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:3" "5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p.m#3"
@@ -389,7 +389,7 @@ def rule4 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p")))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206349
   description := "RUBI 5.3.5 #4"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:4" "5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p.m#4"
@@ -402,7 +402,7 @@ def rule11 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p"))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206356
   description := "RUBI 5.3.5 #11"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:11" "5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p.m#11"
@@ -415,7 +415,7 @@ def rule12 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206357
   description := "RUBI 5.3.5 #12"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p:12" "5 Inverse trig functions/5.3 Inverse tangent/5.3.5 u (a+b arctan(c+d x))^p.m#12"

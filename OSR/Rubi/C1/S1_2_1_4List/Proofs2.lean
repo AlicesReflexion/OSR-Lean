@@ -93,14 +93,13 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-omit [CharZero 𝕜] in
 /-- 1.2.1.4 #38: rewriting as the same integral. -/
 theorem rubi1214r38_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule38.conditions
       listRule38.body listRule38.result
       listRule38.integrals := by
-  intro env hcs t hF
-  simp [listRule38, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule38, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
@@ -112,14 +111,13 @@ theorem listRule38_fractional_real : listRule38.HoldsF .real :=
 theorem listRule38_fractional_complex : listRule38.HoldsF .complex :=
   rubi1214r38_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.2.1.4 #40: rewriting as the same integral. -/
 theorem rubi1214r40_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule40.conditions
       listRule40.body listRule40.result
       listRule40.integrals := by
-  intro env hcs t hF
-  simp [listRule40, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule40, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
     "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *

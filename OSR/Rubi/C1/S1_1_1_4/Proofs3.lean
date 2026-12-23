@@ -100,21 +100,6 @@ def listRule16_nondegenerate : CRule where
   description := "RUBI 1.1.1.4 #16"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:16" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#16"
 
-/-- integration.rubi_1_1_1_4_r4 with non-degeneracy conditions (numerically checked) -/
-def listRule4_nondegenerate : CRule where
-  id := "integration.rubi_1_1_1_4_r4_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:4"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 3)) (.var "c")) (.var "e")) (.var "g")) (.app2 .add (.var "m") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 3))) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.var "h")) (.var "m")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.var "n")) (.int 4)))))) (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.var "x"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1))))) (.var "I1")))
-  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 2))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "h", "m", "n"]
-  conditions := [.or (.gt (.int (-2)) (.var "m")) (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)) (.int 0)),
-    .or (.gt (.int (-2)) (.var "m")) (.ge (.var "n") (.int (-2))),
-    .ne (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int 0)]
-  priority := 18630
-  description := "RUBI 1.1.1.4 #4"
-  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:4" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q.m#4"
-
 /-- integration.rubi_1_1_1_4_r8 with non-degeneracy conditions (numerically checked) -/
 def listRule8_nondegenerate : CRule where
   id := "integration.rubi_1_1_1_4_r8_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:8"
@@ -1353,385 +1338,7 @@ section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
 
 set_option maxHeartbeats 1000000 in
-/-- RUBI listRule4_nondegenerate: explicit term by the symbolic derivative. -/
-theorem listRule4_nondegenerate_real : listRule4_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" listRule4_nondegenerate.conditions listRule4_nondegenerate.body listRule4_nondegenerate.result listRule4_nondegenerate.integrals
-  have hm1 : Interp.real.toInt? (-1 : ℝ) = some (-1) := by simpa using Interp.toInt?_cast Interp.real (-1)
-  have hm2 : Interp.real.toInt? (-2 : ℝ) = some (-2) := by simpa using Interp.toInt?_cast Interp.real (-2)
-  have h2 : Interp.real.toInt? (2 : ℝ) = some 2 := by simpa using Interp.toInt?_cast Interp.real 2
-  have hm11 : Interp.real.toInt? (-1 + -1 : ℝ) = some (-2) := by
-    rw [show (-1 + -1 : ℝ) = -2 by norm_num]; exact hm2
-  have hn1 : Interp.real.toInt? (1 : ℝ) = some 1 := by simpa using Interp.toInt?_cast Interp.real 1
-  have hn3 : Interp.real.toInt? (3 : ℝ) = some 3 := by simpa using Interp.toInt?_cast Interp.real 3
-  have hn21 : Interp.real.toInt? (2 + -1 : ℝ) = some 1 := by rw [show (2 + -1 : ℝ) = 1 by norm_num]; exact hn1
-  have hn31 : Interp.real.toInt? (3 + -1 : ℝ) = some 2 := by rw [show (3 + -1 : ℝ) = 2 by norm_num]; exact h2
-  have hn32 : Interp.real.toInt? (3 + -2 : ℝ) = some 1 := by rw [show (3 + -2 : ℝ) = 1 by norm_num]; exact hn1
-  have hn10 : Interp.real.toInt? (1 + -1 : ℝ) = some 0 := by simpa using Interp.toInt?_cast Interp.real 0
-  have dln : ∀ z : ℝ, Interp.real.lnDefined z ↔ 0 < z := fun _ => Iff.rfl
-  have dtan : ∀ z : ℝ, Interp.real.tanDefined z ↔ Real.cos z ≠ 0 := fun _ => Iff.rfl
-  have dasin : ∀ z : ℝ, Interp.real.fnDefined .arcsin z ↔ -1 ≤ z ∧ z ≤ 1 := fun _ => Iff.rfl
-  have dacos : ∀ z : ℝ, Interp.real.fnDefined .arccos z ↔ -1 ≤ z ∧ z ≤ 1 := fun _ => Iff.rfl
-  refine antiderivRec_open Calc.real _ (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 3)) (.var "c")) (.var "e")) (.var "g")) (.app2 .add (.var "m") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 3))) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.var "h")) (.var "m")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.var "n")) (.int 4)))))) (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.var "x"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (listRule4_nondegenerate.integrals.head!.2) (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1))))) (by decide) (by decide) (by decide) ?_
-  intro env hcs t hF
-  rcases hkm : Interp.real.toInt? (env "m") with _ | km
-  · exfalso
-    have h0 := hF.self_of_nhds
-    simp [listRule4_nondegenerate, Defined, eval, hkm] at h0
-  have hem : env "m" = (km : ℝ) := (Interp.real.toInt?_eq _ _).1 hkm
-  have hom1 : Interp.real.toInt? ((-1 : ℝ) + (km : ℝ)) = some (-1 + km) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm1 : Interp.real.toInt? ((km : ℝ) + (-1 : ℝ)) = some (km + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hom2 : Interp.real.toInt? ((1 : ℝ) + (km : ℝ)) = some (1 + km) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm2 : Interp.real.toInt? ((km : ℝ) + (1 : ℝ)) = some (km + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hom3 : Interp.real.toInt? ((-2 : ℝ) + (km : ℝ)) = some (-2 + km) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm3 : Interp.real.toInt? ((km : ℝ) + (-2 : ℝ)) = some (km + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hom4 : Interp.real.toInt? ((2 : ℝ) + (km : ℝ)) = some (2 + km) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm4 : Interp.real.toInt? ((km : ℝ) + (2 : ℝ)) = some (km + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsm1 : Interp.real.toInt? ((km : ℝ) - 1) = some (km - 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsm2 : Interp.real.toInt? ((km : ℝ) - 2) = some (km - 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm00 : Interp.real.toInt? ((km : ℝ) + -2 + -2) = some (km + -2 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm01 : Interp.real.toInt? ((km : ℝ) + -2 + -1) = some (km + -2 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm02 : Interp.real.toInt? ((km : ℝ) + -2 + 1) = some (km + -2 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm03 : Interp.real.toInt? ((km : ℝ) + -2 + 2) = some (km + -2 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm10 : Interp.real.toInt? ((km : ℝ) + -1 + -2) = some (km + -1 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm11 : Interp.real.toInt? ((km : ℝ) + -1 + -1) = some (km + -1 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm12 : Interp.real.toInt? ((km : ℝ) + -1 + 1) = some (km + -1 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm13 : Interp.real.toInt? ((km : ℝ) + -1 + 2) = some (km + -1 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm20 : Interp.real.toInt? ((km : ℝ) + 1 + -2) = some (km + 1 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm21 : Interp.real.toInt? ((km : ℝ) + 1 + -1) = some (km + 1 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm22 : Interp.real.toInt? ((km : ℝ) + 1 + 1) = some (km + 1 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm23 : Interp.real.toInt? ((km : ℝ) + 1 + 2) = some (km + 1 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm30 : Interp.real.toInt? ((km : ℝ) + 2 + -2) = some (km + 2 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm31 : Interp.real.toInt? ((km : ℝ) + 2 + -1) = some (km + 2 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm32 : Interp.real.toInt? ((km : ℝ) + 2 + 1) = some (km + 2 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm33 : Interp.real.toInt? ((km : ℝ) + 2 + 2) = some (km + 2 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hkmp1 : Interp.real.toInt? (env "m" + 1) = some (km + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  have hkmp2 : Interp.real.toInt? (env "m" + 2) = some (km + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  have hkmm1 : Interp.real.toInt? (env "m" + -1) = some (km + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  have hkmm2 : Interp.real.toInt? (env "m" + -2) = some (km + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  rcases hkn : Interp.real.toInt? (env "n") with _ | kn
-  · exfalso
-    have h0 := hF.self_of_nhds
-    simp [listRule4_nondegenerate, Defined, eval, hkn] at h0
-  have hen : env "n" = (kn : ℝ) := (Interp.real.toInt?_eq _ _).1 hkn
-  have hon1 : Interp.real.toInt? ((-1 : ℝ) + (kn : ℝ)) = some (-1 + kn) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn1 : Interp.real.toInt? ((kn : ℝ) + (-1 : ℝ)) = some (kn + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hon2 : Interp.real.toInt? ((1 : ℝ) + (kn : ℝ)) = some (1 + kn) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn2 : Interp.real.toInt? ((kn : ℝ) + (1 : ℝ)) = some (kn + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hon3 : Interp.real.toInt? ((-2 : ℝ) + (kn : ℝ)) = some (-2 + kn) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn3 : Interp.real.toInt? ((kn : ℝ) + (-2 : ℝ)) = some (kn + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hon4 : Interp.real.toInt? ((2 : ℝ) + (kn : ℝ)) = some (2 + kn) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn4 : Interp.real.toInt? ((kn : ℝ) + (2 : ℝ)) = some (kn + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsn1 : Interp.real.toInt? ((kn : ℝ) - 1) = some (kn - 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsn2 : Interp.real.toInt? ((kn : ℝ) - 2) = some (kn - 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn00 : Interp.real.toInt? ((kn : ℝ) + -2 + -2) = some (kn + -2 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn01 : Interp.real.toInt? ((kn : ℝ) + -2 + -1) = some (kn + -2 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn02 : Interp.real.toInt? ((kn : ℝ) + -2 + 1) = some (kn + -2 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn03 : Interp.real.toInt? ((kn : ℝ) + -2 + 2) = some (kn + -2 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn10 : Interp.real.toInt? ((kn : ℝ) + -1 + -2) = some (kn + -1 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn11 : Interp.real.toInt? ((kn : ℝ) + -1 + -1) = some (kn + -1 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn12 : Interp.real.toInt? ((kn : ℝ) + -1 + 1) = some (kn + -1 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn13 : Interp.real.toInt? ((kn : ℝ) + -1 + 2) = some (kn + -1 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn20 : Interp.real.toInt? ((kn : ℝ) + 1 + -2) = some (kn + 1 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn21 : Interp.real.toInt? ((kn : ℝ) + 1 + -1) = some (kn + 1 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn22 : Interp.real.toInt? ((kn : ℝ) + 1 + 1) = some (kn + 1 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn23 : Interp.real.toInt? ((kn : ℝ) + 1 + 2) = some (kn + 1 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn30 : Interp.real.toInt? ((kn : ℝ) + 2 + -2) = some (kn + 2 + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn31 : Interp.real.toInt? ((kn : ℝ) + 2 + -1) = some (kn + 2 + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn32 : Interp.real.toInt? ((kn : ℝ) + 2 + 1) = some (kn + 2 + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn33 : Interp.real.toInt? ((kn : ℝ) + 2 + 2) = some (kn + 2 + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
-  have hknp1 : Interp.real.toInt? (env "n" + 1) = some (kn + 1) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have hknp2 : Interp.real.toInt? (env "n" + 2) = some (kn + 2) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have hknm1 : Interp.real.toInt? (env "n" + -1) = some (kn + -1) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have hknm2 : Interp.real.toInt? (env "n" + -2) = some (kn + -2) :=
-    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have h0 := hF.self_of_nhds
-  simp [listRule4_nondegenerate, Defined, eval, hem, hen, Interp.toInt?_cast] at h0
-  try casesm* _ ∧ _
-  have hc2 := hcs (.ne (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int 0)) (by simp [listRule4_nondegenerate])
-  simp [Cond.Holds, Defined, eval, h2] at hc2
-  try simp only [hem] at hc2
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [Defined, eval, hm1, h2, hc2, hem]
-  · simp [eval, Ok, Expr.varList, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [Defined, eval, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [Calc.real, listRule4_nondegenerate, eval, Ok, Expr.varList, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [listRule4_nondegenerate, Defined, eval, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [listRule4_nondegenerate, eval, d, hm1, h2, hm11, hn3, hn21, hn31, hem, hqm2, hqm4, hen, hqn2, Interp.toInt?_cast]
-    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := by
-      rcases lt_or_ge (km) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
-    try rw [show (env "a" + (env "b" * t)) ^ (km + 1) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 1 from by
-      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 1 hz0
-      rwa [show km + ((1 : ℕ) : ℤ) = km + 1 by push_cast; ring] at this]
-    try rw [show (env "a" + (env "b" * t)) ^ (km + 2) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 2 from by
-      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 2 hz0
-      rwa [show km + ((2 : ℕ) : ℤ) = km + 2 by push_cast; ring] at this]
-    try generalize (env "a" + (env "b" * t)) ^ (km) = P0
-    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := by
-      rcases lt_or_ge (kn) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
-    try rw [show (env "c" + (env "d" * t)) ^ (kn + 1) = (env "c" + (env "d" * t)) ^ (kn) * (env "c" + (env "d" * t)) ^ 1 from by
-      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "c" + (env "d" * t))) (kn) 1 hz1
-      rwa [show kn + ((1 : ℕ) : ℤ) = kn + 1 by push_cast; ring] at this]
-    try generalize (env "c" + (env "d" * t)) ^ (kn) = P1
-    try casesm* _ ∧ _
-    field_simp
-    ring1
-
 set_option maxHeartbeats 1000000 in
-/-- RUBI listRule4_nondegenerate: explicit term by the symbolic derivative. -/
-theorem listRule4_nondegenerate_complex : listRule4_nondegenerate.Holds .complex := by
-  show AntiderivRecHolds Interp.complex "x" listRule4_nondegenerate.conditions listRule4_nondegenerate.body listRule4_nondegenerate.result listRule4_nondegenerate.integrals
-  have hm1 : Interp.complex.toInt? (-1 : ℂ) = some (-1) := by simpa using Interp.toInt?_cast Interp.complex (-1)
-  have hm2 : Interp.complex.toInt? (-2 : ℂ) = some (-2) := by simpa using Interp.toInt?_cast Interp.complex (-2)
-  have h2 : Interp.complex.toInt? (2 : ℂ) = some 2 := by simpa using Interp.toInt?_cast Interp.complex 2
-  have hm11 : Interp.complex.toInt? (-1 + -1 : ℂ) = some (-2) := by
-    rw [show (-1 + -1 : ℂ) = -2 by norm_num]; exact hm2
-  have hn1 : Interp.complex.toInt? (1 : ℂ) = some 1 := by simpa using Interp.toInt?_cast Interp.complex 1
-  have hn3 : Interp.complex.toInt? (3 : ℂ) = some 3 := by simpa using Interp.toInt?_cast Interp.complex 3
-  have hn21 : Interp.complex.toInt? (2 + -1 : ℂ) = some 1 := by rw [show (2 + -1 : ℂ) = 1 by norm_num]; exact hn1
-  have hn31 : Interp.complex.toInt? (3 + -1 : ℂ) = some 2 := by rw [show (3 + -1 : ℂ) = 2 by norm_num]; exact h2
-  have hn32 : Interp.complex.toInt? (3 + -2 : ℂ) = some 1 := by rw [show (3 + -2 : ℂ) = 1 by norm_num]; exact hn1
-  have hn10 : Interp.complex.toInt? (1 + -1 : ℂ) = some 0 := by simpa using Interp.toInt?_cast Interp.complex 0
-  have dln : ∀ z : ℂ, Interp.complex.lnDefined z ↔ z ≠ 0 := fun _ => Iff.rfl
-  have dtan : ∀ z : ℂ, Interp.complex.tanDefined z ↔ Complex.cos z ≠ 0 := fun _ => Iff.rfl
-  refine antiderivRec_open Calc.complex _ (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 3)) (.var "c")) (.var "e")) (.var "g")) (.app2 .add (.var "m") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 3))) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.var "h")) (.var "m")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.var "n")) (.int 4)))))) (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.var "x"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (listRule4_nondegenerate.integrals.head!.2) (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1))))) (by decide) (by decide) (by decide) ?_
-  intro env hcs t hF
-  rcases hkm : Interp.complex.toInt? (env "m") with _ | km
-  · exfalso
-    have h0 := hF.self_of_nhds
-    simp [listRule4_nondegenerate, Defined, eval, hkm] at h0
-  have hem : env "m" = (km : ℂ) := (Interp.complex.toInt?_eq _ _).1 hkm
-  have hom1 : Interp.complex.toInt? ((-1 : ℂ) + (km : ℂ)) = some (-1 + km) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm1 : Interp.complex.toInt? ((km : ℂ) + (-1 : ℂ)) = some (km + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hom2 : Interp.complex.toInt? ((1 : ℂ) + (km : ℂ)) = some (1 + km) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm2 : Interp.complex.toInt? ((km : ℂ) + (1 : ℂ)) = some (km + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hom3 : Interp.complex.toInt? ((-2 : ℂ) + (km : ℂ)) = some (-2 + km) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm3 : Interp.complex.toInt? ((km : ℂ) + (-2 : ℂ)) = some (km + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hom4 : Interp.complex.toInt? ((2 : ℂ) + (km : ℂ)) = some (2 + km) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqm4 : Interp.complex.toInt? ((km : ℂ) + (2 : ℂ)) = some (km + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsm1 : Interp.complex.toInt? ((km : ℂ) - 1) = some (km - 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsm2 : Interp.complex.toInt? ((km : ℂ) - 2) = some (km - 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm00 : Interp.complex.toInt? ((km : ℂ) + -2 + -2) = some (km + -2 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm01 : Interp.complex.toInt? ((km : ℂ) + -2 + -1) = some (km + -2 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm02 : Interp.complex.toInt? ((km : ℂ) + -2 + 1) = some (km + -2 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm03 : Interp.complex.toInt? ((km : ℂ) + -2 + 2) = some (km + -2 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm10 : Interp.complex.toInt? ((km : ℂ) + -1 + -2) = some (km + -1 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm11 : Interp.complex.toInt? ((km : ℂ) + -1 + -1) = some (km + -1 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm12 : Interp.complex.toInt? ((km : ℂ) + -1 + 1) = some (km + -1 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm13 : Interp.complex.toInt? ((km : ℂ) + -1 + 2) = some (km + -1 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm20 : Interp.complex.toInt? ((km : ℂ) + 1 + -2) = some (km + 1 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm21 : Interp.complex.toInt? ((km : ℂ) + 1 + -1) = some (km + 1 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm22 : Interp.complex.toInt? ((km : ℂ) + 1 + 1) = some (km + 1 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm23 : Interp.complex.toInt? ((km : ℂ) + 1 + 2) = some (km + 1 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm30 : Interp.complex.toInt? ((km : ℂ) + 2 + -2) = some (km + 2 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm31 : Interp.complex.toInt? ((km : ℂ) + 2 + -1) = some (km + 2 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm32 : Interp.complex.toInt? ((km : ℂ) + 2 + 1) = some (km + 2 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwm33 : Interp.complex.toInt? ((km : ℂ) + 2 + 2) = some (km + 2 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hkmp1 : Interp.complex.toInt? (env "m" + 1) = some (km + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  have hkmp2 : Interp.complex.toInt? (env "m" + 2) = some (km + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  have hkmm1 : Interp.complex.toInt? (env "m" + -1) = some (km + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  have hkmm2 : Interp.complex.toInt? (env "m" + -2) = some (km + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
-  rcases hkn : Interp.complex.toInt? (env "n") with _ | kn
-  · exfalso
-    have h0 := hF.self_of_nhds
-    simp [listRule4_nondegenerate, Defined, eval, hkn] at h0
-  have hen : env "n" = (kn : ℂ) := (Interp.complex.toInt?_eq _ _).1 hkn
-  have hon1 : Interp.complex.toInt? ((-1 : ℂ) + (kn : ℂ)) = some (-1 + kn) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn1 : Interp.complex.toInt? ((kn : ℂ) + (-1 : ℂ)) = some (kn + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hon2 : Interp.complex.toInt? ((1 : ℂ) + (kn : ℂ)) = some (1 + kn) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn2 : Interp.complex.toInt? ((kn : ℂ) + (1 : ℂ)) = some (kn + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hon3 : Interp.complex.toInt? ((-2 : ℂ) + (kn : ℂ)) = some (-2 + kn) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn3 : Interp.complex.toInt? ((kn : ℂ) + (-2 : ℂ)) = some (kn + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hon4 : Interp.complex.toInt? ((2 : ℂ) + (kn : ℂ)) = some (2 + kn) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hqn4 : Interp.complex.toInt? ((kn : ℂ) + (2 : ℂ)) = some (kn + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsn1 : Interp.complex.toInt? ((kn : ℂ) - 1) = some (kn - 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hsn2 : Interp.complex.toInt? ((kn : ℂ) - 2) = some (kn - 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn00 : Interp.complex.toInt? ((kn : ℂ) + -2 + -2) = some (kn + -2 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn01 : Interp.complex.toInt? ((kn : ℂ) + -2 + -1) = some (kn + -2 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn02 : Interp.complex.toInt? ((kn : ℂ) + -2 + 1) = some (kn + -2 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn03 : Interp.complex.toInt? ((kn : ℂ) + -2 + 2) = some (kn + -2 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn10 : Interp.complex.toInt? ((kn : ℂ) + -1 + -2) = some (kn + -1 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn11 : Interp.complex.toInt? ((kn : ℂ) + -1 + -1) = some (kn + -1 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn12 : Interp.complex.toInt? ((kn : ℂ) + -1 + 1) = some (kn + -1 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn13 : Interp.complex.toInt? ((kn : ℂ) + -1 + 2) = some (kn + -1 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn20 : Interp.complex.toInt? ((kn : ℂ) + 1 + -2) = some (kn + 1 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn21 : Interp.complex.toInt? ((kn : ℂ) + 1 + -1) = some (kn + 1 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn22 : Interp.complex.toInt? ((kn : ℂ) + 1 + 1) = some (kn + 1 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn23 : Interp.complex.toInt? ((kn : ℂ) + 1 + 2) = some (kn + 1 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn30 : Interp.complex.toInt? ((kn : ℂ) + 2 + -2) = some (kn + 2 + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn31 : Interp.complex.toInt? ((kn : ℂ) + 2 + -1) = some (kn + 2 + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn32 : Interp.complex.toInt? ((kn : ℂ) + 2 + 1) = some (kn + 2 + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hwn33 : Interp.complex.toInt? ((kn : ℂ) + 2 + 2) = some (kn + 2 + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
-  have hknp1 : Interp.complex.toInt? (env "n" + 1) = some (kn + 1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have hknp2 : Interp.complex.toInt? (env "n" + 2) = some (kn + 2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have hknm1 : Interp.complex.toInt? (env "n" + -1) = some (kn + -1) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have hknm2 : Interp.complex.toInt? (env "n" + -2) = some (kn + -2) :=
-    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
-  have h0 := hF.self_of_nhds
-  simp [listRule4_nondegenerate, Defined, eval, hem, hen, Interp.toInt?_cast] at h0
-  try casesm* _ ∧ _
-  have hc2 := hcs (.ne (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int 0)) (by simp [listRule4_nondegenerate])
-  simp [Cond.Holds, Defined, eval, h2] at hc2
-  try simp only [hem] at hc2
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [Defined, eval, hm1, h2, hc2, hem]
-  · simp [eval, Ok, Expr.varList, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [Defined, eval, hm1, h2, hc2, hem, hqm2, hen, hqn2]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [Calc.complex, listRule4_nondegenerate, eval, Ok, Expr.varList, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [listRule4_nondegenerate, Defined, eval, hem, hqm4, hen, Interp.toInt?_cast]
-    rcases lt_or_ge km 0 with hsm | hsm <;> rcases lt_or_ge kn 0 with hsn | hsn <;> ((try have : km + -2 < 0 := by omega); (try have : -2 ≤ km := by omega); (try have : ¬ km < -2 := by omega); (try have : km + -1 < 0 := by omega); (try have : -1 ≤ km := by omega); (try have : ¬ km < -1 := by omega); (try have : km + 0 < 0 := by omega); (try have : 0 ≤ km + 0 := by omega); (try have : 0 ≤ km := by omega); (try have : km < 0 := by omega); (try have : ¬ km < 0 := by omega); (try have : ¬ km + 0 < 0 := by omega); (try have : 0 ≤ km + 1 := by omega); (try have : km < 1 := by omega); (try have : ¬ km + 1 < 0 := by omega); (try have : 0 ≤ km + 2 := by omega); (try have : km < 2 := by omega); (try have : ¬ km + 2 < 0 := by omega); (try have : kn + -2 < 0 := by omega); (try have : -2 ≤ kn := by omega); (try have : ¬ kn < -2 := by omega); (try have : kn + -1 < 0 := by omega); (try have : -1 ≤ kn := by omega); (try have : ¬ kn < -1 := by omega); (try have : kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 0 := by omega); (try have : 0 ≤ kn := by omega); (try have : kn < 0 := by omega); (try have : ¬ kn < 0 := by omega); (try have : ¬ kn + 0 < 0 := by omega); (try have : 0 ≤ kn + 1 := by omega); (try have : kn < 1 := by omega); (try have : ¬ kn + 1 < 0 := by omega); (try have : 0 ≤ kn + 2 := by omega); (try have : kn < 2 := by omega); (try have : ¬ kn + 2 < 0 := by omega)) <;> simp_all
-  · simp [listRule4_nondegenerate, eval, d, hm1, h2, hm11, hn3, hn21, hn31, hem, hqm2, hqm4, hen, hqn2, Interp.toInt?_cast]
-    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := by
-      rcases lt_or_ge (km) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
-    try rw [show (env "a" + (env "b" * t)) ^ (km + 1) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 1 from by
-      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 1 hz0
-      rwa [show km + ((1 : ℕ) : ℤ) = km + 1 by push_cast; ring] at this]
-    try rw [show (env "a" + (env "b" * t)) ^ (km + 2) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 2 from by
-      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 2 hz0
-      rwa [show km + ((2 : ℕ) : ℤ) = km + 2 by push_cast; ring] at this]
-    try generalize (env "a" + (env "b" * t)) ^ (km) = P0
-    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := by
-      rcases lt_or_ge (kn) 0 with hzz | hzz
-      · left; simp_all
-      · exact Or.inr hzz
-    try rw [show (env "c" + (env "d" * t)) ^ (kn + 1) = (env "c" + (env "d" * t)) ^ (kn) * (env "c" + (env "d" * t)) ^ 1 from by
-      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "c" + (env "d" * t))) (kn) 1 hz1
-      rwa [show kn + ((1 : ℕ) : ℤ) = kn + 1 by push_cast; ring] at this]
-    try generalize (env "c" + (env "d" * t)) ^ (kn) = P1
-    try casesm* _ ∧ _
-    field_simp
-    ring1
-
 end
 
 section
@@ -2644,26 +2251,25 @@ theorem listRule3_nondegenerate_fractional_real : listRule3_nondegenerate.HoldsF
 theorem listRule3_nondegenerate_fractional_complex : listRule3_nondegenerate.HoldsF .complex :=
   rubi1114r3Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.1.1.4 #4: raising the exponent of `a + b x` by two. -/
-theorem rubi1114r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" listRule4_nondegenerate.conditions
-      listRule4_nondegenerate.body
-      listRule4_nondegenerate.result listRule4_nondegenerate.integrals := by
+theorem rubi1114r4_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule4.conditions
+      listRule4.body
+      listRule4.result listRule4.integrals := by
   intro env hcs t hF
-  simp [listRule4_nondegenerate, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [listRule4, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "h" = h, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨-, -, hk⟩ := hcs
-  obtain ⟨⟨⟨hb, hs0⟩, hm⟩, hn⟩ := id hk
+  obtain ⟨hm, hb, hn, hs0⟩ := hcs
+  have hk := And.intro (And.intro (And.intro (pow_ne_zero 2 hb) (pow_ne_zero 2 hs0)) hm) hn
   obtain ⟨hA, hC⟩ := hF
   have hA0 := K.ne_zero _ _ hA.self_of_nhds
   have hC0 := K.ne_zero _ _ hC.self_of_nhds
   have hAi := hA.mono fun x h => K.defined_add_one h
   have hCi := hC.mono fun x h => K.defined_add_one h
   refine ⟨⟨hA.mono fun x h => K.defined_add_two h, hC⟩,
-    fun Φ h1 => ⟨⟨⟨⟨Or.inl hk, hAi⟩, hCi⟩, Or.inl hb, Or.inl hk⟩, ?_⟩⟩
+    fun Φ h1 => ⟨⟨⟨⟨Or.inl hk, hAi⟩, hCi⟩, Or.inl (pow_ne_zero 2 hb), Or.inl hk⟩, ?_⟩⟩
   refine (((((((hasDerivAt_id' t).const_mul _).const_add _).mul_const _).mul
     (K.hasDerivAt_affine hAi.self_of_nhds)).mul (K.hasDerivAt_affine hCi.self_of_nhds)).add
       (h1.const_mul _)).congr_deriv ?_
@@ -2672,8 +2278,6 @@ theorem rubi1114r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   rw [K.pow_add_one m hA0, K.pow_add_two m hA0, K.pow_add_one n hC0]
   generalize P.pow (a + b * t) m = U
   generalize P.pow (c + d * t) n = V
-  have hb1 : b ≠ 0 := fun h => hb (by rw [h]; ring)
-  have hs1 : b * c + -(a * d) ≠ 0 := fun h => hs0 (by rw [h]; ring)
   generalize hs : b * c + -(a * d) = s at *
   generalize hz : a + b * t = z at hA0 ⊢
   generalize hw : c + d * t = w at hC0 ⊢
@@ -2681,11 +2285,398 @@ theorem rubi1114r4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   subst hs hz hw
   ring
 
-theorem listRule4_nondegenerate_fractional_real : listRule4_nondegenerate.HoldsF .real :=
-  rubi1114r4Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real
+theorem listRule4_fractional_real : listRule4.HoldsF .real :=
+  rubi1114r4_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule4_nondegenerate_fractional_complex : listRule4_nondegenerate.HoldsF .complex :=
-  rubi1114r4Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+theorem listRule4_fractional_complex : listRule4.HoldsF .complex :=
+  rubi1114r4_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
+
+theorem listRule4_real : listRule4.Holds .real := by
+  show AntiderivRecHolds Interp.real "x" listRule4.conditions listRule4.body listRule4.result listRule4.integrals
+  have hm1 : Interp.real.toInt? (-1 : ℝ) = some (-1) := by simpa using Interp.toInt?_cast Interp.real (-1)
+  have hm2 : Interp.real.toInt? (-2 : ℝ) = some (-2) := by simpa using Interp.toInt?_cast Interp.real (-2)
+  have h2 : Interp.real.toInt? (2 : ℝ) = some 2 := by simpa using Interp.toInt?_cast Interp.real 2
+  have hm11 : Interp.real.toInt? (-1 + -1 : ℝ) = some (-2) := by
+    rw [show (-1 + -1 : ℝ) = -2 by norm_num]; exact hm2
+  have hn1 : Interp.real.toInt? (1 : ℝ) = some 1 := by simpa using Interp.toInt?_cast Interp.real 1
+  have hn3 : Interp.real.toInt? (3 : ℝ) = some 3 := by simpa using Interp.toInt?_cast Interp.real 3
+  have hn21 : Interp.real.toInt? (2 + -1 : ℝ) = some 1 := by rw [show (2 + -1 : ℝ) = 1 by norm_num]; exact hn1
+  have hn31 : Interp.real.toInt? (3 + -1 : ℝ) = some 2 := by rw [show (3 + -1 : ℝ) = 2 by norm_num]; exact h2
+  have hn32 : Interp.real.toInt? (3 + -2 : ℝ) = some 1 := by rw [show (3 + -2 : ℝ) = 1 by norm_num]; exact hn1
+  have hn10 : Interp.real.toInt? (1 + -1 : ℝ) = some 0 := by simpa using Interp.toInt?_cast Interp.real 0
+  have dln : ∀ z : ℝ, Interp.real.lnDefined z ↔ 0 < z := fun _ => Iff.rfl
+  have dtan : ∀ z : ℝ, Interp.real.tanDefined z ↔ Real.cos z ≠ 0 := fun _ => Iff.rfl
+  have dasin : ∀ z : ℝ, Interp.real.fnDefined .arcsin z ↔ -1 ≤ z ∧ z ≤ 1 := fun _ => Iff.rfl
+  have dacos : ∀ z : ℝ, Interp.real.fnDefined .arccos z ↔ -1 ≤ z ∧ z ≤ 1 := fun _ => Iff.rfl
+  refine antiderivRec_open Calc.real _ (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 3)) (.var "c")) (.var "e")) (.var "g")) (.app2 .add (.var "m") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 3))) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.var "h")) (.var "m")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.var "n")) (.int 4)))))) (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.var "x"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (listRule4.integrals.head!.2) (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1))))) (by decide) (by decide) (by decide) ?_
+  intro env hcs t hF
+  rcases hkm : Interp.real.toInt? (env "m") with _ | km
+  · exfalso
+    have h0 := hF.self_of_nhds
+    simp [listRule4, Defined, eval, hkm] at h0
+  have hem : env "m" = (km : ℝ) := (Interp.real.toInt?_eq _ _).1 hkm
+  have hom1 : Interp.real.toInt? ((-1 : ℝ) + (km : ℝ)) = some (-1 + km) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm1 : Interp.real.toInt? ((km : ℝ) + (-1 : ℝ)) = some (km + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hom2 : Interp.real.toInt? ((1 : ℝ) + (km : ℝ)) = some (1 + km) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm2 : Interp.real.toInt? ((km : ℝ) + (1 : ℝ)) = some (km + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hom3 : Interp.real.toInt? ((-2 : ℝ) + (km : ℝ)) = some (-2 + km) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm3 : Interp.real.toInt? ((km : ℝ) + (-2 : ℝ)) = some (km + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hom4 : Interp.real.toInt? ((2 : ℝ) + (km : ℝ)) = some (2 + km) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm4 : Interp.real.toInt? ((km : ℝ) + (2 : ℝ)) = some (km + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsm1 : Interp.real.toInt? ((km : ℝ) - 1) = some (km - 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsm2 : Interp.real.toInt? ((km : ℝ) - 2) = some (km - 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm00 : Interp.real.toInt? ((km : ℝ) + -2 + -2) = some (km + -2 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm01 : Interp.real.toInt? ((km : ℝ) + -2 + -1) = some (km + -2 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm02 : Interp.real.toInt? ((km : ℝ) + -2 + 1) = some (km + -2 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm03 : Interp.real.toInt? ((km : ℝ) + -2 + 2) = some (km + -2 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm10 : Interp.real.toInt? ((km : ℝ) + -1 + -2) = some (km + -1 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm11 : Interp.real.toInt? ((km : ℝ) + -1 + -1) = some (km + -1 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm12 : Interp.real.toInt? ((km : ℝ) + -1 + 1) = some (km + -1 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm13 : Interp.real.toInt? ((km : ℝ) + -1 + 2) = some (km + -1 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm20 : Interp.real.toInt? ((km : ℝ) + 1 + -2) = some (km + 1 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm21 : Interp.real.toInt? ((km : ℝ) + 1 + -1) = some (km + 1 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm22 : Interp.real.toInt? ((km : ℝ) + 1 + 1) = some (km + 1 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm23 : Interp.real.toInt? ((km : ℝ) + 1 + 2) = some (km + 1 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm30 : Interp.real.toInt? ((km : ℝ) + 2 + -2) = some (km + 2 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm31 : Interp.real.toInt? ((km : ℝ) + 2 + -1) = some (km + 2 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm32 : Interp.real.toInt? ((km : ℝ) + 2 + 1) = some (km + 2 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm33 : Interp.real.toInt? ((km : ℝ) + 2 + 2) = some (km + 2 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hkmp1 : Interp.real.toInt? (env "m" + 1) = some (km + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  have hkmp2 : Interp.real.toInt? (env "m" + 2) = some (km + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  have hkmm1 : Interp.real.toInt? (env "m" + -1) = some (km + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  have hkmm2 : Interp.real.toInt? (env "m" + -2) = some (km + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  rcases hkn : Interp.real.toInt? (env "n") with _ | kn
+  · exfalso
+    have h0 := hF.self_of_nhds
+    simp [listRule4, Defined, eval, hkn] at h0
+  have hen : env "n" = (kn : ℝ) := (Interp.real.toInt?_eq _ _).1 hkn
+  have hon1 : Interp.real.toInt? ((-1 : ℝ) + (kn : ℝ)) = some (-1 + kn) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn1 : Interp.real.toInt? ((kn : ℝ) + (-1 : ℝ)) = some (kn + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hon2 : Interp.real.toInt? ((1 : ℝ) + (kn : ℝ)) = some (1 + kn) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn2 : Interp.real.toInt? ((kn : ℝ) + (1 : ℝ)) = some (kn + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hon3 : Interp.real.toInt? ((-2 : ℝ) + (kn : ℝ)) = some (-2 + kn) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn3 : Interp.real.toInt? ((kn : ℝ) + (-2 : ℝ)) = some (kn + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hon4 : Interp.real.toInt? ((2 : ℝ) + (kn : ℝ)) = some (2 + kn) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn4 : Interp.real.toInt? ((kn : ℝ) + (2 : ℝ)) = some (kn + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsn1 : Interp.real.toInt? ((kn : ℝ) - 1) = some (kn - 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsn2 : Interp.real.toInt? ((kn : ℝ) - 2) = some (kn - 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn00 : Interp.real.toInt? ((kn : ℝ) + -2 + -2) = some (kn + -2 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn01 : Interp.real.toInt? ((kn : ℝ) + -2 + -1) = some (kn + -2 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn02 : Interp.real.toInt? ((kn : ℝ) + -2 + 1) = some (kn + -2 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn03 : Interp.real.toInt? ((kn : ℝ) + -2 + 2) = some (kn + -2 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn10 : Interp.real.toInt? ((kn : ℝ) + -1 + -2) = some (kn + -1 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn11 : Interp.real.toInt? ((kn : ℝ) + -1 + -1) = some (kn + -1 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn12 : Interp.real.toInt? ((kn : ℝ) + -1 + 1) = some (kn + -1 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn13 : Interp.real.toInt? ((kn : ℝ) + -1 + 2) = some (kn + -1 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn20 : Interp.real.toInt? ((kn : ℝ) + 1 + -2) = some (kn + 1 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn21 : Interp.real.toInt? ((kn : ℝ) + 1 + -1) = some (kn + 1 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn22 : Interp.real.toInt? ((kn : ℝ) + 1 + 1) = some (kn + 1 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn23 : Interp.real.toInt? ((kn : ℝ) + 1 + 2) = some (kn + 1 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn30 : Interp.real.toInt? ((kn : ℝ) + 2 + -2) = some (kn + 2 + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn31 : Interp.real.toInt? ((kn : ℝ) + 2 + -1) = some (kn + 2 + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn32 : Interp.real.toInt? ((kn : ℝ) + 2 + 1) = some (kn + 2 + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn33 : Interp.real.toInt? ((kn : ℝ) + 2 + 2) = some (kn + 2 + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by push_cast; ring)
+  have hknp1 : Interp.real.toInt? (env "n" + 1) = some (kn + 1) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have hknp2 : Interp.real.toInt? (env "n" + 2) = some (kn + 2) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have hknm1 : Interp.real.toInt? (env "n" + -1) = some (kn + -1) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have hknm2 : Interp.real.toInt? (env "n" + -2) = some (kn + -2) :=
+    (Interp.real.toInt?_eq _ _).2 (by rw [(Interp.real.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have h0 := hF.self_of_nhds
+  simp [listRule4, Defined, eval, hem, hen, Interp.toInt?_cast] at h0
+  obtain ⟨hpa, hpb⟩ := h0
+  have hcm := hcs (.ne (.app2 .add (.var "m") (.int 1)) (.int 0)) (by simp [listRule4])
+  have hcb := hcs (.ne (.var "b") (.int 0)) (by simp [listRule4])
+  have hcn := hcs (.ne (.app2 .add (.var "m") (.int 2)) (.int 0)) (by simp [listRule4])
+  have hcd := hcs (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c"))
+    (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [listRule4])
+  simp [Cond.Holds, Defined, eval, h2] at hcm hcb hcn hcd
+  have hc2 := And.intro (And.intro (And.intro hcb hcd) hcm) hcn
+  clear hcm hcb hcn hcd
+  try simp only [hem] at hc2
+  have hpa1 : km + 1 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpa2 : km + 2 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpb1 : kn + 1 < 0 → ¬env "c" + env "d" * t = 0 := fun h => hpb (by omega)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [Defined, eval, hm1, h2, hc2, hem]
+  · simp [eval, Ok, Expr.varList, hm1, h2, hc2, hem, hqm2, hen, hqn2]
+    exact ⟨(lt_or_ge (km + 1) 0).imp hpa1 id, (lt_or_ge (kn + 1) 0).imp hpb1 id⟩
+  · simp [Defined, eval, hm1, h2, hc2, hem, hqm2, hen, hqn2]
+    exact ⟨hpa1, hpb1⟩
+  · simp [Calc.real, listRule4, eval, Ok, Expr.varList, hem, hqm4, hen, Interp.toInt?_cast]
+    exact ⟨(lt_or_ge (km + 2) 0).imp hpa2 id, (lt_or_ge kn 0).imp hpb id⟩
+  · simp [listRule4, Defined, eval, hem, hqm4, hen, Interp.toInt?_cast]
+    exact ⟨hpa2, hpb⟩
+  · simp [listRule4, eval, d, hm1, h2, hm11, hn3, hn21, hn31, hem, hqm2, hqm4, hen, hqn2, Interp.toInt?_cast]
+    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := (lt_or_ge km 0).imp hpa id
+    try rw [show (env "a" + (env "b" * t)) ^ (km + 1) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 1 from by
+      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 1 hz0
+      rwa [show km + ((1 : ℕ) : ℤ) = km + 1 by push_cast; ring] at this]
+    try rw [show (env "a" + (env "b" * t)) ^ (km + 2) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 2 from by
+      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 2 hz0
+      rwa [show km + ((2 : ℕ) : ℤ) = km + 2 by push_cast; ring] at this]
+    try generalize (env "a" + (env "b" * t)) ^ (km) = P0
+    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := (lt_or_ge kn 0).imp hpb id
+    try rw [show (env "c" + (env "d" * t)) ^ (kn + 1) = (env "c" + (env "d" * t)) ^ (kn) * (env "c" + (env "d" * t)) ^ 1 from by
+      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "c" + (env "d" * t))) (kn) 1 hz1
+      rwa [show kn + ((1 : ℕ) : ℤ) = kn + 1 by push_cast; ring] at this]
+    try generalize (env "c" + (env "d" * t)) ^ (kn) = P1
+    try casesm* _ ∧ _
+    field_simp
+    ring1
+
+theorem listRule4_complex : listRule4.Holds .complex := by
+  show AntiderivRecHolds Interp.complex "x" listRule4.conditions listRule4.body listRule4.result listRule4.integrals
+  have hm1 : Interp.complex.toInt? (-1 : ℂ) = some (-1) := by simpa using Interp.toInt?_cast Interp.complex (-1)
+  have hm2 : Interp.complex.toInt? (-2 : ℂ) = some (-2) := by simpa using Interp.toInt?_cast Interp.complex (-2)
+  have h2 : Interp.complex.toInt? (2 : ℂ) = some 2 := by simpa using Interp.toInt?_cast Interp.complex 2
+  have hm11 : Interp.complex.toInt? (-1 + -1 : ℂ) = some (-2) := by
+    rw [show (-1 + -1 : ℂ) = -2 by norm_num]; exact hm2
+  have hn1 : Interp.complex.toInt? (1 : ℂ) = some 1 := by simpa using Interp.toInt?_cast Interp.complex 1
+  have hn3 : Interp.complex.toInt? (3 : ℂ) = some 3 := by simpa using Interp.toInt?_cast Interp.complex 3
+  have hn21 : Interp.complex.toInt? (2 + -1 : ℂ) = some 1 := by rw [show (2 + -1 : ℂ) = 1 by norm_num]; exact hn1
+  have hn31 : Interp.complex.toInt? (3 + -1 : ℂ) = some 2 := by rw [show (3 + -1 : ℂ) = 2 by norm_num]; exact h2
+  have hn32 : Interp.complex.toInt? (3 + -2 : ℂ) = some 1 := by rw [show (3 + -2 : ℂ) = 1 by norm_num]; exact hn1
+  have hn10 : Interp.complex.toInt? (1 + -1 : ℂ) = some 0 := by simpa using Interp.toInt?_cast Interp.complex 0
+  have dln : ∀ z : ℂ, Interp.complex.lnDefined z ↔ z ≠ 0 := fun _ => Iff.rfl
+  have dtan : ∀ z : ℂ, Interp.complex.tanDefined z ↔ Complex.cos z ≠ 0 := fun _ => Iff.rfl
+  refine antiderivRec_open Calc.complex _ (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 3)) (.var "c")) (.var "e")) (.var "g")) (.app2 .add (.var "m") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 3))) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.var "h")) (.var "m")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.var "n")) (.int 4)))))) (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.var "x"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.int 1)))) (listRule4.integrals.head!.2) (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "b")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.var "h")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "n") (.int 1)))))) (.app2 .mul (.pow (.var "b") (.int 2)) (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "f") (.var "g")) (.app2 .mul (.var "e") (.var "h")))) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "e")) (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2))) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "m") (.int 2))) (.int (-1))))) (by decide) (by decide) (by decide) ?_
+  intro env hcs t hF
+  rcases hkm : Interp.complex.toInt? (env "m") with _ | km
+  · exfalso
+    have h0 := hF.self_of_nhds
+    simp [listRule4, Defined, eval, hkm] at h0
+  have hem : env "m" = (km : ℂ) := (Interp.complex.toInt?_eq _ _).1 hkm
+  have hom1 : Interp.complex.toInt? ((-1 : ℂ) + (km : ℂ)) = some (-1 + km) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm1 : Interp.complex.toInt? ((km : ℂ) + (-1 : ℂ)) = some (km + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hom2 : Interp.complex.toInt? ((1 : ℂ) + (km : ℂ)) = some (1 + km) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm2 : Interp.complex.toInt? ((km : ℂ) + (1 : ℂ)) = some (km + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hom3 : Interp.complex.toInt? ((-2 : ℂ) + (km : ℂ)) = some (-2 + km) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm3 : Interp.complex.toInt? ((km : ℂ) + (-2 : ℂ)) = some (km + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hom4 : Interp.complex.toInt? ((2 : ℂ) + (km : ℂ)) = some (2 + km) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqm4 : Interp.complex.toInt? ((km : ℂ) + (2 : ℂ)) = some (km + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsm1 : Interp.complex.toInt? ((km : ℂ) - 1) = some (km - 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsm2 : Interp.complex.toInt? ((km : ℂ) - 2) = some (km - 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm00 : Interp.complex.toInt? ((km : ℂ) + -2 + -2) = some (km + -2 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm01 : Interp.complex.toInt? ((km : ℂ) + -2 + -1) = some (km + -2 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm02 : Interp.complex.toInt? ((km : ℂ) + -2 + 1) = some (km + -2 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm03 : Interp.complex.toInt? ((km : ℂ) + -2 + 2) = some (km + -2 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm10 : Interp.complex.toInt? ((km : ℂ) + -1 + -2) = some (km + -1 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm11 : Interp.complex.toInt? ((km : ℂ) + -1 + -1) = some (km + -1 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm12 : Interp.complex.toInt? ((km : ℂ) + -1 + 1) = some (km + -1 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm13 : Interp.complex.toInt? ((km : ℂ) + -1 + 2) = some (km + -1 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm20 : Interp.complex.toInt? ((km : ℂ) + 1 + -2) = some (km + 1 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm21 : Interp.complex.toInt? ((km : ℂ) + 1 + -1) = some (km + 1 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm22 : Interp.complex.toInt? ((km : ℂ) + 1 + 1) = some (km + 1 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm23 : Interp.complex.toInt? ((km : ℂ) + 1 + 2) = some (km + 1 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm30 : Interp.complex.toInt? ((km : ℂ) + 2 + -2) = some (km + 2 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm31 : Interp.complex.toInt? ((km : ℂ) + 2 + -1) = some (km + 2 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm32 : Interp.complex.toInt? ((km : ℂ) + 2 + 1) = some (km + 2 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwm33 : Interp.complex.toInt? ((km : ℂ) + 2 + 2) = some (km + 2 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hkmp1 : Interp.complex.toInt? (env "m" + 1) = some (km + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  have hkmp2 : Interp.complex.toInt? (env "m" + 2) = some (km + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  have hkmm1 : Interp.complex.toInt? (env "m" + -1) = some (km + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  have hkmm2 : Interp.complex.toInt? (env "m" + -2) = some (km + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkm]; push_cast; ring)
+  rcases hkn : Interp.complex.toInt? (env "n") with _ | kn
+  · exfalso
+    have h0 := hF.self_of_nhds
+    simp [listRule4, Defined, eval, hkn] at h0
+  have hen : env "n" = (kn : ℂ) := (Interp.complex.toInt?_eq _ _).1 hkn
+  have hon1 : Interp.complex.toInt? ((-1 : ℂ) + (kn : ℂ)) = some (-1 + kn) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn1 : Interp.complex.toInt? ((kn : ℂ) + (-1 : ℂ)) = some (kn + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hon2 : Interp.complex.toInt? ((1 : ℂ) + (kn : ℂ)) = some (1 + kn) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn2 : Interp.complex.toInt? ((kn : ℂ) + (1 : ℂ)) = some (kn + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hon3 : Interp.complex.toInt? ((-2 : ℂ) + (kn : ℂ)) = some (-2 + kn) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn3 : Interp.complex.toInt? ((kn : ℂ) + (-2 : ℂ)) = some (kn + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hon4 : Interp.complex.toInt? ((2 : ℂ) + (kn : ℂ)) = some (2 + kn) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hqn4 : Interp.complex.toInt? ((kn : ℂ) + (2 : ℂ)) = some (kn + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsn1 : Interp.complex.toInt? ((kn : ℂ) - 1) = some (kn - 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hsn2 : Interp.complex.toInt? ((kn : ℂ) - 2) = some (kn - 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn00 : Interp.complex.toInt? ((kn : ℂ) + -2 + -2) = some (kn + -2 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn01 : Interp.complex.toInt? ((kn : ℂ) + -2 + -1) = some (kn + -2 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn02 : Interp.complex.toInt? ((kn : ℂ) + -2 + 1) = some (kn + -2 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn03 : Interp.complex.toInt? ((kn : ℂ) + -2 + 2) = some (kn + -2 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn10 : Interp.complex.toInt? ((kn : ℂ) + -1 + -2) = some (kn + -1 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn11 : Interp.complex.toInt? ((kn : ℂ) + -1 + -1) = some (kn + -1 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn12 : Interp.complex.toInt? ((kn : ℂ) + -1 + 1) = some (kn + -1 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn13 : Interp.complex.toInt? ((kn : ℂ) + -1 + 2) = some (kn + -1 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn20 : Interp.complex.toInt? ((kn : ℂ) + 1 + -2) = some (kn + 1 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn21 : Interp.complex.toInt? ((kn : ℂ) + 1 + -1) = some (kn + 1 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn22 : Interp.complex.toInt? ((kn : ℂ) + 1 + 1) = some (kn + 1 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn23 : Interp.complex.toInt? ((kn : ℂ) + 1 + 2) = some (kn + 1 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn30 : Interp.complex.toInt? ((kn : ℂ) + 2 + -2) = some (kn + 2 + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn31 : Interp.complex.toInt? ((kn : ℂ) + 2 + -1) = some (kn + 2 + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn32 : Interp.complex.toInt? ((kn : ℂ) + 2 + 1) = some (kn + 2 + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hwn33 : Interp.complex.toInt? ((kn : ℂ) + 2 + 2) = some (kn + 2 + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by push_cast; ring)
+  have hknp1 : Interp.complex.toInt? (env "n" + 1) = some (kn + 1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have hknp2 : Interp.complex.toInt? (env "n" + 2) = some (kn + 2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have hknm1 : Interp.complex.toInt? (env "n" + -1) = some (kn + -1) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have hknm2 : Interp.complex.toInt? (env "n" + -2) = some (kn + -2) :=
+    (Interp.complex.toInt?_eq _ _).2 (by rw [(Interp.complex.toInt?_eq _ _).1 hkn]; push_cast; ring)
+  have h0 := hF.self_of_nhds
+  simp [listRule4, Defined, eval, hem, hen, Interp.toInt?_cast] at h0
+  obtain ⟨hpa, hpb⟩ := h0
+  have hcm := hcs (.ne (.app2 .add (.var "m") (.int 1)) (.int 0)) (by simp [listRule4])
+  have hcb := hcs (.ne (.var "b") (.int 0)) (by simp [listRule4])
+  have hcn := hcs (.ne (.app2 .add (.var "m") (.int 2)) (.int 0)) (by simp [listRule4])
+  have hcd := hcs (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c"))
+    (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [listRule4])
+  simp [Cond.Holds, Defined, eval, h2] at hcm hcb hcn hcd
+  have hc2 := And.intro (And.intro (And.intro hcb hcd) hcm) hcn
+  clear hcm hcb hcn hcd
+  try simp only [hem] at hc2
+  have hpa1 : km + 1 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpa2 : km + 2 < 0 → ¬env "a" + env "b" * t = 0 := fun h => hpa (by omega)
+  have hpb1 : kn + 1 < 0 → ¬env "c" + env "d" * t = 0 := fun h => hpb (by omega)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [Defined, eval, hm1, h2, hc2, hem]
+  · simp [eval, Ok, Expr.varList, hm1, h2, hc2, hem, hqm2, hen, hqn2]
+    exact ⟨(lt_or_ge (km + 1) 0).imp hpa1 id, (lt_or_ge (kn + 1) 0).imp hpb1 id⟩
+  · simp [Defined, eval, hm1, h2, hc2, hem, hqm2, hen, hqn2]
+    exact ⟨hpa1, hpb1⟩
+  · simp [Calc.complex, listRule4, eval, Ok, Expr.varList, hem, hqm4, hen, Interp.toInt?_cast]
+    exact ⟨(lt_or_ge (km + 2) 0).imp hpa2 id, (lt_or_ge kn 0).imp hpb id⟩
+  · simp [listRule4, Defined, eval, hem, hqm4, hen, Interp.toInt?_cast]
+    exact ⟨hpa2, hpb⟩
+  · simp [listRule4, eval, d, hm1, h2, hm11, hn3, hn21, hn31, hem, hqm2, hqm4, hen, hqn2, Interp.toInt?_cast]
+    have hz0 : (env "a" + (env "b" * t)) ≠ 0 ∨ 0 ≤ km := (lt_or_ge km 0).imp hpa id
+    try rw [show (env "a" + (env "b" * t)) ^ (km + 1) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 1 from by
+      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 1 hz0
+      rwa [show km + ((1 : ℕ) : ℤ) = km + 1 by push_cast; ring] at this]
+    try rw [show (env "a" + (env "b" * t)) ^ (km + 2) = (env "a" + (env "b" * t)) ^ (km) * (env "a" + (env "b" * t)) ^ 2 from by
+      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "a" + (env "b" * t))) (km) 2 hz0
+      rwa [show km + ((2 : ℕ) : ℤ) = km + 2 by push_cast; ring] at this]
+    try generalize (env "a" + (env "b" * t)) ^ (km) = P0
+    have hz1 : (env "c" + (env "d" * t)) ≠ 0 ∨ 0 ≤ kn := (lt_or_ge kn 0).imp hpb id
+    try rw [show (env "c" + (env "d" * t)) ^ (kn + 1) = (env "c" + (env "d" * t)) ^ (kn) * (env "c" + (env "d" * t)) ^ 1 from by
+      have := Toolkit.zpow_add_natCast_of_divisionRing ((env "c" + (env "d" * t))) (kn) 1 hz1
+      rwa [show kn + ((1 : ℕ) : ℤ) = kn + 1 by push_cast; ring] at this]
+    try generalize (env "c" + (env "d" * t)) ^ (kn) = P1
+    try casesm* _ ∧ _
+    field_simp
+    ring1
 
 end
 

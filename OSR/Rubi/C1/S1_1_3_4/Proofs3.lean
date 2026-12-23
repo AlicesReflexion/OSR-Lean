@@ -317,36 +317,41 @@ theorem rule72_fractional_complex : rule72.HoldsF .complex :=
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.3.4 #69: `x^m (a + b x^n)^p (c + d x^(-n))^q = x^(m - n q) (a + b x^n)^p (d + c x^n)^q`
-for an integer `q`. -/
-theorem rule79_fractional_real : rule79.HoldsF .real := by
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule79.conditions
-    rule79.body rule79.result
-      rule79.integrals
-  intro env hcs t hF
-  simp [rule79, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p,
-    env "q" = q, env "mn" = mn, env "m" = m at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
-  obtain ⟨rfl, ⟨l, hl⟩, -⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hl
-  subst hl
-  obtain ⟨⟨hM, hX, hA⟩, -, hC⟩ := hF
-  have hP := hM.and (hX.and hC)
-  have hY : ∀ᶠ x in 𝓝 t, d + c * x ^ n ≠ 0 := hP.mono fun x h => by
-    have := Toolkit.base_ne_zero_of_powDefined h.2.2
-    rw [Toolkit.flip_eq d c h.2.1] at this
-    exact right_ne_zero_of_mul this
-  rw [show m + -(n * l) = m + n * ((-l : ℤ) : ℝ) by push_cast; ring]
-  refine ⟨⟨⟨hP.mono fun x h => def_add_mul (-l) h.1 h.2.1, hX, hA⟩, hX,
-    hY.mono fun x h => Or.inr ⟨h, l, rfl⟩⟩, fun Φ i1 => i1.congr_deriv ?_⟩
-  obtain ⟨hm0, h0, -⟩ := hP.self_of_nhds
-  rw [pow_add_mul (-l) hm0 h0, Toolkit.flip_eq d c h0]
-  simp only [Real.rpow_intCast]
-  rw [mul_zpow, inv_zpow, zpow_neg]
-  ring
+theorem rule79_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule79.conditions rule79.body rule79.result rule79.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule79, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "mn" = mn, env "q" = q at *
+  obtain ⟨rfl, k, rfl⟩ := hc
+  obtain ⟨⟨hm, hn, hA⟩, -, hC⟩ := hF
+  have hC0 := L.pow.ne_zero _ _ hC
+  have en : -1 * n = -n := by ring
+  rw [en, L.pow_neg hn] at hC0
+  have hX := L.pow_ne hn
+  have he : d + c * P.pow x n = P.pow x n * (c + d * (P.pow x n)⁻¹) := by field_simp; ring
+  have hY : d + c * P.pow x n ≠ 0 := he ▸ mul_ne_zero hX hC0
+  obtain ⟨m1, m2⟩ := L.alg.mul_int x n k hn
+  have e3 : m + -1 * n * (k : 𝕜) = m + n * ((-k : ℤ) : 𝕜) := by push_cast; ring
+  obtain ⟨n1, n2⟩ := L.alg.mul_int x n (-k) hn
+  obtain ⟨a1, a2⟩ := L.alg.add x m _ hm n1
+  refine ⟨⟨⟨by rw [e3]; exact a1, hn, hA⟩, hn, (L.dom_int k).2 hY⟩, ?_⟩
+  rw [e3, en, L.pow_neg hn, a2, n2, he, L.pow_int, L.pow_int, mul_zpow, zpow_neg]
+  have hZ := zpow_ne_zero k hX
+  field_simp
+
+theorem rule79_fractional_real : rule79.HoldsF .real := rule79_linear Laws.real
+
+theorem rule79_fractional_complex : rule79.HoldsF .complex := rule79_linear Laws.complex
 
 end
 

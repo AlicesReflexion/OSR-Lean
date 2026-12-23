@@ -818,34 +818,25 @@ theorem rule14_nondegenerate_fractional_complex : rule14_nondegenerate.HoldsF .c
   r1212c14Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `rule15` with the conditions `e ≠ 0` and `b^2 - 4 a c ≠ 0`. -/
-def rule15_nondegenerate : CRule :=
-  { rule15 with
-    id := rule15.id ++ "_nondegenerate"
-    conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .ge (.int 1) (.var "m"),
-    .rat (.var "m"),
-    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "e") (.int 0), .ne
-      (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1))
-      (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 0)] }
-
 /-- Raising the exponent of the quadratic, keeping the linear factor. -/
-theorem r1212c15Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-  (hlt : ¬ I.lt (-1) (-1)) :
-    AntiderivRecHoldsF I P "x" rule15_nondegenerate.conditions rule15_nondegenerate.body
-      rule15_nondegenerate.result rule15_nondegenerate.integrals := by
+theorem r1212c15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule15.conditions rule15.body
+      rule15.result rule15.integrals := by
   intro env hcs t hF
-  simp [rule15_nondegenerate, rule15, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [rule15, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
     env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨h0, -, h3, -, -, -, he, hd⟩ := hcs
+  obtain ⟨h0, hc, hp, hd⟩ := hcs
   obtain ⟨hD, hQ⟩ := hF
-  have hp : p + 1 ≠ 0 := fun h => hlt (by rwa [eq_neg_of_add_eq_zero_left h] at h3)
   have hD0 := hD.self_of_nhds; have hQ0 := hQ.self_of_nhds
   have hDn := K.ne_zero _ _ hD0; have hQn := K.ne_zero _ _ hQ0
+  have he : e ≠ 0 := by
+    rintro rfl
+    have hd0 : d = 0 := by
+      have h1 : (2 * c) * d = 0 := by linear_combination h0
+      exact (mul_eq_zero.1 h1).resolve_left (mul_ne_zero two_ne_zero hc)
+    exact hDn (by rw [hd0]; ring)
   have hD1 := hD.mono fun v hv => K.defined_add_one hv
   have hQ1 := hQ.mono fun v hv => K.defined_add_one hv
   refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
@@ -868,12 +859,11 @@ theorem r1212c15Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   clear * - hk0 hDi hQi h0
   grind
 
-theorem rule15_nondegenerate_fractional_real : rule15_nondegenerate.HoldsF .real :=
-  r1212c15Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real (by norm_num [Interp.real])
+theorem rule15_fractional_real : rule15.HoldsF .real :=
+  r1212c15_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem rule15_nondegenerate_fractional_complex : rule15_nondegenerate.HoldsF .complex :=
-  r1212c15Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    (by norm_num [Interp.complex])
+theorem rule15_fractional_complex : rule15.HoldsF .complex :=
+  r1212c15_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- `rule21` with the conditions `d ≠ 0` and `b^2 - 4 a c ≠ 0`. -/
 def rule21_nondegenerate : CRule :=

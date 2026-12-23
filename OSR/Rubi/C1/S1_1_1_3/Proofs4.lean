@@ -234,11 +234,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
 
 theorem squareTransfer_holds (C : Calc I) : listRule19_transfer.HoldsIn I := by
@@ -311,33 +306,6 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -441,15 +409,6 @@ theorem listRule19_nondegenerate_real : listRule19_nondegenerate.Holds .real :=
 
 theorem listRule19_nondegenerate_complex : listRule19_nondegenerate.Holds .complex :=
   integrationRec201_rubi1113r19Nondeg_holds Interp.complex
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -691,15 +650,6 @@ theorem listRule9_nondegenerate_real : listRule9_nondegenerate.Holds .real :=
 
 theorem listRule9_nondegenerate_complex : listRule9_nondegenerate.Holds .complex :=
   rubi1113r9Nondeg_holds Interp.complex
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -967,24 +917,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-/-- 1.1.1.3 #6 fails over `ℝ` at `some = 0`, `p = -2`, with `1` for every other parameter: the
-integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem listRule6_fractional_counterexample_real : ¬listRule6.HoldsF .real := by
-  intro h
-  obtain ⟨Φ, hΦ⟩ := rec_defined
-    listRule6 h (by simp [listRule6, List.lookup])
-    (fun s => if s = "some" then 0 else if s = "p" then -2 else 1)
-    (by real_defined [listRule6])
-    (fun v h1 h2 => by
-      have h0 : 0 < v := by linarith
-      real_defined [listRule6, h0, h0.ne', pow_pos h0 2])
-  real_defined [listRule6] at hΦ
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 local macro "real_near" h:ident : tactic =>
   `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
              (repeat' apply And.intro) <;> first
@@ -1052,14 +984,13 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-omit [CharZero 𝕜] in
 /-- 1.1.1.3 #3: rewriting as the same integral. -/
 theorem rubi1113r3_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule3.conditions
       listRule3.body listRule3.result
       listRule3.integrals := by
-  intro env hcs t hF
-  simp [listRule3, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule3, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "n" = n, env
     "p" = p at *
   try simp only [K.pow_two, K.pow_neg_one] at *
@@ -1163,44 +1094,24 @@ theorem listRule1_fractional_real : listRule1.HoldsF .real := by
 end
 
 section
-open OSR OSR.Calculus
-
-/-- `rubi1113r6` with the conditions `f ≠ 0` and `c f - d e ≠ 0`. -/
-def listRule6_nondegenerate : CRule :=
-  { listRule6 with
-    id := listRule6.id ++ "_nondegenerate"
-    conditions := [.gt (.int (-1)) (.var "p"),
-    .or (.or (.ge (.var "n") (.int (-1))) (.int (.var "p"))) (.nint (.var "n")),
-    .or (.or (.or (.ge (.var "n") (.int (-1))) (.int (.var "p"))) (.eq (.var "e") (.int 0))) (.ne (.var "c") (.int 0)),
-    .or (.or (.or (.ge (.var "n") (.int (-1))) (.int (.var "p"))) (.eq (.var "e") (.int 0))) (.ge (.var "p") (.var "n"))] ++ [.ne (.var "f") (.int 0), .ne
-      (.app2 .add (.app2 .mul (.var "c") (.var "f")) (.app2 .mul (.int (-1)) (.app2 .mul (.var
-      "d") (.var "e")))) (.int 0)] }
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-omit [CharZero 𝕜] in
 /-- 1.1.1.3 #6: raising `p` by 1. -/
-theorem rubi1113r6Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    AntiderivRecHoldsF I P "x" listRule6_nondegenerate.conditions
-      listRule6_nondegenerate.body
-        listRule6_nondegenerate.result
-      listRule6_nondegenerate.integrals := by
+theorem rubi1113r6_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule6.conditions
+      listRule6.body
+        listRule6.result
+      listRule6.integrals := by
   intro env hcs t hF
-  simp [listRule6_nondegenerate, listRule6, CondF,
+  simp [listRule6, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "n" = n, env "p" = p at *
   simp only [K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hl1, -, -, -, hn1, hn2⟩ := hcs
-  have hl1 := ord.2 _ hl1
+  obtain ⟨hk1, hn1, hk2⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (e + f * x) (p + 1) :=
@@ -1232,12 +1143,12 @@ theorem rubi1113r6Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCal
   subst hw1 hw2 hz1 hz2
   grind
 
-theorem listRule6_nondegenerate_fractional_real : listRule6_nondegenerate.HoldsF .real :=
-  rubi1113r6Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
+theorem listRule6_fractional_real : listRule6.HoldsF .real :=
+  rubi1113r6_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule6_nondegenerate_fractional_complex : listRule6_nondegenerate.HoldsF
+theorem listRule6_fractional_complex : listRule6.HoldsF
   .complex :=
-  rubi1113r6Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
+  rubi1113r6_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 

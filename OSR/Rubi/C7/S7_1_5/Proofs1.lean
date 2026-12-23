@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
@@ -1160,8 +1161,18 @@ theorem rule21_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (E : R
   subst eD1 eD2
   ring
 
-theorem rule21_fractional_real : rule21.HoldsF .real := rule21_reduction Laws.real .real .real
-    .real .real .real
+theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
+  ⟨by simp [Supported, rule21.heads], fun E _ =>
+    rule21_reduction (Laws.realWith E) (OrderLaws.realWith E) (RootEdge.realWith E)
+      (ScaleLaws.realWith E) (LogCalc.realWith E) (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule21.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule21_reduction (Laws.offLog E) (OrderLaws.offLog E) (RootEdge.offLog E) (ScaleLaws.offLog E)
+        (LogCalc.offLog E) (invCalc_offLog E)
 
 theorem rule21_listRule15_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (E : RootEdge I)
     (S : ScaleLaws I P) (lc : LogCalc I) (ic : InvCalc I) :
@@ -1244,8 +1255,20 @@ theorem rule21_listRule15_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaw
   subst eD1 eD2
   ring
 
-theorem rule21_listRule15_fractional_real : rule21_listRule15.HoldsF .real :=
-    rule21_listRule15_reduction Laws.real .real .real .real .real .real
+theorem rule21_listRule15_v2fractional_real :
+    CRule.HoldsFX rule21_listRule15.heads rule21_listRule15 .real :=
+  ⟨by simp [Supported, rule21_listRule15.heads], fun E _ =>
+    rule21_listRule15_reduction (Laws.realWith E) (OrderLaws.realWith E) (RootEdge.realWith E)
+      (ScaleLaws.realWith E) (LogCalc.realWith E) (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule21_listRule15_v2fractional_complex :
+    CRule.HoldsFX rule21_listRule15.heads rule21_listRule15 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule21_listRule15.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule21_listRule15_reduction (Laws.offLog E) (OrderLaws.offLog E) (RootEdge.offLog E)
+        (ScaleLaws.offLog E) (LogCalc.offLog E) (invCalc_offLog E)
 
 end
 

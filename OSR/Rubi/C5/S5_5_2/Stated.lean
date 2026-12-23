@@ -88,7 +88,7 @@ def rule5 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p")))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206572
   description := "RUBI 5.5.2 #5"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:5" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#5"
@@ -101,7 +101,7 @@ def rule6 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p")))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206573
   description := "RUBI 5.5.2 #6"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:6" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#6"
@@ -238,7 +238,7 @@ def rule13 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206580
   description := "RUBI 5.5.2 #13"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:13" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#13"
@@ -251,7 +251,7 @@ def rule14 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 206581
   description := "RUBI 5.5.2 #14"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:14" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#14"

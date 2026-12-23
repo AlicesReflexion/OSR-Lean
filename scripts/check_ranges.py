@@ -14,7 +14,27 @@ the values.  A sample counts as a failure only if it also fails with many more d
 small but not 0, such as a high power of a large base in a denominator, must not be read as 0.
 This is a test with samples, not a proof.  It needs mpmath.
 
-Two rules that Lean proves over ℝ (SELF_TEST) are always run first, as a test of this script.
+Too few points x can make an exact range look sufficient only, so a sample that seems to hold outside
+the conditions is tested at more points.  Inside the conditions the few points are enough, since
+there the rule is proved.
+
+The integrals that remain get random values that are not 0, new ones in each sample.  The result is
+linear in them, so a coefficient that contains x adds its derivative times such a value: a formula
+with a wrong coefficient of this kind fails here, although it would pass with the value 0.
+
+A rule with free functions such as v(x) is not tested, and the script says so; it must not be claimed
+exact by samples.
+
+Some samples make one condition u ≠ 0 of the statement false, by the value of a parameter that u is
+linear in, so that a rare case such as b² = 4 a c occurs.  A range without a single sample outside it
+must not be claimed exact, unless the statement has no condition at all.
+
+A condition that does not follow from RUBI's tests has a row "added", which says whether RUBI's
+rule fails or has no value without it.  Samples test that too: RUBI's tests and the other conditions
+hold in them, and this one does not.
+
+Two rules that Lean proves over ℝ (SELF_TEST) are always run first, as a test of this script, and
+then a rule without the condition it needs (MUST_FAIL), whose formula must fail in every sample.
 """
 from __future__ import annotations
 
@@ -36,6 +56,18 @@ TOL = mp.mpf(10) ** -12
 # over ℝ: the formula must hold in every sample inside the conditions.
 SELF_TEST = {"integration.rubi_6_7_8_r28": [("int", ("var", "p"))],
              "integration.rubi_6_7_8_r32": [("int", ("var", "p"))]}
+# (a csc(e+fx))^m (b sec(e+fx))^n / tan(e+fx)^n is the factor of the remaining integral.  It is
+# constant only if m + n = 0, the condition of this rule that is replaced by m + n ≠ 0 here.
+MUST_FAIL = {"integration.rubi_4_1_0_3_r11": ("eq", ("app2", "add", ("var", "m"), ("var", "n")), ("int", 0))}
+# Points x on both sides of 0, and in several half periods of sin and cos.
+POINTS = ("0.37", "1.71", "-0.63", "2.6", "-2.3", "4.4", "-7.1")
+POOL = [mp.mpf(k) / 2 for k in (-6, -4, -3, -2, -2, -1, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6)]  # the parameters
+COMPLEX = [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
+# Where the formula seems to hold outside the conditions, this many more points between -12.4 and
+# 12.4 are used: a few points can miss a combination of the signs of sin and cos.
+MORE_POINTS = 32
+# A range claimed exact with fewer samples than this outside it is reported as hardly tested.
+FEW = 10
 
 
 @contextlib.contextmanager
@@ -64,6 +96,10 @@ def is_int(u) -> bool:
 
 def slit(u) -> bool:
     return mp.re(u) > TOL or abs(mp.im(u)) > TOL
+
+
+class NotComputed(Exception):
+    """The function has a value that mpmath does not compute; the sample is left out."""
 
 
 class Domain:
@@ -101,7 +137,24 @@ INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arctanh": (lambda u: abs(u) < 1, lambda u: slit(1 + u) and slit(1 - u)),
            "arctan": (lambda u: True, lambda u: not near(u, 1j) and not near(u, -1j))}
 HEADS = {"Erf": mp.erf, "Erfi": mp.erfi, "ProductLog": mp.lambertw,
-         "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1}
+         "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1,
+         "Hypergeometric2F1": mp.hyp2f1, "EllipticPi": lambda *a: mp.ellippi(*a)}
+
+
+def nonpos_int(u) -> bool:
+    return is_int(u) and mp.re(u) < 0.5
+
+
+def binomial_factor(z, p) -> bool:
+    """Whether (1 - z)^(-p) has a value: z is off the cut from 1, or the factor is a polynomial."""
+    return slit(1 - z) or nonpos_int(p)
+
+
+# Where a function has a value, as in OSR/Heads.
+DOMAINS = {"Hypergeometric2F1": lambda a, b, c, z: any(
+               near(c, v + 1) and not nonpos_int(v) and binomial_factor(z, u) for u, v in ((a, b), (b, a))),
+           "AppellF1": lambda a, b1, b2, c, x, y:
+               near(c, a + 1) and not nonpos_int(a) and binomial_factor(x, b1) and binomial_factor(y, b2)}
 
 
 def value(e, env, D: Domain):
@@ -110,7 +163,7 @@ def value(e, env, D: Domain):
         return env[e[1]]
     if k == "int":
         return mp.mpf(e[1])
-    if k == "pi":
+    if k == "pi" or e == ("const", "pi"):
         return mp.pi
     if k == "app1":
         u = value(e[2], env, D)
@@ -134,9 +187,18 @@ def value(e, env, D: Domain):
         return D.power(u, p)
     if k == "head":
         name, args = e[1].rsplit("#", 1)[-1], [value(a, env, D) for a in e[2]]
+        if name == "i":
+            if D.real:
+                raise NoValue
+            return mp.mpc(0, 1)
         if name == "ProductLog" and abs(mp.im(args[0])) < TOL and mp.re(args[0]) <= -mp.exp(-1):
             raise NoValue
-        return HEADS[name](*args)
+        if name in DOMAINS and not DOMAINS[name](*args):
+            raise NoValue
+        try:
+            return HEADS[name](*args)
+        except (TypeError, ValueError, mp.libmp.NoConvergence):  # some complex parameters, AppellF1 far from 0
+            raise NotComputed from None
     raise ValueError(f"no value for {e}")
 
 
@@ -150,19 +212,20 @@ def holds(c, env, D: Domain) -> bool:
     u, v = us[0], us[-1]
     return {"ne": lambda: not near(u, v), "eq": lambda: near(u, v), "gt": lambda: D.lt(v, u),
             "ge": lambda: D.lt(v, u) or near(u, v), "int": lambda: is_int(u), "nint": lambda: not is_int(u),
-            "rat": lambda: True, "nrat": lambda: False}[c[0]]()
+            "rat": lambda: True, "nrat": lambda: False, "defined": lambda: True}[c[0]]()
 
 
-def formula(d, env, points, D: Domain) -> bool | None:
-    """Whether the formula holds at the points; None if the integrand has no value there or is 0."""
-    ok = formula_once(d, env, points, D)
+def formula(d, env, points, holes, D: Domain) -> bool | None:
+    """Whether the formula holds at the points; None if the integrand has no value there or is 0.
+    `holes` has the values of the integrals that remain."""
+    ok = formula_once(d, env, points, holes, D)
     if ok is False:
         with many_digits():
-            ok = formula_once(d, env, points, D)
+            ok = formula_once(d, env, points, holes, D)
     return ok
 
 
-def formula_once(d, env, points, D: Domain) -> bool | None:
+def formula_once(d, env, points, I0, D: Domain) -> bool | None:
     x, seen = d["x"], False
     for t in points:
         try:
@@ -173,11 +236,15 @@ def formula_once(d, env, points, D: Domain) -> bool | None:
             continue
         seen = True
         try:
-            I0 = {h: mp.mpf(0) for h, _ in d["integrals"]}
             dG = mp.diff(lambda s: value(d["result"], env | {x: s} | I0, D), t)
             base = value(d["result"], env | {x: t} | I0, D)
+            inner = dict(d.get("substs") or ())
             for h, H in d["integrals"]:
-                dG += value(H, env | {x: t}, D) * (value(d["result"], env | {x: t} | I0 | {h: mp.mpf(1)}, D) - base)
+                at, slope = t, 1
+                if h in inner:  # the remaining integral is taken at inner[h]
+                    at = value(inner[h], env | {x: t}, D)
+                    slope = mp.diff(lambda s: value(inner[h], env | {x: s}, D), t)
+                dG += slope * value(H, env | {x: at}, D) * (value(d["result"], env | {x: t} | I0 | {h: I0[h] + 1}, D) - base)
         except (NoValue, ZeroDivisionError):
             return False
         if abs(dG - F) > mp.mpf(10) ** -8 * abs(F):
@@ -197,14 +264,23 @@ def names(e, out: dict) -> dict:
     return out
 
 
-def rule_data(rule: str, layout: dict, lists: tuple) -> dict:
+def free_functions(e) -> set:
+    """The free functions v(x) in an expression, a condition, or a list of them."""
+    if isinstance(e, (tuple, list)):
+        own = {e[1]} if isinstance(e, tuple) and len(e) > 2 and e[0] == "fn" else set()
+        return own.union(*(free_functions(a) for a in e))
+    return set()
+
+
+def rule_data(rule: str, layout: dict, lists: tuple, rubi: bool = False) -> dict:
+    """The rule as it is stated; with `rubi`, with RUBI's tests as its conditions."""
     text = st.stated_rule(layout[rule])[1]
     if "legacyId" not in text:
         text = st.stated_rule(layout[rule.removesuffix("_nondegenerate")])[1]
     legacy = re.search(r'legacyId := some "([^"]*)"', text)[1]
     where, n = legacy.split(":", 1)[1].rsplit(":", 1)
     src = lists[1][(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@") else lists[0][(where, int(n))]
-    return st.translate_rule(src[1:], legacy, rule)
+    return st.translate_rule(src[1:], legacy, None if rubi else rule)
 
 
 def solve(d, env, D: Domain, rng) -> None:
@@ -214,9 +290,16 @@ def solve(d, env, D: Domain, rng) -> None:
 
 
 def solve_once(d, env, D: Domain, rng) -> None:
-    for c in d["conditions"]:
-        if c[0] != "eq" or c[1] == c[2] or rng.random() < 0.2:
-            continue
+    todo = [c for c in d["conditions"] if c[0] == "eq" and c[1] != c[2] and rng.random() >= 0.2]
+    if others := [c for c in d["conditions"] if c[0] == "ne"]:
+        if rng.random() < 0.3:
+            todo.append(rng.choice(others))
+            rng.shuffle(todo)
+    make_equal(todo, env, D, rng)
+
+
+def make_equal(todo: list, env, D: Domain, rng) -> None:
+    for c in todo:
         vs = list(names(c, {}))
         rng.shuffle(vs)
         for v in vs:
@@ -229,50 +312,149 @@ def solve_once(d, env, D: Domain, rng) -> None:
                 break
 
 
+def outcome(d, env, points, holes, D: Domain) -> str:
+    """"holds", "fails", "has no value" (the result, where the integrand has one), or "" (no integrand)."""
+    out = set()
+    for t in points:
+        ok = formula(d, env, [t], holes, D)
+        if ok is None:
+            continue
+        try:
+            I0 = env | {d["x"]: t} | holes
+            value(d["result"], I0, D)
+            out.add("holds" if ok else "fails")
+        except (NoValue, ZeroDivisionError):
+            out.add("has no value")
+    return next((o for o in ("fails", "has no value", "holds") if o in out), "")
+
+
+def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points: list, vs: list, holes: set) -> bool:
+    """Test the rows "added" of a rule in one domain; whether a claim is wrong."""
+    bad = False
+    for (test, text), c in d["marked"].items():
+        claim = claims.get(text)
+        if test != "added" or claim in (None, "-"):
+            continue
+        rng, found, base = random.Random(2), {}, None
+        tests = [k for k in rubi["conditions"] + d["conditions"] if k != c]
+        # An equation can be one side of an `or`.
+        equations = [k for k in tests if k[0] == "eq"] + [
+            x for k in tests if k[0] == "or" for x in k[1:] if x[0] == "eq"]
+        # First the parameters of this condition, then the others.
+        own = set(names(c, {}))
+        early = [k for k in tests if set(names(k, {})) <= own]
+        pool, ones = POOL if D.real else POOL + COMPLEX, [k for k in equations if k in early]
+        for n in range(60000):
+            if sum(found.values()) >= (12 if set(found) != {"holds"} else 60):
+                break
+            if n % 20 == 0 or not base:
+                base = {v: rng.choice(pool) for v in own}
+                with many_digits():
+                    make_equal([k for k in ones if rng.random() < 0.7]
+                               + [("eq", *c[1:])] * (c[0] in ("ne", "gt", "ge") and rng.random() < 0.6), base, D, rng)
+                    if holds(c, base, D) or not all(holds(k, base, D) for k in early):
+                        base = None
+                        continue
+            env = {v: rng.choice(pool) for v in vs} | base
+            with many_digits():
+                make_equal([k for k in equations if rng.random() < 0.7], env, D, rng)
+                if holds(c, env, D) or not all(holds(k, env, D) for k in tests):
+                    continue
+            with contextlib.suppress(NotComputed):
+                if o := outcome(d, env, points, {h: mp.mpf(rng.randint(1, 20)) / 7 for h in holes}, D):
+                    found[o] = found.get(o, 0) + 1
+                    last = env
+        some = {"can fail": "fails", "can have no value": "has no value"}.get(claim)
+        ok = found and (some in found and set(found) <= {some, "holds"} if some else set(found) == {claim})
+        print(f"  without {text}: " + (", ".join(f"{o} in {n}" for o, n in found.items()) or "no sample") +
+              ("" if ok else f"; WRONG or not confirmed: claimed {claim!r}") +
+              ("" if ok or not found else f", e.g. { {v: mp.nstr(u, 4) for v, u in last.items()} }"))
+        bad |= not ok
+    return bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("rules", nargs="*")
     ap.add_argument("--samples", type=int, default=400)
+    ap.add_argument("--no-self-test", action="store_true")
     a = ap.parse_args()
     layout = {c[0]: c for c in (l.rstrip("\n").split("\t") for l in (
         st.ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()) if len(c) > 4}
     lists = tuple(st.load_tsv_index(st.ROOT / "data" / f) for f in ("rubi-rules.tsv", "rubi-release-rules.tsv"))
     bad = 0
     todo = [(rule, SELF_TEST[rule], ("proved", None)) for rule in SELF_TEST]
+    todo += [(rule, [("ne", c[1], c[2])], ("must fail", "must fail")) for rule, c in MUST_FAIL.items()]
+    todo = [] if a.no_self_test else todo
     todo += [(rule, [], next((r[2:4] for r in st.RANGES[rule] if r[0] == "*"), ("-", "-"))) for rule in a.rules or st.RANGES]
     for rule, extra, claims in todo:
         d = rule_data(rule, layout, lists)
-        d = d | {"conditions": [*d["conditions"], *extra]}
+        must_fail = claims[0] == "must fail"
+        if must_fail and MUST_FAIL[rule] not in d["conditions"]:
+            raise ValueError(f"{rule} no longer has the condition of MUST_FAIL")
+        kept = [c for c in d["conditions"] if not (must_fail and c == MUST_FAIL[rule])]
+        d = d | {"conditions": [*kept, *extra]}
         used = [d["body"], d["result"], *[list(c) for c in d["conditions"]], *[H for _, H in d["integrals"]]]
         holes = {h for h, _ in d["integrals"]}
+        if fs := free_functions(used):
+            print(f"{rule}: not tested, the functions {', '.join(sorted(fs))} are free; claimed {claims[0]}, {claims[1]}")
+            bad += "exact" in claims
+            continue
         vs = [v for v in names([u if isinstance(u, tuple) else list(u) for u in used], {}) if v != d["x"] and v not in holes]
         for D, claim in zip((Domain("real"), Domain("complex")), claims):
             if claim is None:
                 continue
             rng, count = random.Random(1), {"ok": 0, "outside": 0}
-            wrong, wider = [], []
-            pool = [mp.mpf(k) / 2 for k in (-6, -4, -3, -2, -2, -1, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6)]
-            if not D.real:
-                pool += [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
-            points = [mp.mpf(s) for s in ("0.37", "1.71", "-0.63")] + ([] if D.real else [mp.mpc("0.4", "0.9")])
+            wrong, wider, skipped = [], [], 0
+            pool = POOL if D.real else POOL + COMPLEX
+            points = [mp.mpf(s) for s in POINTS] + ([] if D.real else [mp.mpc("0.4", "0.9")])
+            more = [mp.mpf(rng.uniform(-12.4, 12.4)) for _ in range(MORE_POINTS)]
             for _ in range(a.samples):
                 env = {v: rng.choice(pool) for v in vs}
                 solve(d, env, D, rng)
-                ok = formula(d, env, points, D)
+                values = {h: rng.choice((-1, 1)) * mp.mpf(rng.randint(1, 20)) / 7 for h, _ in d["integrals"]}
+                try:
+                    ok = formula(d, env, points, values, D)
+                except NotComputed:
+                    skipped += 1
+                    continue
                 if ok is None:
                     continue
                 inside = all(holds(c, env, D) for c in d["conditions"])
                 if inside != ok:
                     with many_digits():
                         inside = all(holds(c, env, D) for c in d["conditions"])
+                if ok and not inside and not must_fail:
+                    with contextlib.suppress(NotComputed):
+                        ok = formula(d, env, more, values, D) is not False
                 count["ok" if inside else "outside"] += 1
+                if must_fail:
+                    if inside and ok:
+                        wider.append({v: mp.nstr(u, 4) for v, u in env.items()})
+                    continue
                 if inside != ok:
                     (wrong if inside else wider).append({v: mp.nstr(u, 4) for v, u in env.items()})
             print(f"{rule} {D.name}: {count['ok']} samples inside, {count['outside']} outside; claimed {claim}")
-            for text, found in (("WRONG: fails inside", wrong), ("holds outside", wider)):
+            if skipped:
+                print(f"  {skipped} samples left out: a function was not computed")
+            untested = claim == "exact" and not count["outside"] and bool(d["conditions"])
+            if untested:
+                print("  WRONG: claimed exact, but no sample is outside the condition")
+            elif claim == st.NO_SAMPLE and count["outside"]:
+                print("  there are samples outside the condition")
+            elif not d["conditions"]:
+                print("  the statement has no condition")
+            elif claim == "exact" and count["outside"] < FEW:
+                print(f"  hardly tested: only {count['outside']} samples outside")
+            for text, found in (("WRONG: fails inside", wrong),
+                                ("WRONG: this script accepts a false formula" if must_fail else "holds outside", wider)):
                 if found:
                     print(f"  {text} ({len(found)}): {found[0]}")
-            bad += bool(wrong) + (claim == "exact" and bool(wider))
+            bad += bool(wrong) + (claim in ("exact", "must fail") and bool(wider))
+            bad += (must_fail and not count["ok"]) + untested
+            if rule in st.RANGES and not must_fail and d["marked"]:
+                rows = {r[1]: r[2 if D.real else 3] for r in st.RANGES[rule] if r[0] == "added"}
+                bad += check_added(rule, d, rule_data(rule, layout, lists, True), D, rows, points, vs, holes)
     return 1 if bad else 0
 
 

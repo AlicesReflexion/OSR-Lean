@@ -66,6 +66,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import rubi_readings
 import rubi_shapes  # noqa: E402
+import extra_conditions  # noqa: E402
+import implied  # noqa: E402
 import rule_notes  # noqa: E402
 import status_inventory as si  # noqa: E402
 
@@ -270,8 +272,59 @@ _JUMPS_SEGMENT = ("For a = 0 the values of the result on the two sides agree the
                   "checked numerically at 12 random points, not proved in Lean).")
 _ROOT_SEGMENT = (" The other expression, 1 + (c x)^2, leaves out nothing: where it is a negative real number or 0, "
                  "the root in the integrand has no value or is 0.")
-_REAL_SEGMENT = " Over ℝ, y is at least 1 where c x <= 0."
+_REAL_SEGMENT = (" Over ℝ the integrand itself needs |c x| < 1 and x to be nonzero, and y is at least 1 where c x < 0, so "
+                 "c x > 0 is exactly the range where both the integrand and the result have values.")
+_INTEGRAND_JUMPS = (" The integrand itself jumps there (checked numerically at 12 random points of each cut, not proved in "
+                    "Lean). A function with a derivative near a point has a continuous derivative there over ℂ, so no "
+                    "formula can hold near such a point: for general parameters the range is exact.")
+_LN_BODY = ("ln(z) has a value where z is a negative real number, but it is not continuous there, and the integrand "
+            "contains such a logarithm.")
+_ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the "
+                "integrand contains such an arctangent.")
+_3_1, _3_3, _3_4 = ("3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p", "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p",
+                    "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p")
+_7_3 = "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+_LN_LINEAR = "Multiply[c, Power[Add[d, Multiply[e, x]], n]]"
+_LN_LINEAR_2 = "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"
+_LN_LINEAR_3 = "Multiply[h, Power[Add[f, Multiply[g, x]], m]]"
+_LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
+# Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
+_LN_BODIES = [
+    ([_CXN], [f"rubi:{_3_1}:5", f"rubi:{_3_1}:11", f"rubi@{RELEASE}:{_3_1}.m:7",
+              "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:6",
+              f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:8",
+              *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (6, 9))]),
+    ([_LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (10, 34)), f"rubi@{RELEASE}:{_3_3}.m:44"]),
+    (["Multiply[f, Power[x, m]]", _LN_LINEAR], [f"rubi:{_3_3}:27", f"rubi@{RELEASE}:{_3_3}.m:34"]),
+    ([_LN_LINEAR, _LN_LINEAR_2], [f"rubi:{_3_3}:35", *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (45, 55))]),
+    ([_LN_BINOMIAL], [*(f"rubi:{_3_4}:{n}" for n in (3, 9, 14)), *(f"rubi@{RELEASE}:{_3_4}.m:{n}" for n in (2, 4, 12))]),
+    ([_LN_LINEAR_3], [
+        *(f"rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:{n}" for n in (29, 30)),
+        f"rubi@{RELEASE}:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m:41",
+        "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:15",
+        f"rubi@{RELEASE}:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m:21",
+        "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:17"]),
+    (["Add[f, Multiply[g, x]]"], [f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:135",
+                                  f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:115",
+                                  f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:127"]),
+]
+_5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
+_533, _534 = f"{_5_3}5.3.3 (d+e x)^m (a+b arctan(c x^n))^p", f"{_5_3}5.3.4 u (a+b arctan(c x))^p"
+_SQUARE = "Add[1, Power[Multiply[c, x], 2]]"
+_SQUARE_INVERSE = "Add[1, Power[Power[Multiply[c, x], -1], 2]]"
+# The same for arctangents: 1 + z^2 for their arguments z -> the rules.
+_ARCTAN_BODIES = [
+    ([_SQUARE], [f"rubi:{_533}:11", *(f"rubi:{_534}:{n}" for n in (29, 33, 51, 55, 61, 71, 75, 97)),
+                 *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (39, 63, 79, 83, 105))]),
+    ([_SQUARE_INVERSE], [f"rubi:{_533}:12", *(f"rubi:{_534}:{n}" for n in (34, 52, 56, 72, 76, 98))]),
+    ([_SQUARE_INVERSE, _SQUARE], [f"rubi:{_534}:126"]),
+    ([_SQUARE, _SQUARE_INVERSE], [f"rubi:{_534}:127"]),
+    (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_533}:15", f"rubi@{RELEASE}:{_533}.m:17"]),
+    (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_533}:16"]),
+]
 BRANCH_CUTS = {
+    **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
+    **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
@@ -588,6 +641,7 @@ REAL_EMPTY = {row[0]: row[2] for row in (
     (ROOT / "data" / "no-instance.tsv").read_text(encoding="utf-8").splitlines()
     if line and not line.startswith("#")) if row[1] == "real"}
 MARKER = "\u0001"
+NO_SAMPLE = "sufficient, no sample outside"
 RANGES_PATH = ROOT / "data" / "condition-ranges.tsv"
 
 
@@ -2566,20 +2620,40 @@ def translate_rule(src, legacy: str, rule: str | None = None) -> dict:
     return d
 
 
+def without_conditions(e):
+    """An expression of RUBI without the tests inside it: `e /; test` is `e`."""
+    if not isinstance(e, (list, tuple)):
+        return e
+    if e and e[0] == "Condition":
+        return without_conditions(e[1])
+    return type(e)(without_conditions(a) for a in e)
+
+
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
-    added, whole_pattern = [], False
+    added, marked, whole_pattern = [], [], False
     for test, stated, *_ in RANGES[rule]:
         new = [] if stated == "-" else stated.split("; ")
         if test == "*":
+            continue
+        if test in ("added", "follows"):
+            marked.append((test, stated))
             continue
         if test in ("+", "pattern", "all"):
             added += new
             whole_pattern |= test != "+"
             if test == "all":
                 free = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "FreeQ"]
+                # A parameter that RUBI only tests as a number is free of x too.
+                bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
+                tested = {n for c in si.parse_full_form(conditions)[1:] if c[0] != "FreeQ"
+                          for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
+                known = {n for c in free for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
+                if numbers := sorted(bound & tested - known):
+                    free.append(["FreeQ", ["List", *numbers], "x"])
                 conditions = ff(["List", *free])
+                result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
             conditions, result = (t.replace(test, new) for t in (conditions, result))
@@ -2605,21 +2679,121 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         left_out = [literal(t) for t in d["pattern_conditions"]]
         d["conditions"] = [c for c in d["conditions"] if c not in left_out]
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
+    d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
     return d
 
 
-def range_notes(rows: list, rubi_tests: str) -> list[str]:
+def open_math(t) -> dict:
+    """A condition or term of condition-ranges.tsv as OpenMath JSON, for extra_conditions.text."""
+    if not isinstance(t, list):
+        s = str(t)
+        return {"kind": "OMI", "integer": int(s)} if re.fullmatch(r"-?\d+", s) else {"kind": "OMV", "name": s}
+
+    def om(name: str, *args) -> dict:
+        return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": "", "name": name}, "arguments": list(args)}
+    h, args = t[0], [open_math(a) for a in t[1:]]
+    if h == "Multiply":
+        number, above, below = 1, [], []
+        todo = list(t[1:])
+        while todo:
+            f = todo.pop(0)
+            if isinstance(f, list) and f[0] == "Multiply":
+                todo = f[1:] + todo
+            elif isinstance(f, list) and f[0] == "Power" and str(f[2]) == "-1":
+                below.append(open_math(f[1]))
+            elif not isinstance(f, list) and re.fullmatch(r"-?\d+", str(f)):
+                number *= int(f)
+            else:
+                above.append(open_math(f))
+        if abs(number) != 1 or not above:
+            above.insert(0, open_math(abs(number)))
+        up, down = (x[0] if len(x) == 1 else om("times", *x) if x else None for x in (above, below))
+        out = om("divide", up, down) if below else up
+        return om("unary_minus", out) if number < 0 else out
+    integers = {"kind": "OMS", "cd": "", "name": "Z"}
+    if h == "Not" and t[1][0] == "IntegerQ":
+        return om("notin", open_math(t[1][1]), integers)
+    if h == "IntegerQ":
+        return om("in", args[0], integers)
+    if h == "Defined":
+        return om("defined", args[0])
+    return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
+               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root"}[h], *args)
+
+
+# What RUBI's rule does without an added condition: for all parameters that the condition excludes,
+# or for some of them, if the range is only sufficient.
+OUTCOMES = ("fails", "has no value", "can fail", "can have no value")
+
+
+def added_notes(stated: str, real: str, complex_: str) -> list[str]:
+    """The notes of a condition that does not follow from RUBI's tests. scripts/extra_conditions.py
+    reads them for the status page."""
+    said = extra_conditions.text(open_math(si.parse_full_form(stated)))
+    if real == complex_:
+        return [f"added: {said}, RUBI's rule {real} without it"]
+    return [f"added over {name}: {said}, RUBI's rule {how} without it"
+            for name, how in (("ℝ", real), ("ℂ", complex_)) if how != "-"]
+
+
+def check_added(rule: str, rows: list, stated: list, rubi: list, marked: set) -> None:
+    """Every condition of the statement follows from RUBI's tests by the steps of implied.py, or has
+    a row that says why it follows ("follows"), or a row that names it as an addition ("added")."""
+    def frozen(e):  # the arguments of a function metavariable are a list
+        return tuple(map(frozen, e)) if isinstance(e, (tuple, list)) else e
+    stated, rubi = [frozen(c) for c in stated], [frozen(c) for c in rubi]
+    literals = {(test, text): frozen(c) for (test, text), c in marked.items()}
+    said: dict = {}
+    for test, text, real, complex_, why in rows:
+        if test in ("added", "follows"):
+            c = literals[test, text]
+            if c not in stated:
+                raise ValueError(f"{RANGES_PATH.name}: {rule} has no condition {text}")
+            for domain, value in (("R", real), ("C", complex_)):
+                if value == "-":
+                    continue
+                if value not in (OUTCOMES if test == "added" else ("yes",)) or (c, domain) in said:
+                    raise ValueError(f"{RANGES_PATH.name}: {rule}: {test} {text}: {value}")
+                if test == "follows" and not why:
+                    raise ValueError(f"{RANGES_PATH.name}: {rule}: why does {text} follow?")
+                said[c, domain] = test
+    for c in stated:
+        for domain in "RC":
+            implied_ = implied.follows(c, rubi, domain)
+            if implied_ and (c, domain) in said:
+                raise ValueError(f"{RANGES_PATH.name}: {rule}: {c} follows from RUBI's tests (over {domain})")
+            if not implied_ and (c, domain) not in said:
+                raise ValueError(f"{RANGES_PATH.name}: {rule}: {c} does not follow from RUBI's tests (over "
+                                 f"{domain}): it needs a row \"added\" or \"follows\"")
+
+
+def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> list[str]:
     """The notes of a rule for its rows in data/condition-ranges.tsv."""
     out = []
     for test, stated, real, complex_, why in rows:
+        if test == "added":
+            out += added_notes(stated, real, complex_)
+            continue
+        if test == "follows":
+            said = extra_conditions.text(open_math(si.parse_full_form(stated)))
+            over = "" if real == complex_ else " over ℝ" if real == "yes" else " over ℂ"
+            out.append(f"range: {said} follows from RUBI's tests{over}. {why}")
+            continue
         said = "no condition" if stated == "-" else and_list(stated.split("; "))
         if test == "*":
-            for name, value in (("ℝ", real), ("ℂ", complex_)):
-                if value == "exact":
-                    out.append(f"range over {name}: exact, by samples (scripts/check_ranges.py), not proved. {why}")
+            for name, value, other in (("ℝ", real, complex_), ("ℂ", complex_, real)):
+                # A reason that names no domain is that of the exact one, if only one is.
+                own = why if why.startswith(f"Over {name}") or not why.startswith("Over ") and (
+                    value == "exact" or other != "exact") else ""
+                if value == "exact" and unconditional:
+                    out.append(f"range over {name}: exact, the statement has no condition. {own}")
+                elif value == NO_SAMPLE:
+                    out.append(f"range over {name}: sufficient; no sample outside the condition.")
+                elif value == "exact":
+                    out.append(f"range over {name}: exact, by samples (scripts/check_ranges.py), not proved. {own}")
                 elif value == "sufficient":
-                    out.append(f"range over {name}: sufficient; not known to be necessary.")
+                    out.append(f"range over {name}: sufficient; not known to be necessary. {own}")
         elif test == "+":
             out.append(f"range: {said} is not one of RUBI's tests. {why}")
         elif test == "pattern":
@@ -2670,15 +2844,17 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         # A condition of the rule that the statement did without stays out.
         keep = [c for c in d["conditions"]
                 if c in d["ranged"] or c not in rubi["conditions"] or flat(lean_cond(c)) in flat(old)]
+        if not any(x.startswith("strengthened:") for x in notes.get(i, [])):  # a variant names its conditions itself
+            check_added(i, rs, keep, rubi["conditions"], d["marked"])
         new = "[" + ",\n    ".join(lean_cond(c) for c in keep) + "]"
         if flat(old) != flat(new):
             whole = files.get(path) or path.read_text(encoding="utf-8")
             files[path] = whole.replace(text, text.replace(old, new))
-        gone = ["range"] + ([] if d["signs"] else ["signs: "]) + (
+        gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])
         notes[i] = [x for x in notes.get(i, []) if not x.startswith(tuple(gone))] + range_notes(
-            rs, rubi["conditions_text"])
+            rs, rubi["conditions_text"], not keep)
     if RANGES:
         notes = {i: [x.strip() for x in xs] for i, xs in notes.items()}
         files[rule_notes.PATH] = rule_notes.render(notes, rule_notes.keys())

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -1393,8 +1394,17 @@ theorem rule34_logMonomialLogLinear_reduction [CharZero 𝕜] (L : Laws I P) (lc
   subst eD1
   ring
 
-theorem rule34_logMonomialLogLinear_fractional_real : rule34_logMonomialLogLinear.HoldsF .real :=
-    rule34_logMonomialLogLinear_reduction Laws.real .real
+theorem rule34_logMonomialLogLinear_v2fractional_real :
+    CRule.HoldsFX rule34_logMonomialLogLinear.heads rule34_logMonomialLogLinear .real :=
+  ⟨by simp [Supported, rule34_logMonomialLogLinear.heads], fun E _ =>
+    rule34_logMonomialLogLinear_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule34_logMonomialLogLinear_v2fractional_complex :
+    CRule.HoldsFX rule34_logMonomialLogLinear.heads rule34_logMonomialLogLinear .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule34_logMonomialLogLinear.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule34_logMonomialLogLinear_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 theorem rule34_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
     AntiderivRecHoldsF I P "x" rule34.conditions rule34.body rule34.result rule34.integrals := by
@@ -1428,7 +1438,15 @@ theorem rule34_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   subst eD1
   ring
 
-theorem rule34_fractional_real : rule34.HoldsF .real := rule34_reduction Laws.real .real
+theorem rule34_v2fractional_real : CRule.HoldsFX rule34.heads rule34 .real :=
+  ⟨by simp [Supported, rule34.heads], fun E _ =>
+    rule34_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule34_v2fractional_complex : CRule.HoldsFX rule34.heads rule34 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule34.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule34_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 theorem rule44_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
     AntiderivRecHoldsF I P "x" rule44.conditions rule44.body rule44.result rule44.integrals := by
@@ -1457,7 +1475,15 @@ theorem rule44_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   subst eD1
   ring
 
-theorem rule44_fractional_real : rule44.HoldsF .real := rule44_reduction Laws.real .real
+theorem rule44_v2fractional_real : CRule.HoldsFX rule44.heads rule44 .real :=
+  ⟨by simp [Supported, rule44.heads], fun E _ =>
+    rule44_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule44_v2fractional_complex : CRule.HoldsFX rule44.heads rule44 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule44.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule44_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 theorem rule44_twoLogLinear_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
     AntiderivRecHoldsF I P "x" rule44_twoLogLinear.conditions rule44_twoLogLinear.body
@@ -1487,8 +1513,17 @@ theorem rule44_twoLogLinear_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCa
   subst eD1
   ring
 
-theorem rule44_twoLogLinear_fractional_real : rule44_twoLogLinear.HoldsF .real :=
-    rule44_twoLogLinear_reduction Laws.real .real
+theorem rule44_twoLogLinear_v2fractional_real :
+    CRule.HoldsFX rule44_twoLogLinear.heads rule44_twoLogLinear .real :=
+  ⟨by simp [Supported, rule44_twoLogLinear.heads], fun E _ =>
+    rule44_twoLogLinear_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule44_twoLogLinear_v2fractional_complex :
+    CRule.HoldsFX rule44_twoLogLinear.heads rule44_twoLogLinear .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule44_twoLogLinear.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule44_twoLogLinear_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 theorem rule45_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
     AntiderivRecHoldsF I P "x" rule45.conditions rule45.body rule45.result rule45.integrals := by
@@ -1547,7 +1582,15 @@ theorem rule45_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   subst eD1 eD2 eD3
   ring
 
-theorem rule45_fractional_real : rule45.HoldsF .real := rule45_reduction Laws.real .real
+theorem rule45_v2fractional_real : CRule.HoldsFX rule45.heads rule45 .real :=
+  ⟨by simp [Supported, rule45.heads], fun E _ =>
+    rule45_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule45_v2fractional_complex : CRule.HoldsFX rule45.heads rule45 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule45.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule45_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 theorem rule45_listRule35_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
     AntiderivRecHoldsF I P "x" rule45_listRule35.conditions rule45_listRule35.body
@@ -1607,8 +1650,17 @@ theorem rule45_listRule35_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc
   subst eD1 eD2 eD3
   ring
 
-theorem rule45_listRule35_fractional_real : rule45_listRule35.HoldsF .real :=
-    rule45_listRule35_reduction Laws.real .real
+theorem rule45_listRule35_v2fractional_real :
+    CRule.HoldsFX rule45_listRule35.heads rule45_listRule35 .real :=
+  ⟨by simp [Supported, rule45_listRule35.heads], fun E _ =>
+    rule45_listRule35_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule45_listRule35_v2fractional_complex :
+    CRule.HoldsFX rule45_listRule35.heads rule45_listRule35 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule45_listRule35.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule45_listRule35_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 end
 

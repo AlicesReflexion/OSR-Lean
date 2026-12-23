@@ -477,13 +477,21 @@ def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-varian
     return dict(x.split("\t") for x in lines if x and not x.startswith("#"))
 
 
+def only_with(counted: list[dict], extra: dict[tuple[str, str], str], d: str) -> str:
+    """The extra conditions that every proof of a rule in the domain `d` asks for, or "" if one of
+    them is for the rule as RUBI writes it."""
+    proofs = [extra.get((r["id"], d), "") for r in counted if r.get(d) in ("p", "pv", "pd")]
+    return "; or: ".join(dict.fromkeys(proofs)) if proofs and all(proofs) else ""
+
+
 def load_ranges(path: pathlib.Path = ROOT / "data" / "condition-ranges.tsv") -> dict[str, dict[str, str]]:
-    """Rule id -> {"R": "exact" or "sufficient", "C": ...}, from its row for the whole rule."""
+    """Rule id -> {"R": "exact" or "sufficient", "C": ...}, from its row for the whole rule.
+    "sufficient, no sample outside" counts as "sufficient"."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         c = line.split("\t")
         if line and not line.startswith("#") and c[1] == "*":
-            out[c[0]] = {d: v for d, v in zip("RC", c[3:5]) if v != "-"}
+            out[c[0]] = {d: v.split(",")[0] for d, v in zip("RC", c[3:5]) if v != "-"}
     return out
 
 
@@ -588,7 +596,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     ranges = load_ranges()
     excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
     by_id = {rule["id"]: rule for rule in export["rules"]}
-    extra = {i.removeprefix("integration."): x for i, rule in by_id.items() if (x := extra_text(rule, by_id))}
+    extra = {(i.removeprefix("integration."), d): x for i, rule in by_id.items() for d in "RC"
+             if (x := extra_text(rule, by_id, d))}
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -697,12 +706,12 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                     row[d] = "b"
             row["g"] = {d: found for d in "RC" if row[d] in ("p", "pv") and (
                 found := min((r["g"][d] for r in counted if d in r.get("g", {})), default=""))}
-            # Every proof is of a variant with a further condition: the statement itself has none.
+            # Every proof asks for more than RUBI's rule does: it is of a variant with a further condition,
+            # or the statement itself has a condition that does not follow from RUBI's tests.
             row["e"] = {}
             for d in "RC":
-                proofs = [extra.get(r["id"], "") for r in counted if r.get(d) in ("p", "pv", "pd")]
-                if row[d] in ("p", "pv", "pd") and proofs and all(proofs):
-                    row["e"][d] = "; or: ".join(dict.fromkeys(proofs))
+                if row[d] in ("p", "pv", "pd") and (conditions := only_with(counted, extra, d)):
+                    row["e"][d] = conditions
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -896,7 +905,8 @@ def extra_note(m: dict) -> str:
     e, R, C = m["extra"], m["rubi"]["R"], m["rubi"]["C"]
     return (f"Of the {fmt(proved(R))} rules proved over ℝ, {fmt(e['R'])} are proved only with an extra condition, and "
             f"of the {fmt(proved(C))} over ℂ, {fmt(e['C'])}: the proof is of a variant that asks for something the "
-            "statement of the rule does not, such as a denominator that is not 0. The status page shows the "
+            "statement of the rule does not, such as a denominator that is not 0, or the statement itself has "
+            "such a condition, which RUBI's tests do not imply. The status page shows the "
             "condition next to each of these rules.")
 
 

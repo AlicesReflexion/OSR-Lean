@@ -673,7 +673,7 @@ def rule3_u : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p")))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 207521
   description := "RUBI 7.3.2 #3"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:3" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#3"
@@ -686,7 +686,7 @@ def rule4_u : CRule where
   result := (.var "I1")
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p")))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 207522
   description := "RUBI 7.3.2 #4"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:4" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#4"
@@ -699,7 +699,7 @@ def rule11_u : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p"))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 207529
   description := "RUBI 7.3.2 #11"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:11" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#11"
@@ -712,7 +712,7 @@ def rule12_u : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p"))]
+  conditions := []
   priority := 207530
   description := "RUBI 7.3.2 #12"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:12" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#12"

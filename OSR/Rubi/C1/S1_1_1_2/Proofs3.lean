@@ -274,14 +274,13 @@ theorem listRule12_fractional_real : listRule12.HoldsF .real :=
 theorem listRule12_fractional_complex : listRule12.HoldsF .complex :=
   rubi1112r12_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.1.1.2 #13: rewriting as the same integral. -/
 theorem rubi1112r13_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule13.conditions
       listRule13.body listRule13.result
       listRule13.integrals := by
-  intro env hcs t hF
-  simp [listRule13, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule13, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n at *
   try simp only [K.pow_two, K.pow_neg_one] at *
   tauto
@@ -293,8 +292,7 @@ theorem listRule13_fractional_complex : listRule13.HoldsF .complex :=
   rubi1112r13_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- 1.1.1.2 #14: raising `m` by 1. -/
-theorem rubi1112r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (oc : OrdCalc I) :
+theorem rubi1112r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule14.conditions
       listRule14.body listRule14.result
       listRule14.integrals := by
@@ -303,8 +301,7 @@ theorem rubi1112r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n at *
   simp only [K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, hi1, ho1, hn2, -, -⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
+  obtain ⟨hk1, hn1⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x) (m + 1) :=
@@ -337,10 +334,10 @@ theorem rubi1112r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem listRule14_fractional_real : listRule14.HoldsF .real :=
-  rubi1112r14_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real
+  rubi1112r14_holdsF Interp.real PowerExt.real PowerCalc.real
 
 theorem listRule14_fractional_complex : listRule14.HoldsF .complex :=
-  rubi1112r14_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+  rubi1112r14_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 

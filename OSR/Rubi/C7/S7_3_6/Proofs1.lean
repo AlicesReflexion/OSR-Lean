@@ -374,6 +374,7 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 7.3.6 #4: `exp (n artanh (a x))` is `(1 + a x)^(n/2) (1 - a x)^(-n/2)`. -/
@@ -414,25 +415,27 @@ theorem rule3_exponent_fractional_real : rule3_exponent.HoldsF .real := by
   refine h.congr_deriv ?_
   rw [S7_3.exp_artanh n s r]
 
-/-- 7.3.6 #11: `exp (n artanh (a x))` is `(1 + a x)^(n/2) (1 - a x)^(-n/2)`. -/
-theorem rule11_fractional_real : rule11.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule11.conditions
-    rule11.body rule11.result
-      rule11.integrals
-  intro env hcs t hF
-  simp [rule11, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "u" = u at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨h1, hu⟩ := hF
-  have hp := hu.mono fun x h => S7_3.pos_of h
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl h.1⟩, hp.mono fun x h => Or.inl h.2,
-    hp.mono fun x h => Or.inl (Real.rpow_pos_of_pos h.2 _).ne'⟩, fun Φ h => ?_⟩
-  obtain ⟨s, r⟩ := hp.self_of_nhds
-  refine h.congr_deriv ?_
-  rw [S7_3.exp_artanh n s r]
-  ring
+theorem rule11_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule11, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "u" = u, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a at *
+  obtain ⟨⟨hx, hC⟩, hA⟩ := hF
+  obtain ⟨h1, h2, h3, h4⟩ := L.exp_arctanh_half n hA
+  have e : 1 + -1 * a * x = 1 + -(a * x) := by ring
+  rw [e]
+  exact ⟨⟨⟨⟨hx, hC⟩, h1⟩, h2, h3⟩, by rw [h4]; ring⟩
+
+theorem rule11_fractional_real : rule11.HoldsF .real := rule11_linear FunLaws.real
+
+theorem rule11_fractional_complex : rule11.HoldsF .complex := rule11_linear FunLaws.complex
 
 /-- 7.3.6 #16: `(c + d x²)^p exp (n artanh (a x))` with `d = -a² c`. -/
 theorem rule16_exponent_fractional_real : rule16_exponent.HoldsF .real := by

@@ -6,6 +6,10 @@ that this record does not have, and that do not follow from one of its condition
 are the extra ones. A step that `follows` does not know leaves a condition in the list, so the list
 can name a condition that is implied, but it does not hide one that is not.
 
+A rule whose own statement has a condition that does not follow from RUBI's tests
+(data/condition-ranges.tsv, test "added") has a finding "added: ..." for each: that is an extra
+condition too, so such a rule is not proved as RUBI writes it.
+
 Points left out (`osr1#away_from_zeros`, `osr1#off_cut_real`, `osr1#off_cut_complex`) are no
 conditions on the parameters; the page shows them on their own.
 """
@@ -13,6 +17,7 @@ conditions on the parameters; the page shows them on their own.
 from __future__ import annotations
 
 import json
+import re
 
 LEFT_OUT = {"away_from_zeros", "off_cut_real", "off_cut_complex"}
 RELATIONS = {"neq": "≠", "eq": "=", "gt": ">", "geq": "≥", "lt": "<", "leq": "≤",
@@ -150,11 +155,26 @@ def split_domain(x: dict) -> tuple[dict, dict | None]:
     return x, None
 
 
-def extra_text(rule: dict, by_id: dict[str, dict]) -> str:
-    """The extra conditions of a strengthened variant, or "" if there are none."""
+def added_text(rule: dict, domain: str) -> str:
+    """The conditions of the statement of a rule that do not follow from RUBI's tests, in the domain
+    "R" or "C"; from the findings that scripts/state_rubi_rules.py writes."""
+    out = []
+    for f in rule.get("findings") or []:
+        if f.startswith(("added: ", "added over ")):
+            m = re.fullmatch(r"added(?: over ([ℝℂ]))?: (.*), RUBI's rule (?:fails|has no value|can fail|can have no value) without it", f)
+            if not m:
+                raise ValueError(f"{rule['id']}: {f}")
+            if m[1] in (None, {"R": "ℝ", "C": "ℂ"}[domain]):
+                out.append(m[2])
+    return "; ".join(out)
+
+
+def extra_text(rule: dict, by_id: dict[str, dict], domain: str) -> str:
+    """The conditions that `rule` asks for and RUBI's rule does not, or "" if there are none."""
     if not is_strengthened(rule):
-        return ""
+        return added_text(rule, domain)
     base = base_of(rule, by_id)
     if base is None:
         raise ValueError(f"{rule['id']}: strengthened, but of no record")
-    return "; ".join(dict.fromkeys(text(c) for c in extra_conditions(rule, base)))
+    own = "; ".join(dict.fromkeys(text(c) for c in extra_conditions(rule, base)))
+    return "; ".join(filter(None, [added_text(base, domain), own]))

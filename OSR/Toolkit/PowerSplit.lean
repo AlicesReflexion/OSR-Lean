@@ -13,7 +13,9 @@ over `ℂ`:
 * `pos_mul_real`, `pos_mul_complex`: a positive factor does not change where a power has a value
   (`inv_pos_real`, `inv_pos_complex`: nor does its inverse);
 * `split_one_sub_sq_real`, `split_one_sub_sq_complex`: `(1 - z ^ 2) ^ p = (1 - z) ^ p (1 + z) ^ p`
-  wherever the left side has a value.
+  wherever the left side has a value;
+* `root_of_not_int_real`, `root_of_not_int_complex`: where a power whose exponent is not an integer
+  has a value, the square root of its base has one.
 -/
 
 namespace OSR.Toolkit
@@ -110,5 +112,13 @@ theorem inv_pos_complex (a : ℂ) (h : Interp.complex.lt 0 a) : Interp.complex.l
   have hr : 0 < r := by simpa using h2
   rw [← Complex.ofReal_inv]
   exact ⟨by simp, by simp, by simpa using hr⟩
+
+theorem root_of_not_int_real (u p : ℝ) (h : PowerExt.real.powDefined u p)
+    (hp : ¬∃ k : ℤ, p = k) : Interp.real.rootDefined u 2 :=
+  ⟨(intValue?_eq _ _).2 (by norm_num), le_of_lt (h.resolve_right fun ⟨_, k, hk⟩ => hp ⟨k, hk⟩)⟩
+
+theorem root_of_not_int_complex (u p : ℂ) (h : PowerExt.complex.powDefined u p)
+    (hp : ¬∃ k : ℤ, p = k) : Interp.complex.rootDefined u 2 :=
+  ⟨(intValue?_eq _ _).2 (by norm_num), Or.inl (h.resolve_right fun ⟨_, k, hk⟩ => hp ⟨k, hk⟩)⟩
 
 end OSR.Toolkit

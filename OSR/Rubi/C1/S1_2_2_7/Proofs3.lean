@@ -217,15 +217,6 @@ end
 section
 open OSR OSR.Calculus
 
-/-- `rubi1227r15` with the condition `e ≠ 0`. -/
-def listRule15_nondegenerate : CRule :=
-  { listRule15 with
-    id := listRule15.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1))))] ++ [.ne (.var "e") (.int 0)] }
-
 end
 
 section
@@ -233,16 +224,15 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-omit [CharZero 𝕜] in
 /-- 1.2.2.7 #15: splitting into two integrals. -/
-theorem rubi1227r15Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" listRule15_nondegenerate.conditions
-      listRule15_nondegenerate.body
-        listRule15_nondegenerate.result
-      listRule15_nondegenerate.integrals := by
+theorem rubi1227r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" listRule15.conditions
+      listRule15.body
+        listRule15.result
+      listRule15.integrals := by
   intro env hcs t hF
-  simp [listRule15_nondegenerate, listRule15, CondF,
+  simp [listRule15, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env
     "e" = e at *
@@ -250,9 +240,7 @@ theorem rubi1227r15Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, hn2, hn3, ⟨hn4, ho1⟩, hn5⟩ := hcs
-  have hn4 := K.ne_of_closed_neg_one hn4
-  have ho1n := oc.ne _ _ ho1
+  have hn5 := hcs
   have hba2 := ic.root_sq _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -273,30 +261,19 @@ theorem rubi1227r15Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hw3 hz3
   grind
 
-theorem listRule15_nondegenerate_fractional_real : listRule15_nondegenerate.HoldsF .real
+theorem listRule15_fractional_real : listRule15.HoldsF .real
   :=
-  rubi1227r15Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
+  rubi1227r15_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real
 
-theorem listRule15_nondegenerate_fractional_complex : listRule15_nondegenerate.HoldsF
+theorem listRule15_fractional_complex : listRule15.HoldsF
   .complex :=
-  rubi1227r15Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    OrdCalc.complex
+  rubi1227r15_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
 
 end
 
 end OSR.Rubi.S1_2_2_7
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S1_2_2_7.listRule15_fractional_complex : OSR.Rubi.S1_2_2_7.listRule15.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_7.rule21) rfl []
-    (by simp [OSR.Rubi.S1_2_2_7.listRule15, OSR.Rubi.S1_2_2_7.rule21]) (by simp)
-    OSR.Rubi.S1_2_2_7.rule21_fractional_complex
-
-theorem OSR.Rubi.S1_2_2_7.listRule15_fractional_real : OSR.Rubi.S1_2_2_7.listRule15.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_7.rule21) rfl []
-    (by simp [OSR.Rubi.S1_2_2_7.listRule15, OSR.Rubi.S1_2_2_7.rule21]) (by simp)
-    OSR.Rubi.S1_2_2_7.rule21_fractional_real
 
 /-! ### Results that are linear combinations of integrals -/
 

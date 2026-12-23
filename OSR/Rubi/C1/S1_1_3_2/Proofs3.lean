@@ -30,21 +30,18 @@ variable [CharZero 𝕜]
 
 /-- 1.1.3.2 #37: raising `4⁻¹` by 1. -/
 theorem rubi1132r37_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (al : PowerAlg I P) (oc : OrdCalc I) :
+    (al : PowerAlg I P) :
     AntiderivRecHoldsF I P "x" rule55.conditions
       rule55.body rule55.result
       rule55.integrals := by
-  intro env hcs t hF
-  simp [rule55, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule55, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b at *
   simp only [K.pow_two, K.pow_neg_one] at *
   simp only [Toolkit.noInt_4 I, Toolkit.noInt_5_4 I, false_or] at *
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ho1⟩ := hcs
-  have hn1 := K.ne_of_closed_neg_one hn1
-  have ho1n := oc.ne _ _ ho1
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -84,11 +81,10 @@ theorem rubi1132r37_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem rule55_fractional_real : rule55.HoldsF .real :=
-  rubi1132r37_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real OrdCalc.real
+  rubi1132r37_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real
 
 theorem rule55_fractional_complex : rule55.HoldsF .complex :=
   rubi1132r37_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
-    OrdCalc.complex
 
 end
 

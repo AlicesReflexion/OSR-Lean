@@ -1519,18 +1519,6 @@ end
 section
 open OSR OSR.Calculus
 
-/-- `rubi1217r26` with the conditions `c ≠ 0` and `f ≠ 0`. -/
-def listRule26_nondegenerate : CRule :=
-  { listRule26 with
-    id := listRule26.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .gt (.var "p") (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 1)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.int 2) (.var "q"))) (.int 3)) (.int 0),
-    .or (.nint (.var "p")) (.ge (.int 0) (.var "p")),
-    .or (.nint (.var "q")) (.ge (.int 0) (.var "q"))] ++ [.ne (.var "c") (.int 0), .ne
-      (.var "f") (.int 0)] }
-
 end
 
 section
@@ -1539,21 +1527,19 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.2.1.7 #26: lowering `p` by 1. -/
-theorem rubi1217r26Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" listRule26_nondegenerate.conditions
-      listRule26_nondegenerate.body
-        listRule26_nondegenerate.result
-      listRule26_nondegenerate.integrals := by
+theorem rubi1217r26_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule26.conditions
+      listRule26.body
+        listRule26.result
+      listRule26.integrals := by
   intro env hcs t hF
-  simp [listRule26_nondegenerate, listRule26, CondF,
+  simp [listRule26, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "A" = A, env "C" = C, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env
     "f" = f, env "p" = p, env "q" = q at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ho1, hn2, hn3, -, -, hn4, hn5⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
+  obtain ⟨hn4, hn5, hn2, hn3⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x + c * x ^ 2) (p + (-1)) :=
@@ -1590,29 +1576,19 @@ theorem rubi1217r26Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hw3 hz1 hz2
   grind
 
-theorem listRule26_nondegenerate_fractional_real : listRule26_nondegenerate.HoldsF .real
+theorem listRule26_fractional_real : listRule26.HoldsF .real
   :=
-  rubi1217r26Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real
+  rubi1217r26_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule26_nondegenerate_fractional_complex : listRule26_nondegenerate.HoldsF
+theorem listRule26_fractional_complex : listRule26.HoldsF
   .complex :=
-  rubi1217r26Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex
+  rubi1217r26_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 
 end OSR.Rubi.S1_2_1_7List
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S1_2_1_7List.listRule26_fractional_complex : OSR.Rubi.S1_2_1_7List.listRule26.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_7List.listRule26_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_7List.listRule26, OSR.Rubi.S1_2_1_7List.listRule26_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_7List.listRule26_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_7List.listRule26_fractional_real : OSR.Rubi.S1_2_1_7List.listRule26.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_7List.listRule26_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_7List.listRule26, OSR.Rubi.S1_2_1_7List.listRule26_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_7List.listRule26_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S1_2_1_7List.listRule27_complex : OSR.Rubi.S1_2_1_7List.listRule27.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_7List.listRule27_nondegenerate) rfl []

@@ -575,12 +575,8 @@ theorem rule20_fractional_complex : rule20.HoldsF .complex :=
   rubi1128r91_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdPos.complex
     OrdCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.1.2.8 #92: raising `m` by 2 and lowering `p` by 1. -/
-theorem rubi1128r92_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (oc : OrdCalc I)
-    (ord2 : (∀ a, I.lt a (-2) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬a + 2 = 0) ∧
-      ∀ a, I.lt 2 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬a + -2 = 0) :
+theorem rubi1128r92_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule22.conditions
       rule22.body rule22.result
       rule22.integrals := by
@@ -589,9 +585,7 @@ theorem rubi1128r92_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hi1, hl1, ho1, -, hi2⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
-  have hl1 := ord2.1 _ hl1
+  obtain ⟨hk1, hk2⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined x (m + 2) :=
@@ -630,10 +624,10 @@ theorem rubi1128r92_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem rule22_fractional_real : rule22.HoldsF .real :=
-  rubi1128r92_holdsF Interp.real PowerExt.real PowerCalc.real OrdCalc.real Toolkit.real_ne_of_two_lt_or_lt_neg_two
+  rubi1128r92_holdsF Interp.real PowerExt.real PowerCalc.real
 
 theorem rule22_fractional_complex : rule22.HoldsF .complex :=
-  rubi1128r92_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex Toolkit.complex_ne_of_two_lt_or_lt_neg_two
+  rubi1128r92_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 

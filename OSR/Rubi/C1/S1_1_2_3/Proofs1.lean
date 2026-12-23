@@ -404,15 +404,6 @@ end
 section
 open OSR OSR.Calculus
 
-/-- `rubi1123r33` with the condition `a ≠ 0`. -/
-def rule17_nondegenerate : CRule :=
-  { rule17 with
-    id := rule17.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.int 2) (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 2))) (.int 1)) (.int 0),
-    .or (.gt (.int (-1)) (.var "p")) (.ge (.var "q") (.int (-1))),
-    .ne (.var "p") (.int (-1))] ++ [.ne (.var "a") (.int 0)] }
-
 end
 
 section
@@ -421,18 +412,18 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.1.2.3 #33: raising `p` by 1. -/
-theorem rubi1123r33Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" rule17_nondegenerate.conditions
-      rule17_nondegenerate.body
-        rule17_nondegenerate.result
-      rule17_nondegenerate.integrals := by
+theorem rubi1123r33_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule17.conditions
+      rule17.body
+        rule17.result
+      rule17.integrals := by
   intro env hcs t hF
-  simp [rule17_nondegenerate, rule17, CondF,
+  simp [rule17, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "p" = p, env "q" = q at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, he1, -, hn2, hn3⟩ := hcs
+  obtain ⟨hk1, hk2, hn3, hn1⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 2) (p + 1) :=
@@ -462,15 +453,17 @@ theorem rubi1123r33Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize hw2 : p + 1 = w2 at *
   field_simp
   subst hw1 hw2 hz1 hz2
-  grind
+  have hk : b * d * (2 * (p + q + 2) + 1) = 0 := by
+    simpa only [mul_eq_zero] using hk1
+  linear_combination -(W3 * W4 * t ^ 2 * (a + b * t ^ 2)) * hk
 
-theorem rule17_nondegenerate_fractional_real : rule17_nondegenerate.HoldsF .real
+theorem rule17_fractional_real : rule17.HoldsF .real
   :=
-  rubi1123r33Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real
+  rubi1123r33_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem rule17_nondegenerate_fractional_complex : rule17_nondegenerate.HoldsF
+theorem rule17_fractional_complex : rule17.HoldsF
   .complex :=
-  rubi1123r33Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+  rubi1123r33_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 
@@ -882,16 +875,6 @@ theorem OSR.Rubi.S1_1_2_3.rule13_fractional_real : OSR.Rubi.S1_1_2_3.rule13.Hold
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_3.rule13_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_2_3.rule13, OSR.Rubi.S1_1_2_3.rule13_nondegenerate]) (by simp)
     OSR.Rubi.S1_1_2_3.rule13_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S1_1_2_3.rule17_fractional_complex : OSR.Rubi.S1_1_2_3.rule17.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_3.rule17_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_2_3.rule17, OSR.Rubi.S1_1_2_3.rule17_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_2_3.rule17_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_1_2_3.rule17_fractional_real : OSR.Rubi.S1_1_2_3.rule17.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_3.rule17_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_2_3.rule17, OSR.Rubi.S1_1_2_3.rule17_nondegenerate]) (by simp)
-    OSR.Rubi.S1_1_2_3.rule17_nondegenerate_fractional_real
 
 /-! ### Results that are linear combinations of integrals -/
 
