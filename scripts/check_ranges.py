@@ -101,7 +101,8 @@ INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arctanh": (lambda u: abs(u) < 1, lambda u: slit(1 + u) and slit(1 - u)),
            "arctan": (lambda u: True, lambda u: not near(u, 1j) and not near(u, -1j))}
 HEADS = {"Erf": mp.erf, "Erfi": mp.erfi, "ProductLog": mp.lambertw,
-         "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1}
+         "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1,
+         "Hypergeometric2F1": mp.hyp2f1, "EllipticPi": lambda *a: mp.ellippi(*a)}
 
 
 def value(e, env, D: Domain):
@@ -110,7 +111,7 @@ def value(e, env, D: Domain):
         return env[e[1]]
     if k == "int":
         return mp.mpf(e[1])
-    if k == "pi":
+    if k == "pi" or e == ("const", "pi"):
         return mp.pi
     if k == "app1":
         u = value(e[2], env, D)

@@ -9,8 +9,8 @@
 #            A condition on a term holds only if the term has a value, so NeQ[Rt[u, 2], 0]
 #            says that the root has a value and is not 0.  Defined[u] says only that u has a value; its
 #            rules wait in comments until the core has that condition.
-#   real, complex   only with *: "exact" if the formula fails for all other parameters, by a short argument
-#            and by the samples of scripts/check_ranges.py; this is not proved in Lean
+#   real, complex   only with *: "exact" if the formula fails for all other parameters, by the
+#            samples of scripts/check_ranges.py; this is not proved in Lean
 #            (apart from those that make the integrand 0 everywhere, or leave it without a value),
 #            "sufficient" if that is not known, - if not examined
 # id	test	stated	real	complex	reason

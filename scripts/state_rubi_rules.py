@@ -2449,6 +2449,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("or", literal(t[1]), literal(t[2]))
         if t[0] == "IntegerQ":
             return ("int", conv(t[1], ctx, False))
+        if t[0] == "Not" and t[1][0] == "IntegerQ":
+            return ("nint", conv(t[1][1], ctx, False))
         if t[0] == "Defined":  # `.eq u u` until there is a condition for it
             return ("eq", conv(t[1], ctx, False), conv(t[1], ctx, False))
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
