@@ -274,8 +274,12 @@ BRANCH_CUTS = {
         [], [f"Add[1, Multiply[c, {_ABX}]]", f"Add[1, Multiply[-1, Multiply[c, {_ABX}]]]"],
         "the new integral has arctanh(c (a + b x)), which has no value on its branch cuts, although "
         "the integrand can have one.", _NO_VALUE),
-    "rubi:8 Special functions/8.1 Error functions:49": ([], [_CXN], _LN_CUT),
-    "rubi:8 Special functions/8.2 Fresnel integral functions:51": ([], [_CXN], _LN_CUT),
+    **{f"rubi:8 Special functions/{s}:{n}": ([], [_CXN], _LN_CUT) for s, ns in (
+        ("8.1 Error functions", (49, 50, 51, 53, 54, 55)),
+        ("8.2 Fresnel integral functions", (51, 52, 54, 55)),
+        ("8.3 Exponential integral functions", (20,)),
+        ("8.4 Trig integral functions", (26, 29)),
+        ("8.5 Hyperbolic integral functions", (26, 29))) for n in ns},
     **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
        f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": (["x"], ["x"], _LN_X, _LN_X_ZERO) for n in (3, 4)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),

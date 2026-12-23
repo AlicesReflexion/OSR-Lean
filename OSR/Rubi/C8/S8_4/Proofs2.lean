@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C8.S8_4.Lemmas
 public import OSR.Heads.SinIntegral
 public import OSR.Heads.CosIntegral
@@ -64,6 +65,22 @@ theorem rule31_holdsF (K : PowerCalc I P) (ic : IntegralCalc I ⟨"rubi1", "CosI
 theorem rule31_v2fractional_real : CRule.HoldsFX rule31.heads rule31 .real :=
   ⟨cosIntegral_supported_real, fun E hE => rule31_holdsF (PowerCalc.realWith E) (cosIntegralCalc_real hE)
     (LogCalc.realWith E) (fun _ h => ne_of_gt h)⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule31` over ℂ, off the branch cuts. -/
+theorem rule31_v2fractional_complex : CRule.HoldsFX rule31.heads rule31 .complex :=
+  holdsFX_offCut (by decide) cosIntegral_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule31]) (by simp [rule31])
+      (by decide) (by decide))
+    fun E hE => let H := cosIntegralCalc_complex hE
+      rule31_holdsF (Laws.offLog E).pow ⟨H.head, H.dom, H.deriv⟩ (LogCalc.offLog E) (fun _ h => Complex.slitPlane_ne_zero h)
 
 end
 

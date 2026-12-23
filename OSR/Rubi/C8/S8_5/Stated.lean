@@ -471,6 +471,7 @@ def rule28 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207983
   description := "RUBI 8.5 #26"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:26" "8 Special functions/8.5 Hyperbolic integral functions.m#26"
@@ -516,6 +517,7 @@ def rule31 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207986
   description := "RUBI 8.5 #29"
   provenance := migrated "rubi:8 Special functions/8.5 Hyperbolic integral functions:29" "8 Special functions/8.5 Hyperbolic integral functions.m#29"
