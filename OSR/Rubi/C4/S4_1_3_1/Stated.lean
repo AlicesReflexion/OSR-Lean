@@ -875,10 +875,7 @@ def rule2 : CRule where
   independent := ["a", "b", "e", "f", "m", "c", "d", "n", "A", "B"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
     .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .int (.var "m"),
-    .or (.or (.nint (.var "n")) (.ge (.var "m") (.int 0))) (.ge (.int 0) (.var "n")),
-    .or (.or (.nint (.var "n")) (.ge (.int 0) (.var "n"))) (.ge (.var "n") (.var "m")),
-    .or (.or (.nint (.var "n")) (.ge (.var "m") (.var "n"))) (.ge (.var "n") (.int 0))]
+    .int (.var "m")]
   priority := 204170
   description := "RUBI 4.1.3.1 #2"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):2" "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#2"

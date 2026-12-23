@@ -468,39 +468,19 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
-open OSR OSR.Calculus
-
-/-- `rubi4122r63` with the conditions `b ≠ 0` and `f ≠ 0`. -/
-def rule64_nondegenerate : CRule :=
-  { rule64 with
-    id := rule64.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n"))),
-    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "n"))),
-    .ge (.var "m") (.int (-1)),
-    .ge (.var "n") (.int (-1)),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 4)) (.int 0)] ++ [.ne (.var "b") (.int 0), .ne
-      (.var "f") (.int 0)] }
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 4.1.2.2 #63: rewriting as another integral. -/
-theorem rubi4122r63Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+theorem rubi4122r63_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (fc : FunCalc I) :
-    AntiderivRecHoldsF I P "x" rule64_nondegenerate.conditions
-      rule64_nondegenerate.body
-        rule64_nondegenerate.result
-      rule64_nondegenerate.integrals := by
+    AntiderivRecHoldsF I P "x" rule64.conditions
+      rule64.body
+        rule64.result
+      rule64.integrals := by
   intro env hcs t hF
-  simp [rule64_nondegenerate, rule64, CondF,
+  simp [rule64, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env
     "n" = n at *
@@ -508,7 +488,7 @@ theorem rubi4122r63Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, -, -, -, -, -, -, hn2, hn3, hn4, hn5⟩ := hcs
+  obtain ⟨hn4, hn5, hn2, hn3⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d * I.sin (e + f * x)) (n + 1) :=
@@ -569,32 +549,13 @@ theorem rubi4122r63Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hw3 hz2
   grind
 
-theorem rule64_nondegenerate_fractional_real : rule64_nondegenerate.HoldsF .real
+theorem rule64_fractional_real : rule64.HoldsF .real
   :=
-  rubi4122r63Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
+  rubi4122r63_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
 
-theorem rule64_nondegenerate_fractional_complex : rule64_nondegenerate.HoldsF
+theorem rule64_fractional_complex : rule64.HoldsF
   .complex :=
-  rubi4122r63Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-
-end
-
-section
-open OSR OSR.Calculus
-
-/-- `rubi4122r62` with the conditions `a ≠ 0`, `f ≠ 0` and `b ≠ 0`. -/
-def rule63_nondegenerate : CRule :=
-  { rule63 with
-    id := rule63.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n"))),
-    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.gt (.var "m") (.int 0)) (.int (.app2 .mul (.int 2) (.var "n"))),
-    .ge (.var "m") (.int (-1)),
-    .gt (.int (-1)) (.var "n"),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 4)) (.int 0)] ++ [.ne (.var "a") (.int 0), .ne
-      (.var "f") (.int 0), .ne (.var "b") (.int 0)] }
+  rubi4122r63_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 
 end
 
@@ -604,16 +565,14 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 4.1.2.2 #62: raising `n` by 1. -/
-theorem rubi4122r62Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (fc : FunCalc I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    AntiderivRecHoldsF I P "x" rule63_nondegenerate.conditions
-      rule63_nondegenerate.body
-        rule63_nondegenerate.result
-      rule63_nondegenerate.integrals := by
+theorem rubi4122r62_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (fc : FunCalc I) :
+    AntiderivRecHoldsF I P "x" rule63.conditions
+      rule63.body
+        rule63.result
+      rule63.integrals := by
   intro env hcs t hF
-  simp [rule63_nondegenerate, rule63, CondF,
+  simp [rule63, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env
     "n" = n at *
@@ -621,8 +580,7 @@ theorem rubi4122r62Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, -, -, -, -, -, hl1, hn2, hn3, hn4, hn5⟩ := hcs
-  have hl1 := ord.2 _ hl1
+  obtain ⟨hk1, hn5, hn3, hn4, hn2⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d * I.sin (e + f * x)) (n + 1) :=
@@ -683,14 +641,13 @@ theorem rubi4122r62Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hw3 hz2
   grind
 
-theorem rule63_nondegenerate_fractional_real : rule63_nondegenerate.HoldsF .real
+theorem rule63_fractional_real : rule63.HoldsF .real
   :=
-  rubi4122r62Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
+  rubi4122r62_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
 
-theorem rule63_nondegenerate_fractional_complex : rule63_nondegenerate.HoldsF
+theorem rule63_fractional_complex : rule63.HoldsF
   .complex :=
-  rubi4122r62Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
+  rubi4122r62_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 
 end
 
@@ -1780,22 +1737,3 @@ theorem OSR.Rubi.S4_1_2_2.rule70_real : OSR.Rubi.S4_1_2_2.rule70.Holds .real :=
     (by simp [OSR.Rubi.S4_1_2_2.rule70, OSR.Rubi.S4_1_2_2.rule70_nondegenerate]) (by simp)
     OSR.Rubi.S4_1_2_2.rule70_nondegenerate_real
 
-theorem OSR.Rubi.S4_1_2_2.rule63_fractional_complex : OSR.Rubi.S4_1_2_2.rule63.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule63_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_2_2.rule63, OSR.Rubi.S4_1_2_2.rule63_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_2_2.rule63_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S4_1_2_2.rule63_fractional_real : OSR.Rubi.S4_1_2_2.rule63.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule63_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_2_2.rule63, OSR.Rubi.S4_1_2_2.rule63_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_2_2.rule63_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S4_1_2_2.rule64_fractional_complex : OSR.Rubi.S4_1_2_2.rule64.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_1_2_2.rule64_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_2_2.rule64, OSR.Rubi.S4_1_2_2.rule64_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_2_2.rule64_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S4_1_2_2.rule64_fractional_real : OSR.Rubi.S4_1_2_2.rule64.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_1_2_2.rule64_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_1_2_2.rule64, OSR.Rubi.S4_1_2_2.rule64_nondegenerate]) (by simp)
-    OSR.Rubi.S4_1_2_2.rule64_nondegenerate_fractional_real

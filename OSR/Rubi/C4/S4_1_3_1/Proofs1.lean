@@ -2590,7 +2590,6 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-/-- 4.1.3.1 #2: `(a + b sin) (c + d sin) = a c cos²`. -/
 theorem rubi4131r2_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (fc : FunCalc I) :
     AntiderivRecHoldsF I P "x" rule2.conditions
@@ -2600,7 +2599,7 @@ theorem rubi4131r2_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K 
   simp [rule2, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "m" = m, env "n" = n, env "A" = A, env "B" = B at *
-  obtain ⟨q1, q2, ⟨M, hM⟩, -⟩ := hcs
+  obtain ⟨q1, q2, M, hM⟩ := hcs
   have hM := (I.toInt?_eq _ _).1 hM
   subst hM
   obtain ⟨h1, h2⟩ := hF

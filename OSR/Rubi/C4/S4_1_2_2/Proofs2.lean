@@ -3094,7 +3094,7 @@ theorem rubi4122r42_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨he1, -, -⟩ := hcs
+  have he1 := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * I.sin (e + f * x)) (m + 1) :=
@@ -3925,15 +3925,14 @@ theorem rubi4122r49_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     AntiderivRecHoldsF I P "x" rule49.conditions
       rule49.body rule49.result
       rule49.integrals := by
-  intro env hcs t hF
-  simp [rule49, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env - t hF
+  simp [rule49, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env
     "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨he1, -⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d * I.sin (e + f * x)) (n + 4) :=

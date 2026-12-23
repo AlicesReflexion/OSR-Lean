@@ -1426,43 +1426,25 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
-open OSR OSR.Calculus
-
-/-- `rubi4531r31` with the conditions `f ≠ 0` and `m + n ≠ 0`. -/
-def rule31_nondegenerate : CRule :=
-  { rule31 with
-    id := rule31.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.app2 .mul (.var "A") (.var "b")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "B"))) (.int 0),
-    .ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .gt (.var "m") (.int 1),
-    .or (.or (.nint (.var "n")) (.ge (.int 1) (.var "n"))) (.int (.var "m"))] ++ [.ne (.var "f") (.int 0), .ne
-      (.app2 .add (.var "m") (.var "n")) (.int 0)] }
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 4.5.3.1 #31: lowering `m` by 2. -/
-theorem rubi4531r31Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (fc : FunCalc I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    AntiderivRecHoldsF I P "x" rule31_nondegenerate.conditions
-      rule31_nondegenerate.body
-        rule31_nondegenerate.result
-      rule31_nondegenerate.integrals := by
+theorem rubi4531r31_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (fc : FunCalc I) :
+    AntiderivRecHoldsF I P "x" rule31.conditions
+      rule31.body
+        rule31.result
+      rule31.integrals := by
   intro env hcs t hF
-  simp [rule31_nondegenerate, rule31, CondF,
+  simp [rule31, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "d" = d, env "e" = e, env
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hba, hbb⟩, hbc, hbd⟩, hbe⟩ := hF
-  obtain ⟨hn1, hn2, hl1, -, hn3, hn4⟩ := hcs
-  have hl1 := ord.1 _ hl1
+  obtain ⟨hn3, hn4⟩ := hcs
   have hba0 := fc.csc_ne _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbc0 := fc.csc_ne _ hbc.self_of_nhds
@@ -1514,30 +1496,13 @@ theorem rubi4531r31Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hw3 hz2
   grind
 
-theorem rule31_nondegenerate_fractional_real : rule31_nondegenerate.HoldsF .real
+theorem rule31_fractional_real : rule31.HoldsF .real
   :=
-  rubi4531r31Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
+  rubi4531r31_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
 
-theorem rule31_nondegenerate_fractional_complex : rule31_nondegenerate.HoldsF
+theorem rule31_fractional_complex : rule31.HoldsF
   .complex :=
-  rubi4531r31Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
-
-end
-
-section
-open OSR OSR.Calculus
-
-/-- `rubi4531r38` with the conditions `b ≠ 0` and `f ≠ 0`. -/
-def rule38_nondegenerate : CRule :=
-  { rule38 with
-    id := rule38.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.app2 .mul (.var "A") (.var "b")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "B"))) (.int 0),
-    .ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .gt (.var "n") (.int 1),
-    .ne (.app2 .add (.var "m") (.var "n")) (.int 0),
-    .or (.nint (.var "m")) (.ge (.int 1) (.var "m"))] ++ [.ne (.var "b") (.int 0), .ne
-      (.var "f") (.int 0)] }
+  rubi4531r31_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 
 end
 
@@ -1547,23 +1512,20 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 4.5.3.1 #38: lowering `n` by 2. -/
-theorem rubi4531r38Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (fc : FunCalc I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    AntiderivRecHoldsF I P "x" rule38_nondegenerate.conditions
-      rule38_nondegenerate.body
-        rule38_nondegenerate.result
-      rule38_nondegenerate.integrals := by
+theorem rubi4531r38_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (fc : FunCalc I) :
+    AntiderivRecHoldsF I P "x" rule38.conditions
+      rule38.body
+        rule38.result
+      rule38.integrals := by
   intro env hcs t hF
-  simp [rule38_nondegenerate, rule38, CondF,
+  simp [rule38, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "d" = d, env "e" = e, env
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hba, hbb⟩, hbc, hbd⟩, hbe⟩ := hF
-  obtain ⟨hn1, hn2, hl1, hn3, -, hn4, hn5⟩ := hcs
-  have hl1 := ord.1 _ hl1
+  obtain ⟨hn4, hn5, hn3⟩ := hcs
   have hba0 := fc.csc_ne _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbc0 := fc.csc_ne _ hbc.self_of_nhds
@@ -1614,14 +1576,13 @@ theorem rubi4531r38Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hw3 hz2
   grind
 
-theorem rule38_nondegenerate_fractional_real : rule38_nondegenerate.HoldsF .real
+theorem rule38_fractional_real : rule38.HoldsF .real
   :=
-  rubi4531r38Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
+  rubi4531r38_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
 
-theorem rule38_nondegenerate_fractional_complex : rule38_nondegenerate.HoldsF
+theorem rule38_fractional_complex : rule38.HoldsF
   .complex :=
-  rubi4531r38Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    Toolkit.complex_ne_of_one_lt_or_lt_neg_one
+  rubi4531r38_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 
 end
 
@@ -2722,16 +2683,6 @@ theorem OSR.Rubi.S4_5_3_1.rule34_listRule34_real : OSR.Rubi.S4_5_3_1.rule34_list
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_5_3_1.rule34_nondegenerate_real
-
-theorem OSR.Rubi.S4_5_3_1.rule38_fractional_complex : OSR.Rubi.S4_5_3_1.rule38.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_5_3_1.rule38_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_5_3_1.rule38, OSR.Rubi.S4_5_3_1.rule38_nondegenerate]) (by simp)
-    OSR.Rubi.S4_5_3_1.rule38_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S4_5_3_1.rule38_fractional_real : OSR.Rubi.S4_5_3_1.rule38.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S4_5_3_1.rule38_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_5_3_1.rule38, OSR.Rubi.S4_5_3_1.rule38_nondegenerate]) (by simp)
-    OSR.Rubi.S4_5_3_1.rule38_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S4_5_3_1.rule39_fractional_complex : OSR.Rubi.S4_5_3_1.rule39.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S4_5_3_1.rule39_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.var "n")) (.int 0))]

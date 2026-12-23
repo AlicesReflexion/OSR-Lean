@@ -302,36 +302,19 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
-open OSR OSR.Calculus
-
-/-- `rubi4512r79` with the conditions `b ≠ 0`, `f ≠ 0` and `m + n - 1 ≠ 0`. -/
-def rule80_nondegenerate : CRule :=
-  { rule80 with
-    id := rule80.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .gt (.var "n") (.int 3),
-    .or (.int (.var "n")) (.int (.app2 .mul (.int 2) (.var "m"))),
-    .or (.int (.var "n")) (.int (.app2 .mul (.int 2) (.var "n"))),
-    .or (.nint (.var "m")) (.ge (.int 2) (.var "m"))] ++ [.ne (.var "b") (.int 0), .ne
-      (.var "f") (.int 0), .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int
-      (-1)) (.int 1))) (.int 0)] }
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 4.5.1.2 #79: lowering `n` by 3. -/
-theorem rubi4512r79Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (fc : FunCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule80_nondegenerate.conditions
-      rule80_nondegenerate.body
-        rule80_nondegenerate.result
-      rule80_nondegenerate.integrals := by
+theorem rubi4512r79_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (fc : FunCalc I) :
+    AntiderivRecHoldsF I P "x" rule80.conditions
+      rule80.body
+        rule80.result
+      rule80.integrals := by
   intro env hcs t hF
-  simp [rule80_nondegenerate, rule80, CondF,
+  simp [rule80, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env
     "n" = n at *
@@ -339,8 +322,7 @@ theorem rubi4512r79Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   have e3 (x : 𝕜) : P.pow x 3 = x ^ 3 := by exact_mod_cast K.pow_int x 3
   simp only [e3] at *
   obtain ⟨⟨hba, hbb⟩, hbc, hbd⟩ := hF
-  obtain ⟨hn1, ho1, -, -, -, hn2, hn3, hn4⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
+  obtain ⟨hn4, hn2, hn3⟩ := hcs
   have hba0 := fc.csc_ne _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbc0 := fc.csc_ne _ hbc.self_of_nhds
@@ -389,14 +371,13 @@ theorem rubi4512r79Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   subst hw1 hw2 hz2
   grind
 
-theorem rule80_nondegenerate_fractional_real : rule80_nondegenerate.HoldsF .real
+theorem rule80_fractional_real : rule80.HoldsF .real
   :=
-  rubi4512r79Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real OrdCalc.real
+  rubi4512r79_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
 
-theorem rule80_nondegenerate_fractional_complex : rule80_nondegenerate.HoldsF
+theorem rule80_fractional_complex : rule80.HoldsF
   .complex :=
-  rubi4512r79Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
-    OrdCalc.complex
+  rubi4512r79_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex
 
 end
 
