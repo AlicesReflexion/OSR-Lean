@@ -7,7 +7,7 @@ public import OSR.Toolkit.General
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the exponential sections. -/
+/-! # Exponentials of linear and quadratic functions, and nested powers -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false

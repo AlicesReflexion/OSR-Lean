@@ -7,12 +7,11 @@ public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 
-/-! # Exponentials `F^(q x)` whose exponent is not constant, and `Γ(s, w x)`
+/-! # Exponentials `F^(q x)` whose exponent is not constant
 
 Where `F^(q x)` is defined near a point and `q` is not constant there, `F` is where the logarithm is
 defined and the powers of `F` are `e^(p ln F)` (`ExpBase`).  `PosPow` has the sign laws of the real
-powers.  `gammaPow_deriv` is the derivative of `N(x) w(x)^(-s) Γ(s, w(x))` for `N` proportional to
-`w^s`. -/
+powers. -/
 
 namespace OSR.Toolkit
 

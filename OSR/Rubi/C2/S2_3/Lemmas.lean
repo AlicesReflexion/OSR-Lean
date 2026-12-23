@@ -15,7 +15,7 @@ public import OSR.Toolkit.Provenance
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 2.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 2.3: exponentials with a real or complex base: where the exponent varies, and the laws of their powers -/
 
 namespace OSR.Rubi.S2_3
 

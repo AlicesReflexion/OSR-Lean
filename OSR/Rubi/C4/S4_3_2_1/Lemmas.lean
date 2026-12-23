@@ -13,7 +13,7 @@ public import OSR.Toolkit.Tangent
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.3.2.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.3.2.1: more integer exponents -/
 
 namespace OSR.Rubi.S4_3_2_1
 

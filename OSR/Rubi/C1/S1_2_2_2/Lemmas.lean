@@ -9,7 +9,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2.2.2: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.2.2.2: the quartic `a + b x² + c x⁴`, and shifted exponents of `x` -/
 
 namespace OSR.Rubi.S1_2_2_2
 

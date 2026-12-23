@@ -6,9 +6,8 @@ public import OSR.Rubi.C7.S7_3_6.Stated
 @[expose] public section
 noncomputable section
 
-/-! # Section 7.3.6: lemmas about its own rules
+/-! # Section 7.3.6, about the statements of its rules: rule 47 and its remaining integral are defined at different points
 
-The subject: rule 47 and its remaining integral are defined at different points.
 Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -/
 
 namespace OSR.Toolkit

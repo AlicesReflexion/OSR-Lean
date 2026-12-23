@@ -12,7 +12,7 @@ public import OSR.Toolkit.Provenance
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.1.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.1.3: exponents of `x` with the sign changed -/
 
 namespace OSR.Rubi.S1_1_3
 

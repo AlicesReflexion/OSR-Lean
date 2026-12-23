@@ -10,7 +10,7 @@ public import OSR.Toolkit.Statements
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.1.1.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.1.1.1: a number near -1 has its square off the branch cut -/
 
 namespace OSR.Rubi.S1_1_1_1
 

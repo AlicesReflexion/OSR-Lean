@@ -7,9 +7,8 @@ public import OSR.Rubi.C7.S7_3_7.Stated
 @[expose] public section
 noncomputable section
 
-/-! # Section 7.3.7: lemmas about its own rules
+/-! # Section 7.3.7, about the statements of its rules: the derivative that rule 20 needs, and the corrected forms of rules 48 and 50
 
-The subject: the derivative that rule 20 needs, and the corrected forms of rules 48 and 50.
 Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -/
 
 namespace OSR.Toolkit

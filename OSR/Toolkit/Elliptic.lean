@@ -13,9 +13,8 @@ public import OSR.Toolkit.EllipticRoot
 /-! # Lemmas for the rules with `EllipticF` and `EllipticE`
 
 `EllipticCalc I F E DF DE` collects what the proofs use about the elliptic integrals of an
-interpretation, and `EllipticRoot I P` what they use about its square root;
-`EllipticCalc.real`/`.complex` and `EllipticRoot.real`/`.complex` establish both, so one proof
-serves both domains.
+interpretation, and `EllipticCalc.real`/`.complex` establish it, so one proof serves both domains.  The square
+roots are in `EllipticRoot`.
 
 The integrand of each rule determines where its result is defined.  For an amplitude `e + f x`
 this needs a condition on the parameter `m`, which differs between the domains: `FullF`/`FullE`

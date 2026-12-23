@@ -10,7 +10,7 @@ public import OSR.Toolkit.General
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the inverse hyperbolic tangent sections. -/
+/-! # Inverse hyperbolic tangent and cotangent: exponentials, derivatives, and corrected rules -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false

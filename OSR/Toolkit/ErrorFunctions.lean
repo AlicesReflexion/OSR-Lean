@@ -9,10 +9,11 @@ public import OSR.Toolkit.SquareRootCalc
 @[expose] public section
 
 /-!
-# Square roots and error functions, for both domains
+# Error functions, for both domains
 
 Rubi's results with `Erf` and `Erfi` have the argument `√u / √c` or `(c + d x) √k`, and a factor
-`√(π c)`.  `RootCalc` and `ErfCalc` collect what their proofs use, so that one proof serves ℝ and ℂ.
+`√(π c)`.  `ErfCalc` collects what their proofs use (`RootCalc`, in `SquareRootCalc`, does so for
+the roots), so that one proof serves ℝ and ℂ.
 -/
 
 namespace OSR.Toolkit

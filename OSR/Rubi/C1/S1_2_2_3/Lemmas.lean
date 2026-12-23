@@ -11,7 +11,7 @@ public import OSR.Toolkit.TrinomialProducts
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2.2.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.2.2.3: the square of a root, and bounds for its power -/
 
 namespace OSR.Rubi.S1_2_2_3
 

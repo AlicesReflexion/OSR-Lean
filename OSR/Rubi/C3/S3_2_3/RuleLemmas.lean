@@ -6,9 +6,8 @@ public import OSR.Rubi.C3.S3_2_3.Stated
 @[expose] public section
 noncomputable section
 
-/-! # Section 3.2.3: lemmas about its own rules
+/-! # Section 3.2.3, about the statements of its rules: the corrected form of rule 1 and its proportional factors
 
-The subject: the corrected form of rule 1 and its proportional factors.
 Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -/
 
 namespace OSR.Toolkit

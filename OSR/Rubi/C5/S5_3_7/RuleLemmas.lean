@@ -6,9 +6,8 @@ public import OSR.Rubi.C5.S5_3_7.Stated
 @[expose] public section
 noncomputable section
 
-/-! # Section 5.3.7: lemmas about its own rules
+/-! # Section 5.3.7, about the statements of its rules: the corrected forms of rules 50 and 52
 
-The subject: the corrected forms of rules 50 and 52.
 Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -/
 
 namespace OSR.Toolkit

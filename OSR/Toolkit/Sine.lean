@@ -13,7 +13,7 @@ public import OSR.Rubi.Stated.Common
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the sine sections. -/
+/-! # Sine and cosine: weights, reductions, half-angle coordinates, and corrected rules -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false

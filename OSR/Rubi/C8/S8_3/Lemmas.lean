@@ -8,11 +8,7 @@ public import OSR.Heads.ExpIntegralEi
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 8.3: proofs (core v2 layout, docs/core-v2.md)
-
-Each `…_holdsF` proves a rule in any interpretation with the power laws (`PowerCalc`) and the
-integral function (`IntegralCalc`, in `OSR.Toolkit.IntegralFunctions`); the statements over ℝ and
-over ℂ are its instances. -/
+/-! # Section 8.3: the exponential integrals `Ei` and `E_n`: `ExpIntegralECalc`, for both domains -/
 
 namespace OSR.Rubi.S8_3
 

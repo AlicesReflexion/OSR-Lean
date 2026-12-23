@@ -15,7 +15,7 @@ public import OSR.Toolkit.Trigonometric
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.3: integer exponents, and squares of tangent and cotangent -/
 
 namespace OSR.Rubi.S4_3
 

@@ -22,7 +22,7 @@ public import OSR.Toolkit.InverseHyperbolicTangent
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 7.3.6: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 7.3.6: `exp(n artanh(a x))` as a quotient of powers -/
 
 namespace OSR.Rubi.S7_3_6
 

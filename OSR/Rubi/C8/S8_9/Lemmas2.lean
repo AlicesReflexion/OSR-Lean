@@ -9,10 +9,7 @@ public import OSR.Heads.IncompleteGamma
 
 @[expose] public section
 
-/-! # Rubi section 8.9: more lemmas (core v2 layout, docs/core-v2.md)
-
-Square roots and integer powers of the product logarithm, the incomplete gamma function at
-positive arguments (over ℝ), and the substitution `u = W(x)`. -/
+/-! # Section 8.9: where the product logarithm is positive, and that it maps neighborhoods onto neighborhoods -/
 
 namespace OSR.Rubi.S8_9
 

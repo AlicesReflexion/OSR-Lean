@@ -7,7 +7,10 @@ public import OSR.HeadSemantics
 @[expose] public section
 noncomputable section
 
-/-! The square roots in elliptic integrands: `EllipticRoot I P` collects what the proofs use about the square root of an interpretation, beyond `InvCalc`, so that one proof serves ℝ and ℂ. -/
+/-! # The square roots in elliptic integrands
+
+`EllipticRoot I P` collects what the proofs use about the square root of an interpretation, beyond
+`InvCalc`, so that one proof serves ℝ and ℂ. -/
 
 namespace OSR.Toolkit
 
@@ -125,7 +128,7 @@ theorem EllipticRoot.real (E : Ext ℝ) :
   root_one := Real.sqrt_one
   neg_pos _ h := _root_.neg_pos.2 h
 
-theorem complex_pos {d : ℂ} {E : Ext ℂ} (h : (Interp.complex.withExt E).lt 0 d) :
+private theorem complex_pos {d : ℂ} {E : Ext ℂ} (h : (Interp.complex.withExt E).lt 0 d) :
     ∃ r : ℝ, 0 < r ∧ d = r :=
   ⟨d.re, by simpa using h.2.2, Complex.ext (by simp) (by simpa using h.2.1)⟩
 
@@ -145,7 +148,7 @@ theorem sqrt_pos_re {z : ℂ} (hz : z ∈ Complex.slitPlane) : 0 < (FnC.sqrt z).
   rw [this]
   constructor <;> linarith
 
-theorem sqrt_sq (z : ℂ) : FnC.sqrt z ^ 2 = z := by simp [FnC.sqrt]
+private theorem sqrt_sq (z : ℂ) : FnC.sqrt z ^ 2 = z := by simp [FnC.sqrt]
 
 /-- A number with positive real part is the square root of its square. -/
 theorem sqrt_eq {z w : ℂ} (hw : 0 < w.re) (h : w ^ 2 = z) : FnC.sqrt z = w := by

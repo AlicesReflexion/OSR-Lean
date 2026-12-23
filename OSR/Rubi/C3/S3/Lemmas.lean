@@ -15,7 +15,7 @@ public import OSR.Toolkit.Provenance
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 3: antiderivatives of `ln` of a linear function -/
 
 namespace OSR.Rubi.S3
 

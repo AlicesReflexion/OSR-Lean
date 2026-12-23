@@ -6,9 +6,8 @@ public import OSR.Rubi.C1.S1_2_1_1.Stated
 @[expose] public section
 noncomputable section
 
-/-! # Section 1.2.1.1: lemmas about its own rules
+/-! # Section 1.2.1.1, about the statements of its rules: what a defined result of rule 1 implies
 
-The subject: what a defined result of rule 1 implies.
 Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -/
 
 namespace OSR.Toolkit

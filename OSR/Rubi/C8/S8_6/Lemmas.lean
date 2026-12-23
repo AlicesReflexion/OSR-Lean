@@ -6,11 +6,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 8.6: proofs (core v2 layout, docs/core-v2.md)
-
-Each `…_holdsF` proves a rule in any interpretation with the power laws (`PowerCalc`) and the
-incomplete gamma function (`IncompleteGammaCalc`); the statements over ℝ and
-over ℂ are its instances. -/
+/-! # Section 8.6: the incomplete gamma function: `IncompleteGammaCalc`, for both domains -/
 
 namespace OSR.Rubi.S8_6
 

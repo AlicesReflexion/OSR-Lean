@@ -7,9 +7,7 @@ public import OSR.Heads.ExpIntegralE
 
 @[expose] public section
 
-/-! # Rubi section 8.3: more lemmas (core v2 layout, docs/core-v2.md)
-
-The recurrence of `ExpIntegralE[n, z]` in `n`, and where its neighbours are defined. -/
+/-! # Section 8.3: the recurrence of `E_n`: `ExpIntegralEStep` -/
 
 namespace OSR.Rubi.S8_3
 

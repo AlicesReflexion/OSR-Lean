@@ -8,7 +8,7 @@ public import OSR.Toolkit.Syntax
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the miscellaneous hyperbolic sections. -/
+/-! # Weights with powers and logarithms of hyperbolic functions, and corrected rules -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false

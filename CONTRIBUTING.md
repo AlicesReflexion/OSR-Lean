@@ -104,7 +104,10 @@ Helpers that only your proofs use stay in your `Proofs<k>.lean`, as
 `private` theorems. A helper that other units would use goes in a **new**
 file `OSR/Rubi/C<n>/S<section>/Lemmas/<Name>.lean` (or
 `OSR/Toolkit/<Name>.lean` if it is not about one section); adding a file never
-conflicts with anyone. Never edit `Stated.lean`, `Stated2.lean`, `Lemmas.lean`, an existing
+conflicts with anyone. Name the file by its subject, say in one line at its top what it is about,
+and look in the [list of shared lemmas](docs/shared-lemmas.md) first. Don't import the `Stated` or
+`Proofs` module of another section: `just check-mine` stops there
+([where a shared lemma goes](docs/core-v2.md#where-a-shared-lemma-goes)). Never edit `Stated.lean`, `Stated2.lean`, `Lemmas.lean`, an existing
 toolkit, `OSR/Heads/`, or the core modules: everything that imports them
 rebuilds (for the core, the whole library of about 600 modules), and
 other contributors' open work would conflict.

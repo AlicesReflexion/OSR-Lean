@@ -378,6 +378,7 @@ OSR/Rubi/C<chapter>/S<section>/Proofs.lean     proofs and counterexamples, ℝ a
 OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean  instead, for a section with more than 50 rules: rules 50(k-1)+1 … 50k
 OSR/Rubi/C<chapter>/S<section>/Lemmas.lean     helper lemmas used by this section only
 OSR/Rubi/C<chapter>/S<ancestor>/Lemmas.lean    helper lemmas shared by several sections: the lowest common section
+OSR/Rubi/C<chapter>/S<section>/RuleLemmas.lean  lemmas about the statements of this section's own rules
 OSR/Heads/<Name>.lean                          head meanings (section 6)
 OSR/Toolkit/<Concept>.lean                     general toolkits, kept by concept (FractionalPower toolkits, SymDeriv, ComplexArctan, …)
 ```
@@ -398,6 +399,28 @@ section's `Lemmas`, or to the lowest common ancestor section's `Lemmas`.
 Helpers keep their names unless two clash in the new namespace; then the
 old module's short name is prefixed. Non-Rubi modules (Trigonometry,
 Algebra, Logic, Calculus, the core) keep their names.
+
+### Where a shared lemma goes
+
+A change to a section should recheck that section and nothing else. Lake rebuilds every module
+that imports a changed one, so what counts is what a module imports:
+
+- A module of one section does not import the `Stated`, `Proofs`, or `RuleLemmas` module of
+  another. What two sections need goes in a small file of `OSR/Toolkit`, named by its subject,
+  that imports no `Stated` module. Look in the [list of shared lemmas](shared-lemmas.md) first.
+- State a shared lemma for the expression or the general form, not for a rule: `f x ^ p`, not
+  `rule5.body`. To reuse the proof of a rule, move the body of the proof into such a lemma, and
+  keep the rule's theorem as a short application of it.
+- A lemma that has to name a rule goes in the `RuleLemmas` file of the rule's section.
+- Don't put the rules of other sections in a file's `attribute [local simp]` list. A rule that
+  the file doesn't mention changes no proof, but its import makes the file depend on that section.
+- Import the head of a special function, and its toolkit, only where they are used.
+
+`just check-mine` counts the old theorems that a change makes Lake check again, and stops at a new
+import between sections. A few links are kept on purpose, each in a module that few others import:
+a rule of a list that reuses the proof of its twin, for example. Give the reason with
+`--accept-link`. `python3 scripts/lemma_index.py` writes the list of shared lemmas from the comment
+at the top of each file.
 
 ### Names (derived from the Rubi id, stable)
 

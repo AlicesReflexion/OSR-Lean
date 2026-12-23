@@ -11,7 +11,7 @@ public import OSR.Toolkit.RealDerivatives
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the inverse hyperbolic cosine sections. -/
+/-! # Inverse hyperbolic cosine: domains, derivatives, and corrected rules -/
 
 set_option linter.unusedSimpArgs false
 

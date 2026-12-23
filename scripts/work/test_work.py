@@ -291,6 +291,16 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(single, [(35, "S"), (33, "L")])
         self.assertEqual(check_mine.rechecked(self.imports, self.old, [])[0], 0)
 
+    def test_links_between_sections(self):
+        a, b = "OSR.Rubi.C1.S1_1_1_2", "OSR.Rubi.C1.S1_1_1_3"
+        imports = {f"{a}.Proofs2": [f"{a}.Stated", f"{b}.Lemmas", f"{b}.RuleLemmas", "OSR.Rubi.Stated.Common"],
+                   f"{a}.Proofs3": [f"{b}.Proofs5_2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
+                   f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.C1.NoInstance": [f"{a}.Stated"],
+                   "OSR.Toolkit.Witnesses.Sine": [f"{a}.Proofs2"]}
+        self.assertEqual(check_mine.section_links(imports),
+                         {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.Proofs5_2"),
+                          ("OSR.Toolkit.Sine", f"{a}.Stated2")})
+
     def test_theorem_lines(self):
         text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"
         self.assertEqual(len(check_mine.THEOREM.findall(text)), 3)

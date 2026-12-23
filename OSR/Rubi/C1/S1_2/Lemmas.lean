@@ -22,7 +22,7 @@ public import OSR.Toolkit.TrinomialProducts
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.2: points near -1, and powers of conjugate factors -/
 
 namespace OSR.Rubi.S1_2
 

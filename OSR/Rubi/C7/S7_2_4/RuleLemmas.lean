@@ -8,9 +8,8 @@ public import OSR.Toolkit.InverseHyperbolicSamples
 @[expose] public section
 noncomputable section
 
-/-! # Section 7.2.4: lemmas about its own rules
+/-! # Section 7.2.4, about the statements of its rules: where rule 8 applies, and sample points for the corrected rules 3, 4, 6, and 19
 
-The subject: where rule 8 applies, and sample points for the corrected rules 3, 4, 6, and 19.
 Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -/
 
 namespace OSR.Toolkit

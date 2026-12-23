@@ -18,7 +18,7 @@ public import OSR.Toolkit.IntegerLiterals
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.5: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.5: where `a + b csc(e + f x)` under a root is positive -/
 
 namespace OSR.Rubi.S4_5
 

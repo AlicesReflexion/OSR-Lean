@@ -22,7 +22,7 @@ public import OSR.Toolkit.Statements
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1: numbers that are not integers, points off the branch cut, and records of the source of older rules -/
 
 namespace OSR.Rubi.S1
 

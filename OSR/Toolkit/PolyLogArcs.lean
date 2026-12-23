@@ -127,6 +127,4 @@ theorem PolyLogCalc.arctanh_power (pl : PolyLogCalc I L D) (K : PowerCalc I P) (
   field_simp
   linear_combination -(p * b * P.pow (a + b * f t) (p + -1) * L (s + 1) (w t) * W) * hγ
 
-/-! ### Predicates and the derivative of a function of `x` -/
-
 end OSR.Toolkit
