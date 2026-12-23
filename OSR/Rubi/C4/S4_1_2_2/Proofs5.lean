@@ -427,4 +427,96 @@ theorem rule97_v2fractional_real : CRule.HoldsFX rule97.heads rule97 .real :=
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule66_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule66.conditions rule66.body rule66.result rule66.integrals := by
+  refine L.reduction (derivative% rule66) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule66, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "p" = p, env "d" = d, env "n" = n, env "a" = a,
+      env "b" = b, env "m" = m at *
+  have key0 : 1 + -1 * I.sin (e + f * x) ^ 2 = I.cos (e + f * x) ^ 2 := by
+    linear_combination -L.fn.sq (e + f * x)
+  simp only [key0] at hF ⊢
+  obtain ⟨H1, ⟨k1, rfl⟩, ⟨k2, hi1⟩, ⟨k3, hi2⟩, -, Ho1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain rfl : n = (k2 : 𝕜) / 2 := by linear_combination (1 / 2) * hi1
+  obtain rfl : p = 2 * (k3 : 𝕜) := by linear_combination 2 * hi2
+  obtain ⟨⟨H9, H10⟩, H11⟩ := hF
+  have hz1 : I.cos (e + f * x) ^ (2 * k3) = (I.cos (e + f * x) ^ k3) ^ 2 := zpow_shift (n := k3)
+      (L.pow.ne_zero _ _ H9) 2 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hp1 := L.int_pow (v := I.cos (e + f * x)) (e := 2 * (k3 : 𝕜)) (r := (I.cos
+      (e + f * x) ^ k3) ^ 2) (2 * k3) (L.pow.ne_zero _ _ H9)
+      (by push_cast; ring) (hz1)
+  have hp2 := L.int_pow (v := a + b * I.sin (e + f * x)) (e := (k1 : 𝕜)) (r := (a + b * I.sin
+      (e + f * x)) ^ k1) k1 (L.pow.ne_zero _ _ H11)
+      (by push_cast; ring) (rfl)
+  have hp3 := L.int_pow (v := I.cos (e + f * x) ^ 2) (e := 2 * (k3 : 𝕜) * 2⁻¹) (r := (I.cos
+      (e + f * x) ^ k3) ^ 2) k3 (pow_ne_zero _ ((L.pow.ne_zero _ _ H9)))
+      (by push_cast; ring) (by
+      rw [show I.cos (e + f * x) ^ 2 = I.cos (e + f * x) ^ (2 : ℤ) by
+          first | ring1 | exact (zpow_ofNat _ 2).symm, ← zpow_mul (I.cos (e + f * x)), show
+            (2 : ℤ) * k3 = 2 * k3 by ring, hz1])
+  simp only [hp1.2, hp2.2, hp3.2, and_true]
+  refine ⟨⟨⟨H10, hp2.1⟩, hp3.1⟩, ?_⟩
+  ring
+
+theorem rule66_fractional_real : rule66.HoldsF .real := rule66_reduction Laws.real
+
+theorem rule66_fractional_complex : rule66.HoldsF .complex := rule66_reduction Laws.complex
+
+theorem rule93_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule93.conditions rule93.body rule93.result rule93.integrals := by
+  refine L.reduction (derivative% rule93) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule93, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "p" = p, env "a" = a, env "b" = b, env "m" = m,
+      env "c" = c, env "d" = d, env "n" = n at *
+  have key0 : 1 + -1 * I.sin (e + f * x) ^ 2 = I.cos (e + f * x) ^ 2 := by
+    linear_combination -L.fn.sq (e + f * x)
+  simp only [key0] at hF ⊢
+  obtain ⟨H1, ⟨k1, hi1⟩, Hg1, -, -, Ho1, Ho2, H2, H3, H4, H5, H6, H7, H8, H9⟩ := hc
+  obtain rfl : p = 2 * (k1 : 𝕜) := by linear_combination 2 * hi1
+  obtain ⟨⟨H10, H11⟩, H12⟩ := hF
+  have hz1 : I.cos (e + f * x) ^ (2 * k1) = (I.cos (e + f * x) ^ k1) ^ 2 := zpow_shift (n := k1)
+      (L.pow.ne_zero _ _ H10) 2 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hp1 := L.int_pow (v := I.cos (e + f * x)) (e := 2 * (k1 : 𝕜)) (r := (I.cos
+      (e + f * x) ^ k1) ^ 2) (2 * k1) (L.pow.ne_zero _ _ H10)
+      (by push_cast; ring) (hz1)
+  have hp2 := L.int_pow (v := I.cos (e + f * x) ^ 2) (e := 2 * (k1 : 𝕜) * 2⁻¹) (r := (I.cos
+      (e + f * x) ^ k1) ^ 2) k1 (pow_ne_zero _ ((L.pow.ne_zero _ _ H10)))
+      (by push_cast; ring) (by
+      rw [show I.cos (e + f * x) ^ 2 = I.cos (e + f * x) ^ (2 : ℤ) by
+          first | ring1 | exact (zpow_ofNat _ 2).symm, ← zpow_mul (I.cos (e + f * x)), show
+            (2 : ℤ) * k1 = 2 * k1 by ring, hz1])
+  simp only [hp1.2, hp2.2, and_true]
+  refine ⟨⟨⟨H11, H12⟩, hp2.1⟩, ?_⟩
+  ring
+
+theorem rule93_fractional_real : rule93.HoldsF .real := rule93_reduction Laws.real
+
+theorem rule93_fractional_complex : rule93.HoldsF .complex := rule93_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S4_1_2_2
