@@ -2118,7 +2118,7 @@ def lean_cond(c) -> str:
     k = c[0]
     if k == "or":
         return f".or ({lean_cond(c[1])}) ({lean_cond(c[2])})"
-    if k in ("int", "nint", "rat", "nrat"):
+    if k in ("int", "nint", "rat", "nrat", "defined"):
         return f".{k} {lean_expr(c[1])}"
     if k == "pred":
         return f".pred {omsym(c[1])} {lean_str(c[2])} {lean_args(c[3])} {lean_args(c[4])}"
@@ -2670,8 +2670,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("int", conv(t[1], ctx, False))
         if t[0] == "Not" and t[1][0] == "IntegerQ":
             return ("nint", conv(t[1][1], ctx, False))
-        if t[0] == "Defined":  # `.eq u u` until there is a condition for it
-            return ("eq", conv(t[1], ctx, False), conv(t[1], ctx, False))
+        if t[0] == "Defined":
+            return ("defined", conv(t[1], ctx, False))
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
                 "LtQ": ("gt", b, a), "LeQ": ("ge", b, a)}[t[0]]
@@ -2719,7 +2719,8 @@ def open_math(t) -> dict:
     if h == "Defined":
         return om("defined", args[0])
     return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
-               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root"}[h], *args)
+               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
+               "Log": "ln"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
@@ -2765,10 +2766,18 @@ def check_added(rule: str, rows: list, stated: list, rubi: list, marked: set) ->
                                  f"{domain}): it needs a row \"added\" or \"follows\"")
 
 
+ONLY_CHOOSE = "RUBI's tests only choose between rules"
+
+
 def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> list[str]:
     """The notes of a rule for its rows in data/condition-ranges.tsv."""
     out = []
+    added = [r for r in rows if r[0] == "added"]
+    where = "over ℂ " if added and all(r[2] == "-" for r in added) else ""
     for test, stated, real, complex_, why in rows:
+        if added:
+            why = why.replace(ONLY_CHOOSE + ".", f"{ONLY_CHOOSE}, but {where}they do not imply every "
+                              "condition that the formula needs.")
         if test == "added":
             out += added_notes(stated, real, complex_)
             continue
@@ -2784,7 +2793,7 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
                 own = why if why.startswith(f"Over {name}") or not why.startswith("Over ") and (
                     value == "exact" or other != "exact") else ""
                 if value == "exact" and unconditional:
-                    out.append(f"range over {name}: exact, the statement has no condition. {own}")
+                    out.append(f"range over {name}: holds for all parameters where both sides have a value. {own}")
                 elif value == NO_SAMPLE:
                     out.append(f"range over {name}: sufficient; no sample outside the condition.")
                 elif value == "exact":

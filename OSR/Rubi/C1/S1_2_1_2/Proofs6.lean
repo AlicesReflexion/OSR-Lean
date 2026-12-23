@@ -2160,33 +2160,17 @@ theorem listRule57_fractional_real : listRule57.HoldsF .real :=
 theorem listRule57_fractional_complex : listRule57.HoldsF .complex :=
   rubi1212r57_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `listRule58` with the conditions `b ≠ 0` and `e ≠ 0`. -/
-def listRule58_nondegenerate : CRule :=
-  { listRule58 with
-    id := listRule58.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0),
-    .gt (.var "p") (.int 0),
-    .ge (.var "m") (.int (-1)),
-    .or (.or (.nint (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (.ge (.int 0) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))))) (.int (.var "p")),
-    .or (.or (.nint (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (.ge (.int 0) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))))) (.ge (.var "m") (.app2 .mul (.int 2) (.var "p"))),
-    .rat (.var "m"),
-    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "b") (.int 0), .ne (.var "e") (.int 0)] }
-
 /-- Lowering the exponent of the quadratic, keeping the linear factor. -/
-theorem rubi1212r58Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-  (hge : ∀ m p : 𝕜, I.lt 0 p → I.lt (-1) m ∨ m = -1 → m + 2 * p + 1 ≠ 0) :
-    AntiderivRecHoldsF I P "x" listRule58_nondegenerate.conditions listRule58_nondegenerate.body
-      listRule58_nondegenerate.result listRule58_nondegenerate.integrals := by
+theorem rubi1212r58_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule58.conditions listRule58.body
+      listRule58.result listRule58.integrals := by
   intro env hcs t hF
-  simp [listRule58_nondegenerate, listRule58, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [listRule58, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
     env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨-, h0, -, h3, h4, -, -, -, -, hb, he⟩ := hcs
+  obtain ⟨h0, hb, he, h1⟩ := hcs
   obtain ⟨hD, hQ⟩ := hF
-  have h1 := hge m p h3 h4
   have hD0 := hD.self_of_nhds; have hQ0 := hQ.self_of_nhds
   have hDn := K.ne_zero _ _ hD0; have hQn := K.ne_zero _ _ hQ0
   have hD1 := hD.mono fun v hv => K.defined_add_one hv
@@ -2198,7 +2182,7 @@ theorem rubi1212r58Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   convert h using 1
   · funext v; simp only [Pi.add_apply]; ring
   simp only [K.pow_add_neg_one p hQn]
-  have hk0 := mul_inv_cancel₀ (a := e * (m + 2 * p + 1)) (mul_ne_zero (he) (h1))
+  have hk0 := mul_inv_cancel₀ (a := e * (m + 2 * p + 1)) (mul_ne_zero he h1)
   generalize (e * (m + 2 * p + 1))⁻¹ = k0 at hk0 ⊢
   have hk1 := mul_inv_cancel₀ (a := b * e * (m + 2 * p + 1))
     (mul_ne_zero (mul_ne_zero (hb) (he)) (h1))
@@ -2209,16 +2193,19 @@ theorem rubi1212r58Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize P.pow (d + e * t) m = U, P.pow (a + b * t + c * t ^ 2) p = W
   generalize (d + e * t)⁻¹ = Di at hDi ⊢
   generalize (a + b * t + c * t ^ 2)⁻¹ = Qi at hQi ⊢
-  have hk : k0 = b * k1 := by linear_combination (b * k1) * hk0 - k0 * hk1
   have hb' := mul_inv_cancel₀ hb
-  clear * - hk0 hk1 hDi hQi h0 hk hb'
-  grind
+  clear * - hk0 hk1 hDi hQi h0 hb he h1 hb'
+  have hh : p * (2 * c * d + -(b * e)) = 0 := mul_eq_zero.2 h0
+  have hkk : k0 = b * k1 := mul_left_cancel₀ (mul_ne_zero he h1) (by linear_combination hk0 - hk1)
+  linear_combination -(U * W * (d + e * t) * ((m + 1) * e * Di + p * (b + 2 * c * t) * Qi)) * hkk -
+    k1 * U * W * b * e * (m + 1) * hDi - 4 * c * d * p * k1 * U * W * hQi +
+    (k1 * U * W * Qi * t * (b + 2 * c * t) - 2 * k1 * U * W) * hh - U * W * hk1
 
-theorem listRule58_nondegenerate_fractional_real : listRule58_nondegenerate.HoldsF .real :=
-  rubi1212r58Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real order_real
+theorem listRule58_fractional_real : listRule58.HoldsF .real :=
+  rubi1212r58_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule58_nondegenerate_fractional_complex : listRule58_nondegenerate.HoldsF .complex :=
-  rubi1212r58Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex order_complex
+theorem listRule58_fractional_complex : listRule58.HoldsF .complex :=
+  rubi1212r58_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- Raising the exponent of the quadratic, keeping the linear factor. -/
 theorem rubi1212r60_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
@@ -2452,16 +2439,6 @@ theorem OSR.Rubi.S1_2_1_2.listRule55_real : OSR.Rubi.S1_2_1_2.listRule55.Holds .
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_1_2.listRule55_nondegenerate_real
-
-theorem OSR.Rubi.S1_2_1_2.listRule58_fractional_complex : OSR.Rubi.S1_2_1_2.listRule58.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.listRule58_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule58, OSR.Rubi.S1_2_1_2.listRule58_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule58_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_2.listRule58_fractional_real : OSR.Rubi.S1_2_1_2.listRule58.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_2.listRule58_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule58, OSR.Rubi.S1_2_1_2.listRule58_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule58_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S1_2_1_2.listRule59_complex : OSR.Rubi.S1_2_1_2.listRule59.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_2.listRule59_nondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))) (.int 0))]

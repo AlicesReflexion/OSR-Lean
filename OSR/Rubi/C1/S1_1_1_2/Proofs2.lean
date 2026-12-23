@@ -423,6 +423,8 @@ theorem r1112c31_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   convert (hΦ.comp t (dr.comp t di)).const_mul (2 * b⁻¹) using 1
   · rfl
   rw [h4]
+  generalize I.root (c + d * t) 2 = r at *
+  generalize I.root (b * t) 2 = s at *
   field_simp
 
 theorem rule31_fractional_real : rule31.HoldsF .real :=

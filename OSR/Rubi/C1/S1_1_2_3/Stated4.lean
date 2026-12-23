@@ -25,9 +25,6 @@ def rule46_nondegenerate : CRule where
   conditions := [.gt (.int 0) (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))),
     .gt (.var "c") (.int 0),
     .gt (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.pow (.var "d") (.int (-1))))) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
     .gt (.var "a") (.int 0)]
   priority := 200503
   description := "RUBI 1.1.3.3 #42"
@@ -46,9 +43,6 @@ def rule52_nondegenerate : CRule where
   conditions := [.gt (.int 0) (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))),
     .gt (.var "c") (.int 0),
     .gt (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.pow (.var "d") (.int (-1))))) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
     .ge (.var "a") (.int 0)]
   priority := 200509
   description := "RUBI 1.1.3.3 #47"
