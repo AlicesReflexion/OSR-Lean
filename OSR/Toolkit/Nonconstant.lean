@@ -3,6 +3,7 @@ module
 public import OSR.Heads.Nonconstant
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ReductionDerivative
+public import OSR.Toolkit.ReductionFormula
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Analytic.IsolatedZeros
@@ -113,6 +114,21 @@ theorem mem_slitPlane_of_punctured {u : ℂ → ℂ} {t : ℂ} (hd : ∀ᶠ v in
     · have h4 : (s : ℂ) = 1 := mul_right_cancel₀ h0 (hs1.trans (one_mul _).symm)
       exact absurd (Complex.ofReal_injective (h4.trans Complex.ofReal_one.symm)) hs2.ne'
 
+/-- For `a ≠ 0`, `a v` is not an integer at the other points near `t`. -/
+theorem eventually_mul_ne_int {a : ℂ} (ha : a ≠ 0) (t : ℂ) :
+    ∀ᶠ v in 𝓝[≠] t, ¬∃ k : ℤ, a * v = k := by
+  have hd : ∀ v, HasDerivAt (fun v => Complex.exp (2 * Real.pi * Complex.I * (a * v)))
+      (Complex.exp (2 * Real.pi * Complex.I * (a * v)) * (2 * Real.pi * Complex.I * (a * 1))) v :=
+    fun v => (((hasDerivAt_id' v).const_mul a).const_mul _).cexp
+  have h := eventually_ne_of_nonconstant (t := t) (.of_forall fun v => (hd v).differentiableAt)
+    (fun hc => by
+      have h1 := (hd t).unique ((hasDerivAt_const t _).congr_of_eventuallyEq hc)
+      exact mul_ne_zero (Complex.exp_ne_zero _)
+        (mul_ne_zero Complex.two_pi_I_ne_zero (mul_ne_zero ha one_ne_zero)) h1) 1
+  refine h.mono fun v hv => fun ⟨k, hk⟩ => hv ?_
+  rw [hk, mul_comm]
+  exact Complex.exp_int_mul_two_pi_mul_I k
+
 /-! ### What holds in `offLog` -/
 
 theorem ReadsDerivative.offLog {E : Ext ℂ} (h : ReadsDerivative (Interp.complex.withExt E)) :
@@ -138,13 +154,42 @@ theorem Invertible.arctanOffLog (E : Ext ℂ) :
   rw [h2, show Complex.arctan 0 = 0 by simp [Complex.arctan], Complex.cos_zero] at hc
   exact one_ne_zero hc
 
+/-- `arctan(z)` has a value where `1 + z² ≠ 0`. -/
+theorem one_add_sq_ne {E : Ext ℂ} {z : ℂ} (h : (Interp.complex.withExt E).arctanDefined z) :
+    1 + z ^ 2 ≠ 0 := fun h0 => by
+  have h1 : (z - Complex.I) * (z + Complex.I) = 0 := by linear_combination h0 - Complex.I_sq
+  rcases mul_eq_zero.1 h1 with h1 | h1
+  · exact h.1 (sub_eq_zero.1 h1)
+  · exact h.2 (eq_neg_of_add_eq_zero_left h1)
+
+theorem arctanDefined_inv {E : Ext ℂ} {z : ℂ}
+    (h : (Interp.complex.withExt E).arctanDefined ((PowerExt.complexWith E).pow z (-1))) :
+    (Interp.complex.withExt E).arctanDefined z⁻¹ := by
+  rw [← Complex.cpow_neg_one]; exact h
+
+theorem arctanDefined_inv_offLog {E : Ext ℂ} {z : ℂ}
+    (h : (offLog E).arctanDefined ((offLogPower E).pow z (-1))) : (offLog E).arctanDefined z⁻¹ := by
+  rw [← Complex.cpow_neg_one]; exact h
+
+theorem one_add_sq_ne_of_inv {z : ℂ} (h0 : z ≠ 0) (h : 1 + z⁻¹ ^ 2 ≠ 0) : 1 + z ^ 2 ≠ 0 :=
+  fun h1 => h (by field_simp; linear_combination h1)
+
+theorem differentiableAt_ln_offLog {E : Ext ℂ} {u : ℂ → ℂ} {v : ℂ} (h : (offLog E).lnDefined (u v))
+    (hd : DifferentiableAt ℂ u v) : DifferentiableAt ℂ (fun w => (offLog E).ln (u w)) v :=
+  (((LogCalc.offLog E).ln _ h).comp v hd.hasDerivAt).differentiableAt
+
+theorem differentiableAt_arctan_offLog {E : Ext ℂ} {u : ℂ → ℂ} {v : ℂ}
+    (h : (offLog E).arctanDefined (u v)) (hd : DifferentiableAt ℂ u v) :
+    DifferentiableAt ℂ (fun w => (offLog E).arctan (u w)) v :=
+  (((ArctanCalc.offLog E).arctan _ h).comp v hd.hasDerivAt).differentiableAt
+
 /-! ### Changing the conditions of a rule -/
 
-/-- For each `(u, d)` in `l`, the conditions named in `names` on `u + 0 d^(-1)`: that is `u`, with a value
-only where `u` and `d` have one and `d ≠ 0`. -/
+/-- For each `(u, g)` in `l`, the conditions named in `names` on `u + 0 g`: that is `u`, with a value only
+where `g` has one too. -/
 def onFunctions (names : List OMSymbol) (l : List (Expr × Expr)) : List Cond :=
-  l.flatMap fun (u, d) => names.map fun n => .pred n "x" (.args [.app2 .add u
-    (.app2 .mul (.int 0) (.pow d (.int (-1))))]) (.args [])
+  l.flatMap fun (u, g) => names.map fun n => .pred n "x" (.args [.app2 .add u
+    (.app2 .mul (.int 0) g)]) (.args [])
 
 section
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
@@ -163,6 +208,48 @@ theorem antiderivSharedHoldsF_conditions (h : AntiderivSharedHoldsF I P x cs F G
     AntiderivSharedHoldsF I P x cs' F G ints :=
   fun env h' t ht => h env (hc env h' t ht) t ht
 end
+
+/-! ### Rules whose residual integrals share a constant -/
+
+/-- `antiderivRecHoldsF_offCut` for this shape. -/
+theorem antiderivSharedHoldsF_offCut {E : Ext ℂ} {x : String} {cs : List Cond} {F G : Expr}
+    {es : List Expr} {ints : List (String × Expr)} (hF : plainBodies F = true)
+    (hG : plainBodies G = true) (hi : ∀ i ∈ ints, plainBodies i.2 = true) (hl : Listed es F = true)
+    (hcs : ∀ c ∈ cs, plainCond c = true)
+    (h : AntiderivSharedHoldsF (offLog E) (offLogPower E) x cs F G ints) :
+    AntiderivSharedHoldsF (Interp.complex.withExt E) (PowerExt.complexWith E) x cs
+      (cutAway F es) G ints := by
+  intro env hc t ht Φ hΦ
+  have ht' := ht.mono fun v hv => (definedF_cutAway_complex F es).1 hv
+  obtain ⟨h1, h2, h3⟩ := h env (fun c hm => condF_offLog (hcs c hm) (hc c hm)) t
+    (ht'.mono fun v hv => (definedF_offLog_and (fun e he => (hv.2 e he).2) F).1 hF hl hv.1) Φ
+      fun i him => by rw [evalF_offLog i.2]; exact hΦ i him
+  refine ⟨fun i him => (h1 i him).mono fun v => (definedF_of_offLog_and i.2).1 (hi i him),
+    h2.mono fun v => (definedF_of_offLog_and G).1 hG, ?_⟩
+  simp only [evalF_offLog] at h3
+  simpa only [evalF_cutAway] using h3
+
+/-- `holdsFX_offCut` for this shape. -/
+theorem holdsFX_offCut_shared {hs : List HeadSem} {r : CRule}
+    (hr : (decide (r.shape = .antiderivShared) && r.excluded.isEmpty && !r.offCutComplex.isEmpty &&
+      plainBodies r.body && plainBodies r.result && r.integrals.all (plainBodies ·.2) &&
+      Listed r.offCutComplex r.body && r.conditions.all plainCond) = true)
+    (hsup : Supported HeadSem.complex hs)
+    (hthin : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → CutThin (Interp.complex.withExt E)
+      (PowerExt.complexWith E) r.x r.conditions r.body r.offCutComplex)
+    (h : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → AntiderivSharedHoldsF (offLog E)
+      (offLogPower E) r.x r.conditions r.body r.result r.integrals) : r.HoldsFX hs .complex := by
+  refine ⟨hsup, fun E hE => ?_⟩
+  have h1 := hthin E hE
+  simp only [Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff,
+    Bool.not_eq_true', List.all_eq_true] at hr
+  obtain ⟨⟨⟨⟨⟨⟨⟨hs, hex⟩, hne⟩, hF⟩, hG⟩, hi⟩, hl⟩, hcs⟩ := hr
+  rcases hes : r.offCutComplex with _ | ⟨e, es⟩
+  · simp [hes] at hne
+  · rw [hes] at h1 hl
+    refine ⟨h1, ?_⟩
+    simp only [CRule.HoldsShapeF, CRule.offCut, hex, CRule.HoldsShapeOfF, hs]
+    exact antiderivSharedHoldsF_offCut hF hG hi hl hcs (h E hE)
 
 /-! ### Over ℝ -/
 
@@ -195,5 +282,40 @@ theorem frequently_lt {u : ℝ → ℝ} {t a : ℝ} (hc : ∀ᶠ v in 𝓝 t, Co
         lt_of_le_of_ne hs.2 fun e => hs.1 (e ▸ h)
     · exact (hc.self_of_nhds.eventually (lt_mem_nhds h)).frequently
   exact (key.and_eventually hc).mono fun s hs => hs.2.eventually (lt_mem_nhds hs.1)
+
+/-- `Laws.reduction_near` off the branch cuts `es` over ℝ: the proof may use that every `e` in `es` is
+positive around the point. -/
+theorem Laws.reduction_near_cut {E : Ext ℝ}
+    (L : Laws (Interp.real.withExt E) (PowerExt.realWith E)) {cs : List Cond} {F G : Expr}
+    {es : List Expr} {ints : List (String × Expr)} (G' : Expr)
+    (hG : derivE "x" (ints.map (·.1)) G = some G')
+    (hx : "x" ∉ ints.map (·.1) ∧ constExps "x" G = true)
+    (h : ∀ env : String → ℝ, Conds (Interp.real.withExt E) (PowerExt.realWith E) env cs → ∀ x : ℝ,
+      Dom (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" x) F →
+      (∀ᶠ v in 𝓝 x, Dom (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) F) →
+      (∀ᶠ v in 𝓝 x, ∀ e ∈ es, DefinedF (Interp.real.withExt E) (PowerExt.realWith E)
+        (Function.update env "x" v) e ∧
+          0 < evalF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) e) →
+        Doms (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" x) ints ∧
+          (Dom (Interp.real.withExt E) (PowerExt.realWith E)
+              (withHoles (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" x)
+                (Function.update env "x" x) ints) G ∧
+            Smooth (Interp.real.withExt E) (PowerExt.realWith E) "x"
+              (withHoles (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" x)
+                (Function.update env "x" x) ints) G) ∧
+            val (Interp.real.withExt E) (PowerExt.realWith E)
+              (withHoles (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" x)
+                (Function.update env "x" x) ints) G' =
+              val (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" x) F) :
+    AntiderivRecHoldsF (Interp.real.withExt E) (PowerExt.realWith E) "x" cs (cutAway F es) G ints := by
+  have key : ∀ ρ, Dom (Interp.real.withExt E) (PowerExt.realWith E) ρ (cutAway F es) →
+      Dom (Interp.real.withExt E) (PowerExt.realWith E) ρ F ∧ ∀ e ∈ es,
+        DefinedF (Interp.real.withExt E) (PowerExt.realWith E) ρ e ∧
+          0 < evalF (Interp.real.withExt E) (PowerExt.realWith E) ρ e := fun ρ hd =>
+    ((definedF_cutAway_real F es).1 ((L.read ρ _).2.2 hd)).imp_left (L.read ρ _).2.1
+  refine L.reduction_near G' hG hx fun env hc x hF hN => ?_
+  have h1 := h env hc x (key _ hF).1 (hN.mono fun v hv => (key _ hv).1)
+    (hN.mono fun v hv => (key _ hv).2)
+  exact ⟨h1.1, h1.2.1, h1.2.2.trans (by rw [← (L.read _ F).1, ← (L.read _ (cutAway F es)).1, evalF_cutAway])⟩
 
 end OSR.Toolkit
