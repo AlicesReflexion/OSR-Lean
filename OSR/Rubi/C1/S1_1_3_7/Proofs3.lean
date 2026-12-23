@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Interp
@@ -66,4 +67,32 @@ theorem rule52_complex : rule52.Holds .complex := polyBinomBinomSplit_holds Inte
 
 end
 
+end OSR.Rubi.S1_1_3_7
+
+namespace OSR.Rubi.S1_1_3_7
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule52_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule52.conditions rule52.body
+      rule52.result rule52.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule52, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "A" = A, env "B" = B, env "m" = m, env "a" = a, env "b" = b, env "n" = n,
+      env "p" = p, env "c" = c, env "d" = d, env "q" = q at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  ring
+
+theorem rule52_fractional_real : rule52.HoldsF .real := rule52_linear Laws.real
+
+theorem rule52_fractional_complex : rule52.HoldsF .complex := rule52_linear Laws.complex
+
+end
 end OSR.Rubi.S1_1_3_7

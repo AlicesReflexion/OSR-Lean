@@ -2258,3 +2258,63 @@ theorem rule27_fractional_complex : rule27.HoldsF .complex := rule27_linear Near
 end
 
 end OSR.Rubi.S1_1_3_3
+
+namespace OSR.Rubi.S1_1_3_3
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule22_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule22.conditions rule22.body
+      rule22.result rule22.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule22, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "n" = n, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2⟩ := hF
+  have hA := left_ne_zero_of_mul H2
+  have hB := right_ne_zero_of_mul H2
+  refine ⟨by tauto, by tauto, ?_⟩
+  generalize P.pow x n = W at *
+  field_simp
+  ring
+
+theorem rule22_fractional_real : rule22.HoldsF .real := rule22_linear Laws.real
+
+theorem rule22_fractional_complex : rule22.HoldsF .complex := rule22_linear Laws.complex
+
+theorem rule17_binomialRatioNegativePower_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule17_binomialRatioNegativePower.conditions rule17_binomialRatioNegativePower.body
+      rule17_binomialRatioNegativePower.result rule17_binomialRatioNegativePower.integrals := by
+  refine L.reduction (derivative% rule17_binomialRatioNegativePower) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule17_binomialRatioNegativePower, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero, Smooth] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b at *
+  obtain ⟨H1, H2⟩ := hF
+  have hx := L.pow.ne_zero _ _ H1
+  have hW := L.alg.ne_zero _ _ H1
+  have h1 := L.shift (v := x) (e := -n) (r := (P.pow x n)⁻¹) (-1) 0 H1 rfl (by push_cast; ring)
+    (by simp)
+  simp only [h1.2]
+  have hD : b + a * (P.pow x n)⁻¹ ≠ 0 := fun h => H2 (by field_simp at h; linear_combination h)
+  refine ⟨by tauto, by tauto, ?_⟩
+  generalize P.pow x n = W at *
+  field_simp
+  ring
+
+theorem rule17_binomialRatioNegativePower_fractional_real : rule17_binomialRatioNegativePower.HoldsF .real := rule17_binomialRatioNegativePower_reduction Laws.real
+
+theorem rule17_binomialRatioNegativePower_fractional_complex : rule17_binomialRatioNegativePower.HoldsF .complex := rule17_binomialRatioNegativePower_reduction Laws.complex
+
+end
+end OSR.Rubi.S1_1_3_3

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -4090,3 +4091,34 @@ theorem OSR.Rubi.S3_1_4.rule5_listRule4Section3_1_5_real : OSR.Rubi.S3_1_4.rule5
     (by simp [OSR.Rubi.S3_1_4.rule5_listRule4Section3_1_5, OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate]) (by simp)
     OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate_real
 
+namespace OSR.Rubi.S3_1_4
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule22_splitPowerLinearLogOverX_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule22_splitPowerLinearLogOverX.conditions rule22_splitPowerLinearLogOverX.body
+      rule22_splitPowerLinearLogOverX.result rule22_splitPowerLinearLogOverX.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule22_splitPowerLinearLogOverX, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c,
+      env "n" = n, env "p" = p at *
+  have H : P.powDefined (d + e * x) q := by tauto
+  have h0 := L.pow.ne_zero _ _ H
+  have hx : x ≠ 0 := by tauto
+  simp only [L.dom_sub_one, L.pow_sub_one h0]
+  refine ⟨by tauto, by tauto, ?_⟩
+  field_simp
+
+theorem rule22_splitPowerLinearLogOverX_fractional_real : rule22_splitPowerLinearLogOverX.HoldsF .real := rule22_splitPowerLinearLogOverX_linear Laws.real
+
+theorem rule22_splitPowerLinearLogOverX_fractional_complex : rule22_splitPowerLinearLogOverX.HoldsF .complex := rule22_splitPowerLinearLogOverX_linear Laws.complex
+
+end
+end OSR.Rubi.S3_1_4

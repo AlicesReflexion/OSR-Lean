@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
@@ -3203,3 +3204,91 @@ theorem OSR.Rubi.S4_1_12.rule48_listRule46_real : OSR.Rubi.S4_1_12.rule48_listRu
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S4_1_12.rule48_nondegenerate_real
+
+namespace OSR.Rubi.S4_1_12
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule27_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule27.conditions rule27.body
+      rule27.result rule27.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule27, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [L.fn.sin_add]
+  ring
+
+theorem rule27_fractional_real : rule27.HoldsF .real := rule27_linear Laws.real
+
+theorem rule27_fractional_complex : rule27.HoldsF .complex := rule27_linear Laws.complex
+
+theorem rule28_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule28.conditions rule28.body
+      rule28.result rule28.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule28, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [L.fn.cos_add]
+  ring
+
+theorem rule28_fractional_real : rule28.HoldsF .real := rule28_linear Laws.real
+
+theorem rule28_fractional_complex : rule28.HoldsF .complex := rule28_linear Laws.complex
+
+theorem rule41_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule41.conditions rule41.body
+      rule41.result rule41.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule41, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [show 2 * a + b * P.pow x n = 2 * (a + b * P.pow x n * 2⁻¹) by ring, L.fn.cos_two]
+  ring
+
+theorem rule41_fractional_real : rule41.HoldsF .real := rule41_linear Laws.real
+
+theorem rule41_fractional_complex : rule41.HoldsF .complex := rule41_linear Laws.complex
+
+theorem rule42_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule42.conditions rule42.body
+      rule42.result rule42.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule42, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [show 2 * a + b * P.pow x n = 2 * (a + b * P.pow x n * 2⁻¹) by ring, L.fn.cos_two]
+  linear_combination -P.pow x m * L.fn.sq (a + b * P.pow x n * 2⁻¹)
+
+theorem rule42_fractional_real : rule42.HoldsF .real := rule42_linear Laws.real
+
+theorem rule42_fractional_complex : rule42.HoldsF .complex := rule42_linear Laws.complex
+
+end
+end OSR.Rubi.S4_1_12

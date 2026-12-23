@@ -3375,3 +3375,31 @@ theorem rule1_fractional_complex : rule1.HoldsF .complex := rule1_linear NearLaw
 end
 
 end OSR.Rubi.S1_2_1_5
+
+namespace OSR.Rubi.S1_2_1_5
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule23_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule23.conditions rule23.body
+      rule23.result rule23.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule23, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "g" = g, env "h" = h, env "a" = a, env "c" = c, env "p" = p, env "d" = d,
+      env "f" = f, env "q" = q at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  ring
+
+theorem rule23_fractional_real : rule23.HoldsF .real := rule23_linear Laws.real
+
+theorem rule23_fractional_complex : rule23.HoldsF .complex := rule23_linear Laws.complex
+
+end
+end OSR.Rubi.S1_2_1_5

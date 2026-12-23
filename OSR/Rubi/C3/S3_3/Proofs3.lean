@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -413,3 +414,31 @@ theorem OSR.Rubi.S3_3.rule56_real : OSR.Rubi.S3_3.rule56.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_3.rule56_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_3.rule56, OSR.Rubi.S3_3.rule56_nondegenerate]) (by simp)
     OSR.Rubi.S3_3.rule56_nondegenerate_real
+
+namespace OSR.Rubi.S3_3
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule54_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule54.conditions rule54.body
+      rule54.result rule54.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule54, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n,
+      env "f" = f, env "g" = g, env "h" = h, env "i" = i₀, env "j" = j, env "m" = m at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  ring
+
+theorem rule54_fractional_real : rule54.HoldsF .real := rule54_linear Laws.real
+
+theorem rule54_fractional_complex : rule54.HoldsF .complex := rule54_linear Laws.complex
+
+end
+end OSR.Rubi.S3_3

@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
@@ -1043,3 +1045,52 @@ theorem OSR.Rubi.S7_3_4.rule128_listRule116_real : OSR.Rubi.S7_3_4.rule128_listR
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate_real
+
+namespace OSR.Rubi.S7_3_4
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule145_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule145.conditions rule145.body
+      rule145.result rule145.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule145, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  ring
+
+theorem rule145_fractional_real : rule145.HoldsF .real := rule145_linear Laws.real
+
+theorem rule145_fractional_complex : rule145.HoldsF .complex := rule145_linear Laws.complex
+
+theorem rule143_linear [CharZero 𝕜] (L : Laws I P) (V : InvValues I) :
+    AntiderivRecHoldsF I P "x" rule143.conditions rule143.body
+      rule143.result rule143.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule143, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "d" = d, env "m" = m, env "c" = c, env "n" = n at *
+  obtain ⟨⟨⟨H1, H2⟩, H3⟩, H4⟩ := hF
+  obtain ⟨h1, h2, h3⟩ := V.arctanh_ln _ (by tauto)
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [h3]
+  ring
+
+theorem rule143_fractional_real : rule143.HoldsF .real := rule143_linear Laws.real InvValues.real
+
+theorem rule143_fractional_complex : rule143.HoldsF .complex := rule143_linear Laws.complex InvValues.complex
+
+end
+end OSR.Rubi.S7_3_4

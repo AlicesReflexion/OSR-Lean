@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -360,4 +361,52 @@ theorem rule42_nondegenerate_fractional_complex : rule42_nondegenerate.HoldsF .c
 
 end
 
+end OSR.Rubi.S4_7_7
+
+namespace OSR.Rubi.S4_7_7
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule36_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule36.conditions rule36.body
+      rule36.result rule36.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule36, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "F" = F₀, env "c" = c, env "a" = a, env "b" = b, env "h" = h, env "i" = i₀,
+      env "d" = d, env "e" = e, env "f" = f, env "g" = g at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  ring
+
+theorem rule36_fractional_real : rule36.HoldsF .real := rule36_linear Laws.real
+
+theorem rule36_fractional_complex : rule36.HoldsF .complex := rule36_linear Laws.complex
+
+theorem rule37_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule37.conditions rule37.body
+      rule37.result rule37.integrals := by
+  refine L.linear (by decide) fun env _ x hF => ?_
+  simp only [rule37, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
+    one_ne_zero, neg_eq_zero] at hF ⊢
+  generalize env "F" = F₀, env "c" = c, env "a" = a, env "b" = b, env "h" = h, env "i" = i₀,
+      env "d" = d, env "e" = e, env "f" = f, env "g" = g at *
+  refine ⟨by tauto, by tauto, ?_⟩
+  ring
+
+theorem rule37_fractional_real : rule37.HoldsF .real := rule37_linear Laws.real
+
+theorem rule37_fractional_complex : rule37.HoldsF .complex := rule37_linear Laws.complex
+
+end
 end OSR.Rubi.S4_7_7
