@@ -819,7 +819,6 @@ theorem rule54_nondegenerate_real : rule54_nondegenerate.Holds .real := by
           3*env "a"^3*env "b"*env "f"*Pm*S + env "a"^2*env "b"^2*env "f"*Pm*((m : ℤ) : ℝ) +
           2*env "a"^2*env "b"^2*env "f"*Pm) * hP
 
-set_option maxHeartbeats 1000000 in
 end
 
 section

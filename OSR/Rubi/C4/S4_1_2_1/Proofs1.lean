@@ -1821,8 +1821,6 @@ theorem rule16_nondegenerate_complex : rule16_nondegenerate.Holds .complex := by
           (-env "c"*env "f"*Pm*((m : ℤ) : ℂ) - env "c"*env "f"*Pm) * hr1 +
           (-env "a"*env "f"*Pm*S - env "b"*env "f"*Pm) * hr2c
 
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 end
 
 section

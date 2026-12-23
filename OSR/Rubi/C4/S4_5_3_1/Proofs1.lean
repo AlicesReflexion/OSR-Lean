@@ -338,7 +338,6 @@ end
 section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1750000 in
 end
 
 section
@@ -473,7 +472,6 @@ end
 section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1750000 in
 end
 
 section
@@ -1255,7 +1253,6 @@ theorem rule4_nondegenerate_real : rule4_nondegenerate.Holds .real := by
           hP + (-env "A"*env "f"*Pm*S^2*((m : ℤ) : ℝ) - env "A"*env "f"*Pm*S^2) * hr1 +
           (-env "a"*env "f"*Pm*S - env "b"*env "f"*Pm*S^2) * hr2c
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -2706,7 +2703,6 @@ theorem rule23_fractional_real : rule23.HoldsF .real :=
 theorem rule23_fractional_complex : rule23.HoldsF .complex :=
   rubi4531r23_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1750000 in
 end
 
 section
