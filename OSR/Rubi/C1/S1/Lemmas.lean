@@ -11,14 +11,7 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
-public import OSR.Rubi.C1.S1_1_3_1.Stated
-public import OSR.Rubi.C1.S1_1_3_7.Stated
-public import OSR.Rubi.C1.S1_1_3_8.Stated
 public import OSR.Rubi.C1.S1_2_1_2.Stated
-public import OSR.Rubi.C1.S1_2_2_3.Stated
-public import OSR.Rubi.C1.S1_2_3_1.Stated
-public import OSR.Rubi.C1.S1_2_3_6.Stated
-public import OSR.Rubi.C1.S1_3_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
