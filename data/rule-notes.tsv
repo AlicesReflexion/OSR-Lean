@@ -4672,6 +4672,9 @@
 =4671	range: the statement has Defined[Rt[Multiply[c, Power[a, -1]], 2]] and NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0] in place of RUBI's tests (NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; PosQ[Multiply[c, Power[a, -1]]]; NeQ[Add[Multiply[c, Power[A, 2]], Multiply[-1, a, Power[B, 2]]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules.
 =4672	exponents: notes on integer exponents are about the integer reading of powers. With fractional_powers/1 the rule is proved over ℝ for every exponent for which the integrand has a value.
 =4673	exponents: notes on integer exponents are about the integer reading of powers. With fractional_powers/1 the rule is proved over ℝ and ℂ for every exponent for which the integrand has a value.
+=4674	independence: The source explicitly requires a, b, d, e, f, n free of x.
+=4675	strengthened: append e ≠ 0 and (b c ≠ 0 or F > 0); RUBI's pattern implies both, since it has b ≠ 0, c ≠ 0, and e ≠ 0.
+=4676	range: e ≠ 0 is necessary: for e = 0 the result divides by 0. The second condition always holds over ℝ; over ℂ it is only sufficient.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4672
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -4708,7 +4711,7 @@ integration.log_power_binomial	=13	matching: the optional wildcards c., e. and p
 integration.partial_fractions_linear_quadratic	conditions: RUBI's NeQ[c d^2 + a e^2, 0] becomes a relation1#neq condition, read semantically (both sides defined, values different); Mathematica's NeQ tests that the difference is not possibly zero. The reference rewriter does not apply conditional rules.	=13	=32
 integration.partial_fractions_linear_trinomial	conditions: RUBI's NeQ[b^2 - 4 a c, 0], NeQ[c d^2 - b d e + a e^2, 0] and NeQ[2 c d - b e, 0] becomes a relation1#neq condition, read semantically (both sides defined, values different); Mathematica's NeQ tests that the difference is not possibly zero. The reference rewriter does not apply conditional rules.	=13	=33
 integration.partial_fractions_power_weighted	=22	=17	=13	=34
-integration.sin_cos_double_angle	=17	=13	=35
+integration.sin_cos_double_angle	=17	=13	=35	=4673
 integration.partial_fractions_general	=13	=24	=3307
 integration.linear_factor_over_linear	=13	=36	=3308
 integration.sin_trinomial_square	=28	=13	=37	=3184
@@ -7938,15 +7941,15 @@ integration.release4173_1_2_1_3_r75	=1356	=3364
 integration.release4173_1_2_1_3_r76	=1356	=3364
 integration.release4173_1_2_1_3_r79	=1356	=3364
 integration.release4173_1_2_1_3_r96	=1348	=3684
-integration.release4173_1_2_1_4_r1	=1402	=1388	=1343	=3685
+integration.release4173_1_2_1_4_r1	=1402	=1388	=1343	=3685	=4673
 integration.release4173_1_2_1_4_r1_nondegenerate	=1402	=1388	=1389	=1343
-integration.release4173_1_2_1_5_r3	=1403	=1388	=1404	nonzero: RUBI's pattern cannot match with h = 0 or m = 0 or a = 0 or b = 0 or c = 0 or p = 0 or e = 0 or f = 0 or q = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, m ≠ 0, a ≠ 0, b ≠ 0, c ≠ 0, p ≠ 0, e ≠ 0, f ≠ 0, q ≠ 0, which RUBI's rule leaves to its pattern.
+integration.release4173_1_2_1_5_r3	=1403	=1388	=1404	nonzero: RUBI's pattern cannot match with h = 0 or m = 0 or a = 0 or b = 0 or c = 0 or p = 0 or e = 0 or f = 0 or q = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, m ≠ 0, a ≠ 0, b ≠ 0, c ≠ 0, p ≠ 0, e ≠ 0, f ≠ 0, q ≠ 0, which RUBI's rule leaves to its pattern.	=4673
 integration.release4173_1_2_1_5_r3_nondegenerate	=1403	=1388	=1389	=1404
-integration.release4173_1_2_1_5_r4	=1405	=1388	=1406	nonzero: RUBI's pattern cannot match with h = 0 or m = 0 or a = 0 or b = 0 or c = 0 or p = 0 or f = 0 or q = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, m ≠ 0, a ≠ 0, b ≠ 0, c ≠ 0, p ≠ 0, f ≠ 0, q ≠ 0, which RUBI's rule leaves to its pattern.
+integration.release4173_1_2_1_5_r4	=1405	=1388	=1406	nonzero: RUBI's pattern cannot match with h = 0 or m = 0 or a = 0 or b = 0 or c = 0 or p = 0 or f = 0 or q = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, m ≠ 0, a ≠ 0, b ≠ 0, c ≠ 0, p ≠ 0, f ≠ 0, q ≠ 0, which RUBI's rule leaves to its pattern.	=4673
 integration.release4173_1_2_1_5_r4_nondegenerate	=1405	=1388	=1389	=1406
 integration.release4173_1_2_1_5_r32	=1299	=3469
 integration.release4173_1_2_1_5_r34	=1299	=3459
-integration.release4173_1_2_2_1_r3	=1407	=1408	=1278	=3686
+integration.release4173_1_2_2_1_r3	=1407	=1408	=1278	=3686	=4673
 integration.release4173_1_2_2_1_r3_nondegenerate	=1407	=1408	=1386	=1278
 integration.release4173_1_2_2_1_r9	scope: Cancel opposite powers with n2=2*n, retaining a possibly vanishing residual base precisely when its exponent permits zero. Lean evaluates the source powers with integer exponents.	independence: the typed CRule fixes u, while the pointwise certificate and varying-environment recurrence admit x-dependent instantiations of u; n2 is fixed by the source equality n2=2*n.	=1409
 integration.release4173_1_2_2_1_r10	=1410	=1411	=1412	nonzero: RUBI's pattern cannot match with u = 0 or d = 0 or e = 0 or n = 0 or q = 0 or a = 0 or b = 0 or c = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions u ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, q ≠ 0, a ≠ 0, b ≠ 0, c ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -8245,7 +8248,7 @@ integration.release4173_4_5_1_2_r75	=1489	=1490	=1491	=1533	=1532	=3516
 integration.release4173_4_5_1_2_r75_nondegenerate	=1489	=1490	=1491	=1533	strengthened: append the nonzero written denominator factors f, b; each is necessary at every admissible source point for an applicable rule.	=1532
 integration.release4173_4_5_1_2_r78	=1489	=1490	=1491	=1532	=3516
 integration.release4173_4_5_1_2_r78_nondegenerate	=1489	=1490	=1491	strengthened: append the nonzero written denominator factors f, a; each is necessary at every admissible source point for an applicable rule.	=1532
-integration.release4173_4_5_1_2_r84	=1450	independence: The source IntegerQ[m] guard binds m as an integer parameter independent of x.	=1454	independence: The source explicitly requires a, b, d, e, f, n free of x.
+integration.release4173_4_5_1_2_r84	=1450	independence: The source IntegerQ[m] guard binds m as an integer parameter independent of x.	=1454	=4674
 integration.release4173_4_5_1_3_r1	=1534	scope: The original conditions require integer m and m=p, so both exponent slots are integers. The theorem covers all permitted exponents. For negative powers, the source ensures that cosine and the cosecant binomial are nonzero.	independence: The source explicitly requires a, b, e, f, p free of x.
 integration.release4173_4_5_1_3_r2	=1534	scope: Rubi requires integer m and permits unrestricted constant p. The theorem covers integer p, carrying its original weight and domain to the residual.	independence: The source explicitly requires a, b, e, f, g, p free of x.
 integration.release4173_4_5_1_3_r5	=1450	domain: At zero frequency an admissible nonzero integrand produces a division by zero. An upstream evaluator may simplify degenerate inputs before rule matching.	=1468	=3699
@@ -15342,3 +15345,12 @@ integration.rubi_4_1_3_1_r43_nondegenerate	=4662	=13	=765	=1172	=3563
 integration.release4173_1_4_1_r57_nondegenerate	strengthened: append p ∈ ℤ, or d > 0 and c ≥ 0 and (n ∉ ℤ or n/2 ∈ ℤ). Then c + d x^n is positive wherever the integrand has a value. Over ℂ see the variant that leaves out the branch cut.	range: exact over ℝ for n ≠ 0. The base of the integrand is k (1 - r / (c + d x^n)) with k = b e / d > 0 and r = c - a d / b > 0, so it is also positive where c + d x^n < 0, and there (c + d x^n)^p has no value for p ∉ ℤ. If d < 0, or c < 0, or n is an odd integer, there are such x.	=1436
 integration.release4173_1_4_1_r57_off_cut	strengthened: append d ≠ 0, n ≠ 0, and (p ∈ ℤ, or d^2 is real and not 0).	excluded: points where c + d x^n is on the branch cut (-∞, 0]. There (c + d x^n)^p has no value for p ∉ ℤ, while the integrand can have one.	range: d ≠ 0 follows from b d e > 0. For p ∉ ℤ the condition on d^2 is necessary: b e / d must be real, or the arguments of the two powers add up to a value outside (-π, π] for some large x^n. n ≠ 0 is only sufficient: for n = 0 the integrand apart from u is constant.	=1436
 integration.release4173_1_2_1_3_r66_nondegenerate	strengthened: append p ∈ ℤ or e^2 > 0. Over ℝ this always holds, since the conditions imply e ≠ 0; over ℂ it says that e is real.	range: exact: the base is (d + e x) (a/d + c x/e). For real e the imaginary parts of the factors have opposite signs. For other e there are x for which the arguments of the factors add up to a value outside (-π, π], and the powers do not split for p ∉ ℤ.	=1394
+integration.rubi_4_7_7_r17_nondegenerate	=4675	=4676
+integration.rubi_4_7_7_r18_nondegenerate	=4675	=4676
+integration.rubi_6_7_7_r7_nondegenerate	=4675	=4676
+integration.release4173_4_1_1_1_r10_nondegenerate	strengthened: append n ∈ ℤ or b > 0. The result has the factor (b sin(c + d x))^n / sin(c + d x)^n.	range: exact over ℝ: for b < 0 and n = ±1/2 the integrand has a value where sin(c + d x) < 0, but sin(c + d x)^n has none. Over ℂ the condition is sufficient: for other b the formula fails only at points where sin(c + d x) is on the branch cut.	=1295
+integration.release4173_1_1_2_6_r19_integer_or_positive	strengthened: m ∈ ℤ or g > 0. The result has the factor (g x)^m / x^m.	range: exact over ℝ: for g < 0 and m ∉ ℤ the integrand has a value for x < 0, but x^m has none. Over ℂ the condition is sufficient: for other g the formula fails only at points x on the branch cut.	=1350
+integration.release4173_4_5_1_2_r84_nondegenerate	strengthened: append n ∈ ℤ or d > 0. The proof separates the factor d^n from (d sec(e + f x))^n.	range: exact over ℝ: for d < 0 and n ∉ ℤ the integrand has a value where sec(e + f x) < 0, but a power of a secant or cosine in the new integrand has none. Over ℂ the condition is sufficient: for other d the formula fails only at points on the branch cut.	=4674
+integration.release4173_3_5_r41_defined	strengthened: u^(a ln f) has a value. This is the only condition; a ≠ 0 and f ≠ 1 are not needed.	range: exact: the new integrand is this power, so without the condition the right side has no value.	=1449
+integration.rubi_3_1_2_r11_nondegenerate	strengthened: m q ∈ ℤ, or n ∉ ℤ, or q ∉ ℤ, or d (-1)^q < 0; no other condition is needed. Then x^(m q) has a value wherever the integrand (d x^q)^m (a + b ln(c x^n))^p has one.	range: sufficient. Otherwise q is an integer, m q is not, and (d x^q)^m can have a value for negative x, where x^(m q) has none. Over ℝ the logarithm excludes negative x if c (-1)^n < 0, so the rule holds then as well.
+integration.release4173_1_1_2_3_r18_nondegenerate	strengthened: append a ≠ 0, which RUBI's pattern implies. The condition is necessary: for a = 0 the result divides by 0.	range: exact.	=1314
