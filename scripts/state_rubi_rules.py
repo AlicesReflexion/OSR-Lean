@@ -448,6 +448,14 @@ def _double_zeros(section: str, function: str, argument: str, rules: tuple) -> d
         f"value where a + b {function.lower()}[w] = 0, although the integrand can have one.") for n in rules}
 
 
+def _rewritten_sums(section: str, function: str, zero: str, rules: tuple) -> dict:
+    """The rules u (A + B T[w]) -> u (B + A/T[w]) T[w], also with a square: T -> rules."""
+    return {f"rubi:4 Trig functions/4.7 Miscellaneous/{section}:{n}": (
+        [f"{zero}[Add[a, Multiply[b, x]]]"],
+        f"RUBI writes the integrand with {function}[a + b x], which has no value where "
+        f"{zero}[a + b x] = 0, although the integrand can have one.") for n in rules}
+
+
 def _unknown_functions(rule: str, argument: str, functions: dict) -> dict:
     """The rules u[T[w]] T'[w] and u[T[w]] T'[w]/T[w] with y = T[w]: T, T' -> rules."""
     return {rule.format(n): (
@@ -583,6 +591,10 @@ EXCLUDED_POINTS = {
                     "Add[e, Multiply[f, x]]", (4, 5)),
     **_double_zeros("4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec)", "Csc",
                     "Add[e, Multiply[f, x]]", (20,)),
+    **_rewritten_sums("4.7.2 Tangent normalization rules", "Tan", "Cos", (7, 13, 15)),
+    **_rewritten_sums("4.7.2 Tangent normalization rules", "Cot", "Sin", (8, 14, 16)),
+    **_rewritten_sums("4.7.3 Secant normalization rules", "Sec", "Cos", (13, 19, 21)),
+    **_rewritten_sums("4.7.3 Secant normalization rules", "Csc", "Sin", (14, 20, 22)),
     "rubi:8 Special functions/8.10 Bessel functions:3": (
         ["Add[a, Multiply[b, x]]"],
         "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "
