@@ -389,6 +389,14 @@ def _half_angles(section: str, inverse: str, factors: dict, source: str = "rubi:
         for factor, rules in factors.items() for n in rules}
 
 
+def _double_zeros(section: str, function: str, argument: str, rules: tuple) -> dict:
+    """The rules with a^2 = b^2 whose result has the denominator Sqrt[a + b sin[w]] (or csc)."""
+    return {f"rubi:{section}:{n}": (
+        [f"Add[a, Multiply[b, {function}[{argument}]]]"],
+        f"RUBI's result has the denominator Sqrt[a + b {function.lower()}[w]] with a^2 = b^2, so it has no "
+        f"value where a + b {function.lower()}[w] = 0, although the integrand can have one.") for n in rules}
+
+
 def _unknown_functions(rule: str, argument: str, functions: dict) -> dict:
     """The rules u[T[w]] T'[w] and u[T[w]] T'[w]/T[w] with y = T[w]: T, T' -> rules."""
     return {rule.format(n): (
@@ -512,6 +520,18 @@ EXCLUDED_POINTS = {
                    "Add[e, Multiply[f, x]]", (22, 43, 51, 52, 55)),
     **_root_ratios("4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n",
                    "Add[e, Multiply[f, x]]", (24,)),
+    **_double_zeros("4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n", "Sin",
+                    "Add[c, Multiply[d, x]]", (13,)),
+    **_double_zeros("4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n", "Sin",
+                    "Add[e, Multiply[f, x]]", (5, 37, 38, 39)),
+    **_double_zeros("4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin)", "Sin",
+                    "Add[e, Multiply[f, x]]", (15,)),
+    **_double_zeros("4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m", "Csc",
+                    "Add[e, Multiply[f, x]]", (6, 17, 18, 19)),
+    **_double_zeros("4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n", "Csc",
+                    "Add[e, Multiply[f, x]]", (4, 5)),
+    **_double_zeros("4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec)", "Csc",
+                    "Add[e, Multiply[f, x]]", (20,)),
     "rubi:8 Special functions/8.10 Bessel functions:3": (
         ["Add[a, Multiply[b, x]]"],
         "RUBI's result has the factor (a + b x)^(n + 1), and a power with a symbolic exponent has no "

@@ -9,6 +9,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.Statements
+public import OSR.HeadSemantics
 
 @[expose] public section
 noncomputable section
@@ -360,9 +361,13 @@ def rule15 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "B") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 13023
   description := "RUBI 4.1.3.1 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec175_migrated "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):15" "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#15"
+
+/-- The heads `rule15` uses, with their registered meanings. -/
+noncomputable def rule15.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.1.3.1 #5 -/
 def rule5 : CRule where

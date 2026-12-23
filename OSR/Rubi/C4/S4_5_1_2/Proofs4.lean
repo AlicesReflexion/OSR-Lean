@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -26,13 +25,15 @@ public import OSR.Rubi.C4.S4_5_1_3.Stated
 public import OSR.Rubi.C4.S4_5_1_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Secant
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -635,6 +636,87 @@ local macro "real_near" h:ident : tactic =>
               | exact Or.inl ⟨real_root_ne (by nlinarith), real_root_ne (by nlinarith)⟩
               | exact Or.inl (real_pow_ne _ (by nlinarith))
               | positivity))
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule79_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule79.conditions rule79.body rule79.result rule79.integrals := by
+  refine L.reduction (derivative% rule79) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule79, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "d" = d, env "n" = n at *
+  obtain ⟨H1, Ho1, ⟨k1, hi1⟩, H2, H3, H4, H5⟩ := hc
+  obtain rfl : n = (k1 : 𝕜) / 2 := by linear_combination (1 / 2) * hi1
+  obtain ⟨⟨H6, H7⟩, H8, H9⟩ := hF
+  replace H7 := H7.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hr1 := L.root_of_half _ _ 2 H7 (by push_cast; ring)
+  have hp1 := L.half_pow (v := a + b * I.fn .csc (e + f * x)) (e := 3 * 2⁻¹) (r := I.root
+      (a + b * I.fn .csc (e + f * x)) 2 * (a + b * I.fn .csc (e + f * x))) 1 H7
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp2 := L.shift (v := d * I.fn .csc (e + f * x)) (e := (k1 : 𝕜) / 2 + -1) (r := P.pow
+      (d * I.fn .csc (e + f * x)) ((k1 : 𝕜) / 2) * (d * I.fn .csc (e + f * x))⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp3 := L.shift (v := d * I.fn .csc (e + f * x)) (e := (k1 : 𝕜) / 2 + 1) (r := P.pow
+      (d * I.fn .csc (e + f * x)) ((k1 : 𝕜) / 2) * (d * I.fn .csc (e + f * x))) 1 1 H9 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, hp3.2, and_true]
+  have hn2 : (k1 : 𝕜) ≠ 0 := fun h0 => Ho1.elim (fun Ho1' => O.combination _ _ _ _ 2 0 2
+      (by decide) Ho1' Ho1' (by push_cast; linear_combination (-1) * h0)) (fun Ho1' =>
+      (by norm_num : (-2 : 𝕜) ≠ 0) (by linear_combination h0 - (-2) * Ho1'))
+  have hn3 : f * ((k1 : 𝕜) / 2) ≠ 0 := by
+    rw [show f * ((k1 : 𝕜) / 2) = (f * (k1 : 𝕜)) / (2) by (field_simp <;> ring)]
+    exact div_ne_zero (mul_ne_zero (H4) (hn2)) (by norm_num)
+  have hn4 : 2 * d * ((k1 : 𝕜) / 2) ≠ 0 := by
+    rw [show 2 * d * ((k1 : 𝕜) / 2) = d * (k1 : 𝕜) by (field_simp <;> ring)]
+    exact mul_ne_zero (H5) (hn2)
+  refine ⟨⟨⟨⟨H8, hp3.1⟩, ⟨H8, hr1⟩, (L.root_ne hr1 (L.pow.ne_zero _ _ H7))⟩, H8, H8⟩,
+      ⟨⟨⟨⟨⟨(L.fn.cot_of _ (L.fn.csc_ne _ H6)), H8, hr1⟩, H8, H9⟩, hn3⟩, hn4⟩,
+      ⟨fun _ => FnDeriv.cot L.fn (L.fn.cot_of _ (L.fn.csc_ne _ H6)) rfl,
+      fun _ => FnDeriv.csc L.fn H8 rfl, fun _ => (L.pow.ne_zero _ _ H7)⟩,
+      fun _ => FnDeriv.csc L.fn H8 rfl⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (d * I.fn .csc (e + f * x)) ((k1 : 𝕜) / 2) * a * I.root
+      (a + b * I.fn .csc (e + f * x)) 2 * (a * (k1 : 𝕜) + 2 * a + b * I.fn .csc (e + f * x) *
+      (k1 : 𝕜) + 3 * b * I.fn .csc (e + f * x)))) / ((k1 : 𝕜) * (a + b * I.fn .csc (e + f * x))))
+      (L.fn.cot_sq_csc (L.fn.csc_ne _ H6)) ?_
+  have hs1 := L.root_sq _ hr1
+  refine eq_of_relation ((-(P.pow (d * I.fn .csc (e + f * x)) ((k1 : 𝕜) / 2) * I.fn .csc
+      (e + f * x) * (a ^ 2 * I.fn .csc (e + f * x) * (k1 : 𝕜) + 2 * a ^ 2 * I.fn .csc
+      (e + f * x) + a * b * I.fn .csc (e + f * x) ^ 2 * (k1 : 𝕜) + 3 * a * b * I.fn .csc
+      (e + f * x) ^ 2 + a * b * (k1 : 𝕜) - a * b + b ^ 2 * I.fn .csc (e + f * x) * (k1 : 𝕜)))) /
+      ((k1 : 𝕜) * I.root (a + b * I.fn .csc (e + f * x)) 2 * (a + b * I.fn .csc
+      (e + f * x)))) hs1 ?_
+  have hx1 : I.fn .csc (e + f * x) ≠ 0 := (L.fn.csc_ne_zero H6)
+  have hx2 : I.root (a + b * I.fn .csc (e + f * x)) 2 ≠ 0 := (L.root_ne hr1 (L.pow.ne_zero _ _ H7))
+  have hx3 : a + b * I.fn .csc (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ H7)
+  generalize I.fn .csc (e + f * x) = X1 at *
+  generalize P.pow (d * X1) ((k1 : 𝕜) / 2) = X2 at *
+  generalize I.root (a + b * X1) 2 = X3 at *
+  generalize I.fn .cot (e + f * x) = X4 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule79_fractional_real : rule79.HoldsF .real := rule79_reduction Laws.real .real
+
+theorem rule79_fractional_complex : rule79.HoldsF .complex := rule79_reduction Laws.complex .complex
 
 end
 

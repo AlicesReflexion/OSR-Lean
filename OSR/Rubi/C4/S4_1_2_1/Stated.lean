@@ -349,9 +349,13 @@ def rule5 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 12734
   description := "RUBI 4.1.2.1 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec173_migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:5" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#5"
+
+/-- The heads `rule5` uses, with their registered meanings. -/
+noncomputable def rule5.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.1.2.1 #15 -/
 def rule15 : CRule where
@@ -1413,9 +1417,13 @@ def rule37 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 203973
   description := "RUBI 4.1.2.1 #37"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:37" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#37"
+
+/-- The heads `rule37` uses, with their registered meanings. -/
+noncomputable def rule37.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.1.2.1 #38 -/
 def rule38 : CRule where
@@ -1431,9 +1439,13 @@ def rule38 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 203974
   description := "RUBI 4.1.2.1 #38"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:38" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#38"
+
+/-- The heads `rule38` uses, with their registered meanings. -/
+noncomputable def rule38.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.1.2.1 #39 -/
 def rule39 : CRule where
@@ -1453,9 +1465,13 @@ def rule39 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 203975
   description := "RUBI 4.1.2.1 #39"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:39" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#39"
+
+/-- The heads `rule39` uses, with their registered meanings. -/
+noncomputable def rule39.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.1.2.1 #43 -/
 def rule43 : CRule where

@@ -46,39 +46,58 @@ integration.rubi_4_3_1_2_r29	real	The conditions say a^2 + b^2 = 0 and a is not 
 integration.rubi_4_3_1_2_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_2_1_r2	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.release4173_4_3_2_1_r5	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r5_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r6	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r6_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.source_4_3_2_1_r12	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_2_1_r15	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.release4173_4_3_2_1_r21	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r21_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.source_4_3_2_1_r22	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r26	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r26_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r27	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r27_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r28	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r28_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r29	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r29_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r30	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r30_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r31	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r31_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.rubi_4_3_2_1_r29	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r33_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r34	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r34_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.rubi_4_3_2_1_r32	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r37	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r37_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r38	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r39	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r39_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r40	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r40_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r41	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r41_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r42	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r42_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r43	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.source_4_3_2_1_r41	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.rubi_4_3_2_1_r42	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r1	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r3	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r6_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r10_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_3_1_r11_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_3_1_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.release4173_4_3_3_1_r13	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_3_1_r13_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
@@ -198,3 +217,4 @@ integration.rubi_4_1_6_r16	real	The conditions say b^2 + c^2 = 0 and b is not 0,
 integration.rubi_4_1_6_r17	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_1_2_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_1_2_r15	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_4_3_1_2_r15_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.

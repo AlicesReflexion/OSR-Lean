@@ -15,9 +15,12 @@ public import OSR.Rubi.C4.S4_3_10.Stated
 public import OSR.Rubi.C4.S4_3_10.Stated2
 public import OSR.Rubi.C4.S4_3_1_1.Proofs
 public import OSR.Rubi.C4.S4_3_1_1.Stated
+public import OSR.Rubi.C4.S4_3_1_2.Proofs4
 public import OSR.Rubi.C4.S4_3_1_2.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Stated2
 public import OSR.Rubi.C4.S4_3_1_2.Stated3
+public import OSR.Rubi.C4.S4_3_2_1.Proofs1
+public import OSR.Rubi.C4.S4_3_2_1.Proofs2
 public import OSR.Rubi.C4.S4_3_2_1.Stated
 public import OSR.Rubi.C4.S4_3_3_1.Proofs1
 public import OSR.Rubi.C4.S4_3_3_1.Stated
@@ -30,6 +33,7 @@ public import OSR.Rubi.C4.S4_7_7.Stated
 public import OSR.Rubi.C4.S4_7_8.Stated
 public import OSR.Rubi.C4.S4_7_9.Proofs4
 public import OSR.Rubi.C4.S4_7_9.Stated
+public import OSR.Toolkit.NoInstanceVariant
 
 @[expose] public section
 
@@ -336,6 +340,9 @@ theorem rule15_no_real_instance : rule15.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 30) rfl)
 
+theorem rule15_nondegenerate_no_real_instance : rule15_nondegenerate.NoRealInstance [] :=
+  rule15_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 end OSR.Rubi.S4_3_1_2
 
 namespace OSR.Rubi.S4_3_2_1
@@ -348,9 +355,15 @@ theorem rule5_no_real_instance : rule5.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule5_nondegenerate_no_real_instance : rule5_nondegenerate.NoRealInstance [] :=
+  rule5_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule6_no_real_instance : rule6.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule6_nondegenerate_no_real_instance : rule6_nondegenerate.NoRealInstance [] :=
+  rule6_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule13_source_no_real_instance : rule13_source.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "c" "d" (List.mem_of_getElem? (i := 0) rfl)
@@ -364,6 +377,9 @@ theorem rule21_no_real_instance : rule21.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 2) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule21_nondegenerate_no_real_instance : rule21_nondegenerate.NoRealInstance [] :=
+  rule21_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule25_source_no_real_instance : rule25_source.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
@@ -372,25 +388,43 @@ theorem rule26_no_real_instance : rule26.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule26_nondegenerate_no_real_instance : rule26_nondegenerate.NoRealInstance [] :=
+  rule26_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule27_no_real_instance : rule27.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule27_nondegenerate_no_real_instance : rule27_nondegenerate.NoRealInstance [] :=
+  rule27_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule28_no_real_instance : rule28.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule28_nondegenerate_no_real_instance : rule28_nondegenerate.NoRealInstance [] :=
+  rule28_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule29_no_real_instance : rule29.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule29_nondegenerate_no_real_instance : rule29_nondegenerate.NoRealInstance [] :=
+  rule29_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule30_no_real_instance : rule30.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule30_nondegenerate_no_real_instance : rule30_nondegenerate.NoRealInstance [] :=
+  rule30_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule31_no_real_instance : rule31.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule31_nondegenerate_no_real_instance : rule31_nondegenerate.NoRealInstance [] :=
+  rule31_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule32_no_real_instance : rule32.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
@@ -400,9 +434,15 @@ theorem rule33_no_real_instance : rule33.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule33_nondegenerate_no_real_instance : rule33_nondegenerate.NoRealInstance [] :=
+  rule33_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule34_no_real_instance : rule34.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule34_nondegenerate_no_real_instance : rule34_nondegenerate.NoRealInstance [] :=
+  rule34_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule35_no_real_instance : rule35.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
@@ -416,6 +456,9 @@ theorem rule37_no_real_instance : rule37.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule37_nondegenerate_no_real_instance : rule37_nondegenerate.NoRealInstance [] :=
+  rule37_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule38_no_real_instance : rule38.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
@@ -424,17 +467,29 @@ theorem rule39_no_real_instance : rule39.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule39_nondegenerate_no_real_instance : rule39_nondegenerate.NoRealInstance [] :=
+  rule39_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule40_no_real_instance : rule40.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule40_nondegenerate_no_real_instance : rule40_nondegenerate.NoRealInstance [] :=
+  rule40_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule41_no_real_instance : rule41.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
+theorem rule41_nondegenerate_no_real_instance : rule41_nondegenerate.NoRealInstance [] :=
+  rule41_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule42_no_real_instance : rule42.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule42_nondegenerate_no_real_instance : rule42_nondegenerate.NoRealInstance [] :=
+  rule42_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule43_no_real_instance : rule43.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
@@ -464,6 +519,9 @@ theorem rule6_no_real_instance : rule6.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 4) rfl)
 
+theorem rule6_nondegenerate_no_real_instance : rule6_nondegenerate.NoRealInstance [] :=
+  rule6_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule7_no_real_instance : rule7.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 4) rfl)
@@ -480,9 +538,15 @@ theorem rule10_no_real_instance : rule10.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 3) rfl)
 
+theorem rule10_nondegenerate_no_real_instance : rule10_nondegenerate.NoRealInstance [] :=
+  rule10_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
 theorem rule11_no_real_instance : rule11.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 3) rfl)
+
+theorem rule11_nondegenerate_no_real_instance : rule11_nondegenerate.NoRealInstance [] :=
+  rule11_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule12_no_real_instance : rule12.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)

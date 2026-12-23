@@ -9,6 +9,7 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.Statements
+public import OSR.HeadSemantics
 
 @[expose] public section
 noncomputable section
@@ -359,9 +360,13 @@ def rule19 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 13358
   description := "RUBI 4.5.1.2 #19"
   provenance := Toolkit.Statements.Helpers.integrationRec176_migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:19" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#19"
+
+/-- The heads `rule19` uses, with their registered meanings. -/
+noncomputable def rule19.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.5.1.2 #49 -/
 def rule50 : CRule where
@@ -533,9 +538,13 @@ def rule6 : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 13705
   description := "RUBI 4.5.1.2 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec178_migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:6" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#6"
+
+/-- The heads `rule6` uses, with their registered meanings. -/
+noncomputable def rule6.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.5.1.2 #68 -/
 def rule69 : CRule where
@@ -925,10 +934,14 @@ def rule18_source : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 104273
   description := "RUBI 4.5.1.2, source rule 18 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationRecovered_source "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:18"
     "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#18" "4.16.1"
+
+/-- The heads `rule18_source` uses, with their registered meanings. -/
+noncomputable def rule18_source.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.5.1.2, Toolkit.Statements.Helpers.integrationRecovered_source rule 21 (OSR legacy ID). -/
 def rule21_source : CRule where
@@ -1155,9 +1168,13 @@ def rule17 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
   priority := 205024
   description := "RUBI 4.5.1.2 #17"
   provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:17" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#17"
+
+/-- The heads `rule17` uses, with their registered meanings. -/
+noncomputable def rule17.heads : List OSR.HeadSem := []
 
 /-- RUBI 4.5.1.2 #24 -/
 def rule24 : CRule where
