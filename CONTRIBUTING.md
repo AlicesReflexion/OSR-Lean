@@ -232,7 +232,8 @@ files into `OSR/Rubi/C7/S7_1_1/Proofs.lean`, then:
 
 ```bash
 just check-file OSR/Rubi/C7/S7_1_1/Proofs.lean --resident
-just verify-changed            # build, scan, and the export audit that finds your theorems by name
+just check-mine                # build only your modules; says how many old proofs your change rechecks
+just verify-changed            # before the pull request: build, scan, and the export audit that finds your theorems by name
 ```
 
 ## Soundness rules
