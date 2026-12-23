@@ -418,10 +418,7 @@ def rule101 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2))))),
     ("I2", (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2)))))]
   independent := ["d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 205872
   description := "RUBI 4.7.9 #99"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:99" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#99"
@@ -438,10 +435,7 @@ def rule102 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2))))),
     ("I2", (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2)))))]
   independent := ["d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 205873
   description := "RUBI 4.7.9 #100"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:100" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#100"
@@ -458,12 +452,7 @@ def rule103 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2)))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2))))))]
   independent := ["e", "m", "d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 205874
   description := "RUBI 4.7.9 #101"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:101" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#101"
@@ -480,12 +469,7 @@ def rule104 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2)))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .exp (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "d")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.int 2))))))]
   independent := ["e", "m", "d", "a", "b", "c", "n"]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 205875
   description := "RUBI 4.7.9 #102"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:102" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#102"

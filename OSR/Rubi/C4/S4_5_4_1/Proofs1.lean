@@ -39,6 +39,8 @@ public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -629,18 +631,6 @@ macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 local macro "solve_linear" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | assumption | positivity | (solve_by_elim (maxDepth := 5) [And.left, And.right]) | (grind (splits := 3)) | ((repeat' rcases ‹_ ∧ _› with ⟨_, _⟩); field_simp [*] <;> first | ring | grobner | grind))
-
-def rule11_sourceNondegenerate : CRule :=
-  { rule11_source with
-    id := rule11_source.id ++ "_nondegenerate"
-    conditions := [] ++ [.ne (.var "b") (.int 0)] }
-
-theorem rule11_sourceNondegenerate_real : rule11_sourceNondegenerate.Holds .real := by
-  apply Toolkit.pointwise rule11_sourceNondegenerate.body (rule11_sourceNondegenerate.integrals[0]!).2 (rule11_sourceNondegenerate.integrals[1]!).2 (Toolkit.firstCoeff rule11_sourceNondegenerate.result) (Toolkit.secondCoeff rule11_sourceNondegenerate.result) (by decide) (by decide)
-  intro env guards w hw
-  have g0 := guards _ (show rule11_sourceNondegenerate.conditions[0]! ∈ rule11_sourceNondegenerate.conditions by simp [rule11_source, rule11_sourceNondegenerate])
-  normalise [rule11_source, rule11_sourceNondegenerate, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 hw ⊢
-  solve_linear
 
 end
 
@@ -2766,6 +2756,58 @@ theorem rule23_fractional_complex : rule23.HoldsF .complex := rule23_linear Laws
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule11_source_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule11_source.conditions rule11_source.body rule11_source.result rule11_source.integrals := by
+  refine L.reduction (derivative% rule11_source) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule11_source, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "C" = C, env "e" = e, env "f" = f, env "a" = a, env "b" = b at *
+  have H4 := hc
+  obtain ⟨H5, H6, H7⟩ := hF
+  refine ⟨⟨H6, H6, H6, H7⟩, ⟨H4, H4⟩, ?_⟩
+  generalize I.fn .csc (e + f * x) = X1 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule11_source_fractional_real : rule11_source.HoldsF .real := rule11_source_reduction Laws.real
+
+theorem rule11_source_fractional_complex : rule11_source.HoldsF .complex := rule11_source_reduction Laws.complex
+
+end
+
+section
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one
+open OSR OSR.Calculus Filter Topology
+set_option maxHeartbeats 300000
+open Lean.Parser.Tactic
+local syntax "normalise" simpArgs (location)? : tactic
+macro_rules
+  | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
+local macro "solve_linear" : tactic =>
+  `(tactic| (repeat' apply And.intro) <;> first | assumption | positivity | (solve_by_elim (maxDepth := 5) [And.left, And.right]) | (grind (splits := 3)) | ((repeat' rcases ‹_ ∧ _› with ⟨_, _⟩); field_simp [*] <;> first | ring | grobner | grind))
+
+theorem rule11_source_real : rule11_source.Holds .real := by
+  apply Toolkit.pointwise rule11_source.body (rule11_source.integrals[0]!).2 (rule11_source.integrals[1]!).2 (Toolkit.firstCoeff rule11_source.result) (Toolkit.secondCoeff rule11_source.result) (by decide) (by decide)
+  intro env guards w hw
+  have g0 := guards _ (show rule11_source.conditions[0]! ∈ rule11_source.conditions by simp [rule11_source, rule11_source])
+  normalise [rule11_source, rule11_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 hw ⊢
+  solve_linear
+
+
+
+end
+
 end OSR.Rubi.S4_5_4_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
@@ -3315,7 +3357,3 @@ theorem OSR.Rubi.S4_5_4_1.rule9_real : OSR.Rubi.S4_5_4_1.rule9.Holds .real :=
         | grind)
     OSR.Rubi.S4_5_4_1.rule9_nondegenerate_real
 
-theorem OSR.Rubi.S4_5_4_1.rule11_source_real : OSR.Rubi.S4_5_4_1.rule11_source.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_5_4_1.rule11_sourceNondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_5_4_1.rule11_source, OSR.Rubi.S4_5_4_1.rule11_sourceNondegenerate]) (by simp)
-    OSR.Rubi.S4_5_4_1.rule11_sourceNondegenerate_real

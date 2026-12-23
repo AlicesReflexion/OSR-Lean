@@ -38,6 +38,10 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.CosecantReduction
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ConstantAngle
 
 @[expose] public section
 noncomputable section
@@ -49,44 +53,6 @@ namespace OSR.Rubi.S4_5_1_2
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
-open OSR OSR.Calculus Filter Topology
-set_option maxHeartbeats 500000
-
-def rule43_sourceNondegenerate : CRule :=
-  { rule43_source with
-    id := rule43_source.id ++ "_nondegenerate"
-    conditions := [(.ne (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_pow (Toolkit.Statements.Helpers.integrationRecovered_v "a") (Toolkit.Statements.Helpers.integrationRecovered_z 2)) (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_z (-1)) (Toolkit.Statements.Helpers.integrationRecovered_pow (Toolkit.Statements.Helpers.integrationRecovered_v "b") (Toolkit.Statements.Helpers.integrationRecovered_z 2)))) (Toolkit.Statements.Helpers.integrationRecovered_z 0))] ++ [_root_.OSR.Handoff.Lp37TrigRepairs.Helpers.extra] }
-
-theorem rule43_sourceNondegenerate_real : rule43_sourceNondegenerate.Holds .real := by
-  apply Toolkit.holds_of_two_local_residuals rule43_source.body (rule43_source.integrals[0]!).2 (rule43_source.integrals[1]!).2 (Toolkit.firstCoeff rule43_source.result) (Toolkit.secondCoeff rule43_source.result) (by decide) (by decide)
-  intro env guards t source
-  have g0 := guards _ (show rule43_sourceNondegenerate.conditions[0]! ∈ rule43_sourceNondegenerate.conditions by simp [rule43_sourceNondegenerate,rule43_source])
-  have g1 := guards _ (show rule43_sourceNondegenerate.conditions[1]! ∈ rule43_sourceNondegenerate.conditions by simp [rule43_sourceNondegenerate,rule43_source])
-  clear guards
-  have hn : ∀ᶠ w in 𝓝 t, 0 ≤ env "a" + env "b" * (Real.sin (env "e" + env "f"*w))⁻¹ := by
-    filter_upwards [source] with w hw
-    norm_num [rule43_source, Defined, eval, Interp.real,Fn.csc] at hw
-    tauto
-  have hw := source.self_of_nhds
-  clear source
-  norm_num [rule43_sourceNondegenerate, rule43_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.csc, _root_.OSR.Handoff.Lp37TrigRepairs.Helpers.extra] at g0 g1 hw ⊢
-  try casesm* _ ∧ _
-  have hp := S4_5.radical_pos g0 g1 (by assumption) hn
-  clear hn
-  generalize Real.sin (env "e" + env "f"*t) = sn at *
-  generalize sn⁻¹ = s at *
-  generalize env "a" = a at *
-  generalize env "b" = b at *
-  have hu := Real.sqrt_ne_zero'.2 hp
-  have su := Real.sq_sqrt hp.le
-  generalize Real.sqrt (a + b*s) = u at *
-  repeat' apply And.intro
-  all_goals first | assumption | (field_simp [*]; grobner)
 
 end
 
@@ -2394,6 +2360,81 @@ theorem rule38_fractional_complex : rule38.HoldsF .complex := rule38_reduction L
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule43_source_reduction [CharZero 𝕜] (L : Laws I P) (W2 : CosecantEdge I) :
+    AntiderivRecHoldsF I P "x" rule43_source.conditions rule43_source.body rule43_source.result rule43_source.integrals := by
+  refine L.reduction_near (derivative% rule43_source) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule43_source, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF hN ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b at *
+  obtain ⟨H1, H2⟩ := hc
+  obtain ⟨H5, H6, H7⟩ := hF
+  have hn1 : a - b ≠ 0 := fun h => H1 (by linear_combination (a + b) * h)
+  have hn2 : a + b ≠ 0 := fun h => H1 (by linear_combination (a - b) * h)
+  have hn3 : a ^ 2 - b ^ 2 ≠ 0 := by
+    rw [show a ^ 2 - b ^ 2 = (a - b) * (a + b) by ring]
+    exact mul_ne_zero (hn1) (hn2)
+  have hn4 : a + b * I.fn .csc (e + f * x) ≠ 0 := fun h => W2.ne_zero_or L.fn a b e f x H2 hn3 (L.fn.csc_ne _ H5)
+      (hN.mono fun v hv => Eq.mp (congrArg (I.rootDefined · 2) (by ring)) hv.2.2) (by linear_combination 1 * h)
+  have hn5 : a + b * I.fn .csc (e + f * x) ≠ 0 := fun h => hn4 (by linear_combination h)
+  refine ⟨⟨⟨H6, ⟨H6, H7⟩, (L.root_ne H7 hn5)⟩, ⟨H6, H6⟩, ⟨H6, H7⟩, (L.root_ne H7 hn5)⟩, ?_⟩
+  have hx1 : I.root (a + b * I.fn .csc (e + f * x)) 2 ≠ 0 := (L.root_ne H7 hn5)
+  have hs1 := L.root_sq _ H7
+  generalize I.fn .csc (e + f * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  obtain rfl : a = -(b * X1) + X2 ^ 2 := by linear_combination -hs1
+  field_simp
+  ring
+
+theorem rule43_source_fractional_real : rule43_source.HoldsF .real := rule43_source_reduction Laws.real .real
+
+theorem rule43_source_fractional_complex : rule43_source.HoldsF .complex := rule43_source_reduction Laws.complex .complex
+
+end
+
+section
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
+open OSR OSR.Calculus Filter Topology
+set_option maxHeartbeats 500000
+
+theorem rule43_source_real : rule43_source.Holds .real := by
+  apply Toolkit.holds_of_two_local_residuals rule43_source.body (rule43_source.integrals[0]!).2 (rule43_source.integrals[1]!).2 (Toolkit.firstCoeff rule43_source.result) (Toolkit.secondCoeff rule43_source.result) (by decide) (by decide)
+  intro env guards t source
+  have g0 := guards _ (show rule43_source.conditions[0]! ∈ rule43_source.conditions by simp [rule43_source,rule43_source])
+  have g1 := guards _ (show rule43_source.conditions[1]! ∈ rule43_source.conditions by simp [rule43_source,rule43_source])
+  clear guards
+  have hn : ∀ᶠ w in 𝓝 t, 0 ≤ env "a" + env "b" * (Real.sin (env "e" + env "f"*w))⁻¹ := by
+    filter_upwards [source] with w hw
+    norm_num [rule43_source, Defined, eval, Interp.real,Fn.csc] at hw
+    tauto
+  have hw := source.self_of_nhds
+  clear source
+  norm_num [rule43_source, rule43_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.csc, _root_.OSR.Handoff.Lp37TrigRepairs.Helpers.extra] at g0 g1 hw ⊢
+  try casesm* _ ∧ _
+  have hp := S4_5.radical_pos g0 g1 (by assumption) hn
+  clear hn
+  generalize Real.sin (env "e" + env "f"*t) = sn at *
+  generalize sn⁻¹ = s at *
+  generalize env "a" = a at *
+  generalize env "b" = b at *
+  have hu := Real.sqrt_ne_zero'.2 hp
+  have su := Real.sq_sqrt hp.le
+  generalize Real.sqrt (a + b*s) = u at *
+  repeat' apply And.intro
+  all_goals first | assumption | (field_simp [*]; grobner)
+
+
+
+end
+
 end OSR.Rubi.S4_5_1_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
@@ -2685,19 +2726,3 @@ theorem OSR.Rubi.S4_5_1_2.rule51_listRule50_real : OSR.Rubi.S4_5_1_2.rule51_list
         | grind)
     OSR.Rubi.S4_5_1_2.rule51_nondegenerate_real
 
-theorem OSR.Rubi.S4_5_1_2.rule43_source_real : OSR.Rubi.S4_5_1_2.rule43_source.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_5_1_2.rule43_sourceNondegenerate) rfl [(.or (.ne (.var "f") (.int 0)) (.ne (.app2 .add (.app2 .mul (.var "a") (.app1 .sin (.var "e"))) (.var "b")) (.int 0)))]
-    (by simp [OSR.Rubi.S4_5_1_2.rule43_source, OSR.Rubi.S4_5_1_2.rule43_sourceNondegenerate, OSR.Toolkit.Statements.Helpers.integrationRecovered_add, OSR.Toolkit.Statements.Helpers.integrationRecovered_pow, OSR.Toolkit.Statements.Helpers.integrationRecovered_v, OSR.Toolkit.Statements.Helpers.integrationRecovered_z, OSR.Toolkit.Statements.Helpers.integrationRecovered_mul, OSR.Handoff.Lp37TrigRepairs.Helpers.extra]) (by
-      intro env h
-      have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S4_5_1_2.rule43_source, OSR.Toolkit.Statements.Helpers.integrationRecovered_add, OSR.Toolkit.Statements.Helpers.integrationRecovered_pow, OSR.Toolkit.Statements.Helpers.integrationRecovered_v, OSR.Toolkit.Statements.Helpers.integrationRecovered_z, OSR.Toolkit.Statements.Helpers.integrationRecovered_mul])
-      have h1 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S4_5_1_2.rule43_source, OSR.Toolkit.Statements.Helpers.integrationRecovered_add, OSR.Toolkit.Statements.Helpers.integrationRecovered_pow, OSR.Toolkit.Statements.Helpers.integrationRecovered_v, OSR.Toolkit.Statements.Helpers.integrationRecovered_z, OSR.Toolkit.Statements.Helpers.integrationRecovered_mul])
-      have h2 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S4_5_1_2.rule43_source, OSR.Toolkit.Statements.Helpers.integrationRecovered_add, OSR.Toolkit.Statements.Helpers.integrationRecovered_pow, OSR.Toolkit.Statements.Helpers.integrationRecovered_v, OSR.Toolkit.Statements.Helpers.integrationRecovered_z, OSR.Toolkit.Statements.Helpers.integrationRecovered_mul])
-      have h3 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S4_5_1_2.rule43_source, OSR.Toolkit.Statements.Helpers.integrationRecovered_add, OSR.Toolkit.Statements.Helpers.integrationRecovered_pow, OSR.Toolkit.Statements.Helpers.integrationRecovered_v, OSR.Toolkit.Statements.Helpers.integrationRecovered_z, OSR.Toolkit.Statements.Helpers.integrationRecovered_mul])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S4_5_1_2.rule43_sourceNondegenerate_real

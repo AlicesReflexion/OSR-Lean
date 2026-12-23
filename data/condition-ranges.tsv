@@ -880,3 +880,133 @@ integration.release4173_1_2_2_3_r66	*	-	exact	sufficient	Over ℂ the formula al
 integration.rubi_2_3_r9	all	NeQ[Rt[Multiply[b, Log[F]], 2], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_2_3_r9	added	NeQ[Rt[Multiply[b, Log[F]], 2], 0]	has no value	has no value	
 integration.rubi_2_3_r9	*	-	exact	exact	
+integration.rubi_4_1_2_1_r44	all	NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_1_r44	*	-	sufficient	sufficient	The formula also holds for some parameters with c ^ 2 = d ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_1_2_1_r62	all	NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[Add[a, Multiply[-1, b]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_1_r62	*	-	sufficient	sufficient	The formula also holds for some parameters with c ^ 2 = d ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_1_2_1_r70	all	NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_1_r70	*	-	sufficient	sufficient	The formula also holds for some parameters with c ^ 2 = d ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.release4173_4_1_2_3_r1	all	NeQ[g, 0]; Or[NeQ[f, 0], NeQ[Sin[e], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_4_1_2_3_r1	*	-	exact	exact	
+integration.rubi_4_1_2_3_r1	all	NeQ[g, 0]; Or[NeQ[f, 0], NeQ[Sin[e], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_3_r1	*	-	exact	exact	
+integration.release4173_4_1_2_3_r2	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_4_1_2_3_r2	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_1_2_3_r2	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_3_r2	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_1_2_3_r9	all	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[g, 0]; Or[NeQ[f, 0], NeQ[Sin[e], 0]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_3_r9	*	-	exact	exact	
+integration.rubi_4_1_3_1_r26	all	NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_3_1_r26	*	-	sufficient	sufficient	The formula also holds for some parameters with c ^ 2 = d ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_1_4_2_r23	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_4_2_r23	*	-	exact	exact	
+integration.rubi_4_1_4_2_r24	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_4_2_r24	*	-	exact	exact	
+integration.rubi_4_1_5_r31	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_5_r31	*	-	exact	exact	
+integration.rubi_4_1_10_r13	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_10_r13	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r5	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r5	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r6	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r6	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r13	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r13	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r14	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r14	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r37	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r37	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r38	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r38	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r65	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r65	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_1_12_r66	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_12_r66	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_3_2_1_r17	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_3_2_1_r17	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_3_3_1_r16	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_3_3_1_r16	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_3_3_1_r29	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_3_3_1_r29	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_3_10_r21	all	EqQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_3_10_r21	*	-	sufficient	sufficient	The formula also holds if f = 0 and tan e = 0. Over ℝ the condition leaves only a = b = 0.
+integration.rubi_4_5_2_2_r20	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_2_2_r20	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_5_2_2_r22	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_2_2_r22	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_5_2_2_r37	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[Add[c, Multiply[-1, d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_2_2_r37	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.rubi_4_7_6_r4	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_6_r4	*	-	exact	exact	
+integration.rubi_4_7_6_r5	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_6_r5	*	-	exact	exact	
+integration.rubi_4_7_9_r13	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r13	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs n ≠ 0 as well; integration.rubi_4_7_9_r13_nondegenerate states that.
+integration.rubi_4_7_9_r14	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r14	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs n ≠ 0 as well; integration.rubi_4_7_9_r14_nondegenerate states that.
+integration.rubi_4_7_9_r21	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r21	*	-	exact	exact	
+integration.rubi_4_7_9_r27	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r27	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs n ≠ 0 and p ≠ 0 as well; integration.rubi_4_7_9_r27_nondegenerate states that.
+integration.rubi_4_7_9_r28	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r28	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs n ≠ 0 and p ≠ 0 as well; integration.rubi_4_7_9_r28_nondegenerate states that.
+integration.rubi_4_7_9_r29	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r29	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs n ≠ 0 as well; integration.rubi_4_7_9_r29_nondegenerate states that.
+integration.rubi_4_7_9_r30	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r30	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs n ≠ 0 as well; integration.rubi_4_7_9_r30_nondegenerate states that.
+integration.rubi_4_7_9_r31	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r31	*	-	exact	exact	
+integration.rubi_4_7_9_r99	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r99	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_7_9_r100	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r100	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_7_9_r101	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r101	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.rubi_4_7_9_r102	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_9_r102	*	-	-	exact	The rule contains the imaginary unit, so it is stated only over ℂ.
+integration.source_4_1_2_3_r6	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[g, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r6	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_1_2_3_r7	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r7	*	-	exact	exact	
+integration.source_4_1_2_3_r12	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[g, 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r12	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_1_2_3_r13	all	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r13	*	-	exact	exact	
+integration.source_4_1_2_3_r17	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r17	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_1_2_3_r20	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r20	*	-	exact	exact	
+integration.source_4_1_2_3_r22	all	-	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_2_3_r22	*	-	exact	exact	
+integration.source_4_1_3_1_r41	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_3_1_r41	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_1_4_2_r32	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_1_4_2_r32	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_1_2_r43	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_1_2_r43	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_1_2_r76	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[a, 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_1_2_r76	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_1_4_r14	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_1_4_r14	*	-	exact	exact	
+integration.source_4_5_2_1_r14	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_1_r14	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_2_1_r23	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_1_r23	*	-	exact	exact	
+integration.source_4_5_2_1_r27	all	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_1_r27	*	-	exact	exact	
+integration.source_4_5_2_1_r30	all	-	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_1_r30	*	-	exact	exact	
+integration.source_4_5_2_1_r33	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_1_r33	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_2_1_r36	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_1_r36	*	-	exact	exact	
+integration.source_4_5_2_2_r28	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_2_r28	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_2_2_r32	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_2_r32	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_2_2_r36	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_2_2_r36	*	-	exact	exact	
+integration.source_4_5_3_1_r40	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[d, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_3_1_r40	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
+integration.source_4_5_4_1_r11	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.source_4_5_4_1_r11	*	-	exact	exact	
