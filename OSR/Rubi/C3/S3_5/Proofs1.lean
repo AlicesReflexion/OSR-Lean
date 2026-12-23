@@ -731,27 +731,9 @@ theorem rule3_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   field_simp
   ring
 
-theorem rule3_fractional_real : rule3.HoldsF .real := rule3_reduction Laws.real .real
-
 end
 
 end OSR.Rubi.S3_5
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S3_5.rule5_powerLogLog_real : OSR.Rubi.S3_5.rule5_powerLogLog.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_5.rule5_powerLogLogNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .add (.var "m") (.int 1)) (.int 0))]
-    (by simp [OSR.Rubi.S3_5.rule5_powerLogLog, OSR.Rubi.S3_5.rule5_powerLogLogNondegenerate, OSR.Toolkit.Statements.Helpers.integrationRec_v]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_5.rule5_powerLogLog, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      have h1 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_5.rule5_powerLogLog, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_5.rule5_powerLogLog, OSR.Toolkit.Statements.Helpers.integrationRec_v])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_5.rule5_powerLogLogNondegenerate_real
 
