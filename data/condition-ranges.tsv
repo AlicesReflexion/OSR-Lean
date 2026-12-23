@@ -1172,9 +1172,9 @@ integration.polynomial_binomial_binomial_split	*	-	exact	exact	The formula holds
 integration.split_linear_factor_quadratic	all	-	-	-	RUBI's tests only choose between rules.
 integration.split_linear_factor_quadratic	*	-	exact	exact	The formula holds for all parameters.
 integration.linear_split_binomial_trinomial	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's tests only choose between rules.
-integration.linear_split_binomial_trinomial	*	-	sufficient	sufficient	The formula also holds if c = 0.
+integration.linear_split_binomial_trinomial	*	-	sufficient	sufficient	The formula also holds if c = 0, and for p = 0 wherever both bases of the power p allow it.
 integration.linear_split_binomial_binomial	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's tests only choose between rules.
-integration.linear_split_binomial_binomial	*	-	sufficient	sufficient	The formula also holds if c = 0.
+integration.linear_split_binomial_binomial	*	-	sufficient	sufficient	The formula also holds if c = 0, and for p = 0 wherever both bases of the power p allow it.
 integration.split_power_linear_log_over_x	all	-	-	-	RUBI's tests only choose between rules.
 integration.split_power_linear_log_over_x	*	-	exact	exact	The formula holds for all parameters. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.split_power_linear_log_over_x_nondegenerate states that with RUBI's own condition q > 0.
 integration.split_power_linear_log_over_x_monomial	all	-	-	-	RUBI's tests only choose between rules.
@@ -1194,9 +1194,9 @@ integration.exp_linear_cos_over_sin	*	-	exact	exact	The formula holds for all pa
 integration.exp_linear_sin_over_cos	all	-	-	-	RUBI's tests only choose between rules.
 integration.exp_linear_sin_over_cos	*	-	exact	exact	The formula holds for all parameters: h + i sin = 2 i sin + (h - i sin).
 integration.cos_power_over_sin_binomial	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	RUBI's tests only choose between rules.
-integration.cos_power_over_sin_binomial	*	-	exact	exact	For all other parameters the derivative of the result is not the integrand. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.cos_power_over_sin_binomial_nondegenerate states that with RUBI's own condition n > 1.
+integration.cos_power_over_sin_binomial	*	-	sufficient	sufficient	The formula also holds if d = 0 and sin c = 0. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.cos_power_over_sin_binomial_nondegenerate states that with RUBI's own condition n > 1.
 integration.sin_power_over_cos_binomial	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	RUBI's tests only choose between rules.
-integration.sin_power_over_cos_binomial	*	-	exact	exact	For all other parameters the derivative of the result is not the integrand. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.sin_power_over_cos_binomial_nondegenerate states that with RUBI's own condition n > 1.
+integration.sin_power_over_cos_binomial	*	-	sufficient	sufficient	The formula also holds if d = 0 and cos c = 0. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.sin_power_over_cos_binomial_nondegenerate states that with RUBI's own condition n > 1.
 integration.release4173_7_3_4_r120	all	-	-	-	RUBI's tests only choose between rules.
 integration.release4173_7_3_4_r120	*	-	exact	exact	The formula holds for all parameters.
 integration.release4173_7_3_4_r145	all	-	-	-	RUBI's tests only choose between rules.
