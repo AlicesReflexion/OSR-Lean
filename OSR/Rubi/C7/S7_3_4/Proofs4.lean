@@ -1,7 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -23,14 +21,17 @@ public import OSR.Rubi.C7.S7_3.Lemmas
 public import OSR.Rubi.C7.S7_3_4.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseHyperbolicTangent
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -2169,6 +2170,866 @@ theorem rule101_listRule93_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule101_listRule93_fractional_real : rule101_listRule93.HoldsF .real := rule101_listRule93_linear Laws.real
 
 theorem rule101_listRule93_fractional_complex : rule101_listRule93.HoldsF .complex := rule101_listRule93_linear Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule79_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule79.conditions rule79.body rule79.result rule79.integrals := by
+  refine L.reduction (derivative% rule79) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule79, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Ho1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * (q + 1) := by linear_combination hq2
+  obtain ⟨⟨H8, H9⟩, H10, H11⟩ := hF
+  have hp1 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1) (r := P.pow (f * x) ((-1) * 2
+      * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + 1 + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1 * 1) (r := P.pow (f * x) ((-1)
+      * 2 * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : p + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : b * c * d * (p + 1) ≠ 0 := by
+    rw [show b * c * d * (p + 1) = b * c * d * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H7)) (H3)) (hn1)
+  have hn3 : b * c * (p + 1) ≠ 0 := by
+    rw [show b * c * (p + 1) = b * c * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H6) (H7)) (hn1)
+  refine ⟨⟨⟨hp6.1, H9⟩, H10, hp2.1⟩, ⟨⟨⟨⟨⟨H8, hp1.1⟩, H10, hp2.1⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H10 rfl⟩, ?_⟩
+  have hn4 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn5 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn6 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn7 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn5)) (hn6)
+  have hn8 : p + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize I.fn .arctanh (c * x) = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * (q + 1)) = X4 at *
+  generalize eD1 : 1 + -(c * x) ^ 2 = D1 at *
+  generalize eD2 : p + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule79_fractional_real : rule79.HoldsF .real := rule79_reduction Laws.real .real .real
+
+theorem rule79_fractional_complex : rule79.HoldsF .complex :=
+    rule79_reduction Laws.complex .complex .complex
+
+theorem rule79_listRule91Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I)
+    (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule79_listRule91Section7_3_1.conditions
+        rule79_listRule91Section7_3_1.body rule79_listRule91Section7_3_1.result
+        rule79_listRule91Section7_3_1.integrals := by
+  refine L.reduction (derivative% rule79_listRule91Section7_3_1) rfl
+      (by decide) fun env hc x hF => ?_
+  simp only [rule79_listRule91Section7_3_1, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Ho1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * (q + 1) := by linear_combination hq2
+  obtain ⟨⟨H8, H9⟩, H10, H11⟩ := hF
+  have hp1 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1) (r := P.pow (f * x) ((-1) * 2
+      * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + 1 + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1 * 1) (r := P.pow (f * x) ((-1)
+      * 2 * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : p + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : b * c * d * (p + 1) ≠ 0 := by
+    rw [show b * c * d * (p + 1) = b * c * d * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H7)) (H3)) (hn1)
+  have hn3 : b * c * (p + 1) ≠ 0 := by
+    rw [show b * c * (p + 1) = b * c * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H6) (H7)) (hn1)
+  refine ⟨⟨⟨hp6.1, H9⟩, H10, hp2.1⟩, ⟨⟨⟨⟨⟨H8, hp1.1⟩, H10, hp2.1⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H10 rfl⟩, ?_⟩
+  have hn4 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn5 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn6 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn7 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn5)) (hn6)
+  have hn8 : p + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize I.fn .arctanh (c * x) = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * (q + 1)) = X4 at *
+  generalize eD1 : 1 + -(c * x) ^ 2 = D1 at *
+  generalize eD2 : p + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule79_listRule91Section7_3_1_fractional_real : rule79_listRule91Section7_3_1.HoldsF .real
+    := rule79_listRule91Section7_3_1_reduction Laws.real .real .real
+
+theorem rule79_listRule91Section7_3_1_fractional_complex : rule79_listRule91Section7_3_1.HoldsF
+    .complex := rule79_listRule91Section7_3_1_reduction Laws.complex .complex .complex
+
+theorem rule79_listRule71_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule79_listRule71.conditions rule79_listRule71.body
+        rule79_listRule71.result rule79_listRule71.integrals := by
+  refine L.reduction (derivative% rule79_listRule71) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule79_listRule71, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Ho1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * (q + 1) := by linear_combination hq2
+  obtain ⟨⟨H8, H9⟩, H10, H11⟩ := hF
+  have hp1 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1) (r := P.pow (f * x) ((-1) * 2
+      * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + 1 + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1 * 1) (r := P.pow (f * x) ((-1)
+      * 2 * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : p + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : b * c * d * (p + 1) ≠ 0 := by
+    rw [show b * c * d * (p + 1) = b * c * d * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H7)) (H3)) (hn1)
+  have hn3 : b * c * (p + 1) ≠ 0 := by
+    rw [show b * c * (p + 1) = b * c * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H6) (H7)) (hn1)
+  refine ⟨⟨⟨hp6.1, H9⟩, H10, hp2.1⟩, ⟨⟨⟨⟨⟨H8, hp1.1⟩, H10, hp2.1⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H10 rfl⟩, ?_⟩
+  have hn4 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn5 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn6 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn7 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn5)) (hn6)
+  have hn8 : p + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize I.fn .arctanh (c * x) = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * (q + 1)) = X4 at *
+  generalize eD1 : 1 + -(c * x) ^ 2 = D1 at *
+  generalize eD2 : p + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule79_listRule71_fractional_real : rule79_listRule71.HoldsF .real :=
+    rule79_listRule71_reduction Laws.real .real .real
+
+theorem rule79_listRule71_fractional_complex : rule79_listRule71.HoldsF .complex :=
+    rule79_listRule71_reduction Laws.complex .complex .complex
+
+theorem rule80_listRule92Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I)
+    (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule80_listRule92Section7_3_1.conditions
+        rule80_listRule92Section7_3_1.body rule80_listRule92Section7_3_1.result
+        rule80_listRule92Section7_3_1.integrals := by
+  refine L.reduction (derivative% rule80_listRule92Section7_3_1) rfl
+      (by decide) fun env hc x hF => ?_
+  simp only [rule80_listRule92Section7_3_1, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Ho1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * (q + 1) := by linear_combination hq2
+  obtain ⟨⟨H8, H9⟩, ⟨H10, H11⟩, H12⟩ := hF
+  have hp1 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * I.fn .arctanh (c * x)⁻¹) (e := p + 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)⁻¹) p * (a + b * I.fn .arctanh (c * x)⁻¹)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1) (r := P.pow (f * x) ((-1) * 2
+      * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)⁻¹) (e := p + 1 + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)⁻¹) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1 * 1) (r := P.pow (f * x) ((-1)
+      * 2 * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : p + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : b * c * d * (p + 1) ≠ 0 := by
+    rw [show b * c * d * (p + 1) = b * c * d * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H7)) (H3)) (hn1)
+  have hn3 : b * c * (p + 1) ≠ 0 := by
+    rw [show b * c * (p + 1) = b * c * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H6) (H7)) (hn1)
+  refine ⟨⟨⟨hp6.1, H9⟩, ⟨H10, H11⟩, hp2.1⟩, ⟨⟨⟨⟨⟨H8, hp1.1⟩, ⟨H10, H11⟩, hp2.1⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H11 rfl⟩, ?_⟩
+  have hn4 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn5 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x - 1) * ((c * x + 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn6 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x + 1) * ((c * x - 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn7 : 1 + -(c * x)⁻¹ ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x)⁻¹ ^ 2 = ((c * x - 1) * (c * x + 1)) / (c ^ 2
+        * x ^ 2) by (field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (hn5) (hn6)) (mul_ne_zero (pow_ne_zero _ H7) (pow_ne_zero _ hn4))
+  have hn8 : p + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize I.fn .arctanh (c * x)⁻¹ = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * (q + 1)) = X4 at *
+  generalize eD1 : 1 + -(c * x)⁻¹ ^ 2 = D1 at *
+  generalize eD2 : p + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem rule80_listRule92Section7_3_1_fractional_real : rule80_listRule92Section7_3_1.HoldsF .real
+    := rule80_listRule92Section7_3_1_reduction Laws.real .real .real
+
+theorem rule80_listRule92Section7_3_1_fractional_complex : rule80_listRule92Section7_3_1.HoldsF
+    .complex := rule80_listRule92Section7_3_1_reduction Laws.complex .complex .complex
+
+theorem rule80_listRule72_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule80_listRule72.conditions rule80_listRule72.body
+        rule80_listRule72.result rule80_listRule72.integrals := by
+  refine L.reduction (derivative% rule80_listRule72) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule80_listRule72, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Ho1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * (q + 1) := by linear_combination hq2
+  obtain ⟨⟨H8, H9⟩, ⟨H10, H11⟩, H12⟩ := hF
+  have hp1 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := a + b * I.fn .arctanh (c * x)⁻¹) (e := p + 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)⁻¹) p * (a + b * I.fn .arctanh (c * x)⁻¹)) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1) (r := P.pow (f * x) ((-1) * 2
+      * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)⁻¹) (e := p + 1 + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)⁻¹) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp6 := L.shift (v := f * x) (e := ((-1) * 2 * (q + 1)) + -1 * 1) (r := P.pow (f * x) ((-1)
+      * 2 * (q + 1)) * (f * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : p + 1 ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : b * c * d * (p + 1) ≠ 0 := by
+    rw [show b * c * d * (p + 1) = b * c * d * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H7)) (H3)) (hn1)
+  have hn3 : b * c * (p + 1) ≠ 0 := by
+    rw [show b * c * (p + 1) = b * c * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H6) (H7)) (hn1)
+  refine ⟨⟨⟨hp6.1, H9⟩, ⟨H10, H11⟩, hp2.1⟩, ⟨⟨⟨⟨⟨H8, hp1.1⟩, ⟨H10, H11⟩, hp2.1⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H11 rfl⟩, ?_⟩
+  have hn4 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn5 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x - 1) * ((c * x + 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn6 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x + 1) * ((c * x - 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn7 : 1 + -(c * x)⁻¹ ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x)⁻¹ ^ 2 = ((c * x - 1) * (c * x + 1)) / (c ^ 2
+        * x ^ 2) by (field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (hn5) (hn6)) (mul_ne_zero (pow_ne_zero _ H7) (pow_ne_zero _ hn4))
+  have hn8 : p + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize I.fn .arctanh (c * x)⁻¹ = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * (q + 1)) = X4 at *
+  generalize eD1 : 1 + -(c * x)⁻¹ ^ 2 = D1 at *
+  generalize eD2 : p + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  field_simp
+  ring
+
+theorem rule80_listRule72_fractional_real : rule80_listRule72.HoldsF .real :=
+    rule80_listRule72_reduction Laws.real .real .real
+
+theorem rule80_listRule72_fractional_complex : rule80_listRule72.HoldsF .complex :=
+    rule80_listRule72_reduction Laws.complex .complex .complex
+
+theorem rule83_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule83.conditions rule83.body rule83.result rule83.integrals := by
+  refine L.reduction (derivative% rule83) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule83, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn2 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn3 : d + (-(c ^ 2 * d)) * x ^ 2 ≠ 0 := by
+    rw [show d + (-(c ^ 2 * d)) * x ^ 2 = (-1) * d * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn1)) (hn2)
+  have hn6 : m + 2 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn7 : f * (m + 2) ≠ 0 := by
+    rw [show f * (m + 2) = f * (m + 2) by ring]
+    exact mul_ne_zero (H2) (hn6)
+  have hn8 : m + 2 ≠ 0 := fun h => hn6 (by linear_combination h)
+  refine ⟨⟨⟨hp1.1, H9, (L.root_ne H9 hn3)⟩, ⟨H8, H10⟩, H9, (L.root_ne H9 hn3)⟩, ⟨⟨⟨⟨⟨⟨hp1.1, H9⟩,
+      H10⟩, hn7⟩, hn7⟩, hn8⟩, fun _ => hn3, fun _ => FnDeriv.arctanh ic H10 rfl⟩, ?_⟩
+  have hx1 : I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 ≠ 0 := (L.root_ne H9 hn3)
+  have hn9 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hs1 := L.root_sq _ H9
+  generalize P.pow (f * x) m = X1 at *
+  generalize I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 = X2 at *
+  generalize I.fn .arctanh (c * x) = X3 at *
+  have hn10 : (-(c ^ 2 * x ^ 2) + 1) ≠ 0 := by
+    rw [show (-(c ^ 2 * x ^ 2) + 1) = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hd_hs1 : (-(c ^ 2 * x ^ 2) + 1) ≠ 0 := hn10
+  obtain rfl : d = X2 ^ 2 / (-(c ^ 2
+      * x ^ 2) + 1) := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
+  generalize eD1 : X2 ^ 2 / (-(c ^ 2 * x ^ 2) + 1) + (-(c ^ 2 * (X2 ^ 2 / (-(c ^ 2
+      * x ^ 2) + 1)))) * x ^ 2 = D1 at *
+  generalize eD2 : 1 + -(c * x) ^ 2 = D2 at *
+  generalize eD3 : m + 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule83_fractional_real : rule83.HoldsF .real := rule83_reduction Laws.real .real
+
+theorem rule83_fractional_complex : rule83.HoldsF .complex := rule83_reduction Laws.complex .complex
+
+theorem rule83_listRule95Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule83_listRule95Section7_3_1.conditions
+        rule83_listRule95Section7_3_1.body rule83_listRule95Section7_3_1.result
+        rule83_listRule95Section7_3_1.integrals := by
+  refine L.reduction (derivative% rule83_listRule95Section7_3_1) rfl
+      (by decide) fun env hc x hF => ?_
+  simp only [rule83_listRule95Section7_3_1, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn2 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn3 : d + (-(c ^ 2 * d)) * x ^ 2 ≠ 0 := by
+    rw [show d + (-(c ^ 2 * d)) * x ^ 2 = (-1) * d * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn1)) (hn2)
+  have hn6 : m + 2 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn7 : f * (m + 2) ≠ 0 := by
+    rw [show f * (m + 2) = f * (m + 2) by ring]
+    exact mul_ne_zero (H2) (hn6)
+  have hn8 : m + 2 ≠ 0 := fun h => hn6 (by linear_combination h)
+  refine ⟨⟨⟨hp1.1, H9, (L.root_ne H9 hn3)⟩, ⟨H8, H10⟩, H9, (L.root_ne H9 hn3)⟩, ⟨⟨⟨⟨⟨⟨hp1.1, H9⟩,
+      H10⟩, hn7⟩, hn7⟩, hn8⟩, fun _ => hn3, fun _ => FnDeriv.arctanh ic H10 rfl⟩, ?_⟩
+  have hx1 : I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 ≠ 0 := (L.root_ne H9 hn3)
+  have hn9 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hs1 := L.root_sq _ H9
+  generalize P.pow (f * x) m = X1 at *
+  generalize I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 = X2 at *
+  generalize I.fn .arctanh (c * x) = X3 at *
+  have hn10 : (-(c ^ 2 * x ^ 2) + 1) ≠ 0 := by
+    rw [show (-(c ^ 2 * x ^ 2) + 1) = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hd_hs1 : (-(c ^ 2 * x ^ 2) + 1) ≠ 0 := hn10
+  obtain rfl : d = X2 ^ 2 / (-(c ^ 2
+      * x ^ 2) + 1) := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
+  generalize eD1 : X2 ^ 2 / (-(c ^ 2 * x ^ 2) + 1) + (-(c ^ 2 * (X2 ^ 2 / (-(c ^ 2
+      * x ^ 2) + 1)))) * x ^ 2 = D1 at *
+  generalize eD2 : 1 + -(c * x) ^ 2 = D2 at *
+  generalize eD3 : m + 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule83_listRule95Section7_3_1_fractional_real : rule83_listRule95Section7_3_1.HoldsF .real
+    := rule83_listRule95Section7_3_1_reduction Laws.real .real
+
+theorem rule83_listRule95Section7_3_1_fractional_complex : rule83_listRule95Section7_3_1.HoldsF
+    .complex := rule83_listRule95Section7_3_1_reduction Laws.complex .complex
+
+theorem rule83_listRule75_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule83_listRule75.conditions rule83_listRule75.body
+        rule83_listRule75.result rule83_listRule75.integrals := by
+  refine L.reduction (derivative% rule83_listRule75) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule83_listRule75, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn1 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn2 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H10)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn3 : d + (-(c ^ 2 * d)) * x ^ 2 ≠ 0 := by
+    rw [show d + (-(c ^ 2 * d)) * x ^ 2 = (-1) * d * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn1)) (hn2)
+  have hn6 : m + 2 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn7 : f * (m + 2) ≠ 0 := by
+    rw [show f * (m + 2) = f * (m + 2) by ring]
+    exact mul_ne_zero (H2) (hn6)
+  have hn8 : m + 2 ≠ 0 := fun h => hn6 (by linear_combination h)
+  refine ⟨⟨⟨hp1.1, H9, (L.root_ne H9 hn3)⟩, ⟨H8, H10⟩, H9, (L.root_ne H9 hn3)⟩, ⟨⟨⟨⟨⟨⟨hp1.1, H9⟩,
+      H10⟩, hn7⟩, hn7⟩, hn8⟩, fun _ => hn3, fun _ => FnDeriv.arctanh ic H10 rfl⟩, ?_⟩
+  have hx1 : I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 ≠ 0 := (L.root_ne H9 hn3)
+  have hn9 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hs1 := L.root_sq _ H9
+  generalize P.pow (f * x) m = X1 at *
+  generalize I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 = X2 at *
+  generalize I.fn .arctanh (c * x) = X3 at *
+  have hn10 : (-(c ^ 2 * x ^ 2) + 1) ≠ 0 := by
+    rw [show (-(c ^ 2 * x ^ 2) + 1) = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn1)) (hn2)
+  have hd_hs1 : (-(c ^ 2 * x ^ 2) + 1) ≠ 0 := hn10
+  obtain rfl : d = X2 ^ 2 / (-(c ^ 2
+      * x ^ 2) + 1) := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
+  generalize eD1 : X2 ^ 2 / (-(c ^ 2 * x ^ 2) + 1) + (-(c ^ 2 * (X2 ^ 2 / (-(c ^ 2
+      * x ^ 2) + 1)))) * x ^ 2 = D1 at *
+  generalize eD2 : 1 + -(c * x) ^ 2 = D2 at *
+  generalize eD3 : m + 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule83_listRule75_fractional_real : rule83_listRule75.HoldsF .real :=
+    rule83_listRule75_reduction Laws.real .real
+
+theorem rule83_listRule75_fractional_complex : rule83_listRule75.HoldsF .complex :=
+    rule83_listRule75_reduction Laws.complex .complex
+
+theorem rule84_listRule96Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule84_listRule96Section7_3_1.conditions
+        rule84_listRule96Section7_3_1.body rule84_listRule96Section7_3_1.result
+        rule84_listRule96Section7_3_1.integrals := by
+  refine L.reduction (derivative% rule84_listRule96Section7_3_1) rfl
+      (by decide) fun env hc x hF => ?_
+  simp only [rule84_listRule96Section7_3_1, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain ⟨⟨H8, H9⟩, H10, H11⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn2 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn1 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x - 1) * ((c * x + 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn3 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x + 1) * ((c * x - 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn4 : d + (-(c ^ 2 * d)) * x ^ 2 ≠ 0 := by
+    rw [show d + (-(c ^ 2 * d)) * x ^ 2 = (-1) * d * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn1)) (hn3)
+  have hn7 : m + 2 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn8 : f * (m + 2) ≠ 0 := by
+    rw [show f * (m + 2) = f * (m + 2) by ring]
+    exact mul_ne_zero (H2) (hn7)
+  have hn9 : m + 2 ≠ 0 := fun h => hn7 (by linear_combination h)
+  refine ⟨⟨⟨hp1.1, H9, (L.root_ne H9 hn4)⟩, ⟨H8, H10, H11⟩, H9, (L.root_ne H9 hn4)⟩, ⟨⟨⟨⟨⟨⟨hp1.1,
+      H9⟩, H10, H11⟩, hn8⟩, hn8⟩, hn9⟩, fun _ => hn4, fun _ => FnDeriv.arctanh ic H11 rfl⟩, ?_⟩
+  have hs1 := L.root_sq _ H9
+  refine eq_of_relation ((-(P.pow (f * x) m * (-a - I.fn .arctanh (c * x)⁻¹ * b + b * c
+      * x))) / (I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 * (m + 2) * (c * x - 1) * (c * x + 1))) hs1 ?_
+  have hx1 : I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 ≠ 0 := (L.root_ne H9 hn4)
+  have hn10 : 1 + -(c * x)⁻¹ ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x)⁻¹ ^ 2 = ((c * x - 1) * (c * x + 1)) / (c ^ 2
+        * x ^ 2) by (field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (hn1) (hn3)) (mul_ne_zero (pow_ne_zero _ H7) (pow_ne_zero _ hn2))
+  have hn11 : c * x - 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn12 : c * x + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  generalize P.pow (f * x) m = X1 at *
+  generalize I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 = X2 at *
+  generalize I.fn .arctanh (c * x)⁻¹ = X3 at *
+  generalize eD1 : d + (-(c ^ 2 * d)) * x ^ 2 = D1 at *
+  generalize eD2 : 1 + -(c * x)⁻¹ ^ 2 = D2 at *
+  generalize eD3 : m + 2 = D3 at *
+  generalize eD4 : c * x - 1 = D4 at *
+  generalize eD5 : c * x + 1 = D5 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4 eD5
+  field_simp
+  ring
+
+theorem rule84_listRule96Section7_3_1_fractional_real : rule84_listRule96Section7_3_1.HoldsF .real
+    := rule84_listRule96Section7_3_1_reduction Laws.real .real
+
+theorem rule84_listRule96Section7_3_1_fractional_complex : rule84_listRule96Section7_3_1.HoldsF
+    .complex := rule84_listRule96Section7_3_1_reduction Laws.complex .complex
+
+theorem rule84_listRule76_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule84_listRule76.conditions rule84_listRule76.body
+        rule84_listRule76.result rule84_listRule76.integrals := by
+  refine L.reduction (derivative% rule84_listRule76) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule84_listRule76, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "a" = a, env "b" = b,
+      env "c" = c at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain ⟨⟨H8, H9⟩, H10, H11⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := m + 1) (r := P.pow (f * x) m * (f * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := f * x) (e := m + 1 + -1) (r := P.pow (f * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2]
+  have hn2 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by linear_combination f * h)
+  have hn1 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x - 1) * ((c * x + 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn3 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11) (by
+    rw [show 1 - (c * x)⁻¹ ^ 2 = (c * x + 1) * ((c * x - 1) / (c ^ 2
+        * x ^ 2)) by (field_simp; ring), h, zero_mul])
+  have hn4 : d + (-(c ^ 2 * d)) * x ^ 2 ≠ 0 := by
+    rw [show d + (-(c ^ 2 * d)) * x ^ 2 = (-1) * d * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn1)) (hn3)
+  have hn7 : m + 2 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn8 : f * (m + 2) ≠ 0 := by
+    rw [show f * (m + 2) = f * (m + 2) by ring]
+    exact mul_ne_zero (H2) (hn7)
+  have hn9 : m + 2 ≠ 0 := fun h => hn7 (by linear_combination h)
+  refine ⟨⟨⟨hp1.1, H9, (L.root_ne H9 hn4)⟩, ⟨H8, H10, H11⟩, H9, (L.root_ne H9 hn4)⟩, ⟨⟨⟨⟨⟨⟨hp1.1,
+      H9⟩, H10, H11⟩, hn8⟩, hn8⟩, hn9⟩, fun _ => hn4, fun _ => FnDeriv.arctanh ic H11 rfl⟩, ?_⟩
+  have hs1 := L.root_sq _ H9
+  refine eq_of_relation ((-(P.pow (f * x) m * (-a - I.fn .arctanh (c * x)⁻¹ * b + b * c
+      * x))) / (I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 * (m + 2) * (c * x - 1) * (c * x + 1))) hs1 ?_
+  have hx1 : I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 ≠ 0 := (L.root_ne H9 hn4)
+  have hn10 : 1 + -(c * x)⁻¹ ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x)⁻¹ ^ 2 = ((c * x - 1) * (c * x + 1)) / (c ^ 2
+        * x ^ 2) by (field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (hn1) (hn3)) (mul_ne_zero (pow_ne_zero _ H7) (pow_ne_zero _ hn2))
+  have hn11 : c * x - 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn12 : c * x + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  generalize P.pow (f * x) m = X1 at *
+  generalize I.root (d + (-(c ^ 2 * d)) * x ^ 2) 2 = X2 at *
+  generalize I.fn .arctanh (c * x)⁻¹ = X3 at *
+  generalize eD1 : d + (-(c ^ 2 * d)) * x ^ 2 = D1 at *
+  generalize eD2 : 1 + -(c * x)⁻¹ ^ 2 = D2 at *
+  generalize eD3 : m + 2 = D3 at *
+  generalize eD4 : c * x - 1 = D4 at *
+  generalize eD5 : c * x + 1 = D5 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4 eD5
+  field_simp
+  ring
+
+theorem rule84_listRule76_fractional_real : rule84_listRule76.HoldsF .real :=
+    rule84_listRule76_reduction Laws.real .real
+
+theorem rule84_listRule76_fractional_complex : rule84_listRule76.HoldsF .complex :=
+    rule84_listRule76_reduction Laws.complex .complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- The rule with the factor `1/f`, which Rubi's rule lacks. -/
+def rule81_listRule93Section7_3_1_corrected : CRule := {rule81_listRule93Section7_3_1 with
+  id := rule81_listRule93Section7_3_1.id ++ "_corrected"
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f")
+      (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul
+      (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .add
+      (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x")))))
+      (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m")
+      (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int
+      (-1)) (.var "b")) (.var "c")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m")
+      (.int 1))) (.int (-1)))) (.var "I1")))}
+
+theorem rule81_listRule93Section7_3_1_corrected_reduction [CharZero 𝕜] (L : Laws I P)
+    (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule81_listRule93Section7_3_1_corrected.conditions
+        rule81_listRule93Section7_3_1_corrected.body rule81_listRule93Section7_3_1_corrected.result
+        rule81_listRule93Section7_3_1_corrected.integrals := by
+  refine L.reduction (derivative% rule81_listRule93Section7_3_1_corrected) rfl
+      (by decide) fun env hc x hF => ?_
+  simp only [rule81_listRule93Section7_3_1_corrected, rule81_listRule93Section7_3_1, Conds, CondVal,
+    Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Hg1, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * q - 3 := by linear_combination hq2
+  obtain ⟨⟨H9, H10⟩, H11, H12⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := ((-1) * 2 * q - 3) + 1) (r := P.pow (f * x) ((-1) * 2
+      * q - 3) * (f * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * q - 3) + 1 + -1) (r := P.pow (f * x) ((-1)
+      * 2 * q - 3)) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))⁻¹) 1 (-1) H12 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + -1 * 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))⁻¹) 1 (-1) H12 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : q + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination -2 * h)
+  have hn2 : d * f * (((-1) * 2 * q - 3) + 1) ≠ 0 := by
+    rw [show d * f * (((-1) * 2 * q - 3) + 1) = (-2) * d * f * (q + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H2)) (hn1)
+  have hn3 : f * (((-1) * 2 * q - 3) + 1) ≠ 0 := by
+    rw [show f * (((-1) * 2 * q - 3) + 1) = (-2) * f * (q + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (hn1)
+  refine ⟨⟨⟨hp1.1, H10⟩, H11, hp6.1⟩, ⟨⟨⟨⟨⟨hp1.1, hp2.1⟩, H11, H12⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H11 rfl⟩, ?_⟩
+  have hx1 : a + b * I.fn .arctanh (c * x) ≠ 0 := (L.pow.ne_zero _ _ H12)
+  have hn4 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn5 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn6 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn4)) (hn5)
+  have hn7 : ((-1) * 2 * q - 3) + 1 ≠ 0 := by
+    rw [show ((-1) * 2 * q - 3) + 1 = (-2) * (q + 1) by ring]
+    exact mul_ne_zero (by norm_num) (hn1)
+  generalize I.fn .arctanh (c * x) = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * q - 3) = X4 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  generalize eD2 : 1 + -(c * x) ^ 2 = D2 at *
+  generalize eD3 : ((-1) * 2 * q - 3) + 1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule81_listRule93Section7_3_1_corrected_fractional_real :
+    rule81_listRule93Section7_3_1_corrected.HoldsF .real :=
+    rule81_listRule93Section7_3_1_corrected_reduction Laws.real .real
+
+theorem rule81_listRule93Section7_3_1_corrected_fractional_complex :
+    rule81_listRule93Section7_3_1_corrected.HoldsF .complex :=
+    rule81_listRule93Section7_3_1_corrected_reduction Laws.complex .complex
+
+/-- The rule with the factor `1/f`, which Rubi's rule lacks. -/
+def rule81_listRule73_corrected : CRule := {rule81_listRule73 with
+  id := rule81_listRule73.id ++ "_corrected"
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f")
+      (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul
+      (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .add
+      (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x")))))
+      (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m")
+      (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int
+      (-1)) (.var "b")) (.var "c")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m")
+      (.int 1))) (.int (-1)))) (.var "I1")))}
+
+theorem rule81_listRule73_corrected_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule81_listRule73_corrected.conditions
+        rule81_listRule73_corrected.body rule81_listRule73_corrected.result
+        rule81_listRule73_corrected.integrals := by
+  refine L.reduction (derivative% rule81_listRule73_corrected) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule81_listRule73_corrected, rule81_listRule73, Conds, CondVal, Doms, Dom, val,
+    withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, Smooth] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨hq1, hq2, Hg1, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain rfl : e = -(c ^ 2 * d) := by linear_combination hq1
+  obtain rfl : m = (-1) * 2 * q - 3 := by linear_combination hq2
+  obtain ⟨⟨H9, H10⟩, H11, H12⟩ := hF
+  have hp1 := L.shift (v := f * x) (e := ((-1) * 2 * q - 3) + 1) (r := P.pow (f * x) ((-1) * 2
+      * q - 3) * (f * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d + (-(c ^ 2 * d)) * x ^ 2) (e := q + 1) (r := P.pow (d + (-(c ^ 2
+      * d)) * x ^ 2) q * (d + (-(c ^ 2 * d)) * x ^ 2)) 1 1 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := f * x) (e := ((-1) * 2 * q - 3) + 1 + -1) (r := P.pow (f * x) ((-1)
+      * 2 * q - 3)) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := d + (-(c ^ 2 * d))
+      * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q) 1 0 H10 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + -1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))⁻¹) 1 (-1) H12 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := a + b * I.fn .arctanh (c * x)) (e := p + -1 * 1) (r := P.pow (a + b
+      * I.fn .arctanh (c * x)) p * (a + b * I.fn .arctanh (c * x))⁻¹) 1 (-1) H12 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : q + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination -2 * h)
+  have hn2 : d * f * (((-1) * 2 * q - 3) + 1) ≠ 0 := by
+    rw [show d * f * (((-1) * 2 * q - 3) + 1) = (-2) * d * f * (q + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H2)) (hn1)
+  have hn3 : f * (((-1) * 2 * q - 3) + 1) ≠ 0 := by
+    rw [show f * (((-1) * 2 * q - 3) + 1) = (-2) * f * (q + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (hn1)
+  refine ⟨⟨⟨hp1.1, H10⟩, H11, hp6.1⟩, ⟨⟨⟨⟨⟨hp1.1, hp2.1⟩, H11, H12⟩, hn2⟩, hn3⟩,
+      fun _ => FnDeriv.arctanh ic H11 rfl⟩, ?_⟩
+  have hx1 : a + b * I.fn .arctanh (c * x) ≠ 0 := (L.pow.ne_zero _ _ H12)
+  have hn4 : c * x - 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11)
+      (by linear_combination (-(c * x) - 1) * h)
+  have hn5 : c * x + 1 ≠ 0 := fun h => (ic.arctanh_ne _ H11)
+      (by linear_combination (-(c * x) + 1) * h)
+  have hn6 : 1 + -(c * x) ^ 2 ≠ 0 := by
+    rw [show 1 + -(c * x) ^ 2 = (-1) * (c * x - 1) * (c * x + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn4)) (hn5)
+  have hn7 : ((-1) * 2 * q - 3) + 1 ≠ 0 := by
+    rw [show ((-1) * 2 * q - 3) + 1 = (-2) * (q + 1) by ring]
+    exact mul_ne_zero (by norm_num) (hn1)
+  generalize I.fn .arctanh (c * x) = X1 at *
+  generalize P.pow (d + (-(c ^ 2 * d)) * x ^ 2) q = X2 at *
+  generalize P.pow (a + b * X1) p = X3 at *
+  generalize P.pow (f * x) ((-1) * 2 * q - 3) = X4 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  generalize eD2 : 1 + -(c * x) ^ 2 = D2 at *
+  generalize eD3 : ((-1) * 2 * q - 3) + 1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule81_listRule73_corrected_fractional_real : rule81_listRule73_corrected.HoldsF .real :=
+    rule81_listRule73_corrected_reduction Laws.real .real
+
+theorem rule81_listRule73_corrected_fractional_complex : rule81_listRule73_corrected.HoldsF
+    .complex := rule81_listRule73_corrected_reduction Laws.complex .complex
 
 end
 
