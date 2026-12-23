@@ -333,7 +333,7 @@ def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points:
     bad = False
     for (test, text), c in d["marked"].items():
         claim = claims.get(text)
-        if test != "added" or claim in (None, "-"):
+        if test != "added" or claim in (None, "-", "not examined"):
             continue
         rng, found, base = random.Random(2), {}, None
         tests = [k for k in rubi["conditions"] + d["conditions"] if k != c]

@@ -2724,7 +2724,7 @@ def open_math(t) -> dict:
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
 # or for some of them, if the range is only sufficient.
-OUTCOMES = ("fails", "has no value", "can fail", "can have no value")
+OUTCOMES = ("fails", "has no value", "can fail", "can have no value", "not examined")
 
 
 def added_notes(stated: str, real: str, complex_: str) -> list[str]:
@@ -2734,7 +2734,7 @@ def added_notes(stated: str, real: str, complex_: str) -> list[str]:
     if real == complex_:
         return [f"added: {said}, RUBI's rule {real} without it"]
     return [f"added over {name}: {said}, RUBI's rule {how} without it"
-            for name, how in (("ℝ", real), ("ℂ", complex_)) if how != "-"]
+            for name, how in (("ℝ", real), ("ℂ", complex_)) if how not in ("-", "not examined")]
 
 
 def check_added(rule: str, rows: list, stated: list, rubi: list, marked: set) -> None:
@@ -2790,6 +2790,8 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
                     out.append(f"range over {name}: exact, the statement has no condition. {own}")
                 elif value == NO_SAMPLE:
                     out.append(f"range over {name}: sufficient; no sample outside the condition.")
+                elif value == "exact" and why.startswith("Lean proves both directions"):
+                    out.append(f"range over {name}: exact. {own}")
                 elif value == "exact":
                     out.append(f"range over {name}: exact, by samples (scripts/check_ranges.py), not proved. {own}")
                 elif value == "sufficient":
@@ -2805,6 +2807,9 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
             out.append(f"range: RUBI's test {test} is left out. {why}")
         else:
             out.append(f"range: RUBI's test {test} is replaced by {said}. {why}")
+    for name, k in (("ℝ", 2), ("ℂ", 3)):
+        if any(row[0] == "added" and row[k] == "not examined" for row in rows):
+            out.append(f"range over {name}: not examined; RUBI's rule may hold there without the added conditions.")
     return out
 
 

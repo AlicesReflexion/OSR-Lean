@@ -477,6 +477,15 @@ def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-varian
     return dict(x.split("\t") for x in lines if x and not x.startswith("#"))
 
 
+def check_examined(rule: dict, status: dict[str, str]) -> None:
+    """A rule proved in a domain needs an outcome there for each of its added conditions: without one
+    the page can not say whether it is proved as RUBI writes it (data/condition-ranges.tsv, "added")."""
+    for d, name in (("R", "ℝ"), ("C", "ℂ")):
+        if status.get(d) in ("p", "pv", "pd") and any(
+                f.startswith(f"range over {name}: not examined") for f in rule.get("findings") or []):
+            raise ValueError(f"{rule['id']}: proved over {name}, but an added condition is \"not examined\" there")
+
+
 def only_with(counted: list[dict], extra: dict[tuple[str, str], str], d: str) -> str:
     """The extra conditions that every proof of a rule in the domain `d` asks for, or "" if one of
     them is for the rule as RUBI writes it."""
@@ -620,6 +629,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                     status[d] = INTEGER_ONLY[status[d]]
         if status["R"] in ("p", "pv") and uses_symbol(rule.get("conditions"), "osr1", "off_cut_real"):
             status["R"] = "pd"
+        check_examined(rule, status)
         recs_of[node].append({
             "id": rule["id"].removeprefix("integration."),
             "R": status["R"],
@@ -654,6 +664,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                     st = "b"
                 rec[d] = st
                 rec["t" + d] = v.get("theorem", "")
+            check_examined(by_id.get(rule["id"], rule), rec)
             recs_of[node].append(rec)
     why_of = {}
     for x in report["not_migrated"]:
