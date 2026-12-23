@@ -11,7 +11,7 @@ noncomputable section
 namespace OSR.Rubi.S7_3_2
 
 section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 /-- What the rules with `arctanh` use about it, for ℝ and ℂ. -/

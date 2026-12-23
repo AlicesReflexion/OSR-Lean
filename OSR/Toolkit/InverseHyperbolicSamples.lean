@@ -12,7 +12,7 @@ namespace OSR.Rubi.S7_1_4
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_half_eq_none _root_.OSR.Toolkit.intValue_real_neg_half_eq_none
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "envNorm" simpArgs (location)? : tactic
 macro_rules

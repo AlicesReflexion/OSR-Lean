@@ -13,7 +13,7 @@ Lemmas that other sections can use go in `OSR/Toolkit`, stated without a rule. -
 namespace OSR.Rubi.S1_1_1_1
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
+open OSR OSR.Calculus
 open Lean.Parser.Tactic
 local syntax "project" simpArgs (location)? : tactic
 macro_rules

@@ -176,7 +176,7 @@ theorem real_rpow_add_half {u p : ℝ} (hu : 0 < u) : u ^ (p + 2⁻¹) = u ^ p *
 end
 
 section
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 open Lean.Parser.Tactic
 
 theorem strictLower {f : ℝ → ℝ} {u t slope : ℝ} (df : HasDerivAt f slope t)

@@ -80,7 +80,7 @@ def inverseSample (sgn : ℤ) (key : String) : ℝ :=
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp49AlgebraKernels
 open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K]
 open Filter Topology

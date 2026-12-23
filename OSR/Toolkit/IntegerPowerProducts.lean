@@ -11,7 +11,7 @@ noncomputable section
 namespace OSR.Rubi.S1_1_2_8
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+open OSR OSR.Calculus OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
 open Lean.Parser.Tactic
 local syntax "project" simpArgs (location)? : tactic
 macro_rules

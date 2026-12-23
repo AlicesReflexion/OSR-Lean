@@ -13,8 +13,6 @@ namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-local instance memDecidable (a : Expr) (es : List Expr) : Decidable (a ∈ es) :=
-  @List.instDecidableMemOfLawfulBEq _ instBEqOfDecidableEq inferInstance a es
 variable {E : Ext ℂ}
 variable {env : String → ℂ}
 variable {x : String} {cs : List Cond} {F G : Expr} {es : List Expr}

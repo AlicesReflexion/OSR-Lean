@@ -21,7 +21,7 @@ def lp54AngleDomains_Active {K : Type} [NontriviallyNormedField K] (I : Interp K
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def next2Samples_Admissible (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
   (∀ h ∈ r.conditions, h.Holds Interp.real env) ∧
@@ -50,7 +50,7 @@ def lp55AngleWitnesses_Active (I : Interp K) (r : CRule) :=
 end
 
 section
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 
 def finalInverseExamples_Feasible (r : CRule) (ρ : String → ℝ) (t : ℝ) : Prop :=
@@ -72,7 +72,7 @@ def lp55QuadraticWitnesses_Active (I : Interp K) (r : CRule) :=
 end
 
 section
-open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 OSR.NextInv Filter Topology
+open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 
 def finalTrigPowersWitness_Feasible (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
@@ -82,7 +82,7 @@ def finalTrigPowersWitness_Feasible (r : CRule) (env : String → ℝ) (t : ℝ)
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def nextMiscWitnesses_Admissible {K : Type} [NontriviallyNormedField K] (I : Interp K) (R : CRule) : Prop :=
   ∃ env : String → K, (∀ g ∈ R.conditions, g.Holds I env) ∧
