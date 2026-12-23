@@ -68,6 +68,8 @@ def rule91 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutReal := [(.app2 .mul (.var "c") (.var "x"))]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))]
   priority := 207434
   description := "RUBI 7.3.1 #103"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:103" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p.m#103"

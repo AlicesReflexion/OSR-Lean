@@ -4513,6 +4513,10 @@
 =4512	branch cut left out: over ℝ, arccosh(u) has a value for u = 1, but there the new integrand has a zero denominator, so the points where u takes such a value are left out; they have to be (an argument by hand, not proved in Lean).
 =4513	branch cut left out: the integrand has a value where the argument of its logarithm is a negative real number, but the principal logarithm is not continuous there, so the result has no derivative. The condition on u has two solutions, and they are treated differently on the cut: for one of them the arctanh in the integrand has no value there, so nothing more is left out; for the other the result jumps (both checked numerically at 12 random points, not proved in Lean), so the exclusion is necessary.
 =4514	domain: proved over ℂ here; over ℝ see the rule without the added condition, which leaves out no point.
+=4515	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, and the logarithms in the result where their arguments are negative real numbers, but they are not continuous there, and the integrand has a value there. The result jumps there (checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is necessary for general parameters.
+=4516	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the integrand has a value there. The result jumps there (checked numerically at 24 random points, not proved in Lean), so the exclusion is necessary for general parameters.
+=4517	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, and ln(z) where z is a negative real number, but they are not continuous there, and the integrand has a value there. The condition on u has two solutions. The result jumps on the cut of the arctangent for both, and on the cut of ln(u) for one of them; for the other one the arctangent is on its cut there too (checked numerically at 12 random points each, not proved in Lean). So the exclusion is necessary for general parameters.
+=4518	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the integrand has a value there. The result jumps there (checked numerically at 12 random points for each solution u of the condition on u, not proved in Lean), so the exclusion is necessary for general parameters.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -13441,14 +13445,14 @@ integration.rubi_3_3_r3	=2397	=2885	nonzero: RUBI's pattern cannot match with c 
 integration.rubi_3_3_r41	=2397	=2885	=3180	=64	=24	unproved: the result has Log[-b x/a], which has no value over ℝ where b x/a > 0, and its branch cut is there over ℂ; the integrand has a value there.
 integration.rubi_3_3_r48	=2397	=2885	nonzero: RUBI's pattern cannot match with h = 0 or i = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or f = 0 or g = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, i ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, f ≠ 0, g ≠ 0, which RUBI's rule leaves to its pattern.	=13	conditions: RUBI's EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0]; IGtQ[p, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	matching: the optional wildcards i., a., b., c., e., n., p. and g. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_3_5_r7	=2397	=2885	=3181	=3154	=3181	=4499	=13	=767	=85	=2882
-integration.rubi_5_3_3_r5	=2397	=2888	=3182	=2759	=70	=4419
-integration.rubi_5_3_3_r6	=2397	=2888	=3182	=2759	=70	=4419
-integration.rubi_5_3_3_r7	=2397	=2888	=3182	=2759	=70	=4419
-integration.rubi_5_3_3_r8	=2397	=2888	=3182	=2759	=70	=4419
+integration.rubi_5_3_3_r5	=2397	=2888	=3182	=4515	=2759	=70
+integration.rubi_5_3_3_r6	=2397	=2888	=3182	=4515	=2759	=70
+integration.rubi_5_3_3_r7	=2397	=2888	=3182	=4515	=2759	=70
+integration.rubi_5_3_3_r8	=2397	=2888	=3182	=4515	=2759	=70
 integration.rubi_5_3_4_r17	=2397	=2888	=3183	=2889	=70
-integration.rubi_5_3_4_r18	=2397	=2888	=3183	=2889	=70	=4420
-integration.rubi_5_3_4_r83	=2397	=2888	=3183	=2889	=70	unproved: stated over ℂ because of I; the result has ArcTanh[Sqrt[1 + I c x]/Sqrt[1 - I c x]], whose argument is on its branch cut for some x at which the integrand has a value.
-integration.rubi_5_3_4_r84	=2397	=2888	=3183	=2889	=70	=4420
+integration.rubi_5_3_4_r18	=2397	=2888	=3183	=4516	=2889	=70
+integration.rubi_5_3_4_r83	=2397	=2888	=3183	branch cut left out: The arctanh(y) and PolyLog[2, y] in the result have no value where y is a real number of at least 1; the integrand has a value there. For a = 0 the values of the result on the two sides agree there, otherwise they differ (both checked numerically at 12 random points, not proved in Lean). The other expression, 1 + (c x)^2, leaves out nothing: where it is a negative real number or 0, the root in the integrand has no value or is 0.	=2889	=70
+integration.rubi_5_3_4_r84	=2397	=2888	=3183	=4516	=2889	=70
 integration.rubi_7_3_1_u_r3	=2397	=2885	=3184	=4500	=37
 integration.rubi_7_3_1_u_r4	=2397	=2885	=3184	=4500	=37
 integration.rubi_7_3_1_r13	=2397	=2885	=3182	=561	=70
@@ -13459,7 +13463,7 @@ integration.rubi_7_3_1_r15_nondegenerate	=4425	=1222
 integration.rubi_7_3_1_r16	=2397	=2885	=3182	=561	=70	=4421
 integration.rubi_7_3_1_r37	=2397	=2888	=3183	=2890	=70
 integration.rubi_7_3_1_r38	=2397	=2888	=3183	=2890	=70
-integration.rubi_7_3_1_r103	=2397	=2885	=3183	=2890	=70	unproved: the result has ArcTanh[Sqrt[1 - c x]/Sqrt[1 + c x]], which has no value over ℝ where -1 < c x < 0, and its branch cut is there over ℂ; the integrand has a value there.
+integration.rubi_7_3_1_r103	=2397	=2885	=3183	branch cut left out: The arctanh(y) and PolyLog[2, y] in the result have no value where y is a real number of at least 1; the integrand has a value there. For a = 0 the values of the result on the two sides agree there, otherwise they differ (both checked numerically at 12 random points, not proved in Lean). Over ℝ, y is at least 1 where c x <= 0.	=2890	=70
 integration.rubi_7_3_1_r104	=2397	=2885	=3183	=2890	=70
 integration.rubi_8_8_r1	=2397	=2885	=3185	=13	=626	=77	=2891
 integration.rubi_8_8_r2	=2397	=2885	=3185	=13	=473	=77	=2891
@@ -14796,14 +14800,14 @@ integration.rubi_5_3_4_r111	=2397	=4317	=2399	=3182	=4181	=13	=4318	=71	=491
 integration.rubi_5_3_4_r112	=2397	=4317	=2399	=3182	=4181	=13	=4318	=71	=2221	=491
 integration.rubi_5_3_4_r113	=2397	=4317	=2399	=3182	=4181	=13	=4319	=71	=491
 integration.rubi_5_3_4_r114	=2397	=4317	=2399	=3182	=4181	=13	=4319	=71	=2221	=491
-integration.rubi_5_3_4_r117	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4322	=71	=491	=4424
-integration.rubi_5_3_4_r118	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4322	=71	=491	=4424
-integration.rubi_5_3_4_r119	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4323	=71	=491	=4424
-integration.rubi_5_3_4_r120	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4323	=71	=491	=4424
-integration.rubi_5_3_4_r121	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4318	=71	=491	=4420
-integration.rubi_5_3_4_r122	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4318	=71	=491	=4420
-integration.rubi_5_3_4_r123	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4319	=71	=491	=4420
-integration.rubi_5_3_4_r124	=2397	=4320	=2399	=4321	=3182	=4181	=13	=4319	=71	=491	=4420
+integration.rubi_5_3_4_r117	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4322	=71	=491
+integration.rubi_5_3_4_r118	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4322	=71	=491
+integration.rubi_5_3_4_r119	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4323	=71	=491
+integration.rubi_5_3_4_r120	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4323	=71	=491
+integration.rubi_5_3_4_r121	=2397	=4320	=2399	=4321	=3182	=4518	=4181	=13	=4318	=71	=491
+integration.rubi_5_3_4_r122	=2397	=4320	=2399	=4321	=3182	=4518	=4181	=13	=4318	=71	=491
+integration.rubi_5_3_4_r123	=2397	=4320	=2399	=4321	=3182	=4518	=4181	=13	=4319	=71	=491
+integration.rubi_5_3_4_r124	=2397	=4320	=2399	=4321	=3182	=4518	=4181	=13	=4319	=71	=491
 integration.rubi_5_3_7_r71	=2397	=2584	proportional terms: RUBI's EqQ[D[v/(a + b x), x], 0] says that the quotient is free of x; stated for the coefficients: those of the one term are proportional to those of the other.	proportional terms: RUBI's EqQ[D[w/(a + b x), x], 0] says that the quotient is free of x; stated for the coefficients: those of the one term are proportional to those of the other.	=3155	=13	conditions: RUBI's LinearQ[v, x]; LinearQ[w, x]; EqQ[Simplify[D[Multiply[v, Power[Add[a, Multiply[b, x]], -1]], x]], 0]; EqQ[Simplify[D[Multiply[w, Power[Add[a, Multiply[b, x]], -1]], x]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2286	=2289	=6
 integration.rubi_5_5_2_r17	=2397	=2398	=2399	=4315	=3170	=3693	=13	=78	=77	=4071
 integration.rubi_5_5_2_r18	=2397	=2398	=2399	=4315	=3170	=3693	=13	=78	=77	=4071
@@ -15150,7 +15154,7 @@ integration.rubi_5_1_6_r41_nonconstant	=4502	=4503	=4510	=4511
 integration.rubi_7_2_6_r22_nonconstant	=4502	=4503	=4512	=4511
 integration.rubi_7_2_6_r23_nonconstant	=4502	=4503	=4512	=4511
 integration.rubi_3_5_r28_differentiable_function	strengthened: the condition that the inner function u is differentiable where ln(u) has a value (osr1#differentiable) is appended. It is written on u + 0/u, which is u and asks nothing where u is 0.	=4492	domain: proved over ℂ here, with no point left out: u^(a x) has a value on the branch cut of ln(u) only where a x is an integer, so around such a point u is off the cut, and then at the point too. Over ℝ see the variant differentiable.
-integration.rubi_3_4_r30_nonconstant	strengthened: the condition that the quotient p/q is not constant near any point where the integrand has a value (osr1#nonconstant) is appended. It is written on a sum with a term 0 g, which adds nothing to the value and asks nothing where g has no value.	condition: it is sufficient, not necessary. For a constant p/q the condition on k makes the integrand 0 wherever p/q is not 1, so the condition leaves out only integrals of 0 (an argument by hand, not proved in Lean).	branch cut left out: over ℂ, for p/q as the argument z: ln(z) has a value where z is a negative real number, but it is not continuous there, and the PolyLog of the result has no value there. The explicit part of the result jumps there (checked numerically for linear inner functions, at 12 random points of each cut, not proved in Lean).	=4514
+integration.rubi_3_4_r30_nonconstant	strengthened: the condition that the quotient p/q is not constant near any point where the integrand has a value (osr1#nonconstant) is appended. It is written on a sum with a term 0 g, which adds nothing to the value and asks nothing where g has no value.	condition: it is sufficient, not necessary: where p/q is constant around a point, the integrand is 0 there by the condition on k, so the condition leaves out only integrals of 0 (rule1_constant_complex in OSR/Rubi/C3/S3_4/Proofs26.lean).	branch cut left out: over ℂ, for p/q as the argument z: ln(z) has a value where z is a negative real number, but it is not continuous there, and the PolyLog of the result has no value there. The explicit part of the result jumps there (checked numerically for linear inner functions, at 12 random points of each cut, not proved in Lean).	=4514
 integration.rubi_3_5_r33_nonconstant	strengthened: the condition that v is not constant near any point where the integrand has a value (osr1#nonconstant) is appended. It is written on a sum with a term 0 g, which adds nothing to the value and asks nothing where g has no value.	condition: it is sufficient, not necessary: the rule also holds for a constant v whose value is not a negative real number (this is not proved in Lean). The integrand is 0 for a constant v.	branch cut left out: over ℂ, for v as the argument z: ln(z) has a value where z is a negative real number, but it is not continuous there, and the PolyLog of the result has no value there. The explicit part of the result jumps there (checked numerically for linear inner functions, at 12 random points of each cut, not proved in Lean).	=4514
 integration.rubi_3_5_r34_nonconstant	strengthened: the condition that neither u nor v is constant near any point where the integrand has a value (osr1#nonconstant) is appended. It is written on a sum with a term 0 g, which adds nothing to the value and asks nothing where g has no value.	condition: it is sufficient, not necessary: the rule also holds for a constant u, and for a constant v whose value is not a negative real number (this is not proved in Lean).	branch cut left out: over ℂ, for u or v as the argument z: ln(z) has a value where z is a negative real number, but it is not continuous there, and the PolyLog of the result has no value there. The explicit part of the result jumps there (checked numerically for linear inner functions, at 12 random points of each cut, not proved in Lean).	=4514
 integration.rubi_8_8_r26_nonconstant	strengthened: the condition that w is not constant near any point where the integrand has a value (osr1#nonconstant) is appended. It is written on a sum with a term 0 g, which adds nothing to the value and asks nothing where g has no value.	condition: it is sufficient, not necessary: the rule also holds for a constant w (this is not proved in Lean).	branch cut left out: over ℂ, for w as the argument z: ln(z) has a value where z is a negative real number, but it is not continuous there. The explicit part of the result jumps there (checked numerically for linear inner functions, at 12 random points of each cut, not proved in Lean).	=4514

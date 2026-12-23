@@ -246,6 +246,31 @@ _JUMPS_U = (" The condition on u has two solutions, and they are treated differe
             "arctanh in the integrand has no value there, so nothing more is left out; for the other the "
             "result jumps (both checked numerically at 12 random points, not proved in Lean), so the "
             "exclusion is necessary.")
+_ARCTAN_CUT = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, "
+               "and the integrand has a value there.")
+_ARCTAN_LN_CUT = ("arctan(z) has a value where 1 + z^2 is a negative real number, and ln(z) where z is a negative "
+                  "real number, but they are not continuous there, and the integrand has a value there.")
+_JUMPS_ARCTAN = (" The result jumps there (checked numerically at 12 random points for each solution u of the "
+                 "condition on u, not proved in Lean), so the exclusion is necessary for general parameters.")
+_JUMPS_ARCTAN_U = (" The condition on u has two solutions. The result jumps on the cut of the arctangent for both, "
+                   "and on the cut of ln(u) for one of them; for the other one the arctangent is on its cut "
+                   "there too (checked numerically at 12 random points each, not proved in Lean). So the exclusion "
+                   "is necessary for general parameters.")
+_W1 = "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]"
+_W2 = ("Multiply[2, c, Add[d, Multiply[e, x]], Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], "
+       "Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
+_ARCTAN_RESULT = ("arctan(z) has a value where 1 + z^2 is a negative real number, and the logarithms in the result "
+                  "where their arguments are negative real numbers, but they are not continuous there, and the "
+                  "integrand has a value there.")
+_JUMPS_RATIO = (" The result jumps there (checked numerically at 24 random points, not proved in Lean), so the "
+                "exclusion is necessary for general parameters.")
+_RATIO_SEGMENT = ("The arctanh(y) and PolyLog[2, y] in the result have no value where y is a real number of at least 1; "
+                  "the integrand has a value there. ")
+_JUMPS_SEGMENT = ("For a = 0 the values of the result on the two sides agree there, otherwise they differ (both "
+                  "checked numerically at 12 random points, not proved in Lean).")
+_ROOT_SEGMENT = (" The other expression, 1 + (c x)^2, leaves out nothing: where it is a negative real number or 0, "
+                 "the root in the integrand has no value or is 0.")
+_REAL_SEGMENT = " Over ℝ, y is at least 1 where c x <= 0."
 BRANCH_CUTS = {
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
@@ -289,6 +314,22 @@ BRANCH_CUTS = {
        f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": (["x"], ["x"], _LN_X, _LN_X_ZERO) for n in (3, 4)},
     **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
        f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": ([], ["u"], _LN_CUT, _JUMPS_U) for n in range(137, 141)},
+    **{f"rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:{n}": (
+        [], ["Add[1, Power[Multiply[c, x], 2]]", _W2] if n % 2 else
+        ["Add[1, Power[Power[Multiply[c, x], -1], 2]]", _W1, _W2], _ARCTAN_RESULT) for n in range(5, 9)},
+    **{f"rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:{n}": (
+        [], ["Add[1, Power[Power[Multiply[c, x], -1], 2]]"], _ARCTAN_CUT, _JUMPS_RATIO) for n in (18, 84)},
+    "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:83": (
+        [], ["Add[1, Power[Multiply[c, x], 2]]", "Add[1, Multiply[ImaginaryI, Power[Multiply[c, x], -1]]]"],
+        _RATIO_SEGMENT, _JUMPS_SEGMENT + _ROOT_SEGMENT),
+    "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:103": (
+        ["Multiply[c, x]"], ["Add[1, Power[Multiply[c, x], -1]]"], _RATIO_SEGMENT,
+        _JUMPS_SEGMENT + _REAL_SEGMENT),
+    **{f"rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:{n}": (
+        [], [f"Add[1, Power[{'Multiply[c, x]' if n % 2 else 'Power[Multiply[c, x], -1]'}, 2]]"]
+        + (["u"] if n < 121 else []),
+        *((_ARCTAN_LN_CUT, _JUMPS_ARCTAN_U) if n < 121 else (_ARCTAN_CUT, _JUMPS_ARCTAN)))
+       for n in range(117, 125)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
@@ -2807,6 +2848,11 @@ def main(argv=None) -> int:
                          "stated rule leaves out other points than BRANCH_CUTS and EXCLUDED_POINTS say")
     ap.add_argument("--report", action="store_true", help="print counts per category")
     a = ap.parse_args(argv)
+    missing = [f for f in ("integration.osr.json", "integration.report.json")
+               if not (a.export / f).exists()]
+    if missing:
+        ap.error(f"{a.export} has no {' or '.join(missing)}: run `just export` first, or give the "
+                 "directory of an export as the argument")
     targets, stated, unsupported, layout = generate(a.export)
     files = render_all(stated, unsupported, layout)
     if not stated:
