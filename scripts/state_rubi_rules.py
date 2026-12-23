@@ -2724,6 +2724,55 @@ def unsupported_reason(u: Unsupported) -> str:
     return f"unsupported ({GENERATOR}): {why}; missing symbol: {what}"
 
 
+# The tables of points left out: field of the translated rule -> field of `CRule`.
+LEFT_OUT = {"excluded": "excluded", "off_cut_real": "offCutReal", "off_cut_complex": "offCutComplex"}
+
+
+def stated_left_out(texts) -> dict[str, dict[str, str]]:
+    """legacy id -> the fields of `LEFT_OUT` in the statement of the rule, from the texts of the
+    `Stated` modules. Variants (`<rule id>_<suffix>`) choose their own and are not included."""
+    found = collections.defaultdict(dict)
+    for text in texts:
+        for block in re.split(r"^def ", text, flags=re.M)[1:]:
+            head = re.search(r'id := "([^"]*)";?\s+legacyId := some "([^"]*)"', block)
+            if head:
+                fields = {f: re.search(rf"^  {f} := (\[.*?\])\n(?=  \w+ :=|\n|\Z)", block, re.M | re.S)
+                          for f in LEFT_OUT.values()}
+                found[head[2]][head[1]] = {f: " ".join(m[1].split()) for f, m in fields.items() if m}
+    return {legacy: fields for legacy, ids in found.items() for i, fields in ids.items()
+            if not any(i.startswith(other + "_") for other in ids)}
+
+
+def left_out_differences(stated: dict[str, dict[str, str]], translated: dict[str, dict]) -> list[str]:
+    """Where the points a rule leaves out differ between the `Stated` modules and the tables
+    BRANCH_CUTS and EXCLUDED_POINTS (`translated`: legacy id -> translated rule)."""
+    out = []
+    for legacy in sorted(stated.keys() | translated.keys()):
+        if legacy not in stated:
+            out.append(f"{legacy}: in BRANCH_CUTS or EXCLUDED_POINTS, but not stated")
+            continue
+        for key, field in LEFT_OUT.items():
+            es = translated.get(legacy, {}).get(key)
+            want = "[" + ", ".join(" ".join(lean_expr(e).split()) for e in es) + "]" if es else None
+            have = stated[legacy].get(field)
+            if have != want:
+                out.append(f"{legacy}: {field} is {have or 'empty'}, the tables give {want or 'none'}")
+    return out
+
+
+def check_left_out() -> list[str]:
+    lists = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
+    release = load_tsv_index(ROOT / "data" / "rubi-release-rules.tsv")
+    texts = (p.read_text(encoding="utf-8") for p in (ROOT / "OSR" / "Rubi").rglob("Stated*.lean"))
+    translated = {}
+    for legacy in BRANCH_CUTS.keys() | EXCLUDED_POINTS.keys():
+        path, n = legacy.split(":", 1)[1].rsplit(":", 1)
+        index = release if legacy.startswith("rubi@") else lists
+        src = index.get((path, int(n))) or index[(path.removesuffix(".m"), int(n))]
+        translated[legacy] = translate_rule(src[1:], legacy)
+    return left_out_differences(stated_left_out(texts), translated)
+
+
 def variants_without_row(layout_ids) -> list[str]:
     """The variants (`<rule id>_<suffix>`) of a rule with a real row in data/no-instance.tsv that
     have no such row themselves: the status page would call them unproved over ℝ."""
@@ -2737,8 +2786,9 @@ def main(argv=None) -> int:
     ap.add_argument("--write", action="store_true", help="add the rules to the sources")
     ap.add_argument("--check", action="store_true",
                     help="fail if --write would change a file, or if a variant of a rule "
-                         "with no instance over ℝ has no row in data/no-instance.tsv, or if "
-                         "data/special-case-variants.tsv names a rule that does not exist")
+                         "with no instance over ℝ has no row in data/no-instance.tsv, if "
+                         "data/special-case-variants.tsv names a rule that does not exist, or if a "
+                         "stated rule leaves out other points than BRANCH_CUTS and EXCLUDED_POINTS say")
     ap.add_argument("--report", action="store_true", help="print counts per category")
     a = ap.parse_args(argv)
     targets, stated, unsupported, layout = generate(a.export)
@@ -2760,7 +2810,10 @@ def main(argv=None) -> int:
         unknown = sorted(set(si.load_special_cases()) - set(ids))
         for i in unknown:
             print(f"no such rule: {i} (data/special-case-variants.tsv)")
-        if files or missing or unknown:
+        left_out = check_left_out()
+        for line in left_out:
+            print(f"points left out differ: {line}")
+        if files or missing or unknown or left_out:
             return 1
         print("up to date")
     if a.write:
