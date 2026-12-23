@@ -25,9 +25,8 @@ def rule10 : CRule where
   body := (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "F") (.var "a")) (.app2 .root (.const .pi) (.int 2))) (.head ⟨"rubi1", "Erfi"⟩ (.args [(.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .root (.app2 .mul (.var "b") (.app1 .ln (.var "F"))) (.int 2)))]))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .root (.app2 .mul (.var "b") (.app1 .ln (.var "F"))) (.int 2))) (.int (-1))))
   independent := ["F", "a", "b", "c", "d"]
-  conditions := [.gt (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "F") (.int 1)]
+  conditions := [.ne (.app2 .root (.app2 .mul (.var "b") (.app1 .ln (.var "F"))) (.int 2)) (.int 0),
+    .ne (.var "d") (.int 0)]
   priority := 203320
   description := "RUBI 2.3 #9"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:9" "2 Exponentials/2.3 Miscellaneous exponentials.m#9"

@@ -31,6 +31,10 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.DefinedCondition
+public import OSR.Toolkit.HalfPower
+public import OSR.Toolkit.PowerSplit
+public import OSR.Toolkit.LinearCombinationNear
 
 @[expose] public section
 noncomputable section
@@ -1614,6 +1618,262 @@ theorem rule21_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule21_fractional_real : rule21.HoldsF .real := rule21_linear Laws.real
 
 theorem rule21_fractional_complex : rule21.HoldsF .complex := rule21_linear Laws.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule17_linear [CharZero 𝕜] (L : Laws I P)
+    (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
+    AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals := by
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [rule17, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
+  generalize env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "c" = c, env "n2" = n2 at *
+  obtain rfl : n2 = 2 * n := by tauto
+  have hx : P.powDefined x n := by tauto
+  obtain ⟨hy, hY⟩ := L.half_exponent H hx (by tauto)
+  have hY2 := L.pow_two_mul hx
+  simp only [hY2, hY] at hF ⊢
+  have hT : a + c * (P.pow x (n * 2⁻¹) ^ 2) ^ 2 ≠ 0 := by tauto
+  generalize P.pow x (n * 2⁻¹) = X at *
+  have h1 : I.rootDefined (2 * d * e) 2 := by tauto
+  have hl : c ≠ 0 := by tauto
+  have ho : e ≠ 0 := by tauto
+  have he : c * d ^ 2 + -1 * a * e ^ 2 = 0 := by tauto
+  have hs1 := L.root_sq _ h1
+  generalize I.root (2 * d * e) 2 = r at *
+  have hf : e ^ 2 * (a + c * (X ^ 2) ^ 2) = c * ((d + r * X + e * X ^ 2) * (d + -1 * r * X + e * X ^ 2)) := by
+    linear_combination -he + c * X ^ 2 * hs1
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1
+    (right_ne_zero_of_mul (hf ▸ mul_ne_zero (pow_ne_zero 2 ho) hT))
+  have h2l := mul_ne_zero two_ne_zero hl
+  refine ⟨by tauto, by tauto, ?_⟩
+  have hv' : a + c * (X ^ 2) ^ 2 = c * ((d + r * X + e * X ^ 2) * (d + -1 * r * X + e * X ^ 2)) * (e ^ 2)⁻¹ := by
+    rw [← hf]; field_simp
+  rw [hv']
+  clear hf hv' hs1 h1 he hT h2l
+  clear hc hv hF
+  generalize e1 : d + r * X + e * X ^ 2 = D1 at *
+  generalize e2 : d + -1 * r * X + e * X ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
+  ⟨by simp [Supported, rule17.heads], fun E _ =>
+    rule17_linear (Laws.realWith E) root_of_not_int_real⟩
+
+theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
+  ⟨by simp [Supported, rule17.heads], fun E _ =>
+    rule17_linear (Laws.complexWith E) root_of_not_int_complex⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule18_linear [CharZero 𝕜] (L : Laws I P)
+    (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
+    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [rule18, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
+  generalize env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "c" = c, env "n2" = n2 at *
+  obtain rfl : n2 = 2 * n := by tauto
+  have hx : P.powDefined x n := by tauto
+  obtain ⟨hy, hY⟩ := L.half_exponent H hx (by tauto)
+  have hY2 := L.pow_two_mul hx
+  simp only [hY2, hY] at hF ⊢
+  have hT : a + c * (P.pow x (n * 2⁻¹) ^ 2) ^ 2 ≠ 0 := by tauto
+  generalize P.pow x (n * 2⁻¹) = X at *
+  have h1 : I.rootDefined (-2 * d * e) 2 := by tauto
+  have hl : a ≠ 0 := by tauto
+  have ho : d ≠ 0 := by tauto
+  have he : c * d ^ 2 + -1 * a * e ^ 2 = 0 := by tauto
+  have hs1 := L.root_sq _ h1
+  generalize I.root (-2 * d * e) 2 = r at *
+  have hf : d ^ 2 * (a + c * (X ^ 2) ^ 2) = a * ((d + -1 * r * X + -1 * e * X ^ 2) * (d + r * X + -1 * e * X ^ 2)) := by
+    linear_combination X ^ 4 * he + a * X ^ 2 * hs1
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1
+    (right_ne_zero_of_mul (hf ▸ mul_ne_zero (pow_ne_zero 2 ho) hT))
+  have h2l := mul_ne_zero two_ne_zero hl
+  refine ⟨by tauto, by tauto, ?_⟩
+  have hv' : a + c * (X ^ 2) ^ 2 = a * ((d + -1 * r * X + -1 * e * X ^ 2) * (d + r * X + -1 * e * X ^ 2)) * (d ^ 2)⁻¹ := by
+    rw [← hf]; field_simp
+  rw [hv']
+  clear hf hv' h1 he hT h2l
+  clear hc hv hF
+  generalize e1 : d + -1 * r * X + -1 * e * X ^ 2 = D1 at *
+  generalize e2 : d + r * X + -1 * e * X ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  linear_combination (-2 * X ^ 2) * hs1
+
+theorem rule18_v2fractional_real : CRule.HoldsFX rule18.heads rule18 .real :=
+  ⟨by simp [Supported, rule18.heads], fun E _ =>
+    rule18_linear (Laws.realWith E) root_of_not_int_real⟩
+
+theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex :=
+  ⟨by simp [Supported, rule18.heads], fun E _ =>
+    rule18_linear (Laws.complexWith E) root_of_not_int_complex⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule19_linear [CharZero 𝕜] (N : NearLaws I P)
+    (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
+    AntiderivRecHoldsF I P "x" rule19.conditions rule19.body rule19.result rule19.integrals := by
+  have L := N.toLaws
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [rule19, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
+  generalize env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "c" = c, env "n2" = n2 at *
+  obtain rfl : n2 = 2 * n := by tauto
+  have hx : P.powDefined x n := by tauto
+  obtain ⟨hy, hY⟩ := L.half_exponent H hx (by tauto)
+  have hY2 := L.pow_two_mul hx
+  simp only [hY2, hY] at hF ⊢
+  have hT : a + c * (P.pow x (n * 2⁻¹) ^ 2) ^ 2 ≠ 0 := by tauto
+  generalize P.pow x (n * 2⁻¹) = X at *
+  have h4 : ¬∃ n : ℤ, (4 : 𝕜)⁻¹ = n ∧ (n < 0 → ¬a * c⁻¹ = 0) :=
+    Laws.not_int 1 4 (by norm_num) (by norm_num)
+  have hp : P.powDefined (a * c⁻¹) (4⁻¹) := hv.2.resolve_left h4
+  have hc0 : c ≠ 0 := by tauto
+  have h2 : I.rootDefined (2 : 𝕜) 2 := N.root_ofNat 2
+  have hq0 := L.alg.ne_zero _ _ hp
+  have hs0 := L.root_ne h2 two_ne_zero
+  have hs2 := L.root_sq _ h2
+  have hq4 : P.pow (a * c⁻¹) (4⁻¹) ^ 4 = a * c⁻¹ := by
+    have h := (L.alg.mul_int _ (4⁻¹) 4 hp).2
+    rw [Int.cast_ofNat, inv_mul_cancel₀ (by norm_num), L.pow.pow_one] at h
+    exact_mod_cast h.symm
+  generalize P.pow (a * c⁻¹) (4⁻¹) = q at *
+  generalize I.root (2 : 𝕜) 2 = s at *
+  have hf : a + c * (X ^ 2) ^ 2 =
+      c * ((q ^ 2 + -1 * s * q * X + X ^ 2) * (q ^ 2 + s * q * X + X ^ 2)) := by
+    have h5 : a = c * q ^ 4 := by rw [hq4]; field_simp
+    rw [h5]
+    linear_combination c * q ^ 2 * X ^ 2 * hs2
+  rw [hf] at hT ⊢
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hT)
+  have hk : 2 * s * c * q ^ 3 ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hs0) hc0) (pow_ne_zero 3 hq0)
+  refine ⟨by tauto, by tauto, ?_⟩
+  clear hf hT hs2 hq4 hk h4 h2 hp
+  clear hc hv hF
+  generalize e1 : q ^ 2 + -1 * s * q * X + X ^ 2 = D1 at *
+  generalize e2 : q ^ 2 + s * q * X + X ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule19_v2fractional_real : CRule.HoldsFX rule19.heads rule19 .real :=
+  ⟨by simp [Supported, rule19.heads], fun E _ =>
+    rule19_linear (NearLaws.realWith E) root_of_not_int_real⟩
+
+theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex :=
+  ⟨by simp [Supported, rule19.heads], fun E _ =>
+    rule19_linear (NearLaws.complexWith E) root_of_not_int_complex⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule20_linear [CharZero 𝕜] (N : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule20.conditions rule20.body rule20.result rule20.integrals := by
+  have L := N.toLaws
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [rule20, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  have h6 : ¬∃ n : ℤ, (6 : 𝕜)⁻¹ = n ∧ (n < 0 → ¬c * a⁻¹ = 0) :=
+    Laws.not_int 1 6 (by norm_num) (by norm_num)
+  have hp : P.powDefined (c * a⁻¹) (6⁻¹) := hv.2.resolve_left h6
+  have ha : a ≠ 0 := by tauto
+  have hT : a + c * x ^ 6 ≠ 0 := by tauto
+  have h3 : I.rootDefined (3 : 𝕜) 2 := N.root_ofNat 3
+  have hq0 := L.alg.ne_zero _ _ hp
+  have ht := L.root_sq _ h3
+  have hq6 : P.pow (c * a⁻¹) (6⁻¹) ^ 6 = c * a⁻¹ := by
+    have h := (L.alg.mul_int _ (6⁻¹) 6 hp).2
+    rw [Int.cast_ofNat, inv_mul_cancel₀ (by norm_num), L.pow.pow_one] at h
+    exact_mod_cast h.symm
+  generalize P.pow (c * a⁻¹) (6⁻¹) = q at *
+  generalize I.root (3 : 𝕜) 2 = t at *
+  have hf : a + c * x ^ 6 = a * ((1 + q ^ 2 * x ^ 2) * ((1 + -1 * t * q * x + q ^ 2 * x ^ 2) *
+      (1 + t * q * x + q ^ 2 * x ^ 2))) := by
+    have h5 : c = a * q ^ 6 := by rw [hq6]; field_simp
+    rw [h5]
+    linear_combination a * q ^ 2 * x ^ 2 * (1 + q ^ 2 * x ^ 2) * ht
+  rw [hf] at hT ⊢
+  obtain ⟨hf0, hf12⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hT)
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 hf12
+  have hk1 : 3 * a * q ^ 2 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) ha) (pow_ne_zero 2 hq0)
+  have hk2 : 6 * a * q ^ 2 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) ha) (pow_ne_zero 2 hq0)
+  refine ⟨by tauto, by tauto, ?_⟩
+  have hN : d + e * x ^ 3 = (6 * q ^ 2)⁻¹ * (2 * (q ^ 2 * d + -1 * e * x) *
+      ((1 + -1 * t * q * x + q ^ 2 * x ^ 2) * (1 + t * q * x + q ^ 2 * x ^ 2)) +
+      (1 + q ^ 2 * x ^ 2) * ((2 * q ^ 2 * d + -1 * (t * q ^ 3 * d + -1 * e) * x) *
+        (1 + t * q * x + q ^ 2 * x ^ 2) + (2 * q ^ 2 * d + (t * q ^ 3 * d + e) * x) *
+          (1 + -1 * t * q * x + q ^ 2 * x ^ 2))) := by
+    rw [eq_inv_mul_iff_mul_eq₀ (mul_ne_zero (by norm_num) (pow_ne_zero 2 hq0))]
+    linear_combination (2 * q ^ 4 * d * x ^ 2 - 2 * e * q ^ 2 * x ^ 3 +
+      2 * q ^ 4 * d * x ^ 2 * (1 + q ^ 2 * x ^ 2)) * ht
+  rw [hN]
+  clear hc hv hF hf hN hT hf12 hq6 ht h3 h6 hp hk1 hk2
+  generalize 1 + q ^ 2 * x ^ 2 = D0 at *
+  generalize 1 + -1 * t * q * x + q ^ 2 * x ^ 2 = D1 at *
+  generalize 1 + t * q * x + q ^ 2 * x ^ 2 = D2 at *
+  generalize q ^ 2 * d + -1 * e * x = N0 at *
+  generalize 2 * q ^ 2 * d + -1 * (t * q ^ 3 * d + -1 * e) * x = N1 at *
+  generalize 2 * q ^ 2 * d + (t * q ^ 3 * d + e) * x = N2 at *
+  field_simp
+  ring
+
+theorem rule20_v2fractional_real : CRule.HoldsFX rule20.heads rule20 .real :=
+  ⟨by simp [Supported, rule20.heads], fun E _ =>
+    rule20_linear (NearLaws.realWith E)⟩
+
+theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex :=
+  ⟨by simp [Supported, rule20.heads], fun E _ =>
+    rule20_linear (NearLaws.complexWith E)⟩
 
 end
 

@@ -36,6 +36,9 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
+public import OSR.Toolkit.HalfPower
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.PowerSplit
 
 @[expose] public section
 noncomputable section
@@ -3546,6 +3549,134 @@ theorem rule31_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
 theorem rule31_fractional_real : rule31.HoldsF .real := rule31_reduction Laws.real .real
 
 theorem rule31_fractional_complex : rule31.HoldsF .complex := rule31_reduction Laws.complex .complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule39_linear [CharZero 𝕜] (N : NearLaws I P)
+    (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
+    AntiderivRecHoldsF I P "x" rule39.conditions rule39.body rule39.result rule39.integrals := by
+  have L := N.toLaws
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule39, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "b" = b, env "c" = c, env "n2" = n2 at *
+  obtain ⟨rfl, hn1, hn2, ⟨h1, hq0⟩, ⟨-, h2⟩, hr0⟩ := hc
+  have hx : P.powDefined x n := by tauto
+  have hfx : P.powDefined (f * x) m := by tauto
+  obtain ⟨hy, hY⟩ : P.powDefined x (n * 2⁻¹) ∧ P.pow x n = P.pow x (n * 2⁻¹) ^ 2 := by
+    rcases hn2 with hn2 | hf0
+    · exact L.half_exponent H hx hn2
+    · exact L.half_exponent_of H hx (N.scale f x m (.inr hf0) hfx).2.1 hn1
+  have hY2 := L.pow_two_mul hx
+  simp only [hY2, hY] at hF ⊢
+  have hF : a + b * P.pow x (n * 2⁻¹) ^ 2 + c * (P.pow x (n * 2⁻¹) ^ 2) ^ 2 ≠ 0 := by tauto
+  have hYn := L.alg.ne_zero _ _ hx
+  rw [hY] at hYn
+  have hY0 : P.pow x (n * 2⁻¹) ≠ 0 := fun h => hYn (by rw [h]; ring)
+  have hs1 := L.root_sq _ h1
+  have hs2 := L.root_sq _ h2
+  clear hY hY2 hYn
+  generalize P.pow x (n * 2⁻¹) = X at *
+  generalize hqv : I.root (a * c) 2 = q at *
+  generalize hrv : I.root (2 * c * q + -1 * b * c) 2 = r at *
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    exact pow_ne_zero 2 hq0 (by rw [hs1, mul_zero])
+  have hf : a + b * X ^ 2 + c * (X ^ 2) ^ 2 =
+      c⁻¹ * ((q + -1 * r * X + c * X ^ 2) * (q + r * X + c * X ^ 2)) := by
+    rw [eq_inv_mul_iff_mul_eq₀ hc0]
+    linear_combination -hs1 + X ^ 2 * hs2
+  rw [hf] at hF ⊢
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hF)
+  have hk : 2 * q * r ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero hq0) hr0
+  refine ⟨by tauto, by tauto, ?_⟩
+  clear hf hs1 hs2 hF hqv hrv h1 h2 hk
+  generalize e1 : q + -1 * r * X + c * X ^ 2 = D1 at *
+  generalize e2 : q + r * X + c * X ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule39_fractional_real : rule39.HoldsF .real := rule39_linear NearLaws.real
+    root_of_not_int_real
+
+theorem rule39_fractional_complex : rule39.HoldsF .complex := rule39_linear NearLaws.complex
+    root_of_not_int_complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule41_linear [CharZero 𝕜] (N : NearLaws I P)
+    (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
+    AntiderivRecHoldsF I P "x" rule41.conditions rule41.body rule41.result rule41.integrals := by
+  have L := N.toLaws
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule41, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "b" = b, env "c" = c, env "n2" = n2 at *
+  obtain ⟨rfl, hn1, hn2, ⟨h1, hq0⟩, ⟨-, h2⟩, hr0⟩ := hc
+  have hx : P.powDefined x n := by tauto
+  have hfx : P.powDefined (f * x) m := by tauto
+  obtain ⟨hy, hY⟩ : P.powDefined x (n * 2⁻¹) ∧ P.pow x n = P.pow x (n * 2⁻¹) ^ 2 := by
+    rcases hn2 with hn2 | hf0
+    · exact L.half_exponent H hx hn2
+    · exact L.half_exponent_of H hx (N.scale f x m (.inr hf0) hfx).2.1 hn1
+  have hY2 := L.pow_two_mul hx
+  simp only [hY2, hY] at hF ⊢
+  have hF : a + b * P.pow x (n * 2⁻¹) ^ 2 + c * (P.pow x (n * 2⁻¹) ^ 2) ^ 2 ≠ 0 := by tauto
+  have hYn := L.alg.ne_zero _ _ hx
+  rw [hY] at hYn
+  have hY0 : P.pow x (n * 2⁻¹) ≠ 0 := fun h => hYn (by rw [h]; ring)
+  have hs1 := L.root_sq _ h1
+  have hs2 := L.root_sq _ h2
+  clear hY hY2 hYn
+  generalize P.pow x (n * 2⁻¹) = X at *
+  generalize hqv : I.root (a * c) 2 = q at *
+  generalize hrv : I.root (2 * c * q + -1 * b * c) 2 = r at *
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    exact pow_ne_zero 2 hq0 (by rw [hs1, mul_zero])
+  have hf : a + b * X ^ 2 + c * (X ^ 2) ^ 2 =
+      c⁻¹ * ((q + -1 * r * X + c * X ^ 2) * (q + r * X + c * X ^ 2)) := by
+    rw [eq_inv_mul_iff_mul_eq₀ hc0]
+    linear_combination -hs1 + X ^ 2 * hs2
+  rw [hf] at hF ⊢
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hF)
+  have hk : 2 * q * r ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero hq0) hr0
+  refine ⟨by tauto, by tauto, ?_⟩
+  clear hf hs1 hs2 hF hqv hrv h1 h2 hk
+  generalize e1 : q + -1 * r * X + c * X ^ 2 = D1 at *
+  generalize e2 : q + r * X + c * X ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule41_fractional_real : rule41.HoldsF .real := rule41_linear NearLaws.real
+    root_of_not_int_real
+
+theorem rule41_fractional_complex : rule41.HoldsF .complex := rule41_linear NearLaws.complex
+    root_of_not_int_complex
 
 end
 

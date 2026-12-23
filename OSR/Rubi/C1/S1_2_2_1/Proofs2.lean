@@ -474,4 +474,89 @@ theorem rule33_fractional_complex : rule33.HoldsF .complex := rule33_linear Near
 
 end
 
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule31_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule31.conditions rule31.body rule31.result rule31.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule31, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hc0, hr, hq⟩ := hc
+  have hs1 := L.root_sq _ hr
+  generalize hqv : I.root (b ^ 2 + -1 * 4 * a * c) 2 = q at *
+  have hf : (b * 2⁻¹ + -1 * q * 2⁻¹ + c * x ^ 2) * (b * 2⁻¹ + q * 2⁻¹ + c * x ^ 2) =
+      c * (a + b * x ^ 2 + c * x ^ 4) := by
+    linear_combination -(4⁻¹ : 𝕜) * hs1
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (hf ▸ mul_ne_zero hc0 hF)
+  refine ⟨by tauto, by tauto, ?_⟩
+  have hv : a + b * x ^ 2 + c * x ^ 4 = c⁻¹ * ((b * 2⁻¹ + -1 * q * 2⁻¹ + c * x ^ 2) *
+      (b * 2⁻¹ + q * 2⁻¹ + c * x ^ 2)) := by
+    rw [hf]; field_simp
+  rw [hv]
+  clear hf hv hs1 hF hqv hr
+  generalize e1 : b * 2⁻¹ + -1 * q * 2⁻¹ + c * x ^ 2 = D1 at *
+  generalize e2 : b * 2⁻¹ + q * 2⁻¹ + c * x ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear Laws.real
+
+theorem rule31_fractional_complex : rule31.HoldsF .complex := rule31_linear Laws.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule32_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule32.conditions rule32.body rule32.result rule32.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule32, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨⟨⟨hc0, h1⟩, hq0⟩, ⟨-, h2⟩, hr0⟩ := hc
+  have hs1 := L.root_sq _ h1
+  have hs2 := L.root_sq _ h2
+  generalize hqv : I.root (a * c⁻¹) 2 = q at *
+  generalize hrv : I.root (2 * q + -1 * b * c⁻¹) 2 = r at *
+  have e3 : c * q ^ 2 = a := by rw [hs1]; field_simp
+  have e4 : c * r ^ 2 = 2 * c * q - b := by rw [hs2]; field_simp; ring
+  have hf : a + b * x ^ 2 + c * x ^ 4 = c * ((q + -1 * r * x + x ^ 2) * (q + r * x + x ^ 2)) := by
+    linear_combination -e3 + x ^ 2 * e4
+  rw [hf] at hF ⊢
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hF)
+  have hk : 2 * c * q * r ≠ 0 := mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hc0) hq0) hr0
+  refine ⟨by tauto, by tauto, ?_⟩
+  clear hf hs1 hs2 e3 e4 hF hqv hrv h1 h2 hk
+  generalize e1 : q + -1 * r * x + x ^ 2 = D1 at *
+  generalize e2 : q + r * x + x ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule32_fractional_real : rule32.HoldsF .real := rule32_linear Laws.real
+
+theorem rule32_fractional_complex : rule32.HoldsF .complex := rule32_linear Laws.complex
+
+end
+
 end OSR.Rubi.S1_2_2_1

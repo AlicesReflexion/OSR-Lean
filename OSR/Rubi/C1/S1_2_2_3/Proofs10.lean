@@ -30,7 +30,7 @@ theorem rule85_v2fractional_real : CRule.HoldsFX rule85.heads rule85 .real := by
     K.pow_neg_one, Interp.withExt, Interp.real, intValue?_two_real,
     intValue?_neg_one_real] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨⟨-, hca⟩, ha, hd0, -, -⟩ := hcs
+  obtain ⟨⟨-, hca⟩, ha, hd0⟩ := hcs
   have hk : 0 < -(c * a⁻¹) := by linarith
   have hkd : (PowerExt.realWith E).powDefined (-(c * a⁻¹)) 4⁻¹ := Or.inl hk
   obtain ⟨s, hs0, -, -, -, hs4, hsn⟩ := (EllipticRoot.real E).quarters (PowerAlg.realWith E)

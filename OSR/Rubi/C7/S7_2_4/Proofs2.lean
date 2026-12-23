@@ -1096,9 +1096,7 @@ theorem rule28_fractional_real : rule28.HoldsF .real := by
   simp only [K.pow_neg_one] at *
   simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
   obtain ⟨⟨⟨hF0, hQ1⟩, hQ2⟩, hC, hA⟩ := hF
-  obtain ⟨he1, he2, hn, hp, -, -⟩ := hcs
-  change 0 < n at hn
-  change p < -1 at hp
+  obtain ⟨hp1, he1, he2⟩ := hcs
   have hfx0 : f * t ≠ 0 := by
     rcases hF0.self_of_nhds with h | h
     · exact h.ne'
@@ -1160,7 +1158,6 @@ theorem rule28_fractional_real : rule28.HoldsF .real := by
   have hW1 : ∀ᶠ x in 𝓝 t, ¬(-1 + c * x) ^ p = 0 ∨ 0 < (-1 + c * x) ^ p ∨
       (-1 + c * x) ^ p ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = ↑k :=
     hC'.mono fun x hx => Or.inl (Real.rpow_pos_of_pos (by linarith) p).ne'
-  have hp1 : p + 1 ≠ 0 := by linarith
   have hd1 : d1 ≠ 0 := by
     rintro rfl
     simp at q1
