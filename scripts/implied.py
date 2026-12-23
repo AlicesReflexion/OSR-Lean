@@ -94,6 +94,49 @@ class Facts:
                 (self.nonzero if c[0] == "ne" else self.zero).append(add(poly(c[1]), poly(c[2]), -1))
             elif c[0] in ("int", "nint"):
                 (self.integer if c[0] == "int" else self.not_integer).append(poly(c[1]))
+        for p in [q for q in self.nonzero if len(q) == 1]:
+            # A product that is not 0 has no factor 0, and no denominator 0.
+            for a, _ in next(iter(p)):
+                if a.startswith("('pow'"):
+                    e = eval(a, {"__builtins__": {}})  # the repr of a tuple of strings and numbers
+                    if e[2][0] == "int" and e[2][1] < 0:
+                        self.nonzero.append(poly(e[1]))
+        if domain == "R":  # u - v² > 0 gives u > 0
+            for q, strict in list(self.positive):
+                rest = {m: c for m, c in q.items() if c > 0 or not m or any(k % 2 for _, k in m)}
+                if rest and rest != q:
+                    self.positive.append((rest, strict))
+                    self.nonzero += [rest] if strict else []
+
+    def sum_sign(self, p: dict) -> tuple[int, bool] | None:
+        """The sign of a sum of two facts: p = k u + l v + r with k, l, and the number r of one sign."""
+        for u, s in self.positive:
+            for v, t in self.positive:
+                for m in u:
+                    if m and m in p and m not in v:
+                        k = p[m] / u[m]
+                        rest = add(p, u, -k)
+                        for n in v:
+                            if n and n in rest:
+                                j = rest[n] / v[n]
+                                r = constant(add(rest, v, -j))
+                                if r is not None and j * k > 0 and r * k >= 0:
+                                    return (1 if k > 0 else -1, s or t or r != 0)
+                                break
+        return None
+
+    def is_integer(self, p: dict) -> bool:
+        k = constant(p)
+        if k is not None:
+            return k.denominator == 1
+        for q in self.integer:  # p = k q + r with integers k and r
+            m = next((m for m in q if m and m in p), None)
+            if m:
+                k = p[m] / q[m]
+                r = constant(add(p, q, -k))
+                if r is not None and k.denominator == r.denominator == 1:
+                    return True
+        return False
 
     def is_zero(self, p: dict) -> bool:
         return not p or any(ratio(p, q) for q in self.zero)
@@ -130,6 +173,8 @@ class Facts:
                     (n, d), = q.items()
                     if {a for a, e in n if e % 2} == odd and self.monomial_nonzero(m):
                         return (1 if c * d > 0 else -1, True)
+        if s := self.sum_sign(p):
+            return s
         root = self.root_part(p)
         if root and self.domain == "R":  # A + b √R > 0 if b > 0 and b² R > A²
             a, b, r = root
@@ -176,12 +221,12 @@ class Facts:
             s = self.sign(p)
         if s and s[1]:
             return True
-        for q in self.not_integer:  # p = k q + r is 0 only for the integer q = -r/k
-            for m in q:
+        for q, whole in [(q, False) for q in self.not_integer] + [(q, True) for q in self.integer]:
+            for m in q:  # p = k q + r is 0 only for q = -r/k
                 if m and m in p:
                     k = p[m] / q[m]
                     r = constant(add(p, q, -k))
-                    if r is not None and (r / k).denominator == 1:
+                    if r is not None and ((r / k).denominator == 1) != whole:
                         return True
                     break
         if deep and (root := self.root_part(p)):
@@ -218,15 +263,17 @@ def holds(f: Facts, c: tuple) -> bool:
         return holds(f, c[1]) or holds(f, c[2])
     if kind == "defined":
         e = c[1]
+        if e[0] == "pow":  # u^p with u > 0, or with u ≠ 0 and an integer p
+            u = poly(e[1])
+            return defined_term(f, e[1]) and (f.sign(u) == (1, True) or
+                                              nonzero_term(f, e[1]) and f.is_integer(poly(e[2])))
         return e[0] == "app2" and e[1] == "root" and e[3] == ("int", 2) and defined_term(f, e[2]) and \
             f.has_root(poly(e[2]))
-    if kind == "nint" and any(  # q is an integer and u - q or u + q is a number that is none
-            r is not None and r.denominator != 1
-            for q in f.integer for k in (1, -1) for r in [constant(add(poly(c[1]), q, k))]):
-        return True
-    if kind in ("int", "nint"):
-        return any(ratio(poly(c[1]), q) == ((), 1) for q in (f.integer if kind == "int" else f.not_integer)
-                   ) or kind == "int" and (k := constant(poly(c[1]))) is not None and k.denominator == 1
+    if kind == "int":
+        return f.is_integer(poly(c[1]))
+    if kind == "nint":  # u ± q is an integer and q is none, or the other way round
+        return any((r := constant(add(poly(c[1]), q, k))) is not None and (r.denominator == 1) != whole
+                   for qs, whole in ((f.not_integer, False), (f.integer, True)) for q in qs for k in (1, -1))
     if kind == "eq":
         factors, e = [], c[1]
         while c[2] == ZERO and e[0] == "app2" and e[1] == "mul":
@@ -238,7 +285,7 @@ def holds(f: Facts, c: tuple) -> bool:
         return c[2] == ZERO and nonzero_term(f, c[1]) or f.is_nonzero(p)
     if kind in ("gt", "ge"):
         s = f.sign(p)
-        return bool(s and s[0] == 1 and (s[1] or kind == "ge")) or kind == "ge" and not p
+        return bool(s and s[0] == 1 and (s[1] or kind == "ge" or f.is_nonzero(p))) or kind == "ge" and not p
     return False
 
 

@@ -345,13 +345,13 @@ def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points:
         early = [k for k in tests if set(names(k, {})) <= own]
         pool, ones = POOL if D.real else POOL + COMPLEX, [k for k in equations if k in early]
         for n in range(60000):
-            if sum(found.values()) >= 12:
+            if sum(found.values()) >= (12 if set(found) != {"holds"} else 60):
                 break
             if n % 20 == 0 or not base:
                 base = {v: rng.choice(pool) for v in own}
                 with many_digits():
                     make_equal([k for k in ones if rng.random() < 0.7]
-                               + [("eq", *c[1:])] * (rng.random() < 0.6), base, D, rng)
+                               + [("eq", *c[1:])] * (c[0] in ("ne", "gt", "ge") and rng.random() < 0.6), base, D, rng)
                     if holds(c, base, D) or not all(holds(k, base, D) for k in early):
                         base = None
                         continue
@@ -364,7 +364,8 @@ def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points:
                 if o := outcome(d, env, points, {h: mp.mpf(rng.randint(1, 20)) / 7 for h in holes}, D):
                     found[o] = found.get(o, 0) + 1
                     last = env
-        ok = found and set(found) == {claim}
+        some = {"can fail": "fails", "can have no value": "has no value"}.get(claim)
+        ok = found and (some in found and set(found) <= {some, "holds"} if some else set(found) == {claim})
         print(f"  without {text}: " + (", ".join(f"{o} in {n}" for o, n in found.items()) or "no sample") +
               ("" if ok else f"; WRONG or not confirmed: claimed {claim!r}") +
               ("" if ok or not found else f", e.g. { {v: mp.nstr(u, 4) for v, u in last.items()} }"))

@@ -161,7 +161,7 @@ def added_text(rule: dict, domain: str) -> str:
     out = []
     for f in rule.get("findings") or []:
         if f.startswith(("added: ", "added over ")):
-            m = re.fullmatch(r"added(?: over ([ℝℂ]))?: (.*), RUBI's rule (?:fails|has no value) without it", f)
+            m = re.fullmatch(r"added(?: over ([ℝℂ]))?: (.*), RUBI's rule (?:fails|has no value|can fail|can have no value) without it", f)
             if not m:
                 raise ValueError(f"{rule['id']}: {f}")
             if m[1] in (None, {"R": "ℝ", "C": "ℂ"}[domain]):

@@ -2671,7 +2671,9 @@ def open_math(t) -> dict:
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root"}[h], *args)
 
 
-OUTCOMES = ("fails", "has no value")
+# What RUBI's rule does without an added condition: for all parameters that the condition excludes,
+# or for some of them, if the range is only sufficient.
+OUTCOMES = ("fails", "has no value", "can fail", "can have no value")
 
 
 def added_notes(stated: str, real: str, complex_: str) -> list[str]:

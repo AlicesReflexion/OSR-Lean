@@ -18,7 +18,8 @@
 #            "sufficient" if that is not known, - if not examined
 #            "sufficient, no sample outside" if the samples had no case outside the condition.
 #            With "added": what RUBI's rule does without the condition in that domain, "fails" or
-#            "has no value", or - if it follows there; with "follows": "yes" or -
+#            "has no value" ("can fail" or "can have no value" if not for all parameters that the
+#            condition excludes), or - if it follows there; with "follows": "yes" or -
 # id	test	stated	real	complex	reason
 integration.release4173_1_2_2_3_r82	all	NeQ[Add[Multiply[c, d], Multiply[e, Rt[Multiply[-1, a, c], 2]]], 0]	-	-	RUBI's tests only choose between rules. The condition says that the root has a value and that the denominator c d + e √(-a c) is not 0; RUBI's c d² + a e² ≠ 0 is stronger.
 integration.release4173_1_2_2_3_r82	*	-	exact	exact	For all other parameters the result has no value.
