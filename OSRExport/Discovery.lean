@@ -24,7 +24,8 @@ listed there must be one of them).  For each candidate that exists:
    any other type is an error);
 2. it is declared in the row's `proofs_module`, or in another `Proofs<k>` module of the same
    section that this module imports, so that a later proof of a rule can go to a new module
-   (anywhere else is an error);
+   (anywhere else is an error); the rule itself is declared in the row's stated module or in one
+   of these;
 3. it depends only on `propext`, `Classical.choice` and `Quot.sound`;
 4. a counterexample has a non-empty docstring, which is its finding;
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
@@ -377,7 +378,7 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
   unless env.contains row.ruleDecl do
     throwError "{row.id}: rule declaration {row.ruleDecl} does not exist"
   if let some m := moduleOf env row.ruleDecl then
-    unless m == row.statedModule || m == row.proofsModule do
+    unless m == row.statedModule || isProofsModule env row.proofsModule m do
       throwError "{row.id}: {row.ruleDecl} is declared in {m}, not in {row.statedModule} or \
         {row.proofsModule}"
   let rule ← evalCRule row.ruleDecl
