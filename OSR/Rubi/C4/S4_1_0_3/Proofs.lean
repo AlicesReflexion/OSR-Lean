@@ -1825,7 +1825,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
 def rule11_nondegenerate : CRule := { rule11 with
   id := rule11.id ++ "_nondegenerate"
   conditions := [.eq (.app2 .add (.var "m") (.var "n")) (.int 0), .or (.int (.var "n")) (.gt
-      (.app2 .mul (.var "a") (.var "b")) (.int 0)), .or (.int (.var "n")) (.nint (.var "m"))] }
+      (.app2 .mul (.var "a") (.var "b")) (.int 0))] }
 
 theorem rule11_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (Mo : MonomialLaws I P) :
     AntiderivRecHoldsF I P "x" rule11_nondegenerate.conditions rule11_nondegenerate.body
@@ -1844,7 +1844,7 @@ theorem rule11_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (Mo : Mono
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
   simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
   generalize env "a" = a, env "e" = e, env "f" = f, env "m" = m, env "b" = b, env "n" = n at *
-  obtain ⟨hq1, Ho1, Ho2⟩ := hc
+  obtain ⟨hq1, Ho1⟩ := hc
   obtain rfl : m = -n := by linear_combination hq1
   obtain ⟨⟨H1, H2⟩, H3, H4⟩ := hF
   have hp1 := L.shift (v := a * (I.sin (e + f * x))⁻¹) (e := n) (r := (P.pow (a * (I.sin

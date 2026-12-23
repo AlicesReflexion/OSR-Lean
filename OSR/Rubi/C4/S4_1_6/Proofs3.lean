@@ -244,8 +244,7 @@ theorem rule58_reduction [CharZero 𝕜] (L : Laws I P) (Mo : MonomialLaws I P) 
   simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
   generalize env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "b" = b, env "c" = c,
       env "m" = m at *
-  obtain ⟨hq1, Ho1⟩ := hc
-  obtain rfl : m = -n := by linear_combination hq1
+  obtain rfl : m = -n := by linear_combination hc
   obtain ⟨⟨H1, H2⟩, ⟨H3, H4⟩, H5⟩ := hF
   have hp1 := L.shift (v := a + b * (I.cos (d + e * x))⁻¹ + c * (I.sin (d + e * x) * (I.cos
       (d + e * x))⁻¹)) (e := n) (r := (P.pow (a + b * (I.cos (d + e * x))⁻¹ + c * (I.sin
@@ -334,8 +333,7 @@ theorem rule59_reduction [CharZero 𝕜] (L : Laws I P) (Mo : MonomialLaws I P) 
   simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
   generalize env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "b" = b, env "c" = c,
       env "m" = m at *
-  obtain ⟨hq1, Ho1⟩ := hc
-  obtain rfl : m = -n := by linear_combination hq1
+  obtain rfl : m = -n := by linear_combination hc
   obtain ⟨⟨H1, H2⟩, ⟨H3, H4⟩, H5⟩ := hF
   have hp1 := L.shift (v := a + b * (I.sin (d + e * x))⁻¹ + c * (I.cos (d + e * x) * (I.sin
       (d + e * x))⁻¹)) (e := n) (r := (P.pow (a + b * (I.sin (d + e * x))⁻¹ + c * (I.cos
