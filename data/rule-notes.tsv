@@ -4670,15 +4670,17 @@
 =4669	range: defined((c d^2 + a e^2)^(p + 1/2)) follows from RUBI's tests over ℝ. RUBI tests c/a > 0 and its pattern has e ≠ 0, so c d² + a e² ≠ 0.
 =4670	added over ℂ: defined((c d^2 + a e^2)^(p + 1/2)), RUBI's rule has no value without it
 =4671	range: the statement has Defined[Rt[Multiply[c, Power[a, -1]], 2]] and NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0] in place of RUBI's tests (NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; PosQ[Multiply[c, Power[a, -1]]]; NeQ[Add[Multiply[c, Power[A, 2]], Multiply[-1, a, Power[B, 2]]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules.
-integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
+=4672	exponents: notes on integer exponents are about the integer reading of powers. With fractional_powers/1 the rule is proved over ℝ for every exponent for which the integrand has a value.
+=4673	exponents: notes on integer exponents are about the integer reading of powers. With fractional_powers/1 the rule is proved over ℝ and ℂ for every exponent for which the integrand has a value.
+integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4672
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
 integration.constant_times_linear	=2	=3207
 integration.power	=3	=4	=5
 integration.linear_power	=4	=6	=3299
 integration.power_log_linear	=4	=7	=3300	=4593
-integration.sin_log	=8	=9	=10
-integration.cos_log	=8	=9	=10
+integration.sin_log	=8	=9	=10	=4672
+integration.cos_log	=8	=9	=10	=4672
 integration.power_sin_log	=11	=12	=3168
 integration.power_cos_log	=11	=12	=3168
 integration.sin_add_square	=13	=14
@@ -4688,7 +4690,7 @@ integration.cos_add_power_over_x	=13	=15	=16
 integration.power_sin_square	=13	=17	=18
 integration.power_cos_square	=13	=17	=18
 integration.log_power_log	=13	matching: the optional wildcards c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=3301	=4593
-integration.log_linear_power	conditions: RUBI's GtQ[p, 0] becomes p > 0 (relation1#gt) and IntegerQ[2 p] becomes 2 p ∈ ℤ (set1#in, setname1#Z); the fragment interprets arith1#power for integer exponents only, so the statement covers the integer values of p.	independence: p is not in the v0.1 FreeQ list, but RUBI's GtQ[p, 0] only holds for a numeric p, so the v1 rule declares p independent of x, as the statement requires.	=13	=19
+integration.log_linear_power	conditions: RUBI's GtQ[p, 0] becomes p > 0 (relation1#gt) and IntegerQ[2 p] becomes 2 p ∈ ℤ (set1#in, setname1#Z); the fragment interprets arith1#power for integer exponents only, so the statement covers the integer values of p.	independence: p is not in the v0.1 FreeQ list, but RUBI's GtQ[p, 0] only holds for a numeric p, so the v1 rule declares p independent of x, as the statement requires.	=13	=19	=4672
 integration.sin_x_log_times_log	=13	=6	=3196
 integration.cos_x_log_times_log	=13	=6	=3196
 integration.linear_times_quadratic_power	=20	=13	=21	=3302
@@ -7930,7 +7932,7 @@ integration.release4173_1_2_1_3_r57	=1348	=3362
 integration.release4173_1_2_1_3_r60	complex: The principal square root is differentiated on the slit plane; the substituted quadratic stays on that plane near the residual evaluation point.	=1294	=1358	independence: The source explicitly requires a, b, c, f, g free of x.	=1360
 integration.release4173_1_2_1_3_r63	=1355	=3682
 integration.release4173_1_2_1_3_r64	=1355	nonzero: RUBI's pattern cannot match with g = 0 or a = 0 or b = 0 or c = 0 or d = 0 or e = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions g ≠ 0, a ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, which RUBI's rule leaves to its pattern.
-integration.release4173_1_2_1_3_r66	complex: In v1 the exponents are integers; the factorization and nonzero denominator argument also hold over ℂ.	scope: The factorization relation together with c<0 and d>0 forces e≠0, so no additional guard is required for c/e. Lean evaluates the source powers with integer exponents.	=1394
+integration.release4173_1_2_1_3_r66	complex: In v1 the exponents are integers; the factorization and nonzero denominator argument also hold over ℂ.	scope: The factorization relation together with c<0 and d>0 forces e≠0, so no additional guard is required for c/e. Lean evaluates the source powers with integer exponents.	=1394	=4672
 integration.release4173_1_2_1_3_r73	=1297	=3683
 integration.release4173_1_2_1_3_r75	=1356	=3364
 integration.release4173_1_2_1_3_r76	=1356	=3364
@@ -7955,7 +7957,7 @@ integration.release4173_1_2_2_1_r21	independence: p must each match an explicit 
 integration.release4173_1_2_2_1_r22	scope: A real square root is supported in the input. The output instead uses the fractional exponent 3/2. Lean evaluates the source powers with integer exponents.	=1400	domain: native real fractional powers admit the source counterexample. b=1, c=0, t=1 gives a positive radicand locally and zero denominator 3*c*t³.	=1414	=3184
 integration.release4173_1_2_2_1_r24	=1414	scope: b=1, c=0, x=1. The source stays positive nearby. Its substitution equals one at the witness, where the residual integrand divides by zero.	=3184
 integration.release4173_1_2_2_1_r24_nondegenerate	strengthened: append c ≠ 0 to the source guards.	=1414
-integration.release4173_1_2_2_2_r14	domain: for the real extension p=1/2, a=0, b=c=1 at zero, the source radicand x²+x⁴ stays nonnegative while u+u² takes negative values in every two-sided residual neighbourhood. See OSR.Lp42AlgebraBranchScope.real_half_boundary.	=1310	=1415	=1311
+integration.release4173_1_2_2_2_r14	domain: for the real extension p=1/2, a=0, b=c=1 at zero, the source radicand x²+x⁴ stays nonnegative while u+u² takes negative values in every two-sided residual neighbourhood. See OSR.Lp42AlgebraBranchScope.real_half_boundary.	=1310	=1415	=1311	=4673
 integration.release4173_1_2_2_2_r16	=1321	=1310	=1415	=1311
 integration.release4173_1_2_2_2_r20	=1299	=3393
 integration.release4173_1_2_2_3_r62	=1416	=1359	=3439
@@ -7980,7 +7982,7 @@ integration.release4173_1_2_2_4_r96	=1329	=1420	=1417	=1331	=3214
 integration.release4173_1_2_2_4_r96_nondegenerate	complex: proved with the principal square root off its branch cut (provisional mapping) by the same generic proof as over ℝ (Lean theorem OSR.Rubi.S1_2_2_4.rule96_nondegenerate_complex).	=1329	=1420	=1421	=1417	=1331
 integration.release4173_1_2_3_2_r12	independence: m, n, n2, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	=3393
 integration.release4173_1_2_3_2_r18	=1422	=3210
-integration.release4173_1_2_3_2_r27	=1423	=1380	=1415	=1381
+integration.release4173_1_2_3_2_r27	=1423	=1380	=1415	=1381	=4673
 integration.release4173_1_2_3_3_r3	=1424	=1380	=1418	=1381
 integration.release4173_1_2_3_3_r4	=1424	=1380	=1419	=1381
 integration.release4173_1_2_3_3_r64	scope: Cancel the middle coefficient of the two equally powered half-degree affine factors and retain the quadratic weight in x^n. Lean evaluates the source powers with integer exponents.	independence: n2 is fixed by its explicit equality to twice or half the source-independent n; non2 is fixed by its explicit equality to twice or half the source-independent n.	independence: The source explicitly requires a, b, c, d1, d2, e1, e2, n, p, q free of x.	complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S1_2_3_3.rule64_complex).
@@ -8026,12 +8028,12 @@ integration.release4173_2_3_r83_nondegenerate	=1440	=1441	strengthened: append I
 integration.release4173_2_3_r98	domain: Set b=0, F=2 and a=c=d=m=n=1. The input is constantly 2 and the written output divides by zero.	scope: In the integer-power interpreter, where m*n=1 the inner exponent reduces to an affine function. A locally integer-valued affine exponent has zero slope, forcing the written denominator to vanish. No appended guard can repair this formula with a nonempty source domain.	native: For positive F and c, F different from 1, nonzero b and d, and a+b*x positive, the printed expression has the required derivative for all reciprocal real powers m*n=1.	native: On complex charts where a+b*x and c*(a+b*x)^n avoid the principal branch cut, the derivative identity also holds for reciprocal complex exponents and nonzero F, b, d and log(F).	independence: The source explicitly requires F, a, b, c, d, m, n free of x.	=3692	=3154
 integration.release4173_3_1_2_r5	=1299	=3300
 integration.release4173_3_1_2_r6	=1299	=3300
-integration.release4173_3_1_2_r9	independence: the source IntegerQ[m] accepts an integer value independent of the integration variable.	scope: The catalogue proof ranges over the integer exponents p supported by the OSR interpreter. The separate chain rule accepts an arbitrary residual weight at the point, including noninteger native cases on their chosen domain.	branch: With m=-1, p=0 and a=b=c=1, the identity residual primitive gives log(x). The input is defined on a neighbourhood of -1, where this output is discontinuous.	=1415
+integration.release4173_3_1_2_r9	independence: the source IntegerQ[m] accepts an integer value independent of the integration variable.	scope: The catalogue proof ranges over the integer exponents p supported by the OSR interpreter. The separate chain rule accepts an arbitrary residual weight at the point, including noninteger native cases on their chosen domain.	branch: With m=-1, p=0 and a=b=c=1, the identity residual primitive gives log(x). The input is defined on a neighbourhood of -1, where this output is discontinuous.	=1415	=4672
 integration.release4173_3_1_3_r7	=1299	=3314
 integration.release4173_3_1_3_r10	=1443	=3346
 integration.release4173_3_1_4_r6	=1299	=3588
 integration.release4173_3_1_4_r7	=1299	=3377	=4593
-integration.release4173_3_1_4_r10	Rubi requires integer r/n; definedness of that guard implies n ≠ 0. The source also permits noninteger n and r. The proof covers all integer-power source instances of x^n and x^r, with arbitrary positive or negative integer n, on the full defined input neighbourhood. No guards were added.	Both the substituted argument and the residual domain are checked in neighbourhoods. On ℂ the principal log is evaluated without being differentiated.	independence: The source explicitly requires a, b, c, d, e, n, r free of x.
+integration.release4173_3_1_4_r10	Rubi requires integer r/n; definedness of that guard implies n ≠ 0. The source also permits noninteger n and r. The proof covers all integer-power source instances of x^n and x^r, with arbitrary positive or negative integer n, on the full defined input neighbourhood. No guards were added.	Both the substituted argument and the residual domain are checked in neighbourhoods. On ℂ the principal log is evaluated without being differentiated.	independence: The source explicitly requires a, b, c, d, e, n, r free of x.	=4673
 integration.release4173_3_1_4_r18	=1333	=3347
 integration.release4173_3_1_5_r7	=1299	=3588
 integration.release4173_3_1_5_r8	=1299	=3377	=4593
@@ -8043,7 +8045,7 @@ integration.release4173_3_3_r55	independence: r, p are not in the source FreeQ l
 integration.release4173_3_4_r4	=1333	=3585	=4593
 integration.release4173_3_4_r12	independence: n, q are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	=3312	=4593
 integration.release4173_3_2_1_r13	independence: mn is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent.	=3403
-integration.release4173_3_2_3_r1	=1444	=1445	domain: set a=c=e=f=r=u=1, b=d=s=0 and p=q=1. The source integrand is constantly 1. Its residual would require 1/(0^1).	=1446	nonzero: RUBI's pattern cannot match with u = 0 or e = 0 or f = 0 or b = 0 or p = 0 or d = 0 or q = 0 or r = 0 or s = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions u ≠ 0, e ≠ 0, f ≠ 0, b ≠ 0, p ≠ 0, d ≠ 0, q ≠ 0, r ≠ 0, s ≠ 0, which RUBI's rule leaves to its pattern.
+integration.release4173_3_2_3_r1	=1444	=1445	domain: set a=c=e=f=r=u=1, b=d=s=0 and p=q=1. The source integrand is constantly 1. Its residual would require 1/(0^1).	=1446	nonzero: RUBI's pattern cannot match with u = 0 or e = 0 or f = 0 or b = 0 or p = 0 or d = 0 or q = 0 or r = 0 or s = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions u ≠ 0, e ≠ 0, f ≠ 0, b ≠ 0, p ≠ 0, d ≠ 0, q ≠ 0, r ≠ 0, s ≠ 0, which RUBI's rule leaves to its pattern.	=4673
 integration.release4173_3_2_3_r1_nondegenerate	=1444	=1445	strengthened: append d distinct from zero or p equal to zero. The OSR coefficient 1/(d^p) forces exactly this disjunction. When p=0, OSR gives d^0=1 even at d=0; the native branch certificate requires nonzero bases.	=1446
 integration.release4173_3_5_r41	=1447	=1448	domain: take f=exp(1/2), a=u=1. The source equals 1, but the residual requires an integer exponent equal to 1/2.	=1449	=3658	=3693
 integration.release4173_3_5_r41_nondegenerate	=1447	=1448	strengthened: append IntegerQ(a log f). Definedness of this single predicate already enforces the logarithm domain of f. Every defined residual forces it.	=1449
@@ -8374,9 +8376,9 @@ integration.release4173_5_3_4_r29	=1299	=3182
 integration.release4173_5_3_4_r34	=1582	=1583	=1359
 integration.release4173_5_3_4_r37	=1443	=3360
 integration.release4173_5_3_4_r39	=1443	=3360	=4594
-integration.release4173_5_3_4_r41	=1585	=1586	=1587	=3705
+integration.release4173_5_3_4_r41	=1585	=1586	=1587	=3705	=4672
 integration.release4173_5_3_4_r41_nondegenerate	strengthened: append c != 0. The original allows c=0, for which the source can equal one and the substitution coefficient divides by zero. The appended c≠0 guard suffices on the OSR integer-power domain. The separate real-power derivative extends to positive d and positive angle-power base, including admissible half-integer q.	=1586	=1587	=1585
-integration.release4173_5_3_4_r43	scope: The source requires integer q with q < -1. The OSR input also admits only integer p, while the separate native positive-domain theorem permits a real p. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.	=1588	=1587
+integration.release4173_5_3_4_r43	scope: The source requires integer q with q < -1. The OSR input also admits only integer p, while the separate native positive-domain theorem permits a real p. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.	=1588	=1587	=4672
 integration.release4173_5_3_4_r53	=1322	=3421
 integration.release4173_5_3_4_r63	=1299	=3425	=4594
 integration.release4173_5_3_4_r67	=1299	=3420
@@ -8394,9 +8396,9 @@ integration.release4173_5_3_4_r100	scope: The source uses m < -1, m != -2 and p>
 integration.release4173_5_3_4_r102	scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch. At c=e=0 native ArcCot is defined and the coefficient 1/e is undefined. This native counterexample is outside the projected source.	=1594	=1359
 integration.release4173_5_3_4_r104	=1595	=1594	=1359
 integration.release4173_5_3_4_r105	=1443	=3428	=4594
-integration.release4173_5_3_4_r120	=1596	=1597	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_4.rule120_complex).
+integration.release4173_5_3_4_r120	=1596	=1597	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_4.rule120_complex).	=4673
 integration.release4173_5_3_4_r127	=1299	=3423
-integration.release4173_5_3_4_r145	=1596	=1382	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_4.rule145_complex).
+integration.release4173_5_3_4_r145	=1596	=1382	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_4.rule145_complex).	=4673
 integration.release4173_5_3_4_r147	scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. No explicit parameter guards are required. The projected angle is arctan(1/(c*x)) on c*x != 0. The principal native ArcCot at zero makes the output nondifferentiable for a=e=g=0, b=c=d=f=1, t=0.	=1598	=1599
 integration.release4173_5_3_4_r155	scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. The source requires m/2 to be a negative integer, ensuring m+1 is nonzero. The projected angle is arctan(1/(c*x)) on c*x != 0. The negative weight excludes t=0. A separate native derivative proof includes c=0 on the full real input domain with positive logarithm argument.	=1600	=1599
 integration.release4173_5_3_4_r161	scope: Strict positivity of the logarithm argument and the coefficient relation force f and g nonzero whenever the reciprocal-angle input is defined. The real projection uses arctan(1/(c*x)) with c*x != 0. The released native input remains finite and nonzero at c=0. The first coefficient in its result then divides by zero.	=1598	=1599
@@ -8442,9 +8444,9 @@ integration.release4173_6_7_6_r20	=1348	=3337
 integration.release4173_6_7_6_r21	=1348	=3337
 integration.release4173_6_7_8_r17	=1299	=3168
 integration.release4173_6_7_8_r27	=1614	=1615	=1616	=3709
-integration.release4173_6_7_8_r27_nondegenerate	=1614	=1617	=1616
+integration.release4173_6_7_8_r27_nondegenerate	=1614	=1617	=1616	=4673
 integration.release4173_6_7_8_r28	=1614	=1615	=1616	=3709
-integration.release4173_6_7_8_r28_nondegenerate	=1614	=1617	=1616
+integration.release4173_6_7_8_r28_nondegenerate	=1614	=1617	=1616	=4673
 integration.release4173_6_7_9_r1	=1298	=3338
 integration.release4173_6_7_9_r2	=1298	=3338
 integration.release4173_6_7_9_r11	=1298	=3338
@@ -8494,7 +8496,7 @@ integration.release4173_7_1_5_r18_nondegenerate	=1571	=1572	=1573	=1401
 integration.release4173_7_1_5_r21	=1356	=3417	=4593
 integration.release4173_7_2_4_r8	=1562	=1563	=1359	=3360
 integration.release4173_7_2_4_r13	=1564	=1565	=1327
-integration.release4173_7_2_5_r20	scope: The positive and negative factor scales together with the nonzero real roots in the input force c*x>1 on the source neighbourhood, and consequently c != 0. The principal arcosh derivative applies on that open component. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.	=1572	independence: The source explicitly requires a, b, c, d1, d2, e1, e2, f, g, n free of x.
+integration.release4173_7_2_5_r20	scope: The positive and negative factor scales together with the nonzero real roots in the input force c*x>1 on the source neighbourhood, and consequently c != 0. The principal arcosh derivative applies on that open component. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.	=1572	independence: The source explicitly requires a, b, c, d1, d2, e1, e2, f, g, n free of x.	=4672
 integration.release4173_7_3_1_r1	=1574	=1575	=1576
 integration.release4173_7_3_1_r2	scope: The monomial exponent n must evaluate to an integer. The derivative proof covers every point in the represented open input domain including negative exponents where the base is nonzero. The real ArcCoth interpretation requires |c*x^n|>1.	=1575	=1576
 integration.release4173_7_3_1_r6	=1577	=1624	=1385
@@ -8504,26 +8506,26 @@ integration.release4173_7_3_2_r16	=1577	=1624	=1287
 integration.release4173_7_3_4_r1	=1322	=3421
 integration.release4173_7_3_4_r2	=1625	=1626	=1327
 integration.release4173_7_3_4_r6	=1625	=1626	=1327
-integration.release4173_7_3_4_r14	=1627	=1583	=1359
+integration.release4173_7_3_4_r14	=1627	=1583	=1359	=4673
 integration.release4173_7_3_4_r15	=1443	=3360
-integration.release4173_7_3_4_r16	scope: The source order guards allow real exponents. The OSR input admits integer p, q. A separate theorem uses real powers on the open components where their bases are positive. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1584	=1359
+integration.release4173_7_3_4_r16	scope: The source order guards allow real exponents. The OSR input admits integer p, q. A separate theorem uses real powers on the open components where their bases are positive. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1584	=1359	=4673
 integration.release4173_7_3_4_r29	=1299	=3182
-integration.release4173_7_3_4_r34	=1627	=1583	=1359
-integration.release4173_7_3_4_r41	=1628	=1586	=1587	=3705
+integration.release4173_7_3_4_r34	=1627	=1583	=1359	=4673
+integration.release4173_7_3_4_r41	=1628	=1586	=1587	=3705	=4672
 integration.release4173_7_3_4_r41_nondegenerate	strengthened: append c != 0. The original allows c=0, for which the source can equal one and the substitution coefficient divides by zero. The appended c≠0 guard suffices on the OSR integer-power domain and the open real artanh chart. On positive scale and angle-power base the native derivative also covers real outer powers.	=1586	=1587	=1628
-integration.release4173_7_3_4_r43	scope: The source requires integer q with q < -1. The OSR input also admits only integer p, while the separate native positive-domain theorem permits a real p. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1588	=1587
+integration.release4173_7_3_4_r43	scope: The source requires integer q with q < -1. The OSR input also admits only integer p, while the separate native positive-domain theorem permits a real p. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1588	=1587	=4672
 integration.release4173_7_3_4_r46	=1629	independence: The source explicitly requires c, d, e free of x.
 integration.release4173_7_3_4_r53	=1322	=3421
 integration.release4173_7_3_4_r63	=1299	=3425
-integration.release4173_7_3_4_r72	=1627	=1583	=1359
+integration.release4173_7_3_4_r72	=1627	=1583	=1359	=4673
 integration.release4173_7_3_4_r73	=1299	=3182
 integration.release4173_7_3_4_r75	independence: m, q are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	=3426
-integration.release4173_7_3_4_r76	scope: The source fixes m=-2q-2 and q < -1. For the integer-power projection q <= -2 entails m >= 2. Source exponent pairs can also be fractional. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1589	=1327
+integration.release4173_7_3_4_r76	scope: The source fixes m=-2q-2 and q < -1. For the integer-power projection q <= -2 entails m >= 2. Source exponent pairs can also be fractional. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1589	=1327	=4673
 integration.release4173_7_3_4_r77	=1443	=3426
-integration.release4173_7_3_4_r78	scope: The source fixes m=-2q-2 with q < -1 and p>1. The projection uses integer p,q,m; its real-power companion treats positive bases. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1590	=1494
+integration.release4173_7_3_4_r78	scope: The source fixes m=-2q-2 with q < -1 and p>1. The projection uses integer p,q,m; its real-power companion treats positive bases. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1590	=1494	=4673
 integration.release4173_7_3_4_r79	=1299	=3427
 integration.release4173_7_3_4_r90	scope: The source order guards allow real exponents. The OSR input admits integer m, p. A separate theorem uses real powers on the open components where their bases are positive. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1. The real input denominator forces strict positivity of the square-root argument and hence d != 0.	=1591	=1327
-integration.release4173_7_3_4_r98	scope: The source order guards allow real exponents. The OSR input admits integer p. A separate theorem uses real powers on the open components where their bases are positive. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1. The real input denominator forces strict positivity of the square-root argument and hence d != 0.	=1592	=1359
+integration.release4173_7_3_4_r98	scope: The source order guards allow real exponents. The OSR input admits integer p. A separate theorem uses real powers on the open components where their bases are positive. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1. The real input denominator forces strict positivity of the square-root argument and hence d != 0.	=1592	=1359	=4673
 integration.release4173_7_3_4_r100	scope: The source uses m < -1, m != -2 and p>0. Its input forces f*x and the square root to be nonzero on the source neighbourhood. The real-power companion covers positive bases. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1593	=1327
 integration.release4173_7_3_4_r102	=1595	=1594	=1359
 integration.release4173_7_3_4_r104	=1595	=1594	=1359
@@ -8556,7 +8558,7 @@ integration.release4173_7_3_6_r41	=1641	=1576	=3657
 integration.release4173_7_3_6_r41_nondegenerate	=1641	=1642	=1576
 integration.release4173_7_3_6_r43	=1641	=1367	=3710
 integration.release4173_7_3_6_r43_nondegenerate	=1641	=1642	=1367
-integration.release4173_7_3_6_r44	=1640	=1641	=3711
+integration.release4173_7_3_6_r44	=1640	=1641	=3711	=4672
 integration.release4173_7_3_6_r44_nondegenerate	=1640	=1641	strengthened: append nonzero 1-a², integer membership of n/2, and (p=0 or (1-a²)d+2abc=0).
 integration.release4173_7_3_6_r46	=1290	=3707
 integration.release4173_7_3_6_r47	independence: the scalar environment additionally binds n, u independently of x.	nonzero: RUBI's pattern cannot match with u = 0 or n = 0 or a = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions u ≠ 0, n ≠ 0, a ≠ 0, which RUBI's rule leaves to its pattern.
@@ -15337,3 +15339,6 @@ integration.rubi_4_7_3_r6_nondegenerate	strengthened: integration.rubi_4_7_3_r6 
 integration.rubi_4_5_1_1_r13_nondegenerate	strengthened: integration.rubi_4_5_1_1_r13 itself has the conditions of Rubi's rule. They allow parameters for which a power in the result has no real value although the integrand has one, so over ℝ the rule needs the conditions stated here.	range: the statement has Or[IntegerQ[n], GtQ[a, 0]] and NeQ[a, 0] in place of RUBI's tests (EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[IntegerQ[Multiply[2, n]]]; Not[GtQ[a, 0]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules, but they do not imply every condition that the formula needs. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.	=4545	added over ℝ: n ∈ ℤ or a > 0, RUBI's rule can have no value without it	=4573
 integration.rubi_4_5_1_2_r42_nondegenerate	strengthened: integration.rubi_4_5_1_2_r42 itself has the conditions of Rubi's rule. They allow parameters for which a power in the result has no real value although the integrand has one, so over ℝ the rule needs the conditions stated here.	range: the statement has Or[IntegerQ[m], GtQ[a, 0]] and NeQ[a, 0] in place of RUBI's tests (EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[IntegerQ[m]]; Not[GtQ[a, 0]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules, but they do not imply every condition that the formula needs. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.	=4545	added over ℝ: m ∈ ℤ or a > 0, RUBI's rule can have no value without it	=4573
 integration.rubi_4_1_3_1_r43_nondegenerate	=4662	=13	=765	=1172	=3563
+integration.release4173_1_4_1_r57_nondegenerate	strengthened: append p ∈ ℤ, or d > 0 and c ≥ 0 and (n ∉ ℤ or n/2 ∈ ℤ). Then c + d x^n is positive wherever the integrand has a value. Over ℂ see the variant that leaves out the branch cut.	range: exact over ℝ for n ≠ 0. The base of the integrand is k (1 - r / (c + d x^n)) with k = b e / d > 0 and r = c - a d / b > 0, so it is also positive where c + d x^n < 0, and there (c + d x^n)^p has no value for p ∉ ℤ. If d < 0, or c < 0, or n is an odd integer, there are such x.	=1436
+integration.release4173_1_4_1_r57_off_cut	strengthened: append d ≠ 0, n ≠ 0, and (p ∈ ℤ, or d^2 is real and not 0).	excluded: points where c + d x^n is on the branch cut (-∞, 0]. There (c + d x^n)^p has no value for p ∉ ℤ, while the integrand can have one.	range: d ≠ 0 follows from b d e > 0. For p ∉ ℤ the condition on d^2 is necessary: b e / d must be real, or the arguments of the two powers add up to a value outside (-π, π] for some large x^n. n ≠ 0 is only sufficient: for n = 0 the integrand apart from u is constant.	=1436
+integration.release4173_1_2_1_3_r66_nondegenerate	strengthened: append p ∈ ℤ or e^2 > 0. Over ℝ this always holds, since the conditions imply e ≠ 0; over ℂ it says that e is real.	range: exact: the base is (d + e x) (a/d + c x/e). For real e the imaginary parts of the factors have opposite signs. For other e there are x for which the arguments of the factors add up to a value outside (-π, π], and the powers do not split for p ∉ ℤ.	=1394

@@ -1842,6 +1842,83 @@ theorem rule24_fractional_complex : rule24.HoldsF .complex := rule24_reduction L
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule1_nondegenerate_subst {𝕂 : Type} [RCLike 𝕂] {I : Interp 𝕂} {P : PowerExt I}
+    (L : Laws I P) :
+    AntiderivSubstHoldsF I P rule1_nondegenerate.x rule1_nondegenerate.conditions
+        rule1_nondegenerate.body rule1_nondegenerate.result rule1_nondegenerate.integrals
+        rule1_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_deriv (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have h0 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 0) rfl))
+  simp [Dom, val, CondVal] at h0
+  refine ⟨fun _ => ((env "e"))⁻¹, fun v => (env "d") + (env "e") * v, fun v hF => ?_⟩
+  simp only [rule1_nondegenerate, L.read] at hF ⊢
+  simp [Dom, val, Expr.closed] at hF ⊢
+  refine ⟨hasDerivAt_const _ _, fun E hE _ => ⟨by rw [hE "e" (by decide) (by decide)]; exact h0,
+    hE "e" (by decide) (by decide)⟩, by
+        tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
+  field_simp
+
+theorem rule1_nondegenerate_fractional_complex : rule1_nondegenerate.HoldsF .complex :=
+    rule1_nondegenerate_subst Laws.complex
+
+theorem rule2_nondegenerate_subst {𝕂 : Type} [RCLike 𝕂] {I : Interp 𝕂} {P : PowerExt I}
+    (L : Laws I P) :
+    AntiderivSubstHoldsF I P rule2_nondegenerate.x rule2_nondegenerate.conditions
+        rule2_nondegenerate.body rule2_nondegenerate.result rule2_nondegenerate.integrals
+        rule2_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_deriv (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have hq := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 0) rfl))
+  have h0 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 1) rfl))
+  have h1 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 2) rfl))
+  simp [Dom, val, CondVal] at hq h0 h1
+  refine ⟨fun _ => ((env "e"))⁻¹, fun v => (env "d") + (env "e") * v, fun v hF => ?_⟩
+  simp only [rule2_nondegenerate, L.read] at hF ⊢
+  simp [Dom, val, Expr.closed] at hF ⊢
+  have e1 : (env "f") * ((env "d") + (env "e") * v) * ((env "d"))⁻¹ = (env "f") + (env "g") * v :=
+      by
+    rw [mul_inv_eq_iff_eq_mul₀ h1]; linear_combination v * hq
+  rw [e1]
+  refine ⟨hasDerivAt_const _ _, fun E hE _ => ⟨by rw [hE "e" (by decide) (by decide)]; exact h0,
+    hE "e" (by decide) (by decide)⟩, by
+        tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
+  field_simp
+
+theorem rule2_nondegenerate_fractional_complex : rule2_nondegenerate.HoldsF .complex :=
+    rule2_nondegenerate_subst Laws.complex
+
+theorem rule23_nondegenerate_subst {𝕂 : Type} [RCLike 𝕂] {I : Interp 𝕂} {P : PowerExt I}
+    (L : Laws I P) :
+    AntiderivSubstHoldsF I P rule23_nondegenerate.x rule23_nondegenerate.conditions
+        rule23_nondegenerate.body rule23_nondegenerate.result rule23_nondegenerate.integrals
+        rule23_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_deriv (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have hq := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 0) rfl))
+  have h0 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 6) rfl))
+  simp [Dom, val, CondVal] at hq h0
+  refine ⟨fun _ => ((env "e"))⁻¹, fun v => (env "d") + (env "e") * v, fun v hF => ?_⟩
+  simp only [rule23_nondegenerate, L.read] at hF ⊢
+  simp [Dom, val, Expr.closed] at hF ⊢
+  have e1 : (env "g") * ((env "d") + (env "e") * v) * ((env "e"))⁻¹ = (env "f") + (env "g") * v :=
+      by
+    rw [mul_inv_eq_iff_eq_mul₀ h0]; linear_combination -hq
+  have e2 : ((env "e") * (env "h") + -((env "d") * (env "i"))) * ((env "e"))⁻¹ + (env "i") *
+      ((env "d") + (env "e") * v) * ((env "e"))⁻¹ = (env "h") + (env "i") * v := by
+    field_simp; ring
+  rw [e1, e2]
+  refine ⟨hasDerivAt_const _ _, fun E hE _ => ⟨by rw [hE "e" (by decide) (by decide)]; exact h0,
+    hE "e" (by decide) (by decide)⟩, by
+        tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
+  field_simp
+
+theorem rule23_nondegenerate_fractional_complex : rule23_nondegenerate.HoldsF .complex :=
+    rule23_nondegenerate_subst Laws.complex
+
+end
+
 end OSR.Rubi.S3_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

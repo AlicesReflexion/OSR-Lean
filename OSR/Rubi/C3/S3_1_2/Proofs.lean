@@ -49,6 +49,7 @@ public import OSR.Toolkit.Logarithmic
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerWeight
 public import OSR.Toolkit.Provenance
+public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
@@ -1917,6 +1918,72 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) :
 theorem rule8_fractional_real : rule8.HoldsF .real := rule8_reduction Laws.real
 
 theorem rule8_fractional_complex : rule8.HoldsF .complex := rule8_reduction Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule7_nondegenerate_subst {𝕂 : Type} [RCLike 𝕂] {I : Interp 𝕂} {P : PowerExt I}
+    (L : Laws I P) :
+    AntiderivSubstHoldsF I P rule7_nondegenerate.x rule7_nondegenerate.conditions
+        rule7_nondegenerate.body rule7_nondegenerate.result rule7_nondegenerate.integrals
+        rule7_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_deriv (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have hq := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 0) rfl))
+  have h0 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 1) rfl))
+  simp [Dom, val, CondVal] at hq h0
+  refine ⟨fun _ => ((env "n"))⁻¹, fun v => P.pow v (env "n"), fun v hF => ?_⟩
+  simp only [rule7_nondegenerate, L.read] at hF ⊢
+  simp [Dom, val, Expr.closed] at hF ⊢
+  obtain ⟨k₁, ⟨k₂, k₃⟩, k₄⟩ := hF
+  have hv := L.pow.ne_zero _ _ k₂
+  have hN := L.alg.ne_zero _ _ k₂
+  have hd : HasStrictDerivAt (fun w => P.pow w (env "n")) ((env "n") * P.pow v
+      (env "n") * v⁻¹) v := by
+    simpa using hasStrictDerivAt_mul_pow L.pow k₂ 1
+  refine ⟨hasDerivAt_const _ _, k₂, fun E hE _ => ⟨by rw [hE "n" (by decide) (by decide)]; exact h0,
+    hE "n" (by decide) (by decide)⟩, ⟨k₃, k₄⟩, _,
+    hd, mul_ne_zero (mul_ne_zero h0 hN) (inv_ne_zero hv), ?_⟩
+  rw [hq, L.pow.pow_eq (p := (env "n")) (q := (env "n") + -1) (-1) hv (by push_cast; rfl),
+      zpow_neg_one]
+  field_simp
+
+theorem rule7_nondegenerate_fractional_complex : rule7_nondegenerate.HoldsF .complex :=
+    rule7_nondegenerate_subst Laws.complex
+
+theorem rule9_fractional_real : CRule.HoldsF rule9 .real :=
+  antiderivSubstHoldsF_near (by decide) fun env H₀ => by
+    have hm : ∃ k : ℤ, (env "m") = k := RealRule.int (H₀ _ (List.mem_of_getElem? (i := 0) rfl))
+    refine ⟨((env "c") ^ ((env "m") + 1))⁻¹, fun v => Real.log ((env "c") * v), fun v hF => ?_⟩
+    dsimp only [rule9] at hF ⊢
+    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
+      RealRule.def_inv,
+      RealRule.def_funs, RealRule.def_ln, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq,
+          RealRule.evals,
+      Function.update_self, Function.update_of_ne, true_and, and_true, one_mul, ne_eq
+      ] at hF ⊢
+    have hF₀ := hF.self_of_nhds
+    rw [show Interp.real.ln = Real.log from rfl] at hF₀ ⊢
+    obtain ⟨k₁, k₂, k₃⟩ := hF₀
+    have hc : (env "c") ≠ 0 := left_ne_zero_of_mul k₂.ne'
+    have hv : v ≠ 0 := right_ne_zero_of_mul k₂.ne'
+    have h1 : ∃ k : ℤ, (env "m") + 1 = k := hm.imp' (· + 1) fun k h => by push_cast; rw [h]
+    have r := RealRule.rpow_ne (.inl h1) hc
+    have e : Real.exp (((env "m") + 1) * Real.log ((env "c") * v)) = (env "c") ^ ((env "m") + 1) *
+        (v ^ (env "m") * v) := by
+      rw [mul_comm, ← Real.rpow_def_of_pos k₂, RealRule.mul_int h1, Real.rpow_add_one hv]
+    refine ⟨⟨k₂, rfl⟩, fun E hE hx => ?_, k₃, _,
+      (Real.hasStrictDerivAt_log k₂.ne').comp v ((hasStrictDerivAt_id v).const_mul (env "c")), ?_,
+          ?_⟩
+    · rw [hE "c" (by decide) (by decide), hE "m" (by decide) (by decide)]
+      exact ⟨⟨.inr ⟨hc, h1⟩, r⟩, rfl⟩
+    · simp [hc, hv]
+    · rw [e]
+      generalize (env "c") ^ ((env "m") + 1) = C at r ⊢
+      generalize ((env "a") + (env "b") * Real.log ((env "c") * v)) ^ (env "p") = T
+      field_simp
 
 end
 

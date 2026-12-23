@@ -609,4 +609,29 @@ theorem rule144_fractional_complex : rule144.HoldsF .complex := rule144_reductio
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule145_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule145.conditions rule145.body rule145.result rule145.integrals :=
+        by
+  refine L.reduction (derivative% rule145) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule145, OSR.Toolkit.Statements.lp42HyperRules_mul,
+      OSR.Toolkit.Statements.lp42HyperRules_ln, OSR.Toolkit.Statements.lp42HyperRules_pow,
+      OSR.Toolkit.Statements.lp42HyperRules_add, OSR.Toolkit.Statements.lp42HyperRules_atan, Conds,
+      Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
+      Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+      Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+      zpow_ofNat, pow_one, Smooth] at hc hF ⊢
+  generalize env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
+  obtain ⟨⟨⟨H1, H2⟩, ⟨H3, H4⟩, H5⟩, H6⟩ := hF
+  refine ⟨⟨⟨⟨H1, H2⟩, (L.pow.ne_zero _ _ H1)⟩, ⟨⟨H1, H2⟩, ⟨H3, H4⟩, H5⟩, (L.pow.ne_zero _ _ H1)⟩,
+      ?_⟩
+  ring
+
+theorem rule145_fractional_complex : rule145.HoldsF .complex := rule145_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S5_3_4

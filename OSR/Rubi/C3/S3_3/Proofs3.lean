@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -22,6 +21,7 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.SubstitutionRule
@@ -392,6 +392,38 @@ theorem rule55_v2fractional_complex : CRule.HoldsFX rule55.heads rule55 .complex
   holdsFX_offCut (by decide) (by simp [Supported, rule55.heads])
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ => rule55_reduction (Laws.offLog E) (LogCalc.offLog E)
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule56_nondegenerate_subst {𝕂 : Type} [RCLike 𝕂] {I : Interp 𝕂} {P : PowerExt I}
+    (L : Laws I P) :
+    AntiderivSubstHoldsF I P rule56_nondegenerate.x rule56_nondegenerate.conditions
+        rule56_nondegenerate.body rule56_nondegenerate.result rule56_nondegenerate.integrals
+        rule56_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_deriv (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have h0 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 1) rfl))
+  simp [Dom, val, CondVal] at h0
+  refine ⟨fun _ => ((env "l"))⁻¹, fun v => (env "k") + (env "l") * v, fun v hF => ?_⟩
+  simp only [rule56_nondegenerate, L.read] at hF ⊢
+  simp [Dom, val, Expr.closed] at hF ⊢
+  have e1 : ((env "d") * (env "l") + -((env "e") * (env "k"))) * ((env "l"))⁻¹ + (env "e") *
+      ((env "k") + (env "l") * v) * ((env "l"))⁻¹ = (env "d") + (env "e") * v := by
+    field_simp; ring
+  have e2 : ((env "i") * (env "l") + -((env "j") * (env "k"))) * ((env "l"))⁻¹ + (env "j") *
+      ((env "k") + (env "l") * v) * ((env "l"))⁻¹ = (env "i") + (env "j") * v := by
+    field_simp; ring
+  rw [e1, e2]
+  refine ⟨hasDerivAt_const _ _, fun E hE _ => ⟨by rw [hE "l" (by decide) (by decide)]; exact h0,
+    hE "l" (by decide) (by decide)⟩, by
+        tauto, (env "l"), by simpa using (hasStrictDerivAt_id v).const_mul (env "l"), h0, ?_⟩
+  field_simp
+
+theorem rule56_nondegenerate_fractional_complex : rule56_nondegenerate.HoldsF .complex :=
+    rule56_nondegenerate_subst Laws.complex
 
 end
 

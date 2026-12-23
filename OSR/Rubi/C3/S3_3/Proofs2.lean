@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -26,6 +25,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.Logarithmic
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
@@ -1661,6 +1661,40 @@ theorem rule45_listRule35_v2fractional_complex :
   holdsFX_offCut (by decide) (by simp [Supported, rule45_listRule35.heads])
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ => rule45_listRule35_reduction (Laws.offLog E) (LogCalc.offLog E)
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule47_nondegenerate_subst {𝕂 : Type} [RCLike 𝕂] {I : Interp 𝕂} {P : PowerExt I}
+    (L : Laws I P) :
+    AntiderivSubstHoldsF I P rule47_nondegenerate.x rule47_nondegenerate.conditions
+        rule47_nondegenerate.body rule47_nondegenerate.result rule47_nondegenerate.integrals
+        rule47_nondegenerate.substs := by
+  refine antiderivSubstHoldsF_deriv (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have hq := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 0) rfl))
+  have h0 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 2) rfl))
+  have h1 := (L.cond env _).1 (hc _ (List.mem_of_getElem? (i := 1) rfl))
+  simp [Dom, val, CondVal] at hq h0 h1
+  refine ⟨fun _ => ((env "e"))⁻¹, fun v => (env "d") + (env "e") * v, fun v hF => ?_⟩
+  simp only [rule47_nondegenerate, L.read] at hF ⊢
+  simp [Dom, val, Expr.closed] at hF ⊢
+  have e1 : (env "k") * ((env "d") + (env "e") * v) * ((env "d"))⁻¹ = (env "k") + (env "l") * v :=
+      by
+    rw [mul_inv_eq_iff_eq_mul₀ h1]; linear_combination v * hq
+  have e2 : ((env "e") * (env "i") + -((env "d") * (env "j"))) * ((env "e"))⁻¹ + (env "j") *
+      ((env "d") + (env "e") * v) * ((env "e"))⁻¹ = (env "i") + (env "j") * v := by
+    field_simp; ring
+  rw [e1, e2]
+  refine ⟨hasDerivAt_const _ _, fun E hE _ => ⟨by rw [hE "e" (by decide) (by decide)]; exact h0,
+    hE "e" (by decide) (by decide)⟩, by
+        tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
+  field_simp
+
+theorem rule47_nondegenerate_fractional_complex : rule47_nondegenerate.HoldsF .complex :=
+    rule47_nondegenerate_subst Laws.complex
 
 end
 

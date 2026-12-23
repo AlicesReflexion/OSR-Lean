@@ -1309,6 +1309,41 @@ theorem rule34_fractional_real : rule34.HoldsF .real := rule34_reduction Laws.re
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule15_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule15.conditions rule15.body rule15.result rule15.integrals := by
+  refine L.reduction (derivative% rule15) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule15, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+      not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+      and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const,
+      zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero, Smooth] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "p" = p, env "d" = d,
+      env "e" = e at *
+  obtain ⟨⟨k1, rfl⟩, Hg1, H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨⟨⟨H6, H7⟩, H8⟩, H9⟩ := hF
+  have hp1 := L.int_pow (v := a + b * I.ln (c * P.pow x n)) (e := (k1 : 𝕜)) (r := (a + b * I.ln
+      (c * P.pow x n)) ^ k1) k1 (L.pow.ne_zero _ _ H8)
+      (by ring) (rfl)
+  simp only [hp1.2]
+  have hn1 : d + e * x ≠ 0 := fun h => H9 (by linear_combination x * h)
+  have hn2 : d + e * x ≠ 0 := fun h => hn1 (by linear_combination h)
+  refine ⟨⟨⟨⟨⟨H6, H7⟩, hp1.1⟩, (L.pow.ne_zero _ _ H6)⟩, ⟨⟨H6, H7⟩, hp1.1⟩, hn2⟩, ⟨H4, H4⟩, ?_⟩
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H6)
+  generalize P.pow x n = X1 at *
+  generalize I.ln (c * X1) = X2 at *
+  generalize (a + b * I.ln (c * X1)) ^ k1 = X3 at *
+  generalize eD1 : d + e * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule15_fractional_complex : rule15.HoldsF .complex := rule15_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S3_1_5
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
