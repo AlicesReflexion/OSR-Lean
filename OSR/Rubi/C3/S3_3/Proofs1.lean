@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Decide
@@ -1781,7 +1782,15 @@ theorem rule10_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   field_simp
   ring
 
-theorem rule10_fractional_real : rule10.HoldsF .real := rule10_reduction Laws.real .real
+theorem rule10_v2fractional_real : CRule.HoldsFX rule10.heads rule10 .real :=
+  ⟨by simp [Supported, rule10.heads], fun E _ =>
+    rule10_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule10.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule10_reduction (Laws.offLog E) (LogCalc.offLog E)
 
 end
 

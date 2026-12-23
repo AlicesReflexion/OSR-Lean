@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -1989,8 +1990,17 @@ theorem rule127_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (lc :
   subst eD1 eD2 eD3 eD4
   ring
 
-theorem rule127_fractional_real : rule127.HoldsF .real := rule127_reduction Laws.real .real .real
-    .real
+theorem rule127_v2fractional_real : CRule.HoldsFX rule127.heads rule127 .real :=
+  ⟨by simp [Supported, rule127.heads], fun E _ =>
+    rule127_reduction (Laws.realWith E) (OrderLaws.realWith E) (LogCalc.realWith E)
+      (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule127_v2fractional_complex : CRule.HoldsFX rule127.heads rule127 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule127.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule127_reduction (Laws.offLog E) (OrderLaws.offLog E) (LogCalc.offLog E) (invCalc_offLog E)
 
 theorem rule127_listRule135Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I)
     (lc : LogCalc I) (ic : InvCalc I) :
@@ -2057,8 +2067,20 @@ theorem rule127_listRule135Section7_3_1_reduction [CharZero 𝕜] (L : Laws I P)
   subst eD1 eD2 eD3 eD4
   ring
 
-theorem rule127_listRule135Section7_3_1_fractional_real : rule127_listRule135Section7_3_1.HoldsF
-    .real := rule127_listRule135Section7_3_1_reduction Laws.real .real .real .real
+theorem rule127_listRule135Section7_3_1_v2fractional_real :
+    CRule.HoldsFX rule127_listRule135Section7_3_1.heads rule127_listRule135Section7_3_1 .real :=
+  ⟨by simp [Supported, rule127_listRule135Section7_3_1.heads], fun E _ =>
+    rule127_listRule135Section7_3_1_reduction (Laws.realWith E) (OrderLaws.realWith E)
+      (LogCalc.realWith E) (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule127_listRule135Section7_3_1_v2fractional_complex :
+    CRule.HoldsFX rule127_listRule135Section7_3_1.heads rule127_listRule135Section7_3_1 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule127_listRule135Section7_3_1.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule127_listRule135Section7_3_1_reduction (Laws.offLog E) (OrderLaws.offLog E)
+        (LogCalc.offLog E) (invCalc_offLog E)
 
 theorem rule127_listRule115_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I)
     (lc : LogCalc I) (ic : InvCalc I) :
@@ -2122,8 +2144,20 @@ theorem rule127_listRule115_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderL
   subst eD1 eD2 eD3 eD4
   ring
 
-theorem rule127_listRule115_fractional_real : rule127_listRule115.HoldsF .real :=
-    rule127_listRule115_reduction Laws.real .real .real .real
+theorem rule127_listRule115_v2fractional_real :
+    CRule.HoldsFX rule127_listRule115.heads rule127_listRule115 .real :=
+  ⟨by simp [Supported, rule127_listRule115.heads], fun E _ =>
+    rule127_listRule115_reduction (Laws.realWith E) (OrderLaws.realWith E) (LogCalc.realWith E)
+      (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule127_listRule115_v2fractional_complex :
+    CRule.HoldsFX rule127_listRule115.heads rule127_listRule115 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule127_listRule115.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule127_listRule115_reduction (Laws.offLog E) (OrderLaws.offLog E) (LogCalc.offLog E)
+        (invCalc_offLog E)
 
 end
 

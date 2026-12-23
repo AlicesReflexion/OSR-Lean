@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -126,9 +127,13 @@ def rule21 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "h", "m", "n"]
+  offCutComplex := [(.app2 .mul (.var "h") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")))]
   priority := 6352
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m#21", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule21` uses, with their registered meanings. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 end
 
@@ -179,9 +184,13 @@ def rule21_listRule15 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "h") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")))]
   priority := 9927
   description := "RUBI 7.1.5 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec124_migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:15" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m#15"
+
+/-- The heads `rule21_listRule15` uses, with their registered meanings. -/
+noncomputable def rule21_listRule15.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.1.5 #2 -/
 def rule2_listRule2 : CRule where

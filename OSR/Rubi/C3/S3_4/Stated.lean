@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -37,9 +38,13 @@ def rule2 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
   independent := ["c", "d", "e", "n", "p"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 2981
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#2", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule2` uses, with their registered meanings. -/
+noncomputable def rule2.heads : List OSR.HeadSem := []
 
 def rule4 : CRule where
   id := "integration.release4173_3_4_r4"
@@ -57,9 +62,13 @@ def rule4 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 2983
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#4", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule4` uses, with their registered meanings. -/
+noncomputable def rule4.heads : List OSR.HeadSem := []
 
 def rule10 : CRule where
   id := "integration.release4173_3_4_r10"
@@ -101,9 +110,13 @@ def rule12 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p", "q"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 2990
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#12", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule12` uses, with their registered meanings. -/
+noncomputable def rule12.heads : List OSR.HeadSem := []
 
 end
 
@@ -184,9 +197,13 @@ def rule4_listRule3 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 18300
   description := "RUBI 3.4 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec192_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:3" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#3"
+
+/-- The heads `rule4_listRule3` uses, with their registered meanings. -/
+noncomputable def rule4_listRule3.heads : List OSR.HeadSem := []
 
 end
 
@@ -296,9 +313,13 @@ def rule12_listRule9 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 1030
   description := "RUBI 3.4 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:9" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#9"
+
+/-- The heads `rule12_listRule9` uses, with their registered meanings. -/
+noncomputable def rule12_listRule9.heads : List OSR.HeadSem := []
 
 end
 
@@ -439,9 +460,13 @@ def rule18 : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 203696
   description := "RUBI 3.4 #14"
   provenance := migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:14" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#14"
+
+/-- The heads `rule18` uses, with their registered meanings. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.4 #15 -/
 def rule19 : CRule where

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
@@ -1376,8 +1377,18 @@ theorem rule23_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (S : S
   subst eD1 eD2
   ring
 
-theorem rule23_fractional_real : rule23.HoldsF .real := rule23_reduction Laws.real .real .real
-    .real .real
+theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real :=
+  ⟨by simp [Supported, rule23.heads], fun E _ =>
+    rule23_reduction (Laws.realWith E) (OrderLaws.realWith E) (ScaleLaws.realWith E)
+      (LogCalc.realWith E) (CoshCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule23.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule23_reduction (Laws.offLog E) (OrderLaws.offLog E) (ScaleLaws.offLog E) (LogCalc.offLog E)
+        (CoshCalc.offLog E)
 
 end
 

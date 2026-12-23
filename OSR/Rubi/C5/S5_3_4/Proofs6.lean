@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -484,7 +485,15 @@ theorem rule138_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac :
   field_simp
   ring
 
-theorem rule138_fractional_real : rule138.HoldsF .real := rule138_reduction Laws.real .real .real
+theorem rule138_v2fractional_real : CRule.HoldsFX rule138.heads rule138 .real :=
+  ⟨by simp [Supported, rule138.heads], fun E _ =>
+    rule138_reduction (Laws.realWith E) (OrderLaws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule138_v2fractional_complex : CRule.HoldsFX rule138.heads rule138 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule138.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule138_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule139_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : ArctanCalc I) :
     AntiderivRecHoldsF I P "x" rule139.conditions rule139.body rule139.result rule139.integrals :=
@@ -567,7 +576,15 @@ theorem rule139_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac :
   field_simp
   ring
 
-theorem rule139_fractional_real : rule139.HoldsF .real := rule139_reduction Laws.real .real .real
+theorem rule139_v2fractional_real : CRule.HoldsFX rule139.heads rule139 .real :=
+  ⟨by simp [Supported, rule139.heads], fun E _ =>
+    rule139_reduction (Laws.realWith E) (OrderLaws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule139_v2fractional_complex : CRule.HoldsFX rule139.heads rule139 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule139.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule139_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
 
 end
 
