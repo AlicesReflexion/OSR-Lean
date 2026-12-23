@@ -2183,7 +2183,7 @@ theorem rule13_listRule13_reduction [CharZero 𝕜] (L : Laws I P) :
   have H4 := hc
   obtain ⟨⟨H5, H6, H7⟩, H8⟩ := hF
   have hp3 := L.shift (v := I.tan (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.tan (c + d * x)) n * (I.tan (c + d * x))⁻¹) 1 (-1) H7 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp3.2, and_true]
   refine ⟨⟨⟨⟨H5, (L.fn.sec_of _ (L.fn.tan_ne _ H6))⟩, H6, hp3.1⟩, ⟨⟨H5, (L.fn.sec_of _ (L.fn.tan_ne _ H6))⟩, H6, hp3.1⟩, H8⟩, ⟨H4, H4⟩, ?_⟩
   refine eq_of_relation ((-(P.pow (e + f * x) m * P.pow (I.tan (c + d * x)) n)) / (I.tan (c + d * x) * (a + b * I.sin (c + d * x)))) (L.fn.tan_sec (c + d * x)) ?_
@@ -2216,7 +2216,7 @@ theorem rule14_listRule14_reduction [CharZero 𝕜] (L : Laws I P) :
   have H4 := hc
   obtain ⟨⟨H5, H6, H7⟩, H8⟩ := hF
   have hp3 := L.shift (v := I.fn .cot (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .cot (c + d * x)) n * (I.fn .cot (c + d * x))⁻¹) 1 (-1) H7 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp3.2, and_true]
   refine ⟨⟨⟨⟨H5, (L.fn.csc_of _ (L.fn.cot_ne _ H6))⟩, H6, hp3.1⟩, ⟨⟨H5, (L.fn.csc_of _ (L.fn.cot_ne _ H6))⟩, H6, hp3.1⟩, H8⟩, ⟨H4, H4⟩, ?_⟩
   refine eq_of_relation ((-(P.pow (I.fn .cot (c + d * x)) n * P.pow (e + f * x) m)) / (I.fn .cot (c + d * x) * (a + b * I.cos (c + d * x)))) (L.fn.cot_csc (c + d * x)) ?_
@@ -2249,7 +2249,7 @@ theorem rule21_listRule21_reduction [CharZero 𝕜] (L : Laws I P) :
   have H3 := hc
   obtain ⟨⟨H5, H6, H7⟩, H8⟩ := hF
   have hp3 := L.shift (v := I.fn .csc (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .csc (c + d * x)) n * (I.fn .csc (c + d * x))⁻¹) 1 (-1) H7 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp3.2, and_true]
   refine ⟨⟨⟨H5, H6, H7⟩, ⟨H5, H6, hp3.1⟩, H8⟩, ⟨H3, H3⟩, ?_⟩
   refine eq_of_relation ((P.pow (I.fn .csc (c + d * x)) n * P.pow (e + f * x) m * b) / (a * (a + b * I.sin (c + d * x)))) (L.fn.sin_csc (c + d * x)) ?_

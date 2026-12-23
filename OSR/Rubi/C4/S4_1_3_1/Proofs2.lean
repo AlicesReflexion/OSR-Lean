@@ -1357,7 +1357,6 @@ theorem rule26_reduction [CharZero 𝕜] (L : Laws I P) (W : SineEdge I) :
   obtain rfl : b = X2 ^ 2 / X1 := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
   obtain rfl : c = -(d * X1) + X3 ^ 2 := by linear_combination -hs2
   field_simp
-  field_simp
   ring
 
 theorem rule26_fractional_real : rule26.HoldsF .real := rule26_reduction Laws.real .real

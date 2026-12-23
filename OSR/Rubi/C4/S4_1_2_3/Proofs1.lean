@@ -1368,17 +1368,30 @@ theorem rule22_source_reduction [CharZero 𝕜] (L : Laws I P) :
   subst eD1
   ring
 
+/-- The zeros of `c + d sin (e + f x)` are isolated, unless this is 0 for all `x`. -/
+theorem rule22_source_isolated (C : FunCalc I) :
+    ExcludedIsolatedF I P "x" rule22_source.conditions rule22_source.body rule22_source.excluded := by
+  intro env hcs t _ e he
+  obtain rfl := List.mem_singleton.1 he
+  have h1 := hcs _ (List.mem_of_getElem? (i := 0) rfl)
+  have h2 := hcs _ (List.mem_of_getElem? (i := 1) rfl)
+  simp only [CondF, DefinedF, evalF, true_and, Int.cast_zero, ne_eq] at h1 h2
+  have h : ∀ᶠ v in 𝓝[≠] t, env "c" + env "d" * I.sin (env "e" + env "f" * v) ≠ 0 := by
+    by_cases hd : env "d" = 0
+    · exact .of_forall fun v => by rw [hd, zero_mul, add_zero]; tauto
+    by_cases hf : env "f" = 0
+    · exact .of_forall fun v => by rw [hf, zero_mul, add_zero]; tauto
+    exact C.sine_sum_isolated _ _ hd hf t
+  refine h.mono fun v hv => ⟨by simp [DefinedF], ?_⟩
+  simpa [evalF] using hv
+
 theorem rule22_source_v2fractional_real : CRule.HoldsFX rule22_source.heads rule22_source .real :=
-  ⟨by simp [Supported, rule22_source.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.realWith E) (by decide) (by decide) (by decide)
-    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl)),
-      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl))⟩,
-    ((rule22_source_reduction (Laws.realWith E)).away_one _)⟩⟩
+  ⟨by simp [Supported, rule22_source.heads], fun E _ => ⟨rule22_source_isolated (FunCalc.realWith E),
+    (rule22_source_reduction (Laws.realWith E)).away_one _⟩⟩
 
 theorem rule22_source_v2fractional_complex : CRule.HoldsFX rule22_source.heads rule22_source .complex :=
-  ⟨by simp [Supported, rule22_source.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.complexWith E) (by decide) (by decide) (by decide)
-    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 6) rfl)),
-      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl))⟩,
-    ((rule22_source_reduction (Laws.complexWith E)).away_one _)⟩⟩
+  ⟨by simp [Supported, rule22_source.heads], fun E _ => ⟨rule22_source_isolated (FunCalc.complexWith E),
+    (rule22_source_reduction (Laws.complexWith E)).away_one _⟩⟩
 
 end
 
@@ -1495,7 +1508,6 @@ theorem rule20_source_reduction [CharZero 𝕜] (L : Laws I P) :
   generalize I.root (c + d * X1) 2 = X3 at *
   obtain rfl : a = -(b * X1) + X2 ^ 2 := by linear_combination -hs1
   field_simp
-  ring
 
 theorem rule20_source_fractional_real : rule20_source.HoldsF .real := rule20_source_reduction Laws.real
 

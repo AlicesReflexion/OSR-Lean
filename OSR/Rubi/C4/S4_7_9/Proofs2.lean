@@ -1034,16 +1034,6 @@ theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
     simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
   have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have hka : k < 1 → k < 0 := by omega
-  have hkb : k + -1 < 0 → k < 0 := by omega
-  have hkc : k + 1 < 0 → k < 0 := by omega
-  have hkd : k ≤ 0 → k < 0 := by omega
-  have hke : k < -1 → k < 0 := by omega
-  have hqa : q < 1 → q < 0 := by omega
-  have hqb : q + -1 < 0 → q < 0 := by omega
-  have hqc : q + 1 < 0 → q < 0 := by omega
-  have hqd : q ≤ 0 → q < 0 := by omega
-  have hqe : q < -1 → q < 0 := by omega
   have en1 : intValue? (env "n" + -1) = some (k - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
   have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
@@ -1064,7 +1054,7 @@ theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
     · filter_upwards [hF] with w hw
       obtain ⟨hsw, hDw⟩ := hD w hw
       simp [Defined, eval, Interp.real, hkm, ep1, en1, Toolkit.intValue_real_neg_one, hsw] at hDw ⊢
-      try tauto
+      try grind
   · filter_upwards with w
     simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
   · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
@@ -1143,16 +1133,6 @@ theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
     simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
   have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have hka : k < 1 → k < 0 := by omega
-  have hkb : k + -1 < 0 → k < 0 := by omega
-  have hkc : k + 1 < 0 → k < 0 := by omega
-  have hkd : k ≤ 0 → k < 0 := by omega
-  have hke : k < -1 → k < 0 := by omega
-  have hqa : q < 1 → q < 0 := by omega
-  have hqb : q + -1 < 0 → q < 0 := by omega
-  have hqc : q + 1 < 0 → q < 0 := by omega
-  have hqd : q ≤ 0 → q < 0 := by omega
-  have hqe : q < -1 → q < 0 := by omega
   have en1 : intValue? (env "n" + -1) = some (k - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
   have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
@@ -1174,7 +1154,7 @@ theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
     · filter_upwards [hF] with w hw
       obtain ⟨hsw, hDw⟩ := hD w hw
       simp [Defined, eval, Interp.complex, hkm, ep1, en1, Toolkit.intValue_complex_neg_one, hsw] at hDw ⊢
-      try tauto
+      try grind
   · filter_upwards with w
     simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hl]
   · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
@@ -1266,13 +1246,6 @@ theorem rule29_nondegenerate_real : rule29_nondegenerate.Holds .real := by
     simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
   have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have hka : k < 1 → k < 0 := by omega
-  have hkb : k + -1 < 0 → k < 0 := by omega
-  have hkc : k + 1 < 0 → k < 0 := by omega
-  have hkd : k ≤ 0 → k < 0 := by omega
-  have hke : k < -1 → k < 0 := by omega
-  have hqc : q + 1 < 0 → q < 0 := by omega
-  have hqe : q < -1 → q < 0 := by omega
   have en1 : intValue? (env "n" + -1) = some (k - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
   have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
@@ -1294,7 +1267,7 @@ theorem rule29_nondegenerate_real : rule29_nondegenerate.Holds .real := by
       obtain ⟨hsw, hDw⟩ := hD w hw
       simp [Defined, eval, Interp.real, hkm, hkq, hkk, en1, ep1', Toolkit.intValue_real_neg_one,
           hsw] at hDw ⊢
-      try tauto
+      try grind
   · filter_upwards with w
     simp [rule29_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
   · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
@@ -1368,13 +1341,6 @@ theorem rule29_nondegenerate_complex : rule29_nondegenerate.Holds .complex := by
     simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
   have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have hka : k < 1 → k < 0 := by omega
-  have hkb : k + -1 < 0 → k < 0 := by omega
-  have hkc : k + 1 < 0 → k < 0 := by omega
-  have hkd : k ≤ 0 → k < 0 := by omega
-  have hke : k < -1 → k < 0 := by omega
-  have hqc : q + 1 < 0 → q < 0 := by omega
-  have hqe : q < -1 → q < 0 := by omega
   have en1 : intValue? (env "n" + -1) = some (k - 1) :=
     (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
   have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
@@ -1397,7 +1363,7 @@ theorem rule29_nondegenerate_complex : rule29_nondegenerate.Holds .complex := by
       obtain ⟨hsw, hDw⟩ := hD w hw
       simp [Defined, eval, Interp.complex, hkm, hkq, hkk, en1, ep1',
           Toolkit.intValue_complex_neg_one, hsw] at hDw ⊢
-      try tauto
+      try grind
   · filter_upwards with w
     simp [rule29_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hl]
   · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
@@ -1486,10 +1452,6 @@ theorem rubi479r27Nondeg_holds (I : Interp 𝕜)
     intro hz
     have h := hc (.ne (.var "n") (.int 0)) (by simp [rule27_nondegenerate])
     simp [Cond.Holds, Defined, eval, h_n, hz] at h
-  have hj1 : j + -1 < 0 → j < 0 := by omega
-  have hj2 : j < 1 → j < 0 := by omega
-  have hj3 : j ≤ 0 → j < 0 := by omega
-  have hj4 : j + 1 < 0 → j < 0 := by omega
   rcases hk_p : I.toInt? (env "p") with _ | l
   · exfalso
     have h := hF.self_of_nhds
@@ -1499,10 +1461,6 @@ theorem rubi479r27Nondeg_holds (I : Interp 𝕜)
     intro hz
     have h := hc (.ne (.var "p") (.int 0)) (by simp [rule27_nondegenerate])
     simp [Cond.Holds, Defined, eval, h_p, hz] at h
-  have hl1 : l + -1 < 0 → l < 0 := by omega
-  have hl2 : l < 1 → l < 0 := by omega
-  have hl3 : l ≤ 0 → l < 0 := by omega
-  have hl4 : l + 1 < 0 → l < 0 := by omega
   have e1 : I.toInt? (env "n" + -1 * 1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
   have e1' : I.toInt? (env "n" + -1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
   have e2 : I.toInt? (env "p" + -1 * 1) = some (l + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
@@ -1518,7 +1476,7 @@ theorem rubi479r27Nondeg_holds (I : Interp 𝕜)
       filter_upwards [hF] with w hw
       simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at hw
       simp [Defined, eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
-      first | done | tauto
+      first | done | grind
   · exact Eventually.of_forall fun w => by simp [rule27_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, hb0]
   · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -1600,16 +1558,11 @@ theorem rubi479r30Nondeg_holds (I : Interp 𝕜)
     intro hz
     have h := hc (.ne (.var "n") (.int 0)) (by simp [rule30_nondegenerate])
     simp [Cond.Holds, Defined, eval, h_n, hz] at h
-  have hj1 : j + -1 < 0 → j < 0 := by omega
-  have hj2 : j < 1 → j < 0 := by omega
-  have hj3 : j ≤ 0 → j < 0 := by omega
-  have hj4 : j + 1 < 0 → j < 0 := by omega
   rcases hk_p : I.toInt? (env "p") with _ | l
   · exfalso
     have h := hF.self_of_nhds
     simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p] at h
   have h_p : env "p" = (l : 𝕜) := (I.toInt?_eq _ _).1 hk_p
-  have hl4 : l + 1 < 0 → l < 0 := by omega
   have e1 : I.toInt? (env "n" + -1 * 1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
   have e1' : I.toInt? (env "n" + -1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
   have e2 : I.toInt? (env "p" + 1) = some (l + 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
@@ -1624,7 +1577,7 @@ theorem rubi479r30Nondeg_holds (I : Interp 𝕜)
       filter_upwards [hF] with w hw
       simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at hw
       simp [Defined, eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
-      first | done | tauto
+      first | done | grind
   · exact Eventually.of_forall fun w => by simp [rule30_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, ha0]
   · simp only [rule30_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -1688,9 +1641,9 @@ theorem rule27_listRule27_reduction [CharZero 𝕜] (L : Laws I P) :
   have H4 := hc
   obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
   have hp4 := L.shift (v := I.cos (c + d * x)) (e := p + -1 * 1) (r := P.pow (I.cos (c + d * x)) p * (I.cos (c + d * x))⁻¹) 1 (-1) H6 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   have hp5 := L.shift (v := I.tan (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.tan (c + d * x)) n * (I.tan (c + d * x))⁻¹) 1 (-1) H8 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp4.2, hp5.2, and_true]
   refine ⟨⟨⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H4, H4⟩, ?_⟩
   refine eq_of_relation ((-(P.pow (I.cos (c + d * x)) p * P.pow (e + f * x) m * P.pow (I.tan (c + d * x)) n)) / (I.tan (c + d * x) * (a + b * I.sin (c + d * x)))) (L.fn.tan_eq (c + d * x)) ?_
@@ -1725,9 +1678,9 @@ theorem rule28_listRule28_reduction [CharZero 𝕜] (L : Laws I P) :
   have H4 := hc
   obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
   have hp4 := L.shift (v := I.sin (c + d * x)) (e := p + -1 * 1) (r := P.pow (I.sin (c + d * x)) p * (I.sin (c + d * x))⁻¹) 1 (-1) H6 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   have hp5 := L.shift (v := I.fn .cot (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .cot (c + d * x)) n * (I.fn .cot (c + d * x))⁻¹) 1 (-1) H8 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp4.2, hp5.2, and_true]
   refine ⟨⟨⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H4, H4⟩, ?_⟩
   refine eq_of_relation ((-(P.pow (I.fn .cot (c + d * x)) n * P.pow (e + f * x) m * P.pow (I.sin (c + d * x)) p)) / (I.fn .cot (c + d * x) * (a + b * I.cos (c + d * x)))) (L.fn.cot_eq (c + d * x)) ?_
@@ -1762,9 +1715,9 @@ theorem rule29_listRule29_reduction [CharZero 𝕜] (L : Laws I P) :
   have H3 := hc
   obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
   have hp4 := L.shift (v := I.cos (c + d * x)) (e := p + 1) (r := P.pow (I.cos (c + d * x)) p * I.cos (c + d * x)) 1 (1) H6 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   have hp5 := L.shift (v := I.fn .cot (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .cot (c + d * x)) n * (I.fn .cot (c + d * x))⁻¹) 1 (-1) H8 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp4.2, hp5.2, and_true]
   refine ⟨⟨⟨⟨H5, H6⟩, H7, H8⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H3, H3⟩, ?_⟩
   refine eq_of_relation ((P.pow (I.cos (c + d * x)) p * P.pow (I.fn .cot (c + d * x)) n * P.pow (e + f * x) m * b * I.sin (c + d * x)) / (a * I.fn .cot (c + d * x) * (a + b * I.sin (c + d * x)))) (L.fn.cot_eq (c + d * x)) ?_
@@ -1799,9 +1752,9 @@ theorem rule30_listRule30_reduction [CharZero 𝕜] (L : Laws I P) :
   have H3 := hc
   obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
   have hp4 := L.shift (v := I.sin (c + d * x)) (e := p + 1) (r := P.pow (I.sin (c + d * x)) p * I.sin (c + d * x)) 1 (1) H6 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   have hp5 := L.shift (v := I.tan (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.tan (c + d * x)) n * (I.tan (c + d * x))⁻¹) 1 (-1) H8 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp4.2, hp5.2, and_true]
   refine ⟨⟨⟨⟨H5, H6⟩, H7, H8⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H3, H3⟩, ?_⟩
   refine eq_of_relation ((P.pow (e + f * x) m * P.pow (I.sin (c + d * x)) p * P.pow (I.tan (c + d * x)) n * b * I.cos (c + d * x)) / (a * I.tan (c + d * x) * (a + b * I.cos (c + d * x)))) (L.fn.tan_eq (c + d * x)) ?_
@@ -1836,7 +1789,7 @@ theorem rule31_listRule31_reduction [CharZero 𝕜] (L : Laws I P) :
   have H3 := hc
   obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
   have hp4 := L.shift (v := I.fn .csc (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .csc (c + d * x)) n * (I.fn .csc (c + d * x))⁻¹) 1 (-1) H8 rfl
-      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat])
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
   simp only [hp4.2, and_true]
   refine ⟨⟨⟨⟨H5, H6⟩, H7, H8⟩, ⟨⟨H5, H6⟩, H7, hp4.1⟩, H9⟩, ⟨H3, H3⟩, ?_⟩
   refine eq_of_relation ((P.pow (I.cos (c + d * x)) p * P.pow (I.fn .csc (c + d * x)) n * P.pow (e + f * x) m * b) / (a * (a + b * I.sin (c + d * x)))) (L.fn.sin_csc (c + d * x)) ?_
