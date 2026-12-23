@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCuts
 public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Toolkit.MathlibImports
@@ -276,6 +277,98 @@ theorem rule41_v2fractional_complex :
   ⟨supported_complex, fun E hE => rule41_holdsF
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
     (ordCalc_complexWith E)⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule30_holdsF [CharZero 𝕜] {W : 𝕜 → 𝕜} {D : Set 𝕜} {Off : 𝕜 → Prop}
+    (hP : ∀ u, P.powDefined u (1 / 2) ↔ Off u) (K : PowerCalc I P) (wc : ProductLogCalc I W D)
+    (hln : ∀ z, Off z → I.lnDefined z ∧ z ≠ 0 ∧ HasDerivAt I.ln z⁻¹ z) :
+    AntiderivHoldsUnderF I P "x" rule30.conditions (cutAway rule30.body
+      [.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])]) rule30.result := by
+  refine antiderivHoldsUnderF_cutAway hP fun env hcs t hF => ?_
+  have hd := ne_of_condF hcs "d" (by simp [rule30])
+  have ha := ne_of_condF hcs "a" (by simp [rule30])
+  have hx : ∀ᶠ v in 𝓝 t, env "a" * v ∈ D ∧ Off (W (env "a" * v)) := hF.mono fun v hv => by
+    simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom] using
+      hv.2 _ (List.mem_singleton.2 rfl)
+  obtain ⟨hD, hO⟩ := hx.self_of_nhds
+  obtain ⟨-, hW, hl⟩ := hln _ hO
+  have h1 := wc.one_add_ne _ hD
+  have ht : t ≠ 0 := right_ne_zero_of_mul (wc.arg_ne _ hD hW)
+  refine ⟨hx.mono fun v hv => ?_, ?_⟩
+  · simpa [rule30, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom, hd, hv.1] using
+      (hln _ hv.2).1
+  · have h2 := (hl.comp t ((wc.deriv _ hD hW).comp t ((hasDerivAt_id' t).const_mul
+      (env "a")))).mul_const (env "d")⁻¹
+    refine (h2.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => ?_)
+    · simp only [rule30, evalF, evalArgsF, wc.head, K.pow_neg_one, Function.update_self, ne_eq,
+        String.reduceEq, not_false_eq_true, Function.update_of_ne, Int.cast_one, Int.cast_neg]
+      have h3 : env "d" + env "d" * W (env "a" * t) ≠ 0 := by
+        rw [show env "d" + env "d" * W (env "a" * t) = env "d" * (1 + W (env "a" * t)) by ring]
+        exact mul_ne_zero hd h1
+      field_simp
+    · simp [rule30, evalF, evalArgsF, wc.head, K.pow_neg_one]
+
+theorem rule30_covers (E : Ext ℝ) (hE : E.Admits HeadSem.real [Heads.productLog]) :
+    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule30.conditions rule30.body
+      [.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])] := by
+  intro env hcs _
+  have wc := ProductLogCalc.real hE
+  have hd := ne_of_condF hcs "d" (by simp [rule30])
+  have ha := ne_of_condF hcs "a" (by simp [rule30])
+  have h1 : ∀ᶠ v in 𝓝 (env "a")⁻¹, 0 < env "a" * v :=
+    ((continuous_const.mul continuous_id).tendsto _).eventually
+      (lt_mem_nhds (by simp [ha]))
+  refine ⟨_, h1.mono fun v hv => (definedF_cutAway_real _ _).2 ?_⟩
+  have hD : -Real.exp (-1) < env "a" * v := by linarith [Real.exp_pos (-1)]
+  have hW : 0 < Heads.realProductLog (env "a" * v) := by
+    have h2 := Heads.realProductLog_mul_exp hD
+    exact pos_of_mul_pos_left (h2 ▸ hv) (Real.exp_pos _).le
+  have hv0 : v ≠ 0 := right_ne_zero_of_mul hv.ne'
+  have h3 : env "d" + env "d" * Heads.realProductLog (env "a" * v) ≠ 0 := by
+    rw [show env "d" + env "d" * Heads.realProductLog (env "a" * v) =
+      env "d" * (1 + Heads.realProductLog (env "a" * v)) by ring]
+    exact mul_ne_zero hd (by linarith)
+  constructor
+  · simp [rule30, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom, hD, hv0, h3]
+  · simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom, hD] using hW
+
+theorem rule30_v2fractional_real : CRule.HoldsFX rule30.heads rule30 .real :=
+  ⟨supported_real, fun E hE => ⟨rule30_covers E hE, rule30_holdsF half_real
+    (PowerCalc.realWith E) (ProductLogCalc.real hE)
+    fun _ hz => ⟨hz, hz.ne', Real.hasDerivAt_log hz.ne'⟩⟩⟩
+
+theorem rule30_v2fractional_complex : CRule.HoldsFX rule30.heads rule30 .complex :=
+  ⟨supported_complex, fun E hE => ⟨cutThin_within (x := "x") (by decide) fun env hcs t hF e he => by
+      obtain rfl := List.mem_singleton.1 he
+      have wc := ProductLogCalc.complex hE
+      have ha := ne_of_condF hcs "a" (by simp [rule30])
+      have hD : ∀ᶠ v in 𝓝 t, env "a" * v ∈ Heads.productLogPlane :=
+        (hF (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])) (by decide)).mono fun v hv => by
+          simpa [rule30, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.dom] using hv
+      have h0 : ∀ᶠ v in 𝓝[≠] t, v ≠ 0 := by
+        rcases eq_or_ne t 0 with rfl | h
+        · exact self_mem_nhdsWithin
+        · exact nhdsWithin_le_nhds (isOpen_ne.mem_nhds h)
+      refine ⟨fun v => Heads.complexProductLog (env "a" * v) / (env "a" * v *
+        (1 + Heads.complexProductLog (env "a" * v))) * (env "a" * 1), ?_⟩
+      filter_upwards [nhdsWithin_le_nhds hD, h0] with v hv hv0
+      have hz := mul_ne_zero ha hv0
+      have hW := wc.ne_zero _ hv hz
+      refine ⟨((wc.deriv _ hv hW).comp v ((hasDerivAt_id' v).const_mul
+        (env "a"))).congr_of_eventuallyEq (.of_forall fun u => ?_), ?_⟩
+      · simp [rule30, evalF, evalArgsF, wc.head]
+      · exact mul_ne_zero (div_ne_zero hW (mul_ne_zero hz (wc.one_add_ne _ hv))) (by simpa using ha),
+    rule30_holdsF half_complex (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
+      fun _ hz => ⟨Complex.slitPlane_ne_zero hz, Complex.slitPlane_ne_zero hz,
+        Complex.hasDerivAt_log hz⟩⟩⟩
 
 end
 

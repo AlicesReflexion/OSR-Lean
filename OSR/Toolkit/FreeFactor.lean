@@ -33,6 +33,7 @@ def abstractCond (z : String) : Cond → Cond
   | .nint a => .nint (abstractFn z a)
   | .rat a => .rat (abstractFn z a)
   | .nrat a => .nrat (abstractFn z a)
+  | .defined a => .defined (abstractFn z a)
   | .or c d => .or (abstractCond z c) (abstractCond z d)
   | c => c
 
@@ -49,7 +50,7 @@ def Abstractable (u : Expr) (z : String) : Expr → Prop
 /-- `Abstractable` for a condition. -/
 def AbstractableCond (u : Expr) (z : String) : Cond → Prop
   | .ne a b | .gt a b | .eq a b | .ge a b => Abstractable u z a ∧ Abstractable u z b
-  | .int a | .nint a | .rat a | .nrat a => Abstractable u z a
+  | .int a | .nint a | .rat a | .nrat a | .defined a => Abstractable u z a
   | .or c d => AbstractableCond u z c ∧ AbstractableCond u z d
   | .pred _ _ _ _ => False
 
@@ -122,7 +123,7 @@ theorem Abstracts.condF (S : Abstracts E u z A B) : ∀ {c : Cond}, Abstractable
   | .ne a b, h, h' | .gt a b, h, h' | .eq a b, h, h' | .ge a b, h, h' => by
     simp only [CondF, S.definedF h.1, S.definedF h.2, S.eval h.1, S.eval h.2] at h'
     exact h'
-  | .int a, h, h' | .nint a, h, h' | .rat a, h, h' | .nrat a, h, h' => by
+  | .int a, h, h' | .nint a, h, h' | .rat a, h, h' | .nrat a, h, h' | .defined a, h, h' => by
     simp only [CondF, S.definedF (e := a) h, S.eval (e := a) h] at h'
     exact h'
 

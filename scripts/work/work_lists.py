@@ -62,6 +62,7 @@ TASKS = {
     "u": "prove or refute",
 }
 LABELS = {"p": "proved", "pv": "proved", "i": "integer exponents only", "iv": "integer exponents only",
+          "pd": "proved on part of the domain",
           "r": "refuted", "u": "unproved", "x": "unsupported", "ns": "not started",
           "nm": "not yet stated"}
 

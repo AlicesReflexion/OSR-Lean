@@ -33,6 +33,7 @@ def rule14 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "q") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))) (.pow (.app2 .mul (.var "a") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))) (.int (-1))))]
   priority := 200474
   description := "RUBI 1.1.2.3 #31"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:31" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q.m#31"

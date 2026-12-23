@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_3.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
@@ -49,6 +50,26 @@ theorem rule3_v2fractional_real :
     CRule.HoldsFX rule3.heads rule3 .real :=
   ⟨polyLog_supported_real, fun E hE => rule3_holdsF (PowerCalc.realWith E) (PolyLogCalc.real hE)
     (PowerAlg.realWith E) (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule3` over ℂ, off the branch cuts. -/
+theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
+  holdsFX_offCut (by decide) polyLog_supported_complex
+    (fun E _ => cutThin_within (x := "x") (by decide) fun env hcs t hF e he => by
+      obtain rfl := List.mem_singleton.1 he
+      have hc := ne_of_condF hcs "c" (by simp [rule3])
+      have he' := ne_of_condF hcs "e" (by simp [rule3])
+      have hn := ne_of_condF hcs "n" (by simp [rule3])
+      exact ((((((Varies.var t).pow hn (by simpa [evalF] using (powDefined_of_definedF (n := "n") (.var "x") (by decide) (hF _ (by decide))))).const_mul
+        he').const_add (env "d")).const_mul hc).congr fun v => by simp [evalF, PowerExt.complexWith]))
+    fun E hE => rule3_holdsF (Laws.offLog E).pow (PolyLogCalc.offLog hE) (Laws.offLog E).alg one_sub_mem_polyLogPlane
 
 end
 

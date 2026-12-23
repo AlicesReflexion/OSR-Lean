@@ -28,6 +28,7 @@ def rule5 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.var "x"))]
   priority := 203452
   description := "RUBI 3.1.3 #2"
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#2"

@@ -32,6 +32,7 @@ def rule14 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "F") (.int 1)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.var "e") (.pow (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "n"))))]
   priority := 203732
   description := "RUBI 3.5 #7"
   provenance := migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7" "3 Logarithms/3.5 Miscellaneous logarithms.m#7"

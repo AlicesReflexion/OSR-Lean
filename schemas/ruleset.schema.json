@@ -233,7 +233,7 @@
         "pattern": { "$ref": "#/$defs/expr" },
         "replacement": { "$ref": "#/$defs/expr" },
         "conditions": {
-          "description": "Every condition must hold for the rule to apply; a consumer that cannot decide one, or does not know its symbol, must not apply the rule. osr1#away_from_zeros(lambda x. e): the rule claims nothing where e, as a function of the bound variable, is 0 or undefined; those points are isolated.",
+          "description": "Every condition must hold for the rule to apply; a consumer that cannot decide one, or does not know its symbol, must not apply the rule. osr1#away_from_zeros(lambda x. e): the rule claims nothing where e, as a function of the bound variable, is 0 or undefined; those points are isolated. osr1#off_cut_real(lambda x. e): over the real numbers the rule claims nothing near points where e is not positive, or undefined. osr1#off_cut_complex(lambda x. e): over the complex numbers the rule claims nothing near points where e is 0, a negative real number, or undefined; these points contain no open region. osr1#defined(a): a has a value; it must not be simplified to true.",
           "type": "array",
           "items": { "$ref": "#/$defs/oma" }
         },

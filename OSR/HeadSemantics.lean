@@ -253,30 +253,79 @@ noncomputable def _root_.OSR.FractionalPower.PowerExt.complexWith (E : Ext ℂ) 
   pow u p := u ^ p
   powDefined u p := u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k)
 
+/-! ### Branch cuts
+
+A result may have a function with a branch cut where the integrand has none: `ln(x)` for the
+integrand `1/x`, or `PolyLog[2, c x]`.  Such a rule lists the arguments that have to stay off the
+cut `(-∞, 0]`, for each domain (`CRule.offCutReal`, `CRule.offCutComplex`; here `x` and `1 - c x`
+for both).  Its statement has two parts:
+
+* enough is left.  Over ℂ the points left out contain no open region (`CutThin`).  Over ℝ, where a
+  cut is an interval, some open interval is left for every choice of the parameters for which the
+  integrand is defined on one (`CutCovers`);
+* the ordinary statement for the integrand `cutAway F es`, which has the value of `F` and is
+  defined where `F` is and every `e ∈ es` is off the cut (`definedF_cutAway_real`,
+  `definedF_cutAway_complex`, `evalF_cutAway`).
+
+With an empty list the statement is the ordinary one, by definition. -/
+
+/-- `F` where the expressions `es` are off the cut `(-∞, 0]`: `F + 0 e₁^(1/2) + 0 e₂^(1/2) + …`. -/
+def cutAway (F : Expr) : List Expr → Expr
+  | [] => F
+  | e :: es => .app2 .add (cutAway F es)
+      (.app2 .mul (.int 0) (.pow e (.app2 .div (.int 1) (.int 2))))
+
+/-- Over ℂ: wherever `F` is defined near `t`, there are points arbitrarily close to `t` near which
+every `e ∈ es` is off the cut. -/
+def CutThin {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+    (x : String) (cs : List Cond) (F : Expr) (es : List Expr) : Prop :=
+  ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∀ t : 𝕜,
+    (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) F) →
+      ∃ᶠ s in 𝓝 t, ∀ᶠ v in 𝓝 s, DefinedF I P (Function.update env x v) (cutAway F es)
+
+/-- Over ℝ: if `F` is defined near some point, there is a point near which it is defined and every
+`e ∈ es` is off the cut. -/
+def CutCovers {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+    (x : String) (cs : List Cond) (F : Expr) (es : List Expr) : Prop :=
+  ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) →
+    (∃ t, ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) F) →
+      ∃ s, ∀ᶠ v in 𝓝 s, DefinedF I P (Function.update env x v) (cutAway F es)
+
+/-- The rule for the integrand `cutAway r.body es`. -/
+def CRule.offCut (r : CRule) (es : List Expr) : CRule := { r with body := cutAway r.body es }
+
+/-- `CRule.HoldsShapeF` off the branch cuts `es`, of which `Enough` says that they leave enough. -/
+def CRule.HoldsOffCutF {𝕜 : Type} [NontriviallyNormedField 𝕜] (r : CRule) (I : Interp 𝕜)
+    (P : PowerExt I) (Enough : String → List Cond → Expr → List Expr → Prop) : List Expr → Prop
+  | [] => r.HoldsShapeF I P
+  | e :: es => Enough r.x r.conditions r.body (e :: es) ∧ (r.offCut (e :: es)).HoldsShapeF I P
+
 /-- **The core v2 statement in `fractional_powers/1`.** -/
 def CRule.HoldsFX (hs : List HeadSem) (r : CRule) : Domain → Prop
   | .real => Supported HeadSem.real hs ∧
       ∀ E : Ext ℝ, E.Admits HeadSem.real hs →
-        r.HoldsShapeF (Interp.real.withExt E) (PowerExt.realWith E)
+        r.HoldsOffCutF (Interp.real.withExt E) (PowerExt.realWith E)
+          (CutCovers _ (PowerExt.realWith E)) r.offCutReal
   | .complex => Supported HeadSem.complex hs ∧
       ∀ E : Ext ℂ, E.Admits HeadSem.complex hs →
-        r.HoldsShapeF (Interp.complex.withExt E) (PowerExt.complexWith E)
+        r.HoldsOffCutF (Interp.complex.withExt E) (PowerExt.complexWith E)
+          (CutThin _ (PowerExt.complexWith E)) r.offCutComplex
   | .boolean => False
 
 /-- The rule needs no core v2 statement: no core v2 constructor in its body, point, result,
-conditions and residual integrands, no shared integrals, and no excluded points. -/
+conditions and residual integrands, no shared integrals, and no excluded points or branch cuts. -/
 def CRule.isV1 (r : CRule) : Bool :=
   r.body.isV1 && r.point.isV1 && r.result.isV1 &&
     r.integrals.all (·.2.isV1) && r.substs.all (·.2.isV1) &&
     r.conditions.all Cond.isV1 && r.shape != .antiderivShared &&
-    r.excluded.isEmpty
+    r.excluded.isEmpty && r.offCutReal.isEmpty && r.offCutComplex.isEmpty
 
 /-- The head symbols a rule uses (heads, binder heads and predicate heads). -/
 def CRule.headSymbols (r : CRule) : List OMSymbol :=
   (r.body.headSymbols ++ r.point.headSymbols ++ r.result.headSymbols ++
     (r.integrals.flatMap (·.2.headSymbols)) ++ (r.substs.flatMap (·.2.headSymbols)) ++
     (r.conditions.flatMap Cond.headSymbols) ++
-    (r.excluded.flatMap Expr.headSymbols)).eraseDups
+    ((r.excluded ++ r.offCutReal ++ r.offCutComplex).flatMap Expr.headSymbols)).eraseDups
 
 end Calculus
 

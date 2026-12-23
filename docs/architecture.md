@@ -282,7 +282,7 @@ An `Interpretation` records:
 `scripts/Export.lean` checks the registry before any export:
 
 - every symbol has a single entry;
-- every CD is pinned by SHA-256;
+- every OpenMath CD is pinned by SHA-256 (`osr1`, this project's own symbols, has none);
 - every Lean constant exists;
 - every obligation is a theorem that uses the standard axioms only;
 - a `formally_related` interpretation has at least one obligation.

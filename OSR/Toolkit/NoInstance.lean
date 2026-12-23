@@ -180,6 +180,7 @@ theorem condF_realWeak (c : Cond) :
     first
       | exact fun h => ⟨hd _ h.1, hd _ h.2.1, h.2.2⟩
       | exact fun h => ⟨hd _ h.1, h.2⟩
+      | exact hd _
 
 theorem condF_realWeak_of_holds (c : Cond) :
     c.Holds (Interp.real.withExt E) env →
@@ -198,6 +199,7 @@ theorem condF_realWeak_of_holds (c : Cond) :
     first
       | exact fun h => ⟨hd _ h.1, hd _ h.2.1, by rw [hv _ h.1, hv _ h.2.1]; exact h.2.2⟩
       | exact fun h => ⟨hd _ h.1, by rw [hv _ h.1]; exact h.2⟩
+      | exact hd _
 
 end Transfer
 

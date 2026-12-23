@@ -255,6 +255,8 @@ def cond_holds(c, env, env_exact, real: bool) -> bool:
         vs = [ev(a, env, real) for a in args]
     except Undef:
         return False
+    if k == "defined":
+        return True
     a, b = vs
     if k == "neq":
         return abs(a - b) > EPS * max(1.0, abs(a), abs(b))
@@ -473,6 +475,15 @@ def near_zero(e, env, real) -> bool:
         return True
 
 
+def on_cut(e, env, real) -> bool:
+    """The expression is undefined, 0, or a negative real number at the point."""
+    try:
+        v = complex(ev(e, env, real))
+    except Undef:
+        return True
+    return v.real < 1e-9 and abs(v.imag) < 1e-9
+
+
 def screen_rule(rule, real, rng, points=10):
     lam = rule["pattern"]["arguments"][0]
     x = lam["variables"][0]["name"]
@@ -483,7 +494,10 @@ def screen_rule(rule, real, rng, points=10):
     away = [parse(c["arguments"][0]["object"]) for c in rule.get("conditions", [])
             if c["applicant"]["name"] == "away_from_zeros"]
     conds = [parse_cond(c) for c in rule.get("conditions", [])
-             if c["applicant"]["name"] != "away_from_zeros"]
+             if c["applicant"]["name"] not in ("away_from_zeros", "off_cut_real", "off_cut_complex")]
+    # branch cuts: the rule claims nothing where one of these is 0 or a negative real number
+    cuts = [parse(c["arguments"][0]["object"]) for c in rule.get("conditions", [])
+            if c["applicant"]["name"] == ("off_cut_real" if real else "off_cut_complex")]
     params = sorted((tree_vars(F, set()) | tree_vars(G, set())) - {x})
     good, tried = 0, 0
     for _ in range(150):
@@ -497,7 +511,8 @@ def screen_rule(rule, real, rng, points=10):
                 t = complex(rng.uniform(-2.5, 2.5))
             else:
                 t = complex(rng.uniform(-2, 2), rng.uniform(-2, 2))
-            if any(near_zero(e, {**env, x: t}, real) for e in away):
+            if any(near_zero(e, {**env, x: t}, real) for e in away) or any(
+                    on_cut(e, {**env, x: t}, real) for e in cuts):
                 continue
             r = check_point(F, G, holes, env, x, t, real)
             if r is None:
