@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Test the ranges of data/condition-ranges.tsv with numbers.
+
+    python3 scripts/check_ranges.py [RULE_ID ...] [--samples N]
+
+For each rule and each domain, random small parameter values are drawn.  At a few points x where
+the integrand has a value, the derivative of the result, with the integrands in place of the
+integrals that remain, is compared with the integrand.  The formula fails if they differ or if the
+result or a new integrand has no value; "has a value" is the rule of OSR/Interp.lean.
+
+A condition is wrong if the formula fails although all conditions hold, and a range is not exact if
+the formula holds although a condition fails (and the integrand is not 0).  Both are printed with
+the values.  This is a test with samples, not a proof.  It needs mpmath.
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+import random
+import re
+import sys
+
+import mpmath as mp
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import state_rubi_rules as st  # noqa: E402
+
+mp.mp.dps = 30
+TOL = mp.mpf(10) ** -12
+
+
+class NoValue(Exception):
+    pass
+
+
+def near(u, v) -> bool:
+    return abs(u - v) <= TOL * (1 + abs(u) + abs(v))
+
+
+def is_int(u) -> bool:
+    return abs(mp.im(u)) < TOL and near(mp.re(u), mp.nint(mp.re(u)))
+
+
+def slit(u) -> bool:
+    return mp.re(u) > TOL or abs(mp.im(u)) > TOL
+
+
+class Domain:
+    def __init__(self, name: str):
+        self.name, self.real = name, name == "real"
+
+    def ordered(self, u, v) -> bool:
+        return abs(mp.im(u)) < TOL and abs(mp.im(v)) < TOL
+
+    def lt(self, u, v) -> bool:
+        return self.ordered(u, v) and mp.re(v) - mp.re(u) > TOL
+
+    def power(self, u, p):
+        zero = abs(u) < TOL
+        if not (mp.re(u) > TOL if self.real else slit(u)) and (zero or not is_int(p)):
+            raise NoValue
+        return mp.power(u, int(mp.nint(mp.re(p)))) if is_int(p) else mp.power(u, p)
+
+    def root(self, u, n):
+        if not near(n, 2) or (mp.re(u) < -TOL if self.real else not slit(u) and abs(u) > TOL):
+            raise NoValue
+        return mp.sqrt(u) if abs(u) > TOL else mp.mpf(0)
+
+
+NONZERO = {"tan": mp.cos, "sec": mp.cos, "csc": mp.sin, "cot": mp.sin, "csch": mp.sinh, "coth": mp.sinh}
+FUNCTIONS = {n: getattr(mp, n) for n in ("sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "sech",
+                                        "csch", "coth", "exp")} | {"arctan": mp.atan, "neg": lambda u: -u, "arcsin": mp.asin,
+                                                    "arccos": mp.acos, "arcsinh": mp.asinh, "arccosh": mp.acosh,
+                                                    "arctanh": mp.atanh}
+# Where the inverse functions have a value, over ℝ and over ℂ, as in OSR/Interp.lean.
+INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
+           "arccos": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
+           "arcsinh": (lambda u: True, lambda u: slit(u ** 2 + 1)),
+           "arccosh": (lambda u: u >= 1, lambda u: slit(u - 1)),
+           "arctanh": (lambda u: abs(u) < 1, lambda u: slit(1 + u) and slit(1 - u)),
+           "arctan": (lambda u: True, lambda u: not near(u, 1j) and not near(u, -1j))}
+HEADS = {"Erf": mp.erf, "Erfi": mp.erfi, "ProductLog": mp.lambertw,
+         "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1}
+
+
+def value(e, env, D: Domain):
+    k = e[0]
+    if k == "var":
+        return env[e[1]]
+    if k == "int":
+        return mp.mpf(e[1])
+    if k == "pi":
+        return mp.pi
+    if k == "app1":
+        u = value(e[2], env, D)
+        if e[1] in NONZERO and abs(NONZERO[e[1]](u)) < TOL:
+            raise NoValue
+        if e[1] == "ln":
+            if abs(u) < TOL or D.real and mp.re(u) < 0:
+                raise NoValue
+            return mp.log(u)
+        if e[1] in INVERSE and not INVERSE[e[1]][0 if D.real else 1](mp.re(u) if D.real else u):
+            raise NoValue
+        return FUNCTIONS[e[1]](u)
+    if k == "app2":
+        u, v = value(e[2], env, D), value(e[3], env, D)
+        return {"add": lambda: u + v, "sub": lambda: u - v, "mul": lambda: u * v,
+                "root": lambda: D.root(u, v)}[e[1]]()
+    if k == "pow":
+        u, p = value(e[1], env, D), value(e[2], env, D)
+        if e[2][0] == "int" and e[2][1] >= 0:
+            return u ** e[2][1]
+        return D.power(u, p)
+    if k == "head":
+        name, args = e[1].rsplit("#", 1)[-1], [value(a, env, D) for a in e[2]]
+        if name == "ProductLog" and abs(mp.im(args[0])) < TOL and mp.re(args[0]) <= -mp.exp(-1):
+            raise NoValue
+        return HEADS[name](*args)
+    raise ValueError(f"no value for {e}")
+
+
+def holds(c, env, D: Domain) -> bool:
+    if c[0] == "or":
+        return holds(c[1], env, D) or holds(c[2], env, D)
+    try:
+        us = [value(e, env, D) for e in c[1:]]
+    except NoValue:
+        return False
+    u, v = us[0], us[-1]
+    return {"ne": lambda: not near(u, v), "eq": lambda: near(u, v), "gt": lambda: D.lt(v, u),
+            "ge": lambda: D.lt(v, u) or near(u, v), "int": lambda: is_int(u), "nint": lambda: not is_int(u),
+            "rat": lambda: True, "nrat": lambda: False}[c[0]]()
+
+
+def formula(d, env, points, D: Domain) -> bool | None:
+    """Whether the formula holds at the points; None if the integrand has no value there or is 0."""
+    x, seen = d["x"], False
+    for t in points:
+        try:
+            F = value(d["body"], env | {x: t}, D)
+        except NoValue:
+            continue
+        if abs(F) < TOL:
+            continue
+        seen = True
+        try:
+            I0 = {h: mp.mpf(0) for h, _ in d["integrals"]}
+            dG = mp.diff(lambda s: value(d["result"], env | {x: s} | I0, D), t)
+            base = value(d["result"], env | {x: t} | I0, D)
+            for h, H in d["integrals"]:
+                dG += value(H, env | {x: t}, D) * (value(d["result"], env | {x: t} | I0 | {h: mp.mpf(1)}, D) - base)
+        except (NoValue, ZeroDivisionError):
+            return False
+        if abs(dG - F) > mp.mpf(10) ** -8 * (1 + abs(F)):
+            return False
+    return True if seen else None
+
+
+def names(e, out: dict) -> dict:
+    if isinstance(e, tuple):
+        if e[0] == "var":
+            out[e[1]] = None
+        for a in e[1:]:
+            names(a, out)
+    elif isinstance(e, list):
+        for a in e:
+            names(a, out)
+    return out
+
+
+def rule_data(rule: str, layout: dict, lists: tuple) -> dict:
+    text = st.stated_rule(layout[rule])[1]
+    if "legacyId" not in text:
+        text = st.stated_rule(layout[rule.removesuffix("_nondegenerate")])[1]
+    legacy = re.search(r'legacyId := some "([^"]*)"', text)[1]
+    where, n = legacy.split(":", 1)[1].rsplit(":", 1)
+    src = lists[1][(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@") else lists[0][(where, int(n))]
+    return st.translate_rule(src[1:], legacy, rule)
+
+
+def solve(d, env, D: Domain, rng) -> None:
+    """Make some of the equations u = v hold, by the value of a parameter they are linear in."""
+    for c in d["conditions"]:
+        if c[0] != "eq" or c[1] == c[2] or rng.random() < 0.2:
+            continue
+        vs = list(names(c, {}))
+        rng.shuffle(vs)
+        for v in vs:
+            try:
+                f = [value(c[1], env | {v: mp.mpf(k)}, D) - value(c[2], env | {v: mp.mpf(k)}, D) for k in (0, 1, 2)]
+            except NoValue:
+                continue
+            if near(f[2] - f[1], f[1] - f[0]) and not near(f[1], f[0]):
+                env[v] = -f[0] / (f[1] - f[0])
+                break
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("rules", nargs="*")
+    ap.add_argument("--samples", type=int, default=400)
+    a = ap.parse_args()
+    layout = {c[0]: c for c in (l.rstrip("\n").split("\t") for l in (
+        st.ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()) if len(c) > 4}
+    lists = tuple(st.load_tsv_index(st.ROOT / "data" / f) for f in ("rubi-rules.tsv", "rubi-release-rules.tsv"))
+    bad = 0
+    for rule in a.rules or st.RANGES:
+        d = rule_data(rule, layout, lists)
+        claims = next((r[2:4] for r in st.RANGES[rule] if r[0] == "*"), ("-", "-"))
+        used = [d["body"], d["result"], *[list(c) for c in d["conditions"]], *[H for _, H in d["integrals"]]]
+        holes = {h for h, _ in d["integrals"]}
+        vs = [v for v in names([u if isinstance(u, tuple) else list(u) for u in used], {}) if v != d["x"] and v not in holes]
+        for D, claim in zip((Domain("real"), Domain("complex")), claims):
+            rng, count = random.Random(1), {"ok": 0, "outside": 0}
+            wrong, wider = [], []
+            pool = [mp.mpf(k) / 2 for k in (-6, -4, -3, -2, -2, -1, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6)]
+            if not D.real:
+                pool += [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
+            points = [mp.mpf(s) for s in ("0.37", "1.71", "-0.63")] + ([] if D.real else [mp.mpc("0.4", "0.9")])
+            for _ in range(a.samples):
+                env = {v: rng.choice(pool) for v in vs}
+                solve(d, env, D, rng)
+                ok = formula(d, env, points, D)
+                if ok is None:
+                    continue
+                inside = all(holds(c, env, D) for c in d["conditions"])
+                count["ok" if inside else "outside"] += 1
+                if inside != ok:
+                    (wrong if inside else wider).append({v: mp.nstr(u, 4) for v, u in env.items()})
+            print(f"{rule} {D.name}: {count['ok']} samples inside, {count['outside']} outside; claimed {claim}")
+            for text, found in (("WRONG: fails inside", wrong), ("holds outside", wider)):
+                if found:
+                    print(f"  {text} ({len(found)}): {found[0]}")
+            bad += bool(wrong) + (claim == "exact" and bool(wider))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

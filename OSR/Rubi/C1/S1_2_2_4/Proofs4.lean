@@ -461,47 +461,6 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-/-- 1.2.2.4 #85: splitting into two integrals. -/
-theorem r1224c85_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule85.conditions
-      rule85.body rule85.result
-      rule85.integrals := by
-  intro env hcs t hF
-  simp [rule85, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
-  simp only [e4] at *
-  obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ⟨hn2, ho1⟩, he1⟩ := hcs
-  have hn2 := K.ne_of_closed_neg_one hn2
-  have ho1n := oc.ne _ _ ho1
-  have hba2 := ic.root_sq _ hba.self_of_nhds
-  obtain ⟨hbba0, hbbb0⟩ :=
-    hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-  have hg1 : ¬e = 0 := by grind
-  have hdi1 : ∀ᶠ x in 𝓝 t, ¬I.root (a + b * x ^ 2 + c * x ^ 4) 2 = 0 ∨ P.powDefined
-    (I.root (a + b * x ^ 2 + c * x ^ 4) 2) (-1) := by
-    filter_upwards [hba, hbb] with x hba hbb
-    have hbb0 := hbb.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-    exact Or.inl (by grind)
-  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
-  refine ((h1.const_mul _).fun_add ((h2.const_mul _).fun_neg)).congr_deriv ?_
-  clear hba hbb h1 h2
-  generalize I.root (a + b * t ^ 2 + c * t ^ 4) 2 = z1 at *
-  generalize hz3 : d + e * t ^ 2 = z3 at *
-  generalize hw1 : b ^ 2 + -(4 * a * c) = w1 at *
-  field_simp
-  subst hw1 hz3
-  grind
-
-theorem rule85_fractional_real : rule85.HoldsF .real :=
-  r1224c85_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
-
-theorem rule85_fractional_complex : rule85.HoldsF .complex :=
-  r1224c85_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex OrdCalc.complex
-
 /-- 1.2.2.4 #86: splitting into two integrals. -/
 theorem r1224c86_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (oc : OrdCalc I) :
@@ -1562,6 +1521,41 @@ theorem rule84_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule84_nondegenerate_fractional_real : rule84_nondegenerate.HoldsF .real := rule84_nondegenerate_linear Laws.real
 
 theorem rule84_nondegenerate_fractional_complex : rule84_nondegenerate.HoldsF .complex := rule84_nondegenerate_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_2_4
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_2_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule85_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule85.conditions rule85.body rule85.result rule85.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule85, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  have h2e : 2 * e ≠ 0 := mul_ne_zero two_ne_zero hc
+  refine ⟨⟨⟨h1, hs⟩, h1, h2⟩, ⟨h2e, h2e⟩, ?_⟩
+  generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = s at *
+  field_simp
+  ring
+
+theorem rule85_fractional_real : rule85.HoldsF .real := rule85_linear Laws.real
+
+theorem rule85_fractional_complex : rule85.HoldsF .complex := rule85_linear Laws.complex
 
 end
 

@@ -305,9 +305,8 @@ def rule15 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.const .pi) (.var "c")) (.int 2)) (.head ⟨"rubi1", "Erfi"⟩ (.args [(.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1))))]))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.int (-1))))
   independent := ["c", "a", "b", "d"]
-  conditions := [.gt (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.app2 .root (.var "c") (.int 2)) (.int 0)]
   priority := 208056
   description := "RUBI 8.9 #15"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:15" "8 Special functions/8.9 Product logarithm function.m#15"
@@ -322,9 +321,8 @@ def rule16 : CRule where
   body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.app2 .add (.var "d") (.app2 .mul (.var "d") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi)) (.var "c")) (.int 2)) (.head ⟨"rubi1", "Erf"⟩ (.args [(.app2 .mul (.app2 .root (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1))))]))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.int (-1))))
   independent := ["c", "a", "b", "d"]
-  conditions := [.gt (.int 0) (.var "c"),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int 0)]
   priority := 208057
   description := "RUBI 8.9 #16"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:16" "8 Special functions/8.9 Product logarithm function.m#16"

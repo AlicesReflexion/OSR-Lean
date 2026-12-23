@@ -202,98 +202,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-/-- 1.2.2.2 #r1222c31: factoring the quartic over `ℝ`. -/
-theorem rule31_fractional_real : rule31.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule31.conditions
-    rule31.body rule31.result
-      rule31.integrals
-  intro env hcs t hF
-  simp [rule31, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, -, -, hd⟩ := hcs
-  obtain ⟨c0, hq, hr, hf⟩ := quartic hd
-  have hs : ∀ᶠ x in 𝓝 t, 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, m + -1 = k := h1.mono fun x h => by
-    simpa using shift_r (-1) h
-  have hA : ∀ᶠ x in 𝓝 t, √(a * c⁻¹) + -(√(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x) + x ^ 2 ≠ 0 ∧
-      √(a * c⁻¹) + √(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x + x ^ 2 ≠ 0 := by
-    filter_upwards [h2] with x h
-    have h := Toolkit.base_ne_zero_of_neg_one_power id h
-    rw [hf] at h
-    exact mul_ne_zero_iff.1 (right_ne_zero_of_mul h)
-  have r0 := (Real.sqrt_pos.2 hr).ne'
-  refine ⟨⟨⟨hs, ⟨⟨Or.inl c0, hq⟩, ⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, hA.mono fun x h => Or.inl
-    h.1⟩,
-    hs, ⟨⟨Or.inl c0, hq⟩, ⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, hA.mono fun x h => Or.inl h.2⟩,
-      fun Φ i1 i2 => ⟨⟨⟨⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, Or.inl ⟨c0, r0⟩⟩, ?_⟩⟩
-  refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
-  obtain ⟨n1, n2⟩ := hA.self_of_nhds
-  have t0 := Toolkit.base_ne_zero_of_powDefined h1.self_of_nhds
-  have hp : PowerExt.real.pow t m = PowerExt.real.pow t (m + -1) * t ^ 1 :=
-    PowerCalc.real.pow_eq (p := m + -1) 1 t0 (by push_cast; ring)
-  rw [hp, hf]
-  generalize √(2 * √(a * c⁻¹) + -(b * c⁻¹)) = r at *
-  generalize √(a * c⁻¹) = q at *
-  generalize PowerExt.real.pow t (m + -1) = W
-  clear i1 i2 hf hA
-  generalize hX : q + -(r * t) + t ^ 2 = X at *
-  generalize hY : q + r * t + t ^ 2 = Y at *
-  field_simp
-  rw [← hX, ← hY]
-  ring
-
-/-- 1.2.2.2 #r1222c30: factoring the quartic over `ℝ`. -/
-theorem rule30_fractional_real : rule30.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule30.conditions
-    rule30.body rule30.result
-      rule30.integrals
-  intro env hcs t hF
-  simp [rule30, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, -, -, hd⟩ := hcs
-  obtain ⟨c0, hq, hr, hf⟩ := quartic hd
-  have hs : ∀ᶠ x in 𝓝 t, 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, m + -3 = k := h1.mono fun x h => by
-    simpa using shift_r (-3) h
-  have hA : ∀ᶠ x in 𝓝 t, √(a * c⁻¹) + -(√(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x) + x ^ 2 ≠ 0 ∧
-      √(a * c⁻¹) + √(2 * √(a * c⁻¹) + -(b * c⁻¹)) * x + x ^ 2 ≠ 0 := by
-    filter_upwards [h2] with x h
-    have h := Toolkit.base_ne_zero_of_neg_one_power id h
-    rw [hf] at h
-    exact mul_ne_zero_iff.1 (right_ne_zero_of_mul h)
-  have r0 := (Real.sqrt_pos.2 hr).ne'
-  refine ⟨⟨⟨⟨hs, ⟨Or.inl c0, hq⟩, ⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩,
-    ⟨⟨Or.inl c0, hq⟩, ⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, hA.mono fun x h => Or.inl h.2⟩,
-    ⟨hs, ⟨Or.inl c0, hq⟩, ⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩,
-      ⟨⟨Or.inl c0, hq⟩, ⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, hA.mono fun x h => Or.inl h.1⟩, fun Φ
-      i1 i2 => ⟨⟨⟨⟨⟨Or.inl c0, hq⟩, Or.inl c0⟩, hr.le⟩, Or.inl ⟨c0, r0⟩⟩, ?_⟩⟩
-  refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
-  obtain ⟨n1, n2⟩ := hA.self_of_nhds
-  have t0 := Toolkit.base_ne_zero_of_powDefined h1.self_of_nhds
-  have hp : PowerExt.real.pow t m = PowerExt.real.pow t (m + -3) * t ^ 3 :=
-    PowerCalc.real.pow_eq (p := m + -3) 3 t0 (by push_cast; ring)
-  rw [hp, hf]
-  generalize √(2 * √(a * c⁻¹) + -(b * c⁻¹)) = r at *
-  generalize √(a * c⁻¹) = q at *
-  generalize PowerExt.real.pow t (m + -3) = W
-  clear i1 i2 hf hA
-  generalize hX : q + -(r * t) + t ^ 2 = X at *
-  generalize hY : q + r * t + t ^ 2 = Y at *
-  field_simp
-  rw [← hX, ← hY]
-  ring
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
@@ -863,6 +771,102 @@ theorem rule28_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
 theorem rule28_fractional_real : rule28.HoldsF .real := rule28_reduction Laws.real .real
 
 theorem rule28_fractional_complex : rule28.HoldsF .complex := rule28_reduction Laws.complex .complex
+
+end
+
+end OSR.Rubi.S1_2_2_2
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_2_2
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule30_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule30, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hd, hr0⟩ := hc
+  obtain ⟨⟨⟨hc0, hq⟩, -⟩, hr⟩ := id hd
+  obtain ⟨hm, hF⟩ := hF
+  have hs1 := L.root_sq _ hq
+  have hs2 := L.root_sq _ hr
+  have hm' := L.shift 1 (-3) hm rfl (e := m + -1 * 3) (by push_cast; ring) rfl
+  generalize I.root (2 * I.root (a * c⁻¹) 2 + -1 * b * c⁻¹) 2 = r at *
+  generalize I.root (a * c⁻¹) 2 = q at *
+  have hf : a + b * x ^ 2 + c * x ^ 4 = c * ((q + -1 * r * x + x ^ 2) * (q + r * x + x ^ 2)) := by
+    have h1 : c * (a * c⁻¹) = a := by field_simp
+    have h2 : c * (b * c⁻¹) = b := by field_simp
+    linear_combination -h1 - x ^ 2 * h2 - c * hs1 + c * x ^ 2 * hs2
+  rw [hf] at hF ⊢
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hF)
+  have h2c := mul_ne_zero (mul_ne_zero two_ne_zero hc0) hr0
+  refine ⟨?_, ⟨⟨hd, h2c⟩, hd, h2c⟩, ?_⟩
+  · exact ⟨⟨⟨hm'.1, ⟨hc0, hq⟩, hd⟩, ⟨⟨hc0, hq⟩, hd⟩, hf2⟩, ⟨hm'.1, ⟨hc0, hq⟩, hd⟩, ⟨⟨hc0, hq⟩, hd⟩, hf1⟩
+  have hx := L.pow.ne_zero _ _ hm
+  rw [hm'.2]
+  clear hd h2c hs1 hs2 hf hm' hF hm
+  generalize P.pow x m = X at *
+  generalize e1 : q + -1 * r * x + x ^ 2 = D1 at *
+  generalize e2 : q + r * x + x ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule30_fractional_real : rule30.HoldsF .real := rule30_linear Laws.real
+
+theorem rule30_fractional_complex : rule30.HoldsF .complex := rule30_linear Laws.complex
+
+theorem rule31_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule31.conditions rule31.body rule31.result rule31.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule31, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hd, hr0⟩ := hc
+  obtain ⟨⟨⟨hc0, hq⟩, -⟩, hr⟩ := id hd
+  obtain ⟨hm, hF⟩ := hF
+  have hs1 := L.root_sq _ hq
+  have hs2 := L.root_sq _ hr
+  have hm' := L.shift 1 (-1) hm rfl (e := m + -1 * 1) (by push_cast; ring) rfl
+  generalize I.root (2 * I.root (a * c⁻¹) 2 + -1 * b * c⁻¹) 2 = r at *
+  generalize I.root (a * c⁻¹) 2 = q at *
+  have hf : a + b * x ^ 2 + c * x ^ 4 = c * ((q + -1 * r * x + x ^ 2) * (q + r * x + x ^ 2)) := by
+    have h1 : c * (a * c⁻¹) = a := by field_simp
+    have h2 : c * (b * c⁻¹) = b := by field_simp
+    linear_combination -h1 - x ^ 2 * h2 - c * hs1 + c * x ^ 2 * hs2
+  rw [hf] at hF ⊢
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (right_ne_zero_of_mul hF)
+  have h2c := mul_ne_zero (mul_ne_zero two_ne_zero hc0) hr0
+  refine ⟨?_, ⟨⟨hd, h2c⟩, hd, h2c⟩, ?_⟩
+  · exact ⟨⟨hm'.1, ⟨⟨hc0, hq⟩, hd⟩, hf1⟩, hm'.1, ⟨⟨hc0, hq⟩, hd⟩, hf2⟩
+  have hx := L.pow.ne_zero _ _ hm
+  rw [hm'.2]
+  clear hd h2c hs1 hs2 hf hm' hF hm
+  generalize P.pow x m = X at *
+  generalize e1 : q + -1 * r * x + x ^ 2 = D1 at *
+  generalize e2 : q + r * x + x ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear Laws.real
+
+theorem rule31_fractional_complex : rule31.HoldsF .complex := rule31_linear Laws.complex
 
 end
 

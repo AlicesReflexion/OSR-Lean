@@ -720,3 +720,53 @@ theorem rule16_nondegenerate_fractional_complex : rule16_nondegenerate.HoldsF .c
 end
 
 end OSR.Rubi.S1_2_2_3
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_2_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule18_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule18, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨hc0, hr, hq⟩ := hc
+  have hs1 := L.root_sq _ hr
+  have hf : (b * 2⁻¹ + -1 * I.root (b ^ 2 + -1 * 4 * a * c) 2 * 2⁻¹ + c * x ^ 2) *
+      (b * 2⁻¹ + I.root (b ^ 2 + -1 * 4 * a * c) 2 * 2⁻¹ + c * x ^ 2) =
+        c * (a + b * x ^ 2 + c * x ^ 4) := by
+    linear_combination -(4⁻¹ : 𝕜) * hs1
+  have hf0 := mul_ne_zero_iff.1 (hf ▸ mul_ne_zero hc0 hF)
+  have h2q := mul_ne_zero two_ne_zero hq
+  refine ⟨⟨⟨hr, hf0.1⟩, hr, hf0.2⟩, ⟨⟨hr, h2q⟩, hr, h2q⟩, ?_⟩
+  have hv : a + b * x ^ 2 + c * x ^ 4 = c⁻¹ * ((b * 2⁻¹ + -1 * I.root (b ^ 2 + -1 * 4 * a * c) 2 *
+      2⁻¹ + c * x ^ 2) * (b * 2⁻¹ + I.root (b ^ 2 + -1 * 4 * a * c) 2 * 2⁻¹ + c * x ^ 2)) := by
+    rw [hf]; field_simp
+  rw [hv]
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = q at *
+  obtain ⟨hf1, hf2⟩ := hf0
+  clear hf hv hs1 h2q hF
+  generalize e1 : b * 2⁻¹ + -1 * q * 2⁻¹ + c * x ^ 2 = D1 at *
+  generalize e2 : b * 2⁻¹ + q * 2⁻¹ + c * x ^ 2 = D2 at *
+  field_simp
+  subst e1 e2
+  field_simp
+  ring
+
+theorem rule18_fractional_real : rule18.HoldsF .real := rule18_linear Laws.real
+
+theorem rule18_fractional_complex : rule18.HoldsF .complex := rule18_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_2_3

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.PowerSplit
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombinationRoots
@@ -528,21 +529,18 @@ def rule90_nondegenerate : CRule where
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0),
     .int (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))),
-    .or (.int (.var "m")) (.eq (.var "h") (.var "e")),
+    .or (.int (.var "m")) (.gt (.var "h") (.int 0)),
+    .or (.int (.var "m")) (.gt (.var "e") (.int 0)),
     .ne (.var "h") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1),
-    .gt (.var "e") (.int 0)]
+    .ne (.var "e") (.int 0)]
   priority := 203398
   description := "RUBI 2.3 #75"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:75" "2 Exponentials/2.3 Miscellaneous exponentials.m#75"
 
-theorem rule90_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P) :
+theorem rule90_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P)
+    (pos : ∀ u v p, I.lt 0 u → P.powDefined v p → P.powDefined (u * v) p)
+    (inv : ∀ u, I.lt 0 u → I.lt 0 u⁻¹) :
     AntiderivRecHoldsF I P "x" rule90_nondegenerate.conditions rule90_nondegenerate.body rule90_nondegenerate.result rule90_nondegenerate.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule90_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
@@ -552,12 +550,14 @@ theorem rule90_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P) :
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
   generalize env "g" = g, env "h" = h₀, env "m" = m, env "F" = F, env "f" = f, env "a" = a,
       env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n at *
-  obtain ⟨hq, ⟨hF1, k, hk⟩, hm, hh, -, -, -, hc0, he, -, -, he0⟩ := hc
+  obtain ⟨hq, ⟨hF1, k, hk⟩, hm, hm2, hh, hc0, he⟩ := hc
+  replace hm : (∃ j : ℤ, m = j) ∨ (I.lt 0 h₀ ∧ I.lt 0 e) :=
+    hm.elim .inl fun h => hm2.imp_right fun h' => ⟨h, h'⟩
   obtain ⟨h0, ⟨h1, h2⟩, -⟩ := hF
   have hv := L.pow.ne_zero _ _ h1
   have key : P.powDefined h₀ m ∧ P.powDefined e m ∧ P.powDefined (d + e * x) m ∧
       P.pow (g + h₀ * x) m = P.pow h₀ m * (P.pow e m)⁻¹ * P.pow (d + e * x) m := by
-    rcases hm with ⟨j, rfl⟩ | rfl
+    rcases hm with ⟨j, rfl⟩ | ⟨hh0, he0⟩
     · have q1 := L.int_pow (e := (j : 𝕜)) j hh rfl rfl
       have q2 := L.int_pow (e := (j : 𝕜)) j he rfl rfl
       have q3 := L.int_pow (e := (j : 𝕜)) j hv rfl rfl
@@ -567,9 +567,15 @@ theorem rule90_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P) :
       congr 1
       field_simp
       linear_combination hq
-    · obtain rfl : g = d := mul_left_cancel₀ he (by linear_combination hq)
-      have q := L.pow_of_pos (p := m) he0
-      exact ⟨q, q, h0, by rw [mul_inv_cancel₀ (L.pow_ne q), one_mul]⟩
+    · have hz : g + h₀ * x = h₀ * (h₀⁻¹ * (g + h₀ * x)) := (mul_inv_cancel_left₀ hh _).symm
+      have hy : d + e * x = e * (h₀⁻¹ * (g + h₀ * x)) := by
+        field_simp
+        linear_combination -hq
+      have q0 := pos _ _ _ (inv _ hh0) h0
+      obtain ⟨q1, r1⟩ := L.alg.mul_base h₀ _ m (.inr hh0) (hz ▸ h0) q0
+      obtain ⟨q2, r2⟩ := L.alg.mul_base e _ m (.inr he0) (pos _ _ _ he0 q0) q0
+      refine ⟨q1, q2, hy ▸ pos _ _ _ he0 q0, ?_⟩
+      rw [hy, r2, mul_assoc, inv_mul_cancel_left₀ (L.pow_ne q2), ← r1, ← hz]
   obtain ⟨d1, d2, d3, e1⟩ := key
   have p1 := L.exp_ln_mul (f * (a + b * I.ln (c * P.pow (d + e * x) n)) ^ 2) hF1
   have p2 := L.exp_ln_mul (a ^ 2 * f + b ^ 2 * f * I.ln (c * P.pow (d + e * x) n) ^ 2) hF1
@@ -588,7 +594,7 @@ theorem rule90_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P) :
   ring
 
 
-theorem rule90_nondegenerate_fractional_real : rule90_nondegenerate.HoldsF .real := rule90_nondegenerate_linear LnLaws.real
+theorem rule90_nondegenerate_fractional_real : rule90_nondegenerate.HoldsF .real := rule90_nondegenerate_linear LnLaws.real pos_mul_real inv_pos_real
 
 end
 

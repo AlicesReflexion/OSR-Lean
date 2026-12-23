@@ -1560,3 +1560,54 @@ theorem rule7_fractional_complex : rule7.HoldsF .complex := rule7_reduction Laws
 end
 
 end OSR.Rubi.S1_2_3_3
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_3_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule21_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule21.conditions rule21.body rule21.result rule21.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule21, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "n" = n, env "a" = a, env "c" = c, env "n2" = n2 at *
+  obtain ⟨rfl, ⟨hc0, hq⟩, hq0⟩ := hc
+  obtain ⟨hx, -, hF⟩ := hF
+  rw [L.pow_two_mul hx] at hF ⊢
+  have hs1 := L.root_sq _ hq
+  have ha : a ≠ 0 := by
+    rintro rfl
+    exact pow_ne_zero 2 hq0 (by rw [hs1]; ring)
+  generalize P.pow x n = X at *
+  generalize I.root (-1 * a * c⁻¹) 2 = q at *
+  have hs2 : c * q ^ 2 = -a := by rw [hs1]; field_simp
+  have hf : a * (a + c * X ^ 2) = (a + c * q * X) * (a + -1 * c * q * X) := by
+    linear_combination c * X ^ 2 * hs2
+  obtain ⟨hf1, hf2⟩ := mul_ne_zero_iff.1 (hf ▸ mul_ne_zero ha hF)
+  refine ⟨⟨⟨⟨⟨hc0, hq⟩, hx⟩, hf1⟩, ⟨⟨hc0, hq⟩, hx⟩, hf2⟩, ⟨⟨hc0, hq⟩, hc0, hq⟩, ?_⟩
+  have hv : a + c * X ^ 2 = a⁻¹ * ((a + c * q * X) * (a + -1 * c * q * X)) := by
+    rw [← hf]; field_simp
+  rw [hv]
+  clear hf hv hF hs1
+  generalize e1 : a + c * q * X = D1 at *
+  generalize e2 : a + -1 * c * q * X = D2 at *
+  field_simp
+  subst e1 e2
+  linear_combination (-2 * e * X) * hs2
+
+theorem rule21_fractional_real : rule21.HoldsF .real := rule21_linear Laws.real
+
+theorem rule21_fractional_complex : rule21.HoldsF .complex := rule21_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_3_3

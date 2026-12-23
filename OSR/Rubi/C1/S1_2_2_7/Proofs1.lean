@@ -64,52 +64,6 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-/-- 1.2.2.7 #17: splitting into two integrals. -/
-theorem r1227c17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule17.conditions
-      rule17.body rule17.result
-      rule17.integrals := by
-  intro env hcs t hF
-  simp [rule17, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env
-    "e" = e at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
-  simp only [e4] at *
-  obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ⟨hn2, ho1⟩, he1, hn3, ho2⟩ := hcs
-  have hn2 := K.ne_of_closed_neg_one hn2
-  have hn3 := K.ne_of_closed_neg_one hn3
-  have ho1n := oc.ne _ _ ho1
-  have ho2n := oc.ne _ _ ho2
-  have ho21n := oc.ne _ _ (oc.trans _ _ _ ho2 ho1)
-  have hba2 := ic.root_sq _ hba.self_of_nhds
-  obtain ⟨hbba0, hbbb0⟩ :=
-    hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-  have hg1 : ¬B * d + A * e = 0 := by grind
-  have hdi1 : ∀ᶠ x in 𝓝 t, ¬I.root (a + b * x ^ 2 + c * x ^ 4) 2 = 0 ∨ P.powDefined
-    (I.root (a + b * x ^ 2 + c * x ^ 4) 2) (-1) := by
-    filter_upwards [hba, hbb] with x hba hbb
-    have hbb0 := hbb.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-    exact Or.inl (by grind)
-  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
-  refine ((h1.const_mul _).fun_add ((h2.const_mul _).fun_neg)).congr_deriv ?_
-  clear hba hbb h1 h2
-  generalize I.root (a + b * t ^ 2 + c * t ^ 4) 2 = z1 at *
-  generalize hz3 : d + e * t ^ 2 = z3 at *
-  generalize hw1 : c * d ^ 2 + -(a * e ^ 2) = w1 at *
-  generalize hw2 : B * d + A * e = w2 at *
-  field_simp
-  subst hw1 hw2 hz3
-  grind
-
-theorem rule17_fractional_real : rule17.HoldsF .real :=
-  r1227c17_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
-
-theorem rule17_fractional_complex : rule17.HoldsF .complex :=
-  r1227c17_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex OrdCalc.complex
-
 /-- 1.2.2.7 #18: splitting into two integrals. -/
 theorem r1227c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (oc : OrdCalc I) :
@@ -157,84 +111,9 @@ theorem rule18_fractional_complex : rule18.HoldsF .complex :=
 
 end
 
-section
-open OSR OSR.Calculus
-
-/-- `r1227c21` with the condition `e ≠ 0`. -/
-def rule21_nondegenerate : CRule :=
-  { rule21 with
-    id := rule21.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1))))] ++ [.ne (.var "e") (.int 0)] }
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-variable [CharZero 𝕜]
-
-omit [CharZero 𝕜] in
-/-- 1.2.2.7 #21: splitting into two integrals. -/
-theorem r1227c21Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule21_nondegenerate.conditions
-      rule21_nondegenerate.body
-        rule21_nondegenerate.result
-      rule21_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule21_nondegenerate, rule21, CondF, DefinedF,
-    evalF, recEnv] at hcs hF ⊢
-  generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env
-    "e" = e at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
-  simp only [e4] at *
-  obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ⟨hn2, ho1⟩, hn3⟩ := hcs
-  have hn2 := K.ne_of_closed_neg_one hn2
-  have ho1n := oc.ne _ _ ho1
-  have hba2 := ic.root_sq _ hba.self_of_nhds
-  obtain ⟨hbba0, hbbb0⟩ :=
-    hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-  have hdi1 : ∀ᶠ x in 𝓝 t, ¬I.root (a + b * x ^ 2 + c * x ^ 4) 2 = 0 ∨ P.powDefined
-    (I.root (a + b * x ^ 2 + c * x ^ 4) 2) (-1) := by
-    filter_upwards [hba, hbb] with x hba hbb
-    have hbb0 := hbb.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
-    exact Or.inl (by grind)
-  refine ⟨by tauto, fun Φ h1 h2 => ⟨by tauto, ?_⟩⟩
-  refine ((h1.const_mul _).fun_add (h2.const_mul _)).congr_deriv ?_
-  clear hba hbb h1 h2
-  generalize I.root (a + b * t ^ 2 + c * t ^ 4) 2 = z1 at *
-  generalize hz3 : d + e * t ^ 2 = z3 at *
-  generalize hw1 : c * d ^ 2 + -(a * e ^ 2) = w1 at *
-  field_simp
-  subst hw1 hz3
-  grind
-
-theorem rule21_nondegenerate_fractional_real : rule21_nondegenerate.HoldsF .real :=
-  r1227c21Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
-
-theorem rule21_nondegenerate_fractional_complex : rule21_nondegenerate.HoldsF .complex
-  :=
-  r1227c21Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
-    OrdCalc.complex
-
-end
-
 end OSR.Rubi.S1_2_2_7
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S1_2_2_7.rule21_fractional_complex : OSR.Rubi.S1_2_2_7.rule21.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_7.rule21_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_2_7.rule21, OSR.Rubi.S1_2_2_7.rule21_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_2_7.rule21_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_2_7.rule21_fractional_real : OSR.Rubi.S1_2_2_7.rule21.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_7.rule21_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_2_7.rule21, OSR.Rubi.S1_2_2_7.rule21_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_2_7.rule21_nondegenerate_fractional_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -413,10 +292,65 @@ theorem rule12_nondegenerate_linear [CharZero 𝕜] (L : NearLaws I P) :
   subst eA eB
   ring
 
-
 theorem rule12_nondegenerate_fractional_real : rule12_nondegenerate.HoldsF .real := rule12_nondegenerate_linear NearLaws.real
 
 theorem rule12_nondegenerate_fractional_complex : rule12_nondegenerate.HoldsF .complex := rule12_nondegenerate_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_2_2_7
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_2_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule21_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule21.conditions rule21.body rule21.result rule21.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule21, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  refine ⟨⟨⟨h1, hs⟩, h1, h2⟩, ⟨hc, hc⟩, ?_⟩
+  generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = s at *
+  field_simp
+  ring
+
+theorem rule21_fractional_real : rule21.HoldsF .real := rule21_linear Laws.real
+
+theorem rule21_fractional_complex : rule21.HoldsF .complex := rule21_linear Laws.complex
+
+theorem rule17_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule17, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  refine ⟨⟨⟨h1, hs⟩, h1, h2⟩, ⟨hc, hc⟩, ?_⟩
+  generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = s at *
+  field_simp
+  ring
+
+theorem rule17_fractional_real : rule17.HoldsF .real := rule17_linear Laws.real
+
+theorem rule17_fractional_complex : rule17.HoldsF .complex := rule17_linear Laws.complex
 
 end
 

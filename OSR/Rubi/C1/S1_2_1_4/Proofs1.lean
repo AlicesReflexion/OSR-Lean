@@ -846,3 +846,79 @@ theorem rule2_fractional_complex : rule2.HoldsF .complex := rule2_linear NearLaw
 end
 
 end OSR.Rubi.S1_2_1_4
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S1_2_1_4
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule27_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule27.conditions rule27.body rule27.result rule27.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule27, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
+  obtain ⟨hc0, hr, hq⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  have hs1 := L.root_sq _ hr
+  have hf : (b + -1 * I.root (b ^ 2 + -1 * 4 * a * c) 2 + 2 * c * x) *
+      (b + I.root (b ^ 2 + -1 * 4 * a * c) 2 + 2 * c * x) = 4 * c * (a + b * x + c * x ^ 2) := by
+    linear_combination -hs1
+  have hf0 := mul_ne_zero_iff.1 (hf ▸ mul_ne_zero (mul_ne_zero (by norm_num : (4 : 𝕜) ≠ 0) hc0) hp)
+  refine ⟨⟨⟨⟨hr, h1⟩, mul_ne_zero hf0.1 hs⟩, ⟨hr, h1⟩, mul_ne_zero hf0.2 hs⟩, ⟨⟨hr, hq⟩, hr, hq⟩, ?_⟩
+  have hv : a + b * x + c * x ^ 2 = (4 * c)⁻¹ * ((b + -1 * I.root (b ^ 2 + -1 * 4 * a * c) 2 +
+      2 * c * x) * (b + I.root (b ^ 2 + -1 * 4 * a * c) 2 + 2 * c * x)) := by
+    rw [hf]; field_simp
+  rw [hv]
+  generalize I.root (d + e * x + f * x ^ 2) 2 = s at *
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = q at *
+  obtain ⟨hf1, hf2⟩ := hf0
+  clear hf hv hs1 h1 h2 hp
+  generalize e1 : b + -1 * q + 2 * c * x = D1 at *
+  generalize e2 : b + q + 2 * c * x = D2 at *
+  field_simp
+  subst e1 e2
+  ring
+
+theorem rule27_fractional_real : rule27.HoldsF .real := rule27_linear Laws.real
+
+theorem rule27_fractional_complex : rule27.HoldsF .complex := rule27_linear Laws.complex
+
+theorem rule30_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule30, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
+  obtain ⟨hr, hq⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  have h2q := mul_ne_zero two_ne_zero hq
+  refine ⟨⟨⟨hr, h1, h2⟩, hr, h1, h2⟩, ⟨⟨hr, h2q⟩, hr, h2q⟩, ?_⟩
+  generalize I.root (d + e * x + f * x ^ 2) 2 = s at *
+  generalize I.root ((c * d + -1 * a * f) ^ 2 + -1 * (b * d + -1 * a * e) * (c * e + -1 * b * f)) 2 = q at *
+  clear h2q
+  field_simp
+  ring
+
+theorem rule30_fractional_real : rule30.HoldsF .real := rule30_linear Laws.real
+
+theorem rule30_fractional_complex : rule30.HoldsF .complex := rule30_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_2_1_4

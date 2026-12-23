@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Toolkit.ErrorFunctions
@@ -513,160 +514,6 @@ theorem rule13_v2fractional_complex :
   ⟨supported_complex, fun E hE => rule13_holdsF
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)⟩
 
-theorem rule15_holdsF [CharZero 𝕜] (K : PowerCalc I P) (wc : ProductLogCalc I W D) (rc : RootCalc I)
-    {erf erfi : 𝕜 → 𝕜} (ec : ErfCalc I erf erfi)
-    (hE : ∀ z, I.ext.head ⟨"rubi1", "Erfi"⟩ [z] = erfi z ∧ I.ext.headDefined ⟨"rubi1", "Erfi"⟩ [z]) :
-    AntiderivHoldsUnderF I P "x" rule15.conditions
-      rule15.body
-      rule15.result := by
-  intro env hcs t hF
-  simp [rule15, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom,
-    K.pow_neg_one, (hE _).1, (hE _).2] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨hc0, hb, -⟩ := hcs
-  obtain ⟨⟨⟨hD, hR⟩, -⟩, hQ⟩ := hF
-  obtain ⟨hcr, hcs⟩ := rc.pos _ hc0
-  obtain ⟨hpr, hps⟩ := rc.pi_mul _ hc0
-  have hc2 := rc.sq _ hcr
-  have hrd : I.root (c * W (a + b * t)) 2 * (d + d * W (a + b * t)) ≠ 0 :=
-    hQ.self_of_nhds.elim (fun h => mul_ne_zero h.1 h.2) (K.ne_zero _ _)
-  have hr := left_ne_zero_of_mul hrd
-  have hd : d ≠ 0 := fun h => right_ne_zero_of_mul hrd (by rw [h]; ring)
-  have hr2 := rc.sq _ hR.self_of_nhds
-  have hcW : c * W (a + b * t) ≠ 0 := by rw [← hr2]; exact pow_ne_zero 2 hr
-  have hc := left_ne_zero_of_mul hcW
-  have hW := right_ne_zero_of_mul hcW
-  have hw1 := wc.one_add_ne _ hD.self_of_nhds
-  have hz := wc.arg_ne _ hD.self_of_nhds hW
-  have hexp := wc.mul_exp _ hD.self_of_nhds
-  have hq := rc.pi_ne
-  refine ⟨by tauto, ?_⟩
-  have hf : HasDerivAt (fun v => a + b * v) b t := by
-    simpa using ((hasDerivAt_id t).const_mul b).const_add a
-  have hw := chain (f := fun v => a + b * v) (wc.deriv _ hD.self_of_nhds hW) hf
-  have hu := (chain (F := fun u => I.root u 2) (f := fun v => c * W (a + b * v))
-    (rc.deriv _ hR.self_of_nhds hcW) (hw.const_mul c)).mul_const (I.root (c) 2)⁻¹
-  have H := ((chain (f := fun v => I.root (c * W (a + b * v)) 2 * (I.root (c) 2)⁻¹)
-    (ec.erfi_deriv _) hu).const_mul (I.root I.pi 2 * I.root (c) 2)).mul_const (b * c * d)⁻¹
-  rw [hps]
-  refine (H.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => by
-    beta_reduce; simp only [mul_inv]; ring)
-  have harg : (I.root (c * W (a + b * t)) 2 * (I.root (c) 2)⁻¹) ^ 2 = W (a + b * t) := by
-    rw [mul_pow, hr2, inv_pow, hc2]
-    field_simp
-  rw [harg]
-  generalize I.exp (W (a + b * t)) = e at *
-  generalize I.root (c * W (a + b * t)) 2 = r at *
-  generalize I.root (c) 2 = s at *
-  generalize I.root I.pi 2 = q at *
-  generalize W (a + b * t) = w at *
-  have hA : a + b * t = w * e := hexp.symm
-  rw [hA] at hz ⊢
-  have he := right_ne_zero_of_mul hz
-  field_simp
-
-theorem rule15_supported_real : Supported HeadSem.real rule15.heads := by
-  simp [Supported, rule15.heads, rule15.heads, Heads.erfi, Heads.productLog]
-
-theorem rule15_supported_complex : Supported HeadSem.complex rule15.heads := by
-  simp [Supported, rule15.heads, rule15.heads, Heads.erfi, Heads.productLog]
-
-theorem rule15_v2fractional_real :
-    CRule.HoldsFX rule15.heads rule15 .real := by
-  refine ⟨rule15_supported_real, fun E hE => ?_⟩
-  have h := hE Heads.erfi (by simp [rule15.heads, rule15.heads]) _ rfl
-  simp only [Ext.Gives, Heads.erfi] at h
-  exact rule15_holdsF (PowerCalc.realWith E)
-    (ProductLogCalc.real fun g hg => hE g (by simp_all [rule15.heads, rule15.heads]))
-    (RootCalc.real E) (ErfCalc.real E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
-
-theorem rule15_v2fractional_complex :
-    CRule.HoldsFX rule15.heads rule15 .complex := by
-  refine ⟨rule15_supported_complex, fun E hE => ?_⟩
-  have h := hE Heads.erfi (by simp [rule15.heads, rule15.heads]) _ rfl
-  simp only [Ext.Gives, Heads.erfi] at h
-  exact rule15_holdsF (PowerCalc.complexWith E)
-    (ProductLogCalc.complex fun g hg => hE g (by simp_all [rule15.heads, rule15.heads]))
-    (RootCalc.complex E) (ErfCalc.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
-
-theorem rule16_holdsF [CharZero 𝕜] (K : PowerCalc I P) (wc : ProductLogCalc I W D) (rc : RootCalc I)
-    {erf erfi : 𝕜 → 𝕜} (ec : ErfCalc I erf erfi)
-    (hE : ∀ z, I.ext.head ⟨"rubi1", "Erf"⟩ [z] = erf z ∧ I.ext.headDefined ⟨"rubi1", "Erf"⟩ [z]) :
-    AntiderivHoldsUnderF I P "x" rule16.conditions
-      rule16.body
-      rule16.result := by
-  intro env hcs t hF
-  simp [rule16, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom,
-    K.pow_neg_one, (hE _).1, (hE _).2] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨hc0, hb, -⟩ := hcs
-  obtain ⟨⟨⟨hD, hR⟩, -⟩, hQ⟩ := hF
-  replace hc0 := rc.neg_pos _ hc0
-  obtain ⟨hcr, hcs⟩ := rc.pos _ hc0
-  obtain ⟨hpr, hps⟩ := rc.pi_mul _ hc0
-  rw [mul_neg] at hpr hps
-  have hc2 := rc.sq _ hcr
-  have hrd : I.root (c * W (a + b * t)) 2 * (d + d * W (a + b * t)) ≠ 0 :=
-    hQ.self_of_nhds.elim (fun h => mul_ne_zero h.1 h.2) (K.ne_zero _ _)
-  have hr := left_ne_zero_of_mul hrd
-  have hd : d ≠ 0 := fun h => right_ne_zero_of_mul hrd (by rw [h]; ring)
-  have hr2 := rc.sq _ hR.self_of_nhds
-  have hcW : c * W (a + b * t) ≠ 0 := by rw [← hr2]; exact pow_ne_zero 2 hr
-  have hc := left_ne_zero_of_mul hcW
-  have hW := right_ne_zero_of_mul hcW
-  have hw1 := wc.one_add_ne _ hD.self_of_nhds
-  have hz := wc.arg_ne _ hD.self_of_nhds hW
-  have hexp := wc.mul_exp _ hD.self_of_nhds
-  have hq := rc.pi_ne
-  refine ⟨by tauto, ?_⟩
-  have hf : HasDerivAt (fun v => a + b * v) b t := by
-    simpa using ((hasDerivAt_id t).const_mul b).const_add a
-  have hw := chain (f := fun v => a + b * v) (wc.deriv _ hD.self_of_nhds hW) hf
-  have hu := (chain (F := fun u => I.root u 2) (f := fun v => c * W (a + b * v))
-    (rc.deriv _ hR.self_of_nhds hcW) (hw.const_mul c)).mul_const (I.root (-c) 2)⁻¹
-  have H := ((chain (f := fun v => I.root (c * W (a + b * v)) 2 * (I.root (-c) 2)⁻¹)
-    (ec.erf_deriv _) hu).const_mul (I.root I.pi 2 * I.root (-c) 2)).mul_const (b * c * d)⁻¹
-  rw [hps]
-  refine (H.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => by
-    beta_reduce; simp only [mul_inv]; ring)
-  have harg : -(I.root (c * W (a + b * t)) 2 * (I.root (-c) 2)⁻¹) ^ 2 = W (a + b * t) := by
-    rw [mul_pow, hr2, inv_pow, hc2]
-    field_simp
-  rw [harg]
-  generalize I.exp (W (a + b * t)) = e at *
-  generalize I.root (c * W (a + b * t)) 2 = r at *
-  generalize I.root (-c) 2 = s at *
-  generalize I.root I.pi 2 = q at *
-  generalize W (a + b * t) = w at *
-  have hA : a + b * t = w * e := hexp.symm
-  rw [hA] at hz ⊢
-  have he := right_ne_zero_of_mul hz
-  field_simp
-
-theorem rule16_supported_real : Supported HeadSem.real rule16.heads := by
-  simp [Supported, rule16.heads, rule16.heads, Heads.erf, Heads.productLog]
-
-theorem rule16_supported_complex : Supported HeadSem.complex rule16.heads := by
-  simp [Supported, rule16.heads, rule16.heads, Heads.erf, Heads.productLog]
-
-theorem rule16_v2fractional_real :
-    CRule.HoldsFX rule16.heads rule16 .real := by
-  refine ⟨rule16_supported_real, fun E hE => ?_⟩
-  have h := hE Heads.erf (by simp [rule16.heads, rule16.heads]) _ rfl
-  simp only [Ext.Gives, Heads.erf] at h
-  exact rule16_holdsF (PowerCalc.realWith E)
-    (ProductLogCalc.real fun g hg => hE g (by simp_all [rule16.heads, rule16.heads]))
-    (RootCalc.real E) (ErfCalc.real E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
-
-theorem rule16_v2fractional_complex :
-    CRule.HoldsFX rule16.heads rule16 .complex := by
-  refine ⟨rule16_supported_complex, fun E hE => ?_⟩
-  have h := hE Heads.erf (by simp [rule16.heads, rule16.heads]) _ rfl
-  simp only [Ext.Gives, Heads.erf] at h
-  exact rule16_holdsF (PowerCalc.complexWith E)
-    (ProductLogCalc.complex fun g hg => hE g (by simp_all [rule16.heads, rule16.heads]))
-    (RootCalc.complex E) (ErfCalc.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
-
 theorem rule17_holdsF (K : PowerCalc I P) (wc : ProductLogCalc I W D) (oc : OrdCalc I) :
     AntiderivRecHoldsF I P "x" rule17.conditions
       rule17.body rule17.result
@@ -823,6 +670,196 @@ theorem rule27_v2fractional_complex :
   ⟨supported_complex, fun E hE => rule27_holdsF
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
     (ordCalc_complexWith E)⟩
+
+end
+
+end OSR.Rubi.S8_9
+
+/-! ### Rules with conditions as weak as the formula allows -/
+
+namespace OSR.Rubi.S8_9
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem root_pi_mul_real (E : Ext ℝ) (u : ℝ) (h : (Interp.real.withExt E).rootDefined u 2) :
+    (Interp.real.withExt E).rootDefined ((Interp.real.withExt E).pi * u) 2 ∧
+      (Interp.real.withExt E).root ((Interp.real.withExt E).pi * u) 2 =
+        (Interp.real.withExt E).root (Interp.real.withExt E).pi 2 *
+          (Interp.real.withExt E).root u 2 :=
+  ⟨⟨h.1, mul_nonneg Real.pi_pos.le h.2⟩, Real.sqrt_mul Real.pi_pos.le u⟩
+
+theorem root_pi_mul_complex (E : Ext ℂ) (u : ℂ) (h : (Interp.complex.withExt E).rootDefined u 2) :
+    (Interp.complex.withExt E).rootDefined ((Interp.complex.withExt E).pi * u) 2 ∧
+      (Interp.complex.withExt E).root ((Interp.complex.withExt E).pi * u) 2 =
+        (Interp.complex.withExt E).root (Interp.complex.withExt E).pi 2 *
+          (Interp.complex.withExt E).root u 2 := by
+  refine ⟨⟨h.1, h.2.imp (fun h => ?_) fun h => by rw [h, mul_zero]⟩, ?_⟩
+  · change (Real.pi : ℂ) * u ∈ Complex.slitPlane
+    rcases h with h | h
+    · exact Or.inl (by simpa using mul_pos Real.pi_pos h)
+    · exact Or.inr (by simpa [Real.pi_ne_zero] using h)
+  · exact Complex.mul_cpow (by
+      change (Real.pi : ℂ).arg + u.arg ∈ _
+      rw [Complex.arg_ofReal_of_nonneg Real.pi_pos.le, zero_add]; exact Complex.arg_mem_Ioc u) _
+
+theorem rule15_holdsF [CharZero 𝕜] {W : 𝕜 → 𝕜} {D : Set 𝕜}
+    (K : PowerCalc I P) (wc : ProductLogCalc I W D) (rc : RootCalc I)
+    (pi_mul : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
+      I.root (I.pi * u) 2 = I.root I.pi 2 * I.root u 2)
+    {erf erfi : 𝕜 → 𝕜} (ec : ErfCalc I erf erfi)
+    (hE : ∀ z, I.ext.head ⟨"rubi1", "Erfi"⟩ [z] = erfi z ∧ I.ext.headDefined ⟨"rubi1", "Erfi"⟩ [z]) :
+    AntiderivHoldsUnderF I P "x" rule15.conditions
+      rule15.body
+      rule15.result := by
+  intro env hcs t hF
+  simp [rule15, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom,
+    K.pow_neg_one, (hE _).1, (hE _).2] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hb, hcr, hcs⟩ := hcs
+  obtain ⟨⟨⟨hD, hR⟩, -⟩, hQ⟩ := hF
+  obtain ⟨hpr, hps⟩ := pi_mul _ hcr
+  have hc2 := rc.sq _ hcr
+  have hrd : I.root (c * W (a + b * t)) 2 * (d + d * W (a + b * t)) ≠ 0 :=
+    hQ.self_of_nhds.elim (fun h => mul_ne_zero h.1 h.2) (K.ne_zero _ _)
+  have hr := left_ne_zero_of_mul hrd
+  have hd : d ≠ 0 := fun h => right_ne_zero_of_mul hrd (by rw [h]; ring)
+  have hr2 := rc.sq _ hR.self_of_nhds
+  have hcW : c * W (a + b * t) ≠ 0 := by rw [← hr2]; exact pow_ne_zero 2 hr
+  have hc := left_ne_zero_of_mul hcW
+  have hW := right_ne_zero_of_mul hcW
+  have hw1 := wc.one_add_ne _ hD.self_of_nhds
+  have hz := wc.arg_ne _ hD.self_of_nhds hW
+  have hexp := wc.mul_exp _ hD.self_of_nhds
+  have hq := rc.pi_ne
+  refine ⟨by tauto, ?_⟩
+  have hf : HasDerivAt (fun v => a + b * v) b t := by
+    simpa using ((hasDerivAt_id t).const_mul b).const_add a
+  have hw := chain (f := fun v => a + b * v) (wc.deriv _ hD.self_of_nhds hW) hf
+  have hu := (chain (F := fun u => I.root u 2) (f := fun v => c * W (a + b * v))
+    (rc.deriv _ hR.self_of_nhds hcW) (hw.const_mul c)).mul_const (I.root (c) 2)⁻¹
+  have H := ((chain (f := fun v => I.root (c * W (a + b * v)) 2 * (I.root (c) 2)⁻¹)
+    (ec.erfi_deriv _) hu).const_mul (I.root I.pi 2 * I.root (c) 2)).mul_const (b * c * d)⁻¹
+  rw [hps]
+  refine (H.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => by
+    beta_reduce; simp only [mul_inv]; ring)
+  have harg : (I.root (c * W (a + b * t)) 2 * (I.root (c) 2)⁻¹) ^ 2 = W (a + b * t) := by
+    rw [mul_pow, hr2, inv_pow, hc2]
+    field_simp
+  rw [harg]
+  generalize I.exp (W (a + b * t)) = e at *
+  generalize I.root (c * W (a + b * t)) 2 = r at *
+  generalize I.root (c) 2 = s at *
+  generalize I.root I.pi 2 = q at *
+  generalize W (a + b * t) = w at *
+  have hA : a + b * t = w * e := hexp.symm
+  rw [hA] at hz ⊢
+  have he := right_ne_zero_of_mul hz
+  field_simp
+
+theorem rule15_supported_real : Supported HeadSem.real rule15.heads := by
+  simp [Supported, rule15.heads, rule15.heads, Heads.erfi, Heads.productLog]
+
+theorem rule15_supported_complex : Supported HeadSem.complex rule15.heads := by
+  simp [Supported, rule15.heads, rule15.heads, Heads.erfi, Heads.productLog]
+
+theorem rule15_v2fractional_real :
+    CRule.HoldsFX rule15.heads rule15 .real := by
+  refine ⟨rule15_supported_real, fun E hE => ?_⟩
+  have h := hE Heads.erfi (by simp [rule15.heads, rule15.heads]) _ rfl
+  simp only [Ext.Gives, Heads.erfi] at h
+  exact rule15_holdsF (PowerCalc.realWith E)
+    (ProductLogCalc.real fun g hg => hE g (by simp_all [rule15.heads, rule15.heads]))
+    (RootCalc.real E) (root_pi_mul_real E) (ErfCalc.real E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
+
+theorem rule15_v2fractional_complex :
+    CRule.HoldsFX rule15.heads rule15 .complex := by
+  refine ⟨rule15_supported_complex, fun E hE => ?_⟩
+  have h := hE Heads.erfi (by simp [rule15.heads, rule15.heads]) _ rfl
+  simp only [Ext.Gives, Heads.erfi] at h
+  exact rule15_holdsF (PowerCalc.complexWith E)
+    (ProductLogCalc.complex fun g hg => hE g (by simp_all [rule15.heads, rule15.heads]))
+    (RootCalc.complex E) (root_pi_mul_complex E) (ErfCalc.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
+
+theorem rule16_holdsF [CharZero 𝕜] {W : 𝕜 → 𝕜} {D : Set 𝕜}
+    (K : PowerCalc I P) (wc : ProductLogCalc I W D) (rc : RootCalc I)
+    (pi_mul : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
+      I.root (I.pi * u) 2 = I.root I.pi 2 * I.root u 2)
+    {erf erfi : 𝕜 → 𝕜} (ec : ErfCalc I erf erfi)
+    (hE : ∀ z, I.ext.head ⟨"rubi1", "Erf"⟩ [z] = erf z ∧ I.ext.headDefined ⟨"rubi1", "Erf"⟩ [z]) :
+    AntiderivHoldsUnderF I P "x" rule16.conditions
+      rule16.body
+      rule16.result := by
+  intro env hcs t hF
+  simp [rule16, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, wc.head, wc.dom,
+    K.pow_neg_one, (hE _).1, (hE _).2] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hb, hcr, hcs⟩ := hcs
+  obtain ⟨⟨⟨hD, hR⟩, -⟩, hQ⟩ := hF
+  obtain ⟨hpr, hps⟩ := pi_mul _ hcr
+  rw [mul_neg] at hpr hps
+  have hc2 := rc.sq _ hcr
+  have hrd : I.root (c * W (a + b * t)) 2 * (d + d * W (a + b * t)) ≠ 0 :=
+    hQ.self_of_nhds.elim (fun h => mul_ne_zero h.1 h.2) (K.ne_zero _ _)
+  have hr := left_ne_zero_of_mul hrd
+  have hd : d ≠ 0 := fun h => right_ne_zero_of_mul hrd (by rw [h]; ring)
+  have hr2 := rc.sq _ hR.self_of_nhds
+  have hcW : c * W (a + b * t) ≠ 0 := by rw [← hr2]; exact pow_ne_zero 2 hr
+  have hc := left_ne_zero_of_mul hcW
+  have hW := right_ne_zero_of_mul hcW
+  have hw1 := wc.one_add_ne _ hD.self_of_nhds
+  have hz := wc.arg_ne _ hD.self_of_nhds hW
+  have hexp := wc.mul_exp _ hD.self_of_nhds
+  have hq := rc.pi_ne
+  refine ⟨by tauto, ?_⟩
+  have hf : HasDerivAt (fun v => a + b * v) b t := by
+    simpa using ((hasDerivAt_id t).const_mul b).const_add a
+  have hw := chain (f := fun v => a + b * v) (wc.deriv _ hD.self_of_nhds hW) hf
+  have hu := (chain (F := fun u => I.root u 2) (f := fun v => c * W (a + b * v))
+    (rc.deriv _ hR.self_of_nhds hcW) (hw.const_mul c)).mul_const (I.root (-c) 2)⁻¹
+  have H := ((chain (f := fun v => I.root (c * W (a + b * v)) 2 * (I.root (-c) 2)⁻¹)
+    (ec.erf_deriv _) hu).const_mul (I.root I.pi 2 * I.root (-c) 2)).mul_const (b * c * d)⁻¹
+  rw [hps]
+  refine (H.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => by
+    beta_reduce; simp only [mul_inv]; ring)
+  have harg : -(I.root (c * W (a + b * t)) 2 * (I.root (-c) 2)⁻¹) ^ 2 = W (a + b * t) := by
+    rw [mul_pow, hr2, inv_pow, hc2]
+    field_simp
+  rw [harg]
+  generalize I.exp (W (a + b * t)) = e at *
+  generalize I.root (c * W (a + b * t)) 2 = r at *
+  generalize I.root (-c) 2 = s at *
+  generalize I.root I.pi 2 = q at *
+  generalize W (a + b * t) = w at *
+  have hA : a + b * t = w * e := hexp.symm
+  rw [hA] at hz ⊢
+  have he := right_ne_zero_of_mul hz
+  field_simp
+
+theorem rule16_supported_real : Supported HeadSem.real rule16.heads := by
+  simp [Supported, rule16.heads, rule16.heads, Heads.erf, Heads.productLog]
+
+theorem rule16_supported_complex : Supported HeadSem.complex rule16.heads := by
+  simp [Supported, rule16.heads, rule16.heads, Heads.erf, Heads.productLog]
+
+theorem rule16_v2fractional_real :
+    CRule.HoldsFX rule16.heads rule16 .real := by
+  refine ⟨rule16_supported_real, fun E hE => ?_⟩
+  have h := hE Heads.erf (by simp [rule16.heads, rule16.heads]) _ rfl
+  simp only [Ext.Gives, Heads.erf] at h
+  exact rule16_holdsF (PowerCalc.realWith E)
+    (ProductLogCalc.real fun g hg => hE g (by simp_all [rule16.heads, rule16.heads]))
+    (RootCalc.real E) (root_pi_mul_real E) (ErfCalc.real E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
+
+theorem rule16_v2fractional_complex :
+    CRule.HoldsFX rule16.heads rule16 .complex := by
+  refine ⟨rule16_supported_complex, fun E hE => ?_⟩
+  have h := hE Heads.erf (by simp [rule16.heads, rule16.heads]) _ rfl
+  simp only [Ext.Gives, Heads.erf] at h
+  exact rule16_holdsF (PowerCalc.complexWith E)
+    (ProductLogCalc.complex fun g hg => hE g (by simp_all [rule16.heads, rule16.heads]))
+    (RootCalc.complex E) (root_pi_mul_complex E) (ErfCalc.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
 
 end
 

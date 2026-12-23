@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.PowerSplit
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -1482,6 +1483,114 @@ theorem rule6_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule6_fractional_real : rule6.HoldsF .real := rule6_linear Laws.real
 
 theorem rule6_fractional_complex : rule6.HoldsF .complex := rule6_linear Laws.complex
+
+end
+
+end OSR.Rubi.S1_1_3_6
+
+/-! ### Corrected rules that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_6
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- The result has f/g^n for the list's f/e^n, because (g x)^(m + n) = g^n x^n (g x)^m. -/
+def rule19_corrected : CRule where
+  id := "integration.rubi_1_1_3_6_r17_corrected"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:17"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))))
+  result := (.app2 .add (.app2 .mul (.var "e") (.var "I1")) (.app2 .mul (.app2 .mul (.var "f") (.pow (.pow (.var "g") (.var "n")) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q")))),
+    ("I2", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))))]
+  independent := ["g", "m", "a", "b", "n", "p", "c", "d", "q", "e", "f"]
+  conditions := [.or (.int (.var "n")) (.gt (.var "g") (.int 0))]
+  priority := 840
+  description := "RUBI 1.1.3.6 #17"
+  provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:17" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#17"
+
+theorem rule19_corrected_linear [CharZero 𝕜] (L : Laws I P)
+    (pos : ∀ u v p, I.lt 0 u → P.powDefined v p → P.powDefined (u * v) p) :
+    AntiderivRecHoldsF I P "x" rule19_corrected.conditions rule19_corrected.body
+      rule19_corrected.result rule19_corrected.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule19_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "g" = g, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "q" = q, env "e" = e, env "f" = f at *
+  obtain ⟨⟨⟨hm, hx, hp⟩, -, hq⟩, -⟩ := hF
+  have hgx := L.pow.ne_zero _ _ hm
+  have hn : P.powDefined (g * x) n := by
+    rcases hc with ⟨k, rfl⟩ | hg
+    · exact L.pow.int_defined _ k hgx
+    · exact pos _ _ _ hg hx
+  obtain ⟨hg, he⟩ := L.alg.mul_base g x n hc hn hx
+  obtain ⟨hs, he'⟩ := L.alg.add _ _ _ hm hn
+  have hg0 := L.pow_ne hg
+  refine ⟨⟨⟨⟨hm, hx, hp⟩, hx, hq⟩, ⟨hs, hx, hp⟩, hx, hq⟩, ⟨hg, hg0⟩, ?_⟩
+  rw [he', he]
+  field_simp
+
+theorem rule19_corrected_fractional_real : rule19_corrected.HoldsF .real :=
+  rule19_corrected_linear Laws.real pos_mul_real
+
+theorem rule19_corrected_fractional_complex : rule19_corrected.HoldsF .complex :=
+  rule19_corrected_linear Laws.complex pos_mul_complex
+
+/-- The result has f/g^n for the list's f/e^n, because (g x)^(m + n) = g^n x^n (g x)^m. -/
+def rule20_corrected : CRule where
+  id := "integration.rubi_1_1_3_6_r18_corrected"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:18"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.var "r")))
+  result := (.app2 .add (.app2 .mul (.var "e") (.var "I1")) (.app2 .mul (.app2 .mul (.var "f") (.pow (.pow (.var "g") (.var "n")) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "r") (.app2 .mul (.int (-1)) (.int 1)))))),
+    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.var "x")) (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "r") (.app2 .mul (.int (-1)) (.int 1))))))]
+  independent := ["g", "m", "a", "b", "n", "p", "c", "d", "q", "e", "f", "r"]
+  conditions := [.or (.int (.var "n")) (.gt (.var "g") (.int 0))]
+  priority := 850
+  description := "RUBI 1.1.3.6 #18"
+  provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:18" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#18"
+
+theorem rule20_corrected_linear [CharZero 𝕜] (L : Laws I P)
+    (pos : ∀ u v p, I.lt 0 u → P.powDefined v p → P.powDefined (u * v) p) :
+    AntiderivRecHoldsF I P "x" rule20_corrected.conditions rule20_corrected.body
+      rule20_corrected.result rule20_corrected.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule20_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "g" = g, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "q" = q, env "e" = e, env "f" = f, env "r" = r at *
+  obtain ⟨⟨⟨hm, hx, hp⟩, -, hq⟩, -, hr⟩ := hF
+  have hgx := L.pow.ne_zero _ _ hm
+  have hn : P.powDefined (g * x) n := by
+    rcases hc with ⟨k, rfl⟩ | hg
+    · exact L.pow.int_defined _ k hgx
+    · exact pos _ _ _ hg hx
+  obtain ⟨hg, he⟩ := L.alg.mul_base g x n hc hn hx
+  obtain ⟨hs, he'⟩ := L.alg.add _ _ _ hm hn
+  have hg0 := L.pow_ne hg
+  have hE := L.pow.ne_zero _ _ hr
+  have hr1 := L.shift 1 (-1) hr rfl (e := r + -1 * 1) (by push_cast; ring) rfl
+  refine ⟨⟨⟨⟨⟨hm, hx, hp⟩, hx, hq⟩, hx, hr1.1⟩, ⟨⟨hs, hx, hp⟩, hx, hq⟩, hx, hr1.1⟩, ⟨hg, hg0⟩, ?_⟩
+  rw [he', he, hr1.2, zpow_one, zpow_neg_one]
+  linear_combination (P.pow (g * x) m * P.pow (a + b * P.pow x n) p * P.pow (c + d * P.pow x n) q *
+    P.pow (e + f * P.pow x n) r) * (mul_inv_cancel₀ hE +
+      f * P.pow x n * (e + f * P.pow x n)⁻¹ * mul_inv_cancel₀ hg0)
+
+theorem rule20_corrected_fractional_real : rule20_corrected.HoldsF .real :=
+  rule20_corrected_linear Laws.real pos_mul_real
+
+theorem rule20_corrected_fractional_complex : rule20_corrected.HoldsF .complex :=
+  rule20_corrected_linear Laws.complex pos_mul_complex
 
 end
 
