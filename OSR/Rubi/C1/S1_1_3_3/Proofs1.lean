@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
@@ -2287,3 +2289,41 @@ theorem OSR.Rubi.S1_1_3_3.rule12_real : OSR.Rubi.S1_1_3_3.rule12.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_1_3_3.rule12_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_1_3_3
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule27_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule27.conditions rule27.body rule27.result rule27.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule27, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat,
+    pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨-, -, -, -, -, hd⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  replace h1 := h1.resolve_left (Laws.not_int 2 3 (by decide) (by norm_num))
+  have p1 := L.shift (e := 1 * 3⁻¹) (-1) 1 h1 rfl (by push_cast; norm_num) rfl
+  have h3 := L.pow.ne_zero _ _ h1
+  have h4 := L.pow_ne h1
+  have h5 := L.pow_ne p1.1
+  refine ⟨⟨⟨Or.inr p1.1, h5⟩, Or.inr p1.1, mul_ne_zero h5 h2⟩, ⟨hd, hd⟩, ?_⟩
+  rw [p1.2, zpow_neg_one, zpow_one]
+  generalize P.pow (a + b * x ^ 2) (2 * 3⁻¹) = X at *
+  field_simp
+  ring
+
+theorem rule27_fractional_real : rule27.HoldsF .real := rule27_linear NearLaws.real
+
+theorem rule27_fractional_complex : rule27.HoldsF .complex := rule27_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_1_3_3

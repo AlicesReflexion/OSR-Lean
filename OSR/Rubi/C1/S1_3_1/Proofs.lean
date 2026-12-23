@@ -1,5 +1,8 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombinationRoots
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -423,3 +426,336 @@ theorem OSR.Rubi.S1_3_1.rule12_real : OSR.Rubi.S1_3_1.rule12.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_3_1.rule12_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S1_3_1
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- RUBI 1.3.1 #4, with 4 b^3 d + 27 a^2 d^2 ≥ 0, -9 a d^2 + √(3) d √(4 b^3 d + 27 a^2 d^2) > 0. -/
+def rule4_u_nondegenerate : CRule where
+  id := "integration.rubi_1_3_1_u_r4_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p:4"
+  shape := .antiderivRec; x := "x"
+  body := (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.var "p"))
+  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "d") (.app2 .mul (.int 2) (.var "p"))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.int 18) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.var "b")) (.var "d")) (.pow (.app2 .mul (.int 3) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.pow (.pow (.int 18) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1))))) (.app2 .mul (.var "d") (.var "x"))) (.var "p")) (.pow (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.int 12) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.var "b") (.int 2))) (.pow (.var "d") (.int 2))) (.pow (.app2 .mul (.int 3) (.pow (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1)))) (.int 2))) (.int (-1))))) (.app2 .mul (.pow (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1)))) (.int 2)) (.pow (.app2 .mul (.int 3) (.pow (.int 12) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.var "b")) (.var "d")) (.pow (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.pow (.pow (.int 18) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1)))))) (.var "x"))) (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.var "x") (.int 2)))) (.var "p"))))]
+  independent := ["a", "b", "d", "p"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0),
+    .int (.var "p"),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ge (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 0),
+    .gt (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.int 0)]
+  priority := 203060
+  description := "RUBI 1.3.1 #4"
+  provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p:4" "1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p.m#4"
+
+theorem rule4_u_nondegenerate_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule4_u_nondegenerate.conditions rule4_u_nondegenerate.body rule4_u_nondegenerate.result rule4_u_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule4_u_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "p" = p at *
+  obtain ⟨-, ⟨k, rfl⟩, hb, hd, -, hr, ⟨hs, hR⟩, hW⟩ := hc
+  have hs2 := L.root_sq _ hs
+  have hR2 := L.root_sq _ hR
+  have dW := L.pow_of_pos (p := 3⁻¹) hW
+  have hq := L.pow_root dW 3 (by norm_num)
+  have q0 := L.pow_ne dW
+  have d2 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 2)
+  have d3 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 3)
+  have d9 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 9)
+  have d6 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 6)
+  have d18 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 18)
+  have d12 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 12)
+  have hα := L.pow_root d2 3 (by norm_num)
+  have hβ := L.pow_root d3 3 (by norm_num)
+  have a0 := L.pow_ne d2
+  have b0 := L.pow_ne d3
+  have e9 := (L.scale 3 3 (1 * 3⁻¹) (.inr (L.lt_ofNat 3))
+    (by rw [show (3 : 𝕜) * 3 = 9 by norm_num]; exact d9)).2.2
+  have e6 := (L.scale 2 3 (1 * 3⁻¹) (.inr (L.lt_ofNat 2))
+    (by rw [show (2 : 𝕜) * 3 = 6 by norm_num]; exact d6)).2.2
+  have e18 := (L.scale 2 9 (1 * 3⁻¹) (.inr (L.lt_ofNat 2))
+    (by rw [show (2 : 𝕜) * 9 = 18 by norm_num]; exact d18)).2.2
+  have e12 := (L.scale 2 6 (1 * 3⁻¹) (.inr (L.lt_ofNat 2))
+    (by rw [show (2 : 𝕜) * 6 = 12 by norm_num]; exact d12)).2.2
+  rw [show (3 : 𝕜) * 3 = 9 by norm_num] at e9
+  rw [show (2 : 𝕜) * 3 = 6 by norm_num] at e6
+  rw [show (2 : 𝕜) * 9 = 18 by norm_num, e9] at e18
+  rw [show (2 : 𝕜) * 6 = 12 by norm_num, e6] at e12
+  have h30 : (3 : 𝕜) ≠ 0 := by norm_num
+  have n1 := mul_ne_zero h30 q0
+  have n2 := L.pow_ne d18
+  have n3 := mul_ne_zero h30 (pow_ne_zero 2 q0)
+  have n4 := mul_ne_zero h30 (L.pow_ne d12)
+  have n5 := mul_ne_zero b0 q0
+  simp only [hs, hR, dW, d2, d3, d18, d12, n1, n2, n3, n4, n5, or_true, true_and, and_true,
+    not_false_eq_true]
+  rw [e18, e12]
+  generalize P.pow 2 (1 * 3⁻¹) = α at *
+  generalize P.pow 3 (1 * 3⁻¹) = β at *
+  have hW2 : (-9 * a * d ^ 2 + I.root 3 2 * d * I.root (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) 2) ^ 2 +
+      18 * a * d ^ 2 * (-9 * a * d ^ 2 + I.root 3 2 * d *
+        I.root (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) 2) = 12 * b ^ 3 * d ^ 3 := by
+    linear_combination d ^ 2 * I.root (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) 2 ^ 2 * hs2 +
+      3 * d ^ 2 * hR2
+  generalize -9 * a * d ^ 2 + I.root 3 2 * d * I.root (4 * b ^ 3 * d + 27 * a ^ 2
+      * d ^ 2) 2 = W at *
+  generalize P.pow W 3⁻¹ = q at *
+  obtain ⟨S, hS⟩ : ∃ S, S = α * (β * β) * b * d * (3 * q)⁻¹ := ⟨_, rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T, T = q * (α * (β * β))⁻¹ := ⟨_, rfl⟩
+  have e1 : S * T = b * d * 3⁻¹ := by rw [hS, hT]; field_simp
+  have e2 : S ^ 3 = 2 * b ^ 3 * d ^ 3 * (3 * W)⁻¹ := by
+    rw [show S ^ 3 = α ^ 3 * β ^ 3 * β ^ 3 * b ^ 3 * d ^ 3 * (27 * q ^ 3)⁻¹ by
+      rw [hS]; field_simp; ring, hα, hβ, hq]
+    field_simp
+    ring
+  have e3 : T ^ 3 = W * 18⁻¹ := by
+    rw [show T ^ 3 = q ^ 3 * (α ^ 3 * β ^ 3 * β ^ 3)⁻¹ by rw [hT]; field_simp, hα, hβ, hq]
+    norm_num
+  have W0 : W ≠ 0 := hq ▸ pow_ne_zero 3 q0
+  have e4 : S ^ 3 - T ^ 3 = a * d ^ 2 := by
+    rw [e2, e3]
+    field_simp
+    linear_combination -3 * hW2
+  have e5 : α * (α * β) * b ^ 2 * d ^ 2 * (3 * q ^ 2)⁻¹ = S ^ 2 := by
+    rw [hS]
+    field_simp
+    linear_combination -hβ
+  have e6 : q ^ 2 * (3 * (α * (α * β)))⁻¹ = T ^ 2 := by
+    rw [hT]
+    field_simp
+    linear_combination hβ
+  have e7 : α * b * d * (β * q)⁻¹ = S := by
+    rw [hS]
+    field_simp
+    linear_combination -hβ
+  have e8 : (S + -T + d * x) * (b * d * 3⁻¹ + S ^ 2 + T ^ 2 + -1 * d * (S + -T) * x +
+      d ^ 2 * x ^ 2) = d ^ 2 * (a + b * x + d * x ^ 3) := by
+    linear_combination e4 + (2 * d * x - (S - T)) * e1
+  have e9 : -1 * q * (α * (β * β))⁻¹ = -T := by rw [hT]; ring
+  have h1 := L.pow.ne_zero _ _ hF
+  obtain ⟨h2, h3⟩ := mul_ne_zero_iff.1 (e8 ▸ mul_ne_zero (pow_ne_zero 2 hd) h1)
+  rw [← hS, e9, e5, e6, e7]
+  have p1 := L.int_pow (e := (k : 𝕜)) k h2 rfl rfl
+  have p2 := L.int_pow (e := (k : 𝕜)) k h3 rfl rfl
+  have p3 := L.int_pow (e := (k : 𝕜)) k h1 rfl rfl
+  have p4 := L.int_pow (v := d) (e := 2 * (k : 𝕜)) (2 * k) hd (by push_cast; ring) rfl
+  have h4 := zpow_ne_zero (2 * k) hd
+  have h5 := congrArg (· ^ k) e8
+  simp only [mul_zpow] at h5
+  have e10 : (d ^ 2) ^ k = d ^ (2 * k) := by rw [zpow_mul, zpow_ofNat]
+  rw [e10] at h5
+  rw [p1.2, p2.2, p3.2, p4.2]
+  refine ⟨⟨p1.1, p2.1⟩, ⟨p4.1, h4⟩, ?_⟩
+  generalize (S + -T + d * x) ^ k = A at *
+  generalize (b * d * 3⁻¹ + S ^ 2 + T ^ 2 + -1 * d * (S + -T) * x + d ^ 2 * x ^ 2) ^ k = B at *
+  generalize d ^ (2 * k) = D at *
+  rw [one_mul, inv_mul_eq_div, div_eq_iff h4]
+  linear_combination h5
+
+
+theorem rule4_u_nondegenerate_fractional_real : rule4_u_nondegenerate.HoldsF .real := rule4_u_nondegenerate_linear NearLaws.real
+
+theorem rule4_u_nondegenerate_fractional_complex : rule4_u_nondegenerate.HoldsF .complex := rule4_u_nondegenerate_linear NearLaws.complex
+
+/-- RUBI 1.3.1 #15, with 4 b^3 d + 27 a^2 d^2 ≥ 0, -9 a d^2 + √(3) d √(4 b^3 d + 27 a^2 d^2) > 0. -/
+def rule15_nondegenerate : CRule where
+  id := "integration.rubi_1_3_1_r15_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p:15"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "d") (.app2 .mul (.int 2) (.var "p"))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.int 18) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.var "b")) (.var "d")) (.pow (.app2 .mul (.int 3) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.pow (.pow (.int 18) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1))))) (.app2 .mul (.var "d") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.int 12) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.var "b") (.int 2))) (.pow (.var "d") (.int 2))) (.pow (.app2 .mul (.int 3) (.pow (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1)))) (.int 2))) (.int (-1))))) (.app2 .mul (.pow (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1)))) (.int 2)) (.pow (.app2 .mul (.int 3) (.pow (.int 12) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.var "b")) (.var "d")) (.pow (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.pow (.int 3) (.int (-1))))) (.pow (.pow (.int 18) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1)))))) (.var "x"))) (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.var "x") (.int 2)))) (.var "p"))))]
+  independent := ["e", "f", "m", "a", "b", "d", "p"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0),
+    .int (.var "p"),
+    .gt (.int 0) (.var "p"),
+    .ne (.var "f") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ge (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 0),
+    .gt (.app2 .add (.app2 .mul (.app2 .mul (.int (-9)) (.var "a")) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.var "d")) (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.var "d")) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 2)))) (.int 0)]
+  priority := 203071
+  description := "RUBI 1.3.1 #15"
+  provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p:15" "1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p.m#15"
+
+theorem rule15_nondegenerate_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule15_nondegenerate.conditions rule15_nondegenerate.body rule15_nondegenerate.result rule15_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule15_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "a" = a, env "b" = b, env "d" = d,
+      env "p" = p at *
+  obtain ⟨-, ⟨k, rfl⟩, -, -, -, -, hb, hd, hr, ⟨hs, hR⟩, hW⟩ := hc
+  obtain ⟨h0, hF⟩ := hF
+  have hs2 := L.root_sq _ hs
+  have hR2 := L.root_sq _ hR
+  have dW := L.pow_of_pos (p := 3⁻¹) hW
+  have hq := L.pow_root dW 3 (by norm_num)
+  have q0 := L.pow_ne dW
+  have d2 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 2)
+  have d3 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 3)
+  have d9 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 9)
+  have d6 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 6)
+  have d18 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 18)
+  have d12 := L.pow_of_pos (p := 1 * 3⁻¹) (L.lt_ofNat 12)
+  have hα := L.pow_root d2 3 (by norm_num)
+  have hβ := L.pow_root d3 3 (by norm_num)
+  have a0 := L.pow_ne d2
+  have b0 := L.pow_ne d3
+  have e9 := (L.scale 3 3 (1 * 3⁻¹) (.inr (L.lt_ofNat 3))
+    (by rw [show (3 : 𝕜) * 3 = 9 by norm_num]; exact d9)).2.2
+  have e6 := (L.scale 2 3 (1 * 3⁻¹) (.inr (L.lt_ofNat 2))
+    (by rw [show (2 : 𝕜) * 3 = 6 by norm_num]; exact d6)).2.2
+  have e18 := (L.scale 2 9 (1 * 3⁻¹) (.inr (L.lt_ofNat 2))
+    (by rw [show (2 : 𝕜) * 9 = 18 by norm_num]; exact d18)).2.2
+  have e12 := (L.scale 2 6 (1 * 3⁻¹) (.inr (L.lt_ofNat 2))
+    (by rw [show (2 : 𝕜) * 6 = 12 by norm_num]; exact d12)).2.2
+  rw [show (3 : 𝕜) * 3 = 9 by norm_num] at e9
+  rw [show (2 : 𝕜) * 3 = 6 by norm_num] at e6
+  rw [show (2 : 𝕜) * 9 = 18 by norm_num, e9] at e18
+  rw [show (2 : 𝕜) * 6 = 12 by norm_num, e6] at e12
+  have h30 : (3 : 𝕜) ≠ 0 := by norm_num
+  have n1 := mul_ne_zero h30 q0
+  have n2 := L.pow_ne d18
+  have n3 := mul_ne_zero h30 (pow_ne_zero 2 q0)
+  have n4 := mul_ne_zero h30 (L.pow_ne d12)
+  have n5 := mul_ne_zero b0 q0
+  simp only [hs, hR, dW, d2, d3, d18, d12, n1, n2, n3, n4, n5, or_true, true_and, and_true,
+    not_false_eq_true]
+  rw [e18, e12]
+  generalize P.pow 2 (1 * 3⁻¹) = α at *
+  generalize P.pow 3 (1 * 3⁻¹) = β at *
+  have hW2 : (-9 * a * d ^ 2 + I.root 3 2 * d * I.root (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) 2) ^ 2 +
+      18 * a * d ^ 2 * (-9 * a * d ^ 2 + I.root 3 2 * d *
+        I.root (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) 2) = 12 * b ^ 3 * d ^ 3 := by
+    linear_combination d ^ 2 * I.root (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) 2 ^ 2 * hs2 +
+      3 * d ^ 2 * hR2
+  generalize -9 * a * d ^ 2 + I.root 3 2 * d * I.root (4 * b ^ 3 * d + 27 * a ^ 2
+      * d ^ 2) 2 = W at *
+  generalize P.pow W 3⁻¹ = q at *
+  obtain ⟨S, hS⟩ : ∃ S, S = α * (β * β) * b * d * (3 * q)⁻¹ := ⟨_, rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T, T = q * (α * (β * β))⁻¹ := ⟨_, rfl⟩
+  have e1 : S * T = b * d * 3⁻¹ := by rw [hS, hT]; field_simp
+  have e2 : S ^ 3 = 2 * b ^ 3 * d ^ 3 * (3 * W)⁻¹ := by
+    rw [show S ^ 3 = α ^ 3 * β ^ 3 * β ^ 3 * b ^ 3 * d ^ 3 * (27 * q ^ 3)⁻¹ by
+      rw [hS]; field_simp; ring, hα, hβ, hq]
+    field_simp
+    ring
+  have e3 : T ^ 3 = W * 18⁻¹ := by
+    rw [show T ^ 3 = q ^ 3 * (α ^ 3 * β ^ 3 * β ^ 3)⁻¹ by rw [hT]; field_simp, hα, hβ, hq]
+    norm_num
+  have W0 : W ≠ 0 := hq ▸ pow_ne_zero 3 q0
+  have e4 : S ^ 3 - T ^ 3 = a * d ^ 2 := by
+    rw [e2, e3]
+    field_simp
+    linear_combination -3 * hW2
+  have e5 : α * (α * β) * b ^ 2 * d ^ 2 * (3 * q ^ 2)⁻¹ = S ^ 2 := by
+    rw [hS]
+    field_simp
+    linear_combination -hβ
+  have e6 : q ^ 2 * (3 * (α * (α * β)))⁻¹ = T ^ 2 := by
+    rw [hT]
+    field_simp
+    linear_combination hβ
+  have e7 : α * b * d * (β * q)⁻¹ = S := by
+    rw [hS]
+    field_simp
+    linear_combination -hβ
+  have e8 : (S + -T + d * x) * (b * d * 3⁻¹ + S ^ 2 + T ^ 2 + -1 * d * (S + -T) * x +
+      d ^ 2 * x ^ 2) = d ^ 2 * (a + b * x + d * x ^ 3) := by
+    linear_combination e4 + (2 * d * x - (S - T)) * e1
+  have e9 : -1 * q * (α * (β * β))⁻¹ = -T := by rw [hT]; ring
+  have h1 := L.pow.ne_zero _ _ hF
+  obtain ⟨h2, h3⟩ := mul_ne_zero_iff.1 (e8 ▸ mul_ne_zero (pow_ne_zero 2 hd) h1)
+  rw [← hS, e9, e5, e6, e7]
+  have p1 := L.int_pow (e := (k : 𝕜)) k h2 rfl rfl
+  have p2 := L.int_pow (e := (k : 𝕜)) k h3 rfl rfl
+  have p3 := L.int_pow (e := (k : 𝕜)) k h1 rfl rfl
+  have p4 := L.int_pow (v := d) (e := 2 * (k : 𝕜)) (2 * k) hd (by push_cast; ring) rfl
+  have h4 := zpow_ne_zero (2 * k) hd
+  have h5 := congrArg (· ^ k) e8
+  simp only [mul_zpow] at h5
+  have e10 : (d ^ 2) ^ k = d ^ (2 * k) := by rw [zpow_mul, zpow_ofNat]
+  rw [e10] at h5
+  rw [p1.2, p2.2, p3.2, p4.2]
+  refine ⟨⟨⟨h0, p1.1⟩, p2.1⟩, ⟨p4.1, h4⟩, ?_⟩
+  generalize (S + -T + d * x) ^ k = A at *
+  generalize (b * d * 3⁻¹ + S ^ 2 + T ^ 2 + -1 * d * (S + -T) * x + d ^ 2 * x ^ 2) ^ k = B at *
+  generalize d ^ (2 * k) = D at *
+  rw [one_mul, inv_mul_eq_div, div_eq_iff h4]
+  linear_combination P.pow (e + f * x) m * h5
+
+
+theorem rule15_nondegenerate_fractional_real : rule15_nondegenerate.HoldsF .real := rule15_nondegenerate_linear NearLaws.real
+
+theorem rule15_nondegenerate_fractional_complex : rule15_nondegenerate.HoldsF .complex := rule15_nondegenerate_linear NearLaws.complex
+
+theorem rule18_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule18, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "d" = d, env "p" = p at *
+  obtain ⟨hK, hq, ⟨k, rfl⟩, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := L.pow.ne_zero _ _ h2
+  have e1 : (c ^ 3 + -1 * 4 * b * c * d + 9 * a * d ^ 2 + d * (c ^ 2 + -1 * 3 * b * d) * x) *
+      (b * c + -1 * 9 * a * d + 2 * (c ^ 2 + -1 * 3 * b * d) * x) ^ 2 =
+        4 * (c ^ 2 + -1 * 3 * b * d) ^ 3 * (a + b * x + c * x ^ 2 + d * x ^ 3) := by
+    linear_combination (-27 * a * d ^ 2 - 27 * b * d ^ 2 * x + c ^ 3 + 9 * c ^ 2 * d * x) * hq
+  have h4 := e1 ▸ mul_ne_zero (mul_ne_zero (by norm_num : (4 : 𝕜) ≠ 0) (pow_ne_zero 3 hK)) h3
+  have h5 := left_ne_zero_of_mul h4
+  have h6 := pow_ne_zero_iff two_ne_zero |>.1 (right_ne_zero_of_mul h4)
+  generalize c ^ 3 + -1 * 4 * b * c * d + 9 * a * d ^ 2 + d * (c ^ 2 + -1 * 3 * b * d) * x = U at *
+  generalize b * c + -1 * 9 * a * d + 2 * (c ^ 2 + -1 * 3 * b * d) * x = V at *
+  generalize a + b * x + c * x ^ 2 + d * x ^ 3 = T at *
+  generalize c ^ 2 + -1 * 3 * b * d = K at *
+  have h40 : (4 : 𝕜) ≠ 0 := by norm_num
+  have p1 := L.int_pow (e := (k : 𝕜)) k h3 rfl rfl
+  have p2 := L.int_pow (e := (k : 𝕜)) k h5 rfl rfl
+  have p3 := L.int_pow (e := 2 * (k : 𝕜)) (r := (V ^ (2 : ℕ)) ^ k) (2
+      * k) h6 (by push_cast; ring) (by exact_mod_cast zpow_mul V 2 k)
+  have p4 := L.int_pow (e := (k : 𝕜)) k h40 rfl rfl
+  have p5 := L.int_pow (e := 3 * (k : 𝕜)) (r := (K ^ (3 : ℕ)) ^ k) (3
+      * k) hK (by push_cast; ring) (by exact_mod_cast zpow_mul K 3 k)
+  have h7 := mul_ne_zero (zpow_ne_zero k h40) (zpow_ne_zero k (pow_ne_zero 3 hK))
+  rw [p1.2, p2.2, p3.2, p4.2, p5.2]
+  refine ⟨⟨⟨h1, p2.1⟩, p3.1⟩, ⟨⟨p4.1, p5.1⟩, h7⟩, ?_⟩
+  have e2 : U ^ k * (V ^ 2) ^ k = 4 ^ k * (K ^ 3) ^ k * T ^ k := by
+    rw [← mul_zpow, ← mul_zpow, ← mul_zpow, e1]
+  generalize U ^ k = U' at *
+  generalize (V ^ 2) ^ k = V' at *
+  generalize (4 : 𝕜) ^ k = r at *
+  generalize (K ^ 3) ^ k = s at *
+  have h8 := (mul_ne_zero_iff.1 h7)
+  obtain ⟨h8, h9⟩ := h8
+  field_simp
+  linear_combination P.pow (e + f * x) m * e2
+
+theorem rule18_fractional_real : rule18.HoldsF .real := rule18_linear NearLaws.real
+
+theorem rule18_fractional_complex : rule18.HoldsF .complex := rule18_linear NearLaws.complex
+
+end
+
+end OSR.Rubi.S1_3_1
