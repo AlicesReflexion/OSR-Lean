@@ -112,6 +112,7 @@ footer p{font-size:14px;color:var(--dim)}
 <p class="dim">Every Rubi rule is an antiderivative: a pattern for the integrand, conditions, and a result. Over each domain, ℝ and ℂ, a rule has one status. A rule counts as proved if the rule as transcribed, or a strengthened or corrected variant of it, has a Lean proof. A variant that covers only a special case, such as one with two parameters equal, does not count.</p>
 <div class="cols">
 <div id="def-p"><b>Fully proved</b>A Lean 4 proof against Mathlib shows that, under the rule's conditions, the result is defined wherever the integrand is and its derivative is the integrand, for every exponent: over ℝ every real exponent, over ℂ every complex exponent. The proof uses only Lean's standard axioms. A few rules leave out isolated points, such as x = -c/d where a remaining integrand divides by c + d x; the condition is shown next to the rule. <span id="ranges"></span></div>
+<div id="def-e"><b>Proved only with an extra condition</b>These rules count as proved, but the proof is of a variant that asks for something the statement of the rule does not: that a denominator is not 0, that a root is real, or that an inner function is differentiable. The statement of the rule itself has no proof. The condition is shown under the status of the rule. The count can be slightly too high: a condition that follows from the rule's own conditions is left out only where a script can see it by a simple step.</div>
 <div id="def-i"><b>Proved for integer exponents only</b>The proof covers only instances where every exponent is an integer. If the rule has a symbolic exponent, as in (a+b x)<sup>m</sup>, and its conditions don't force it to be an integer, the proof says nothing about values such as m = 1/2. <b>To help:</b> prove it for every exponent under the non-integer power extension. This is the most valuable open work.</div>
 <div id="def-pv"><b>Mapping provisional</b>Proved, but the meaning given to one of the rule's symbols is still under review: a function OSR defines itself, such as <code>Erf</code> or <code>ProductLog</code>; or, over ℂ, a condition such as a &gt; 0, which ℂ has no order for, or an inverse function or square root whose Mathlib definition may differ from the standard one on its branch cut.</div>
 <div id="def-pd" hidden><b>Proved on part of the domain (ℝ only)</b>The result has a function with a branch cut, such as log x for the integrand 1/x, and over ℝ the cut is an interval where the result has no value. The rule says where it holds, for example "where x &gt; 0", and is proved there; it claims nothing at the other points. Over ℂ the points left out form curves and contain no open region, so there a rule of this kind counts as proved, with the points left out shown next to it.</div>
@@ -146,6 +147,7 @@ footer p{font-size:14px;color:var(--dim)}
 <label for="fr">Over ℝ<select id="fr"></select></label>
 <label for="fc">Over ℂ<select id="fc"></select></label>
 <label for="rg">Range over ℝ<select id="rg"><option value="">Any</option><option value="exact">Exact (sampled)</option><option value="sufficient">Only sufficient</option><option value="none">Not yet examined</option></select></label>
+<label for="ex">Extra condition<select id="ex"><option value="">Any</option><option value="R">Only with one, over ℝ</option><option value="C">Only with one, over ℂ</option></select></label>
 <label for="src">Source<select id="src"><option value="">All</option><option value="s">In the rule list</option><option value="r">Release only</option></select></label>
 </div>
 <p class="small dim" id="count" aria-live="polite"></p>
@@ -208,9 +210,10 @@ function secCounts(k){
 const pr=s=>s==='p'||s==='pv';
 const RANGE={exact:'conditions exact (sampled)',sufficient:'conditions sufficient'};
 const range=(r,d)=>pr(r[d])?`<br><span class="dim small">${RANGE[r.g?.[d]]||'range not examined'}</span>`:'';
+const extra=(r,d)=>r.e?.[d]?`<br><span class="small"><a class="term" href="#def-e">Only with an extra condition</a>: ${esc(r.e[d])}</span>`:'';
 function render(){
-  const q=$('q').value.trim().toLowerCase().replace(/\s*#\s*/g,'#'),ch=$('ch').value,fr=$('fr').value,fc=$('fc').value,sr=$('src').value,rg=$('rg').value;
-  view=rows.filter(r=>(!ch||String(D.sections[r.s].ch)===ch)&&(!fr||r.R===fr)&&(!fc||r.C===fc)&&(!rg||pr(r.R)&&(r.g?.R||'none')===rg)&&(!sr||(sr==='r')===r._r)&&(!q||r._q.includes(q)));
+  const q=$('q').value.trim().toLowerCase().replace(/\s*#\s*/g,'#'),ch=$('ch').value,fr=$('fr').value,fc=$('fc').value,sr=$('src').value,ex=$('ex').value,rg=$('rg').value;
+  view=rows.filter(r=>(!ch||String(D.sections[r.s].ch)===ch)&&(!fr||r.R===fr)&&(!fc||r.C===fc)&&(!rg||pr(r.R)&&(r.g?.R||'none')===rg)&&(!ex||pr(r[ex])&&!!r.e?.[ex])&&(!sr||(sr==='r')===r._r)&&(!q||r._q.includes(q)));
   const pages=Math.max(1,Math.ceil(view.length/PER));
   page=Math.min(page,pages-1);
   $('count').textContent=`${fmt(view.length)} of ${fmt(rows.length)} rules match.`;
@@ -225,7 +228,7 @@ function render(){
     const detail=recs.length?`<details><summary>${recs.length} record${recs.length>1?'s':''}</summary><ul>${recs.map(x=>`<li><code>${esc(x.id)}</code>${x.ext?` <span class="dim">(non-integer power extension)</span>`:''}${x.xc?` <span class="dim">(only ${esc(x.xc)}, a special case; not counted)</span>`:''} · ℝ ${esc(x.R?L[x.R]:'no record')} · ℂ ${esc(x.C?L[x.C]:'no record')}${x.tR?`<br><code>${esc(x.tR)}</code>`:''}${x.tC?`<br><code>${esc(x.tC)}</code>`:''}${x.f?`<br><span class="dim">${esc(x.f)}</span>`:''}</li>`).join('')}</ul></details>`:(r.why?`<span class="dim">${esc(r.why)}</span>`:'');
     const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
     const where=[...new Set(recs.map(x=>x.w).filter(Boolean))].map(w=>`<br><span class="small">Stated only ${esc(w)}</span>`).join('');
-    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${where}${also}</td><td data-l="Over ℝ">${chip(r.R)}${range(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${range(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${where}${also}</td><td data-l="Over ℝ">${chip(r.R)}${extra(r,'R')}${range(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${extra(r,'C')}${range(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
   $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
@@ -244,7 +247,8 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   $('lede').textContent=`OSR-Lean states symbolic rewrite rules as data and proves each one in Lean 4 with Mathlib, over ℝ and over ℂ. Its integration rules come from Rubi. This page tracks every Rubi rule: over ℝ, ${pct(PR,N)}% proved for every real exponent, ${pct(IR,N)}% for integer exponents only, ${pct(R.r,N)}% refuted as transcribed, ${pct(R.u||0,N)}% stated and unproved, ${pct(R.x||0,N)}% unsupported, and ${pct(R.na||0,N)}% not applicable.`;
   const cols=[['p','fully proved',PR,pF(C)],['i','integer exponents only',IR,pI(C)],...(R.pd?[['pd','proved on part of the domain',R.pd,C.pd||0]]:[]),['r','refuted',R.r,C.r],...((C.b||0)||(R.b||0)?[['b','refuted, may hold at ordinary points',R.b||0,C.b||0]]:[]),['u','unproved',R.u||0,C.u||0],...((C.x||0)||(R.x||0)?[['x','unsupported',R.x||0,C.x||0]]:[]),...((C.na||0)||(R.na||0)?[['na','not applicable',R.na||0,C.na||0]]:[]),...((R.nm||0)||(C.nm||0)?[['nm','not started, non-integer powers',R.nm,C.nm]]:[]),...((R.ns||0)||(C.ns||0)?[['ns','not started',R.ns,C.ns]]:[])];
   const prov=n=>n?`<a class="term" href="#def-pv">${fmt(n)} mapping provisional</a>`:'';
-  const sub={R:[prov(R.pv),prov(R.iv)],C:[prov(C.pv),prov(C.iv)]};
+  const ext=n=>n?`<a class="term" href="#def-e">${fmt(n)} only with an extra condition</a>`:'',two=(a,b)=>[a,b].filter(Boolean).join('<br>');
+  const sub={R:[two(ext(m.extra?.R),prov(R.pv)),prov(R.iv)],C:[two(ext(m.extra?.C),prov(C.pv)),prov(C.iv)]};
   const cell=(k,n,l,s)=>`<div class="fig"><b>${fmt(n)}</b><span><a class="term" href="#${DEF[k]}">${l}</a>${s?`<small>${s}</small>`:''}</span></div>`;
   $('figs').style.setProperty('--cols',cols.length);
   $('figs').innerHTML=[['ℝ',1,'R'],['ℂ',2,'C']].map(([d,i,k])=>`<i class="dom">${d}</i>`+cols.map(([s,l,...v],j)=>cell(s,v[i-1],l,sub[k][j]||'')).join('')).join('');
@@ -257,7 +261,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   const opts=k=>'<option value="">Any</option>'+ORDER.filter(s=>rows.some(r=>r[k]===s)).map(s=>`<option value="${s}">${esc(L[s])}</option>`).join('');
   $('fr').innerHTML=opts('R');$('fc').innerHTML=opts('C');
   $('foot').textContent=`Data: the Integration rule set exported by this repository (${fmt(m.records)} rule records, each with a real and a complex verification record), its report (${fmt(m.not_migrated_listed)} rule entries outside v1, most of them unsupported)${EXT?`, the ${fmt(m.extension_records)} records of the non-integer power extension`:''}, the rules of the Rubi 4.17.3.0 release (${fmt(m.release_rules)}), and Rubi's later rule list (${fmt(m.list_rules)}). A rule found more than once, in both lists or twice in one, is one row: rules with the same pattern, conditions, and result, up to the names of pattern variables, are the same rule. Each row sits at its section and number in the 4.17.3.0 release; a rule the release lacks keeps its 4.16.1 number, or else its number in the list, and the row shows its other locators after "also". Rules marked release only have no number in the list. Expand a row's records to see the Lean theorems and the first finding.`;
-  ['q','ch','fr','fc','rg','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
+  ['q','ch','fr','fc','rg','ex','src'].forEach(i=>$(i).addEventListener('input',()=>{page=0;render()}));
   $('prev').addEventListener('click',()=>{page--;render();$('rules').scrollIntoView()});
   $('next').addEventListener('click',()=>{page++;render();$('rules').scrollIntoView()});
   render();

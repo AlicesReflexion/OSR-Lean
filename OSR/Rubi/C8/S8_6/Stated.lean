@@ -179,6 +179,7 @@ def rule21 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 208006
   description := "RUBI 8.6 #18"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:18" "8 Special functions/8.6 Gamma functions.m#18"

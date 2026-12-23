@@ -843,6 +843,7 @@ def rule50 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207828
   description := "RUBI 8.1 #50"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:50" "8 Special functions/8.1 Error functions.m#50"
@@ -862,6 +863,7 @@ def rule51 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207829
   description := "RUBI 8.1 #51"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:51" "8 Special functions/8.1 Error functions.m#51"
@@ -884,6 +886,7 @@ def rule53 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207831
   description := "RUBI 8.1 #53"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:53" "8 Special functions/8.1 Error functions.m#53"
@@ -906,6 +909,7 @@ def rule54 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207832
   description := "RUBI 8.1 #54"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:54" "8 Special functions/8.1 Error functions.m#54"
@@ -928,6 +932,7 @@ def rule55 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207833
   description := "RUBI 8.1 #55"
   provenance := migrated "rubi:8 Special functions/8.1 Error functions:55" "8 Special functions/8.1 Error functions.m#55"

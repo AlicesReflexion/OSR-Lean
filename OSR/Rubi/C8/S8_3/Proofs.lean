@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Heads.ExpIntegralE
 public import OSR.Heads.LogIntegral
@@ -191,6 +192,25 @@ theorem rule26_v2fractional_real : CRule.HoldsFX rule26.heads rule26 .real :=
 theorem rule26_v2fractional_complex : CRule.HoldsFX rule26.heads rule26 .complex :=
   ⟨by simp [Supported, rule26.heads, Heads.logIntegral], fun _ _ => antiderivRecHoldsF_self (by decide)⟩
 
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule21` over ℂ, off the branch cuts. -/
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  holdsFX_offCut (by decide) expIntegralEi_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule21]) (by simp [rule21])
+      (by decide) (by decide))
+    fun E hE => let H := expIntegralEiCalc_complex hE
+      rule21_holdsF (Laws.offLog E).pow ⟨H.head, H.dom, H.deriv⟩ (LogCalc.offLog E) (fun _ h => Complex.slitPlane_ne_zero h)
+        fun w q hw => ⟨.inl hw, fun s => by
+          change Complex.exp (s + q * Complex.log w) = Complex.exp s * w ^ q
+          rw [Complex.exp_add, Complex.cpow_def_of_ne_zero (Complex.slitPlane_ne_zero hw), mul_comm q]⟩
 
 end
 

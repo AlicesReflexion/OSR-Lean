@@ -452,6 +452,7 @@ def rule27 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207953
   description := "RUBI 8.4 #25"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:25" "8 Special functions/8.4 Trig integral functions.m#25"
@@ -471,6 +472,7 @@ def rule28 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207954
   description := "RUBI 8.4 #26"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:26" "8 Special functions/8.4 Trig integral functions.m#26"
@@ -494,6 +496,7 @@ def rule30 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207956
   description := "RUBI 8.4 #28"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:28" "8 Special functions/8.4 Trig integral functions.m#28"
@@ -516,6 +519,7 @@ def rule31 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207957
   description := "RUBI 8.4 #29"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:29" "8 Special functions/8.4 Trig integral functions.m#29"
