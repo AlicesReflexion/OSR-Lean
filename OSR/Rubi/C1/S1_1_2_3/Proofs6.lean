@@ -31,16 +31,16 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
 
 theorem rule46_holdsF (K : PowerCalc I P) (R : EllipticRoot I P) (C : EllipticCalc I F E DF DE)
     (rdF : ReadsF I F DF)
-    {cs : List Cond} (hsub : ∀ env, (∀ c ∈ cs, CondF I P env c) → ∀ c ∈ rule46.conditions, CondF I P env c)
+    {cs : List Cond} (hsub : ∀ env, (∀ c ∈ cs, CondF I P env c) → ∀ c ∈ rule46.conditions.take 3, CondF I P env c)
     (hm : ∀ env, (∀ c ∈ cs, CondF I P env c) → FullF I DF (env "b" * env "c" * (env "b" * env "c" + -(env "a" * env "d"))⁻¹)) :
     AntiderivHoldsUnderF I P "x" cs rule46.body rule46.result := by
   intro env hcs t hF
   replace hm := hm env hcs
   replace hcs := hsub env hcs
-  simp [rule46, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rdF.val, rdF.dom,
+  simp [rule46, List.take, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rdF.val, rdF.dom,
     K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨⟨-, hdc⟩, hc, ⟨-, ha⟩, -⟩ := hcs
+  obtain ⟨⟨-, hdc⟩, hc, ⟨-, ha⟩⟩ := hcs
   have hk := R.neg_pos _ hdc
   obtain ⟨hk1, hk0⟩ := R.pos _ hk
   have hq0 := R.root_ne hk1 hk0
@@ -76,11 +76,11 @@ theorem rule46_holdsF (K : PowerCalc I P) (R : EllipticRoot I P) (C : EllipticCa
 theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex :=
   ⟨ellipticF_supported_complex, fun E hE => rule46_holdsF (PowerCalc.complexWith E) (EllipticRoot.complex E) (EllipticCalc.complex E)
     (ReadsF.complex hE)
-    (fun _ h => h) (fun env h => by
+    (fun _ h c hc => h c (List.mem_of_mem_take hc)) (fun env h => by
       have hp := (EllipticRoot.complex E).pos
       simp [rule46, CondF, evalF, DefinedF, (PowerCalc.complexWith E).pow_neg_one] at h
       generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-      obtain ⟨⟨-, hdc⟩, -, ⟨-, hA⟩, ha, -⟩ := h
+      obtain ⟨⟨-, hdc⟩, -, ⟨-, hA⟩, ha⟩ := h
       have hd0 : d ≠ 0 := fun h =>
         (hp _ ((EllipticRoot.complex E).neg_pos _ hdc)).2 (by simp [h])
       have hA0 := (hp _ hA).2
@@ -94,13 +94,13 @@ theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex
 theorem rule46_nondegenerate_v2fractional_real : CRule.HoldsFX rule46_nondegenerate.heads rule46_nondegenerate .real :=
   ⟨ellipticF_supported_real, fun E hE => rule46_holdsF (PowerCalc.realWith E) (EllipticRoot.real E) (EllipticCalc.real E)
     (ReadsF.real hE)
-    (cs := rule46_nondegenerate.conditions) (fun _ h c hc => h c ((by simp [rule46_nondegenerate, rule46] :
-      ∀ c ∈ rule46.conditions, c ∈ rule46_nondegenerate.conditions) c hc))
+    (cs := rule46_nondegenerate.conditions) (fun _ h c hc => h c ((by simp [rule46_nondegenerate, rule46, List.take] :
+      ∀ c ∈ rule46.conditions.take 3, c ∈ rule46_nondegenerate.conditions) c hc))
     (fun env h => by
       simp [rule46_nondegenerate, CondF, evalF, DefinedF, (PowerCalc.realWith E).pow_neg_one, Interp.withExt,
         Interp.real] at h
       generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-      obtain ⟨⟨-, hdc⟩, hc, ⟨-, hA⟩, -, -, -, ha⟩ := h
+      obtain ⟨⟨-, hdc⟩, hc, ⟨-, hA⟩, ha⟩ := h
       have hd : d < 0 := by
         have := mul_neg_of_neg_of_pos hdc hc
         rwa [inv_mul_cancel_right₀ hc.ne'] at this
@@ -113,11 +113,26 @@ theorem rule46_nondegenerate_v2fractional_real : CRule.HoldsFX rule46_nondegener
       rw [← div_eq_mul_inv, div_lt_one h1]
       linarith [mul_neg_of_pos_of_neg ha hd])⟩
 
-theorem rule46_nondegenerate_v2fractional_complex :
-    CRule.HoldsFX rule46_nondegenerate.heads rule46_nondegenerate .complex :=
-  ⟨rule46_v2fractional_complex.1, fun E hE env h => rule46_v2fractional_complex.2 E hE env fun c hc =>
-    h c ((by simp [rule46_nondegenerate, rule46] :
-      ∀ c ∈ rule46.conditions, c ∈ rule46_nondegenerate.conditions) c hc)⟩
+theorem rule46_nondegenerate_v2fractional_complex : CRule.HoldsFX rule46_nondegenerate.heads rule46_nondegenerate .complex :=
+  ⟨ellipticF_supported_complex, fun E hE => rule46_holdsF (PowerCalc.complexWith E) (EllipticRoot.complex E) (EllipticCalc.complex E)
+    (ReadsF.complex hE)
+    (cs := rule46_nondegenerate.conditions) (fun _ h c hc => h c ((by simp [rule46_nondegenerate, rule46, List.take] :
+      ∀ c ∈ rule46.conditions.take 3, c ∈ rule46_nondegenerate.conditions) c hc))
+    (fun env h => by
+      have hp := (EllipticRoot.complex E).pos
+      simp [rule46_nondegenerate, CondF, evalF, DefinedF, (PowerCalc.complexWith E).pow_neg_one] at h
+      generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+      obtain ⟨⟨-, hdc⟩, -, ⟨-, hA⟩, hap⟩ := h
+      have ha := (hp _ hap).2
+      have hd0 : d ≠ 0 := fun h =>
+        (hp _ ((EllipticRoot.complex E).neg_pos _ hdc)).2 (by simp [h])
+      have hA0 := (hp _ hA).2
+      have hm0 : b * c + -(a * d) ≠ 0 := fun h => hA0 (by
+        field_simp
+        linear_combination -h)
+      refine fullF_complex fun h1 => mul_ne_zero ha hd0 ?_
+      rw [mul_inv_eq_one₀ hm0] at h1
+      linear_combination h1)⟩
 
 theorem rule52_nondegenerate_v2fractional_real : CRule.HoldsFX rule52_nondegenerate.heads rule52_nondegenerate .real :=
   ⟨ellipticE_supported_real, fun E hE => rule52_holdsF (PowerCalc.realWith E) (EllipticRoot.real E) (EllipticCalc.real E)
@@ -128,7 +143,7 @@ theorem rule52_nondegenerate_v2fractional_real : CRule.HoldsFX rule52_nondegener
       simp [rule52_nondegenerate, CondF, evalF, DefinedF, (PowerCalc.realWith E).pow_neg_one, Interp.withExt,
         Interp.real] at h
       generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-      obtain ⟨⟨-, hdc⟩, hc, ⟨-, hA⟩, -, -, -, ha⟩ := h
+      obtain ⟨⟨-, hdc⟩, hc, ⟨-, hA⟩, ha⟩ := h
       have hd : d < 0 := by
         have := mul_neg_of_neg_of_pos hdc hc
         rwa [inv_mul_cancel_right₀ hc.ne'] at this

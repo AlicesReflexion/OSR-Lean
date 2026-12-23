@@ -34,7 +34,7 @@ theorem rule45_holdsF (K : PowerCalc I P) (R : EllipticRoot I P) (C : EllipticCa
   simp [rule45, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rdF.val, rdF.dom,
     K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨⟨-, hdc⟩, hc, ha, -⟩ := hcs
+  obtain ⟨⟨-, hdc⟩, hc, ha⟩ := hcs
   have hk := R.neg_pos _ hdc
   obtain ⟨hk1, hk0⟩ := R.pos _ hk
   have hq0 := R.root_ne hk1 hk0
@@ -80,7 +80,7 @@ theorem rule51_holdsF (K : PowerCalc I P) (R : EllipticRoot I P) (C : EllipticCa
   simp [rule51, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rdE.val, rdE.dom,
     K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨⟨-, hdc⟩, hc, ha, -⟩ := hcs
+  obtain ⟨⟨-, hdc⟩, hc, ha⟩ := hcs
   have hk := R.neg_pos _ hdc
   obtain ⟨hk1, hk0⟩ := R.pos _ hk
   have hq0 := R.root_ne hk1 hk0
@@ -125,7 +125,7 @@ theorem rule52_holdsF (K : PowerCalc I P) (R : EllipticRoot I P) (C : EllipticCa
   simp [rule52, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rdE.val, rdE.dom,
     K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨⟨-, hdc⟩, hc, ⟨-, ha⟩, -⟩ := hcs
+  obtain ⟨⟨-, hdc⟩, hc, ⟨-, ha⟩⟩ := hcs
   have hk := R.neg_pos _ hdc
   obtain ⟨hk1, hk0⟩ := R.pos _ hk
   have hq0 := R.root_ne hk1 hk0

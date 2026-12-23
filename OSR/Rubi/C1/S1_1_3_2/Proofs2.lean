@@ -143,62 +143,63 @@ theorem not_int_five_fourths : ¬∃ k : ℤ, (5 : ℝ) * 4⁻¹ = k := by
   have h2 : k < 2 := by exact_mod_cast (show (k : ℝ) < 2 by rw [← hk]; norm_num)
   omega
 
-/-- 1.1.3.2 #23, recurrence for `x^m / (a + b x⁴)^(5/4)` with `b / a > 0` and `m = 4 k + 2`,
-`k < 0`. -/
-theorem rule26_fractional_real : rule26.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule26.conditions
-    rule26.body rule26.result
-      rule26.integrals
+/-- 1.1.3.2 #23: raising `m` by 4. -/
+theorem rubi1132r23_holdsF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (A : PowerAlg I P) :
+    AntiderivRecHoldsF I P "x" rule26.conditions rule26.body rule26.result
+      rule26.integrals := by
   intro env hcs t hF
-  simp [rule26, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  have e4 : ∀ x : 𝕜, P.pow x 4 = x ^ 4 := fun x => by simpa using K.pow_int x 4
+  have ni : ∀ k : ℤ, (5 * 4⁻¹ : 𝕜) ≠ k := fun k h => by
+    have h1 : ((4 * k : ℤ) : 𝕜) = ((5 : ℤ) : 𝕜) := by
+      push_cast
+      rw [← h]
+      field_simp
+    have h2 : 4 * k = 5 := by exact_mod_cast h1
+    omega
+  simp [rule26, CondF, DefinedF, evalF, recEnv, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m at *
-  simp only [K.pow_neg_one, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_rpow_four] at *
-  obtain ⟨⟨ha, -⟩, ⟨n, hn⟩, hneg⟩ := hcs
-  have ha : a ≠ 0 := by rcases ha with h | h | h; exacts [h, h.ne', h.1]
-  rw [Interp.real.toInt?_eq] at hn
-  have hm : m = 4 * n + 2 := by linarith
-  have hm1 : m + 1 ≠ 0 := by
-    have h0 : (n : ℝ) < 0 := by rw [← hn]; exact hneg
-    have h1 : n < 0 := by exact_mod_cast h0
-    have : (n : ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)
-    rw [hm]
-    exact ne_of_lt (by linarith)
-  obtain ⟨hX, hQ5, -⟩ := hF
-  have hX : ∀ᶠ x in 𝓝 t, x ≠ 0 := hX.mono fun x h => by rcases h with h | h; exacts [h.ne', h.1]
-  have hQ : ∀ᶠ x in 𝓝 t, 0 < a + b * x ^ 4 := hQ5.mono fun x h => by
-    rcases h with ⟨k, hk, -⟩ | h | ⟨-, h⟩
-    · exact absurd ⟨k, (Interp.real.toInt?_eq _ _).1 hk⟩ not_int_five_fourths
-    · exact h
-    · exact absurd h not_int_five_fourths
-  have ht0 := hX.self_of_nhds
-  have hQ0 := hQ.self_of_nhds
-  refine ⟨⟨hX.mono fun x h => Or.inr ⟨h, 4 * n + 6, by push_cast; linarith⟩,
-    hQ.mono fun x h => Or.inr (Or.inl h),
-    hQ.mono fun x h => Or.inl (Real.rpow_pos_of_pos h _).ne'⟩, fun Φ i1 => ⟨⟨⟨hX.mono fun x h =>
-      Or.inr ⟨h, 4 * n + 3, by push_cast; linarith⟩, hQ.mono fun x h => Or.inr (Or.inl h),
-    hQ.mono fun x h => Or.inl ⟨⟨ha, hm1⟩, (Real.rpow_pos_of_pos h _).ne'⟩⟩, Or.inl ⟨ha, hm1⟩⟩, ?_⟩⟩
-  have dX := Real.hasDerivAt_rpow_const (p := m + 1) (Or.inl ht0)
-  have dQq := (((hasDerivAt_pow 4 t).const_mul b).const_add a).rpow_const (p := 4⁻¹)
-    (Or.inl hQ0.ne')
-  have hR : (a + b * t ^ 4) ^ (4⁻¹ : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hQ0 _).ne'
-  have hD : a * (m + 1) * (a + b * t ^ 4) ^ (4⁻¹ : ℝ) ≠ 0 := mul_ne_zero (mul_ne_zero ha hm1) hR
-  have main := (dX.mul ((dQq.const_mul (a * (m + 1))).inv hD)).add
-    (i1.const_mul (b * m * (a * (m + 1))⁻¹)).neg
-  refine main.congr_deriv ?_
-  simp only [Pi.inv_apply]
-  rw [show m + 1 - 1 = m by ring, show m + 4 = m + ((4 : ℕ) : ℝ) by norm_num,
-    Real.rpow_add_natCast ht0, Real.rpow_add_one ht0, show (5 : ℝ) * 4⁻¹ = 4⁻¹ + 1 by norm_num,
-    Real.rpow_add hQ0, Real.rpow_one, Real.rpow_sub_one hQ0.ne']
-  have hT : t ^ m ≠ 0 := by
-    rw [hm, show 4 * (n : ℝ) + 2 = ((4 * n + 2 : ℤ) : ℝ) by push_cast; ring, Real.rpow_intCast]
-    exact zpow_ne_zero _ ht0
-  generalize (a + b * t ^ 4) ^ (4⁻¹ : ℝ) = R at hR ⊢
-  generalize t ^ m = T at hT ⊢
-  have hq := hQ0.ne'
-  have hq' : t ^ 4 * b + a ≠ 0 := by rw [mul_comm, add_comm]; exact hq
+  simp only [K.pow_neg_one, e4] at *
+  obtain ⟨hm, ha⟩ := hcs
+  obtain ⟨hX, hQ, -⟩ := hF
+  replace hQ : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 4) (5 * 4⁻¹) :=
+    hQ.mono fun x h => h.resolve_left fun ⟨k, hk, _⟩ => ni k hk
+  have hR : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 4) 4⁻¹ :=
+    hQ.mono fun x h => K.defined_of_eq (-1) h (by push_cast; field_simp; norm_num)
+  have hX0 := hX.self_of_nhds
+  have ht0 := K.ne_zero _ _ hX0
+  have hR0 := hR.self_of_nhds
+  have hq := K.ne_zero _ _ hR0
+  have hr := A.ne_zero _ _ hR0
+  refine ⟨⟨hX.mono fun x h => K.defined_of_eq 4 h (by push_cast; ring), hQ.mono fun x h => .inr h,
+    hQ.mono fun x h => .inl (A.ne_zero _ _ h)⟩, fun Φ hΦ =>
+    ⟨⟨⟨hX.mono fun x h => K.defined_add_one h, hR.mono fun x h => .inr h,
+      hR.mono fun x h => .inl ⟨⟨ha, hm⟩, A.ne_zero _ _ h⟩⟩, .inl ⟨ha, hm⟩⟩, ?_⟩⟩
+  have dX := K.hasDerivAt_var (K.defined_add_one hX0)
+  have dQ := K.hasDerivAt_comp' (f := fun v => a + b * v ^ 4) hR0
+    (((hasDerivAt_pow 4 t).const_mul b).const_add a)
+  refine ((dX.fun_mul ((dQ.const_mul (a * (m + 1))).fun_inv
+    (mul_ne_zero (mul_ne_zero ha hm) hr))).fun_add
+      (hΦ.const_mul (b * m * (a * (m + 1))⁻¹)).fun_neg).congr_deriv ?_
+  rw [K.pow_eq 1 hq (show (5 * 4⁻¹ : 𝕜) = 4⁻¹ + ((1 : ℤ) : 𝕜) by push_cast; field_simp; norm_num),
+    K.pow_eq 4 ht0 (show m + 4 = m + ((4 : ℤ) : 𝕜) by push_cast; ring), K.pow_add_one m ht0]
+  have e5 : t ^ (4 : ℤ) = t ^ 4 := by norm_cast
+  rw [zpow_one, e5]
+  generalize P.pow (a + b * t ^ 4) 4⁻¹ = R at *
+  generalize P.pow t m = T at *
+  clear hX hQ hR hX0 hR0 hΦ dX dQ ni e4 e5
+  push_cast
+  generalize hz : a + b * t ^ 4 = z at *
   field_simp
-  linear_combination (-(4 + 4 * m)) * mul_inv_cancel₀ hq'
+  subst hz
+  ring
+
+theorem rule26_fractional_real : rule26.HoldsF .real :=
+  rubi1132r23_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real
+
+theorem rule26_fractional_complex : rule26.HoldsF .complex :=
+  rubi1132r23_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
 
 end
 

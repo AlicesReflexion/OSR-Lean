@@ -43,7 +43,9 @@ import contextlib
 import pathlib
 import random
 import re
+import signal
 import sys
+import time
 
 import mpmath as mp
 
@@ -98,6 +100,10 @@ def slit(u) -> bool:
     return mp.re(u) > TOL or abs(mp.im(u)) > TOL
 
 
+# Time limits in seconds: for one sample, and for all samples of a rule in one domain.
+VALUE_SECONDS, RULE_SECONDS = 1.5, 60
+
+
 class NotComputed(Exception):
     """The function has a value that mpmath does not compute; the sample is left out."""
 
@@ -139,6 +145,20 @@ INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
 HEADS = {"Erf": mp.erf, "Erfi": mp.erfi, "ProductLog": mp.lambertw,
          "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1,
          "Hypergeometric2F1": mp.hyp2f1, "EllipticPi": lambda *a: mp.ellippi(*a)}
+
+
+@contextlib.contextmanager
+def time_limit(seconds: float):
+    """Raise NotComputed after this time: mpmath can take minutes for one value of AppellF1."""
+    def stop(*_):
+        raise NotComputed
+    old = signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
 
 
 def nonpos_int(u) -> bool:
@@ -313,7 +333,8 @@ def make_equal(todo: list, env, D: Domain, rng) -> None:
 
 
 def outcome(d, env, points, holes, D: Domain) -> str:
-    """"holds", "fails", "has no value" (the result, where the integrand has one), or "" (no integrand)."""
+    """"holds", "fails", "has no value" (the result or a remaining integrand, where the integrand has
+    one), or "" (no integrand)."""
     out = set()
     for t in points:
         ok = formula(d, env, [t], holes, D)
@@ -321,6 +342,8 @@ def outcome(d, env, points, holes, D: Domain) -> str:
             continue
         try:
             I0 = env | {d["x"]: t} | holes
+            for h, H in d["integrals"]:
+                value(H, I0 | {d["x"]: value(dict(d.get("substs") or ()).get(h, ("var", d["x"])), I0, D)}, D)
             value(d["result"], I0, D)
             out.add("holds" if ok else "fails")
         except (NoValue, ZeroDivisionError):
@@ -336,7 +359,12 @@ def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points:
         if test != "added" or claim in (None, "-", "not examined"):
             continue
         rng, found, base = random.Random(2), {}, None
+        stop = time.monotonic() + RULE_SECONDS
         tests = [k for k in rubi["conditions"] + d["conditions"] if k != c]
+        marked = {k for (what, _), k in d["marked"].items() if what == "added"}
+        # A root is missing if what stands under it is negative, or has no value itself.
+        under = c[1][2] if c[0] in ("ne", "defined") and c[1][:2] == ("app2", "root") else None
+        zero = c[1][1] if c[0] == "defined" and c[1][0] == "pow" else None
         # An equation can be one side of an `or`.
         equations = [k for k in tests if k[0] == "eq"] + [
             x for k in tests if k[0] == "or" for x in k[1:] if x[0] == "eq"]
@@ -345,22 +373,30 @@ def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points:
         early = [k for k in tests if set(names(k, {})) <= own]
         pool, ones = POOL if D.real else POOL + COMPLEX, [k for k in equations if k in early]
         for n in range(60000):
+            if n == 20000 and not found:  # the other added conditions may imply this one
+                tests = [k for k in tests if k not in marked]
+                early = [k for k in early if k not in marked]
             if sum(found.values()) >= (12 if set(found) != {"holds"} else 60):
                 break
             if n % 20 == 0 or not base:
                 base = {v: rng.choice(pool) for v in own}
                 with many_digits():
-                    make_equal([k for k in ones if rng.random() < 0.7]
+                    make_equal([("eq", under, ("int", -rng.randint(1, 5)))] if under and rng.random() < 0.5 else
+                               [("eq", zero, ("int", 0))] if zero and rng.random() < 0.5 else
+                               [k for k in ones if rng.random() < 0.7]
                                + [("eq", *c[1:])] * (c[0] in ("ne", "gt", "ge") and rng.random() < 0.6), base, D, rng)
                     if holds(c, base, D) or not all(holds(k, base, D) for k in early):
                         base = None
                         continue
-            env = {v: rng.choice(pool) for v in vs} | base
+            some_pool = pool if n % 2 else POOL  # real parameters too: they meet the tests more often
+            env = {v: rng.choice(some_pool) for v in vs} | base
             with many_digits():
                 make_equal([k for k in equations if rng.random() < 0.7], env, D, rng)
                 if holds(c, env, D) or not all(holds(k, env, D) for k in tests):
                     continue
-            with contextlib.suppress(NotComputed):
+            if time.monotonic() > stop:
+                break
+            with contextlib.suppress(NotComputed), time_limit(VALUE_SECONDS):
                 if o := outcome(d, env, points, {h: mp.mpf(rng.randint(1, 20)) / 7 for h in holes}, D):
                     found[o] = found.get(o, 0) + 1
                     last = env
@@ -405,7 +441,7 @@ def main() -> int:
             if claim is None:
                 continue
             rng, count = random.Random(1), {"ok": 0, "outside": 0}
-            wrong, wider, skipped = [], [], 0
+            wrong, wider, skipped, stop = [], [], 0, time.monotonic() + RULE_SECONDS
             pool = POOL if D.real else POOL + COMPLEX
             points = [mp.mpf(s) for s in POINTS] + ([] if D.real else [mp.mpc("0.4", "0.9")])
             more = [mp.mpf(rng.uniform(-12.4, 12.4)) for _ in range(MORE_POINTS)]
@@ -413,8 +449,12 @@ def main() -> int:
                 env = {v: rng.choice(pool) for v in vs}
                 solve(d, env, D, rng)
                 values = {h: rng.choice((-1, 1)) * mp.mpf(rng.randint(1, 20)) / 7 for h, _ in d["integrals"]}
+                if time.monotonic() > stop:
+                    print("  stopped early: the functions take long to compute")
+                    break
                 try:
-                    ok = formula(d, env, points, values, D)
+                    with time_limit(VALUE_SECONDS):
+                        ok = formula(d, env, points, values, D)
                 except NotComputed:
                     skipped += 1
                     continue
@@ -425,7 +465,7 @@ def main() -> int:
                     with many_digits():
                         inside = all(holds(c, env, D) for c in d["conditions"])
                 if ok and not inside and not must_fail:
-                    with contextlib.suppress(NotComputed):
+                    with contextlib.suppress(NotComputed), time_limit(VALUE_SECONDS):
                         ok = formula(d, env, more, values, D) is not False
                 count["ok" if inside else "outside"] += 1
                 if must_fail:

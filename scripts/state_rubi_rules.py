@@ -2211,7 +2211,7 @@ def lean_cond(c) -> str:
     k = c[0]
     if k == "or":
         return f".or ({lean_cond(c[1])}) ({lean_cond(c[2])})"
-    if k in ("int", "nint", "rat", "nrat"):
+    if k in ("int", "nint", "rat", "nrat", "defined"):
         return f".{k} {lean_expr(c[1])}"
     if k == "pred":
         return f".pred {omsym(c[1])} {lean_str(c[2])} {lean_args(c[3])} {lean_args(c[4])}"
@@ -2365,6 +2365,7 @@ def findings_v2(rule: dict) -> list[str]:
     stmt = ("v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX "
             "under fractional_powers/1) with the head list `<rule>.heads`")
     stmt += (" (" + and_list(heads) + ")" if heads else
+             " (empty: a condition says only that a term has a value)" if "'defined'" in str(rule["conditions"]) else
              " (empty: only function metavariables)" if rule["funcs"] or not rule.get("excluded") else
              " (empty: the rule only leaves out points)")
     if rule["domains"] != ["real", "complex"]:
@@ -2763,8 +2764,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("int", conv(t[1], ctx, False))
         if t[0] == "Not" and t[1][0] == "IntegerQ":
             return ("nint", conv(t[1][1], ctx, False))
-        if t[0] == "Defined":  # `.eq u u` until there is a condition for it
-            return ("eq", conv(t[1], ctx, False), conv(t[1], ctx, False))
+        if t[0] == "Defined":
+            return ("defined", conv(t[1], ctx, False))
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
                 "LtQ": ("gt", b, a), "LeQ": ("ge", b, a)}[t[0]]
@@ -2774,6 +2775,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
+    if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
+        d["v2"], d["heads"] = True, []
     return d
 
 
@@ -2812,7 +2815,8 @@ def open_math(t) -> dict:
     if h == "Defined":
         return om("defined", args[0])
     return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
-               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root"}[h], *args)
+               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
+               "Log": "ln"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
@@ -2861,10 +2865,18 @@ def check_added(rule: str, rows: list, stated: list, rubi: list, marked: set) ->
                                  f"{domain}): it needs a row \"added\" or \"follows\"")
 
 
+ONLY_CHOOSE = "RUBI's tests only choose between rules"
+
+
 def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> list[str]:
     """The notes of a rule for its rows in data/condition-ranges.tsv."""
     out = []
+    added = [r for r in rows if r[0] == "added"]
+    where = "over ℂ " if added and all(r[2] == "-" for r in added) else ""
     for test, stated, real, complex_, why in rows:
+        if added:
+            why = why.replace(ONLY_CHOOSE + ".", f"{ONLY_CHOOSE}, but {where}they do not imply every "
+                              "condition that the formula needs.")
         if test == "added":
             out += added_notes(stated, real, complex_)
             continue
@@ -2880,7 +2892,7 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
                 own = why if why.startswith(f"Over {name}") or not why.startswith("Over ") and (
                     value == "exact" or other != "exact") else ""
                 if value == "exact" and unconditional:
-                    out.append(f"range over {name}: exact, the statement has no condition. {own}")
+                    out.append(f"range over {name}: holds for all parameters where both sides have a value. {own}")
                 elif value == NO_SAMPLE:
                     out.append(f"range over {name}: sufficient; no sample outside the condition.")
                 elif value == "exact" and why.startswith("Lean proves both directions"):
@@ -2920,6 +2932,20 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
 
 
+def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
+    """Give a rule its (empty) list of heads: Cond.defined is a core v2 construct, so the rule is
+    proved by CRule.HoldsFX."""
+    whole = files.get(path) or path.read_text(encoding="utf-8")
+    if re.search(rf"def {re.escape(name)}\.heads\b", whole):
+        return
+    end = whole.index("\n\n", re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule", whole, re.M).start())
+    whole = (whole[:end] + f"\n\n/-- The heads `{name}` uses, with their registered meanings. -/\n"
+             f"noncomputable def {name}.heads : List OSR.HeadSem := []" + whole[end:])
+    if "import OSR.HeadSemantics\n" not in whole:
+        whole = whole.replace("public import ", "public import OSR.HeadSemantics\npublic import ", 1)
+    files[path] = whole
+
+
 def ranged_files(files: dict, layout: list[list[str]]) -> None:
     """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
     rows = {c[0]: c for c in layout}
@@ -2948,6 +2974,8 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         if flat(old) != flat(new):
             whole = files.get(path) or path.read_text(encoding="utf-8")
             files[path] = whole.replace(text, text.replace(old, new))
+        if "'defined'" in str(keep):
+            with_heads(files, path, rows[i][4].rsplit(".", 1)[-1])
         gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])
