@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.C7.S7_2_6.Proofs4
 public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.OffCutThin
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
@@ -60,11 +61,11 @@ theorem rule22_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
   refine ⟨⟨k1, ⟨⟨⟨hu, hr1⟩, hu, hr2⟩, h0⟩⟩, ⟨⟨hu, hf⟩, k2, FnDeriv.arccosh cc hf h1 rfl⟩, ?_⟩
   ring
 
-theorem rule22_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
+theorem rule22_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
     (dn : ReadsNonconstant (Interp.real.withExt E)) :
-    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule22_nonconstant.conditions
+    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" rule22_nonconstant.conditions
       rule22_nonconstant.body [(.app2 .add (.int (-1)) (.fn "u" (.args [.var "x"])))] := by
-  rintro env hc ⟨t, ht⟩
+  intro env hc t ht
   have h3 : ∀ v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v)
       rule22_nonconstant.body → E.fnDefined "u" [v] := fun v h => by
     simp [rule22_nonconstant, rule22, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
@@ -78,9 +79,9 @@ theorem rule22_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Inter
     filter_upwards [eventually_eventually_nhds.2 l1, eventually_eventually_nhds.2 l2] with v l1 l2
     exact (d v l1 l2).continuousAt
   have N := Filter.not_eventually.2 (n t l1 l2)
-  obtain ⟨s, hs⟩ := ((frequently_lt (a := 1) D (l2.mono fun _ h => h) N).and_eventually
-    (eventually_eventually_nhds.2 ht)).exists
-  refine ⟨s, (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩⟩
+  refine ((frequently_lt (a := 1) D (l2.mono fun _ h => h) N).and_eventually
+    (eventually_eventually_nhds.2 ht)).mono fun s hs =>
+    (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   have h3 := (h3 v hv.2)
   refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, Interp.withExt] using h3, ?_⟩
@@ -93,9 +94,14 @@ theorem rule22_nonconstant_v2fractional_real : CRule.HoldsFX rule22_nonconstant.
   ⟨by simp [Supported, rule22_nonconstant.heads, Heads.derivative, Heads.differentiable,
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := readsDifferentiable_real (by simp [rule22_nonconstant.heads]) hE
-    ⟨rule22_nonconstant_covers dd (readsNonconstant_real (by simp [rule22_nonconstant.heads]) hE),
+    ⟨(rule22_nonconstant_thin dd (readsNonconstant_real (by simp [rule22_nonconstant.heads]) hE)).covers,
       rule22_nonconstant_reduction (.realWith E) (CoshCalc.realWith E)
         (readsDerivative_real (by simp [rule22_nonconstant.heads]) hE) dd⟩⟩
+
+/-- No interval is left out. -/
+theorem rule22_nonconstant_offCutThin_real : rule22_nonconstant.OffCutThinReal rule22_nonconstant.heads := fun _ hE =>
+  rule22_nonconstant_thin (readsDifferentiable_real (by simp [rule22_nonconstant.heads]) hE)
+    (readsNonconstant_real (by simp [rule22_nonconstant.heads]) hE)
 
 /-- `rule23` over ℝ, off the end points of the domain of `arccosh`, where the inner function is
 differentiable and not constant. -/
@@ -158,11 +164,11 @@ theorem rule23_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
   linear_combination ((PowerExt.realWith E).pow (env "c" + env "d" * x) (env "m") * (env "a" + env "b" *
       ((Interp.real.withExt E).fn .arccosh) ((Interp.real.withExt E).ext.fn "u" [x]))) * mul_inv_cancel₀ hdm
 
-theorem rule23_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
+theorem rule23_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
     (dn : ReadsNonconstant (Interp.real.withExt E)) :
-    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule23_nonconstant.conditions
+    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" rule23_nonconstant.conditions
       rule23_nonconstant.body [(.app2 .add (.int (-1)) (.fn "u" (.args [.var "x"])))] := by
-  rintro env hc ⟨t, ht⟩
+  intro env hc t ht
   have h3 : ∀ v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v)
       rule23_nonconstant.body → E.fnDefined "u" [v] := fun v h => by
     simp [rule23_nonconstant, rule23, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
@@ -176,9 +182,9 @@ theorem rule23_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Inter
     filter_upwards [eventually_eventually_nhds.2 l1, eventually_eventually_nhds.2 l2] with v l1 l2
     exact (d v l1 l2).continuousAt
   have N := Filter.not_eventually.2 (n t l1 l2)
-  obtain ⟨s, hs⟩ := ((frequently_lt (a := 1) D (l2.mono fun _ h => h) N).and_eventually
-    (eventually_eventually_nhds.2 ht)).exists
-  refine ⟨s, (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩⟩
+  refine ((frequently_lt (a := 1) D (l2.mono fun _ h => h) N).and_eventually
+    (eventually_eventually_nhds.2 ht)).mono fun s hs =>
+    (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   have h3 := (h3 v hv.2)
   refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, Interp.withExt] using h3, ?_⟩
@@ -191,9 +197,14 @@ theorem rule23_nonconstant_v2fractional_real : CRule.HoldsFX rule23_nonconstant.
   ⟨by simp [Supported, rule23_nonconstant.heads, Heads.derivative, Heads.differentiable,
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := readsDifferentiable_real (by simp [rule23_nonconstant.heads]) hE
-    ⟨rule23_nonconstant_covers dd (readsNonconstant_real (by simp [rule23_nonconstant.heads]) hE),
+    ⟨(rule23_nonconstant_thin dd (readsNonconstant_real (by simp [rule23_nonconstant.heads]) hE)).covers,
       rule23_nonconstant_reduction (.realWith E) (CoshCalc.realWith E)
         (readsDerivative_real (by simp [rule23_nonconstant.heads]) hE) dd⟩⟩
+
+/-- No interval is left out. -/
+theorem rule23_nonconstant_offCutThin_real : rule23_nonconstant.OffCutThinReal rule23_nonconstant.heads := fun _ hE =>
+  rule23_nonconstant_thin (readsDifferentiable_real (by simp [rule23_nonconstant.heads]) hE)
+    (readsNonconstant_real (by simp [rule23_nonconstant.heads]) hE)
 
 end
 
