@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.BranchCutShapes
 public import OSR.Rubi.C3.S3_1_5.Stated3
 public import OSR.Toolkit.ExcludedArguments
 public import OSR.Toolkit.ExponentialBase
@@ -15,7 +16,8 @@ noncomputable section
 /-! # Rubi section 3.1.5: proofs (core v2 layout, docs/core-v2.md)
 
 By parts, with `Liₖ(e x^q)` and a power of `a + b ln(c x^n)`.  Over ℂ the integrand is also defined
-where the argument of the logarithm is on its branch cut; so the proofs are over ℝ only. -/
+where the argument of the logarithm is on its branch cut; the proofs over ℂ leave those points out.
+-/
 
 namespace OSR.Rubi.S3_1_5
 
@@ -154,6 +156,16 @@ theorem rule57_nondegenerate_v2fractional_real : CRule.HoldsFX rule57_nondegener
         (LogCalc.realWith E)
       (PolyLogCalc.real (hE.single (by simp [rule57_nondegenerate.heads, rule57.heads])))⟩
 
+/-- RUBI 3.1.5 #40 with the added condition, over ℂ off the branch cut of `ln(c x^n)`. -/
+theorem rule57_nondegenerate_v2fractional_complex : CRule.HoldsFX rule57_nondegenerate.heads
+    rule57_nondegenerate .complex :=
+  holdsFX_offCut (by decide)
+    (by simp [Supported, rule57_nondegenerate.heads, rule57.heads, Heads.polyLog])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E hE => rule57_nondegenerate_holdsF (Laws.offLog E).pow (Laws.offLog E).alg
+      (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule57_nondegenerate.heads, rule57.heads])))
+
 end
 
 /-! ### Off the branch cuts -/
@@ -172,8 +184,10 @@ theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex
       have hc := ne_of_condF hcs "c" (by simp [rule46])
       have hn := ne_of_condF hcs "n" (by simp [rule46])
       rcases List.mem_pair.1 he with rfl | rfl
-      · exact ((((((Varies.var t).pow hm (by simpa [evalF] using (powDefined_of_definedF (n := "m") (.var "x") (by decide) (hF _ (by decide))))).const_mul
-          hf).const_add (env "e")).const_mul hd).congr fun v => by simp [evalF, PowerExt.complexWith])
+      · exact ((((((Varies.var t).pow hm (by simpa [evalF] using (powDefined_of_definedF (n := "m")
+          (.var "x") (by decide) (hF _ (by decide))))).const_mul
+          hf).const_add (env "e")).const_mul hd).congr fun v => by simp [evalF,
+              PowerExt.complexWith])
       · exact varies_mul_pow (by decide) (by decide) hc hn (hF _ (by decide)))
     fun E hE => rule46_holdsF (Laws.offLog E).pow (Laws.offLog E).alg (LogCalc.offLog E)
       (PolyLogCalc.offLog (hE.single (by simp [rule46.heads]))) one_sub_mem_polyLogPlane

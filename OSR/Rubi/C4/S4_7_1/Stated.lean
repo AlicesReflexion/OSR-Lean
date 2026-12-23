@@ -180,9 +180,7 @@ def rule9 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .sec (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.app2 .mul (.var "c") (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := []
   priority := 205444
   description := "RUBI 4.7.1 #9"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.1 Sine normalization rules:9" "4 Trig functions/4.7 Miscellaneous/4.7.1 Sine normalization rules.m#9"
@@ -198,9 +196,7 @@ def rule10 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := []
   priority := 205445
   description := "RUBI 4.7.1 #10"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.1 Sine normalization rules:10" "4 Trig functions/4.7 Miscellaneous/4.7.1 Sine normalization rules.m#10"

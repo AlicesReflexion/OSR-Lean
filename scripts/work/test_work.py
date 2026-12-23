@@ -114,6 +114,16 @@ class ProvedAsWritten(unittest.TestCase):
         self.assertEqual(status_inventory.only_with(counted, extra, "R"), "a ≠ 0")
         self.assertEqual(status_inventory.only_with(counted, extra, "C"), "")  # r2 is proved without it
 
+    def test_not_examined_and_proved_is_an_error(self):
+        stated, real = "NeQ[a, 0]", "can have no value"
+        notes = state_rubi_rules.added_notes(stated, real, "not examined")
+        self.assertEqual(notes, ["added over ℝ: a ≠ 0, RUBI's rule can have no value without it"])
+        rule = {"id": "r1", "findings": [*notes, "range over ℂ: not examined; x"]}
+        status_inventory.check_examined(rule, {"R": "p", "C": "u"})
+        for proved in ("p", "pv", "pd"):
+            with self.assertRaises(ValueError):
+                status_inventory.check_examined(rule, {"R": "p", "C": proved})
+
 
 class FullForm(unittest.TestCase):
     def test_exponents(self):

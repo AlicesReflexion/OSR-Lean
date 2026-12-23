@@ -1195,12 +1195,3 @@ theorem OSR.Rubi.S3_4.rule10_powerLogBinomial_real : OSR.Rubi.S3_4.rule10_powerL
         | grind)
     OSR.Rubi.S3_4.rule10_powerLogBinomialNondegenerate_real
 
-theorem OSR.Rubi.S3_4.rule3_fractional_real : OSR.Rubi.S3_4.rule3.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_4.rule3_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_4.rule3, OSR.Rubi.S3_4.rule3_nondegenerate]) (by simp)
-    OSR.Rubi.S3_4.rule3_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_4.rule3_real : OSR.Rubi.S3_4.rule3.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_4.rule3_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_4.rule3, OSR.Rubi.S3_4.rule3_nondegenerate]) (by simp)
-    OSR.Rubi.S3_4.rule3_nondegenerate_real

@@ -6,10 +6,13 @@ public import OSR.Rubi.C8.S8_6.Proofs4
 public import OSR.Rubi.C8.S8_6.Stated
 public import OSR.Rubi.C8.S8_6.Stated2
 public import OSR.Rubi.C8.S8_6.Stated4
+public import OSR.Toolkit.BranchCutBody
+public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.ExcludedArguments
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
@@ -369,15 +372,27 @@ theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex
       (S8_6.GammaCalc.complex (hE.single (by simp [rule20.heads]))) (S8_6.PolyGammaCalc.complex (by
           simp [rule20.heads]) hE)⟩
 
-/-- RUBI 8.6 #20 with the added condition, in any interpretation with these laws. -/
-theorem rule23_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc
-    I) (R : PowerInv I P) (L : LogCalc I) (gc : S8_6.IncompleteGammaCalc I Γ₂ DG) (gp :
-    S8_6.IncompleteGammaPow I P Γ₂ DG)
-    (he : ∀ u w, I.lnDefined u → P.powDefined u w ∧ P.pow u w = I.exp (I.ln u * w)) :
-    AntiderivRecHoldsF I P "x" rule23_nondegenerate.conditions rule23_nondegenerate.body
-        rule23_nondegenerate.result rule23_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule23_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv,
+/-- RUBI 8.6 #20 at a point near which the powers of `e x` in the result have values, in any
+interpretation with these laws. -/
+theorem rule23_core [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I)
+    (L : LogCalc I) (gc : S8_6.IncompleteGammaCalc I Γ₂ DG) (gp : S8_6.IncompleteGammaPow I P Γ₂ DG)
+    (he : ∀ u w, I.lnDefined u → P.powDefined u w ∧ P.pow u w = I.exp (I.ln u * w))
+    {env : String → 𝕜} {t : 𝕜} (hcs : ∀ c ∈ rule23.conditions, CondF I P env c)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) rule23.body)
+    (hz : ∀ᶠ x in 𝓝 t,
+      env "d" * (env "a" + env "b" * I.ln (env "c" * P.pow x (env "n"))) ≠ 0)
+    (hq : ∀ᶠ x in 𝓝 t, P.powDefined (env "e" * x) (env "b" * env "d" * env "n") ∧
+      P.powDefined (env "e" * x) (-(env "b" * env "d" * env "n")) ∧
+      P.powDefined (env "e" * x) (env "m" + -(env "b" * env "d" * env "n"))) :
+    (∀ i ∈ rule23.integrals, ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) i.2) ∧
+      ∀ Φ : String → 𝕜 → 𝕜,
+        (∀ i ∈ rule23.integrals,
+          HasDerivAt (Φ i.1) (evalF I P (Function.update env "x" t) i.2) t) →
+          (∀ᶠ v in 𝓝 t, DefinedF I P (recEnv env (rule23.integrals.map (·.1)) Φ "x" v)
+            rule23.result) ∧
+            HasDerivAt (fun v => evalF I P (recEnv env (rule23.integrals.map (·.1)) Φ "x" v)
+              rule23.result) (evalF I P (Function.update env "x" t) rule23.body) t := by
+  simp [rule23, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv,
     gc.head, gc.dom, I.toInt?_eq, K.pow_neg_one] at hcs hF ⊢
   generalize env "e" = e, env "m" = m, env "p" = p, env "d" = d, env "a" = a, env "b" = b, env "c" =
       c, env "n" = n at *
@@ -389,11 +404,11 @@ theorem rule23_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : Pow
   have hp : ∀ᶠ x in 𝓝 t, P.powDefined (e * x) m := ‹_›
   have hn : ∀ᶠ x in 𝓝 t, P.powDefined x n := ‹_›
   have hl : ∀ᶠ x in 𝓝 t, I.lnDefined (c * P.pow x n) := ‹_›
-  have hq : ∀ q, ∀ᶠ x in 𝓝 t, P.powDefined (e * x) q := fun q =>
-    hp.mono fun x h => R.any _ _ _ ‹∀ k : ℤ, ¬m = k› h
   have h2 : ∀ᶠ x in 𝓝 t, P.powDefined (c * P.pow x n) (b * d) := hl.mono fun x h => (he _ _ h).1
-  have h3 := hq (m + 1)
-  have h4 := hq (b * d * n)
+  have h3 : ∀ᶠ x in 𝓝 t, P.powDefined (e * x) (m + 1) :=
+    defined_near K 1 hp (by push_cast; rfl)
+  have h4 := hq.mono fun _ h => h.1
+  have hneg := hq.mono fun _ h => h.2.1
   have hx := right_ne_zero_of_mul (K.ne_zero _ _ hp.self_of_nhds)
   have hxe : HasDerivAt (fun v => e * v) e t := by simpa using (hasDerivAt_id' t).const_mul e
   have D1 := K.hasDerivAt_comp' (f := fun v => e * v) h3.self_of_nhds hxe
@@ -401,16 +416,16 @@ theorem rule23_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : Pow
   have D3 := K.hasDerivAt_comp' (f := fun v => c * P.pow v n) h2.self_of_nhds
     ((K.hasDerivAt_var hn.self_of_nhds).const_mul c)
   have hT := A.ne_zero _ _ hn.self_of_nhds
-  have hq0 : ∀ q, P.pow (e * t) q ≠ 0 := fun q => A.ne_zero _ _ (hq q).self_of_nhds
+  have hq0 : P.pow (e * t) (b * d * n) ≠ 0 := A.ne_zero _ _ h4.self_of_nhds
   have hu := hasDerivAt_log_arg K L (a := a) (b := b) (d := d) hn.self_of_nhds hl.self_of_nhds
   have hP1 : P.pow (e * t) (m + 1) = P.pow (e * t) m * (e * t) := by
     simpa using K.pow_add_int _ m 1 (K.ne_zero _ _ hp.self_of_nhds)
   have hQ := A.ne_zero _ _ h2.self_of_nhds
-  have hP2 := (A.add _ m (-(b * d * n)) hp.self_of_nhds (hq _).self_of_nhds).2
+  have hP2 := (A.add _ m (-(b * d * n)) hp.self_of_nhds hneg.self_of_nhds).2
   have hD : ∀ᶠ x in 𝓝 t, d * (a + b * I.ln (c * P.pow x n)) ∈ DG p := ‹_›
-  have h5 := hq (m + -(b * d * n))
+  have h5 := hq.mono fun _ h => h.2.2
   have h6 : ∀ᶠ x in 𝓝 t, P.powDefined (d * (a + b * I.ln (c * P.pow x n))) (p + -1) :=
-    hD.mono fun x h => (gp.pos _ ‹_› _ h _).1
+    hD.mp (hz.mono fun x h0 h => (gp.deriv _ _ h h0).1)
   have h7 : ∀ᶠ x in 𝓝 t, ¬m + 1 = 0 ∧ ¬P.pow (c * P.pow x n) (b * d) = 0 ∨
       P.powDefined ((m + 1) * P.pow (c * P.pow x n) (b * d)) (-1) :=
     h2.mono fun x h => .inl ⟨hm, A.ne_zero _ _ h⟩
@@ -421,14 +436,14 @@ theorem rule23_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : Pow
     rw [(he _ _ hl.self_of_nhds).2, ← C.exp_neg, ← C.exp_add]
     congr 1
     ring
-  have hP3 := (A.add _ (b * d * n) (-(b * d * n)) h4.self_of_nhds (hq _).self_of_nhds).2
+  have hP3 := (A.add _ (b * d * n) (-(b * d * n)) h4.self_of_nhds hneg.self_of_nhds).2
   rw [add_neg_cancel, show P.pow (e * t) 0 = 1 by simpa using K.pow_int (e * t) 0] at hP3
   have hP4 : P.pow (e * t) (-(b * d * n)) = (P.pow (e * t) (b * d * n))⁻¹ :=
     eq_inv_of_mul_eq_one_right hP3.symm
   refine (((D1.fun_mul D4).mul_const ((m + 1)⁻¹ * e⁻¹)).fun_add
     (((D2.const_mul (b * d * n * I.exp (-(a * d)))).fun_mul ((D3.fun_inv hQ).mul_const
       (m + 1)⁻¹)).fun_mul H1)).congr_deriv ?_
-  have hq1 := hq0 (b * d * n)
+  have hq1 := hq0
   simp only [Function.comp]
   rw [hX, hP1, hP2, hP4]
   generalize P.pow (c * P.pow t n) (b * d) = v1 at *
@@ -438,15 +453,114 @@ theorem rule23_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : Pow
   field_simp
   ring
 
+/-- `d (a + b ln(c x^n))` is defined near `t` where the integrand is, and it is not constant. -/
+theorem rule23_isolated [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) {es : List Cond}
+    (h0 : ∀ c ∈ [Cond.ne (.var "d") (.int 0), .ne (.var "b") (.int 0), .ne (.var "n") (.int 0)],
+        c ∈ es) :
+    ExcludedIsolatedF I P "x" es rule23.body rule23.excluded := by
+  intro env hcs t hF p hp
+  obtain rfl := List.mem_singleton.1 hp
+  have hd : env "d" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hcs _ (h0 (.ne (.var "d")
+      (.int 0)) (by simp))
+  have hb : env "b" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hcs _ (h0 (.ne (.var "b")
+      (.int 0)) (by simp))
+  have hn : env "n" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hcs _ (h0 (.ne (.var "n")
+      (.int 0)) (by simp))
+  simp [rule23, DefinedF, DefinedArgsF, evalF, evalArgsF, I.toInt?_eq] at hF ⊢
+  obtain ⟨-, ⟨h1, h2⟩, -⟩ := hF
+  have h3 := eventually_ne_zero_log K L (a := env "a") hb hn h1.self_of_nhds h2.self_of_nhds
+  exact ⟨⟨h1.filter_mono nhdsWithin_le_nhds, h2.filter_mono nhdsWithin_le_nhds⟩, hd, h3⟩
+
+/-- Away from the excluded points `d (a + b ln(c x^n))` is not 0. -/
+theorem rule23_ne {env : String → 𝕜} {t : 𝕜} {F : Expr}
+    (hF : NearAway I P env "x" t F rule23.excluded) :
+    ∀ᶠ x in 𝓝 t, env "d" * (env "a" + env "b" * I.ln (env "c" * P.pow x (env "n"))) ≠ 0 :=
+  hF.mono fun v h => by
+    have h := (h.2 _ (List.mem_singleton.2 rfl)).2
+    simpa [evalF] using h
+
+/-- `(e x)^m` has a value where the integrand has. -/
+theorem rule23_pow {env : String → 𝕜} {t : 𝕜}
+    (hF : ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) rule23.body) :
+    ∀ᶠ x in 𝓝 t, P.powDefined (env "e" * x) (env "m") := hF.mono fun x h => by
+  simp [rule23, DefinedF, DefinedArgsF, evalF, evalArgsF, I.toInt?_eq] at h
+  exact h.1
+
 /-- RUBI 8.6 #20 with the added condition, over ℝ. -/
 theorem rule23_nondegenerate_v2fractional_real : CRule.HoldsFX rule23_nondegenerate.heads
-    rule23_nondegenerate .real :=
-  ⟨by simp [Supported, rule23_nondegenerate.heads, rule23.heads, Heads.incompleteGamma],
-    fun E hE => rule23_nondegenerate_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E)
-        (FunCalc.realWith E) (PowerInv.real E) (LogCalc.realWith E)
-      (S8_6.IncompleteGammaCalc.real (hE.single (by simp [rule23_nondegenerate.heads,
-          rule23.heads])))
-      (S8_6.IncompleteGammaPow.real E) (fun u w (h : 0 < u) => ⟨.inl h, Real.rpow_def_of_pos h w⟩)⟩
+    rule23_nondegenerate .real := by
+  refine ⟨by simp [Supported, rule23_nondegenerate.heads, rule23.heads, Heads.incompleteGamma],
+      fun E hE => ⟨rule23_isolated (PowerCalc.realWith E) (LogCalc.realWith E)
+    (by simp [rule23_nondegenerate]), antiderivRecHoldsF_away.2 fun env hcs t hF => ?_⟩⟩
+  have hm : ∀ k : ℤ, env "m" ≠ k := by
+    simpa [CondF, DefinedF, evalF, Interp.toInt?_eq] using
+      hcs (.nint (.var "m")) (by simp [rule23_nondegenerate])
+  have hF1 := hF.mono fun _ h => h.1
+  exact rule23_core (PowerCalc.realWith E) (PowerAlg.realWith E) (FunCalc.realWith E)
+    (LogCalc.realWith E)
+    (S8_6.IncompleteGammaCalc.real (hE.single (by simp [rule23_nondegenerate.heads, rule23.heads])))
+    (S8_6.IncompleteGammaPow.real E) (fun u w (h : 0 < u) => ⟨.inl h, Real.rpow_def_of_pos h w⟩)
+    (fun c h => hcs c (by simp only [rule23, rule23_nondegenerate,
+        List.mem_cons] at h ⊢; tauto)) hF1
+    (rule23_ne hF)
+    ((rule23_pow hF1).mono fun _ h => have h := fun q => (PowerInv.real E).any _ _ q hm h
+      ⟨h _, h _, h _⟩)
+
+/-- `Gamma[a, z]` in `offLog`. -/
+theorem IncompleteGammaCalc.offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex
+    [Heads.incompleteGamma]) :
+    IncompleteGammaCalc (offLog E) complexIncompleteGamma GammaDomain :=
+  let L := IncompleteGammaCalc.complex hE
+  ⟨L.head, L.dom, L.add_one, L.sub_one, L.step⟩
+
+theorem IncompleteGammaPow.offLog (E : Ext ℂ) :
+    IncompleteGammaPow (offLog E) (offLogPower E) complexIncompleteGamma GammaDomain :=
+  let L := IncompleteGammaPow.complex E
+  ⟨L.deriv, L.pos, L.step⟩
+
+/-- RUBI 8.6 #20 over ℂ, off the branch cuts of `ln(c x^n)` and `(e x)^(b d n)`. -/
+theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex := by
+  refine holdsFX_offCut_body (by decide) (by simp [Supported, rule23.heads, Heads.incompleteGamma])
+      (fun _ _ => cutThin_of_moves (by decide))
+    fun E hE => ⟨fun env hcs t hF => rule23_isolated (Laws.offLog E).pow (LogCalc.offLog E)
+      (by simp [rule23, CRule.offCut]) env hcs t (eventually_cutAway half_offLog hF).1,
+      antiderivRecHoldsF_away.2 fun env hcs t hF => ?_⟩
+  obtain ⟨hF1, hc⟩ := eventually_cutAway half_offLog (hF.mono fun _ h => h.1)
+  rw [CRule.offCut, evalF_cutAway]
+  have hsl : ∀ᶠ v in 𝓝 t, env "e" * v ∈ Complex.slitPlane := hc.mono fun v h => by
+    have h := h _ (List.mem_cons_of_mem _ (List.mem_singleton.2 rfl))
+    simpa [rule23, CRule.offCut, evalF] using h
+  exact rule23_core (Laws.offLog E).pow (Laws.offLog E).alg (FunCalc.offLog E)
+    (LogCalc.offLog E) (IncompleteGammaCalc.offLog (hE.single (by simp [rule23.heads])))
+    (IncompleteGammaPow.offLog E) (ln_mul_offLog E) hcs hF1
+    (rule23_ne hF)
+    (hsl.mono fun _ h => ⟨.inl h, .inl h, .inl h⟩)
+
+/-- RUBI 8.6 #20 for an integer `b d n`, over ℂ off the branch cut of `ln(c x^n)`. -/
+theorem rule23_integer_shift_v2fractional_complex : CRule.HoldsFX rule23_integer_shift.heads
+    rule23_integer_shift .complex := by
+  refine holdsFX_offCut_away (by decide) (by simp [Supported, rule23_integer_shift.heads,
+      rule23.heads, Heads.incompleteGamma])
+    (fun _ _ => cutThin_of_moves (by decide)) fun E hE => ⟨rule23_isolated (Laws.offLog E).pow
+      (LogCalc.offLog E) (by simp [rule23_integer_shift]),
+      antiderivRecHoldsF_away.2 fun env hcs t hF => ?_⟩
+  obtain ⟨k, hk⟩ : ∃ k : ℤ, env "b" * env "d" * env "n" = k := by
+    simpa [CondF, DefinedF, evalF, Interp.toInt?_eq] using hcs
+      (.int (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n"))) (by simp
+          [rule23_integer_shift])
+  have hF1 := hF.mono fun _ h => h.1
+  exact rule23_core (Laws.offLog E).pow (Laws.offLog E).alg (FunCalc.offLog E)
+    (LogCalc.offLog E) (IncompleteGammaCalc.offLog (hE.single (by simp [rule23_integer_shift.heads,
+        rule23.heads])))
+    (IncompleteGammaPow.offLog E) (ln_mul_offLog E)
+    (fun c h => hcs c (by simp only [rule23, rule23_integer_shift,
+        List.mem_cons] at h ⊢; tauto)) hF1
+    (rule23_ne hF)
+    ((rule23_pow hF1).mono fun _ h => by
+      have h0 := (Laws.offLog E).pow.ne_zero _ _ h
+      rw [hk]
+      exact ⟨.inr ⟨h0, k, rfl⟩, .inr ⟨h0, -k, by push_cast; rfl⟩,
+        (Laws.offLog E).pow.defined_of_eq (-k) h (by push_cast; rfl)⟩)
 
 /-- RUBI 8.6 #21, in any interpretation with these laws. -/
 theorem rule24_holdsF [CharZero 𝕜] (K : PowerCalc I P) (gc : S8_6.IncompleteGammaCalc I Γ₂ DG) :

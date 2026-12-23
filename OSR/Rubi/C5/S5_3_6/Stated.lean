@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -163,9 +164,13 @@ def rule62 : CRule where
     .ne (.var "p") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 15612
   description := "RUBI 5.3.6 #60"
   provenance := Toolkit.Statements.Helpers.integrationRec184_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:60" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#60"
+
+/-- The heads `rule62` uses, with their registered meanings. -/
+noncomputable def rule62.heads : List OSR.HeadSem := []
 
 end
 

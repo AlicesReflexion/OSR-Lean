@@ -71,12 +71,9 @@ def rule14 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.fn "k" (.args [(.var "n")]))) (.pow (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.var "p"))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "n")])))))) (.pow (.pow (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.app2 .mul (.var "p") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "n")])))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.pow (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.app2 .mul (.var "n") (.var "p"))))]
   independent := ["a", "b", "c", "d", "p", "n"]
-  conditions := [.nint (.var "n"),
-    .nint (.var "p"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .int (.fn "k" (.args [(.var "n")]))]
+  conditions := [.int (.fn "k" (.args [(.var "n")])),
+    .or (.int (.var "n")) (.or (.int (.app2 .mul (.app2 .mul (.var "n") (.var "p")) (.pow (.int 2) (.int (-1))))) (.or (.nint (.var "p")) (.int (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.pow (.int 2) (.int (-1))))))),
+    .or (.int (.var "n")) (.or (.int (.app2 .mul (.var "n") (.var "p"))) (.or (.nint (.var "p")) (.gt (.var "a") (.int 0))))]
   priority := 205568
   description := "RUBI 4.7.5 #14"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:14" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#14"
@@ -634,12 +631,9 @@ def rule69 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.fn "k" (.args [(.var "n")]))) (.pow (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.var "p"))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "n")])))))) (.pow (.pow (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.app2 .mul (.var "p") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "n")])))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "b") (.fn "F" (.args [(.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))]))) (.app2 .mul (.var "n") (.var "p")))))]
   independent := ["a", "b", "c", "d", "p", "n"]
-  conditions := [.nint (.var "n"),
-    .nint (.var "p"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .int (.fn "k" (.args [(.var "n")]))]
+  conditions := [.int (.fn "k" (.args [(.var "n")])),
+    .or (.int (.var "n")) (.or (.int (.app2 .mul (.app2 .mul (.var "n") (.var "p")) (.pow (.int 2) (.int (-1))))) (.or (.nint (.var "p")) (.int (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.pow (.int 2) (.int (-1))))))),
+    .or (.int (.var "n")) (.or (.int (.app2 .mul (.var "n") (.var "p"))) (.or (.nint (.var "p")) (.gt (.var "a") (.int 0))))]
   priority := 205623
   description := "RUBI 4.7.5 #64"
   provenance := migratedList "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:64" "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#64"
