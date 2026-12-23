@@ -349,6 +349,7 @@ theorem rule28_nondegenerate_fractional_complex : rule28_nondegenerate.HoldsF
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 1.2.2.3 #71: the square root of the quartic is a product of two square roots. -/

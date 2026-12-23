@@ -203,6 +203,7 @@ theorem rule26_fractional_real : rule26.HoldsF .real := by
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 theorem rule47_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}

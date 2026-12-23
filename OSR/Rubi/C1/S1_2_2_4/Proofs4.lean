@@ -1007,6 +1007,7 @@ theorem rule82_nondegenerate_fractional_complex : rule82_nondegenerate.HoldsF .c
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 1.2.2.4 #r1224c88: partial fractions in `x²`. -/

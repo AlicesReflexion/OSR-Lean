@@ -2535,6 +2535,7 @@ theorem rule34_nondegenerateCorrected_fractional_real : rule34_nondegenerateCorr
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 theorem rule49_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}

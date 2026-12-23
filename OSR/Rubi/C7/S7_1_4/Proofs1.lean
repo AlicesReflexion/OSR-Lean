@@ -908,6 +908,7 @@ theorem rule26_nondegenerate_real : rule26_nondegenerate.Holds .real := by
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 theorem rule25_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}

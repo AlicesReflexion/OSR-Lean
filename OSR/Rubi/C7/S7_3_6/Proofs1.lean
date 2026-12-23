@@ -374,6 +374,7 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 7.3.6 #4: `exp (n artanh (a x))` is `(1 + a x)^(n/2) (1 - a x)^(-n/2)`. -/

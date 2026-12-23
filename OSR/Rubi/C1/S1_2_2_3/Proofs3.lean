@@ -385,6 +385,7 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 1.2.2.3 #r1223c79: the square root of the quartic is a product of two square roots. -/

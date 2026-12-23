@@ -289,6 +289,7 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 1.2.2.3 #61: factoring `a + c x⁴` over `ℝ`. -/

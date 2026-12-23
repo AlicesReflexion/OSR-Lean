@@ -313,6 +313,7 @@ theorem listRule4_nondegenerate_fractional_complex : listRule4_nondegenerate.Hol
 end
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- 1.2.2.2 #28: the square root of the quartic is a product of two square roots. -/
