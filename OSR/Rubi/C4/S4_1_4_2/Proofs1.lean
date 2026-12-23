@@ -5577,6 +5577,7 @@ theorem rule23_reduction [CharZero 𝕜] (L : Laws I P) :
   obtain rfl : b = (-a + X2 ^ 2) / X1 := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
   have hd_hs2 : X1 ≠ 0 := by simp only [ne_eq, mul_eq_zero, neg_eq_zero, OfNat.ofNat_ne_zero, one_ne_zero, pow_eq_zero_iff, not_false_eq_true, or_self, *]
   obtain rfl : d = X3 ^ 2 / X1 := (eq_div_iff hd_hs2).2 (by linear_combination -hs2)
+  have hq : -a + X2 ^ 2 ≠ 0 := fun h => hc (by rw [h, zero_div])
   generalize eD1 : a + (-a + X2 ^ 2) / X1 * X1 = D1 at *
   field_simp
   subst eD1
@@ -5630,6 +5631,7 @@ theorem rule24_reduction [CharZero 𝕜] (L : Laws I P) :
   obtain rfl : b = (-a + X2 ^ 2) / X1 := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
   have hd_hs2 : X1 ≠ 0 := by simp only [ne_eq, mul_eq_zero, neg_eq_zero, OfNat.ofNat_ne_zero, one_ne_zero, pow_eq_zero_iff, not_false_eq_true, or_self, *]
   obtain rfl : d = X3 ^ 2 / X1 := (eq_div_iff hd_hs2).2 (by linear_combination -hs2)
+  have hq : -a + X2 ^ 2 ≠ 0 := fun h => hc (by rw [h, zero_div])
   generalize eD1 : a + (-a + X2 ^ 2) / X1 * X1 = D1 at *
   field_simp
   subst eD1

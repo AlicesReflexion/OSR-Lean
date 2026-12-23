@@ -1608,7 +1608,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
 
 theorem rule14_source_reduction [CharZero 𝕜] (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule14_source.conditions
-      (.app2 .add (.app2 .mul (.int 0) (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))) rule14_source.body)
+      rule14_source.body
       rule14_source.result rule14_source.integrals := by
   refine L.reduction (derivative% rule14_source) rfl (by decide) fun env hc x hF => ?_
   simp only [rule14_source, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
@@ -1620,7 +1620,12 @@ theorem rule14_source_reduction [CharZero 𝕜] (L : Laws I P) :
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
   generalize env "b" = b, env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   have H4 := hc
-  obtain ⟨H6, ⟨⟨H7, H8⟩, H9⟩, H10⟩ := hF
+  obtain ⟨⟨⟨H7, H8⟩, H9⟩, H10⟩ := hF
+  have H6 : b + a * I.sin (c + d * x) ≠ 0 := fun h => H10 (by
+    have hs := mul_inv_cancel₀ (L.fn.csc_ne_zero H9)
+    rw [L.fn.sin_csc] at h
+    rw [show a + b * I.fn .csc (c + d * x) = 0 by
+      linear_combination I.fn .csc (c + d * x) * h - a * hs, mul_zero])
   have hn1 : I.root (e * I.fn .cot (c + d * x)) 2 ≠ 0 := fun h => H10 (by linear_combination (a + b * I.fn .csc (c + d * x)) * h)
   have hn2 := L.of_root_ne H8 hn1
   have H2 : e ≠ 0 := fun h => hn2 (by rw [h, zero_mul])
@@ -1649,17 +1654,10 @@ theorem rule14_source_reduction [CharZero 𝕜] (L : Laws I P) :
   subst eD1 eD2
   ring
 
-theorem rule14_source_v2fractional_real : CRule.HoldsFX rule14_source.heads rule14_source .real :=
-  ⟨by simp [Supported, rule14_source.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.realWith E) (by decide) (by decide) (by decide)
-    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 3) rfl)),
-      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl))⟩,
-    ((rule14_source_reduction (Laws.realWith E)).away_one _)⟩⟩
+theorem rule14_source_fractional_real : rule14_source.HoldsF .real := rule14_source_reduction Laws.real
 
-theorem rule14_source_v2fractional_complex : CRule.HoldsFX rule14_source.heads rule14_source .complex :=
-  ⟨by simp [Supported, rule14_source.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.complexWith E) (by decide) (by decide) (by decide)
-    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 3) rfl)),
-      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl))⟩,
-    ((rule14_source_reduction (Laws.complexWith E)).away_one _)⟩⟩
+theorem rule14_source_fractional_complex : rule14_source.HoldsF .complex :=
+  rule14_source_reduction Laws.complex
 
 end
 

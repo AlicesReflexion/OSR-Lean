@@ -976,8 +976,8 @@ integration.source_4_1_2_3_r17	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]
 integration.source_4_1_2_3_r17	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
 integration.source_4_1_2_3_r20	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
 integration.source_4_1_2_3_r20	*	-	exact	exact	
-integration.source_4_1_2_3_r22	all	-	-	-	RUBI's tests only choose between rules.
-integration.source_4_1_2_3_r22	*	-	exact	exact	
+integration.source_4_1_2_3_r22	all	Or[NeQ[c, 0], NeQ[d, 0]]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]	-	-	The conditions say that c + d sin(e + f x) is not 0 for all x. Its isolated zeros are left out: there the integrand is 0, but the new integrals have no value.
+integration.source_4_1_2_3_r22	*	-	sufficient, no sample outside	sufficient, no sample outside	If c + d sin(e + f x) is 0 for all x, the new integrals have no value anywhere, so the conditions are also necessary.
 integration.source_4_1_3_1_r41	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
 integration.source_4_1_3_1_r41	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
 integration.source_4_1_4_2_r32	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[a, Multiply[b, Sin[e]]], 0]]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
@@ -994,8 +994,8 @@ integration.source_4_5_2_1_r23	all	NeQ[c, 0]	-	-	RUBI's tests only choose betwee
 integration.source_4_5_2_1_r23	*	-	exact	exact	
 integration.source_4_5_2_1_r27	all	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
 integration.source_4_5_2_1_r27	*	-	exact	exact	
-integration.source_4_5_2_1_r30	all	-	-	-	RUBI's tests only choose between rules.
-integration.source_4_5_2_1_r30	*	-	exact	exact	
+integration.source_4_5_2_1_r30	all	Or[NeQ[c, 0], NeQ[d, 0]]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Csc[e]]], 0]]	-	-	The conditions say that c + d csc(e + f x) is not 0 for all x. Its isolated zeros are left out: there the integrand is 0, but the new integrals have no value.
+integration.source_4_5_2_1_r30	*	-	sufficient, no sample outside	sufficient, no sample outside	If c + d csc(e + f x) is 0 for all x, the new integrals have no value anywhere, so the conditions are also necessary.
 integration.source_4_5_2_1_r33	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[Multiply[a, Sin[e]], b], 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
 integration.source_4_5_2_1_r33	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
 integration.source_4_5_2_1_r36	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
