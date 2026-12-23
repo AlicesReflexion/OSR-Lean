@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -28,7 +29,6 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseTangent
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
@@ -3522,73 +3522,6 @@ theorem rule69_v2fractional_complex : CRule.HoldsFX rule69.heads rule69 .complex
   holdsFX_offCut (by decide) (by simp [Supported, rule69.heads])
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ => rule69_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule53_reduction [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule53.conditions rule53.body rule53.result rule53.integrals := by
-  refine L.reduction (derivative% rule53) rfl (by decide) fun env hc x hF => ?_
-  simp only [rule53, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-      not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-      and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-      forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-      Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
-  generalize env "f" = f, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "p" = p,
-      env "d" = d, env "e" = e at *
-  obtain ⟨Hg1, Ho1, H1, H2, H3, H4, H5⟩ := hc
-  obtain ⟨⟨H6, H7, H8⟩, H9⟩ := hF
-  have hp1 := L.shift (v := f * x) (e := m + -1 * 2) (r := P.pow (f * x) m * ((f * x) ^ 2)⁻¹) 1
-      (-2) H6 rfl
-      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  simp only [hp1.2]
-  refine ⟨⟨⟨hp1.1, H7, H8⟩, ⟨hp1.1, H7, H8⟩, H9⟩, ⟨H5, H5⟩, ?_⟩
-  have hn1 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H6) (by linear_combination f * h)
-  generalize I.arctan (c * x) = X1 at *
-  generalize P.pow (f * x) m = X2 at *
-  generalize P.pow (a + b * X1) p = X3 at *
-  generalize eD1 : d + e * x ^ 2 = D1 at *
-  field_simp
-  subst eD1
-  ring
-
-theorem rule53_fractional_real : rule53.HoldsF .real := rule53_reduction Laws.real
-
-theorem rule53_fractional_complex : rule53.HoldsF .complex := rule53_reduction Laws.complex
-
-theorem rule53_listRule45_reduction [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule53_listRule45.conditions rule53_listRule45.body
-        rule53_listRule45.result rule53_listRule45.integrals := by
-  refine L.reduction (derivative% rule53_listRule45) rfl (by decide) fun env hc x hF => ?_
-  simp only [rule53_listRule45, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
-      String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
-      ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and,
-      false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
-      Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
-      Smooth] at hc hF ⊢
-  generalize env "f" = f, env "m" = m, env "a" = a, env "b" = b, env "c" = c, env "p" = p,
-      env "d" = d, env "e" = e at *
-  obtain ⟨Hg1, Ho1, H1, H2, H3, H4, H5⟩ := hc
-  obtain ⟨⟨H6, H7, H8⟩, H9⟩ := hF
-  have hp1 := L.shift (v := f * x) (e := m + -1 * 2) (r := P.pow (f * x) m * ((f * x) ^ 2)⁻¹) 1
-      (-2) H6 rfl
-      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  simp only [hp1.2]
-  refine ⟨⟨⟨hp1.1, H7, H8⟩, ⟨hp1.1, H7, H8⟩, H9⟩, ⟨H5, H5⟩, ?_⟩
-  have hn1 : x ≠ 0 := fun h => (L.pow.ne_zero _ _ H6) (by linear_combination f * h)
-  generalize I.arctan (c * x) = X1 at *
-  generalize P.pow (f * x) m = X2 at *
-  generalize P.pow (a + b * X1) p = X3 at *
-  generalize eD1 : d + e * x ^ 2 = D1 at *
-  field_simp
-  subst eD1
-  ring
-
-theorem rule53_listRule45_fractional_complex : rule53_listRule45.HoldsF .complex :=
-    rule53_listRule45_reduction Laws.complex
 
 end
 

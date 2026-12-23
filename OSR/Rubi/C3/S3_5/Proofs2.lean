@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import OSR.Calculus
@@ -17,17 +19,14 @@ public import OSR.Rubi.C3.S3_5.Lemmas
 public import OSR.Rubi.C3.S3_5.Stated
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.BasePowers
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LogarithmProducts
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
-public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1444,36 +1443,6 @@ theorem rule45_linear [CharZero 𝕜] (L : Laws I P) :
 theorem rule45_fractional_real : rule45.HoldsF .real := rule45_linear Laws.real
 
 theorem rule45_fractional_complex : rule45.HoldsF .complex := rule45_linear Laws.complex
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-/-- 3.5 #41 where the new integrand has a value. -/
-def rule41_defined : CRule := {rule41 with
-  id := rule41.id ++ "_defined"
-  conditions := [.defined (Toolkit.Statements.power "u" "f")]}
-
-theorem rule41_defined_linear [CharZero 𝕜] (L : Laws I P) (X : PowExp I P) :
-    AntiderivRecHoldsF I P "x" rule41_defined.conditions rule41_defined.body rule41_defined.result
-        rule41_defined.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp [rule41_defined, rule41, Toolkit.Statements.power, Toolkit.Statements.expo,
-      Toolkit.Statements.lp49LogSwap_v, CondF, DefinedF, evalF, Conds, CondVal, Doms, Dom, val,
-      withHoles, Expr.closed] at hc hF ⊢
-  generalize env "a" = a, env "f" = f, env "u" = u at *
-  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := And.intro hc hF
-  refine ⟨⟨h1, h2⟩, ?_⟩
-  rw [X _ _ h1, X _ _ h3]
-  congr 1; ring
-
-theorem rule41_defined_fractional_real : rule41_defined.HoldsF .real :=
-    rule41_defined_linear Laws.real PowExp.real
-
-theorem rule41_defined_fractional_complex : rule41_defined.HoldsF .complex :=
-    rule41_defined_linear Laws.complex PowExp.complex
 
 end
 

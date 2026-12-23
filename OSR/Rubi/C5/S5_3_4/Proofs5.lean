@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -29,7 +30,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LinearCombinationRoots
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
@@ -1368,53 +1368,6 @@ theorem rule106_v2fractional_complex : CRule.HoldsFX rule106.heads rule106 .comp
   holdsFX_offCut (by decide) (by simp [Supported, rule106.heads])
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ => rule106_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule119_reduction [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule119.conditions rule119.body rule119.result rule119.integrals :=
-        by
-  refine L.reduction (derivative% rule119) rfl (by decide) fun env hc x hF => ?_
-  simp only [rule119, Conds, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-      not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-      and_true, Bool.false_eq_true, false_and, false_or, Int.reduceLT, zpow_ofNat,
-      IsEmpty.forall_iff, Smooth] at hc hF ⊢
-  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
-      env "b" = b, env "c" = c at *
-  obtain ⟨⟨H1, H2⟩, H3⟩ := hF
-  refine ⟨⟨⟨H1, H2⟩, ⟨H1, H2⟩, H3⟩, ?_⟩
-  ring
-
-theorem rule119_fractional_complex : rule119.HoldsF .complex := rule119_reduction Laws.complex
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule120_reduction [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule120.conditions rule120.body rule120.result rule120.integrals :=
-        by
-  refine L.reduction (derivative% rule120) rfl (by decide) fun env hc x hF => ?_
-  simp only [rule120, OSR.Toolkit.Statements.lp42HyperRules_mul,
-      OSR.Toolkit.Statements.lp42HyperRules_pow, OSR.Toolkit.Statements.lp42HyperRules_add,
-      OSR.Toolkit.Statements.lp42HyperRules_atan, Conds, Doms, Dom, val, withHoles, Expr.closed,
-      String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
-      ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or,
-      Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, IsEmpty.forall_iff,
-      Smooth] at hc hF ⊢
-  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
-      env "b" = b, env "c" = c at *
-  obtain ⟨⟨H1, H2⟩, H3, H4⟩ := hF
-  refine ⟨⟨⟨H1, H2⟩, ⟨H1, H2⟩, H3, H4⟩, ?_⟩
-  ring
-
-theorem rule120_fractional_complex : rule120.HoldsF .complex := rule120_reduction Laws.complex
 
 end
 

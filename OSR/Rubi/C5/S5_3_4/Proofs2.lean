@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -25,9 +26,7 @@ public import OSR.SymDeriv
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.InverseFunctionPowers
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
@@ -1939,99 +1938,6 @@ theorem rule40_v2fractional_complex : CRule.HoldsFX rule40.heads rule40 .complex
   holdsFX_offCut (by decide) (by simp [Supported, rule40.heads])
     (fun _ _ => cutThin_of_moves (by decide))
     fun E _ => rule40_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule41_fractional_real : CRule.HoldsF rule41 .real :=
-  antiderivSubstHoldsF_near (by decide) fun env H₀ => by
-    have hq : (env "e") = (env "c") ^ 2 * (env "d") := by
-      simpa [CondF, evalF, DefinedF, RealRule.pow_eq, Interp.real] using (H₀ _
-          (List.mem_of_getElem? (i := 0) rfl))
-    have hd : (env "d") ≠ 0 := value_ne_zero (e := .var "d") (H₀ _ (List.mem_of_getElem? (i :=
-        4) rfl))
-    have hc : (env "c") ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i :=
-        8) rfl))
-    refine ⟨(env "d") ^ (env "q") * ((env "c"))⁻¹, fun v => Real.arctan ((env "c") * v),
-        fun v hF => ?_⟩
-    dsimp only [rule41] at hF ⊢
-    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
-      RealRule.def_inv, RealRule.def_nat,
-      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
-      Function.update_self, Function.update_of_ne, true_and, and_true, ne_eq
-      ] at hF ⊢
-    have hF₀ := hF.self_of_nhds
-    obtain ⟨k₁, k₄⟩ := hF₀
-    have hu : 0 < 1 + ((env "c") * v) ^ 2 := by positivity
-    have e₁ : (env "d") + (env "e") * v ^ 2 = (env "d") * (1 + ((env "c") * v) ^ 2) := by
-      rw [hq]
-      ring
-    rw [e₁] at k₁
-    have hp : (∃ k : ℤ, (env "q") = k) ∨ 0 < (env "d") :=
-      k₁.symm.imp (fun h => h.2) fun h => (mul_pos_iff_of_pos_right hu).1 h
-    have s := Real.sqrt_pos.2 hu
-    have q := Real.rpow_pos_of_pos hu (env "q")
-    rw [e₁, RealRule.mul_base hp hu, Real.cos_arctan, RealRule.inv_sqrt_rpow hu]
-    refine ⟨fun E hE hx => ?_, ⟨k₄, .inl (one_div_pos.2 s), (inv_pos.2 (mul_pos q hu)).ne'⟩, _,
-      (Real.hasStrictDerivAt_arctan _).comp v ((hasStrictDerivAt_id v).const_mul (env "c")), ?_, ?_⟩
-    · rw [hE "c" (by decide) (by decide), hE "d" (by decide) (by decide), hE "q" (by decide)
-        (by decide)]
-      exact ⟨⟨RealRule.defined_of hp hd, hc⟩, rfl⟩
-    · simp [hc, hu.ne']
-    · generalize (1 + ((env "c") * v) ^ 2) ^ (env "q") = Q at q ⊢
-      generalize ((env "a") + (env "b") * Real.arctan ((env "c") * v)) ^ (env "p") = T
-      generalize (env "d") ^ (env "q") = D
-      field_simp
-
-theorem rule43_fractional_real : CRule.HoldsF rule43 .real :=
-  antiderivSubstHoldsF_near (by decide) fun env H₀ => by
-    have hq : (env "e") = (env "c") ^ 2 * (env "d") := by
-      simpa [CondF, evalF, DefinedF, RealRule.pow_eq, Interp.real] using (H₀ _
-          (List.mem_of_getElem? (i := 0) rfl))
-    have hi : ∃ k : ℤ, (env "q") = k := RealRule.int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
-    refine ⟨-(env "d") ^ (env "q") * ((env "c"))⁻¹, fun v => Real.arctan ((env "c") * v)⁻¹,
-        fun v hF => ?_⟩
-    dsimp only [rule43] at hF ⊢
-    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
-      RealRule.def_inv, RealRule.def_nat,
-      RealRule.def_funs, RealRule.def_pow, evalF, RealRule.casts, RealRule.pow_eq, RealRule.evals,
-      Function.update_self, Function.update_of_ne, true_and, and_true, ne_eq
-      ] at hF ⊢
-    have hF₀ := hF.self_of_nhds
-    obtain ⟨k₁, k₂, k₄⟩ := hF₀
-    have hw : (env "c") * v ≠ 0 := k₂
-    have hc : (env "c") ≠ 0 := left_ne_zero_of_mul hw
-    have hv : v ≠ 0 := right_ne_zero_of_mul hw
-    have hV : 0 < 1 + ((env "c") * v)⁻¹ ^ 2 := by positivity
-    have eU : ((env "c") * v) ^ 2 * (1 + ((env "c") * v)⁻¹ ^ 2) = 1 + ((env "c") * v) ^ 2 :=
-        by field_simp; ring
-    have hu : 0 < 1 + ((env "c") * v) ^ 2 := eU ▸ mul_pos (by positivity) hV
-    have e₁ : (env "d") + (env "e") * v ^ 2 = (env "d") * (1 + ((env "c") * v) ^ 2) := by
-      rw [hq]
-      ring
-    rw [e₁] at k₁
-    have hd : (env "d") ≠ 0 := fun h => by rw [h, zero_mul] at k₁; simp at k₁
-    have q := Real.rpow_pos_of_pos hu (env "q")
-    have z : ((env "c") * v)⁻¹ / √(1 + ((env "c") * v)⁻¹ ^ 2) ≠ 0 := div_ne_zero (inv_ne_zero hw)
-        (Real.sqrt_pos.2 hV).ne'
-    rw [e₁, RealRule.mul_base (.inl hi) hu, Real.sin_arctan, RealRule.div_sqrt_rpow hV hw eU hi]
-    refine ⟨hw, fun E hE hx => ?_, ⟨k₄, .inr ⟨z, RealRule.two_mul_int hi⟩, (inv_pos.2
-        (mul_pos q hu)).ne'⟩, _,
-      (Real.hasStrictDerivAt_arctan _).comp v ((RealRule.hasStrictDerivAt_inv hw).comp v
-        ((hasStrictDerivAt_id v).const_mul (env "c"))), ?_, ?_⟩
-    · rw [hE "c" (by decide) (by decide), hE "d" (by decide) (by decide), hE "q" (by decide)
-        (by decide), neg_one_mul]
-      exact ⟨⟨.inr ⟨hd, hi⟩, hc⟩, rfl⟩
-    · refine mul_ne_zero (by simpa using hV.ne') ?_
-      simp [hc, hv]
-    · generalize (1 + ((env "c") * v) ^ 2) ^ (env "q") = Q at q ⊢
-      generalize ((env "a") + (env "b") * Real.arctan ((env "c") * v)⁻¹) ^ (env "p") = T
-      generalize (env "d") ^ (env "q") = D
-      rw [← eU]
-      field_simp
 
 end
 
