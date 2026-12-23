@@ -567,6 +567,8 @@ def rule30 : CRule where
   independent := ["d", "a"]
   conditions := [.ne (.var "d") (.int 0),
     .ne (.var "a") (.int 0)]
+  offCutReal := [(.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))]
+  offCutComplex := [(.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))]))]
   priority := 208071
   description := "RUBI 8.9 #30"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:30" "8 Special functions/8.9 Product logarithm function.m#30"

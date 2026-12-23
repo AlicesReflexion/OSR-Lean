@@ -94,6 +94,7 @@ def condJson : Cond → Json
   | .nint a => Expr.omaJson ⟨"set1", "notin"⟩ [a.toOMJson, Expr.omsJson ⟨"setname1", "Z"⟩]
   | .rat a => Expr.omaJson ⟨"set1", "in"⟩ [a.toOMJson, Expr.omsJson ⟨"setname1", "Q"⟩]
   | .nrat a => Expr.omaJson ⟨"set1", "notin"⟩ [a.toOMJson, Expr.omsJson ⟨"setname1", "Q"⟩]
+  | .defined a => Expr.omaJson ⟨"osr1", "defined"⟩ [a.toOMJson]
   -- a predicate head is encoded like a binder head (`Expr.bind`)
   | .pred s x bs as => (Expr.bind s x bs as).toOMJson
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -343,9 +344,13 @@ def rule82 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
   independent := ["a", "b", "c", "n", "u"]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))), (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))]
   priority := 6843
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#82", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- `rule82` uses no head with a registered meaning. -/
+noncomputable def rule82.heads : List OSR.HeadSem := []
 
 end
 

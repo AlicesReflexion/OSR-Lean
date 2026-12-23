@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_2_3.Stated3
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctionsAffine
@@ -166,6 +167,66 @@ theorem rule14_v2fractional_real : CRule.HoldsFX rule14.heads rule14 .real :=
   ⟨by simp [Supported, rule14.heads, Heads.polyLog],
     fun E hE => rule14_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E) (LogCalc.realWith E)
       (PolyLogCalc.real (hE.single (by simp [rule14.heads])))⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule12` over ℂ, off the branch cuts. -/
+theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule12.heads, Heads.polyLog])
+    (fun E _ => cutThin_within (x := "x") (by decide) fun env hcs t hF e he => by
+      have hf := ne_of_condF hcs "f" (by simp [rule12])
+      have hg := ne_of_condF hcs "g" (by simp [rule12])
+      have hp := ne_of_condF hcs "p" (by simp [rule12])
+      have hr := ne_of_condF hcs "r" (by simp [rule12])
+      have he' := ne_of_condF hcs "e" (by simp [rule12])
+      have hD : env "b" * env "c" + -(env "a" * env "d") ≠ 0 := by
+        have := hcs (rule12.conditions[0]) (by simp [rule12])
+        simpa [rule12, CondF, DefinedF, evalF] using this
+      have hpq : env "p" + env "q" = 0 := by
+        have := hcs (.eq (.app2 .add (.var "p") (.var "q")) (.int 0)) (by simp [rule12])
+        simpa [CondF, DefinedF, evalF] using this
+      rcases List.mem_pair.1 he with rfl | rfl
+      · refine (((Varies.moebius hD (by simpa [evalF] using (ne_zero_of_definedF_inv
+          (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (hF _ (by decide))))).const_mul hg).const_add 1).congr fun v => ?_
+        simp [evalF, PowerExt.complexWith, Complex.cpow_neg_one, mul_assoc]
+      · exact ((((Varies.moebius_pow hD hpq hp
+          (by simpa [evalF] using (powDefined_of_definedF (n := "p") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (by decide) (hF _ (by decide))))
+          (by simpa [evalF] using (powDefined_of_definedF (n := "q") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (by decide) (hF _ (by decide))))).const_mul hf).pow hr
+          (by simpa [evalF, PowerExt.complexWith, mul_assoc] using
+            (powDefined_of_definedF (n := "r") (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (by decide) (hF _ (by decide))))).const_mul he').congr fun v => by
+            simp [evalF, PowerExt.complexWith, mul_assoc])
+    fun E hE => rule12_holdsF (Laws.offLog E).pow (Laws.offLog E).alg (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule12.heads]))) one_sub_mem_polyLogPlane
+
+/-- `rule14` over ℂ, off the branch cuts. -/
+theorem rule14_v2fractional_complex : CRule.HoldsFX rule14.heads rule14 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule14.heads, Heads.polyLog])
+    (fun E _ => cutThin_within (x := "x") (by decide) fun env hcs t hF e he => by
+      obtain rfl := List.mem_singleton.1 he
+      have hf := ne_of_condF hcs "f" (by simp [rule14])
+      have hp := ne_of_condF hcs "p" (by simp [rule14])
+      have hr := ne_of_condF hcs "r" (by simp [rule14])
+      have he' := ne_of_condF hcs "e" (by simp [rule14])
+      have hD : env "b" * env "c" + -(env "a" * env "d") ≠ 0 := by
+        have := hcs (rule14.conditions[0]) (by simp [rule14])
+        simpa [rule14, CondF, DefinedF, evalF] using this
+      have hpq : env "p" + env "q" = 0 := by
+        have := hcs (.eq (.app2 .add (.var "p") (.var "q")) (.int 0)) (by simp [rule14])
+        simpa [CondF, DefinedF, evalF] using this
+      exact ((((Varies.moebius_pow hD hpq hp
+          (by simpa [evalF] using (powDefined_of_definedF (n := "p") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (by decide) (hF _ (by decide))))
+          (by simpa [evalF] using (powDefined_of_definedF (n := "q") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (by decide) (hF _ (by decide))))).const_mul hf).pow hr
+          (by simpa [evalF, PowerExt.complexWith, mul_assoc] using
+            (powDefined_of_definedF (n := "r") (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (by decide) (hF _ (by decide))))).const_mul he').congr fun v => by
+            simp [evalF, PowerExt.complexWith, mul_assoc])
+    fun E hE => rule14_holdsF (Laws.offLog E).pow (Laws.offLog E).alg (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule14.heads])))
 
 end
 

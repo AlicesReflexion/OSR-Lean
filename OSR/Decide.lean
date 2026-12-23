@@ -130,6 +130,7 @@ values, `none` otherwise. -/
   | .nint a => do return decide ((← a.ratEval?).den ≠ 1)
   | .rat a => do let _ ← a.ratEval?; return true
   | .nrat _ | .pred _ _ _ _ => none
+  | .defined a => do let _ ← a.ratEval?; return true
   | .or c d =>
     match c.decide?, d.decide? with
     | some true, _ => some true
@@ -203,6 +204,11 @@ theorem Cond.decide?_sound {α : Type} [Field α] [CharZero α] (I : Interp α)
     obtain ⟨hda, hva⟩ := Expr.ratEval?_sound I env a q hq
     exact ⟨hda, q, hva⟩
   | .nrat _, h | .pred _ _ _ _, h => by simp [Cond.decide?] at h
+  | .defined a, h => by
+    simp only [Cond.decide?, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def,
+      Option.some.injEq] at h
+    obtain ⟨q, hq, -⟩ := h
+    exact (Expr.ratEval?_sound I env a q hq).1
   | .or c d, h => by
     have hc := Cond.decide?_sound I hlt env c
     have hd := Cond.decide?_sound I hlt env d
@@ -230,6 +236,7 @@ def Cond.subst (σ : Subst) : Cond → Cond
   | .nint a => .nint (a.subst σ)
   | .rat a => .rat (a.subst σ)
   | .nrat a => .nrat (a.subst σ)
+  | .defined a => .defined (a.subst σ)
   | .pred s x b a => .pred s (Subst.fresh (Expr.bindAvoid σ x b))
       (b.substArgs ((x, .var (Subst.fresh (Expr.bindAvoid σ x b))) :: σ)) (a.substArgs σ)
 
@@ -265,6 +272,7 @@ theorem Cond.holds_subst {α : Type} [Field α] (I : Interp α) (env : String �
   | .nrat a, ⟨ha, hn⟩ => by
     refine ⟨((defined_subst I env σ a).1 ha).1, ?_⟩
     rwa [eval_subst] at hn
+  | .defined a, ha => ((defined_subst I env σ a).1 ha).1
   | .pred s x b a, ⟨hA, hS, hP⟩ => by
     have hf := fresh_spec σ x b
     obtain ⟨hA', -⟩ := (definedArgs_subst I env σ a).1 hA

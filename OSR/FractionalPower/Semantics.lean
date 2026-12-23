@@ -157,6 +157,7 @@ def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
   | .nint a => DefinedF I P env a ∧ ¬ ∃ n, I.toInt? (evalF I P env a) = some n
   | .rat a => DefinedF I P env a ∧ ∃ q : ℚ, evalF I P env a = (q : α)
   | .nrat a => DefinedF I P env a ∧ ¬ ∃ q : ℚ, evalF I P env a = (q : α)
+  | .defined a => DefinedF I P env a
   | .pred s x b a => DefinedArgsF I P env a ∧ DefinedSomewhere I env x b ∧
       I.ext.pred s (evalFns I env x b) (evalArgsF I P env a)
 

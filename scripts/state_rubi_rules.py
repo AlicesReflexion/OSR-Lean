@@ -220,6 +220,72 @@ EVALUATED_FIRST = {
         "has no factor b^n and would be wrong for other b",
         "b = 1"),
 }
+# Rules that hold off a branch cut (`CRule.offCutReal`, `CRule.offCutComplex`): legacy id -> the
+# expressions (FullForm) that must be positive over R, those that must be off the negative real axis
+# and 0 over C, and why.  Over C no open region may be left out, over R some interval must remain
+# (`CRule.HoldsFX`).
+_CXN = "Multiply[c, Power[x, n]]"
+_CDX = "Add[c, Multiply[d, x]]"
+_ABX = "Add[a, Multiply[b, x]]"
+_LOG_ARGUMENT = f"Multiply[e, Power[Multiply[f, Power[{_ABX}, p], Power[{_CDX}, q]], r]]"
+_QUADRATIC_RATIO = ("Multiply[c, Add[a, Multiply[b, Power[x, 2]]], Power[Multiply[a, "
+                    "Add[c, Multiply[d, Power[x, 2]]]], -1]]")
+_LN_CUT = ("the integrand has a value where the argument of its logarithm is a negative real number, "
+           "but the principal logarithm is not continuous there, so the result has no derivative.")
+_LN_X = ("the result contains ln(x), which has no value over R for x < 0 and is not continuous over C "
+         "on the negative real axis, although the integrand has a value there.")
+_JUMPS = (" The result jumps there (checked numerically at 12 random points of each cut, not proved in "
+          "Lean), so the exclusion is necessary for general parameters.")
+_NO_VALUE = (" There the new integral has no value by the definition of arctanh, so the exclusion is "
+             "necessary.")
+_LN_X_ZERO = _JUMPS + (" For a = 0 the logarithm drops out and over C nothing need be left out: see the variant "
+              "zero_constant.  For a != 0 the result jumps by 2 pi i a on the whole cut, for all b and "
+              "c, since its other terms are analytic there (an argument by hand, not proved in Lean); by it the "
+              "two together give the exact range.")
+BRANCH_CUTS = {
+    "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
+        ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
+    "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
+        ([], ["Multiply[c, x]"], _LN_CUT),
+    "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:32":
+        ([], ["Multiply[d, Add[e, Multiply[f, Power[x, m]]]]", _CXN], _LN_CUT),
+    **{f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}": ([], [_CXN], _LN_CUT)
+       for n in (36, 38, 39)},
+    "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:17":
+        ([], [f"Add[1, Multiply[g, {_ABX}, Power[{_CDX}, -1]]]", _LOG_ARGUMENT], _LN_CUT),
+    "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:19":
+        ([], [_LOG_ARGUMENT], _LN_CUT),
+    "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:3":
+        ([], ["Multiply[c, Add[d, Multiply[e, Power[x, n]]]]"], _LN_CUT),
+    "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
+        ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
+    "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
+    "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:31": (
+        [], [_QUADRATIC_RATIO],
+        "Hypergeometric2F1 has a branch cut where 1 - z is a negative real number or 0, for its last "
+        "argument z, and the integrand has a value there."),
+    "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/"
+    "1.1.3.3 (a+b x^n)^p (c+d x^n)^q:40": (
+        [], [_QUADRATIC_RATIO, "Add[1, Multiply[d, Power[c, -1], Power[x, 2]]]"],
+        "the last square root and the arctangent in the result have branch cuts there, and the "
+        "integrand has a value."),
+    "rubi@" + RELEASE + ":7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+    "7.3.6 Exponentials of inverse hyperbolic tangent.m:82": (
+        [], [f"Add[1, Multiply[c, {_ABX}]]", f"Add[1, Multiply[-1, Multiply[c, {_ABX}]]]"],
+        "the new integral has arctanh(c (a + b x)), which has no value on its branch cuts, although "
+        "the integrand can have one.", _NO_VALUE),
+    "rubi:8 Special functions/8.1 Error functions:49": ([], [_CXN], _LN_CUT),
+    "rubi:8 Special functions/8.2 Fresnel integral functions:51": ([], [_CXN], _LN_CUT),
+    **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+       f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": (["x"], ["x"], _LN_X, _LN_X_ZERO) for n in (3, 4)},
+    "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
+    "rubi:8 Special functions/8.9 Product logarithm function:30": (
+        ["ProductLog[Multiply[a, x]]"], ["ProductLog[Multiply[a, x]]"],
+        "the result contains the logarithm of ProductLog[a x], which has no value over R where "
+        "a x < 0 and is not continuous over C where ProductLog[a x] is a negative real number, "
+        "although the integrand has a value there."),
+}
+
 # Rules that hold except at isolated points (`CRule.excluded`):
 # legacy id -> (the expressions whose zeros the rule leaves out, why it leaves them out).
 _ARGUMENT = "Add[c, Multiply[d, x]]"
@@ -2329,6 +2395,9 @@ def render_rule(r: Row, d: dict) -> str:
         lines.append(f"  conditions := [{cs}]")
     if d.get("excluded"):
         lines.append(f"  excluded := [{', '.join(lean_expr(e) for e in d['excluded'])}]")
+    for key, field in (("off_cut_real", "offCutReal"), ("off_cut_complex", "offCutComplex")):
+        if d.get(key):
+            lines.append(f"  {field} := [{', '.join(lean_expr(e) for e in d[key])}]")
     lines.append(f"  priority := {PRIORITY_BASE + r.idx}")
     lines.append(f"  description := {lean_str(r.description)}")
     if r.name_loc[0] == "r":
@@ -2397,9 +2466,9 @@ def translate_rule(src, legacy: str, rule: str | None = None) -> dict:
         return ranged_rule(src, legacy, rule)
     try:
         d = translate(*src, earlier=case_condition(legacy))
-        if legacy not in EXCLUDED_POINTS:
+        if legacy not in EXCLUDED_POINTS and legacy not in BRANCH_CUTS:
             return d
-        d = translate(*src, v2=True)  # only CRule.HoldsX and CRule.HoldsFX leave points out
+        d = translate(*src, v2=True)  # only the core v2 statements leave points out
     except Unsupported:
         earlier = case_condition(legacy)
         try:
@@ -2418,6 +2487,8 @@ def translate_rule(src, legacy: str, rule: str | None = None) -> dict:
                           "form; read on values they contradict each other")
     if legacy in EXCLUDED_POINTS:
         exclude_points(d, *EXCLUDED_POINTS[legacy])
+    if legacy in BRANCH_CUTS:
+        leave_out_cuts(d, *BRANCH_CUTS[legacy])
     return d
 
 
@@ -2581,17 +2652,30 @@ def case_condition(legacy: str) -> tuple | None:
     return None
 
 
-def exclude_points(d: dict, terms: list, why: str) -> None:
-    """Leave out the zeros of `terms` (FullForm), in the statement and with a finding."""
+def domain_terms(d: dict, terms: list, table: str) -> list:
+    """The `terms` (FullForm) of `table`, which name points left out of the rule."""
     ctx = Ctx(d["x"])
     ctx.v2 = True
-    if not d["v2"]:  # excluded points are themselves a core v2 construct
+    if not d["v2"]:  # points left out are themselves a core v2 construct
         d["v2"], d["heads"] = True, []
-    d["excluded"] = [conv(si.parse_full_form(t), ctx, False) for t in terms]
-    for e in d["excluded"]:
+    out = [conv(si.parse_full_form(t), ctx, False) for t in terms]
+    for e in out:
         names = set(expr_vars(e))
         if d["x"] not in names or not names - {d["x"]} <= set(d["independent"]):
-            raise ValueError(f"EXCLUDED_POINTS: {expr_text(e)} does not fit the rule {d['body']}")
+            raise ValueError(f"{table}: {expr_text(e)} does not fit the rule {d['body']}")
+    return out
+
+
+def leave_out_cuts(d: dict, real: list, complex_: list, why: str, extent: str = _JUMPS) -> None:
+    """Leave out branch cuts, in the statement and with a finding."""
+    d["off_cut_real"] = domain_terms(d, real, "BRANCH_CUTS")
+    d["off_cut_complex"] = domain_terms(d, complex_, "BRANCH_CUTS")
+    d["shapes"] = d["shapes"] + [f"branch cut left out: {why}{extent}"]
+
+
+def exclude_points(d: dict, terms: list, why: str) -> None:
+    """Leave out the zeros of `terms` (FullForm), in the statement and with a finding."""
+    d["excluded"] = domain_terms(d, terms, "EXCLUDED_POINTS")
     d["shapes"] = d["shapes"] + [f"points left out: {why}"]
 
 

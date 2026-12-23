@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C8.S8_1.Stated
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.MathlibImports
@@ -469,6 +470,24 @@ theorem rule67_v2fractional_real : CRule.HoldsFX rule67.heads rule67 .real :=
 theorem rule67_v2fractional_complex : CRule.HoldsFX rule67.heads rule67 .complex :=
   ⟨by simp [Supported, rule67.heads, Heads.erfi], fun E hE => rule67_holdsF (PowerCalc.complexWith E) (FunCalc.complexWith E)
     (IsErfi.complex (by simp [rule67.heads]) hE)⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule49` over ℂ, off the branch cuts. -/
+theorem rule49_v2fractional_complex : CRule.HoldsFX rule49.heads rule49 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule49.heads, Heads.erf])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule49]) (by simp [rule49])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let S := SignCalc.complex E
+      let H := IsErf.complex (by simp [rule49.heads]) hE
+      rule49_holdsF L.pow L.fn (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
 end
 

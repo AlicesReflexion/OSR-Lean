@@ -98,7 +98,9 @@ def auditRegistry : MetaM Unit := do
   for e in Registry.entries do
     if (Registry.entries.filter (·.symbol == e.symbol)).length != 1 then
       throwError "registry: duplicate entry for {e.symbol.uri}"
-    if (Registry.cds.find? (·.cd == e.symbol.cd)).isNone then
+    -- `osr1` holds this project's own symbols; its entries state their meaning, and there is no
+    -- OpenMath dictionary to pin.
+    if e.symbol.cd != "osr1" && (Registry.cds.find? (·.cd == e.symbol.cd)).isNone then
       throwError "registry: CD {e.symbol.cd} is not pinned"
     for i in e.interpretations do
       unless env.contains i.leanConst do
@@ -668,6 +670,8 @@ unsafe def auditCalcEntry (e : Calculus.CEntry) : MetaM (List Verification) := d
     throwError "{e.rule.id}: ill-formed calculus rule"
   unless e.rule.recOk do
     throwError "{e.rule.id}: ill-formed residual integrals"
+  unless e.rule.offCutReal.isEmpty && e.rule.offCutComplex.isEmpty do
+    throwError "{e.rule.id}: a v1 statement does not read branch cuts"
   unless e.rule.excluded.isEmpty do
     throwError "{e.rule.id}: a v1 statement does not read excluded points"
   unless e.rule.conditionsOk do
@@ -846,9 +850,21 @@ claims nothing where `e` is `0`".  It is exported as a condition, not as a field
 a consumer that does not know it cannot decide it, and so does not apply the rule. -/
 def awayFromZerosSymbol : OMSymbol := ⟨"osr1", "away_from_zeros"⟩
 
-/-- The symbols of an exported rule: its own, and `osr1#away_from_zeros` if it leaves out points. -/
+/-- The condition that carries an expression `e` of `CRule.offCutReal`:
+`osr1#off_cut_real(λx. e)`, "over ℝ the rule claims nothing near points where `e` is not positive, or
+undefined". -/
+def offCutRealSymbol : OMSymbol := ⟨"osr1", "off_cut_real"⟩
+
+/-- The same for `CRule.offCutComplex`: "over ℂ the rule claims nothing near points where `e` is `0`,
+a negative real number, or undefined". -/
+def offCutComplexSymbol : OMSymbol := ⟨"osr1", "off_cut_complex"⟩
+
+/-- The symbols of an exported rule: its own, `osr1#away_from_zeros` if it leaves out points, and
+`osr1#off_cut_real` and `osr1#off_cut_complex` if it leaves out branch cuts. -/
 def exportedSymbols (r : Calculus.CRule) : List OMSymbol :=
-  r.symbols ++ if r.excluded.isEmpty then [] else [awayFromZerosSymbol]
+  r.symbols ++ (if r.excluded.isEmpty then [] else [awayFromZerosSymbol]) ++
+    (if r.offCutReal.isEmpty then [] else [offCutRealSymbol]) ++
+    if r.offCutComplex.isEmpty then [] else [offCutComplexSymbol]
 
 /-- The entry of a symbol in the symbol table of a calculus set.  A reader rejects the whole file
 if a rule uses a symbol the table lacks, so `osr1#away_from_zeros` has an entry too. -/
@@ -856,7 +872,19 @@ def tableEntry? (s : OMSymbol) : Option SymbolEntry :=
   if s == awayFromZerosSymbol then
     some { symbol := s, arity := 1, interpretations := [],
            fragment := "a condition: the function argument is defined and not 0 near the point" }
+  else if s == offCutRealSymbol then
+    some { symbol := s, arity := 1, interpretations := [],
+           fragment := "a condition on the use over the real numbers: near the point the function \
+             argument is defined and positive" }
+  else if s == offCutComplexSymbol then
+    some { symbol := s, arity := 1, interpretations := [],
+           fragment := "a condition on the use over the complex numbers: near the point the function \
+             argument is defined and neither 0 nor a negative real number" }
   else Registry.lookup s
+
+def offCutJson (r : Calculus.CRule) : List Json :=
+  let on (s : OMSymbol) (e : OSR.Expr) := Expr.omaJson s [(Calculus.lamOM r.x e).toJson]
+  r.offCutReal.map (on offCutRealSymbol) ++ r.offCutComplex.map (on offCutComplexSymbol)
 
 def awayJson (x : String) (e : OSR.Expr) : Json :=
   Expr.omaJson awayFromZerosSymbol [(Calculus.lamOM x e).toJson]
@@ -891,6 +919,19 @@ def excludedFinding (r : Calculus.CRule) : List String :=
     [s!"excluded points: stated where {cs}; the rule claims nothing at the other points, and a proof \
       also shows that they are isolated."]
 
+/-- The finding of a rule with branch cuts, for each domain in which it is proved.
+`scripts/status_inventory.py` shows the part up to the semicolon next to the rule. -/
+def offCutFinding (r : Calculus.CRule) : List String :=
+  let re := " and ".intercalate (r.offCutReal.map fun e => s!"{exprText e} > 0")
+  let co := " and ".intercalate (r.offCutComplex.map fun e =>
+    s!"{exprText e} is not 0 or a negative real number")
+  (if r.offCutReal.isEmpty then [] else
+    [s!"branch cut over R: stated where {re}; the rule claims nothing at the other points, and a \
+        proof over ℝ also shows that an interval is left whenever the integrand is defined on one."])
+  ++ if r.offCutComplex.isEmpty then [] else
+    [s!"branch cut over C: stated where {co}; the rule claims nothing at the other points, and a \
+        proof over ℂ also shows that they contain no open region."]
+
 def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
     (vjson : Verification → Json := verificationJson b "OSR.Calculus") : Json :=
   let r := e.rule
@@ -903,7 +944,8 @@ def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
       omv).toArray),
     ("pattern", r.patternOM.toJson),
     ("replacement", r.replacementOM.toJson),
-    ("conditions", Json.arr (r.conditions.map condJson ++ r.excluded.map (awayJson r.x)).toArray),
+    ("conditions", Json.arr (r.conditions.map condJson ++ r.excluded.map (awayJson r.x) ++
+      offCutJson r).toArray),
     ("orientation", jstr "forward"),
     ("applicability", jstr "defined_pattern"),
     ("profiles", jstrs ["default"]),
@@ -1126,8 +1168,8 @@ def entryOf (d : Discovery.Discovered) : Calculus.CEntry :=
     else none
   { rule := d.rule, ruleDecl := d.row.ruleDecl, proofs := pick false,
     counterexamples := pick true,
-    findings := (excludedFinding d.rule ++ d.row.notes ++ d.found.toList.filterMap fun f =>
-      f.finding.map (findingTag f.claim.kind ++ ·)).eraseDups }
+    findings := (excludedFinding d.rule ++ offCutFinding d.rule ++ d.row.notes ++
+      d.found.toList.filterMap fun f => f.finding.map (findingTag f.claim.kind ++ ·)).eraseDups }
 
 /-! ### Symbol table entries of the heads
 
@@ -1218,6 +1260,8 @@ def checkIntRule (r : Calculus.CRule) : MetaM Unit := do
     throwError "{r.id}: ill-formed residual integrals"
   unless r.excludedOk do
     throwError "{r.id}: ill-formed excluded points"
+  unless r.offCutOk do
+    throwError "{r.id}: ill-formed branch cuts"
   unless r.conditionsOk do
     throwError "{r.id}: conditions mention the bound variable or a non-antiderivative rule has conditions"
   for s in registrySymbols r do

@@ -967,6 +967,7 @@ def rule51 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207898
   description := "RUBI 8.2 #51"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:51" "8 Special functions/8.2 Fresnel integral functions.m#51"
