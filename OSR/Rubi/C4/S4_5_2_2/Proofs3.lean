@@ -71,8 +71,10 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
   have hn1 : a * I.sin (e + f * x) - b ≠ 0 := fun h => (L.pow.ne_zero _ _ H12) (by
     rw [show -(a * d) / b + d * (I.sin (e + f * x))⁻¹ = (a * I.sin (e + f * x) - b) * (-d /
         (b * I.sin (e + f * x))) by
-        (generalize I.sin (e + f * x) = X1 at *; first | (field_simp <;> ring1) | (rw
-          [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)), h, zero_mul])
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), h, zero_mul])
   have hz1 : a ^ (2 * k1) = (a ^ k1) ^ 2 := zpow_shift (n := k1) H2 2 0 (by ring) (by
       simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
         mul_one])
@@ -80,8 +82,11 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
     rw [show -(a * (-(a * d) / b)) * I.cos (e + f * x) ^ 2 * (I.sin (e + f * x))⁻¹ ^ 2 *
         (-(a * d) / b + d * (I.sin (e + f * x))⁻¹)⁻¹ = I.cos (e + f * x) * (-(a ^ 2 * I.cos
         (e + f * x)) / (I.sin (e + f * x) * (a * I.sin (e + f * x) - b))) by
-        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-          (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)),
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1),
           h, zero_mul])
   have hz2 : I.cos (e + f * x) ^ (2 * k1) = (I.cos (e + f * x) ^ k1) ^ 2 := zpow_shift (n :=
       k1) hn2 2 0 (by ring) (by
@@ -104,9 +109,12 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
           (-(a * d) / b + d * (I.sin (e + f * x))⁻¹)⁻¹ = (-1 : 𝕜) * a ^ (2 : ℤ) * I.cos
           (e + f * x) ^ (2 : ℤ) * I.sin (e + f * x) ^ (-1 : ℤ) * (a * I.sin (e + f * x) - b) ^
           (-1 : ℤ) by
-          (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-            (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;>
-            ring1)), mul_zpow, mul_zpow, mul_zpow, mul_zpow, ← zpow_mul a, ← zpow_mul (I.cos
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow, mul_zpow,
+            mul_zpow, mul_zpow, ← zpow_mul a, ← zpow_mul (I.cos
             (e + f * x)), ← zpow_mul (I.sin (e + f * x)), ← zpow_mul (a * I.sin (e + f * x) - b),
             show (2 : ℤ) * k1 = 2 * k1 by
             ring, show (-1 : ℤ) * k1 = -k1 by ring, hz1, hz2, hz3, hz4])
@@ -123,8 +131,10 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
       (by push_cast; ring) (by
       rw [show -(a * d) / b + d * (I.sin (e + f * x))⁻¹ = (-1 : 𝕜) * d * (a * I.sin
           (e + f * x) - b) * b ^ (-1 : ℤ) * I.sin (e + f * x) ^ (-1 : ℤ) by
-          (generalize I.sin (e + f * x) = X1 at *; first | (field_simp <;> ring1) | (rw
-            [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)), mul_zpow, mul_zpow,
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow, mul_zpow,
             mul_zpow, mul_zpow, ← zpow_mul b, ← zpow_mul (I.sin (e + f * x)), show
             (-1 : ℤ) * k2 = -k2 by ring, hz5, hz6])
   have hz7 : b ^ (-k1) = (b ^ k1)⁻¹ := zpow_shift (n := k1) H3 (-1) 0 (by ring) (by
@@ -141,8 +151,11 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
   have hn3 : I.cos (e + f * x) * (I.sin (e + f * x))⁻¹ ≠ 0 := by
     rw [show I.cos (e + f * x) * (I.sin (e + f * x))⁻¹ = (I.cos (e + f * x)) / (I.sin
         (e + f * x)) by
-        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-          (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1))]
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)]
     exact div_ne_zero (hn2) ((L.fn.csc_ne _ H8))
   have hz8 : I.sin (e + f * x) ^ (-(2 * k1)) = ((I.sin (e + f * x) ^ k1) ^ 2)⁻¹ := zpow_shift (n :=
       k1) (L.fn.csc_ne _ H8) (-2) 0 (by ring) (by
@@ -153,9 +166,12 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
       (by push_cast; ring) (by
       rw [show I.cos (e + f * x) * (I.sin (e + f * x))⁻¹ = I.cos (e + f * x) * I.sin (e + f * x) ^
           (-1 : ℤ) by
-          (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-            (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;>
-            ring1)), mul_zpow, ← zpow_mul (I.sin (e + f * x)), show (-1 : ℤ) *
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow,
+            ← zpow_mul (I.sin (e + f * x)), show (-1 : ℤ) *
             (2 * k1) = -(2 * k1) by ring, hz2, hz8])
   have hz9 : (-1 : 𝕜) ^ (-k1 + k2) = (-1 : 𝕜) ^ k2 * ((-1 : 𝕜) ^ k1)⁻¹ := zpow_shift₂ (m := k2)
       (n := k1) (by norm_num) 1 (-1) 0 (by ring) (by
@@ -186,8 +202,10 @@ theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) :
       (by push_cast; ring) (by
       rw [show -(a * d) / b + d * (I.sin (e + f * x))⁻¹ = (-1 : 𝕜) * d * (a * I.sin
           (e + f * x) - b) * b ^ (-1 : ℤ) * I.sin (e + f * x) ^ (-1 : ℤ) by
-          (generalize I.sin (e + f * x) = X1 at *; first | (field_simp <;> ring1) | (rw
-            [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)), mul_zpow, mul_zpow,
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow, mul_zpow,
             mul_zpow, mul_zpow, ← zpow_mul b, ← zpow_mul (I.sin (e + f * x)), show (-1 : ℤ) *
             (-k1 + k2) = k1 - k2 by ring, hz9, hz10, hz11, hz12, hz13])
   simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
@@ -264,8 +282,10 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
   have hn1 : a * I.sin (e + f * x) - b ≠ 0 := fun h => (L.pow.ne_zero _ _ H15) (by
     rw [show -(a * d) / b + d * (I.sin (e + f * x))⁻¹ = (a * I.sin (e + f * x) - b) * (-d /
         (b * I.sin (e + f * x))) by
-        (generalize I.sin (e + f * x) = X1 at *; first | (field_simp <;> ring1) | (rw
-          [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)), h, zero_mul])
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), h, zero_mul])
   have hz1 : a ^ (2 * k1) = (a ^ k1) ^ 2 := zpow_shift (n := k1) H4 2 0 (by ring) (by
       simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
         mul_one])
@@ -273,8 +293,11 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
     rw [show -(a * (-(a * d) / b)) * I.cos (e + f * x) ^ 2 * (I.sin (e + f * x))⁻¹ ^ 2 *
         (-(a * d) / b + d * (I.sin (e + f * x))⁻¹)⁻¹ = I.cos (e + f * x) * (-(a ^ 2 * I.cos
         (e + f * x)) / (I.sin (e + f * x) * (a * I.sin (e + f * x) - b))) by
-        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-          (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)),
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1),
           h, zero_mul])
   have hz2 : I.cos (e + f * x) ^ (2 * k1) = (I.cos (e + f * x) ^ k1) ^ 2 := zpow_shift (n :=
       k1) hn2 2 0 (by ring) (by
@@ -297,9 +320,12 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
           (-(a * d) / b + d * (I.sin (e + f * x))⁻¹)⁻¹ = (-1 : 𝕜) * a ^ (2 : ℤ) * I.cos
           (e + f * x) ^ (2 : ℤ) * I.sin (e + f * x) ^ (-1 : ℤ) * (a * I.sin (e + f * x) - b) ^
           (-1 : ℤ) by
-          (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-            (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;>
-            ring1)), mul_zpow, mul_zpow, mul_zpow, mul_zpow, ← zpow_mul a, ← zpow_mul (I.cos
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow, mul_zpow,
+            mul_zpow, mul_zpow, ← zpow_mul a, ← zpow_mul (I.cos
             (e + f * x)), ← zpow_mul (I.sin (e + f * x)), ← zpow_mul (a * I.sin (e + f * x) - b),
             show (2 : ℤ) * k1 = 2 * k1 by
             ring, show (-1 : ℤ) * k1 = -k1 by ring, hz1, hz2, hz3, hz4])
@@ -316,8 +342,10 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
       (by push_cast; ring) (by
       rw [show -(a * d) / b + d * (I.sin (e + f * x))⁻¹ = (-1 : 𝕜) * d * (a * I.sin
           (e + f * x) - b) * b ^ (-1 : ℤ) * I.sin (e + f * x) ^ (-1 : ℤ) by
-          (generalize I.sin (e + f * x) = X1 at *; first | (field_simp <;> ring1) | (rw
-            [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)), mul_zpow, mul_zpow,
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow, mul_zpow,
             mul_zpow, mul_zpow, ← zpow_mul b, ← zpow_mul (I.sin (e + f * x)), show
             (-1 : ℤ) * k2 = -k2 by ring, hz5, hz6])
   have hz7 : b ^ (-k1) = (b ^ k1)⁻¹ := zpow_shift (n := k1) H5 (-1) 0 (by ring) (by
@@ -334,8 +362,11 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
   have hn3 : I.cos (e + f * x) * (I.sin (e + f * x))⁻¹ ≠ 0 := by
     rw [show I.cos (e + f * x) * (I.sin (e + f * x))⁻¹ = (I.cos (e + f * x)) / (I.sin
         (e + f * x)) by
-        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-          (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1))]
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)]
     exact div_ne_zero (hn2) ((L.fn.csc_ne _ H10))
   have hz8 : I.sin (e + f * x) ^ (-(2 * k1)) = ((I.sin (e + f * x) ^ k1) ^ 2)⁻¹ := zpow_shift (n :=
       k1) (L.fn.csc_ne _ H10) (-2) 0 (by ring) (by
@@ -346,9 +377,12 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
       (by push_cast; ring) (by
       rw [show I.cos (e + f * x) * (I.sin (e + f * x))⁻¹ = I.cos (e + f * x) * I.sin (e + f * x) ^
           (-1 : ℤ) by
-          (generalize I.cos (e + f * x) = X2 at *; generalize I.sin (e + f * x) = X1 at *; first |
-            (field_simp <;> ring1) | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;>
-            ring1)), mul_zpow, ← zpow_mul (I.sin (e + f * x)), show (-1 : ℤ) *
+          generalize I.cos (e + f * x) = X2 at *
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow,
+            ← zpow_mul (I.sin (e + f * x)), show (-1 : ℤ) *
             (2 * k1) = -(2 * k1) by ring, hz2, hz8])
   have hz9 : (-1 : 𝕜) ^ (-k1 + k2) = (-1 : 𝕜) ^ k2 * ((-1 : 𝕜) ^ k1)⁻¹ := zpow_shift₂ (m := k2)
       (n := k1) (by norm_num) 1 (-1) 0 (by ring) (by
@@ -379,8 +413,10 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) :
       (by push_cast; ring) (by
       rw [show -(a * d) / b + d * (I.sin (e + f * x))⁻¹ = (-1 : 𝕜) * d * (a * I.sin
           (e + f * x) - b) * b ^ (-1 : ℤ) * I.sin (e + f * x) ^ (-1 : ℤ) by
-          (generalize I.sin (e + f * x) = X1 at *; first | (field_simp <;> ring1) | (rw
-            [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1)), mul_zpow, mul_zpow,
+          generalize I.sin (e + f * x) = X1 at *
+          first
+            | (field_simp <;> ring1)
+            | (rw [← div_eq_mul_inv, div_eq_iff hw0]; field_simp <;> ring1), mul_zpow, mul_zpow,
             mul_zpow, mul_zpow, ← zpow_mul b, ← zpow_mul (I.sin (e + f * x)), show (-1 : ℤ) *
             (-k1 + k2) = k1 - k2 by ring, hz9, hz10, hz11, hz12, hz13])
   simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
