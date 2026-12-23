@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -223,9 +224,13 @@ def rule9_listRule8 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "r") (.int 0),
     .ne (.var "k") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.var "r"))), (.app2 .mul (.var "i") (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "n")))]
   priority := 3800
   description := "RUBI 3.2.3 #8"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:8" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#8"
+
+/-- The heads `rule9_listRule8` uses, with their registered meanings. -/
+noncomputable def rule9_listRule8.heads : List OSR.HeadSem := []
 
 end
 
@@ -350,9 +355,13 @@ def rule4_powerLogProduct : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "r") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.var "r")))]
   priority := 510
   description := "integration.power_log_product"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:4" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#4"
+
+/-- The heads `rule4_powerLogProduct` uses, with their registered meanings. -/
+noncomputable def rule4_powerLogProduct.heads : List OSR.HeadSem := []
 
 /-- integration.power_log_product_power -/
 def rule8_powerLogProductPower : CRule where
@@ -376,9 +385,13 @@ def rule8_powerLogProductPower : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "r") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.var "r")))]
   priority := 520
   description := "integration.power_log_product_power"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:7" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#7"
+
+/-- The heads `rule8_powerLogProductPower` uses, with their registered meanings. -/
+noncomputable def rule8_powerLogProductPower.heads : List OSR.HeadSem := []
 
 /-- integration.log_product_power -/
 def rule2_logProductPower : CRule where
@@ -401,9 +414,13 @@ def rule2_logProductPower : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "r") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.var "r")))]
   priority := 610
   description := "integration.log_product_power"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:2" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#2"
+
+/-- The heads `rule2_logProductPower` uses, with their registered meanings. -/
+noncomputable def rule2_logProductPower.heads : List OSR.HeadSem := []
 
 /-- integration.log_product_over_linear -/
 def rule3_logProductOverLinear : CRule where

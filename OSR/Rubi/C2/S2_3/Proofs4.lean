@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PowerSplit
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LinearCombinationNear
@@ -639,8 +641,15 @@ theorem rule95_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) (K : Ex
   subst eD1
   ring
 
-theorem rule95_fractional_real : rule95.HoldsF .real := rule95_reduction Laws.real .real
-    (.real .none)
+theorem rule95_v2fractional_real : CRule.HoldsFX rule95.heads rule95 .real :=
+  ⟨by simp [Supported, rule95.heads], fun E _ =>
+    rule95_reduction (Laws.realWith E) (LogCalc.realWith E) (ExpBase.real E)⟩
+
+/-- Off the branch cut of the logarithm, over ℂ. -/
+theorem rule95_v2fractional_complex : CRule.HoldsFX rule95.heads rule95 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule95.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule95_reduction (Laws.offLog E) (LogCalc.offLog E) (ExpBase.offLog E)
 
 end
 

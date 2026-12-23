@@ -81,9 +81,13 @@ def rule3 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
   independent := ["c", "d", "n", "p"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p"))), (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))]
   priority := 3084
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.5 Miscellaneous logarithms.m#3", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule3` uses, with their registered meanings. -/
+noncomputable def rule3.heads : List OSR.HeadSem := []
 
 def rule5 : CRule where
   id := "integration.release4173_3_5_r5"
@@ -204,28 +208,37 @@ abbrev Helpers.logLog : Expr := Toolkit.Statements.Helpers.integrationRec_ln (To
 
 /-- `Int[Log[c Log[d x^n]^p], x] := x Log[c Log[d x^n]^p] - n p Int[1/Log[d x^n], x]`. -/
 def rule3_logPowerLog : CRule where
-  id := "integration.log_power_log"; legacyId := some s!"{Helpers.integrationRec_logMisc}:1"; shape := .antiderivRec
-  x := "x"; body := Helpers.logLog
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.integrationRec_x Helpers.logLog) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "n")) (Toolkit.Statements.Helpers.integrationRec_v "p")) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_logDxn))]
+  id := "integration.log_power_log"
+  legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:1"
+  shape := .antiderivRec
+  x := "x"
+  body := (.app1 .ln (.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p"))))
+  result := (.app2 .add (.app2 .mul (.var "x") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p"))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.var "p")) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   conditions := [.ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
-  independent := ["c", "d", "n", "p"]; priority := 200
+  independent := ["c", "d", "n", "p"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p"))), (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))]
+  priority := 200
   description := "Integration by parts of log(c log(d x^n)^p)"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.integrationRec_logMisc}:1" "3 Logarithms/3.5 Miscellaneous logarithms.m#1"
 
+/-- The heads `rule3_logPowerLog` uses, with their registered meanings. -/
+noncomputable def rule3_logPowerLog.heads : List OSR.HeadSem := []
+
 /-- `Int[(e x)^m (a + b Log[c Log[d x^n]^p]), x]`, by parts, for `m ≠ -1`. -/
 def rule5_powerLogLog : CRule where
-  id := "integration.power_log_log"; legacyId := some s!"{Helpers.integrationRec_logMisc}:3"
-  shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.exm (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "a") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Helpers.logLog))
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.pow (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "e") Toolkit.Statements.Helpers.integrationRec_x) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1))) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "a") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Helpers.logLog)))
-      (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "e") (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1)))))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "b")) (Toolkit.Statements.Helpers.integrationRec_v "n")) (Toolkit.Statements.Helpers.integrationRec_v "p")) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1)))) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.exm (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_logDxn))]
-  independent := ["a", "b", "c", "d", "e", "m", "n", "p"]; conditions := [.ne (Toolkit.Statements.Helpers.integrationRec_v "m") (.int (-1)),
+  id := "integration.power_log_log"
+  legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:3"
+  shape := .antiderivRec
+  x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p")))))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p"))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "m", "n", "p"]
+  conditions := [.ne (.var "m") (.int (-1)),
     .ne (.var "e") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0),
@@ -233,9 +246,13 @@ def rule5_powerLogLog : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p"))), (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))]
   priority := 450
   description := "Integration by parts of (e x)^m (a + b log(c log(d x^n)^p))"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.integrationRec_logMisc}:3" "3 Logarithms/3.5 Miscellaneous logarithms.m#3"
+
+/-- The heads `rule5_powerLogLog` uses, with their registered meanings. -/
+noncomputable def rule5_powerLogLog.heads : List OSR.HeadSem := []
 
 end
 

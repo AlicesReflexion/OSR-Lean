@@ -1250,33 +1250,6 @@ end OSR.Rubi.S3_2_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_2_1.rule14_powerLogRatio_real : OSR.Rubi.S3_2_1.rule14_powerLogRatio.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule14_powerLogRatioNondegenerate) rfl [(.ne (.app2 .mul (.var "g") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S3_2_1.rule14_powerLogRatio, OSR.Rubi.S3_2_1.rule14_powerLogRatioNondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S3_2_1.rule14_powerLogRatio])
-      have h1 := h (.ne (.var "m") (.int (-2))) (by simp [OSR.Rubi.S3_2_1.rule14_powerLogRatio])
-      have h2 := h (.ne (.var "g") (.int 0)) (by simp [OSR.Rubi.S3_2_1.rule14_powerLogRatio])
-      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S3_2_1.rule14_powerLogRatio])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_2_1.rule14_powerLogRatioNondegenerate_real
-
-theorem OSR.Rubi.S3_2_1.rule1_fractional_real : OSR.Rubi.S3_2_1.rule1.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_2_1.rule1_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_2_1.rule1, OSR.Rubi.S3_2_1.rule1_nondegenerate]) (by simp)
-    OSR.Rubi.S3_2_1.rule1_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_2_1.rule1_real : OSR.Rubi.S3_2_1.rule1.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule1_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_2_1.rule1, OSR.Rubi.S3_2_1.rule1_nondegenerate]) (by simp)
-    OSR.Rubi.S3_2_1.rule1_nondegenerate_real
-
 theorem OSR.Rubi.S3_2_1.rule16_real : OSR.Rubi.S3_2_1.rule16.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule16_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_2_1.rule16, OSR.Rubi.S3_2_1.rule16_nondegenerate]) (by simp)
@@ -1296,11 +1269,6 @@ theorem OSR.Rubi.S3_2_1.rule19_real : OSR.Rubi.S3_2_1.rule19.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule19_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_2_1.rule19, OSR.Rubi.S3_2_1.rule19_nondegenerate]) (by simp)
     OSR.Rubi.S3_2_1.rule19_nondegenerate_real
-
-theorem OSR.Rubi.S3_2_1.rule2_real : OSR.Rubi.S3_2_1.rule2.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule2_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_2_1.rule2, OSR.Rubi.S3_2_1.rule2_nondegenerate]) (by simp)
-    OSR.Rubi.S3_2_1.rule2_nondegenerate_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -1485,8 +1453,6 @@ theorem rule15_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
   field_simp
   subst eD1 eD2 eD3
   ring
-
-theorem rule15_fractional_real : rule15.HoldsF .real := rule15_reduction Laws.real .real
 
 end
 
