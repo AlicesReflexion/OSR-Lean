@@ -278,4 +278,382 @@ theorem rule38_v2fractional_complex : CRule.HoldsFX rule38.heads rule38 .complex
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule62_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule62.conditions rule62.body rule62.result rule62.integrals := by
+  refine L.reduction (derivative% rule62) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule62, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.sin w * (I.cos w)⁻¹) (e := n + -1 * 1) (r := P.pow (I.sin w *
+      (I.cos w)⁻¹) n * (I.sin w * (I.cos w)⁻¹)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H2, hp1.1⟩, (L.fn.sec_of _ (L.fn.tan_ne _ H2)), H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (I.sin w * (I.cos w)⁻¹) n * I.cos k)) / I.sin w)
+      (L.fn.cos_sq_eq w) ?_
+  have hx1 : I.cos w ≠ 0 := (L.fn.tan_ne _ H2)
+  have hn1 : I.sin w ≠ 0 := fun h => (L.pow.ne_zero _ _ H3) (by
+    rw [show I.sin w * (I.cos w)⁻¹ = I.sin w * (1 / I.cos w) by
+        (generalize I.sin w = X2 at *; generalize I.cos w = X1 at *; field_simp <;> ring), h,
+          zero_mul])
+  generalize I.cos w = X1 at *
+  generalize I.sin w = X2 at *
+  generalize P.pow (X2 * X1⁻¹) n = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.sin k = X5 at *
+  field_simp
+  ring
+
+theorem rule62_v2fractional_real : CRule.HoldsFX rule62.heads rule62 .real :=
+  ⟨by simp [Supported, rule62.heads], fun E _ => rule62_reduction (Laws.realWith E)⟩
+
+theorem rule62_v2fractional_complex : CRule.HoldsFX rule62.heads rule62 .complex :=
+  ⟨by simp [Supported, rule62.heads], fun E _ => rule62_reduction (Laws.complexWith E)⟩
+
+theorem rule63_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule63.conditions rule63.body rule63.result rule63.integrals := by
+  refine L.reduction (derivative% rule63) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule63, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.cos w * (I.sin w)⁻¹) (e := n + -1 * 1) (r := P.pow (I.cos w *
+      (I.sin w)⁻¹) n * (I.cos w * (I.sin w)⁻¹)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H2, hp1.1⟩, (L.fn.csc_of _ (L.fn.cot_ne _ H2)), H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (I.cos w * (I.sin w)⁻¹) n * I.cos k)) / I.cos w)
+      (L.fn.cos_sq_eq w) ?_
+  have hx1 : I.sin w ≠ 0 := (L.fn.cot_ne _ H2)
+  have hn1 : I.cos w ≠ 0 := fun h => (L.pow.ne_zero _ _ H3) (by
+    rw [show I.cos w * (I.sin w)⁻¹ = I.cos w * (1 / I.sin w) by
+        (generalize I.cos w = X2 at *; generalize I.sin w = X1 at *; field_simp <;> ring), h,
+          zero_mul])
+  generalize I.sin w = X1 at *
+  generalize I.cos w = X2 at *
+  generalize P.pow (X2 * X1⁻¹) n = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.sin k = X5 at *
+  field_simp
+  ring
+
+theorem rule63_v2fractional_real : CRule.HoldsFX rule63.heads rule63 .real :=
+  ⟨by simp [Supported, rule63.heads], fun E _ => rule63_reduction (Laws.realWith E)⟩
+
+theorem rule63_v2fractional_complex : CRule.HoldsFX rule63.heads rule63 .complex :=
+  ⟨by simp [Supported, rule63.heads], fun E _ => rule63_reduction (Laws.complexWith E)⟩
+
+theorem rule64_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule64.conditions rule64.body rule64.result rule64.integrals := by
+  refine L.reduction (derivative% rule64) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule64, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.cos w * (I.sin w)⁻¹) (e := n + -1 * 1) (r := P.pow (I.cos w *
+      (I.sin w)⁻¹) n * (I.cos w * (I.sin w)⁻¹)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H2, hp1.1⟩, (L.fn.csc_of _ (L.fn.cot_ne _ H2)), H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (I.cos w * (I.sin w)⁻¹) n * I.sin k)) / I.cos w)
+      (L.fn.cos_sq_eq w) ?_
+  have hx1 : I.sin w ≠ 0 := (L.fn.cot_ne _ H2)
+  have hn1 : I.cos w ≠ 0 := fun h => (L.pow.ne_zero _ _ H3) (by
+    rw [show I.cos w * (I.sin w)⁻¹ = I.cos w * (1 / I.sin w) by
+        (generalize I.cos w = X2 at *; generalize I.sin w = X1 at *; field_simp <;> ring), h,
+          zero_mul])
+  generalize I.sin w = X1 at *
+  generalize I.cos w = X2 at *
+  generalize P.pow (X2 * X1⁻¹) n = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.sin k = X5 at *
+  field_simp
+  ring
+
+theorem rule64_v2fractional_real : CRule.HoldsFX rule64.heads rule64 .real :=
+  ⟨by simp [Supported, rule64.heads], fun E _ => rule64_reduction (Laws.realWith E)⟩
+
+theorem rule64_v2fractional_complex : CRule.HoldsFX rule64.heads rule64 .complex :=
+  ⟨by simp [Supported, rule64.heads], fun E _ => rule64_reduction (Laws.complexWith E)⟩
+
+theorem rule65_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule65.conditions rule65.body rule65.result rule65.integrals := by
+  refine L.reduction (derivative% rule65) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule65, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.sin w * (I.cos w)⁻¹) (e := n + -1 * 1) (r := P.pow (I.sin w *
+      (I.cos w)⁻¹) n * (I.sin w * (I.cos w)⁻¹)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨H2, hp1.1⟩, (L.fn.sec_of _ (L.fn.tan_ne _ H2)), H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((P.pow (I.sin w * (I.cos w)⁻¹) n * I.sin k) / I.sin w)
+      (L.fn.cos_sq_eq w) ?_
+  have hx1 : I.cos w ≠ 0 := (L.fn.tan_ne _ H2)
+  have hn1 : I.sin w ≠ 0 := fun h => (L.pow.ne_zero _ _ H3) (by
+    rw [show I.sin w * (I.cos w)⁻¹ = I.sin w * (1 / I.cos w) by
+        (generalize I.sin w = X2 at *; generalize I.cos w = X1 at *; field_simp <;> ring), h,
+          zero_mul])
+  generalize I.cos w = X1 at *
+  generalize I.sin w = X2 at *
+  generalize P.pow (X2 * X1⁻¹) n = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.sin k = X5 at *
+  field_simp
+  ring
+
+theorem rule65_v2fractional_real : CRule.HoldsFX rule65.heads rule65 .real :=
+  ⟨by simp [Supported, rule65.heads], fun E _ => rule65_reduction (Laws.realWith E)⟩
+
+theorem rule65_v2fractional_complex : CRule.HoldsFX rule65.heads rule65 .complex :=
+  ⟨by simp [Supported, rule65.heads], fun E _ => rule65_reduction (Laws.complexWith E)⟩
+
+theorem rule66_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule66.conditions rule66.body rule66.result rule66.integrals := by
+  refine L.reduction (derivative% rule66) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule66, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.fn .sec w) (e := n + -1 * 1) (r := P.pow (I.fn .sec w) n *
+      (I.fn .sec w)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨(L.fn.tan_of _ (L.fn.sec_ne _ H2)), H2, hp1.1⟩, H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((P.pow (I.fn .sec w) n * I.cos k) / I.fn .sec w) (L.fn.tan_sec w) ?_
+  refine eq_of_relation (-(P.pow (I.fn .sec w) n * I.sin k)) (L.fn.cos_sec w) ?_
+  have hx1 : I.fn .sec w ≠ 0 := (L.pow.ne_zero _ _ H3)
+  generalize I.fn .sec w = X1 at *
+  generalize P.pow X1 n = X2 at *
+  generalize I.sin w = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.cos w = X5 at *
+  generalize I.sin k = X6 at *
+  generalize I.tan w = X7 at *
+  field_simp
+  ring
+
+theorem rule66_v2fractional_real : CRule.HoldsFX rule66.heads rule66 .real :=
+  ⟨by simp [Supported, rule66.heads], fun E _ => rule66_reduction (Laws.realWith E)⟩
+
+theorem rule66_v2fractional_complex : CRule.HoldsFX rule66.heads rule66 .complex :=
+  ⟨by simp [Supported, rule66.heads], fun E _ => rule66_reduction (Laws.complexWith E)⟩
+
+theorem rule67_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule67.conditions rule67.body rule67.result rule67.integrals := by
+  refine L.reduction (derivative% rule67) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule67, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.fn .csc w) (e := n + -1 * 1) (r := P.pow (I.fn .csc w) n *
+      (I.fn .csc w)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨(L.fn.cot_of _ (L.fn.csc_ne _ H2)), H2, hp1.1⟩, H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((P.pow (I.fn .csc w) n * I.cos k) / I.fn .csc w) (L.fn.cot_csc w) ?_
+  refine eq_of_relation (P.pow (I.fn .csc w) n * I.sin k) (L.fn.sin_csc w) ?_
+  have hx1 : I.fn .csc w ≠ 0 := (L.pow.ne_zero _ _ H3)
+  generalize I.fn .csc w = X1 at *
+  generalize P.pow X1 n = X2 at *
+  generalize I.cos w = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.sin w = X5 at *
+  generalize I.sin k = X6 at *
+  generalize I.fn .cot w = X7 at *
+  field_simp
+  ring
+
+theorem rule67_v2fractional_real : CRule.HoldsFX rule67.heads rule67 .real :=
+  ⟨by simp [Supported, rule67.heads], fun E _ => rule67_reduction (Laws.realWith E)⟩
+
+theorem rule67_v2fractional_complex : CRule.HoldsFX rule67.heads rule67 .complex :=
+  ⟨by simp [Supported, rule67.heads], fun E _ => rule67_reduction (Laws.complexWith E)⟩
+
+theorem rule68_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule68.conditions rule68.body rule68.result rule68.integrals := by
+  refine L.reduction (derivative% rule68) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule68, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.fn .csc w) (e := n + -1 * 1) (r := P.pow (I.fn .csc w) n *
+      (I.fn .csc w)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨(L.fn.cot_of _ (L.fn.csc_ne _ H2)), H2, hp1.1⟩, H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((P.pow (I.fn .csc w) n * I.sin k) / I.fn .csc w) (L.fn.cot_csc w) ?_
+  refine eq_of_relation (-(P.pow (I.fn .csc w) n * I.cos k)) (L.fn.sin_csc w) ?_
+  have hx1 : I.fn .csc w ≠ 0 := (L.pow.ne_zero _ _ H3)
+  generalize I.fn .csc w = X1 at *
+  generalize P.pow X1 n = X2 at *
+  generalize I.sin w = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.cos w = X5 at *
+  generalize I.sin k = X6 at *
+  generalize I.fn .cot w = X7 at *
+  field_simp
+  ring
+
+theorem rule68_v2fractional_real : CRule.HoldsFX rule68.heads rule68 .real :=
+  ⟨by simp [Supported, rule68.heads], fun E _ => rule68_reduction (Laws.realWith E)⟩
+
+theorem rule68_v2fractional_complex : CRule.HoldsFX rule68.heads rule68 .complex :=
+  ⟨by simp [Supported, rule68.heads], fun E _ => rule68_reduction (Laws.complexWith E)⟩
+
+theorem rule69_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule69.conditions rule69.body rule69.result rule69.integrals := by
+  refine L.reduction (derivative% rule69) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule69, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "k" = k, env "n" = n at *
+  have hdw : I.ext.fnDefined "w" [x] := by tauto
+  simp only [hdw, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "w" [x] = w at *
+  simp only [L.fn.sin_add, L.fn.cos_add, sub_eq_add_neg] at hF ⊢
+  obtain ⟨Hg1, H1⟩ := hc
+  obtain ⟨H2, H3⟩ := hF
+  have hp1 := L.shift (v := I.fn .sec w) (e := n + -1 * 1) (r := P.pow (I.fn .sec w) n *
+      (I.fn .sec w)⁻¹) 1 (-1) H3 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨⟨⟨(L.fn.tan_of _ (L.fn.sec_ne _ H2)), H2, hp1.1⟩, H2, hp1.1⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (I.fn .sec w) n * I.sin k)) / I.fn .sec w) (L.fn.tan_sec w) ?_
+  refine eq_of_relation (-(P.pow (I.fn .sec w) n * I.cos k)) (L.fn.cos_sec w) ?_
+  have hx1 : I.fn .sec w ≠ 0 := (L.pow.ne_zero _ _ H3)
+  generalize I.fn .sec w = X1 at *
+  generalize P.pow X1 n = X2 at *
+  generalize I.cos w = X3 at *
+  generalize I.cos k = X4 at *
+  generalize I.sin w = X5 at *
+  generalize I.sin k = X6 at *
+  generalize I.tan w = X7 at *
+  field_simp
+  ring
+
+theorem rule69_v2fractional_real : CRule.HoldsFX rule69.heads rule69 .real :=
+  ⟨by simp [Supported, rule69.heads], fun E _ => rule69_reduction (Laws.realWith E)⟩
+
+theorem rule69_v2fractional_complex : CRule.HoldsFX rule69.heads rule69 .complex :=
+  ⟨by simp [Supported, rule69.heads], fun E _ => rule69_reduction (Laws.complexWith E)⟩
+
+end
+
 end OSR.Rubi.S4_7_9
