@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -52,6 +51,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.WeakerConditions
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

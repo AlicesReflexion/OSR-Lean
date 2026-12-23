@@ -22,7 +22,6 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C7.S7.Lemmas
-public import OSR.Rubi.C7.S7_1_4.Proofs1
 public import OSR.Rubi.C7.S7_2_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
@@ -34,6 +33,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseHyperbolicCosine
 public import OSR.Toolkit.Statements
+public import OSR.Rubi.C7.S7_2_4.RuleLemmas
 
 @[expose] public section
 noncomputable section

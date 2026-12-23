@@ -3,8 +3,8 @@ module
 public import OSR.Rubi.C7.S7_2_4.Stated3
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.Hypergeometric3F2Calc
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 noncomputable section

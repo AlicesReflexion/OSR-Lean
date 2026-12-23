@@ -14,7 +14,6 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rewrite
-public import OSR.Rubi.C1.S1_1_2_8.Proofs3
 public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_1_3.Lemmas
 public import OSR.Rubi.C1.S1_2_1_3.Stated
@@ -31,6 +30,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.IntegerPowerProducts
 
 @[expose] public section
 noncomputable section

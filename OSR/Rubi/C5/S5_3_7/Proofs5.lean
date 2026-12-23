@@ -5,9 +5,9 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C5.S5_3_7.Stated2
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReductionDerivative
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

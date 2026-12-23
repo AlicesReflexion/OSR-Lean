@@ -5,8 +5,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Rubi.C7.S7_3_7.Stated
 public import OSR.Toolkit.General
 
 @[expose] public section
@@ -673,53 +671,6 @@ theorem nonpolar {q : ℝ} (h : (-1<q ∧ q<1) ∨ (-1<q⁻¹ ∧ q⁻¹<1)) :
     norm_num [this] at h
   · have : q = -1 := by linarith
     norm_num [this] at h
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
-open OSR OSR.Calculus Filter Topology
-
-theorem ordinary (ρ : String → ℝ) (t:ℝ)
-    (gs : ∀ g ∈ Rubi.S7_3_7.rule20.conditions, g.Holds Interp.real ρ)
-    (h : Defined Interp.real (Function.update ρ "x" t) Rubi.S7_3_7.rule20.body) :
-    let U := fun w => Real.artanh (Real.sqrt (ρ "a"+ρ "b"*w^2)*(w⁻¹*(ρ "c")⁻¹))
-    U t ≠ 0 ∧ HasDerivAt U (ρ "c"*(Real.sqrt (ρ "a"+ρ "b"*t^2))⁻¹) t ∧
-      ρ "c" ≠ 0 ∧ Real.sqrt (ρ "a"+ρ "b"*t^2) ≠ 0 := by
-  dsimp only
-  have hb := gs _ (show Rubi.S7_3_7.rule20.conditions[0]! ∈ Rubi.S7_3_7.rule20.conditions by simp [Rubi.S7_3_7.rule20])
-  norm_num [Rubi.S7_3_7.rule20,Cond.Holds,Defined,eval,Interp.real] at h hb
-  have pos : 0 < ρ "a"+ρ "b"*t^2 := by by_contra! hh; grind [Real.sqrt_eq_zero_of_nonpos]
-  have ct : ρ "c"*t ≠ 0 := by simp; tauto
-  have lo : -1 < ratio (ρ "a") (ρ "b") (ρ "c") t := by simp [ratio,rad,div_eq_mul_inv]; tauto
-  have hi : ratio (ρ "a") (ρ "b") (ρ "c") t < 1 := by simp [ratio,rad,div_eq_mul_inv]; tauto
-  have angle := lp42HyperAngles_coth_deriv (ρ "a") (ρ "b") (ρ "c") t hb pos ct lo hi
-  simp only [ratio,rad,div_eq_mul_inv,mul_inv_rev] at angle
-  refine ⟨?_,angle,(mul_ne_zero_iff.mp ct).1,(Real.sqrt_pos.mpr pos).ne'⟩
-  tauto
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-
-theorem coth_domains_disjoint (env : String → ℝ) (x : ℝ)
-    (h : Defined .real (Function.update env "x" x) Rubi.S7_3_6.rule47.body) :
-    ¬ Defined .real (Function.update env "x" x) Rubi.S7_3_6.rule47.integrals[0]!.2 := by
-  intro hr
-  simp [Rubi.S7_3_6.rule47,Defined,eval,Interp.real,intValue_real_neg_one] at h hr
-  let z := env "a"*x
-  have hn : z ≠ 0 := mul_ne_zero h.1.1 h.1.2
-  have hl : -1 < z⁻¹ := by simpa [z] using h.2.1
-  have hu : z⁻¹ < 1 := by simpa [z] using h.2.2
-  obtain ⟨hl',hu'⟩ := hr
-  rcases lt_or_gt_of_ne hn with hneg|hpos
-  · have hh := (lt_div_iff_of_neg hneg).mp (show -1 < 1/z by simpa using hl)
-    change -1 < z at hl'
-    linarith
-  · have hh := (div_lt_iff₀ hpos).mp (show 1/z < 1 by simpa using hu)
-    change z < 1 at hu'
-    linarith
 
 end
 

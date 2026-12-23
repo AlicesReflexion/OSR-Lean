@@ -19,38 +19,4 @@ noncomputable section
 
 namespace OSR.Toolkit
 
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-
-def lp50AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-def lp45AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-def lp46AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-def lp47AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-def lp48AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-def lp49AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-def lp51AlgebraWitnesses_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
-
-end
-
 end OSR.Toolkit

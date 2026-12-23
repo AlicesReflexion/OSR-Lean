@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Toolkit.IncompleteGamma
 public import OSR.Toolkit.MathlibImports
+public import OSR.Heads.ExpIntegralE
 
 @[expose] public section
 

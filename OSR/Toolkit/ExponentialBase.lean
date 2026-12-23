@@ -2,8 +2,6 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.WithExt
-public import OSR.Rubi.C8.S8_6.Lemmas2
-public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.PowerBase
 public import OSR.Toolkit.MathlibImports
 
@@ -98,66 +96,5 @@ theorem PosPow.real (E : Ext ℝ) : PosPow (Interp.real.withExt E) (PowerExt.rea
   mul _ _ := mul_pos
   neg _ := neg_pos.2
   ne _ h := ne_of_gt h
-
-theorem realGammaDomain_of_pos (k : ℤ) (hk : (0 : ℝ) < k) (z : ℝ) : z ∈ RealGammaDomain k := by
-  have h : 0 < k := by exact_mod_cast hk
-  refine .inr ⟨(k - 1).toNat, ?_⟩
-  have h2 : (((k - 1).toNat : ℤ) : ℝ) = ((k - 1 : ℤ) : ℝ) := by rw [Int.toNat_of_nonneg (by omega)]
-  push_cast at h2
-  rw [h2]
-  ring
-
-theorem gammaDomain_of_pos (k : ℤ) (hk : (0 : ℂ).re < (k : ℂ).re) (z : ℂ) : z ∈ GammaDomain k := by
-  have h : 0 < k := by simpa using hk
-  refine .inr ⟨(k - 1).toNat, ?_⟩
-  have h2 : (((k - 1).toNat : ℤ) : ℂ) = ((k - 1 : ℤ) : ℂ) := by rw [Int.toNat_of_nonneg (by omega)]
-  push_cast at h2
-  rw [h2]
-  ring
-
-/-- The derivative of `N w^(-s) Γ(s, w)` where `N' / N = s w' / w`. -/
-theorem gammaPow_deriv {Γ : 𝕜 → 𝕜 → 𝕜} {D : 𝕜 → Set 𝕜} (gp : Rubi.S8_6.IncompleteGammaPow I P Γ D)
-    (K : PowerCalc I P) (A : PowerAlg I P) {N w : 𝕜 → 𝕜} {N' w' s t : 𝕜}
-    (hN : HasDerivAt N N' t) (hw : HasDerivAt w w' t) (hD : w t ∈ D s) (hs : P.powDefined (w t) s)
-    (h : N' * w t = s * w' * N t) :
-    HasDerivAt (fun v => N v * (P.pow (w v) s)⁻¹ * Γ s (w v))
-      (-(N t * I.exp (-w t) * w' * (w t)⁻¹)) t := by
-  have h0 := K.ne_zero _ _ hs
-  have h1 := A.ne_zero _ _ hs
-  have e : P.pow (w t) (s + -1) = P.pow (w t) s * (w t)⁻¹ := by
-    simpa using K.pow_add_int (w t) s (-1) h0
-  have H := (hN.fun_mul ((K.hasDerivAt_comp' hs hw).fun_inv h1)).fun_mul
-    ((gp.deriv s _ hD h0).2.comp t hw)
-  refine H.congr_deriv ?_
-  simp only [Function.comp, e]
-  rw [show N' = s * w' * N t * (w t)⁻¹ by rw [← h, mul_inv_cancel_right₀ h0]]
-  field_simp
-  ring
-
-/-- `√(π/2) √(2/π) = 1`. -/
-theorem rootPiHalf_real (E : Ext ℝ) : let I := Interp.real.withExt E
-    I.rootDefined (I.pi * 2⁻¹) 2 ∧ I.rootDefined (2 * I.pi⁻¹) 2 ∧
-      I.root (I.pi * 2⁻¹) 2 * I.root (2 * I.pi⁻¹) 2 = 1 := by
-  have h1 : 0 < Real.pi * 2⁻¹ := by positivity
-  have h2 : 0 < 2 * Real.pi⁻¹ := by positivity
-  refine ⟨((RootCalc.real E).pos _ h1).1, ((RootCalc.real E).pos _ h2).1, ?_⟩
-  change √(Real.pi * 2⁻¹) * √(2 * Real.pi⁻¹) = 1
-  rw [← Real.sqrt_mul h1.le, show Real.pi * 2⁻¹ * (2 * Real.pi⁻¹) = 1 by field_simp, Real.sqrt_one]
-
-theorem rootPiHalf_complex (E : Ext ℂ) : let I := Interp.complex.withExt E
-    I.rootDefined (I.pi * 2⁻¹) 2 ∧ I.rootDefined (2 * I.pi⁻¹) 2 ∧
-      I.root (I.pi * 2⁻¹) 2 * I.root (2 * I.pi⁻¹) 2 = 1 := by
-  have h1 : 0 < Real.pi * 2⁻¹ := by positivity
-  have h2 : 0 < 2 * Real.pi⁻¹ := by positivity
-  have e1 : (Real.pi : ℂ) * 2⁻¹ = ((Real.pi * 2⁻¹ : ℝ) : ℂ) := by push_cast; rfl
-  have e2 : 2 * (Real.pi : ℂ)⁻¹ = ((2 * Real.pi⁻¹ : ℝ) : ℂ) := by push_cast; rfl
-  have hp : ∀ r : ℝ, 0 < r → (Interp.complex.withExt E).lt 0 (r : ℂ) := fun r hr =>
-    ⟨by simp, by simp, by simpa using hr⟩
-  refine ⟨((RootCalc.complex E).pos _ (e1 ▸ hp _ h1)).1,
-    ((RootCalc.complex E).pos _ (e2 ▸ hp _ h2)).1,
-    ?_⟩
-  change FnC.sqrt ((Real.pi : ℂ) * 2⁻¹) * FnC.sqrt (2 * (Real.pi : ℂ)⁻¹) = 1
-  rw [e1, e2, FnC.sqrt, FnC.sqrt, ← Complex.mul_cpow_ofReal_nonneg h1.le h2.le,
-    ← Complex.ofReal_mul, show Real.pi * 2⁻¹ * (2 * Real.pi⁻¹) = 1 by field_simp, Complex.ofReal_one, Complex.one_cpow]
 
 end OSR.Toolkit

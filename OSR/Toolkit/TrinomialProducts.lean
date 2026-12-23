@@ -6,12 +6,10 @@ public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.TrinomialToolkit
-public import OSR.Rubi.C1.S1_2_1_1.Stated
-public import OSR.Rubi.C1.S1_2_1_2.Stated
-public import OSR.Rubi.C1.S1_2_1_3.Stated
-public import OSR.Rubi.C1.S1_2_2_1.Stated
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.Statements
+public import OSR.Rubi.Stated.Common
 
 @[expose] public section
 noncomputable section
@@ -902,11 +900,6 @@ noncomputable def S (b c x : ℝ) := Real.sqrt (P b c x)
 
 noncomputable def T (b c x : ℝ) := x*(S b c x)⁻¹
 
-theorem source (env : String → ℝ) (x : ℝ) :
-    Defined Interp.real (Function.update env "x" x) Rubi.S1_2_2_1.rule24.body ↔ 0<P (env "b") (env "c") x := by
-  simp [Rubi.S1_2_2_1.rule24,Defined,eval,Interp.real,intValue_real_two,intValue_real_four,intValue_real_neg_one,P,Real.sqrt_eq_zero']
-  exact le_of_lt
-
 theorem identity (b c x:ℝ) (pos:0<P b c x) :
     (1-b*T b c x^2)*(S b c x)^2=c*x^4 := by
   have sq : S b c x ^ 2 = P b c x := Real.sq_sqrt pos.le
@@ -917,28 +910,6 @@ theorem identity (b c x:ℝ) (pos:0<P b c x) :
   linarith
 
 def lp39QuarticSubst_sample (c : ℝ) : String → ℝ := fun s => if s="c" then c else 1
-
-end
-
-section
-open OSR OSR.Calculus
-variable {K : Type} [NontriviallyNormedField K]
-
-theorem pole (I : Interp K) (env : String → K)
-    (hd : Defined I env Rubi.S1_2_1_1.rule1.result) : env "c" ≠ 0 ∨ env "p" = 0 := by
-  by_cases hc : env "c"=0
-  · right
-    cases hp : I.toInt? (env "p") with
-    | none => simp [Rubi.S1_2_1_1.rule1,Defined,eval,toInt_neg_one,hp] at hd
-    | some j =>
-      have v := (I.toInt?_eq _ _).1 hp
-      by_cases hj : j=0
-      · simpa [hj] using v
-      · simp [Rubi.S1_2_1_1.rule1,Defined,eval,toInt_neg_one,hp,hc,zero_zpow _ hj] at hd
-  · exact Or.inl hc
-
-theorem r1211c1_necessary (I : Interp K) (env : String → K) :
-    Defined I env Rubi.S1_2_1_1.rule1.result → env "c" ≠ 0 ∨ env "p" = 0 := pole I env
 
 end
 
@@ -998,30 +969,6 @@ theorem triple {I : Interp 𝕜} {P : PowerExt I}
   rw [this]
   norm_cast
   ring
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
-
-theorem constantQuadratic (env : String → 𝕜)
-    (hc : ∀ c ∈ Rubi.S1_2_1_2.rule1_constant.conditions, c.Holds I env) (t : 𝕜) :
-    (Defined I (Function.update env "x" t) Statements.quadratic → Defined I env Statements.constantFactor_scalar) ∧
-    eval I (Function.update env "x" t) Statements.quadratic = eval I env Statements.constantFactor_scalar := by
-  have h := hc Rubi.S1_2_1_2.rule1_constant.conditions[0]! (by simp [Rubi.S1_2_1_2.rule1_constant])
-  have hz := hc (.eq (.var "c") (.int 0)) (by simp [Rubi.S1_2_1_2.rule1_constant])
-  have two : I.toInt? (2 : 𝕜) = some 2 := (I.toInt?_eq _ _).mpr (by simp)
-  norm_num [Cond.Holds, Defined, eval] at hz
-  norm_num [Rubi.S1_2_1_2.rule1_constant, Cond.Holds, Defined, eval, two, hz] at h
-  norm_num [Statements.quadratic, Statements.constantFactor_scalar, Statements.linearParts_affine, Defined, eval, two, hz, h]
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-variable [CharZero K]
 
 end
 

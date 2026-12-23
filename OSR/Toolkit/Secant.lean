@@ -2,9 +2,6 @@ module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Rubi.C4.S4_5_1_2.Stated
-public import OSR.Rubi.C4.S4_5_2_1.Stated
-public import OSR.Rubi.C4.S4_5_4_1.Stated
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 

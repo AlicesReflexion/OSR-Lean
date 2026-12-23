@@ -6,14 +6,6 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Tactic
-public import OSR.Rubi.C4.S4_1_0_1.Stated
-public import OSR.Rubi.C4.S4_1_0_2.Stated
-public import OSR.Rubi.C4.S4_1_0_3.Stated
-public import OSR.Rubi.C4.S4_1_1_1.Stated
-public import OSR.Rubi.C4.S4_1_1_3.Stated
-public import OSR.Rubi.C4.S4_1_2_2.Stated
-public import OSR.Rubi.C4.S4_1_4_2.Stated
-public import OSR.Rubi.C4.S4_5_1_1.Stated
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 
@@ -846,26 +838,6 @@ end
 
 section
 open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-
-theorem lp43PhaseShift_necessary (I : Interp K) (env : String → K) (t : K) :
-    Defined I (Function.update env "x" t) Rubi.S4_1_1_1.rule5.result ↔ env "d" ≠ 0 := by
-  simp [Rubi.S4_1_1_1.rule5,Defined,eval,toInt_neg_one]
-
-theorem source_domain (I : Interp K) [CharZero K] (env : String → K) (t : K) :
-    Defined I (Function.update env "x" t) Rubi.S4_1_1_1.rule5.body := by
-  simp [Rubi.S4_1_1_1.rule5, Defined, eval, toInt_neg_one]
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
 
 theorem residual_sum (a b g s c w:ℝ) (h:a^2-b^2≠0)
     (hs:s≠0) (hc:c≠0) (hv:a+b*s≠0) (circle:s^2+c^2=1) :
@@ -946,12 +918,6 @@ def rubi4112r84 : CRule where
 
 def lp42ElementaryWitnesses_Admits (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
   (∀ c ∈ r.conditions, c.Holds .real env) ∧ ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) r.body
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
-open OSR OSR.Calculus Filter Topology
 
 end
 

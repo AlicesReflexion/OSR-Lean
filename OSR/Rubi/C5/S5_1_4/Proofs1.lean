@@ -35,6 +35,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseSine
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Rubi.C5.S5_1_4.RuleLemmas
 
 @[expose] public section
 noncomputable section

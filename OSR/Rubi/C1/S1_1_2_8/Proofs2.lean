@@ -37,14 +37,12 @@ public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1.Lemmas
-public import OSR.Rubi.C1.S1_1_2_6.Proofs
 public import OSR.Rubi.C1.S1_1_2_8.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
@@ -53,6 +51,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.WeakerConditions
 public import OSR.TrinomialPrimitive
+public import OSR.Toolkit.SignCalc
 
 @[expose] public section
 noncomputable section

@@ -5,6 +5,7 @@ public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLogArctanh
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

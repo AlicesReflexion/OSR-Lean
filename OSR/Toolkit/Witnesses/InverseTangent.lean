@@ -5,7 +5,8 @@ public import OSR.Rubi.C5.S5_3_2.Proofs
 public import OSR.Rubi.C5.S5_3_4.Proofs1
 public import OSR.Rubi.C5.S5_3_7.Proofs2
 public import OSR.Rubi.C5.S5_3_7.Proofs3
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Toolkit.Witnesses.InverseTangentSamples
+public import OSR.Rubi.C7.S7_3_7.Proofs1
 
 @[expose] public section
 noncomputable section

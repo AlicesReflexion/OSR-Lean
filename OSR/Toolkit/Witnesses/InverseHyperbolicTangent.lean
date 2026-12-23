@@ -4,7 +4,8 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import OSR.Rubi.C7.S7_3_2.Proofs
 public import OSR.Rubi.C7.S7_3_4.Stated
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Toolkit.Witnesses.InverseTangentSamples
+public import OSR.Rubi.C7.S7_3_7.Proofs1
 
 @[expose] public section
 noncomputable section

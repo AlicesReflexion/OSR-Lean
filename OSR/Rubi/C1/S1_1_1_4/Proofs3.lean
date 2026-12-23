@@ -21,7 +21,6 @@ public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1.Lemmas
 public import OSR.Rubi.C1.S1_1_1_4.Stated
-public import OSR.Rubi.C1.S1_2_1_4List.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
@@ -2044,8 +2043,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 attribute [local simp] _root_.OSR.Rubi.S1_1_1_4.listRule3 _root_.OSR.Rubi.S1_1_1_4.listRule16
   _root_.OSR.Rubi.S1_1_1_4.listRule10 _root_.OSR.Rubi.S1_1_1_4.listRule12 _root_.OSR.Rubi.S1_1_1_4.listRule8
-  _root_.OSR.Rubi.S1_1_1_4.listRule4 _root_.OSR.Rubi.S1_2_1_4List.listRule1 _root_.OSR.Rubi.S1_2_1_4List.listRule65
-  _root_.OSR.Rubi.S1_2_1_4List.listRule66 _root_.OSR.Rubi.S1_2_1_4List.listRule4
+  _root_.OSR.Rubi.S1_1_1_4.listRule4
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 

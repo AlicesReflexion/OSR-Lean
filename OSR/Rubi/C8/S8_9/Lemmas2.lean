@@ -1,11 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Toolkit.IncompleteGamma
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.SquareRootCalc
+public import OSR.Heads.IncompleteGamma
 
 @[expose] public section
 

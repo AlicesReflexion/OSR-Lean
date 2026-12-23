@@ -57,8 +57,9 @@ scope handle base="sharom/main":
 # Check your change while you work and before you hand it in: builds only the modules that you
 # added or edited, and stops if the change would make many old proofs be checked again.
 # `just check-mine --plan` only counts them (scripts/check_mine.py).
+[positional-arguments]
 check-mine *options:
-	python3 scripts/check_mine.py {{options}}
+	python3 scripts/check_mine.py "$@"
 
 # Verify a change against `base` when it is merged: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay

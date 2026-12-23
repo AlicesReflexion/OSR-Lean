@@ -2,7 +2,6 @@ module
 
 public import OSR.Toolkit.HypergeometricPFQ
 public import OSR.Heads.HypergeometricPFQ
-public import OSR.Heads.EulerGamma
 public import OSR.Interp
 public import OSR.HeadSemantics
 public import OSR.FractionalPower.WithExt

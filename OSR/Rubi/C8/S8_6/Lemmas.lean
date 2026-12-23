@@ -1,8 +1,6 @@
 module
 
-public import OSR.Rubi.C8.S8_6.Stated
 public import OSR.Heads.IncompleteGamma
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section

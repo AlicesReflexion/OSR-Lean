@@ -4,10 +4,10 @@ public import OSR.Rubi.C5.S5_3_4.Stated3
 public import OSR.Toolkit.ArctanPolyLog
 public import OSR.Toolkit.BranchCutResult
 public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.SqrtRatioCut
+public import OSR.Toolkit.BranchCutPolyLog
 
 @[expose] public section
 noncomputable section

@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C8.S8_2.Stated
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.HypergeometricIntegrals
 
 @[expose] public section
 noncomputable section

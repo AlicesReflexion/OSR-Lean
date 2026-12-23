@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.MonomialCarry
-public import OSR.Toolkit.PolyLog
 
 @[expose] public section
 

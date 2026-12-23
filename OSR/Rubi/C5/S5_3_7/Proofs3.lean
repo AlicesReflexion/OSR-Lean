@@ -18,6 +18,7 @@ public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.InverseTangent
 public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSR.Toolkit.Statements
+public import OSR.Rubi.C5.S5_3_7.RuleLemmas
 
 @[expose] public section
 noncomputable section

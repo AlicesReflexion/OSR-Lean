@@ -6,8 +6,10 @@ public import OSR.Rubi.C7.S7_2_2.Proofs
 public import OSR.Rubi.C7.S7_2_3.Proofs
 public import OSR.Rubi.C7.S7_2_4.Proofs2
 public import OSR.Rubi.C7.S7_2_6.Proofs1
-public import OSR.Toolkit.Witnesses.General
 public import OSR.Toolkit.Witnesses.InverseHyperbolic
+public import OSR.Rubi.C7.S7_2_4.RuleLemmas
+public import OSR.Toolkit.Witnesses.SampleValues
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

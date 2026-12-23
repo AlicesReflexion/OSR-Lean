@@ -1,6 +1,5 @@
 module
 
-public import OSR.Rubi.C8.S8_4.Stated
 public import OSR.Heads.SinIntegral
 public import OSR.Heads.CosIntegral
 public import OSR.Toolkit.IntegralFunctions

@@ -1,7 +1,6 @@
 module
 
 public import OSR.Heads.EllipticPi
-public import OSR.Toolkit.Elliptic
 
 @[expose] public section
 
