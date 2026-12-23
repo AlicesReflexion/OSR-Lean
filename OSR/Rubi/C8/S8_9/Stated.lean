@@ -45,10 +45,7 @@ def rule2 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p"))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "p")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.var "p")) (.pow (.app2 .add (.int 1) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))) (.int (-1)))))]
   independent := ["c", "a", "b", "p"]
-  conditions := [.ge (.var "p") (.int (-1)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 208043
   description := "RUBI 8.9 #2"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:2" "8 Special functions/8.9 Product logarithm function.m#2"

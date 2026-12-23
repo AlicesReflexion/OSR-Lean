@@ -897,8 +897,7 @@ def rule79 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.var "q")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.var "q"))))]
   independent := ["m", "a", "b", "n", "p", "c", "d", "mn", "q"]
   conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
-    .int (.var "q"),
-    .or (.gt (.var "n") (.int 0)) (.nint (.var "p"))]
+    .int (.var "q")]
   priority := 201266
   description := "RUBI 1.1.3.4 #69"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:69" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#69"

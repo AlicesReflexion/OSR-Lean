@@ -78,14 +78,13 @@ theorem listRule101_fractional_real : listRule101.HoldsF .real :=
 theorem listRule101_fractional_complex : listRule101.HoldsF .complex :=
   rubi1214r101_holdsF Interp.complex PowerExt.complex PowerCalc.complex OrdCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
 
-omit [CharZero 𝕜] in
 /-- 1.2.1.4 #105: rewriting as the same integral. -/
 theorem rubi1214r105_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule105.conditions
       listRule105.body listRule105.result
       listRule105.integrals := by
-  intro env hcs t hF
-  simp [listRule105, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule105, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_two] at *
@@ -97,14 +96,13 @@ theorem listRule105_fractional_real : listRule105.HoldsF .real :=
 theorem listRule105_fractional_complex : listRule105.HoldsF .complex :=
   rubi1214r105_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.2.1.4 #106: rewriting as the same integral. -/
 theorem rubi1214r106_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule106.conditions
       listRule106.body listRule106.result
       listRule106.integrals := by
-  intro env hcs t hF
-  simp [listRule106, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule106, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
     "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_two] at *
@@ -116,14 +114,13 @@ theorem listRule106_fractional_real : listRule106.HoldsF .real :=
 theorem listRule106_fractional_complex : listRule106.HoldsF .complex :=
   rubi1214r106_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.2.1.4 #108: rewriting as the same integral. -/
 theorem rubi1214r108_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule108.conditions
       listRule108.body listRule108.result
       listRule108.integrals := by
-  intro env hcs t hF
-  simp [listRule108, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule108, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_two] at *
@@ -135,14 +132,13 @@ theorem listRule108_fractional_real : listRule108.HoldsF .real :=
 theorem listRule108_fractional_complex : listRule108.HoldsF .complex :=
   rubi1214r108_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- 1.2.1.4 #109: rewriting as the same integral. -/
 theorem rubi1214r109_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" listRule109.conditions
       listRule109.body listRule109.result
       listRule109.integrals := by
-  intro env hcs t hF
-  simp [listRule109, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [listRule109, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
     "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_two] at *

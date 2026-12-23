@@ -1652,43 +1652,41 @@ theorem listRule26_nondegenerate_fractional_complex : listRule26_nondegenerate.H
   rubi1212r26Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by norm_num [Interp.complex])
 
-/-- `listRule48` with the condition `e ≠ 0`. -/
-def listRule48_nondegenerate : CRule :=
-  { listRule48 with
-    id := listRule48.id ++ "_nondegenerate"
-    conditions := [.eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .nint (.var "p"),
-    .gt (.var "a") (.int 0),
-    .gt (.var "d") (.int 0),
-    .or (.nint (.var "m")) (.ge (.int 0) (.var "m"))] ++ [.ne (.var "e") (.int 0)] }
-
-omit [CharZero 𝕜] in
-theorem rubi1212r48Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (S : SplitsPower I P) (hirr : ¬ I.lt 0 0) :
-    AntiderivRecHoldsF I P "x" listRule48_nondegenerate.conditions listRule48_nondegenerate.body
-      listRule48_nondegenerate.result
-      listRule48_nondegenerate.integrals := by
+theorem rubi1212r48_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (S : SplitsPower I P) :
+    AntiderivRecHoldsF I P "x" listRule48.conditions listRule48.body
+      listRule48.result
+      listRule48.integrals := by
   intro env hcs t hF
-  simp [listRule48_nondegenerate, listRule48, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [listRule48, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨h0, hp, ha, hd, -, he⟩ := hcs
-  have hp' : ¬ ∃ n : ℤ, p = n := fun ⟨n, hn⟩ => hp n ((I.toInt?_eq _ _).2 hn)
-  have key := (hF.1.and hF.2).mono fun x hx => S a c d e m p x h0 ha hd he hp' hx.1 hx.2
+  obtain ⟨h0, he, hd, hpa, hpd⟩ := hcs
+  have key : ∀ᶠ x in 𝓝 t, P.powDefined (d + e * x) (m + p) ∧
+      P.powDefined (a * d⁻¹ + c * e⁻¹ * x) p ∧
+      P.pow (d + e * x) (m + p) * P.pow (a * d⁻¹ + c * e⁻¹ * x) p =
+        P.pow (d + e * x) m * P.pow (a + c * x ^ 2) p := by
+    refine (hF.1.and hF.2).mono fun x hx => ?_
+    by_cases hp : ∃ n : ℤ, p = n
+    · obtain ⟨n, rfl⟩ := hp
+      have hu := K.ne_zero _ _ hx.1
+      have huv := K.ne_zero _ _ hx.2
+      have hf := binomial_factor h0 hd he x
+      have hv : a * d⁻¹ + c * e⁻¹ * x ≠ 0 := fun h => huv (by rw [hf, h, mul_zero])
+      refine ⟨K.shift_defined _ _ n hx.1, K.int_defined _ n hv, ?_⟩
+      rw [K.pow_add_int _ _ n hu, hf, K.pow_int, K.pow_int, mul_zpow]
+      ring
+    · have hp' : ¬ ∃ n, I.toInt? p = some n := fun ⟨n, hn⟩ => hp ⟨n, (I.toInt?_eq _ _).1 hn⟩
+      exact S a c d e m p x h0 (hpa.resolve_left hp') (hpd.resolve_left hp') he hp hx.1 hx.2
   refine ⟨⟨key.mono fun x h => h.1, ?_, key.mono fun x h => h.2.1⟩, fun Φ hΦ => ?_⟩
-  · have : d ≠ 0 := by
-      rintro rfl
-      exact hirr hd
-    tauto
+  · tauto
   · rwa [key.self_of_nhds.2.2] at hΦ
 
-theorem listRule48_nondegenerate_fractional_real : listRule48_nondegenerate.HoldsF .real :=
-  rubi1212r48Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real splitsPower_real
-    (by norm_num [Interp.real])
+theorem listRule48_fractional_real : listRule48.HoldsF .real :=
+  rubi1212r48_holdsF Interp.real PowerExt.real PowerCalc.real splitsPower_real
 
-theorem listRule48_nondegenerate_fractional_complex : listRule48_nondegenerate.HoldsF .complex :=
-  rubi1212r48Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex splitsPower_complex
-    (by norm_num [Interp.complex])
+theorem listRule48_fractional_complex : listRule48.HoldsF .complex :=
+  rubi1212r48_holdsF Interp.complex PowerExt.complex PowerCalc.complex splitsPower_complex
 
 /-- `listRule29` with the condition `c ≠ 0`. -/
 def listRule29_nondegenerate : CRule :=
@@ -2650,16 +2648,6 @@ theorem OSR.Rubi.S1_2_1_2.listRule44_real : OSR.Rubi.S1_2_1_2.listRule44.Holds .
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_1_2.listRule44_nondegenerate_real
-
-theorem OSR.Rubi.S1_2_1_2.listRule48_fractional_complex : OSR.Rubi.S1_2_1_2.listRule48.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.listRule48_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule48, OSR.Rubi.S1_2_1_2.listRule48_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule48_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_2.listRule48_fractional_real : OSR.Rubi.S1_2_1_2.listRule48.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_2.listRule48_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule48, OSR.Rubi.S1_2_1_2.listRule48_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule48_nondegenerate_fractional_real
 
 /-! ### Results that are linear combinations of integrals -/
 

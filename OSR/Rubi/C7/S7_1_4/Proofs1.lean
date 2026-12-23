@@ -37,6 +37,8 @@ public import OSR.Toolkit.RealDerivatives
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
 public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.PowerSplit
 
 @[expose] public section
 noncomputable section
@@ -46,6 +48,7 @@ noncomputable section
 namespace OSR.Rubi.S7_1_4
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.IntegrationNum1.Helpers (migrated)
 
@@ -907,28 +910,32 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 7.1.4 #22: moving a square root out of a half-integer power. -/
-theorem rule25_fractional_real : rule25.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule25.conditions
-    rule25.body rule25.result
-      rule25.integrals
-  intro env hcs t hF
-  simp [rule25, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "m" = m, env "n" = n, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hF
-  obtain ⟨-, hi, -⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < d + e * x ^ 2 := h2.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  refine ⟨⟨⟨⟨h3, h4⟩, hu.mono fun x h => h.le, hu.mono fun x h => Or.inl (Real.sqrt_pos.2 h).ne'⟩,
-    h1, hu.mono fun x h => Or.inl h⟩,
-    fun Φ i => i.congr_deriv ?_⟩
-  have s0 := (Real.sqrt_pos.2 hu.self_of_nhds).ne'
-  rw [Toolkit.real_pow_add_half p hu.self_of_nhds]
-  generalize √(d + e * t ^ 2) = S at *
+theorem rule25_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : Laws I P)
+    (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
+    AntiderivRecHoldsF I P "x" rule25.conditions rule25.body rule25.result rule25.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule25, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "p" = p, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
+  have hD : P.powDefined (d + e * x ^ 2) p := by tauto
+  have hr := H _ _ hD hc
+  have h0 := L.pow.ne_zero _ _ hD
+  have hn := L.root_ne hr h0
+  obtain ⟨a1, a2⟩ := L.alg.add _ p 2⁻¹ hD (L.root_pow _ 2⁻¹ hr h0)
+  rw [one_mul, a2, L.pow_half _ h0]
+  refine ⟨by tauto, ?_⟩
+  generalize I.root (d + e * x ^ 2) 2 = r at *
   field_simp
+
+theorem rule25_fractional_real : rule25.HoldsF .real := rule25_linear Laws.real root_of_not_int_real
+
+theorem rule25_fractional_complex : rule25.HoldsF .complex := rule25_linear Laws.complex root_of_not_int_complex
 
 end
 

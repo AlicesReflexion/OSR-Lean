@@ -64,7 +64,7 @@ theorem rule1_v2fractional_complex :
     (PowerCalc.complexWith E) (ProductLogCalc.complex hE)
     (ordCalc_complexWith E)⟩
 
-theorem rule2_holdsF (K : PowerCalc I P) (wc : ProductLogCalc I W D) :
+theorem rule2_holdsF [CharZero 𝕜] (K : PowerCalc I P) (wc : ProductLogCalc I W D) :
     AntiderivRecHoldsF I P "x" rule2.conditions
       rule2.body rule2.result
       rule2.integrals := by
@@ -72,7 +72,7 @@ theorem rule2_holdsF (K : PowerCalc I P) (wc : ProductLogCalc I W D) :
   simp [rule2, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, wc.head, wc.dom,
     K.pow_neg_one] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
-  obtain ⟨-, -, hb, -⟩ := hcs
+  have hb := hcs
   obtain ⟨hD, hP⟩ := hF
   have hcW := K.ne_zero _ _ hP.self_of_nhds
   have hc := left_ne_zero_of_mul hcW
@@ -92,13 +92,11 @@ theorem rule2_holdsF (K : PowerCalc I P) (wc : ProductLogCalc I W D) :
 
 theorem rule2_v2fractional_real :
     CRule.HoldsFX rule2.heads rule2 .real :=
-  ⟨supported_real, fun E hE => rule2_holdsF
-    (PowerCalc.realWith E) (ProductLogCalc.real hE)⟩
+  ⟨supported_real, fun E hE => rule2_holdsF (PowerCalc.realWith E) (ProductLogCalc.real hE)⟩
 
 theorem rule2_v2fractional_complex :
     CRule.HoldsFX rule2.heads rule2 .complex :=
-  ⟨supported_complex, fun E hE => rule2_holdsF
-    (PowerCalc.complexWith E) (ProductLogCalc.complex hE)⟩
+  ⟨supported_complex, fun E hE => rule2_holdsF (PowerCalc.complexWith E) (ProductLogCalc.complex hE)⟩
 
 theorem rule4_holdsF (K : PowerCalc I P) (wc : ProductLogCalc I W D) :
     AntiderivRecHoldsF I P "x" rule4.conditions

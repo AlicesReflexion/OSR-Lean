@@ -133,16 +133,6 @@ end
 section
 open OSR OSR.Calculus
 
-/-- `r1114c4` with the conditions `b ≠ 0`, `b c - a d ≠ 0`, `m + 1 ≠ 0` and `m + 2 ≠ 0`. -/
-def rule4_nondegenerate : CRule :=
-  { rule4 with
-    id := rule4.id ++ "_nondegenerate"
-    conditions := [.or (.gt (.int (-2)) (.var "m")) (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3)) (.int 0)),
-    .or (.gt (.int (-2)) (.var "m")) (.ge (.var "n") (.int (-2)))] ++ [.ne (.var "b") (.int 0), .ne (.app2
-      .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var
-      "d")))) (.int 0), .ne (.app2 .add (.var "m") (.int 1)) (.int 0), .ne (.app2 .add (.var "m")
-      (.int 2)) (.int 0)] }
-
 end
 
 section
@@ -151,13 +141,13 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.1.1.4 #4: raising `m` by 2. -/
-theorem r1114c4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" rule4_nondegenerate.conditions
-      rule4_nondegenerate.body
-        rule4_nondegenerate.result
-      rule4_nondegenerate.integrals := by
+theorem r1114c4_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" rule4.conditions
+      rule4.body
+        rule4.result
+      rule4.integrals := by
   intro env hcs t hF
-  simp [rule4_nondegenerate, rule4, CondF, DefinedF,
+  simp [rule4, CondF, DefinedF,
     evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "h" = h, env "m" = m, env "n" = n at *
@@ -165,7 +155,7 @@ theorem r1114c4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I
   have e3 (x : 𝕜) : P.pow x 3 = x ^ 3 := by exact_mod_cast K.pow_int x 3
   simp only [e3] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨-, -, hn1, hn2, hn3, hn4⟩ := hcs
+  obtain ⟨hn3, hn1, hn4, hk1⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x) (m + 2) :=
@@ -205,11 +195,11 @@ theorem r1114c4Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I
   subst hw1 hw2 hw3 hw4 hz1 hz2
   grind
 
-theorem rule4_nondegenerate_fractional_real : rule4_nondegenerate.HoldsF .real :=
-  r1114c4Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real
+theorem rule4_fractional_real : rule4.HoldsF .real :=
+  r1114c4_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem rule4_nondegenerate_fractional_complex : rule4_nondegenerate.HoldsF .complex :=
-  r1114c4Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+theorem rule4_fractional_complex : rule4.HoldsF .complex :=
+  r1114c4_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 

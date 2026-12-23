@@ -2421,6 +2421,15 @@ def translate_rule(src, legacy: str, rule: str | None = None) -> dict:
     return d
 
 
+def without_conditions(e):
+    """An expression of RUBI without the tests inside it: `e /; test` is `e`."""
+    if not isinstance(e, (list, tuple)):
+        return e
+    if e and e[0] == "Condition":
+        return without_conditions(e[1])
+    return type(e)(without_conditions(a) for a in e)
+
+
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
@@ -2434,7 +2443,15 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             whole_pattern |= test != "+"
             if test == "all":
                 free = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "FreeQ"]
+                # A parameter that RUBI only tests as a number is free of x too.
+                bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
+                tested = {n for c in si.parse_full_form(conditions)[1:] if c[0] != "FreeQ"
+                          for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
+                known = {n for c in free for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
+                if numbers := sorted(bound & tested - known):
+                    free.append(["FreeQ", ["List", *numbers], "x"])
                 conditions = ff(["List", *free])
+                result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
             conditions, result = (t.replace(test, new) for t in (conditions, result))

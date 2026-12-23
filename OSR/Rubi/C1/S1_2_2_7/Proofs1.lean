@@ -66,7 +66,7 @@ variable [CharZero 𝕜]
 
 /-- 1.2.2.7 #18: splitting into two integrals. -/
 theorem r1227c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ic : InvCalc I) (oc : OrdCalc I) :
+    (ic : InvCalc I) :
     AntiderivRecHoldsF I P "x" rule18.conditions
       rule18.body rule18.result
       rule18.integrals := by
@@ -77,12 +77,7 @@ theorem r1227c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have e4 (x : 𝕜) : P.pow x 4 = x ^ 4 := by exact_mod_cast K.pow_int x 4
   simp only [e4] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, ⟨hn2, ho1⟩, he1, hn3, ho2⟩ := hcs
-  have hn2 := K.ne_of_closed_neg_one hn2
-  have hn3 := K.ne_of_closed_neg_one hn3
-  have ho1n := oc.ne _ _ ho1
-  have ho2n := oc.ne _ _ ho2
-  have ho21n := oc.ne _ _ (oc.trans _ _ _ ho2 ho1)
+  have hk1 := hcs
   have hba2 := ic.root_sq _ hba.self_of_nhds
   obtain ⟨hbba0, hbbb0⟩ :=
     hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
@@ -104,10 +99,10 @@ theorem r1227c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
-  r1227c18_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real OrdCalc.real
+  r1227c18_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real
 
 theorem rule18_fractional_complex : rule18.HoldsF .complex :=
-  r1227c18_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex OrdCalc.complex
+  r1227c18_holdsF Interp.complex PowerExt.complex PowerCalc.complex InvCalc.complex
 
 end
 

@@ -1893,14 +1893,13 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-omit [CharZero 𝕜] in
 /-- rubi732r3U: rewriting as the same integral. -/
 theorem rubi732r3U_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule3_u.conditions
       rule3_u.body rule3_u.result
       rule3_u.integrals := by
-  intro env hcs t hF
-  simp [rule3_u, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule3_u, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "p" = p at *
   try simp only [K.pow_two, K.pow_neg_one] at *
   tauto
@@ -1911,14 +1910,13 @@ theorem rule3_u_fractional_real : rule3_u.HoldsF .real :=
 theorem rule3_u_fractional_complex : rule3_u.HoldsF .complex :=
   rubi732r3U_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- rubi732r4U: rewriting as the same integral. -/
 theorem rubi732r4U_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule4_u.conditions
       rule4_u.body rule4_u.result
       rule4_u.integrals := by
-  intro env hcs t hF
-  simp [rule4_u, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule4_u, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "p" = p at *
   simp only [K.pow_neg_one] at *
   tauto
@@ -1929,14 +1927,13 @@ theorem rule4_u_fractional_real : rule4_u.HoldsF .real :=
 theorem rule4_u_fractional_complex : rule4_u.HoldsF .complex :=
   rubi732r4U_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- rubi732r11U: rewriting as the same integral. -/
 theorem rubi732r11U_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule11_u.conditions
       rule11_u.body rule11_u.result
       rule11_u.integrals := by
-  intro env hcs t hF
-  simp [rule11_u, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule11_u, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "m" = m, env "p" = p at *
   try simp only [K.pow_two, K.pow_neg_one] at *
@@ -1948,14 +1945,13 @@ theorem rule11_u_fractional_real : rule11_u.HoldsF .real :=
 theorem rule11_u_fractional_complex : rule11_u.HoldsF .complex :=
   rubi732r11U_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
 /-- rubi732r12U: rewriting as the same integral. -/
 theorem rubi732r12U_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule12_u.conditions
       rule12_u.body rule12_u.result
       rule12_u.integrals := by
-  intro env hcs t hF
-  simp [rule12_u, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule12_u, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "m" = m, env "p" = p at *
   simp only [K.pow_neg_one] at *

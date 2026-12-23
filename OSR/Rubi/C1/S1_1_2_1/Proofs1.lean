@@ -267,20 +267,16 @@ theorem rule4_fractional_complex : rule4.HoldsF .complex :=
 
 /-- 1.1.3.1 #25: raising `4⁻¹` by 1. -/
 theorem rubi1131r25_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (al : PowerAlg I P) (oc : OrdCalc I) :
+    (al : PowerAlg I P) :
     AntiderivRecHoldsF I P "x" rule19.conditions
       rule19.body rule19.result
       rule19.integrals := by
-  intro env hcs t hF
-  simp [rule19, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule19, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b at *
   simp only [K.pow_two, K.pow_neg_one] at *
   simp only [Toolkit.noInt_4 I, Toolkit.noInt_5_4 I, false_or] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨ho1, hn1, ho2⟩ := hcs
-  have hn1 := K.ne_of_closed_neg_one hn1
-  have ho1n := oc.ne _ _ ho1
-  have ho2n := oc.ne _ _ ho2
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_of_closed_neg_one hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 2) (5 * 4⁻¹) :=
@@ -310,11 +306,10 @@ theorem rubi1131r25_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem rule19_fractional_real : rule19.HoldsF .real :=
-  rubi1131r25_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real OrdCalc.real
+  rubi1131r25_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real
 
 theorem rule19_fractional_complex : rule19.HoldsF .complex :=
   rubi1131r25_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
-    OrdCalc.complex
 
 end
 

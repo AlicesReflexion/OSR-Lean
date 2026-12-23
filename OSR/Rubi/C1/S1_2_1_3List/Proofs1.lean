@@ -2492,20 +2492,6 @@ end
 section
 open OSR OSR.Calculus
 
-/-- `rubi1213r30` with the condition `2 c d - b e ≠ 0`. -/
-def listRule30_nondegenerate : CRule :=
-  { listRule30 with
-    id := listRule30.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .eq (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .or (.or (.gt (.int (-1)) (.var "m")) (.gt (.int 0) (.var "m"))) (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0)),
-    .or (.or (.gt (.int (-1)) (.var "m")) (.gt (.int (-1)) (.var "p"))) (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0)),
-    .or (.or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1))) (.ge (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)))) (.gt (.int 0) (.var "m"))) (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0)),
-    .or (.or (.or (.nint (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1))) (.ge (.int 0) (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)))) (.gt (.int (-1)) (.var "p"))) (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0)),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)) (.int 0)] ++ [.ne (.app2 .add (.app2 .mul
-      (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b")
-      (.var "e")))) (.int 0)] }
-
 end
 
 section
@@ -2514,19 +2500,19 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.2.1.3 #30: raising `m` by 1. -/
-theorem rubi1213r30Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" listRule30_nondegenerate.conditions
-      listRule30_nondegenerate.body
-        listRule30_nondegenerate.result
-      listRule30_nondegenerate.integrals := by
+theorem rubi1213r30_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule30.conditions
+      listRule30.body
+        listRule30.result
+      listRule30.integrals := by
   intro env hcs t hF
-  simp [listRule30_nondegenerate, listRule30, CondF,
+  simp [listRule30, CondF,
     DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "g" = g, env "m" = m, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn1, he1, -, -, -, -, hn2, hn3⟩ := hcs
+  obtain ⟨hk1, hk2, hn2, hk3⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d + e * x) (m + 1) :=
@@ -2559,15 +2545,18 @@ theorem rubi1213r30Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize hw3 : 2 * c * d + -(b * e) = w3 at *
   field_simp
   subst hw1 hw2 hw3 hz1 hz2
-  grind
+  have hk : m * (d * g + -(e * f)) * (c * d ^ 2 + -(b * d * e) + a * e ^ 2) = 0 := by
+    simpa only [mul_eq_zero] using hk1
+  push_cast
+  linear_combination W2 * W4 * hk
 
-theorem listRule30_nondegenerate_fractional_real : listRule30_nondegenerate.HoldsF .real
+theorem listRule30_fractional_real : listRule30.HoldsF .real
   :=
-  rubi1213r30Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real
+  rubi1213r30_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule30_nondegenerate_fractional_complex : listRule30_nondegenerate.HoldsF
+theorem listRule30_fractional_complex : listRule30.HoldsF
   .complex :=
-  rubi1213r30Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
+  rubi1213r30_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 end
 

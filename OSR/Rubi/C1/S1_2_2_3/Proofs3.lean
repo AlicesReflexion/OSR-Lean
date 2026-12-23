@@ -447,29 +447,30 @@ theorem rule80_fractional_real : rule80.HoldsF .real := by
   rw [mul_assoc (d + e * t ^ 2), he]
   field_simp
 
-/-- 1.2.2.3 #89: the integrand is a combination of the two integrands. -/
-theorem rule51_fractional_real : rule51.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule51.conditions
-    rule51.body rule51.result
-      rule51.integrals
-  intro env hcs t hF
-  simp [rule51, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
-  have q0 : √(-(c * a⁻¹)) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
-  refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, by linarith⟩, h1, h2⟩, fun Φ i1 i2 =>
-    ⟨⟨⟨Or.inl a0, by linarith⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
-  generalize √(a + c * t ^ 4) = S at *
-  generalize √(-(c * a⁻¹)) = q at *
+theorem rule51_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule51.conditions rule51.body rule51.result rule51.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule51, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  obtain ⟨⟨ha, h1⟩, hr⟩ := hc
+  obtain ⟨hW, hW0⟩ := hF
+  refine ⟨⟨⟨hW, hW0⟩, ⟨ha, h1⟩, hW, hW0⟩,
+    ⟨⟨⟨ha, h1⟩, ⟨ha, h1⟩, hr⟩, ⟨ha, h1⟩, hr⟩, ?_⟩
+  generalize I.root (-1 * c * a⁻¹) 2 = r at *
+  generalize I.root (a + c * x ^ 4) 2 = W at *
   field_simp
   ring
+
+theorem rule51_fractional_real : rule51.HoldsF .real := rule51_linear Laws.real
+
+theorem rule51_fractional_complex : rule51.HoldsF .complex := rule51_linear Laws.complex
 
 end
 

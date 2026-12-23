@@ -442,20 +442,17 @@ theorem rule5_fractional_complex : rule5.HoldsF .complex :=
 
 /-- 1.1.3.2 #41: raising `4⁻¹` by 1. -/
 theorem rubi1132r41_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (hp : HalfPow I P) (ic : InvCalc I) (al : PowerAlg I P) (oc : OrdCalc I) :
+    (hp : HalfPow I P) (ic : InvCalc I) (al : PowerAlg I P) :
     AntiderivRecHoldsF I P "x" rule18.conditions
       rule18.body rule18.result
       rule18.integrals := by
-  intro env hcs t hF
-  simp [rule18, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  intro env _ t hF
+  simp [rule18, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c at *
   simp only [K.pow_two, K.pow_neg_one] at *
   simp only [Toolkit.not_exists_toInt_three_halves I, Toolkit.noInt_4 I, Toolkit.noInt_5_4 I, false_or] at *
   simp only [hp.pow_three, hp.def_three, Filter.eventually_and] at *
   obtain ⟨⟨⟨hba, hbb⟩, hbc⟩, hbd⟩ := hF
-  obtain ⟨hn1, ho1⟩ := hcs
-  have hn1 := K.ne_of_closed_neg_one hn1
-  have ho1n := oc.ne _ _ ho1
   have hba2 := ic.root_sq _ hba.self_of_nhds
   have hbb0 := K.ne_of_closed_neg_one hbb.self_of_nhds
   have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
@@ -510,12 +507,10 @@ theorem rubi1132r41_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
-  rubi1132r41_holdsF Interp.real PowerExt.real PowerCalc.real HalfPow.real InvCalc.real
-    PowerAlg.real OrdCalc.real
+  rubi1132r41_holdsF Interp.real PowerExt.real PowerCalc.real HalfPow.real InvCalc.real PowerAlg.real
 
 theorem rule18_fractional_complex : rule18.HoldsF .complex :=
-  rubi1132r41_holdsF Interp.complex PowerExt.complex PowerCalc.complex HalfPow.complex
-    InvCalc.complex PowerAlg.complex OrdCalc.complex
+  rubi1132r41_holdsF Interp.complex PowerExt.complex PowerCalc.complex HalfPow.complex InvCalc.complex PowerAlg.complex
 
 end
 

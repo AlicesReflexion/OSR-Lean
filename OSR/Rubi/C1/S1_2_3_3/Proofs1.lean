@@ -617,7 +617,6 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-omit [CharZero 𝕜] in
 /-- 1.2.3.3 #21: splitting into two integrals. -/
 theorem rubi1233r21_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (al : PowerAlg I P) :
@@ -629,26 +628,27 @@ theorem rubi1233r21_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "n" = n, env "n2" = n2 at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb, hbc⟩ := hF
-  obtain ⟨he1, hn1, -⟩ := hcs
-  subst he1
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbc0 := K.ne_of_closed_neg_one hbc.self_of_nhds
   refine ⟨by tauto, fun Φ h1 h2 => ?_⟩
   refine ((h1.const_mul _).fun_add (h2.const_mul _)).congr_deriv ?_
   have hbaw := al.ne_zero _ _ hba.self_of_nhds
-  have hp1 : P.pow t (2 * n) = (P.pow t n) ^ 2 := by
-    have h := (PowerAlg.combo K al (2) (0) (0) (2 * n) hba.self_of_nhds hba.self_of_nhds
-      (by push_cast; ring)).2
-    rw [h]
-    simp only [zpow_ofNat, mul_one, pow_zero]
-  simp only [hp1]
-  clear hba hbb hbc h1 h2 hp1
-  generalize P.pow t (2 * n) = W1 at *
+  have hsq : c * P.pow t n2 = c * P.pow t n ^ 2 := by
+    rcases hcs with he1 | hc0
+    · have h := (PowerAlg.combo K al (2) (0) (0) (2 * n) hba.self_of_nhds hba.self_of_nhds
+        (by push_cast; ring)).2
+      rw [he1, h]
+      simp only [zpow_ofNat, mul_one, pow_zero]
+    · simp [hc0]
+  rw [hsq] at hbc0 ⊢
+  clear hba hbb hbc h1 h2 hsq hcs
   generalize P.pow t n = W2 at *
-  generalize hz3 : a + c * W1 = z3 at *
+  generalize hz3 : a + c * W2 ^ 2 = z3 at *
   generalize hw1 : c * d ^ 2 + a * e ^ 2 = w1 at *
   field_simp
+  subst hz3 hw1
+  ring
 
 theorem rule22_fractional_real : rule22.HoldsF .real :=
   rubi1233r21_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real

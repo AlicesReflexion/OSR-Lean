@@ -2113,31 +2113,17 @@ theorem listRule71_real : listRule71.Holds .real :=
 theorem listRule71_complex : listRule71.Holds .complex :=
   rubi1212r71_holds Interp.complex
 
-/-- `listRule57` with the conditions `d ≠ 0` and `e ≠ 0`. -/
-def listRule57_nondegenerate : CRule :=
-  { listRule57 with
-    id := listRule57.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0),
-    .gt (.var "p") (.int 0),
-    .gt (.int (-1)) (.var "m"),
-    .or (.nint (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1))))) (.ge (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0)),
-    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
-
 /-- Lowering the exponent of the quadratic. -/
-theorem rubi1212r57Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-  (hlt : ¬ I.lt (-1) (-1)) :
-    AntiderivRecHoldsF I P "x" listRule57_nondegenerate.conditions listRule57_nondegenerate.body
-      listRule57_nondegenerate.result listRule57_nondegenerate.integrals := by
+theorem rubi1212r57_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule57.conditions listRule57.body
+      listRule57.result listRule57.integrals := by
   intro env hcs t hF
-  simp [listRule57_nondegenerate, listRule57, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [listRule57, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
     env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨-, h0, -, -, h3, -, -, hd, he⟩ := hcs
+  obtain ⟨h0, hm1, hd, he⟩ := hcs
   obtain ⟨hD, hQ⟩ := hF
-  have hm1 : m + 1 ≠ 0 := fun h => hlt (by rwa [eq_neg_of_add_eq_zero_left h] at h3)
   have hD0 := hD.self_of_nhds; have hQ0 := hQ.self_of_nhds
   have hDn := K.ne_zero _ _ hD0; have hQn := K.ne_zero _ _ hQ0
   have hD1 := hD.mono fun v hv => K.defined_add_one hv
@@ -2150,9 +2136,9 @@ theorem rubi1212r57Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   convert h using 1
   · funext v; simp only [Pi.add_apply]; ring
   simp only [K.pow_add_two m hDn, K.pow_add_neg_one p hQn]
-  have hk0 := mul_inv_cancel₀ (a := e * (m + 1)) (mul_ne_zero (he) (hm1))
+  have hk0 := mul_inv_cancel₀ (a := e * (m + 1)) (mul_ne_zero he hm1)
+  have hk1 := mul_inv_cancel₀ (a := d * e * (m + 1)) (mul_ne_zero (mul_ne_zero hd he) hm1)
   generalize (e * (m + 1))⁻¹ = k0 at hk0 ⊢
-  have hk1 := mul_inv_cancel₀ (a := d * e * (m + 1)) (mul_ne_zero (mul_ne_zero (hd) (he)) (hm1))
   generalize (d * e * (m + 1))⁻¹ = k1 at hk1 ⊢
   have hDi := mul_inv_cancel₀ hDn
   have hQi := mul_inv_cancel₀ hQn
@@ -2160,16 +2146,19 @@ theorem rubi1212r57Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize P.pow (d + e * t) m = U, P.pow (a + b * t + c * t ^ 2) p = W
   generalize (d + e * t)⁻¹ = Di at hDi ⊢
   generalize (a + b * t + c * t ^ 2)⁻¹ = Qi at hQi ⊢
-  have hk : k0 = d * k1 := by linear_combination (d * k1) * hk0 - k0 * hk1
-  clear * - hk0 hk1 hDi hQi h0 hk
-  grind
+  clear * - hk0 hk1 hDi hQi h0 hd he hm1
+  have h1 : p * (2 * c * d + -(b * e)) = 0 := mul_eq_zero.2 h0
+  have hkk : k0 = d * k1 :=
+    mul_left_cancel₀ (mul_ne_zero he hm1) (by linear_combination hk0 - hk1)
+  linear_combination (-(U * W * (d + e * t) * Di)) * hk0 - U * W * hDi -
+    p * U * W * (d + e * t) * Qi * (b + 2 * c * t) * hkk -
+    U * W * (d + e * t) * Qi * k1 * t * h1
 
-theorem listRule57_nondegenerate_fractional_real : listRule57_nondegenerate.HoldsF .real :=
-  rubi1212r57Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real (by norm_num [Interp.real])
+theorem listRule57_fractional_real : listRule57.HoldsF .real :=
+  rubi1212r57_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule57_nondegenerate_fractional_complex : listRule57_nondegenerate.HoldsF .complex :=
-  rubi1212r57Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    (by norm_num [Interp.complex])
+theorem listRule57_fractional_complex : listRule57.HoldsF .complex :=
+  rubi1212r57_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- `listRule58` with the conditions `b ≠ 0` and `e ≠ 0`. -/
 def listRule58_nondegenerate : CRule :=
@@ -2231,33 +2220,25 @@ theorem listRule58_nondegenerate_fractional_real : listRule58_nondegenerate.Hold
 theorem listRule58_nondegenerate_fractional_complex : listRule58_nondegenerate.HoldsF .complex :=
   rubi1212r58Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex order_complex
 
-/-- `listRule60` with the condition `e ≠ 0`. -/
-def listRule60_nondegenerate : CRule :=
-  { listRule60 with
-    id := listRule60.id ++ "_nondegenerate"
-    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .ge (.int 1) (.var "m"),
-    .rat (.var "m"),
-    .int (.app2 .mul (.int 2) (.var "p"))] ++ [.ne (.var "e") (.int 0)] }
-
 /-- Raising the exponent of the quadratic, keeping the linear factor. -/
-theorem rubi1212r60Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-  (hlt : ¬ I.lt (-1) (-1)) :
-    AntiderivRecHoldsF I P "x" listRule60_nondegenerate.conditions listRule60_nondegenerate.body
-      listRule60_nondegenerate.result listRule60_nondegenerate.integrals := by
+theorem rubi1212r60_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
+    AntiderivRecHoldsF I P "x" listRule60.conditions listRule60.body
+      listRule60.result listRule60.integrals := by
   intro env hcs t hF
-  simp [listRule60_nondegenerate, listRule60, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  simp [listRule60, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
     env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨hd, h0, -, h3, -, -, -, he⟩ := hcs
+  obtain ⟨h0, hc, hp, hd⟩ := hcs
   obtain ⟨hD, hQ⟩ := hF
-  have hp : p + 1 ≠ 0 := fun h => hlt (by rwa [eq_neg_of_add_eq_zero_left h] at h3)
   have hD0 := hD.self_of_nhds; have hQ0 := hQ.self_of_nhds
   have hDn := K.ne_zero _ _ hD0; have hQn := K.ne_zero _ _ hQ0
+  have he : e ≠ 0 := by
+    rintro rfl
+    have hd0 : d = 0 := by
+      have h1 : (2 * c) * d = 0 := by linear_combination h0
+      exact (mul_eq_zero.1 h1).resolve_left (mul_ne_zero two_ne_zero hc)
+    exact hDn (by rw [hd0]; ring)
   have hD1 := hD.mono fun v hv => K.defined_add_one hv
   have hQ1 := hQ.mono fun v hv => K.defined_add_one hv
   refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
@@ -2280,12 +2261,11 @@ theorem rubi1212r60Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   clear * - hk0 hDi hQi h0
   grind
 
-theorem listRule60_nondegenerate_fractional_real : listRule60_nondegenerate.HoldsF .real :=
-  rubi1212r60Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real (by norm_num [Interp.real])
+theorem listRule60_fractional_real : listRule60.HoldsF .real :=
+  rubi1212r60_holdsF Interp.real PowerExt.real PowerCalc.real
 
-theorem listRule60_nondegenerate_fractional_complex : listRule60_nondegenerate.HoldsF .complex :=
-  rubi1212r60Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    (by norm_num [Interp.complex])
+theorem listRule60_fractional_complex : listRule60.HoldsF .complex :=
+  rubi1212r60_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 /-- `listRule66` with the condition `d ≠ 0`. -/
 def listRule66_nondegenerate : CRule :=
@@ -2473,16 +2453,6 @@ theorem OSR.Rubi.S1_2_1_2.listRule55_real : OSR.Rubi.S1_2_1_2.listRule55.Holds .
         | grind)
     OSR.Rubi.S1_2_1_2.listRule55_nondegenerate_real
 
-theorem OSR.Rubi.S1_2_1_2.listRule57_fractional_complex : OSR.Rubi.S1_2_1_2.listRule57.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.listRule57_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule57, OSR.Rubi.S1_2_1_2.listRule57_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule57_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_2.listRule57_fractional_real : OSR.Rubi.S1_2_1_2.listRule57.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_2.listRule57_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule57, OSR.Rubi.S1_2_1_2.listRule57_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule57_nondegenerate_fractional_real
-
 theorem OSR.Rubi.S1_2_1_2.listRule58_fractional_complex : OSR.Rubi.S1_2_1_2.listRule58.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.listRule58_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_1_2.listRule58, OSR.Rubi.S1_2_1_2.listRule58_nondegenerate]) (by simp)
@@ -2570,16 +2540,6 @@ theorem OSR.Rubi.S1_2_1_2.listRule59_real : OSR.Rubi.S1_2_1_2.listRule59.Holds .
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_1_2.listRule59_nondegenerate_real
-
-theorem OSR.Rubi.S1_2_1_2.listRule60_fractional_complex : OSR.Rubi.S1_2_1_2.listRule60.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.listRule60_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule60, OSR.Rubi.S1_2_1_2.listRule60_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule60_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_2.listRule60_fractional_real : OSR.Rubi.S1_2_1_2.listRule60.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_2.listRule60_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.listRule60, OSR.Rubi.S1_2_1_2.listRule60_nondegenerate]) (by simp)
-    OSR.Rubi.S1_2_1_2.listRule60_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S1_2_1_2.listRule62_real : OSR.Rubi.S1_2_1_2.listRule62.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_1_2.listRule62_nondegenerate) rfl [(.ne (.app2 .mul (.pow (.var "d") (.int 2)) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
