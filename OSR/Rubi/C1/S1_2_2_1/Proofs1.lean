@@ -1239,6 +1239,52 @@ theorem rule12_fractional_real : rule12.HoldsF .real := rule12_linear NearLaws.r
 
 theorem rule12_fractional_complex : rule12.HoldsF .complex := rule12_linear NearLaws.complex
 
+theorem rule4_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule4, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "u" = u, env "d" = d, env "e" = e, env "n" = n, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c, env "n2" = n2, env "p" = p at *
+  obtain ⟨rfl, hq1, hq2, -, ⟨k, hk⟩, hu, -, he, -, -, -, -, hc0⟩ := hc
+  obtain ⟨⟨h1, h2⟩, ⟨-, h3⟩, h4⟩ := hF
+  have hx := L.pow.ne_zero _ _ h2
+  have p0 := L.shift (v := x) (e := 2 * n) (r := P.pow x n ^ 2) 2 0 h1 rfl (by push_cast; ring)
+    (by simp)
+  rw [p0.2] at h4 ⊢
+  have h5 := L.pow.ne_zero _ _ h4
+  generalize P.pow x n = X at *
+  have hq3 : c * d ^ 2 = a
+      * e ^ 2 := mul_left_cancel₀ (mul_ne_zero (by norm_num : (4 : 𝕜) ≠ 0) hc0) (by
+    linear_combination (2 * c * d + b * e) * hq2 + e ^ 2 * hq1)
+  have e1 : (a + b * X + c * X ^ 2) * e ^ 2 = c * (d + e * X) ^ 2 := by
+    linear_combination -hq3 - e * X * hq2
+  obtain rfl : q = 2 * (k : 𝕜) := by linear_combination 2 * hk
+  have p1 := L.int_pow (e := 2 * (k : 𝕜)) (r := (e ^ (2 : ℕ)) ^ k) (2
+      * k) he (by push_cast; ring) (by exact_mod_cast zpow_mul e 2 k)
+  have p2 := L.int_pow (e := 2 * (k : 𝕜)) (r := ((d + e * X) ^ (2 : ℕ)) ^ k) (2
+      * k) hx (by push_cast; ring) (by exact_mod_cast zpow_mul (d + e * X) 2 k)
+  have p3 := L.int_pow (e := 2 * (k : 𝕜) * 2⁻¹) k hc0 (by ring) rfl
+  have p4 := L.shift (e := p + 2 * (k : 𝕜) * 2⁻¹) 1 k h4 rfl (by push_cast; ring) rfl
+  have h6 := zpow_ne_zero k hc0
+  rw [p1.2, p2.2, p3.2, p4.2, zpow_one]
+  refine ⟨⟨⟨h1, p0.1⟩, p4.1⟩, ⟨p1.1, p3.1, h6⟩, ?_⟩
+  have e2 : (e ^ 2) ^ k * (a + b * X + c * X ^ 2) ^ k = c ^ k * ((d + e * X) ^ 2) ^ k := by
+    rw [← mul_zpow, ← mul_zpow, ← e1, mul_comm]
+  generalize ((d + e * X) ^ 2) ^ k = s at *
+  generalize (a + b * X + c * X ^ 2) ^ k = t at *
+  generalize c ^ k = r at *
+  generalize P.pow (a + b * X + c * X ^ 2) p = w at *
+  field_simp
+  linear_combination w * e2
+
+theorem rule4_fractional_real : rule4.HoldsF .real := rule4_linear NearLaws.real
+
+theorem rule4_fractional_complex : rule4.HoldsF .complex := rule4_linear NearLaws.complex
+
 end
 
 end OSR.Rubi.S1_2_2_1

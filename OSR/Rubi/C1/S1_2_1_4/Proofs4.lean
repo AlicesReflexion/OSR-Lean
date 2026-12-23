@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombinationRoots
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.LinearCombination
@@ -234,6 +235,67 @@ theorem rule10_nondegenerate_v2fractional_real : CRule.HoldsFX rule10_nondegener
 theorem rule10_nondegenerate_v2fractional_complex : CRule.HoldsFX rule10_nondegenerate.heads rule10_nondegenerate .complex :=
   ⟨by simp [Supported, rule10_nondegenerate.heads, rule10.heads],
       fun E _ => rule10_nondegenerate_linear (Laws.complexWith E)⟩
+
+/-- RUBI 1.2.1.4 #8, with -a c ≥ 0. -/
+def rule11_nondegenerate : CRule where
+  id := "integration.rubi_1_2_1_4_r8_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:8"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q")))
+  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 2))) (.app2 .mul (.var "c") (.var "x"))) (.var "p")) (.pow (.app2 .add (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 2)) (.app2 .mul (.var "c") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q"))))]
+  independent := ["a", "c", "p", "d", "e", "f", "q"]
+  conditions := [.int (.var "p"),
+    .gt (.int 0) (.var "p"),
+    .int (.var "q"),
+    .ne (.var "c") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "f") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ge (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 0)]
+  priority := 201901
+  description := "RUBI 1.2.1.4 #8"
+  provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:8" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q.m#8"
+
+/-- The heads `rule11_nondegenerate` uses, with their registered meanings. -/
+noncomputable def rule11_nondegenerate.heads : List OSR.HeadSem := rule11.heads
+
+theorem rule11_nondegenerate_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule11_nondegenerate.conditions rule11_nondegenerate.body rule11_nondegenerate.result rule11_nondegenerate.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule11_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "a" = a, env "c" = c, env "p" = p, env "d" = d, env "e" = e, env "f" = f,
+      env "q" = q at *
+  obtain ⟨⟨k, rfl⟩, -, -, hc0, -, -, -, hs⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := L.root_of_nonneg _ hs
+  have h4 := L.root_sq _ h3
+  have h5 := L.pow.ne_zero _ _ h1
+  generalize I.root (-1 * a * c) 2 = s at *
+  have e1 : (-1 * s + c * x) * (s + c * x) = c * (a + c * x ^ 2) := by linear_combination -h4
+  have h6 := e1 ▸ mul_ne_zero hc0 h5
+  obtain ⟨h7, h8⟩ := mul_ne_zero_iff.1 h6
+  have p1 := L.int_pow (e := (k : 𝕜)) k h7 rfl rfl
+  have p2 := L.int_pow (e := (k : 𝕜)) k h8 rfl rfl
+  have p3 := L.int_pow (e := (k : 𝕜)) k hc0 rfl rfl
+  have p4 := L.int_pow (e := (k : 𝕜)) k h5 rfl rfl
+  have h9 := zpow_ne_zero k hc0
+  rw [p1.2, p2.2, p3.2, p4.2, ← mul_zpow, e1, mul_zpow]
+  refine ⟨⟨⟨⟨h3, p1.1⟩, h3, p2.1⟩, h2⟩, ⟨p3.1, h9⟩, ?_⟩
+  generalize c ^ k = C at *
+  field_simp
+
+
+theorem rule11_nondegenerate_v2fractional_real : CRule.HoldsFX rule11_nondegenerate.heads rule11_nondegenerate .real :=
+  ⟨by simp [Supported, rule11_nondegenerate.heads, rule11.heads],
+      fun E _ => rule11_nondegenerate_linear (NearLaws.realWith E)⟩
+
+theorem rule11_nondegenerate_v2fractional_complex : CRule.HoldsFX rule11_nondegenerate.heads rule11_nondegenerate .complex :=
+  ⟨by simp [Supported, rule11_nondegenerate.heads, rule11.heads],
+      fun E _ => rule11_nondegenerate_linear (NearLaws.complexWith E)⟩
 
 end
 

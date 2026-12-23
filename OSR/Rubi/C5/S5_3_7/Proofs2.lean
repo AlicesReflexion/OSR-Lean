@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationArctan
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -332,3 +334,30 @@ theorem OSR.Rubi.S5_3_7.rule49_listRule47_real : OSR.Rubi.S5_3_7.rule49_listRule
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S5_3_7.rule49_nondegenerate_real
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi.S5_3_7
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule26_linear [CharZero 𝕜] (L : ArctanLaws I P) :
+    AntiderivRecHoldsF I P "x" rule26.conditions rule26.body rule26.result rule26.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule26, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
+    Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "u" = u, env "v" = v, env "s" = s, env "w" = w at *
+  obtain ⟨hs, rfl, -⟩ := hc
+  refine ⟨(L.half v s hs).1, ?_⟩
+  rw [L.half_inv v s hs]
+  ring
+
+theorem rule26_fractional_real : rule26.HoldsF .real := rule26_linear ArctanLaws.real
+
+end
+
+end OSR.Rubi.S5_3_7

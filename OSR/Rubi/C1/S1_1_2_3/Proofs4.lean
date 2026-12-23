@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
@@ -307,6 +308,36 @@ theorem rule41_v2fractional_real : CRule.HoldsFX rule41.heads rule41 .real :=
 theorem rule41_v2fractional_complex : CRule.HoldsFX rule41.heads rule41 .complex :=
   ⟨by simp [Supported, rule41.heads], fun E _ =>
     rule41_reduction (Laws.complexWith E)⟩
+
+theorem rule23_linear [CharZero 𝕜] (L : NearLaws I P) :
+    AntiderivRecHoldsF I P "x" rule23.conditions rule23.body rule23.result rule23.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule23, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "p" = p, env "c" = c, env "d" = d at *
+  obtain ⟨hK, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have p1 := L.shift (e := p + 1) 1 1 h1 rfl (by push_cast; ring) rfl
+  refine ⟨⟨h1, p1.1, h2⟩, ⟨hK, hK⟩, ?_⟩
+  rw [p1.2, zpow_one, zpow_one]
+  generalize P.pow (a + b * x ^ 2) p = X at *
+  generalize eK : b * c + -1 * a * d = K at *
+  generalize eA : c + d * x ^ 2 = A at *
+  field_simp
+  subst eK eA
+  ring
+
+theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real :=
+  ⟨by simp [Supported, rule23.heads, Heads.denominator],
+      fun E _ => rule23_linear (NearLaws.realWith E)⟩
+
+theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
+  ⟨by simp [Supported, rule23.heads, Heads.denominator],
+      fun E _ => rule23_linear (NearLaws.complexWith E)⟩
 
 end
 

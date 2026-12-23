@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombinationNear
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -1390,6 +1392,59 @@ theorem rule3_nondegenerate_fractional_real : rule3_nondegenerate.HoldsF .real :
 
 theorem rule3_nondegenerate_fractional_complex : rule3_nondegenerate.HoldsF .complex :=
     rule3_nondegenerate_reduction Laws.complex
+
+theorem rule25_linear [CharZero 𝕜] (L : LnLaws I P) :
+    AntiderivRecHoldsF I P "x" rule25.conditions rule25.body rule25.result rule25.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule25, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+    IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨hq, ha, hd, hc1, hd0, he, -, -, hc0, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := L.pow.ne_zero _ _ h1
+  have e1 : a + b * x + c * x ^ 2 = (d + e * x) * (a * d⁻¹ + c * e⁻¹ * x) := by
+    field_simp
+    linear_combination -x * hq
+  rw [e1] at h2 ⊢
+  have h4 : (P.powDefined ((d + e * x) * (a * d⁻¹ + c * e⁻¹ * x)) p ↔
+        P.powDefined (d + e * x) p ∧ P.powDefined (a * d⁻¹ + c * e⁻¹ * x) p) ∧
+      (P.powDefined ((d + e * x) * (a * d⁻¹ + c * e⁻¹ * x)) p →
+        P.pow ((d + e * x) * (a * d⁻¹ + c * e⁻¹ * x)) p =
+          P.pow (d + e * x) p * P.pow (a * d⁻¹ + c * e⁻¹ * x) p) := by
+    by_cases hp : ∃ n : ℤ, p = n
+    · obtain ⟨n, rfl⟩ := hp
+      have h5 := L.pow.ne_zero _ _ h2
+      obtain ⟨h6, h7⟩ := mul_ne_zero_iff.1 h5
+      have p1 := L.int_pow (e := (n : 𝕜)) n h5 rfl rfl
+      have p2 := L.int_pow (e := (n : 𝕜)) n h6 rfl rfl
+      have p3 := L.int_pow (e := (n : 𝕜)) n h7 rfl rfl
+      exact ⟨⟨fun _ => ⟨p2.1, p3.1⟩, fun _ => p1.1⟩, fun _ => by rw [p1.2, p2.2, p3.2, mul_zpow]⟩
+    · replace ha := ha.resolve_left hp
+      replace hd := hd.resolve_left hp
+      replace hc1 := hc1.resolve_left hp
+      have hl : I.lt 0 (-c * (e * e)⁻¹) :=
+        L.lt_mul _ _ (L.lt_neg _ hc1) (L.lt_inv _ (L.mul_self_pos e he))
+      have ha0 := (L.root_of_pos _ ha).2
+      have hS : I.lt 0 (a * d⁻¹ * (1 + -c * (e * e)⁻¹ * (d * (d * a⁻¹)))) :=
+        L.lt_mul _ _ (L.lt_mul _ _ ha (L.lt_inv _ hd)) (L.one_add_pos _
+          (L.lt_mul _ _ hl (L.lt_mul _ _ hd (L.lt_mul _ _ hd (L.lt_inv _ ha)))))
+      have h2p : I.lt 0 (2 : 𝕜)⁻¹ := L.lt_inv _ (L.lt_ofNat 2)
+      have hl0 := (L.root_of_pos _ hl).2
+      refine L.conj _ _ _ _ p (.inr ⟨L.lt_mul _ _ (L.lt_mul _ _ hS h2p) (L.lt_inv _ hl),
+        L.lt_mul _ _ hS h2p⟩) ?_
+      field_simp
+      ring
+  have h5 := h4.1.1 h2
+  have p1 := L.alg.add (d + e * x) m p h1 h5.1
+  refine ⟨⟨p1.1, ⟨hd0, he⟩, h5.2⟩, ?_⟩
+  rw [h4.2 h2, p1.2]
+  ring
+
+theorem rule25_fractional_real : rule25.HoldsF .real := rule25_linear LnLaws.real
 
 end
 

@@ -300,7 +300,7 @@ EXCLUDED_POINTS = {
         (_TRINOMIAL + "1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", *_D_MINUS_E_X):
             (119, 120, 126),
         (_TRINOMIAL + "1.2.2 Quartic/1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p", *_D_MINUS_E_X):
-            (1, 2, 5, 6, 12, 13),
+            (1, 2, 5, 6, 12, 13, 20, 21),
         (_TRINOMIAL + "1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p",
          "d - e x^n", "Add[d, Multiply[-1, e, Power[x, n]]]"): (34,),
         ("rubi@" + RELEASE + ":1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/"
@@ -316,10 +316,13 @@ EXCLUDED_POINTS = {
          "Add[Multiply[a, Power[c, 2]], Multiply[Add[Multiply[b, Power[c, 2]], Multiply[-1, "
          "Power[d, 2]]], Power[x, Multiply[2, n]]]]"): (5,),
         (_MISCELLANEOUS, *_A_MINUS_B_X): (6,),
+        (_MISCELLANEOUS, "c - d x", "Add[c, Multiply[-1, d, x]]"): (44, 45),
         (_MISCELLANEOUS, "c - d x^n", "Add[c, Multiply[-1, d, Power[x, n]]]"): (46,),
         ("rubi@" + RELEASE + ":1 Algebraic functions/1.4 Miscellaneous/"
          "1.4.3 Miscellaneous algebraic functions.m", "c^2 - a e^2 + c d x^n",
-         "Add[Power[c, 2], Multiply[-1, a, Power[e, 2]], Multiply[c, d, Power[x, n]]]"): (63,)}),
+         "Add[Power[c, 2], Multiply[-1, a, Power[e, 2]], Multiply[c, d, Power[x, n]]]"): (63,),
+        (_ALGEBRAIC + "1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions",
+         "c - d x^n", "Add[c, Multiply[-1, d, Power[x, n]]]"): (104,)}),
     **_unknown_functions(
         "rubi:4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions:{}",
         "Multiply[c, Add[a, Multiply[b, x]]]",
