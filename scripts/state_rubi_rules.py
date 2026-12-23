@@ -278,8 +278,9 @@ BRANCH_CUTS = {
         ("8.1 Error functions", (49, 50, 51, 53, 54, 55)),
         ("8.2 Fresnel integral functions", (51, 52, 54, 55)),
         ("8.3 Exponential integral functions", (20,)),
-        ("8.4 Trig integral functions", (26, 29)),
-        ("8.5 Hyperbolic integral functions", (26, 29))) for n in ns},
+        ("8.4 Trig integral functions", (25, 26, 28, 29)),
+        ("8.5 Hyperbolic integral functions", (25, 26, 28, 29)),
+        ("8.6 Gamma functions", (18,))) for n in ns},
     **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
        f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": (["x"], ["x"], _LN_X, _LN_X_ZERO) for n in (3, 4)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),

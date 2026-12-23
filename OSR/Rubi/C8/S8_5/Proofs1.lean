@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.BranchCutPoints
 public import OSR.Rubi.C8.S8_5.Lemmas
 public import OSR.Heads.SinhIntegral
 public import OSR.Heads.CoshIntegral
@@ -466,6 +466,22 @@ theorem rule28_v2fractional_complex : CRule.HoldsFX rule28.heads rule28 .complex
       (by decide) (by decide))
     fun E hE => let H := coshIntegralCalc_complex hE
       rule28_holdsF (Laws.offLog E).pow ⟨H.head, H.dom, H.deriv⟩ (LogCalc.offLog E) (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => trivial)
+
+/-- `rule27` over ℂ, off the branch cut and the excluded points. -/
+theorem rule27_v2fractional_complex : CRule.HoldsFX rule27.heads rule27 .complex :=
+  holdsFX_offCut_away (by decide) sinhIntegral_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule27]) (by simp [rule27])
+      (by decide) (by decide))
+    fun E hE => let H := sinhIntegralCalc_complex hE
+      rule27_holdsShapeF (Laws.offLog E).pow (Laws.offLog E).fn (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule30` over ℂ, off the branch cut and the excluded points. -/
+theorem rule30_v2fractional_complex : CRule.HoldsFX rule30.heads rule30 .complex :=
+  holdsFX_offCut_away (by decide) sinhIntegral_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule30]) (by simp [rule30])
+      (by decide) (by decide))
+    fun E hE => let H := sinhIntegralCalc_complex hE
+      rule30_holdsShapeF (Laws.offLog E).pow (Laws.offLog E).fn (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
 
 end
 

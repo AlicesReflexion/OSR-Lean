@@ -245,7 +245,8 @@ locally constant". Most results have their cuts from `ln` and `arctan` only.
 For them `holdsFX_offCut` in `OSR/Toolkit/BranchCutLogarithm.lean` takes the
 proof that the rule already has over ℝ, if that proof is written for any
 interpretation with the usual laws (`LogCalc`, `ArctanCalc`, `PolyLogCalc`), and
-gives the statement over ℂ off the cuts.
+gives the statement over ℂ off the cuts. `holdsFX_offCut_away` in
+`OSR/Toolkit/BranchCutPoints.lean` does the same for a rule that also leaves out isolated points.
 
 **Rules with a function `u`.** If the argument of `ln` is an arbitrary function `u`, a constant `u = -1`
 is on the cut everywhere, and the guards rightly reject the rule. Such a rule is stated as a variant with
