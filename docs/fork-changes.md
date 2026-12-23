@@ -135,7 +135,9 @@ the lists come from and Rubi revision 4.17.3.0.  A new rule is unproved in both
 domains (ℂ is unsupported where the registry has no complex interpretation of a
 symbol), and its first note says that it was transcribed mechanically.
 `python3 scripts/state_rubi_rules.py --check` fails if there is a rule left to
-state.
+state, or if a stated rule leaves out other points or branch cuts than
+`BRANCH_CUTS` and `EXCLUDED_POINTS` in that script say (tests:
+`python3 scripts/work/test_left_out.py`).
 
 The core v2 constructs (docs/core-v2.md) state 1,535 rules that v1 could not.
 New rules never go into a file that proofs import: a section that already has

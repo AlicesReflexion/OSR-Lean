@@ -987,6 +987,7 @@ def rule52 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207899
   description := "RUBI 8.2 #52"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:52" "8 Special functions/8.2 Fresnel integral functions.m#52"
@@ -1009,6 +1010,7 @@ def rule54 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207901
   description := "RUBI 8.2 #54"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:54" "8 Special functions/8.2 Fresnel integral functions.m#54"
@@ -1031,6 +1033,7 @@ def rule55 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207902
   description := "RUBI 8.2 #55"
   provenance := migrated "rubi:8 Special functions/8.2 Fresnel integral functions:55" "8 Special functions/8.2 Fresnel integral functions.m#55"

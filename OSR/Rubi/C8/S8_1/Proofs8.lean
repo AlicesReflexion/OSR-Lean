@@ -489,6 +489,56 @@ theorem rule49_v2fractional_complex : CRule.HoldsFX rule49.heads rule49 .complex
       let H := IsErf.complex (by simp [rule49.heads]) hE
       rule49_holdsF L.pow L.fn (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
+/-- `rule50` over ℂ, off the branch cuts. -/
+theorem rule50_v2fractional_complex : CRule.HoldsFX rule50.heads rule50 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule50.heads, Heads.erfc])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule50]) (by simp [rule50])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let S := SignCalc.complex E
+      let H := IsErfc.complex (by simp [rule50.heads]) hE
+      rule50_holdsF L.pow L.fn (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule51` over ℂ, off the branch cuts. -/
+theorem rule51_v2fractional_complex : CRule.HoldsFX rule51.heads rule51 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule51.heads, Heads.erfi])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule51]) (by simp [rule51])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let S := SignCalc.complex E
+      let H := IsErfi.complex (by simp [rule51.heads]) hE
+      rule51_holdsF L.pow (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule53` over ℂ, off the branch cuts. -/
+theorem rule53_v2fractional_complex : CRule.HoldsFX rule53.heads rule53 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule53.heads, Heads.erf])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule53]) (by simp [rule53])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let S := SignCalc.complex E
+      let H := IsErf.complex (by simp [rule53.heads]) hE
+      rule53_holdsF L.pow L.fn (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule54` over ℂ, off the branch cuts. -/
+theorem rule54_v2fractional_complex : CRule.HoldsFX rule54.heads rule54 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule54.heads, Heads.erfc])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule54]) (by simp [rule54])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let S := SignCalc.complex E
+      let H := IsErfc.complex (by simp [rule54.heads]) hE
+      rule54_holdsF L.pow L.fn (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule55` over ℂ, off the branch cuts. -/
+theorem rule55_v2fractional_complex : CRule.HoldsFX rule55.heads rule55 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule55.heads, Heads.erfi])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule55]) (by simp [rule55])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let S := SignCalc.complex E
+      let H := IsErfi.complex (by simp [rule55.heads]) hE
+      rule55_holdsF L.pow (LogCalc.offLog E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
+
 end
 
 end OSR.Rubi.S8_1

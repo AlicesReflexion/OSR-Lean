@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C8.S8_8.Lemmas
 public import OSR.Rubi.C8.S8_8.Stated
 public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Toolkit.BranchCutPoints
 public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
@@ -261,6 +262,15 @@ theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
       (PolyLogCalc.real (hE.single (by simp [rule17.heads])))
       (ln_one_sub_real E)⟩
 
+/-- RUBI 8.8 #15, over ℂ off the branch cut of `ln(f (d + e x)^n)`. -/
+theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
+  holdsFX_offCut_away (by decide) (by simp [Supported, rule17.heads, Heads.polyLog])
+    (fun E _ => cutThin_mul_linear_pow (by decide) (by decide) (by decide) (by decide)
+      (by simp [rule17]) (by simp [rule17]) (by simp [rule17]) (by decide) (by decide))
+    fun E hE => rule17_holdsShapeF (Laws.offLog E).pow (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule17.heads]))) fun z hz =>
+        ⟨one_sub_mem_slitPlane hz, (LogCalc.offLog E).ln _ (one_sub_mem_slitPlane hz)⟩
+
 /-- RUBI 8.8 #18, in any interpretation with these laws. -/
 theorem rule20_holdsShapeF [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) (pl : PolyLogCalc I Lis
     DLis) (hone : ∀ z ∈ DLis, I.lnDefined (1 - z) ∧ HasDerivAt I.ln (1 - z)⁻¹ (1 - z)) :
@@ -327,6 +337,15 @@ theorem rule20_v2fractional_real : CRule.HoldsFX rule20.heads rule20 .real :=
     fun E hE => rule20_holdsShapeF (PowerCalc.realWith E) (LogCalc.realWith E)
       (PolyLogCalc.real (hE.single (by simp [rule20.heads])))
       (ln_one_sub_real E)⟩
+
+/-- RUBI 8.8 #18, over ℂ off the branch cut of `ln(f (d + e x)^n)`. -/
+theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex :=
+  holdsFX_offCut_away (by decide) (by simp [Supported, rule20.heads, Heads.polyLog])
+    (fun E _ => cutThin_mul_linear_pow (by decide) (by decide) (by decide) (by decide)
+      (by simp [rule20]) (by simp [rule20]) (by simp [rule20]) (by decide) (by decide))
+    fun E hE => rule20_holdsShapeF (Laws.offLog E).pow (LogCalc.offLog E)
+      (PolyLogCalc.offLog (hE.single (by simp [rule20.heads]))) fun z hz =>
+        ⟨one_sub_mem_slitPlane hz, (LogCalc.offLog E).ln _ (one_sub_mem_slitPlane hz)⟩
 
 end
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.BranchCutPoints
 public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Heads.IncompleteGamma
 public import OSR.Toolkit.ExcludedArguments
@@ -140,6 +141,29 @@ theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
       · exact Or.inl hz
       · exact Or.inr ⟨h0, n, by push_cast; ring⟩)
     fun u w hu => ⟨Or.inl hu, Real.rpow_def_of_pos hu w⟩⟩
+
+end
+
+/-! ### Off the branch cuts -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rule21` over ℂ, off the branch cut and the excluded points. -/
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  holdsFX_offCut_away (by decide) incompleteGamma_supported_complex
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule21]) (by simp [rule21])
+      (by decide) (by decide))
+    fun E hE => let H := IncompleteGammaCalc.complex hE
+      rule21_holdsShapeF (Laws.offLog E).pow (Laws.offLog E).fn (LogCalc.offLog E)
+        ⟨H.head, H.dom, H.add_one, H.sub_one, H.step⟩
+        (fun p z hz h0 => by
+          refine ⟨?_, sub_eq_add_neg p 1 ▸ hasDerivAt_complexIncompleteGamma hz⟩
+          rcases hz with hz | ⟨n, rfl⟩
+          · exact Or.inl hz
+          · exact Or.inr ⟨h0, n, by push_cast; ring⟩)
+        fun u w hu => ⟨Or.inl hu, Complex.cpow_def_of_ne_zero (Complex.slitPlane_ne_zero hu) w⟩
 
 end
 

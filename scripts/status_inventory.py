@@ -54,6 +54,8 @@ import pathlib
 import re
 import sys
 
+from extra_conditions import extra_text
+
 REPO_URL = "https://github.com/Sharom-Labs/OSR-Lean"
 SITE_URL = "https://sharom-labs.github.io/OSR-Lean/"
 CLAIM_URL = "https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=claim-unit.yml"
@@ -585,6 +587,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     special, no_instance = load_special_points(), load_no_instance()
     ranges = load_ranges()
     excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
+    by_id = {rule["id"]: rule for rule in export["rules"]}
+    extra = {i.removeprefix("integration."): x for i, rule in by_id.items() if (x := extra_text(rule, by_id))}
     for rule in export["rules"]:
         parsed = parse_legacy(rule.get("legacy_id"))
         node = by_key[parsed[2]].get(parsed[:2]) if parsed else None
@@ -693,6 +697,12 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                     row[d] = "b"
             row["g"] = {d: found for d in "RC" if row[d] in ("p", "pv") and (
                 found := min((r["g"][d] for r in counted if d in r.get("g", {})), default=""))}
+            # Every proof is of a variant with a further condition: the statement itself has none.
+            row["e"] = {}
+            for d in "RC":
+                proofs = [extra.get(r["id"], "") for r in counted if r.get(d) in ("p", "pv", "pd")]
+                if row[d] in ("p", "pv", "pd") and proofs and all(proofs):
+                    row["e"][d] = "; or: ".join(dict.fromkeys(proofs))
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -765,6 +775,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         "extension_refuted": {d: sum(1 for r in main_rows if r.get("xr" + d)) for d in "RC"},
         "ranges": {d: {k: sum(1 for r in main_rows if r[d] in ("p", "pv") and r.get("g", {}).get(d, "") == k)
                        for k in ("exact", "sufficient", "")} for d in "RC"},
+        "extra": {d: sum(1 for r in main_rows if r[d] in ("p", "pv") and d in r.get("e", {})) for d in "RC"},
         "kinds": KINDS,
         "order": ORDER,
         "rubi": counts(main_rows),
@@ -789,6 +800,8 @@ def compact(row: dict, sec_index: dict) -> dict:
         out["recs"] = row["recs"]
     if row.get("g"):
         out["g"] = row["g"]
+    if row.get("e"):
+        out["e"] = row["e"]
     x = "".join(d for d in "RC" if row.get("x" + d))
     if x:
         out["x"] = x
@@ -878,6 +891,15 @@ def range_note(m: dict) -> str:
             "(`data/condition-ranges.tsv`).")
 
 
+def extra_note(m: dict) -> str:
+    """How many of the proved rules are proved only with a further condition."""
+    e, R, C = m["extra"], m["rubi"]["R"], m["rubi"]["C"]
+    return (f"Of the {fmt(proved(R))} rules proved over ℝ, {fmt(e['R'])} are proved only with an extra condition, and "
+            f"of the {fmt(proved(C))} over ℂ, {fmt(e['C'])}: the proof is of a variant that asks for something the "
+            "statement of the rule does not, such as a denominator that is not 0. The status page shows the "
+            "condition next to each of these rules.")
+
+
 def table_head(m: dict, first: str) -> list[str]:
     extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
     part = " | ℝ proved on part of the domain" if m["rubi"]["R"].get("pd") else ""
@@ -934,7 +956,7 @@ def status_md(data: dict) -> str:
         if r or c:
             lines.append(f"| {m['labels'][k]} | {fmt(r)} | {fmt(c)} |")
     lines.append(f"| **total** | {fmt(t['total'])} | {fmt(t['total'])} |")
-    lines += ["", exponent_note(m), "", range_note(m)]
+    lines += ["", extra_note(m), "", exponent_note(m), "", range_note(m)]
     lines += [
         "",
         "## By chapter",
@@ -987,6 +1009,7 @@ def readme_status(data: dict) -> str:
         "| | ℝ | ℂ |",
         "|---|--:|--:|",
         f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
+        f"| ... of these, only with an extra condition | {fmt(m['extra']['R'])} | {fmt(m['extra']['C'])} |",
         f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
         *([f"| Proved on part of the domain | {fmt(R.get('pd', 0))} | {fmt(C.get('pd', 0))} |"]
           if R.get("pd") or C.get("pd") else []),

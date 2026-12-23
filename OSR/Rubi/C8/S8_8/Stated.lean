@@ -343,6 +343,7 @@ def rule17 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
+  offCutComplex := [(.app2 .mul (.var "f") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 208030
   description := "RUBI 8.8 #15"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:15" "8 Special functions/8.8 Polylogarithm function.m#15"
@@ -407,6 +408,7 @@ def rule20 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
+  offCutComplex := [(.app2 .mul (.var "f") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 208033
   description := "RUBI 8.8 #18"
   provenance := migrated "rubi:8 Special functions/8.8 Polylogarithm function:18" "8 Special functions/8.8 Polylogarithm function.m#18"
@@ -432,6 +434,7 @@ def rule21 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
+  offCutComplex := [(.app2 .mul (.var "f") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 208034
   description := "RUBI 8.8 #23"
   provenance := migratedList "rubi:8 Special functions/8.8 Polylogarithm function:23" "8 Special functions/8.8 Polylogarithm function.m#23"
@@ -483,6 +486,7 @@ def rule23 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
   excluded := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
+  offCutComplex := [(.app2 .mul (.var "f") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 208036
   description := "RUBI 8.8 #24"
   provenance := migratedList "rubi:8 Special functions/8.8 Polylogarithm function:24" "8 Special functions/8.8 Polylogarithm function.m#24"

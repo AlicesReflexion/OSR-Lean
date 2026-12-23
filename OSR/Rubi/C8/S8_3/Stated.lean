@@ -413,6 +413,7 @@ def rule21 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 207922
   description := "RUBI 8.3 #20"
   provenance := migrated "rubi:8 Special functions/8.3 Exponential integral functions:20" "8 Special functions/8.3 Exponential integral functions.m#20"

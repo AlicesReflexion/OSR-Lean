@@ -152,6 +152,33 @@ theorem rule51_v2fractional_complex : CRule.HoldsFX rule51.heads rule51 .complex
     fun E hE => let H := IsFresnelS.complex (by simp [rule51.heads]) hE
       rule51_holdsF (Laws.offLog E).pow (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
 
+/-- `rule52` over ℂ, off the branch cuts. -/
+theorem rule52_v2fractional_complex : CRule.HoldsFX rule52.heads rule52 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule52.heads, Heads.fresnelC])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule52]) (by simp [rule52])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let H := IsFresnelC.complex (by simp [rule52.heads]) hE
+      rule52_holdsF L.pow (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule54` over ℂ, off the branch cuts. -/
+theorem rule54_v2fractional_complex : CRule.HoldsFX rule54.heads rule54 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule54.heads, Heads.fresnelS])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule54]) (by simp [rule54])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let H := IsFresnelS.complex (by simp [rule54.heads]) hE
+      rule54_holdsF L.pow (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
+
+/-- `rule55` over ℂ, off the branch cuts. -/
+theorem rule55_v2fractional_complex : CRule.HoldsFX rule55.heads rule55 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule55.heads, Heads.fresnelC])
+    (fun E _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule55]) (by simp [rule55])
+      (by decide) (by decide))
+    fun E hE => let L := Laws.offLog E
+      let H := IsFresnelC.complex (by simp [rule55.heads]) hE
+      rule55_holdsF L.pow (LogCalc.offLog E) ⟨H.head, H.dom, H.deriv⟩
+
 end
 
 end OSR.Rubi.S8_2

@@ -242,6 +242,10 @@ _LN_X_ZERO = _JUMPS + (" For a = 0 the logarithm drops out and over C nothing ne
               "zero_constant.  For a != 0 the result jumps by 2 pi i a on the whole cut, for all b and "
               "c, since its other terms are analytic there (an argument by hand, not proved in Lean); by it the "
               "two together give the exact range.")
+_JUMPS_U = (" The condition on u has two solutions, and they are treated differently on the cut: for one of them the "
+            "arctanh in the integrand has no value there, so nothing more is left out; for the other the "
+            "result jumps (both checked numerically at 12 random points, not proved in Lean), so the "
+            "exclusion is necessary.")
 BRANCH_CUTS = {
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
@@ -274,11 +278,20 @@ BRANCH_CUTS = {
         [], [f"Add[1, Multiply[c, {_ABX}]]", f"Add[1, Multiply[-1, Multiply[c, {_ABX}]]]"],
         "the new integral has arctanh(c (a + b x)), which has no value on its branch cuts, although "
         "the integrand can have one.", _NO_VALUE),
-    "rubi:8 Special functions/8.1 Error functions:49": ([], [_CXN], _LN_CUT),
-    "rubi:8 Special functions/8.2 Fresnel integral functions:51": ([], [_CXN], _LN_CUT),
+    **{f"rubi:8 Special functions/{s}:{n}": ([], [_CXN], _LN_CUT) for s, ns in (
+        ("8.1 Error functions", (49, 50, 51, 53, 54, 55)),
+        ("8.2 Fresnel integral functions", (51, 52, 54, 55)),
+        ("8.3 Exponential integral functions", (20,)),
+        ("8.4 Trig integral functions", (25, 26, 28, 29)),
+        ("8.5 Hyperbolic integral functions", (25, 26, 28, 29)),
+        ("8.6 Gamma functions", (18,))) for n in ns},
     **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
        f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": (["x"], ["x"], _LN_X, _LN_X_ZERO) for n in (3, 4)},
+    **{"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+       f"7.3.1 u (a+b arctanh(c x^n))^p:{n}": ([], ["u"], _LN_CUT, _JUMPS_U) for n in range(137, 141)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
+    **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
+       ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
     "rubi:8 Special functions/8.9 Product logarithm function:30": (
         ["ProductLog[Multiply[a, x]]"], ["ProductLog[Multiply[a, x]]"],
         "the result contains the logarithm of ProductLog[a x], which has no value over R where "
@@ -2655,10 +2668,18 @@ def case_condition(legacy: str) -> tuple | None:
     return None
 
 
+def function_names(e) -> set[str]:
+    """The function metavariables of an expression."""
+    if not isinstance(e, (tuple, list)):
+        return set()
+    return ({e[1]} if e and e[0] == "fn" else set()).union(*map(function_names, e))
+
+
 def domain_terms(d: dict, terms: list, table: str) -> list:
     """The `terms` (FullForm) of `table`, which name points left out of the rule."""
     ctx = Ctx(d["x"])
     ctx.v2 = True
+    ctx.funcs = function_names(d["body"])
     if not d["v2"]:  # points left out are themselves a core v2 construct
         d["v2"], d["heads"] = True, []
     out = [conv(si.parse_full_form(t), ctx, False) for t in terms]
@@ -2741,6 +2762,55 @@ def unsupported_reason(u: Unsupported) -> str:
     return f"unsupported ({GENERATOR}): {why}; missing symbol: {what}"
 
 
+# The tables of points left out: field of the translated rule -> field of `CRule`.
+LEFT_OUT = {"excluded": "excluded", "off_cut_real": "offCutReal", "off_cut_complex": "offCutComplex"}
+
+
+def stated_left_out(texts) -> dict[str, dict[str, str]]:
+    """legacy id -> the fields of `LEFT_OUT` in the statement of the rule, from the texts of the
+    `Stated` modules. Variants (`<rule id>_<suffix>`) choose their own and are not included."""
+    found = collections.defaultdict(dict)
+    for text in texts:
+        for block in re.split(r"^def ", text, flags=re.M)[1:]:
+            head = re.search(r'id := "([^"]*)";?\s+legacyId := some "([^"]*)"', block)
+            if head:
+                fields = {f: re.search(rf"^  {f} := (\[.*?\])\n(?=  \w+ :=|\n|\Z)", block, re.M | re.S)
+                          for f in LEFT_OUT.values()}
+                found[head[2]][head[1]] = {f: " ".join(m[1].split()) for f, m in fields.items() if m}
+    return {legacy: fields for legacy, ids in found.items() for i, fields in ids.items()
+            if not any(i.startswith(other + "_") for other in ids)}
+
+
+def left_out_differences(stated: dict[str, dict[str, str]], translated: dict[str, dict]) -> list[str]:
+    """Where the points a rule leaves out differ between the `Stated` modules and the tables
+    BRANCH_CUTS and EXCLUDED_POINTS (`translated`: legacy id -> translated rule)."""
+    out = []
+    for legacy in sorted(stated.keys() | translated.keys()):
+        if legacy not in stated:
+            out.append(f"{legacy}: in BRANCH_CUTS or EXCLUDED_POINTS, but not stated")
+            continue
+        for key, field in LEFT_OUT.items():
+            es = translated.get(legacy, {}).get(key)
+            want = "[" + ", ".join(" ".join(lean_expr(e).split()) for e in es) + "]" if es else None
+            have = stated[legacy].get(field)
+            if have != want:
+                out.append(f"{legacy}: {field} is {have or 'empty'}, the tables give {want or 'none'}")
+    return out
+
+
+def check_left_out() -> list[str]:
+    lists = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
+    release = load_tsv_index(ROOT / "data" / "rubi-release-rules.tsv")
+    texts = (p.read_text(encoding="utf-8") for p in (ROOT / "OSR" / "Rubi").rglob("Stated*.lean"))
+    translated = {}
+    for legacy in BRANCH_CUTS.keys() | EXCLUDED_POINTS.keys():
+        path, n = legacy.split(":", 1)[1].rsplit(":", 1)
+        index = release if legacy.startswith("rubi@") else lists
+        src = index.get((path, int(n))) or index[(path.removesuffix(".m"), int(n))]
+        translated[legacy] = translate_rule(src[1:], legacy)
+    return left_out_differences(stated_left_out(texts), translated)
+
+
 def variants_without_row(layout_ids) -> list[str]:
     """The variants (`<rule id>_<suffix>`) of a rule with a real row in data/no-instance.tsv that
     have no such row themselves: the status page would call them unproved over ℝ."""
@@ -2754,8 +2824,9 @@ def main(argv=None) -> int:
     ap.add_argument("--write", action="store_true", help="add the rules to the sources")
     ap.add_argument("--check", action="store_true",
                     help="fail if --write would change a file, or if a variant of a rule "
-                         "with no instance over ℝ has no row in data/no-instance.tsv, or if "
-                         "data/special-case-variants.tsv names a rule that does not exist")
+                         "with no instance over ℝ has no row in data/no-instance.tsv, if "
+                         "data/special-case-variants.tsv names a rule that does not exist, or if a "
+                         "stated rule leaves out other points than BRANCH_CUTS and EXCLUDED_POINTS say")
     ap.add_argument("--report", action="store_true", help="print counts per category")
     a = ap.parse_args(argv)
     targets, stated, unsupported, layout = generate(a.export)
@@ -2777,7 +2848,10 @@ def main(argv=None) -> int:
         unknown = sorted(set(si.load_special_cases()) - set(ids))
         for i in unknown:
             print(f"no such rule: {i} (data/special-case-variants.tsv)")
-        if files or missing or unknown:
+        left_out = check_left_out()
+        for line in left_out:
+            print(f"points left out differ: {line}")
+        if files or missing or unknown or left_out:
             return 1
         print("up to date")
     if a.write:

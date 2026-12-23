@@ -5,6 +5,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Rubi.C8.S8_8.Lemmas
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.BranchCutPoints
 public import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
@@ -72,6 +73,15 @@ theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
       (fun z hz => show 0 < 1 - z from by linarith [show z < 1 from hz])
       (fun z hz => Real.hasDerivAt_log (show 0 < z from hz).ne')
       fun z hz => (show 0 < z from hz).ne'⟩
+
+/-- RUBI 8.8 #23, over ℂ off the branch cut of `ln(f (d + e x)^n)`. -/
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  holdsFX_offCut_away (by decide) (by simp [Supported, rule21.heads, Heads.polyLog, Heads.polyQ])
+    (fun E _ => cutThin_mul_linear_pow (by decide) (by decide) (by decide) (by decide)
+      (by simp [rule21]) (by simp [rule21]) (by simp [rule21]) (by decide) (by decide))
+    fun E hE => rule21_holdsShapeF (Laws.offLog E).pow
+      (PolyLogCalc.offLog (hE.single (by simp [rule21.heads]))) (fun _ hz => one_sub_mem_slitPlane hz)
+      (LogCalc.offLog E).ln fun _ hz => Complex.slitPlane_ne_zero hz
 
 /-- RUBI 8.8 #19, in any interpretation with these laws. -/
 theorem rule22_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Lis DLis) :
@@ -157,6 +167,15 @@ theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real :=
       (fun z hz => show 0 < 1 - z from by linarith [show z < 1 from hz])
       (fun z hz => Real.hasDerivAt_log (show 0 < z from hz).ne')
       fun z hz => (show 0 < z from hz).ne'⟩
+
+/-- RUBI 8.8 #24, over ℂ off the branch cut of `ln(f (d + e x)^n)`. -/
+theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
+  holdsFX_offCut_away (by decide) (by simp [Supported, rule23.heads, Heads.polyLog, Heads.polyQ])
+    (fun E _ => cutThin_mul_linear_pow (by decide) (by decide) (by decide) (by decide)
+      (by simp [rule23]) (by simp [rule23]) (by simp [rule23]) (by decide) (by decide))
+    fun E hE => rule23_holdsShapeF (Laws.offLog E).pow
+      (PolyLogCalc.offLog (hE.single (by simp [rule23.heads]))) (fun _ hz => one_sub_mem_slitPlane hz)
+      (LogCalc.offLog E).ln fun _ hz => Complex.slitPlane_ne_zero hz
 
 end
 
