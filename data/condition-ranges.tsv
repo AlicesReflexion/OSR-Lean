@@ -525,3 +525,125 @@ integration.rubi_4_7_5_r69_nondegenerate	added	Or[IntegerQ[p], Or[Not[IntegerQ[M
 integration.rubi_4_7_5_r69_nondegenerate	added	Or[IntegerQ[p], Or[Not[IntegerQ[Multiply[n, Power[2, -1]]]], IntegerQ[Multiply[n, p, Power[2, -1]]]]]	can have no value	not examined	
 integration.rubi_4_7_5_r69_nondegenerate	added	Or[IntegerQ[p], Or[Not[IntegerQ[Multiply[Add[m, 1], Power[2, -1]]]], Or[Not[IntegerQ[Multiply[Add[n, 1], Power[2, -1]]]], IntegerQ[Multiply[m, p]]]]]	can have no value	not examined	
 integration.rubi_4_7_5_r69_nondegenerate	added	Or[IntegerQ[p], Or[Not[IntegerQ[Multiply[Add[m, 1], Power[2, -1]]]], Or[Not[IntegerQ[Multiply[Add[n, 1], Power[2, -1]]]], IntegerQ[Multiply[n, p]]]]]	can have no value	not examined	
+integration.rubi_4_5_1_1_r5_nondegenerate	all	Or[IntegerQ[n], GtQ[b, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_1_r5_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_1_r5_nondegenerate	added	Or[IntegerQ[n], GtQ[b, 0]]	can have no value	not examined	
+integration.rubi_4_5_1_2_r73_nondegenerate	all	GtQ[d, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_2_r73_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_2_r73_nondegenerate	added	GtQ[d, 0]	can have no value	not examined	
+integration.rubi_4_5_1_3_r7_nondegenerate	all	Or[IntegerQ[p], GtQ[g, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_3_r7_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_3_r7_nondegenerate	added	Or[IntegerQ[p], GtQ[g, 0]]	can have no value	not examined	
+integration.rubi_4_5_1_4_r22_nondegenerate	all	Or[IntegerQ[m], GtQ[e, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_4_r22_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_4_r22_nondegenerate	added	Or[IntegerQ[m], GtQ[e, 0]]	can have no value	not examined	
+integration.rubi_4_5_1_4_r23_nondegenerate	all	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], GtQ[e, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_4_r23_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_4_r23_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_1_4_r23_nondegenerate	follows	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], GtQ[e, 0]]]	yes	-	RUBI's tests say that m is not an integer. If p is not an odd integer, the power with the exponent p is not negative, so for e < 0 the integrand has a real value at isolated points at most.
+integration.rubi_4_5_1_4_r23_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], GtQ[e, 0]]]	-	not examined	
+integration.rubi_4_5_1_4_r24_nondegenerate	all	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], GtQ[e, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_4_r24_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_4_r24_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_1_4_r24_nondegenerate	follows	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], GtQ[e, 0]]]	yes	-	RUBI's tests say that m is not an integer. If p is not an odd integer, the power with the exponent p is not negative, so for e < 0 the integrand has a real value at isolated points at most.
+integration.rubi_4_5_1_4_r24_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], GtQ[e, 0]]]	-	not examined	
+integration.rubi_4_5_2_1_r46_nondegenerate	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_2_1_r46_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_2_1_r46_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_2_1_r46_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r28_nondegenerate	all	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_1_r28_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_1_r28_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r28_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r29_nondegenerate	all	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_1_r29_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_1_r29_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r29_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r30_nondegenerate	all	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_1_r30_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_1_r30_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r30_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r31_nondegenerate	all	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_1_r31_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_1_r31_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_1_r31_nondegenerate	added	Or[IntegerQ[Multiply[m, p]], Or[Not[IntegerQ[p]], GtQ[a, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r45_nondegenerate	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_2_r45_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_2_r45_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r45_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r46_nondegenerate	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_2_r46_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_2_r46_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r46_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r47_nondegenerate	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_2_r47_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_2_r47_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r47_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r48_nondegenerate	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_4_2_r48_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_4_2_r48_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[p, -1], Power[2, -1]]], Not[IntegerQ[p]]]]	can have no value	not examined	
+integration.rubi_4_5_4_2_r48_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[p]], GtQ[c, 0]]]	can have no value	not examined	
+integration.rubi_4_5_7_r3_nondegenerate	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[n, -1], Power[2, -1]]], Not[IntegerQ[n]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[n]], GtQ[b, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_7_r3_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_7_r3_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[n, -1], Power[2, -1]]], Not[IntegerQ[n]]]]	can have no value	not examined	
+integration.rubi_4_5_7_r3_nondegenerate	added	Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[n]], GtQ[b, 0]]]	can have no value	not examined	
+integration.rubi_4_5_11_r13_nondegenerate	all	Or[IntegerQ[m], GtQ[e, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_11_r13_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_11_r13_nondegenerate	added	Or[IntegerQ[m], GtQ[e, 0]]	can have no value	not examined	
+integration.rubi_4_5_11_r14_nondegenerate	all	Or[IntegerQ[m], GtQ[e, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_11_r14_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_11_r14_nondegenerate	added	Or[IntegerQ[m], GtQ[e, 0]]	can have no value	not examined	
+integration.rubi_4_7_1_r1_nondegenerate	all	Or[IntegerQ[m], GtQ[c, 0]]; Or[IntegerQ[m], Not[IntegerQ[n]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_1_r1_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_1_r1_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_1_r1_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_1_r2_nondegenerate	all	Or[IntegerQ[m], Not[IntegerQ[n]]]; Or[IntegerQ[m], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_1_r2_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_1_r2_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_1_r2_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_1_r3_nondegenerate	all	Or[IntegerQ[m], Not[IntegerQ[n]]]; Or[IntegerQ[m], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_1_r3_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_1_r3_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_1_r3_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_1_r4_nondegenerate	all	Or[IntegerQ[m], GtQ[c, 0]]; Or[IntegerQ[m], Not[IntegerQ[n]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_1_r4_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_1_r4_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_1_r4_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_1_r5_nondegenerate	all	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_7_1_r5_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_1_r5_nondegenerate	added	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	can have no value	not examined	
+integration.rubi_4_7_2_r1_nondegenerate	all	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_7_2_r1_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_2_r1_nondegenerate	added	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	can have no value	not examined	
+integration.rubi_4_7_2_r2_nondegenerate	all	Or[IntegerQ[m], Not[IntegerQ[n]]]; Or[IntegerQ[m], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_2_r2_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_2_r2_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_2_r2_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r1_nondegenerate	all	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_7_3_r1_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_3_r1_nondegenerate	added	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r2_nondegenerate	all	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_7_3_r2_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_3_r2_nondegenerate	added	Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r3_nondegenerate	all	Or[IntegerQ[m], GtQ[c, 0]]; Or[IntegerQ[m], Not[IntegerQ[n]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_3_r3_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_3_r3_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r3_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_3_r4_nondegenerate	all	Or[IntegerQ[m], Not[IntegerQ[n]]]; Or[IntegerQ[m], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_3_r4_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_3_r4_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_3_r4_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r5_nondegenerate	all	Or[IntegerQ[m], Not[IntegerQ[n]]]; Or[IntegerQ[m], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_3_r5_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_3_r5_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_7_3_r5_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r6_nondegenerate	all	Or[IntegerQ[m], GtQ[c, 0]]; Or[IntegerQ[m], Not[IntegerQ[n]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
+integration.rubi_4_7_3_r6_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_7_3_r6_nondegenerate	added	Or[IntegerQ[m], GtQ[c, 0]]	can have no value	not examined	
+integration.rubi_4_7_3_r6_nondegenerate	added	Or[IntegerQ[m], Not[IntegerQ[n]]]	can have no value	not examined	
+integration.rubi_4_5_1_1_r13_nondegenerate	all	Or[IntegerQ[n], GtQ[a, 0]]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_1_r13_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_1_r13_nondegenerate	added	Or[IntegerQ[n], GtQ[a, 0]]	can have no value	not examined	
+integration.rubi_4_5_1_2_r42_nondegenerate	all	Or[IntegerQ[m], GtQ[a, 0]]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_1_2_r42_nondegenerate	*	-	sufficient	-	
+integration.rubi_4_5_1_2_r42_nondegenerate	added	Or[IntegerQ[m], GtQ[a, 0]]	can have no value	not examined	

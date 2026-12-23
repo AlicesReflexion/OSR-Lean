@@ -2361,6 +2361,95 @@ theorem rule64_fractional_real : rule64.HoldsF .real := rule64_reduction Laws.re
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+def rule74_nondegenerate : CRule := { rule74 with
+  id := rule74.id ++ "_nondegenerate"
+  conditions := [.gt (.var "d") (.int 0)] }
+
+theorem rule74_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) (Mo : MonomialLaws I P) :
+    AntiderivRecHoldsF I P "x" rule74_nondegenerate.conditions rule74_nondegenerate.body
+        rule74_nondegenerate.result rule74_nondegenerate.integrals := by
+  refine L.reduction_factor (derivative% (Laws.factorRule rule74_nondegenerate)) rfl
+      (by decide) fun env hc x hF _ => ?_
+  simp only [rule74_nondegenerate, rule74, Conds, CondVal, Doms, Dom, val, withHoles, evalF,
+      DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "f" = f, env "a" = a, env "b" = b at *
+  have Hg1 := hc
+  obtain ⟨⟨H1, H2⟩, ⟨H3, H4⟩, H5⟩ := hF
+  replace H2 := H2.resolve_left (Laws.not_int 3 2 (by decide) (by norm_num))
+  have hn1 := L.of_root_ne H4 H5
+  have hr1 := L.root_of_half _ _ 2 H2 (by push_cast; ring)
+  have hp1 := L.half_pow (v := d * I.fn .csc (e + f * x)) (e := 3 * 2⁻¹) (r := I.root
+      (d * I.fn .csc (e + f * x)) 2 * (d * I.fn .csc (e + f * x))) 1 H2
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  have hc1 : PowerIs P (d) 2⁻¹ _ := Mo.const (.inr Hg1) (1) one_ne_zero (by
+      first | ring1 | (field_simp <;> ring)) L.pow ((L.root_of_pos _ Hg1).2)
+  have hn2 : a * I.sin (e + f * x) + b ≠ 0 := fun h => (fun h : (b) + (a) * I.sin
+      (e + f * x) = 0 => (L.fn.sine_sum_of_csc (a := a) (b := b) (u := e + f * x)
+      (L.fn.csc_ne _ H1) hn1) (by linear_combination h)) (by linear_combination h)
+  have hm1 : PowerIs P (b + a * I.sin (e + f * x)) 2⁻¹ _ := (Mo.mul (Mo.inv (PowerIs.of
+      (L.root_pow _ 2⁻¹ hr1 (L.pow.ne_zero _ _ H2)))) (Mo.mul (PowerIs.of
+      (L.root_pow _ 2⁻¹ H4 hn1)) hc1)).congr (by
+      have hz0 : a * I.sin (e + f * x) + b ≠ 0 := hn2; have hz1 : d ≠ 0 :=
+        (L.root_of_pos _ Hg1).2; have hz2 : I.sin (e + f * x) ≠ 0 := (L.fn.csc_ne _ H1); simp only
+        [L.fn.csc_eq]; first | ring1 | (field_simp <;> ring))
+  have hr2 : I.rootDefined (b + a * I.sin (e + f * x)) 2 := L.root_of_half _ _ 1 hm1.1 (by norm_num)
+  have hn3 : b + a * I.sin (e + f * x) ≠ 0 := fun h => (fun h : (b) + (a) * I.sin
+      (e + f * x) = 0 => (L.fn.sine_sum_of_csc (a := a) (b := b) (u := e + f * x)
+      (L.fn.csc_ne _ H1) hn1) (by linear_combination h)) (by linear_combination h)
+  have hn4 : I.sin (e + f * x) * I.root (b + a * I.sin (e + f * x)) 2 ≠ 0 := by
+    rw [show I.sin (e + f * x) * I.root (b + a * I.sin (e + f * x)) 2 = I.sin (e + f * x) * I.root
+        (b + a * I.sin (e + f * x)) 2 by ring]
+    exact mul_ne_zero ((L.fn.csc_ne _ H1)) ((L.root_ne hr2 hn3))
+  refine ⟨⟨hr2, hn4⟩, ⟨⟨⟨⟨H3, hr1⟩, hr2⟩, ⟨H3, H4⟩, H5⟩, ⟨⟨fun _ => FnDeriv.csc L.fn H3 rfl,
+      fun _ => (L.pow.ne_zero _ _ H2)⟩, fun _ => hn3⟩, fun _ => FnDeriv.csc L.fn H3 rfl,
+      fun _ => hn1⟩, fun ψ => ?_⟩
+  refine eq_of_relation ((-(a * d * f * ψ * I.root (b + a * I.sin (e + f * x)) 2 * I.root
+      (d * I.fn .csc (e + f * x)) 2)) / (2 * I.root (a + b * I.fn .csc (e + f * x)) 2 *
+      (a + b * I.fn .csc (e + f * x)))) (L.fn.cot_csc (e + f * x)) ?_
+  refine eq_of_relation ((-(I.fn .csc (e + f * x) * d * I.root (d * I.fn .csc (e + f * x)) 2 *
+      (a ^ 2 * I.cos (e + f * x) * f * I.sin (e + f * x) * ψ * I.root (b + a * I.sin
+      (e + f * x)) 2 + 2 * a ^ 2 * I.sin (e + f * x) + 2 * a * b * I.fn .csc (e + f * x) * I.sin
+      (e + f * x) + 2 * a * b + 2 * b ^ 2 * I.fn .csc (e + f * x)))) / (2 * I.sin
+      (e + f * x) * I.root (a + b * I.fn .csc (e + f * x)) 2 * (a + b * I.fn .csc (e + f * x)) *
+      (a * I.sin (e + f * x) + b))) (L.fn.sin_csc (e + f * x)) ?_
+  have hx1 : I.fn .csc (e + f * x) ≠ 0 := (L.fn.csc_ne_zero H1)
+  have hx2 : d ≠ 0 := (L.root_of_pos _ Hg1).2
+  have hx3 : I.sin (e + f * x) ≠ 0 := (L.fn.csc_ne _ H1)
+  have hx4 : I.root (b + a * I.sin (e + f * x)) 2 ≠ 0 := (L.root_ne hr2 hn3)
+  rw [show a * I.sin (e + f * x) + b = b + a * I.sin (e + f * x) by ring]
+  generalize I.fn .csc (e + f * x) = X1 at *
+  generalize I.root (d * X1) 2 = X2 at *
+  generalize I.root (a + b * X1) 2 = X3 at *
+  generalize I.fn .cot (e + f * x) = X4 at *
+  generalize I.sin (e + f * x) = X5 at *
+  generalize I.root (b + a * X5) 2 = X6 at *
+  generalize I.cos (e + f * x) = X7 at *
+  generalize eD1 : b + a * X5 = D1 at *
+  generalize eD2 : a + b * X1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule74_nondegenerate_fractional_real : rule74_nondegenerate.HoldsF .real :=
+    rule74_nondegenerate_reduction Laws.real .real
+
+end
+
 end OSR.Rubi.S4_5_1_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
