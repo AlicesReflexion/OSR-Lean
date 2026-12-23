@@ -21,6 +21,8 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.DefinedCondition
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -30,6 +32,7 @@ noncomputable section
 namespace OSR.Rubi.S1_2_2_4
 
 section
+open OSR.Toolkit
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.IntegrationNum1.Helpers (migrated)
 
@@ -1216,69 +1219,95 @@ theorem listRule66_fractional_complex : listRule66.HoldsF .complex :=
 end
 
 section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-/-- 1.2.2.4 #90: partial fractions in `x²`. -/
-theorem listRule90_fractional_real : listRule90.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" listRule90.conditions
-    listRule90.body listRule90.result
-      listRule90.integrals
-  intro env hcs t hF
-  simp [listRule90, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, -, ⟨ha, hl⟩, hD⟩ := hcs
-  have hp : ∀ᶠ x in 𝓝 t, d + e * x ^ 2 ≠ 0 ∧ √(a + b * x ^ 2 + c * x ^ 4) ≠ 0 :=
-    h2.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
-  have q2 := Real.sq_sqrt hl.le
-  have hc : c = a * √(c * a⁻¹) ^ 2 := by
-    rw [q2]
-    field_simp
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl h.2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩,
-    fun Φ i1 i2 => ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl hD⟩, ?_⟩⟩
-  obtain ⟨d0, s0⟩ := hp.self_of_nhds
-  refine ((i1.const_mul _).fun_neg.fun_add (i2.const_mul _)).congr_deriv ?_
-  generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
-  clear q2
-  generalize √(c * a⁻¹) = q at *
-  generalize hX : c * d ^ 2 + -(a * e ^ 2) = X at *
+theorem listRule90_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule90.conditions listRule90.body listRule90.result listRule90.integrals := by
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [listRule90, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
+  have h1 : I.rootDefined (c * a⁻¹) 2 := by tauto
+  have ha : a ≠ 0 := by tauto
+  have hk : c * d ^ 2 + -1 * a * e ^ 2 ≠ 0 := by tauto
+  obtain ⟨hD, hs⟩ : d + e * x ^ 2 ≠ 0 ∧ I.root (a + b * x ^ 2 + c * x ^ 4) 2 ≠ 0 := by
+    rw [← mul_ne_zero_iff]; tauto
+  have hDs := mul_ne_zero hD hs
+  refine ⟨by tauto, by tauto, ?_⟩
+  have hs1 := L.root_sq _ h1
+  clear hc hv hF h1
+  generalize I.root (c * a⁻¹) 2 = q at *
+  obtain rfl : c = a * q ^ 2 := by rw [hs1]; field_simp
+  clear hs1
+  have hk1 : a * (q ^ 2 * d ^ 2 + -1 * e ^ 2) ≠ 0 := fun h => hk (by linear_combination h)
+  have hk2 := right_ne_zero_of_mul hk1
+  have hk3 : a * q ^ 2 * d ^ 2 + -1 * a * e ^ 2 = a * (q ^ 2 * d ^ 2 + -1 * e ^ 2) := by ring
+  rw [hk3]
+  clear hk hk1 hk3 hDs
+  generalize I.root (a + b * x ^ 2 + a * q ^ 2 * x ^ 4) 2 = s at *
+  generalize e1 : d + e * x ^ 2 = D at *
+  generalize e2 : q ^ 2 * d ^ 2 + -1 * e ^ 2 = N at *
   field_simp
-  linear_combination t ^ 2 * hX - d ^ 2 * t ^ 2 * hc
+  subst e1 e2
+  ring
 
-/-- 1.2.2.4 #91: partial fractions in `x²`. -/
-theorem listRule91_fractional_real : listRule91.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" listRule91.conditions
-    listRule91.body listRule91.result
-      listRule91.integrals
-  intro env hcs t hF
-  simp [listRule91, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, ⟨ha, hl⟩, hD⟩ := hcs
-  have hp : ∀ᶠ x in 𝓝 t, d + e * x ^ 2 ≠ 0 ∧ √(a + c * x ^ 4) ≠ 0 :=
-    h2.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
-  have q2 := Real.sq_sqrt hl.le
-  have hc : c = a * √(c * a⁻¹) ^ 2 := by
-    rw [q2]
-    field_simp
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl h.2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩,
-    fun Φ i1 i2 => ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl hD⟩, ?_⟩⟩
-  obtain ⟨d0, s0⟩ := hp.self_of_nhds
-  refine ((i1.const_mul _).fun_neg.fun_add (i2.const_mul _)).congr_deriv ?_
-  generalize √(a + c * t ^ 4) = S at *
-  clear q2
-  generalize √(c * a⁻¹) = q at *
-  generalize hX : c * d ^ 2 + -(a * e ^ 2) = X at *
+theorem listRule90_v2fractional_real : CRule.HoldsFX listRule90.heads listRule90 .real :=
+  ⟨by simp [Supported, listRule90.heads], fun E _ =>
+    listRule90_linear (Laws.realWith E)⟩
+
+theorem listRule90_v2fractional_complex : CRule.HoldsFX listRule90.heads listRule90 .complex :=
+  ⟨by simp [Supported, listRule90.heads], fun E _ =>
+    listRule90_linear (Laws.complexWith E)⟩
+
+theorem listRule91_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" listRule91.conditions listRule91.body listRule91.result listRule91.integrals := by
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [listRule91, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
+  generalize env "d" = d, env "e" = e, env "a" = a, env "c" = c at *
+  have h1 : I.rootDefined (c * a⁻¹) 2 := by tauto
+  have ha : a ≠ 0 := by tauto
+  have hk : c * d ^ 2 + -1 * a * e ^ 2 ≠ 0 := by tauto
+  obtain ⟨hD, hs⟩ : d + e * x ^ 2 ≠ 0 ∧ I.root (a + c * x ^ 4) 2 ≠ 0 := by
+    rw [← mul_ne_zero_iff]; tauto
+  have hDs := mul_ne_zero hD hs
+  refine ⟨by tauto, by tauto, ?_⟩
+  have hs1 := L.root_sq _ h1
+  clear hc hv hF h1
+  generalize I.root (c * a⁻¹) 2 = q at *
+  obtain rfl : c = a * q ^ 2 := by rw [hs1]; field_simp
+  clear hs1
+  have hk1 : a * (q ^ 2 * d ^ 2 + -1 * e ^ 2) ≠ 0 := fun h => hk (by linear_combination h)
+  have hk2 := right_ne_zero_of_mul hk1
+  have hk3 : a * q ^ 2 * d ^ 2 + -1 * a * e ^ 2 = a * (q ^ 2 * d ^ 2 + -1 * e ^ 2) := by ring
+  rw [hk3]
+  clear hk hk1 hk3 hDs
+  generalize I.root (a + a * q ^ 2 * x ^ 4) 2 = s at *
+  generalize e1 : d + e * x ^ 2 = D at *
+  generalize e2 : q ^ 2 * d ^ 2 + -1 * e ^ 2 = N at *
   field_simp
-  linear_combination t ^ 2 * hX - d ^ 2 * t ^ 2 * hc
+  subst e1 e2
+  ring
+
+theorem listRule91_v2fractional_real : CRule.HoldsFX listRule91.heads listRule91 .real :=
+  ⟨by simp [Supported, listRule91.heads], fun E _ =>
+    listRule91_linear (Laws.realWith E)⟩
+
+theorem listRule91_v2fractional_complex : CRule.HoldsFX listRule91.heads listRule91 .complex :=
+  ⟨by simp [Supported, listRule91.heads], fun E _ =>
+    listRule91_linear (Laws.complexWith E)⟩
 
 end
 

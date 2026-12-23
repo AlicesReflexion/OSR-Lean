@@ -750,3 +750,125 @@ integration.rubi_4_5_1_1_r13_nondegenerate	added	Or[IntegerQ[n], GtQ[a, 0]]	can 
 integration.rubi_4_5_1_2_r42_nondegenerate	all	Or[IntegerQ[m], GtQ[a, 0]]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
 integration.rubi_4_5_1_2_r42_nondegenerate	*	-	sufficient	-	
 integration.rubi_4_5_1_2_r42_nondegenerate	added	Or[IntegerQ[m], GtQ[a, 0]]	can have no value	not examined	
+integration.rubi_1_2_2_3_r98	all	GtQ[0, Multiply[c, Power[a, -1]]]; GtQ[a, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r98	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
+integration.rubi_7_2_4_r23	all	NeQ[Add[p, 1], 0]; EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[Multiply[-1, c], d2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_7_2_4_r23	*	-	exact	exact	
+integration.rubi_1_2_2_1_r6	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_1_r6	*	-	exact	exact	
+integration.rubi_1_2_2_1_r7	all	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_1_r7	added	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]	-	has no value	
+integration.rubi_1_2_2_1_r7	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
+integration.rubi_1_2_2_1_r7	*	-	exact	exact	
+integration.rubi_1_2_2_3_r68	all	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r68	added	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]	-	has no value	
+integration.rubi_1_2_2_3_r68	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
+integration.rubi_1_2_2_3_r68	*	-	exact	exact	
+integration.rubi_1_2_2_4_r94	all	NeQ[e, 0]; NeQ[Add[e, Multiply[Multiply[-1, d], Rt[Multiply[c, Power[a, -1]], 2]]], 0]; NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_4_r94	*	-	exact	exact	
+integration.rubi_1_2_2_4_r95	all	NeQ[e, 0]; NeQ[Add[e, Multiply[Multiply[-1, d], Rt[Multiply[c, Power[a, -1]], 2]]], 0]; NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_4_r95	*	-	exact	exact	
+integration.rubi_1_2_3_1_r11	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_1_r11	added	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]	-	has no value	
+integration.rubi_1_2_3_1_r11	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
+integration.rubi_1_2_3_1_r11	*	-	exact	exact	
+integration.rubi_1_2_3_3_r69	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_3_r69	added	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]	-	has no value	
+integration.rubi_1_2_3_3_r69	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
+integration.rubi_1_2_3_3_r69	*	-	exact	exact	
+integration.rubi_1_2_3_2_r33	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_2_r33	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
+integration.rubi_1_2_3_2_r33	*	-	exact	exact	
+integration.rubi_1_2_3_2_r34	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_2_r34	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
+integration.rubi_1_2_3_2_r34	*	-	exact	exact	
+integration.rubi_1_2_3_4_r109	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], GtQ[f, 0]]; NeQ[Rt[Multiply[a, c], 2], 0]; NeQ[Rt[Add[Multiply[Multiply[2, c], Rt[Multiply[a, c], 2]], Multiply[Multiply[-1, b], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_4_r109	*	-	exact	exact	
+integration.rubi_1_2_3_4_r111	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], GtQ[f, 0]]; NeQ[Rt[Multiply[a, c], 2], 0]; NeQ[Rt[Add[Multiply[Multiply[2, c], Rt[Multiply[a, c], 2]], Multiply[Multiply[-1, b], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_4_r111	*	-	exact	exact	
+integration.release4173_1_2_2_3_r72	all	Not[IntegerQ[p]]; Defined[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2]]; NeQ[c, 0]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[Multiply[-1, 1], Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_3_r72	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_3_r73	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_3_r73	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_3_r74	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_3_r74	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_3_r90	all	Not[IntegerQ[p]]; NeQ[Add[Multiply[Rt[Multiply[c, Power[a, -1]], 2], d], Multiply[-1, e]], 0]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_3_r90	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_3_r91	all	Not[IntegerQ[p]]; NeQ[Add[Multiply[Rt[Multiply[c, Power[a, -1]], 2], d], Multiply[-1, e]], 0]; Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_3_r91	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r61	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x. For c d² - b d e + a e² = 0 the result has the power 0^(p + 1/2), which has no value in fractional_powers/1, also for a positive integer p + 1/2.
+integration.release4173_1_2_2_4_r61	added	Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	has no value	has no value	
+integration.release4173_1_2_2_4_r61	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r62	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x. For c d² + a e² = 0 the result has the power 0^(p + 1/2), which has no value in fractional_powers/1, also for a positive integer p + 1/2.
+integration.release4173_1_2_2_4_r62	follows	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	yes	-	RUBI tests c/a > 0 and its pattern has e ≠ 0, so c d² + a e² ≠ 0.
+integration.release4173_1_2_2_4_r62	added	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	-	has no value	
+integration.release4173_1_2_2_4_r62	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r65	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x. For c d² - b d e + a e² = 0 the result has the power 0^(p + 1/2), which has no value in fractional_powers/1, also for a positive integer p + 1/2.
+integration.release4173_1_2_2_4_r65	added	Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	has no value	has no value	
+integration.release4173_1_2_2_4_r65	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r66	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x. For c d² + a e² = 0 the result has the power 0^(p + 1/2), which has no value in fractional_powers/1, also for a positive integer p + 1/2.
+integration.release4173_1_2_2_4_r66	follows	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	yes	-	RUBI tests c/a > 0 and its pattern has e ≠ 0, so c d² + a e² ≠ 0.
+integration.release4173_1_2_2_4_r66	added	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	-	has no value	
+integration.release4173_1_2_2_4_r66	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r69	all	Not[IntegerQ[p]]; NeQ[Add[Multiply[Rt[Multiply[c, Power[a, -1]], 2], d], Multiply[-1, e]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_4_r69	added	Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	has no value	has no value	
+integration.release4173_1_2_2_4_r69	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r70	all	Not[IntegerQ[p]]; NeQ[Add[Multiply[Rt[Multiply[c, Power[a, -1]], 2], d], Multiply[-1, e]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_4_r70	follows	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	yes	-	RUBI tests c/a > 0 and its pattern has e ≠ 0, so c d² + a e² ≠ 0.
+integration.release4173_1_2_2_4_r70	added	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	-	has no value	
+integration.release4173_1_2_2_4_r70	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r73	all	Not[IntegerQ[p]]; NeQ[Add[Multiply[Rt[Multiply[c, Power[a, -1]], 2], d], Multiply[-1, e]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_4_r73	added	Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	has no value	has no value	
+integration.release4173_1_2_2_4_r73	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_4_r74	all	Not[IntegerQ[p]]; NeQ[Add[Multiply[Rt[Multiply[c, Power[a, -1]], 2], d], Multiply[-1, e]], 0]; Defined[Power[Multiply[Multiply[-1, d], Power[e, -1]], Multiply[m, Power[2, -1]]]]; Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
+integration.release4173_1_2_2_4_r74	follows	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	yes	-	RUBI tests c/a > 0 and its pattern has e ≠ 0, so c d² + a e² ≠ 0.
+integration.release4173_1_2_2_4_r74	added	Defined[Power[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]	-	has no value	
+integration.release4173_1_2_2_4_r74	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_3_r96	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r96	*	-	exact	exact	
+integration.rubi_1_2_2_3_r97	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r97	*	-	exact	exact	
+integration.rubi_1_2_2_4_r90	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_4_r90	*	-	exact	exact	
+integration.rubi_1_2_2_4_r91	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_4_r91	*	-	exact	exact	
+integration.release4173_1_2_2_4_r87	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_4_r87	*	-	exact	exact	
+integration.release4173_1_2_2_4_r88	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_4_r88	*	-	exact	exact	
+integration.release4173_1_2_2_7_r19	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_7_r19	*	-	exact	exact	
+integration.release4173_1_2_2_7_r20	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_7_r20	*	-	exact	exact	
+integration.rubi_1_2_2_7_r33	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_7_r33	*	-	exact	exact	
+integration.rubi_1_2_2_7_r34	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_7_r34	*	-	exact	exact	
+integration.rubi_1_2_3_3_r60	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[e, 0]; Defined[Rt[Multiply[Multiply[2, d], e], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_3_r60	*	-	exact	exact	
+integration.rubi_1_2_3_3_r61	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; NeQ[a, 0]; NeQ[d, 0]; Defined[Rt[Multiply[Multiply[-2, d], e], 2]]	-	-	RUBI's tests only choose between rules. For c = 0 (then e = 0 and the integrand is constant) the formula also holds for some n2 other than 2 n.
+integration.rubi_1_2_3_3_r61	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_3_r60	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Rt[Add[Multiply[Multiply[2, d], Power[e, -1]], Multiply[Multiply[-1, b], Power[c, -1]]], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r60	*	-	exact	exact	
+integration.rubi_1_2_2_3_r61	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; NeQ[c, 0]; Defined[Rt[Multiply[Multiply[2, d], Power[e, -1]], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r61	added	Defined[Rt[Multiply[Multiply[2, d], Power[e, -1]], 2]]	-	has no value	
+integration.rubi_1_2_2_3_r61	*	-	exact	exact	
+integration.rubi_1_2_2_4_r84	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; NeQ[c, 0]; Defined[Rt[Multiply[Multiply[c, Power[e, -1]], Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]]], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_4_r84	*	-	exact	exact	
+integration.rubi_1_2_2_2_r23	all	Defined[Rt[Multiply[a, Power[c, -1]], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_2_r23	added	Defined[Rt[Multiply[a, Power[c, -1]], 2]]	-	has no value	
+integration.rubi_1_2_2_2_r23	*	-	exact	exact	
+integration.rubi_1_2_2_3_r67	all	NeQ[a, 0]; NeQ[c, 0]; Defined[Rt[Multiply[a, c], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r67	*	-	exact	exact	
+integration.rubi_1_2_3_3_r62	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; Defined[Power[Multiply[a, Power[c, -1]], Power[4, -1]]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_3_r62	added	Defined[Power[Multiply[a, Power[c, -1]], Power[4, -1]]]	-	has no value	
+integration.rubi_1_2_3_3_r62	*	-	exact	exact	
+integration.rubi_1_2_3_3_r63	all	Defined[Power[Multiply[c, Power[a, -1]], Power[6, -1]]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_3_3_r63	*	-	exact	exact	
+integration.release4173_1_2_2_3_r67	all	NeQ[e, 0]; NeQ[Add[e, Multiply[Multiply[-1, d], Rt[Multiply[c, Power[a, -1]], 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_3_r67	*	-	exact	exact	
+integration.release4173_1_2_2_3_r66	all	NeQ[e, 0]; NeQ[Add[e, Multiply[Multiply[-1, d], Rt[Multiply[c, Power[a, -1]], 2]]], 0]; Or[NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0], GeQ[Multiply[b, c], 0]]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_3_r66	*	-	exact	sufficient	Over ℂ the formula also holds for some other parameters with b ^ 2 = 4 a c.
+integration.rubi_2_3_r9	all	NeQ[Rt[Multiply[b, Log[F]], 2], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_2_3_r9	added	NeQ[Rt[Multiply[b, Log[F]], 2], 0]	has no value	has no value	
+integration.rubi_2_3_r9	*	-	exact	exact	
