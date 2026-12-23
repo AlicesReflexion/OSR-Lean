@@ -14,9 +14,16 @@ the values.  A sample counts as a failure only if it also fails with many more d
 small but not 0, such as a high power of a large base in a denominator, must not be read as 0.
 This is a test with samples, not a proof.  It needs mpmath.
 
+Too few points x can make an exact range look sufficient only, so a sample that seems to hold outside
+the conditions is tested at more points.  Inside the conditions the few points are enough, since
+there the rule is proved.
+
 The integrals that remain get random values that are not 0, new ones in each sample.  The result is
 linear in them, so a coefficient that contains x adds its derivative times such a value: a formula
 with a wrong coefficient of this kind fails here, although it would pass with the value 0.
+
+A rule with free functions such as v(x) is not tested, and the script says so; it must not be claimed
+exact by samples.
 
 Two rules that Lean proves over ℝ (SELF_TEST) are always run first, as a test of this script, and
 then a rule without the condition it needs (MUST_FAIL), whose formula must fail in every sample.
@@ -46,6 +53,11 @@ SELF_TEST = {"integration.rubi_6_7_8_r28": [("int", ("var", "p"))],
 MUST_FAIL = {"integration.rubi_4_1_0_3_r11": ("eq", ("app2", "add", ("var", "m"), ("var", "n")), ("int", 0))}
 # Points x on both sides of 0, and in several half periods of sin and cos.
 POINTS = ("0.37", "1.71", "-0.63", "2.6", "-2.3", "4.4", "-7.1")
+# Where the formula seems to hold outside the conditions, this many more points between -12.4 and
+# 12.4 are used: a few points can miss a combination of the signs of sin and cos.
+MORE_POINTS = 32
+# A range claimed exact with fewer samples than this outside it is reported as hardly tested.
+FEW = 10
 
 
 @contextlib.contextmanager
@@ -161,7 +173,7 @@ def holds(c, env, D: Domain) -> bool:
     u, v = us[0], us[-1]
     return {"ne": lambda: not near(u, v), "eq": lambda: near(u, v), "gt": lambda: D.lt(v, u),
             "ge": lambda: D.lt(v, u) or near(u, v), "int": lambda: is_int(u), "nint": lambda: not is_int(u),
-            "rat": lambda: True, "nrat": lambda: False}[c[0]]()
+            "rat": lambda: True, "nrat": lambda: False, "defined": lambda: True}[c[0]]()
 
 
 def formula(d, env, points, holes, D: Domain) -> bool | None:
@@ -206,6 +218,14 @@ def names(e, out: dict) -> dict:
         for a in e:
             names(a, out)
     return out
+
+
+def free_functions(e) -> set:
+    """The free functions v(x) in an expression, a condition, or a list of them."""
+    if isinstance(e, (tuple, list)):
+        own = {e[1]} if isinstance(e, tuple) and len(e) > 2 and e[0] == "fn" else set()
+        return own.union(*(free_functions(a) for a in e))
+    return set()
 
 
 def rule_data(rule: str, layout: dict, lists: tuple) -> dict:
@@ -261,6 +281,10 @@ def main() -> int:
         d = d | {"conditions": [*kept, *extra]}
         used = [d["body"], d["result"], *[list(c) for c in d["conditions"]], *[H for _, H in d["integrals"]]]
         holes = {h for h, _ in d["integrals"]}
+        if fs := free_functions(used):
+            print(f"{rule}: not tested, the functions {', '.join(sorted(fs))} are free; claimed {claims[0]}, {claims[1]}")
+            bad += "exact" in claims
+            continue
         vs = [v for v in names([u if isinstance(u, tuple) else list(u) for u in used], {}) if v != d["x"] and v not in holes]
         for D, claim in zip((Domain("real"), Domain("complex")), claims):
             if claim is None:
@@ -271,6 +295,7 @@ def main() -> int:
             if not D.real:
                 pool += [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
             points = [mp.mpf(s) for s in POINTS] + ([] if D.real else [mp.mpc("0.4", "0.9")])
+            more = [mp.mpf(rng.uniform(-12.4, 12.4)) for _ in range(MORE_POINTS)]
             for _ in range(a.samples):
                 env = {v: rng.choice(pool) for v in vs}
                 solve(d, env, D, rng)
@@ -282,6 +307,8 @@ def main() -> int:
                 if inside != ok:
                     with many_digits():
                         inside = all(holds(c, env, D) for c in d["conditions"])
+                if ok and not inside and not must_fail:
+                    ok = formula(d, env, more, values, D) is not False
                 count["ok" if inside else "outside"] += 1
                 if must_fail:
                     if inside and ok:
@@ -290,6 +317,8 @@ def main() -> int:
                 if inside != ok:
                     (wrong if inside else wider).append({v: mp.nstr(u, 4) for v, u in env.items()})
             print(f"{rule} {D.name}: {count['ok']} samples inside, {count['outside']} outside; claimed {claim}")
+            if claim == "exact" and count["outside"] < FEW:
+                print(f"  hardly tested: only {count['outside']} samples outside")
             for text, found in (("WRONG: fails inside", wrong),
                                 ("WRONG: this script accepts a false formula" if must_fail else "holds outside", wider)):
                 if found:
