@@ -2495,14 +2495,11 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -5039,7 +5036,6 @@ theorem rule25_fractional_real : rule25.HoldsF .real :=
 theorem rule25_fractional_complex : rule25.HoldsF .complex :=
   rubi4542r25_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1000000 in
 end
 
 section

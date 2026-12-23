@@ -744,7 +744,6 @@ end
 section
 open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1750000 in
 end
 
 section
@@ -2257,7 +2256,6 @@ theorem rule30_fractional_real : rule30.HoldsF .real :=
 theorem rule30_fractional_complex : rule30.HoldsF .complex :=
   rubi4121r30_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1750000 in
 /-- 4.1.2.1 #45: lowering `n` by 2. -/
 theorem r4121c45Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧

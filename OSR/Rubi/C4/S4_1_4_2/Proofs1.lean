@@ -115,7 +115,6 @@ open Lean.Parser.Tactic
 local macro "trigDomain" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) | grind -ring (ematch := 0))
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -125,7 +124,6 @@ open Lean.Parser.Tactic
 local macro "trigDomain" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) | grind -ring (ematch := 0))
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -333,7 +331,6 @@ open Lean.Parser.Tactic
 local macro "trigDomain" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) | grind -ring (ematch := 0))
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -343,7 +340,6 @@ open Lean.Parser.Tactic
 local macro "trigDomain" : tactic =>
   `(tactic| first | assumption | omega | (intro h; exfalso; omega) | grind -ring (ematch := 0))
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -1427,10 +1423,6 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 end
 
 section

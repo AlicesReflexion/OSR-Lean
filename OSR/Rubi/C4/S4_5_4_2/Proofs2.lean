@@ -781,7 +781,6 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-set_option maxHeartbeats 1000000 in
 end
 
 section
@@ -1381,7 +1380,6 @@ theorem rule26_fractional_real : rule26.HoldsF .real :=
 theorem rule26_fractional_complex : rule26.HoldsF .complex :=
   rubi4542r26_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1000000 in
 /-- 4.5.4.2 #27: raising `m` by 1 and lowering `n` by 1. -/
 theorem rubi4542r27Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (cotd : ∀ z, I.fnDefined .csc z → I.fnDefined .cot z)
