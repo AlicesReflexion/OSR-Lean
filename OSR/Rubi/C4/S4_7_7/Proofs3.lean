@@ -2,9 +2,11 @@ module
 
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_7.Stated2
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SharedIntegrals
 public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -83,6 +85,51 @@ theorem rule46_v2fractional_real : CRule.HoldsFX rule46.heads rule46 .real :=
 
 theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex :=
   ⟨by simp [Supported, rule46.heads], fun E _ => rule46_linear (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rule39_v2fractional_real : CRule.HoldsFX rule39.heads rule39 .real :=
+  ⟨by simp [Supported, rule39.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).2⟩
+
+theorem rule39_v2fractional_complex : CRule.HoldsFX rule39.heads rule39 .complex :=
+  ⟨by simp [Supported, rule39.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).2⟩
+
+theorem rule40_v2fractional_real : CRule.HoldsFX rule40.heads rule40 .real :=
+  ⟨by simp [Supported, rule40.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).2⟩
+
+theorem rule40_v2fractional_complex : CRule.HoldsFX rule40.heads rule40 .complex :=
+  ⟨by simp [Supported, rule40.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).2⟩
+
+theorem listRule45_v2fractional_real : CRule.HoldsFX listRule45.heads listRule45 .real :=
+  ⟨by simp [Supported, listRule45.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).1⟩
+
+theorem listRule45_v2fractional_complex : CRule.HoldsFX listRule45.heads listRule45 .complex :=
+  ⟨by simp [Supported, listRule45.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).1⟩
+
+theorem listRule46_v2fractional_real : CRule.HoldsFX listRule46.heads listRule46 .real :=
+  ⟨by simp [Supported, listRule46.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).1⟩
+
+theorem listRule46_v2fractional_complex : CRule.HoldsFX listRule46.heads listRule46 .complex :=
+  ⟨by simp [Supported, listRule46.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "f") (by decide) (by decide)
+      (by decide) hasDerivAt_multiple fun env Φ v => (shared_term "f" (by decide) env Φ v).1⟩
 
 end
 

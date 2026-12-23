@@ -2,9 +2,11 @@ module
 
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_6.Stated2
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SharedIntegrals
 public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -151,6 +153,71 @@ theorem rule27_v2fractional_real : CRule.HoldsFX rule27.heads rule27 .real :=
 
 theorem rule27_v2fractional_complex : CRule.HoldsFX rule27.heads rule27 .complex :=
   ⟨by simp [Supported, rule27.heads], fun E _ => rule27_linear (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rule14_v2fractional_real : CRule.HoldsFX rule14.heads rule14 .real :=
+  ⟨by simp [Supported, rule14.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).2⟩
+
+theorem rule14_v2fractional_complex : CRule.HoldsFX rule14.heads rule14 .complex :=
+  ⟨by simp [Supported, rule14.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).2⟩
+
+theorem rule15_v2fractional_real : CRule.HoldsFX rule15.heads rule15 .real :=
+  ⟨by simp [Supported, rule15.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).2⟩
+
+theorem rule15_v2fractional_complex : CRule.HoldsFX rule15.heads rule15 .complex :=
+  ⟨by simp [Supported, rule15.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).2⟩
+
+theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
+  ⟨by simp [Supported, rule17.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).2⟩
+
+theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
+  ⟨by simp [Supported, rule17.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).2⟩
+
+theorem listRule26_v2fractional_real : CRule.HoldsFX listRule26.heads listRule26 .real :=
+  ⟨by simp [Supported, listRule26.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).1⟩
+
+theorem listRule26_v2fractional_complex : CRule.HoldsFX listRule26.heads listRule26 .complex :=
+  ⟨by simp [Supported, listRule26.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).1⟩
+
+theorem listRule27_v2fractional_real : CRule.HoldsFX listRule27.heads listRule27 .real :=
+  ⟨by simp [Supported, listRule27.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).1⟩
+
+theorem listRule27_v2fractional_complex : CRule.HoldsFX listRule27.heads listRule27 .complex :=
+  ⟨by simp [Supported, listRule27.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).1⟩
+
+theorem listRule28_v2fractional_real : CRule.HoldsFX listRule28.heads listRule28 .real :=
+  ⟨by simp [Supported, listRule28.heads], fun E _ =>
+    shared_by_parts (PowerCalc.realWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).1⟩
+
+theorem listRule28_v2fractional_complex : CRule.HoldsFX listRule28.heads listRule28 .complex :=
+  ⟨by simp [Supported, listRule28.heads], fun E _ =>
+    shared_by_parts (PowerCalc.complexWith E) (fun env => env "d") (by decide) (by decide)
+      (by decide) hasDerivAt_linear_factor fun env Φ v => (shared_term "d" (by decide) env Φ v).1⟩
 
 end
 
