@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
