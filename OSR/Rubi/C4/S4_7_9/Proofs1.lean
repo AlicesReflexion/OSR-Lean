@@ -527,20 +527,20 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 theorem cosPowOverSin_holds [CharZero 𝕜] (I : Interp 𝕜)
     (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r)
     (hP : ∀ u, I.sin u ^ 2 + I.cos u ^ 2 = 1) :
-    AntiderivRecHolds I "x" rule9.conditions rule9.body rule9.result
-      rule9.integrals := by
+    AntiderivRecHolds I "x" rule9_nondegenerate.conditions rule9_nondegenerate.body rule9_nondegenerate.result
+      rule9_nondegenerate.integrals := by
   intro env hc t hF
-  have hgt := hc (.gt (.var "n") (.int 1)) (by simp [rule9])
+  have hgt := hc (.gt (.var "n") (.int 1)) (by simp [rule9_nondegenerate])
   have heq := hc (.eq (.app2 .add (.pow (.var "a") (.int 2))
-    (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rule9])
+    (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rule9_nondegenerate])
   rcases hkn : I.toInt? (env "n") with _ | n
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule9, Defined, eval, hkn] at h
+    simp [rule9_nondegenerate, Defined, eval, hkn] at h
   rcases hkm : I.toInt? (env "m") with _ | m
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule9, Defined, eval, hkm] at h
+    simp [rule9_nondegenerate, Defined, eval, hkm] at h
   have hn1 : 1 < n := Toolkit.int_gt hlt hkn 1 (by simpa [Cond.Holds, Defined, eval] using hgt.2.2)
   obtain ⟨j, rfl⟩ : ∃ j : ℕ, n = (j : ℤ) + 2 := ⟨(n - 2).toNat, by omega⟩
   have hab : env "a" ^ 2 = env "b" ^ 2 := by
@@ -548,11 +548,11 @@ theorem cosPowOverSin_holds [CharZero 𝕜] (I : Interp 𝕜)
     linear_combination heq
   have hn2 : I.toInt? (env "n" + -2) = some (j : ℤ) :=
     (I.toInt?_eq _ _).2 (by rw [Toolkit.eq_intCast_of_toInt hkn]; push_cast; ring)
-  have hD : ∀ w, Defined I (Function.update env "x" w) rule9.body →
+  have hD : ∀ w, Defined I (Function.update env "x" w) rule9_nondegenerate.body →
       (m < 0 → env "e" + env "f" * w ≠ 0) ∧
         env "a" + env "b" * I.sin (env "c" + env "d" * w) ≠ 0 := by
     intro w h
-    simp [rule9, Defined, eval, hkn, hkm, Toolkit.toInt_neg_one] at h
+    simp [rule9_nondegenerate, Defined, eval, hkn, hkm, Toolkit.toInt_neg_one] at h
     exact ⟨by tauto, by tauto⟩
   have hab0 : env "a" ≠ 0 ∧ env "b" ≠ 0 := by
     obtain ⟨-, hd⟩ := hD t hF.self_of_nhds
@@ -568,24 +568,24 @@ theorem cosPowOverSin_holds [CharZero 𝕜] (I : Interp 𝕜)
         exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
       exact hd (by rw [ha, hb]; ring)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule9, List.mem_cons, List.not_mem_nil, or_false] at hi
+  · simp only [rule9_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     filter_upwards [hF] with w hw
     obtain ⟨hm0, -⟩ := hD w hw
     rcases hi with rfl | rfl <;> simp [Defined, eval, hkm] <;>
       exact ⟨hm0, j, hn2, fun h => absurd h (by omega)⟩
   · exact Eventually.of_forall fun _ => by
-      simp [rule9, Defined, eval, recEnv, Toolkit.toInt_neg_one, hab0.1, hab0.2]
-  · simp only [rule9, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      simp [rule9_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, hab0.1, hab0.2]
+  · simp only [rule9_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hΦ
-    have hfun : (fun w => eval I (recEnv env (rule9.integrals.map (·.1)) Φ "x" w)
-        rule9.result) = fun w =>
+    have hfun : (fun w => eval I (recEnv env (rule9_nondegenerate.integrals.map (·.1)) Φ "x" w)
+        rule9_nondegenerate.result) = fun w =>
           1 * env "a" ^ (-1 : ℤ) * Φ "I1" w + -1 * 1 * env "b" ^ (-1 : ℤ) * Φ "I2" w := by
       funext w
-      simp [rule9, eval, recEnv, Toolkit.toInt_neg_one]
+      simp [rule9_nondegenerate, eval, recEnv, Toolkit.toInt_neg_one]
     rw [hfun]
     refine ((hΦ.1.const_mul _).add (hΦ.2.const_mul _)).congr_deriv ?_
     obtain ⟨-, hd⟩ := hD t hF.self_of_nhds
-    simp [rule9, eval, hkm, hkn, hn2, Toolkit.toInt_neg_one]
+    simp [rule9_nondegenerate, eval, hkm, hkn, hn2, Toolkit.toInt_neg_one]
     have := Toolkit.quot_core (P := (env "e" + env "f" * t) ^ m) j hab0.1 hab0.2 hd hab
       (hP (env "c" + env "d" * t))
     rw [show ((j : ℤ) + 2) = ((j + 2 : ℕ) : ℤ) by push_cast; ring]
@@ -593,30 +593,30 @@ theorem cosPowOverSin_holds [CharZero 𝕜] (I : Interp 𝕜)
     rw [← this]
     ring
 
-theorem rule9_real : rule9.Holds .real :=
+theorem rule9_nondegenerate_real : rule9_nondegenerate.Holds .real :=
   cosPowOverSin_holds Interp.real Interp.real_lt_rat fun u => Real.sin_sq_add_cos_sq u
 
-theorem rule9_complex : rule9.Holds .complex :=
+theorem rule9_nondegenerate_complex : rule9_nondegenerate.Holds .complex :=
   cosPowOverSin_holds Interp.complex Interp.complex_lt_rat fun u => Complex.sin_sq_add_cos_sq u
 
 /-- **4.7.9 #10.** -/
 theorem sinPowOverCos_holds [CharZero 𝕜] (I : Interp 𝕜)
     (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r)
     (hP : ∀ u, I.sin u ^ 2 + I.cos u ^ 2 = 1) :
-    AntiderivRecHolds I "x" rule10.conditions rule10.body rule10.result
-      rule10.integrals := by
+    AntiderivRecHolds I "x" rule10_nondegenerate.conditions rule10_nondegenerate.body rule10_nondegenerate.result
+      rule10_nondegenerate.integrals := by
   intro env hc t hF
-  have hgt := hc (.gt (.var "n") (.int 1)) (by simp [rule10])
+  have hgt := hc (.gt (.var "n") (.int 1)) (by simp [rule10_nondegenerate])
   have heq := hc (.eq (.app2 .add (.pow (.var "a") (.int 2))
-    (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rule10])
+    (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rule10_nondegenerate])
   rcases hkn : I.toInt? (env "n") with _ | n
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule10, Defined, eval, hkn] at h
+    simp [rule10_nondegenerate, Defined, eval, hkn] at h
   rcases hkm : I.toInt? (env "m") with _ | m
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule10, Defined, eval, hkm] at h
+    simp [rule10_nondegenerate, Defined, eval, hkm] at h
   have hn1 : 1 < n := Toolkit.int_gt hlt hkn 1 (by simpa [Cond.Holds, Defined, eval] using hgt.2.2)
   obtain ⟨j, rfl⟩ : ∃ j : ℕ, n = (j : ℤ) + 2 := ⟨(n - 2).toNat, by omega⟩
   have hab : env "a" ^ 2 = env "b" ^ 2 := by
@@ -624,11 +624,11 @@ theorem sinPowOverCos_holds [CharZero 𝕜] (I : Interp 𝕜)
     linear_combination heq
   have hn2 : I.toInt? (env "n" + -2) = some (j : ℤ) :=
     (I.toInt?_eq _ _).2 (by rw [Toolkit.eq_intCast_of_toInt hkn]; push_cast; ring)
-  have hD : ∀ w, Defined I (Function.update env "x" w) rule10.body →
+  have hD : ∀ w, Defined I (Function.update env "x" w) rule10_nondegenerate.body →
       (m < 0 → env "e" + env "f" * w ≠ 0) ∧
         env "a" + env "b" * I.cos (env "c" + env "d" * w) ≠ 0 := by
     intro w h
-    simp [rule10, Defined, eval, hkn, hkm, Toolkit.toInt_neg_one] at h
+    simp [rule10_nondegenerate, Defined, eval, hkn, hkm, Toolkit.toInt_neg_one] at h
     exact ⟨by tauto, by tauto⟩
   have hab0 : env "a" ≠ 0 ∧ env "b" ≠ 0 := by
     obtain ⟨-, hd⟩ := hD t hF.self_of_nhds
@@ -644,24 +644,24 @@ theorem sinPowOverCos_holds [CharZero 𝕜] (I : Interp 𝕜)
         exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
       exact hd (by rw [ha, hb]; ring)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule10, List.mem_cons, List.not_mem_nil, or_false] at hi
+  · simp only [rule10_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     filter_upwards [hF] with w hw
     obtain ⟨hm0, -⟩ := hD w hw
     rcases hi with rfl | rfl <;> simp [Defined, eval, hkm] <;>
       exact ⟨hm0, j, hn2, fun h => absurd h (by omega)⟩
   · exact Eventually.of_forall fun _ => by
-      simp [rule10, Defined, eval, recEnv, Toolkit.toInt_neg_one, hab0.1, hab0.2]
-  · simp only [rule10, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      simp [rule10_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, hab0.1, hab0.2]
+  · simp only [rule10_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hΦ
-    have hfun : (fun w => eval I (recEnv env (rule10.integrals.map (·.1)) Φ "x" w)
-        rule10.result) = fun w =>
+    have hfun : (fun w => eval I (recEnv env (rule10_nondegenerate.integrals.map (·.1)) Φ "x" w)
+        rule10_nondegenerate.result) = fun w =>
           1 * env "a" ^ (-1 : ℤ) * Φ "I1" w + -1 * 1 * env "b" ^ (-1 : ℤ) * Φ "I2" w := by
       funext w
-      simp [rule10, eval, recEnv, Toolkit.toInt_neg_one]
+      simp [rule10_nondegenerate, eval, recEnv, Toolkit.toInt_neg_one]
     rw [hfun]
     refine ((hΦ.1.const_mul _).add (hΦ.2.const_mul _)).congr_deriv ?_
     obtain ⟨-, hd⟩ := hD t hF.self_of_nhds
-    simp [rule10, eval, hkm, hkn, hn2, Toolkit.toInt_neg_one]
+    simp [rule10_nondegenerate, eval, hkm, hkn, hn2, Toolkit.toInt_neg_one]
     have := Toolkit.quot_core (P := (env "e" + env "f" * t) ^ m) j hab0.1 hab0.2 hd hab
       (by rw [add_comm]; exact hP (env "c" + env "d" * t))
     rw [show ((j : ℤ) + 2) = ((j + 2 : ℕ) : ℤ) by push_cast; ring]
@@ -669,10 +669,10 @@ theorem sinPowOverCos_holds [CharZero 𝕜] (I : Interp 𝕜)
     rw [← this]
     ring
 
-theorem rule10_real : rule10.Holds .real :=
+theorem rule10_nondegenerate_real : rule10_nondegenerate.Holds .real :=
   sinPowOverCos_holds Interp.real Interp.real_lt_rat fun u => Real.sin_sq_add_cos_sq u
 
-theorem rule10_complex : rule10.Holds .complex :=
+theorem rule10_nondegenerate_complex : rule10_nondegenerate.Holds .complex :=
   sinPowOverCos_holds Interp.complex Interp.complex_lt_rat fun u => Complex.sin_sq_add_cos_sq u
 
 end

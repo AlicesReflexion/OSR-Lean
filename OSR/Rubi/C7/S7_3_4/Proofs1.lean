@@ -100,23 +100,23 @@ set_option linter.unusedSimpArgs false
 
 /-- Definedness supplies the nonzero division parameters, including the scale
 of a negative monomial. The square equality alone would allow zero slopes. -/
-theorem rule2_real : rule2.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule2.conditions rule2.body rule2.result rule2.integrals
+theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
+  change AntiderivRecHolds Interp.real "x" rule2_nondegenerate.conditions rule2_nondegenerate.body rule2_nondegenerate.result rule2_nondegenerate.integrals
   intro env gs t source
-  have gi := gs _ (show rule2.conditions[0]! ∈ rule2.conditions by simp [rule2])
-  have gp := gs _ (show rule2.conditions[1]! ∈ rule2.conditions by simp [rule2])
-  have ge := gs _ (show rule2.conditions[2]! ∈ rule2.conditions by simp [rule2])
-  have gm := gs _ (show rule2.conditions[3]! ∈ rule2.conditions by simp [rule2])
-  norm_num [rule2, Cond.Holds, Defined, eval, Interp.real] at gi gp ge gm
+  have gi := gs _ (show rule2_nondegenerate.conditions[0]! ∈ rule2_nondegenerate.conditions by simp [rule2_nondegenerate])
+  have gp := gs _ (show rule2_nondegenerate.conditions[1]! ∈ rule2_nondegenerate.conditions by simp [rule2_nondegenerate])
+  have ge := gs _ (show rule2_nondegenerate.conditions[2]! ∈ rule2_nondegenerate.conditions by simp [rule2_nondegenerate])
+  have gm := gs _ (show rule2_nondegenerate.conditions[3]! ∈ rule2_nondegenerate.conditions by simp [rule2_nondegenerate])
+  norm_num [rule2_nondegenerate, Cond.Holds, Defined, eval, Interp.real] at gi gp ge gm
   obtain ⟨p,hp⟩ := gi
   rcases hm : intValue? (env "m") with _ | m
   · have hs := source.self_of_nhds
-    simp [rule2, Defined, eval, Interp.real,hm] at hs
+    simp [rule2_nondegenerate, Defined, eval, Interp.real,hm] at hs
   have em := (intValue?_eq _ _).1 hm
   have negm : 0 < m := by exact_mod_cast (show 0 < (m:ℝ) by rwa [←em])
   have hM : intValue? (env "m" + -1) = some (m-1) := (intValue?_eq _ _).2 (by rw [em]; push_cast;ring)
   have atT := source.self_of_nhds
-  norm_num [rule2, Defined,eval,Interp.real,hp,hm] at atT
+  norm_num [rule2_nondegenerate, Defined,eval,Interp.real,hp,hm] at atT
   have hc : env "c" ≠ 0 := by tauto
   have den : env "d"+env "e"*t ≠ 0 := by tauto
   have he : env "e" ≠ 0 := by
@@ -130,14 +130,14 @@ theorem rule2_real : rule2.Holds .real := by
   
   refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
   · intro j hj
-    simp only [rule2,List.mem_cons,List.not_mem_nil,or_false] at hj
+    simp only [rule2_nondegenerate,List.mem_cons,List.not_mem_nil,or_false] at hj
     rcases hj with rfl|rfl <;> filter_upwards [source] with z h <;>
-      norm_num [rule2,Defined,eval,Interp.real,hm,hM,hp] at h ⊢ <;> grind
+      norm_num [rule2_nondegenerate,Defined,eval,Interp.real,hm,hM,hp] at h ⊢ <;> grind
   · filter_upwards with z
-    norm_num [rule2,Defined,eval,recEnv,Interp.real,he,hd]
-  · have s₁ := slopes _ (show rule2.integrals[0]! ∈ rule2.integrals by simp [rule2])
-    have s₂ := slopes _ (show rule2.integrals[1]! ∈ rule2.integrals by simp [rule2])
-    norm_num [rule2,eval,recEnv,Interp.real,hM,hm,hp] at s₁ s₂ ⊢
+    norm_num [rule2_nondegenerate,Defined,eval,recEnv,Interp.real,he,hd]
+  · have s₁ := slopes _ (show rule2_nondegenerate.integrals[0]! ∈ rule2_nondegenerate.integrals by simp [rule2_nondegenerate])
+    have s₂ := slopes _ (show rule2_nondegenerate.integrals[1]! ∈ rule2_nondegenerate.integrals by simp [rule2_nondegenerate])
+    norm_num [rule2_nondegenerate,eval,recEnv,Interp.real,hM,hm,hp] at s₁ s₂ ⊢
     apply ((s₁.const_mul (env "f"*(env "e")⁻¹)).add (s₂.const_mul (env "d"*env "f"*(env "e")⁻¹)).neg).congr_deriv
     have scale : (env "f"*t)^(m-1)*(env "f"*t)=(env "f"*t)^m := by
       by_cases z:env "f"*t=0
@@ -149,23 +149,23 @@ theorem rule2_real : rule2.Holds .real := by
 
 /-- Definedness supplies the nonzero division parameters, including the scale
 of a negative monomial. The square equality alone would allow zero slopes. -/
-theorem rule6_real : rule6.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule6.conditions rule6.body rule6.result rule6.integrals
+theorem rule6_nondegenerate_real : rule6_nondegenerate.Holds .real := by
+  change AntiderivRecHolds Interp.real "x" rule6_nondegenerate.conditions rule6_nondegenerate.body rule6_nondegenerate.result rule6_nondegenerate.integrals
   intro env gs t source
-  have gi := gs _ (show rule6.conditions[0]! ∈ rule6.conditions by simp [rule6])
-  have gp := gs _ (show rule6.conditions[1]! ∈ rule6.conditions by simp [rule6])
-  have ge := gs _ (show rule6.conditions[2]! ∈ rule6.conditions by simp [rule6])
-  have gm := gs _ (show rule6.conditions[3]! ∈ rule6.conditions by simp [rule6])
-  norm_num [rule6, Cond.Holds, Defined, eval, Interp.real] at gi gp ge gm
+  have gi := gs _ (show rule6_nondegenerate.conditions[0]! ∈ rule6_nondegenerate.conditions by simp [rule6_nondegenerate])
+  have gp := gs _ (show rule6_nondegenerate.conditions[1]! ∈ rule6_nondegenerate.conditions by simp [rule6_nondegenerate])
+  have ge := gs _ (show rule6_nondegenerate.conditions[2]! ∈ rule6_nondegenerate.conditions by simp [rule6_nondegenerate])
+  have gm := gs _ (show rule6_nondegenerate.conditions[3]! ∈ rule6_nondegenerate.conditions by simp [rule6_nondegenerate])
+  norm_num [rule6_nondegenerate, Cond.Holds, Defined, eval, Interp.real] at gi gp ge gm
   obtain ⟨p,hp⟩ := gi
   rcases hm : intValue? (env "m") with _ | m
   · have hs := source.self_of_nhds
-    simp [rule6, Defined, eval, Interp.real,hm] at hs
+    simp [rule6_nondegenerate, Defined, eval, Interp.real,hm] at hs
   have em := (intValue?_eq _ _).1 hm
   have negm : m < -1 := by exact_mod_cast (show (m:ℝ) < -1 by rwa [←em])
   have hM : intValue? (env "m" + 1) = some (m+1) := (intValue?_eq _ _).2 (by rw [em]; push_cast;ring)
   have atT := source.self_of_nhds
-  norm_num [rule6, Defined,eval,Interp.real,hp,hm] at atT
+  norm_num [rule6_nondegenerate, Defined,eval,Interp.real,hp,hm] at atT
   have hc : env "c" ≠ 0 := by tauto
   have den : env "d"+env "e"*t ≠ 0 := by tauto
   have he : env "e" ≠ 0 := by
@@ -179,14 +179,14 @@ theorem rule6_real : rule6.Holds .real := by
   have hf : env "f" ≠ 0 := by grind
   refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
   · intro j hj
-    simp only [rule6,List.mem_cons,List.not_mem_nil,or_false] at hj
+    simp only [rule6_nondegenerate,List.mem_cons,List.not_mem_nil,or_false] at hj
     rcases hj with rfl|rfl <;> filter_upwards [source] with z h <;>
-      norm_num [rule6,Defined,eval,Interp.real,hm,hM,hp] at h ⊢ <;> grind
+      norm_num [rule6_nondegenerate,Defined,eval,Interp.real,hm,hM,hp] at h ⊢ <;> grind
   · filter_upwards with z
-    norm_num [rule6,Defined,eval,recEnv,Interp.real,he,hd,hf]
-  · have s₁ := slopes _ (show rule6.integrals[0]! ∈ rule6.integrals by simp [rule6])
-    have s₂ := slopes _ (show rule6.integrals[1]! ∈ rule6.integrals by simp [rule6])
-    norm_num [rule6,eval,recEnv,Interp.real,hM,hm,hp] at s₁ s₂ ⊢
+    norm_num [rule6_nondegenerate,Defined,eval,recEnv,Interp.real,he,hd,hf]
+  · have s₁ := slopes _ (show rule6_nondegenerate.integrals[0]! ∈ rule6_nondegenerate.integrals by simp [rule6_nondegenerate])
+    have s₂ := slopes _ (show rule6_nondegenerate.integrals[1]! ∈ rule6_nondegenerate.integrals by simp [rule6_nondegenerate])
+    norm_num [rule6_nondegenerate,eval,recEnv,Interp.real,hM,hm,hp] at s₁ s₂ ⊢
     apply ((s₁.const_mul ((env "d")⁻¹)).add (s₂.const_mul (env "e"*((env "f")⁻¹*(env "d")⁻¹))).neg).congr_deriv
     have scale : (env "f"*t)^(m+1)=(env "f"*t)^m*(env "f"*t) := zpow_add_one₀ (by simp;grind) _
     rw [scale]

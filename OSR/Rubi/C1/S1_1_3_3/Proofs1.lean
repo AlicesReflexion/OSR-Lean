@@ -1871,16 +1871,6 @@ end OSR.Rubi.S1_1_3_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_complex : OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePowerNondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower, OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePowerNondegenerate, OSR.Toolkit.Statements.Helpers.detBC, OSR.Toolkit.Statements.Helpers.integrationRec_v, OSR.Toolkit.Statements.Helpers.integrationRec_add, OSR.Toolkit.Statements.Helpers.integrationRec_mul]) (by simp)
-    OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePowerNondegenerate_complex
-
-theorem OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_real : OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePowerNondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower, OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePowerNondegenerate, OSR.Toolkit.Statements.Helpers.detBC, OSR.Toolkit.Statements.Helpers.integrationRec_v, OSR.Toolkit.Statements.Helpers.integrationRec_add, OSR.Toolkit.Statements.Helpers.integrationRec_mul]) (by simp)
-    OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePowerNondegenerate_real
-
 theorem OSR.Rubi.S1_1_3_3.rule18_fractional_complex : OSR.Rubi.S1_1_3_3.rule18.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_3_3.rule18_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_3_3.rule18, OSR.Rubi.S1_1_3_3.rule18_nondegenerate, OSR.Toolkit.r1133c18]) (by simp)
