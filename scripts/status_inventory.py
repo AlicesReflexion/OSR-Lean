@@ -493,6 +493,13 @@ def only_with(counted: list[dict], extra: dict[tuple[str, str], str], d: str) ->
     return "; or: ".join(dict.fromkeys(proofs)) if proofs and all(proofs) else ""
 
 
+def variant_only(counted: list[dict], extra: dict[tuple[str, str], str], d: str) -> bool:
+    """Whether the rule itself is proved on part of the domain, and only a variant with an extra
+    condition on all of it."""
+    asks = [(r.get(d), extra.get((r["id"], d), "")) for r in counted]
+    return ("pd", "") in asks and all(more for status, more in asks if status in ("p", "pv"))
+
+
 def load_ranges(path: pathlib.Path = ROOT / "data" / "condition-ranges.tsv") -> dict[str, dict[str, str]]:
     """Rule id -> {"R": "exact" or "sufficient", "C": ...}, from its row for the whole rule.
     "sufficient, no sample outside" counts as "sufficient"."""
@@ -508,6 +515,14 @@ def uses_symbol(x, cd: str, name: str) -> bool:
     if isinstance(x, dict):
         return (x.get("cd") == cd and x.get("name") == name) or any(uses_symbol(v, cd, name) for v in x.values())
     return isinstance(x, list) and any(uses_symbol(v, cd, name) for v in x)
+
+
+def on_part_of_domain(rule: dict, status: str) -> str:
+    """The status over ℝ: "pd" for a proof of a rule that leaves out the points where a function of
+    its result has no real value."""
+    if status in ("p", "pv") and uses_symbol(rule.get("conditions"), "osr1", "off_cut_real"):
+        return "pd"
+    return status
 
 
 def load_special_points(path: pathlib.Path = ROOT / "data" / "complex-special-points.tsv") -> set[tuple[str, str]]:
@@ -627,8 +642,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 exponent_classes[d][cls] += 1
                 if cls == "free":
                     status[d] = INTEGER_ONLY[status[d]]
-        if status["R"] in ("p", "pv") and uses_symbol(rule.get("conditions"), "osr1", "off_cut_real"):
-            status["R"] = "pd"
+        status["R"] = on_part_of_domain(rule, status["R"])
         check_examined(rule, status)
         recs_of[node].append({
             "id": rule["id"].removeprefix("integration."),
@@ -664,7 +678,10 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                     st = "b"
                 rec[d] = st
                 rec["t" + d] = v.get("theorem", "")
-            check_examined(by_id.get(rule["id"], rule), rec)
+            stated = by_id.get(rule["id"], rule)
+            if "R" in rec:
+                rec["R"] = on_part_of_domain(stated, rec["R"])
+            check_examined(stated, rec)
             recs_of[node].append(rec)
     why_of = {}
     for x in report["not_migrated"]:
@@ -707,7 +724,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         if counted:
             for d in "RC":
                 row[d] = max((r[d] for r in counted if d in r), key=RANK.__getitem__)
-                if any(r.get("ext") and r.get(d) in ("p", "pv") for r in counted):
+                if any(r.get("ext") and r.get(d) in ("p", "pv", "pd") for r in counted):
                     row["x" + d] = 1
                 if any(r.get("ext") and r.get(d) == "r" for r in counted):
                     row["xr" + d] = 1
@@ -715,6 +732,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                         row[d] = "r"
                 elif any(r.get("ext") and r.get(d) == "b" for r in counted) and row[d] == "u":
                     row[d] = "b"
+                if row[d] in ("p", "pv") and variant_only(counted, extra, d):
+                    row[d] = "pd"
             row["g"] = {d: found for d in "RC" if row[d] in ("p", "pv") and (
                 found := min((r["g"][d] for r in counted if d in r.get("g", {})), default=""))}
             # Every proof asks for more than RUBI's rule does: it is of a variant with a further condition,
