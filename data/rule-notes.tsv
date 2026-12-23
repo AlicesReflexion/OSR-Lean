@@ -4498,8 +4498,8 @@
 =4497	strengthened: the condition p ∈ ℤ is appended. Otherwise the result has no value where the integrand can have one: the base of a power with exponent p is negative over ℝ where the hyperbolic cotangent is positive. In samples over ℝ the formula never held where only this fails.
 =4498	corrected: the result has f/g^n for the list's f/e^n, because (g x)^(m + n) = g^n x^n (g x)^m. Conditions: n is an integer or g > 0. Over ℝ, g^n has no value otherwise; over ℂ the condition is only known to be sufficient. RUBI's other tests only choose between rules.
 =4499	branch cut left out: the integrand has a value where the argument of its logarithm is a negative real number, but the principal logarithm is not continuous there, so the result has no derivative. The result jumps there (checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is necessary for general parameters.
-=4500	branch cut left out: the result contains ln(x), which has no value over R for x < 0 and is not continuous over C on the negative real axis, although the integrand has a value there. The result jumps there (checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is necessary for general parameters. For a = 0 the logarithm drops out and over C nothing need be left out: see the variant zero_constant.  For a != 0 the result jumps by 2 pi i a on the whole cut, for all b and c, since its other terms are analytic there; so the two together give the exact range.
-=4501	special case: a = 0, where the logarithm drops out of the result. Over ℂ no point is left out, unlike in the rule itself; together the two give the exact range over ℂ.
+=4500	branch cut left out: the result contains ln(x), which has no value over R for x < 0 and is not continuous over C on the negative real axis, although the integrand has a value there. The result jumps there (checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is necessary for general parameters. For a = 0 the logarithm drops out and over C nothing need be left out: see the variant zero_constant.  For a != 0 the result jumps by 2 pi i a on the whole cut, for all b and c, since its other terms are analytic there (an argument by hand, not proved in Lean); by it the two together give the exact range.
+=4501	special case: a = 0, where the logarithm drops out of the result. Over ℂ no point is left out, unlike in the rule itself; by an argument by hand (see the note of the rule), not proved in Lean, the two together give the exact range over ℂ.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -15089,15 +15089,15 @@ integration.rubi_6_7_7_r13_nondegenerate	=4484
 integration.rubi_6_7_7_r14_nondegenerate	=4484
 integration.rubi_7_3_1_r93_corrected	=4485
 integration.rubi_7_3_4_r73_corrected	=4485
-integration.rubi_3_5_r24_differentiable	=4488	=4491	=4480
-integration.rubi_5_3_7_r67_differentiable	=4488	=4491	=4483
-integration.rubi_5_3_7_r68_differentiable	=4488	=4491	=4483
-integration.rubi_5_1_6_r38_differentiable	=4488	=4491	=4487
-integration.rubi_5_1_6_r39_differentiable	=4488	=4491	=4487
-integration.rubi_7_1_6_r17_differentiable	=4488	=4491
-integration.rubi_7_2_6_r22_differentiable	=4488	=4491	=4487
-integration.rubi_7_3_4_misc_r65_differentiable	=4488	=4491
-integration.rubi_7_3_4_misc_r66_differentiable	=4488	=4491
+integration.rubi_3_5_r24_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S3_5.rule31_differentiable_necessary).	=4480
+integration.rubi_5_3_7_r67_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_3_7.rule69_differentiable_necessary).	=4483
+integration.rubi_5_3_7_r68_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_3_7.rule70_differentiable_necessary).	=4483
+integration.rubi_5_1_6_r38_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_1_6.rule38_differentiable_necessary).	=4487
+integration.rubi_5_1_6_r39_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S5_1_6.rule39_differentiable_necessary).	=4487
+integration.rubi_7_1_6_r17_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_1_6.rule17_differentiable_necessary).
+integration.rubi_7_2_6_r22_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_2_6.rule22_differentiable_necessary).	=4487
+integration.rubi_7_3_4_misc_r65_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_3_7.rule67_differentiable_necessary).
+integration.rubi_7_3_4_misc_r66_differentiable	=4488	condition: it is exact: the rule holds for a function u if and only if it is satisfied (proved in Lean: OSR.Rubi.S7_3_7.rule68_differentiable_necessary).
 integration.rubi_3_5_r27_differentiable	=4488	=4492	=4480
 integration.rubi_5_3_7_r69_differentiable	=4488	=4492	=4483
 integration.rubi_5_3_7_r70_differentiable	=4488	=4492	=4483

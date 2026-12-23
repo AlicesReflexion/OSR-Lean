@@ -247,6 +247,15 @@ proof that the rule already has over ℝ, if that proof is written for any
 interpretation with the usual laws (`LogCalc`, `ArctanCalc`, `PolyLogCalc`), and
 gives the statement over ℂ off the cuts.
 
+**Rules with a function `u`.** If the argument of `ln` is an arbitrary function `u`, a constant `u = -1`
+is on the cut everywhere, and the guards rightly reject the rule. Such a rule is stated as a variant with
+two more conditions, `osr1#differentiable[u]` and `osr1#nonconstant[u]`: `u` is not constant near any point
+near which it is defined (`OSR/Heads/Nonconstant`). It speaks of every open set, because `max(0, x) - 1` is
+constant on a part of the line only. The guards then follow: over ℂ a differentiable `u` that is not
+constant has a nonzero derivative at the other points near each point (`Varies.of_nonconstant`); over ℝ
+`frequently_mem_Ioo` and `frequently_lt` give an interval that remains (`OSR/Toolkit/Nonconstant`). The
+condition is sufficient, not necessary: the rule also holds for a constant `u` whose value is not left out.
+
 ### The condition "has a value"
 
 `Cond.defined a` (`osr1#defined(a)`) says that `a` is defined, and nothing about
@@ -560,6 +569,7 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 `OSR/Heads/GCD` (`arith1#gcd`), `OSR/Heads/Binomial` (`combinat1#binomial`),
 `OSR/Heads/Comparison` (`osr1#agree`, `osr1#apart`, `osr1#above`,
 `osr1#differentiable`, `osr1#piecewiseLinear`),
+`OSR/Heads/Nonconstant` (`osr1#nonconstant`, provisional name),
 `OSR/Heads/Gamma` (`hypergeo0#gamma`). The `rubi1` and `osr1` names are
 new content dictionaries for Rubi's helpers and OSR's predicates; OpenMath
 has no standard symbol for them.

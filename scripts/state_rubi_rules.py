@@ -240,7 +240,8 @@ _NO_VALUE = (" There the new integral has no value by the definition of arctanh,
              "necessary.")
 _LN_X_ZERO = _JUMPS + (" For a = 0 the logarithm drops out and over C nothing need be left out: see the variant "
               "zero_constant.  For a != 0 the result jumps by 2 pi i a on the whole cut, for all b and "
-              "c, since its other terms are analytic there; so the two together give the exact range.")
+              "c, since its other terms are analytic there (an argument by hand, not proved in Lean); by it the "
+              "two together give the exact range.")
 BRANCH_CUTS = {
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),

@@ -36,7 +36,8 @@ def rule1 : CRule where
 noncomputable def rule1.heads : List OSR.HeadSem := [OSR.Heads.polyLog]
 
 /-- `rule1` for `a = 0`, where the result has no logarithm and no point need be left out over ℂ.
-With `rule1` this is the exact range: for `a ≠ 0` the result jumps by `2 π i a` on the cut. -/
+With `rule1` this is the exact range: for `a ≠ 0` the result jumps by `2 π i a` on the cut (an argument
+by hand, not proved in Lean). -/
 def rule1_zero_constant : CRule where
   id := "integration.rubi_7_3_1_u_r3_zero_constant"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:3"
   shape := .antideriv; x := "x"
@@ -72,7 +73,8 @@ def rule2 : CRule where
 noncomputable def rule2.heads : List OSR.HeadSem := [OSR.Heads.polyLog]
 
 /-- `rule2` for `a = 0`, where the result has no logarithm and no point need be left out over ℂ.
-With `rule2` this is the exact range: for `a ≠ 0` the result jumps by `2 π i a` on the cut. -/
+With `rule2` this is the exact range: for `a ≠ 0` the result jumps by `2 π i a` on the cut (an argument
+by hand, not proved in Lean). -/
 def rule2_zero_constant : CRule where
   id := "integration.rubi_7_3_1_u_r4_zero_constant"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:4"
   shape := .antideriv; x := "x"
