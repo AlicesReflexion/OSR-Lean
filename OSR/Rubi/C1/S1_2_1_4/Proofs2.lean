@@ -713,4 +713,38 @@ theorem rule35_listRule18Section1_2_1_5_fractional_complex : rule35_listRule18Se
 
 end
 
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule32_linear [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule32.conditions rule32.body rule32.result rule32.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule32, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "f" = f at *
+  obtain ⟨hr, hq⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h2q := mul_ne_zero two_ne_zero hq
+  refine ⟨by tauto, by tauto, ?_⟩
+  generalize I.root (d + f * x ^ 2) 2 = s at *
+  generalize I.root ((c * d + -1 * a * f) ^ 2 + b ^ 2 * d * f) 2 = q at *
+  clear h2q
+  obtain ⟨hp, hs⟩ := mul_ne_zero_iff.1 h2
+  field_simp
+  ring
+
+theorem rule32_fractional_real : rule32.HoldsF .real := rule32_linear Laws.real
+
+theorem rule32_fractional_complex : rule32.HoldsF .complex := rule32_linear Laws.complex
+
+end
+
 end OSR.Rubi.S1_2_1_4

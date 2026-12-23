@@ -31,8 +31,10 @@ theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real := by
     K.pow_neg_one, Interp.withExt, Interp.real, intValue?_two_real,
     intValue?_neg_one_real] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨⟨-, hdc⟩, hc, he, ha, -, hd0, -⟩ := hcs
-  have hdc : d * c⁻¹ < 0 := hdc.resolve_right (by simp [hd0, hc.ne'])
+  obtain ⟨⟨-, hdc⟩, hc, he, ha⟩ := hcs
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    simp at hdc
   have hq : 0 < √(-(d * c⁻¹)) := Real.sqrt_pos.2 (by linarith)
   have hq2 : √(-(d * c⁻¹)) ^ 2 = -(d * c⁻¹) := Real.sq_sqrt (by linarith)
   generalize √(-(d * c⁻¹)) = q at *

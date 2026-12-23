@@ -72,6 +72,7 @@ def rule13 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "r") (.int 0),
     .ne (.var "s") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.var "r"))), (.app2 .mul (.var "i") (.pow (.app2 .mul (.var "j") (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.var "t"))) (.var "u")))]
   priority := 203606
   description := "RUBI 3.2.3 #18"
   provenance := migratedList "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:18" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#18"

@@ -167,19 +167,3 @@ theorem OSR.Rubi.S5_3_7.rule52_real : OSR.Rubi.S5_3_7.rule52.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule52_nondegenerate) rfl []
     (by simp [OSR.Rubi.S5_3_7.rule52, OSR.Rubi.S5_3_7.rule52_nondegenerate, OSR.Toolkit.weightedCotCothNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
     OSR.Rubi.S5_3_7.rule52_nondegenerate_real
-
-theorem OSR.Rubi.S5_3_7.rule51_real : OSR.Rubi.S5_3_7.rule51.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule51_nondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_7.rule51, OSR.Rubi.S5_3_7.rule51_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "m")) (by simp [OSR.Rubi.S5_3_7.rule51])
-      have h1 := h (.gt (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule51])
-      have h2 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule51])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_7.rule51_nondegenerate_real

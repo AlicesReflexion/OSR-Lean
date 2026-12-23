@@ -225,25 +225,20 @@ theorem listRule62_nondegenerate_v2fractional_complex : CRule.HoldsFX listRule62
   ⟨appellF1_supported_complex, fun E hE => listRule62_nondegenerate_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
     (AppellF1Calc.complex (by simp [listRule62_nondegenerate.heads, listRule62.heads]) hE)⟩
 
-theorem rule76_nondegenerate_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
+theorem rule76_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
     (H : AppellF1Calc I P F Off) :
-    AntiderivHoldsUnderF I P "x" rule76_nondegenerate.conditions rule76_nondegenerate.body rule76_nondegenerate.result := by
+    AntiderivHoldsUnderF I P "x" rule76.conditions rule76.body rule76.result := by
   intro env hcs t hF
-  simp [rule76_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, H.head, H.dom, I.toInt?_eq,
+  simp [rule76, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, H.head, H.dom, I.toInt?_eq,
     K.pow_neg_one] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "e" = e, env "f" = f, env "p" = p at *
-  have hm : ∀ k : ℤ, m ≠ k := by tauto
-  have hl : I.lt 0 (b * (b * c + -(a * d))⁻¹) := by tauto
-  have l0 := (H.inv_pos _ hl).2
-  have b0 : b ≠ 0 := by tauto
-  have hC : b * c + -(a * d) ≠ 0 := fun h => right_ne_zero_of_mul l0 (by rw [h, inv_zero])
-  have hD : b * e + -(a * f) ≠ 0 := by tauto
+  obtain ⟨h1, h2, ⟨j, hj⟩, h4, h5, b0, hC, hD⟩ := hcs
+  have l0 : b * (b * c + -(a * d))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hC)
   have L0 : b * (b * e + -(a * f))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hD)
-  have hp := H.exponent (l := b * (b * e + -(a * f))⁻¹) (p := p) (.inl hcs.2.2.1) (by tauto)
-  have hn := H.exponent (p := n) (.inr hl) (.inl hcs.2.1)
-  have hB : ¬NonposInt (m + 1) :=
-    Hyp2F1Calc.not_nonposInt_of fun k h => hm (k - 1) (by push_cast; linear_combination h)
-  have hm1 : m + 1 ≠ 0 := fun h => hm (-1) (by push_cast; linear_combination h)
+  have hn := H.exponent (h1.imp_right (·.2)) h2
+  have hp := H.exponent (l := b * (b * e + -(a * f))⁻¹) (.inl ⟨j, hj⟩) (.inr h4)
+  have hB : ¬NonposInt (m + 1) := h5.elim (fun h => Hyp2F1Calc.not_nonposInt_of h) (H.pos _)
+  have hm1 : m + 1 ≠ 0 := fun h => hB ⟨0, by simpa using h⟩
   obtain ⟨⟨hF1, hF2⟩, hF4⟩ := hF
   have p2 := hF2.self_of_nhds
   have p4 := hF4.self_of_nhds
@@ -257,7 +252,6 @@ theorem rule76_nondegenerate_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
       linear_combination -(mul_inv_cancel₀ hD))
   obtain ⟨o₁, d₁, n₁, e₁⟩ := s1 t p2
   obtain ⟨o₂, d₂, n₂, e₂⟩ := s2 t p4
-  obtain ⟨j, hj⟩ := hcs.2.2.1
   have q0 : P.powDefined b (p + 1) ∧ P.pow b (p + 1) = b ^ j * b := by
     have e : p + 1 = ((j + 1 : ℤ) : 𝕜) := by rw [hj]; push_cast; ring
     rw [e, K.pow_int, zpow_add_one₀ b0]
@@ -287,33 +281,28 @@ theorem rule76_nondegenerate_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
   generalize P.pow (b * (b * c + -(a * d))⁻¹) n = M at *
   field_simp
 
-theorem rule76_nondegenerate_v2fractional_real : CRule.HoldsFX rule76_nondegenerate.heads rule76_nondegenerate .real :=
-  ⟨appellF1_supported_real, fun E hE => rule76_nondegenerate_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E)
-    (AppellF1Calc.real (by simp [rule76_nondegenerate.heads, rule76.heads]) hE)⟩
+theorem rule76_v2fractional_real : CRule.HoldsFX rule76.heads rule76 .real :=
+  ⟨appellF1_supported_real, fun E hE => rule76_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E)
+    (AppellF1Calc.real (by simp [rule76.heads]) hE)⟩
 
-theorem rule76_nondegenerate_v2fractional_complex : CRule.HoldsFX rule76_nondegenerate.heads rule76_nondegenerate .complex :=
-  ⟨appellF1_supported_complex, fun E hE => rule76_nondegenerate_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
-    (AppellF1Calc.complex (by simp [rule76_nondegenerate.heads, rule76.heads]) hE)⟩
+theorem rule76_v2fractional_complex : CRule.HoldsFX rule76.heads rule76 .complex :=
+  ⟨appellF1_supported_complex, fun E hE => rule76_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
+    (AppellF1Calc.complex (by simp [rule76.heads]) hE)⟩
 
-theorem listRule64_nondegenerate_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
+theorem listRule64_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
     (H : AppellF1Calc I P F Off) :
-    AntiderivHoldsUnderF I P "x" listRule64_nondegenerate.conditions listRule64_nondegenerate.body listRule64_nondegenerate.result := by
+    AntiderivHoldsUnderF I P "x" listRule64.conditions listRule64.body listRule64.result := by
   intro env hcs t hF
-  simp [listRule64_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, H.head, H.dom, I.toInt?_eq,
+  simp [listRule64, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, H.head, H.dom, I.toInt?_eq,
     K.pow_neg_one] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "e" = e, env "f" = f, env "p" = p at *
-  have hm : ∀ k : ℤ, m ≠ k := by tauto
-  have hl : I.lt 0 (b * (b * c + -(a * d))⁻¹) := by tauto
-  have l0 := (H.inv_pos _ hl).2
-  have b0 : b ≠ 0 := by tauto
-  have hC : b * c + -(a * d) ≠ 0 := fun h => right_ne_zero_of_mul l0 (by rw [h, inv_zero])
-  have hD : b * e + -(a * f) ≠ 0 := by tauto
+  obtain ⟨h1, h2, ⟨j, hj⟩, h4, h5, b0, hC, hD⟩ := hcs
+  have l0 : b * (b * c + -(a * d))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hC)
   have L0 : b * (b * e + -(a * f))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hD)
-  have hp := H.exponent (l := b * (b * e + -(a * f))⁻¹) (p := p) (.inl hcs.2.2.1) (by tauto)
-  have hn := H.exponent (p := n) (.inr hl) (.inl hcs.2.1)
-  have hB : ¬NonposInt (m + 1) :=
-    Hyp2F1Calc.not_nonposInt_of fun k h => hm (k - 1) (by push_cast; linear_combination h)
-  have hm1 : m + 1 ≠ 0 := fun h => hm (-1) (by push_cast; linear_combination h)
+  have hn := H.exponent (h1.imp_right (·.2)) h2
+  have hp := H.exponent (l := b * (b * e + -(a * f))⁻¹) (.inl ⟨j, hj⟩) (.inr h4)
+  have hB : ¬NonposInt (m + 1) := h5.elim (fun h => Hyp2F1Calc.not_nonposInt_of h) (H.pos _)
+  have hm1 : m + 1 ≠ 0 := fun h => hB ⟨0, by simpa using h⟩
   obtain ⟨⟨hF1, hF2⟩, hF4⟩ := hF
   have p2 := hF2.self_of_nhds
   have p4 := hF4.self_of_nhds
@@ -327,7 +316,6 @@ theorem listRule64_nondegenerate_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
       linear_combination -(mul_inv_cancel₀ hD))
   obtain ⟨o₁, d₁, n₁, e₁⟩ := s1 t p2
   obtain ⟨o₂, d₂, n₂, e₂⟩ := s2 t p4
-  obtain ⟨j, hj⟩ := hcs.2.2.1
   have q0 : P.powDefined b (p + 1) ∧ P.pow b (p + 1) = b ^ j * b := by
     have e : p + 1 = ((j + 1 : ℤ) : 𝕜) := by rw [hj]; push_cast; ring
     rw [e, K.pow_int, zpow_add_one₀ b0]
@@ -357,13 +345,13 @@ theorem listRule64_nondegenerate_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
   generalize P.pow (b * (b * c + -(a * d))⁻¹) n = M at *
   field_simp
 
-theorem listRule64_nondegenerate_v2fractional_real : CRule.HoldsFX listRule64_nondegenerate.heads listRule64_nondegenerate .real :=
-  ⟨appellF1_supported_real, fun E hE => listRule64_nondegenerate_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E)
-    (AppellF1Calc.real (by simp [listRule64_nondegenerate.heads, listRule64.heads]) hE)⟩
+theorem listRule64_v2fractional_real : CRule.HoldsFX listRule64.heads listRule64 .real :=
+  ⟨appellF1_supported_real, fun E hE => listRule64_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E)
+    (AppellF1Calc.real (by simp [listRule64.heads]) hE)⟩
 
-theorem listRule64_nondegenerate_v2fractional_complex : CRule.HoldsFX listRule64_nondegenerate.heads listRule64_nondegenerate .complex :=
-  ⟨appellF1_supported_complex, fun E hE => listRule64_nondegenerate_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
-    (AppellF1Calc.complex (by simp [listRule64_nondegenerate.heads, listRule64.heads]) hE)⟩
+theorem listRule64_v2fractional_complex : CRule.HoldsFX listRule64.heads listRule64 .complex :=
+  ⟨appellF1_supported_complex, fun E hE => listRule64_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
+    (AppellF1Calc.complex (by simp [listRule64.heads]) hE)⟩
 
 theorem rule78_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
     (H : AppellF1Calc I P F Off) :
@@ -372,19 +360,13 @@ theorem rule78_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
   simp [rule78, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, H.head, H.dom, I.toInt?_eq,
     K.pow_neg_one] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "e" = e, env "f" = f, env "p" = p at *
-  have hm : ∀ k : ℤ, m ≠ k := by tauto
-  have hl : I.lt 0 (b * (b * c + -(a * d))⁻¹) := by tauto
-  have l0 := (H.inv_pos _ hl).2
-  have b0 : b ≠ 0 := by tauto
-  have hC : b * c + -(a * d) ≠ 0 := fun h => right_ne_zero_of_mul l0 (by rw [h, inv_zero])
-  have hL : I.lt 0 (b * (b * e + -(a * f))⁻¹) := by tauto
-  have L0 := (H.inv_pos _ hL).2
-  have hD : b * e + -(a * f) ≠ 0 := fun h => right_ne_zero_of_mul L0 (by rw [h, inv_zero])
-  have hp := H.exponent (p := p) (.inr hL) (.inl hcs.2.2.1)
-  have hn := H.exponent (p := n) (.inr hl) (.inl hcs.2.1)
-  have hB : ¬NonposInt (m + 1) :=
-    Hyp2F1Calc.not_nonposInt_of fun k h => hm (k - 1) (by push_cast; linear_combination h)
-  have hm1 : m + 1 ≠ 0 := fun h => hm (-1) (by push_cast; linear_combination h)
+  obtain ⟨h1, h2, h3, h4, h5, b0, hC, hD⟩ := hcs
+  have l0 : b * (b * c + -(a * d))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hC)
+  have L0 : b * (b * e + -(a * f))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hD)
+  have hn := H.exponent (h1.imp_right (·.2)) h2
+  have hp := H.exponent (h3.imp_right (·.2)) h4
+  have hB : ¬NonposInt (m + 1) := h5.elim (fun h => Hyp2F1Calc.not_nonposInt_of h) (H.pos _)
+  have hm1 : m + 1 ≠ 0 := fun h => hB ⟨0, by simpa using h⟩
   obtain ⟨⟨hF1, hF2⟩, hF4⟩ := hF
   have p2 := hF2.self_of_nhds
   have p4 := hF4.self_of_nhds
@@ -430,19 +412,13 @@ theorem listRule66_holdsF (K : PowerCalc I P) (A : PowerAlg I P)
   simp [listRule66, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, H.head, H.dom, I.toInt?_eq,
     K.pow_neg_one] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "e" = e, env "f" = f, env "p" = p at *
-  have hm : ∀ k : ℤ, m ≠ k := by tauto
-  have hl : I.lt 0 (b * (b * c + -(a * d))⁻¹) := by tauto
-  have l0 := (H.inv_pos _ hl).2
-  have b0 : b ≠ 0 := by tauto
-  have hC : b * c + -(a * d) ≠ 0 := fun h => right_ne_zero_of_mul l0 (by rw [h, inv_zero])
-  have hL : I.lt 0 (b * (b * e + -(a * f))⁻¹) := by tauto
-  have L0 := (H.inv_pos _ hL).2
-  have hD : b * e + -(a * f) ≠ 0 := fun h => right_ne_zero_of_mul L0 (by rw [h, inv_zero])
-  have hp := H.exponent (p := p) (.inr hL) (.inl hcs.2.2.1)
-  have hn := H.exponent (p := n) (.inr hl) (.inl hcs.2.1)
-  have hB : ¬NonposInt (m + 1) :=
-    Hyp2F1Calc.not_nonposInt_of fun k h => hm (k - 1) (by push_cast; linear_combination h)
-  have hm1 : m + 1 ≠ 0 := fun h => hm (-1) (by push_cast; linear_combination h)
+  obtain ⟨h1, h2, h3, h4, h5, b0, hC, hD⟩ := hcs
+  have l0 : b * (b * c + -(a * d))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hC)
+  have L0 : b * (b * e + -(a * f))⁻¹ ≠ 0 := mul_ne_zero b0 (inv_ne_zero hD)
+  have hn := H.exponent (h1.imp_right (·.2)) h2
+  have hp := H.exponent (h3.imp_right (·.2)) h4
+  have hB : ¬NonposInt (m + 1) := h5.elim (fun h => Hyp2F1Calc.not_nonposInt_of h) (H.pos _)
+  have hm1 : m + 1 ≠ 0 := fun h => hB ⟨0, by simpa using h⟩
   obtain ⟨⟨hF1, hF2⟩, hF4⟩ := hF
   have p2 := hF2.self_of_nhds
   have p4 := hF4.self_of_nhds

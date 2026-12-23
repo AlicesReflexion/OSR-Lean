@@ -107,9 +107,7 @@ def rule45 : CRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.gt (.int 0) (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))),
     .gt (.var "c") (.int 0),
-    .gt (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .gt (.var "a") (.int 0)]
   priority := 200502
   description := "RUBI 1.1.3.3 #41"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:41" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#41"
@@ -127,9 +125,7 @@ def rule46 : CRule where
   conditions := [.gt (.int 0) (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))),
     .gt (.var "c") (.int 0),
     .gt (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.pow (.var "d") (.int (-1))))) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "a") (.int 0)]
   priority := 200503
   description := "RUBI 1.1.3.3 #42"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:42" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#42"
@@ -166,9 +162,7 @@ def rule51 : CRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.gt (.int 0) (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))),
     .gt (.var "c") (.int 0),
-    .gt (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .gt (.var "a") (.int 0)]
   priority := 200508
   description := "RUBI 1.1.3.3 #46"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:46" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#46"
@@ -185,10 +179,7 @@ def rule52 : CRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.gt (.int 0) (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))),
     .gt (.var "c") (.int 0),
-    .gt (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.pow (.var "d") (.int (-1))))) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .gt (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.pow (.var "d") (.int (-1))))) (.int 0)]
   priority := 200509
   description := "RUBI 1.1.3.3 #47"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:47" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#47"

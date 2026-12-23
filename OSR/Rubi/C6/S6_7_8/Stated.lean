@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -218,9 +219,13 @@ def rule51 : CRule where
   independent := ["a", "b"]
   conditions := [.ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "b") (.var "x"))]
   priority := 11960
   description := "RUBI 6.7.8 #47"
   provenance := Toolkit.Statements.Helpers.integrationRec166_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:47" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#47"
+
+/-- The heads `rule51` uses, with their registered meanings. -/
+noncomputable def rule51.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #48 -/
 def rule52 : CRule where
@@ -232,9 +237,13 @@ def rule52 : CRule where
   independent := ["a", "b"]
   conditions := [.ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "b") (.var "x"))]
   priority := 11967
   description := "RUBI 6.7.8 #48"
   provenance := Toolkit.Statements.Helpers.integrationRec166_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:48" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#48"
+
+/-- The heads `rule52` uses, with their registered meanings. -/
+noncomputable def rule52.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #49 -/
 def rule53 : CRule where

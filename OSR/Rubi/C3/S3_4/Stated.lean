@@ -132,33 +132,38 @@ abbrev Helpers.logBinExpr : Expr :=
 /-- `Int[Log[c (d + e x^n)^p], x] := x Log[c (d + e x^n)^p]
 - e n p Int[x^n/(d + e x^n), x]`. -/
 def rule2_logPowerBinomial : CRule where
-  id := "integration.log_power_binomial"; legacyId := some s!"{Helpers.logBin}:1"
-  shape := .antiderivRec; x := "x"
-  body := Helpers.logBinExpr
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.integrationRec_x Helpers.logBinExpr) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "e")) (Toolkit.Statements.Helpers.integrationRec_v "n")) (Toolkit.Statements.Helpers.integrationRec_v "p")) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "n")) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "d") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "e") (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "n"))))))]
+  id := "integration.log_power_binomial"
+  legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:1"
+  shape := .antiderivRec
+  x := "x"
+  body := (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))
+  result := (.app2 .add (.app2 .mul (.var "x") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "n")) (.var "p")) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   conditions := [.ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
-  independent := ["c", "d", "e", "n", "p"]; priority := 350
+  independent := ["c", "d", "e", "n", "p"]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
+  priority := 350
   description := "Integration by parts of log(c (d + e x^n)^p)"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.logBin}:1" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#1"
 
+/-- The heads `rule2_logPowerBinomial` uses, with their registered meanings. -/
+noncomputable def rule2_logPowerBinomial.heads : List OSR.HeadSem := []
+
 /-- `Int[(f x)^m (a + b Log[c (d + e x^n)^p]), x]`, by parts, for `m ≠ -1`. -/
 def rule10_powerLogBinomial : CRule where
-  id := "integration.power_log_binomial"; legacyId := some s!"{Helpers.logBin}:7"
-  shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (.pow (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") Toolkit.Statements.Helpers.integrationRec_x) (Toolkit.Statements.Helpers.integrationRec_v "m")) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "a") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Helpers.logBinExpr))
-  result := Toolkit.Statements.Helpers.integrationRec_add
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.pow (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") Toolkit.Statements.Helpers.integrationRec_x) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1))) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "a") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") Helpers.logBinExpr)))
-      (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1)))))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "b")) (Toolkit.Statements.Helpers.integrationRec_v "e")) (Toolkit.Statements.Helpers.integrationRec_v "n")) (Toolkit.Statements.Helpers.integrationRec_v "p"))
-      (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1))))) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "n") (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (.int 1))))
-    (.pow (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") Toolkit.Statements.Helpers.integrationRec_x) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "m") (.int 1)))) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "d") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "e") (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "n"))))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]; conditions := [.ne (Toolkit.Statements.Helpers.integrationRec_v "m") (.int (-1)),
+  id := "integration.power_log_binomial"
+  legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:7"
+  shape := .antiderivRec
+  x := "x"
+  body := (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "n")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
+  conditions := [.ne (.var "m") (.int (-1)),
     .ne (.var "f") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0),
@@ -167,9 +172,13 @@ def rule10_powerLogBinomial : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 470
   description := "Integration by parts of (f x)^m (a + b log(c (d + e x^n)^p))"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.logBin}:7" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#7"
+
+/-- The heads `rule10_powerLogBinomial` uses, with their registered meanings. -/
+noncomputable def rule10_powerLogBinomial.heads : List OSR.HeadSem := []
 
 end
 
@@ -261,9 +270,13 @@ def rule37_logPowerLogBinomialOverX : CRule where
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p"))), (.app2 .mul (.var "f") (.pow (.var "x") (.var "q")))]
   priority := 560
   description := "integration.log_power_log_binomial_over_x"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:27" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#27"
+
+/-- The heads `rule37_logPowerLogBinomialOverX` uses, with their registered meanings. -/
+noncomputable def rule37_logPowerLogBinomialOverX.heads : List OSR.HeadSem := []
 
 end
 

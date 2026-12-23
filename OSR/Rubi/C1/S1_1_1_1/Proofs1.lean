@@ -49,6 +49,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.LiteralSubstitution
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -869,7 +870,7 @@ theorem rule28_fractional_complex : rule28.HoldsF .complex :=
   r1111c28_holdsF Interp.complex PowerExt.complex PowerCalc.complex Section1_1_1_1.PowerLaws.complex
 
 /-- The common power of `x` in 2 terms moves into the power of `e x`. -/
-theorem r1111c11_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+theorem r1111c11_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (L : Toolkit.PowerLaws I P) :
     AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result
       rule11.integrals := by
@@ -912,7 +913,7 @@ theorem rule11_fractional_complex : rule11.HoldsF .complex :=
   r1111c11_holdsF Interp.complex PowerExt.complex PowerCalc.complex Section1_1_1_1.PowerLaws.complex
 
 /-- The common power of `x` in 3 terms moves into the power of `e x`. -/
-theorem r1111c12_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+theorem r1111c12_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (L : Toolkit.PowerLaws I P) :
     AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result
       rule12.integrals := by
@@ -959,7 +960,7 @@ theorem rule12_fractional_complex : rule12.HoldsF .complex :=
   r1111c12_holdsF Interp.complex PowerExt.complex PowerCalc.complex Section1_1_1_1.PowerLaws.complex
 
 /-- The common power of `x` in 4 terms moves into the power of `e x`. -/
-theorem r1111c13_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+theorem r1111c13_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (L : Toolkit.PowerLaws I P) :
     AntiderivRecHoldsF I P "x" rule13.conditions rule13.body rule13.result
       rule13.integrals := by

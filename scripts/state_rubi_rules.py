@@ -285,6 +285,12 @@ _ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, 
 _3_1, _3_3, _3_4 = ("3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p", "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p",
                     "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p")
 _7_3 = "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+_3_2 = "3 Logarithms/3.2"
+_3_2_1, _3_2_3 = (f"{_3_2}.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p",
+                  f"{_3_2}.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s")
+_LN_RATIO = "Multiply[e, Power[Multiply[Add[a, Multiply[b, x]], Power[Add[c, Multiply[d, x]], -1]], n]]"
+_LN_PRODUCT = ("Multiply[e, Power[Multiply[f, Power[Add[a, Multiply[b, x]], p], "
+               "Power[Add[c, Multiply[d, x]], q]], r]]")
 _LN_LINEAR = "Multiply[c, Power[Add[d, Multiply[e, x]], n]]"
 _LN_LINEAR_2 = "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"
 _LN_LINEAR_3 = "Multiply[h, Power[Add[f, Multiply[g, x]], m]]"
@@ -292,20 +298,36 @@ _LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
 # Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
 _LN_BODIES = [
     ([_CXN], ["rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:3",
-              *(f"rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:{n}" for n in (3, 5, 6)),
+              *(f"rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:{n}" for n in (1, 3, 4, 5, 6)),
               *(f"rubi:{_3_1}:{n}" for n in (2, 5, 10, 11, 12, 13, 22)), f"rubi@{RELEASE}:{_3_1}.m:7",
               *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (3, 6, 8, 9)),
               *(f"rubi:3 Logarithms/3.5 Miscellaneous logarithms:{n}" for n in (16, 21, 23)),
               f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:8",
-              *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (1, 6, 7, 9, 10))]),
+              *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (1, 5, 6, 7, 9, 10))]),
     ([_CXN, "Multiply[f, Power[x, r]]"], ["rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:28"]),
     (["Multiply[d, Power[Add[e, Multiply[f, Power[x, m]]], r]]", _CXN],
      ["rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:33"]),
-    ([_LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (10, 12, 22, 34)), f"rubi@{RELEASE}:{_3_3}.m:44"]),
+    ([_LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (7, 10, 12, 22, 34, 39)), f"rubi@{RELEASE}:{_3_3}.m:44"]),
     (["Multiply[f, Power[x, m]]", _LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (27, 31)), f"rubi@{RELEASE}:{_3_3}.m:34"]),
+    ([_LN_LINEAR, "Multiply[f, Power[x, m]]"], [f"rubi:{_3_3}:{n}" for n in (29, 30)]),
     (["Multiply[c, Power[Add[d, Multiply[e, Power[x, -1]]], p]]"], [f"rubi:{_3_4}:2"]),
     ([_LN_LINEAR, _LN_LINEAR_2], [f"rubi:{_3_3}:35", *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (45, 55))]),
-    ([_LN_BINOMIAL], [*(f"rubi:{_3_4}:{n}" for n in (3, 9, 14)), *(f"rubi@{RELEASE}:{_3_4}.m:{n}" for n in (2, 4, 12))]),
+    ([_LN_BINOMIAL], [*(f"rubi:{_3_4}:{n}" for n in (1, 3, 7, 9, 14)),
+                      *(f"rubi@{RELEASE}:{_3_4}.m:{n}" for n in (2, 4, 12))]),
+    ([_LN_BINOMIAL, "Multiply[f, Power[x, q]]"], [f"rubi:{_3_4}:27"]),
+    ([_LN_RATIO], [f"rubi:{_3_2_1}:{n}" for n in (1, 13)]),
+    (["Multiply[e, Power[Add[a, Multiply[b, x]], n], Power[Add[c, Multiply[d, x]], mn]]"],
+     [f"rubi:{_3_2_1}:{n}" for n in (2, 14)]),
+    ([_LN_PRODUCT], [f"rubi:{_3_2_3}:{n}" for n in (2, 4, 7)]),
+    ([_LN_PRODUCT, "Multiply[i, Power[Add[g, Multiply[h, x]], n]]"], [f"rubi:{_3_2_3}:8"]),
+    ([_LN_PRODUCT, "Multiply[i, Power[Multiply[j, Power[Add[g, Multiply[h, x]], t]], u]]"], [f"rubi:{_3_2_3}:18"]),
+    (["Multiply[c, Power[Log[Multiply[d, Power[x, n]]], p]]", "Multiply[d, Power[x, n]]"],
+     [*(f"rubi:3 Logarithms/3.5 Miscellaneous logarithms:{n}" for n in (1, 3)),
+      f"rubi@{RELEASE}:3 Logarithms/3.5 Miscellaneous logarithms.m:3"]),
+    ([f"Add[a, Multiply[b, Power[Power[F, Multiply[e, {_CDX}]], n]]]"],
+     [f"rubi@{RELEASE}:2 Exponentials/2.3 Miscellaneous exponentials.m:95"]),
+    (["Multiply[b, x]"], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
+                          for n in (47, 48)]),
     ([_LN_LINEAR_3], [
         *(f"rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:{n}" for n in (29, 30)),
         f"rubi@{RELEASE}:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m:41",
@@ -329,13 +351,28 @@ _ARCTAN_BODIES = [
                  *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (39, 63, 79, 83, 105))]),
     ([_SQUARE_INVERSE], [*(f"rubi:{_533}:{n}" for n in (10, 12)),
                          *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104))]),
-    (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:60"]),
+    (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
+                                                             for n in (55, 60)]),
+    (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:13"]),
+    *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:{n}"])
+      for f, n in (("Tanh", 47), ("Coth", 49))),
+    (["Add[1, Power[Add[c, Multiply[d, x]], 2]]"], [f"rubi:{_5_3}5.3.5 u (a+b arctan(c+d x))^p:7"]),
+    (["Add[1, Power[Power[Add[c, Multiply[d, x]], -1], 2]]"], [f"rubi:{_5_3}5.3.5 u (a+b arctan(c+d x))^p:8"]),
     ([_SQUARE_INVERSE, _SQUARE], [f"rubi:{_534}:126"]),
     ([_SQUARE, _SQUARE_INVERSE], [f"rubi:{_534}:127"]),
-    (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_532}:15", f"rubi:{_533}:15",
+    (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_532}:5", f"rubi:{_532}:15", f"rubi:{_533}:15",
                                                          f"rubi@{RELEASE}:{_533}.m:17"]),
-    (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_532}:16", f"rubi:{_533}:16"]),
+    (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_532}:6", f"rubi:{_532}:16", f"rubi:{_533}:16"]),
 ]
+_SHIFTED = ("Multiply[2, c, Add[d, Multiply[e, x]], "
+            "Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]")
+_SHIFTED_WHY = ("the second logarithm in the result has no value over ℝ where its argument is negative and is not "
+                "continuous over ℂ where it is a negative real number, although the integrand has a value there.")
+_SHIFTED_JUMP = (" So over ℝ the result has a value exactly on what is kept. Over ℂ it jumps there by "
+                 "2 pi i (a - b w)^{p}/e with tanh(w) = c d/e (checked numerically at 12 random points, not proved in Lean), "
+                 "so the exclusion is necessary unless a = b w.")
+_ONE_LOG_JUMPS = (" The new integral is continuous there and the logarithm has the factor e/(2 c), so the result jumps by "
+                  "pi i e/c, which is never 0 (an argument by hand, not proved in Lean): the range is exact.")
 _LOG_OF_POWER = f"Multiply[d, Add[a, Multiply[b, Log[{_CXN}]]]]"
 _SHIFTED_POWER = ("the integrand contains ln(c x^n), which is not continuous where c x^n is a negative real number, and the "
                   "result and the new integral contain (e x)^(b d n), which is not continuous where e x is a negative "
@@ -421,6 +458,16 @@ BRANCH_CUTS = {
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
+    f"rubi:{_534}:144": (
+        [], ["Add[f, Multiply[g, Power[x, 2]]]", _SQUARE], "ln(z) has a value where z is a negative real number, and arctan(z) "
+        "where 1 + z^2 is one, but they are not continuous there, and the integrand contains both.", _INTEGRAND_JUMPS),
+    **{f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:{n}": (
+        [_SHIFTED], [_SHIFTED], _SHIFTED_WHY, _SHIFTED_JUMP.format(p=p)) for n, p in ((13, 2), (15, 3))},
+    **{f"rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:{n}": (
+        [], [f"{f}[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]"],
+        f"the logarithm of {f}[a + b x + c x^2] in the result has a value where its argument is a negative real number, but "
+        "it is not continuous there, and the integrand has a value there.", _ONE_LOG_JUMPS)
+       for f, n in (("Cosh", 3), ("Sinh", 4))},
     "rubi:8 Special functions/8.3 Exponential integral functions:22": (
         [], [_CXN, "Multiply[e, x]"], _SHIFTED_POWER, _SHIFT_JUMPS),
     "rubi:8 Special functions/8.6 Gamma functions:20": (
@@ -2176,7 +2223,7 @@ def lean_cond(c) -> str:
     k = c[0]
     if k == "or":
         return f".or ({lean_cond(c[1])}) ({lean_cond(c[2])})"
-    if k in ("int", "nint", "rat", "nrat"):
+    if k in ("int", "nint", "rat", "nrat", "defined"):
         return f".{k} {lean_expr(c[1])}"
     if k == "pred":
         return f".pred {omsym(c[1])} {lean_str(c[2])} {lean_args(c[3])} {lean_args(c[4])}"
@@ -2330,6 +2377,7 @@ def findings_v2(rule: dict) -> list[str]:
     stmt = ("v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX "
             "under fractional_powers/1) with the head list `<rule>.heads`")
     stmt += (" (" + and_list(heads) + ")" if heads else
+             " (empty: a condition says only that a term has a value)" if "'defined'" in str(rule["conditions"]) else
              " (empty: only function metavariables)" if rule["funcs"] or not rule.get("excluded") else
              " (empty: the rule only leaves out points)")
     if rule["domains"] != ["real", "complex"]:
@@ -2728,8 +2776,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("int", conv(t[1], ctx, False))
         if t[0] == "Not" and t[1][0] == "IntegerQ":
             return ("nint", conv(t[1][1], ctx, False))
-        if t[0] == "Defined":  # `.eq u u` until there is a condition for it
-            return ("eq", conv(t[1], ctx, False), conv(t[1], ctx, False))
+        if t[0] == "Defined":
+            return ("defined", conv(t[1], ctx, False))
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
                 "LtQ": ("gt", b, a), "LeQ": ("ge", b, a)}[t[0]]
@@ -2739,6 +2787,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
+    if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
+        d["v2"], d["heads"] = True, []
     return d
 
 
@@ -2777,7 +2827,8 @@ def open_math(t) -> dict:
     if h == "Defined":
         return om("defined", args[0])
     return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
-               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root"}[h], *args)
+               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
+               "Log": "ln"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
@@ -2826,10 +2877,18 @@ def check_added(rule: str, rows: list, stated: list, rubi: list, marked: set) ->
                                  f"{domain}): it needs a row \"added\" or \"follows\"")
 
 
+ONLY_CHOOSE = "RUBI's tests only choose between rules"
+
+
 def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> list[str]:
     """The notes of a rule for its rows in data/condition-ranges.tsv."""
     out = []
+    added = [r for r in rows if r[0] == "added"]
+    where = "over ℂ " if added and all(r[2] == "-" for r in added) else ""
     for test, stated, real, complex_, why in rows:
+        if added:
+            why = why.replace(ONLY_CHOOSE + ".", f"{ONLY_CHOOSE}, but {where}they do not imply every "
+                              "condition that the formula needs.")
         if test == "added":
             out += added_notes(stated, real, complex_)
             continue
@@ -2845,7 +2904,7 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
                 own = why if why.startswith(f"Over {name}") or not why.startswith("Over ") and (
                     value == "exact" or other != "exact") else ""
                 if value == "exact" and unconditional:
-                    out.append(f"range over {name}: exact, the statement has no condition. {own}")
+                    out.append(f"range over {name}: holds for all parameters where both sides have a value. {own}")
                 elif value == NO_SAMPLE:
                     out.append(f"range over {name}: sufficient; no sample outside the condition.")
                 elif value == "exact" and why.startswith("Lean proves both directions"):
@@ -2885,6 +2944,20 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
 
 
+def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
+    """Give a rule its (empty) list of heads: Cond.defined is a core v2 construct, so the rule is
+    proved by CRule.HoldsFX."""
+    whole = files.get(path) or path.read_text(encoding="utf-8")
+    if re.search(rf"def {re.escape(name)}\.heads\b", whole):
+        return
+    end = whole.index("\n\n", re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule", whole, re.M).start())
+    whole = (whole[:end] + f"\n\n/-- The heads `{name}` uses, with their registered meanings. -/\n"
+             f"noncomputable def {name}.heads : List OSR.HeadSem := []" + whole[end:])
+    if "import OSR.HeadSemantics\n" not in whole:
+        whole = whole.replace("public import ", "public import OSR.HeadSemantics\npublic import ", 1)
+    files[path] = whole
+
+
 def ranged_files(files: dict, layout: list[list[str]]) -> None:
     """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
     rows = {c[0]: c for c in layout}
@@ -2913,6 +2986,8 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         if flat(old) != flat(new):
             whole = files.get(path) or path.read_text(encoding="utf-8")
             files[path] = whole.replace(text, text.replace(old, new))
+        if "'defined'" in str(keep):
+            with_heads(files, path, rows[i][4].rsplit(".", 1)[-1])
         gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])

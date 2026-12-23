@@ -1047,16 +1047,6 @@ end OSR.Rubi.S6_7_8
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S6_7_8.rule51_real : OSR.Rubi.S6_7_8.rule51.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_8.rule51_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_8.rule51, OSR.Rubi.S6_7_8.rule51_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_8.rule51_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_8.rule52_real : OSR.Rubi.S6_7_8.rule52.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_8.rule52_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_8.rule52, OSR.Rubi.S6_7_8.rule52_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_8.rule52_nondegenerate_real
-
 theorem OSR.Rubi.S6_7_8.rule53_fractional_real : OSR.Rubi.S6_7_8.rule53.HoldsF .real :=
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S6_7_8.rule53_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
     (by simp [OSR.Rubi.S6_7_8.rule53, OSR.Rubi.S6_7_8.rule53_nondegenerate]) (by
