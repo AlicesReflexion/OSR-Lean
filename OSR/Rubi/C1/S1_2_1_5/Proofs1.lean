@@ -163,16 +163,6 @@ open OSR OSR.Calculus Filter Topology
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.IntegrationNum1.Helpers (migrated)
 
@@ -325,44 +315,6 @@ def rule19_nondegenerate : CRule where
   priority := 9113
   description := "rubi_1_2_1_6_r9 with NeQ[e, 0]; NeQ[f, 0] (numerically checked)"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:9" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q.m#9"
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-/-- Linearity: `(g + h x)(…) = g (…) + h x (…)`. -/
-theorem splitQuadratic_holds (I : Interp 𝕜) :
-    AntiderivRecHolds I "x" rule23.conditions rule23.body rule23.result
-      rule23.integrals := by
-  intro env _ t hF
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule23, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl
-    · filter_upwards [hF] with w hw
-      simp only [rule23, Defined] at hw ⊢
-      exact ⟨hw.1.2, hw.2⟩
-    · filter_upwards [hF] with w hw
-      simp only [rule23, Defined] at hw ⊢
-      exact ⟨⟨trivial, hw.1.2⟩, hw.2⟩
-  · exact Eventually.of_forall fun _ => by simp [rule23, Defined]
-  · simp only [rule23, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
-      forall_eq] at hΦ
-    obtain ⟨h1, h2⟩ := hΦ
-    have hfun : (fun w => eval I (recEnv env (rule23.integrals.map (·.1)) Φ "x" w)
-        rule23.result) = fun w => env "g" * Φ "I1" w + env "h" * Φ "I2" w := by
-      funext w
-      simp [rule23, eval, recEnv]
-    rw [hfun]
-    refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule23, eval]
-    ring
-
-theorem rule23_real : rule23.Holds .real := splitQuadratic_holds Interp.real
-
-theorem rule23_complex : rule23.Holds .complex :=
-  splitQuadratic_holds Interp.complex
 
 end
 
@@ -2191,11 +2143,6 @@ theorem rule19_nondegenerate_complex : rule19_nondegenerate.Holds .complex :=
 end
 
 section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
@@ -2465,11 +2412,6 @@ theorem rule31_fractional_real : rule31.HoldsF .real :=
 
 theorem rule31_fractional_complex : rule31.HoldsF .complex :=
   rubi1216r21_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-
-end
-
-section
-open OSR OSR.Calculus
 
 end
 
@@ -3376,30 +3318,3 @@ end
 
 end OSR.Rubi.S1_2_1_5
 
-namespace OSR.Rubi.S1_2_1_5
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule23_linear [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule23.conditions rule23.body
-      rule23.result rule23.integrals := by
-  refine L.linear (by decide) fun env _ x hF => ?_
-  simp only [rule23, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
-    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
-    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
-    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
-    one_ne_zero, neg_eq_zero] at hF ⊢
-  generalize env "g" = g, env "h" = h, env "a" = a, env "c" = c, env "p" = p, env "d" = d,
-      env "f" = f, env "q" = q at *
-  refine ⟨by tauto, ?_⟩
-  ring
-
-theorem rule23_fractional_real : rule23.HoldsF .real := rule23_linear Laws.real
-
-theorem rule23_fractional_complex : rule23.HoldsF .complex := rule23_linear Laws.complex
-
-end
-end OSR.Rubi.S1_2_1_5

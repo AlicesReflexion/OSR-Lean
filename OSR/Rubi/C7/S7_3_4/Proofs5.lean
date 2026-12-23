@@ -43,22 +43,10 @@ noncomputable section
 namespace OSR.Rubi.S7_3_4
 
 section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-
-theorem rule120_real : rule120.Holds .real := Toolkit.basic _ _ _
-
-theorem rule120_complex : rule120.Holds .complex := Toolkit.basic _ _ _
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-
-
 end
 
 section
@@ -76,36 +64,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 
 end
 
@@ -2114,104 +2072,3 @@ end
 
 end OSR.Rubi.S7_3_4
 
-namespace OSR.Rubi.S7_3_4
-section
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule104_linear [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule104.conditions rule104.body
-      rule104.result rule104.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule104, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
-    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
-    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
-    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
-    one_ne_zero, neg_eq_zero] at hc hF ⊢
-  generalize env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b,
-      env "c" = c, env "p" = p at *
-  have H : P.powDefined x m := by tauto
-  have hx := L.pow.ne_zero _ _ H
-  have H' : P.powDefined (d + e * x ^ 2) q := by tauto
-  have h0 := L.pow.ne_zero _ _ H'
-  simp only [L.dom_add_one, L.pow_add_one h0, L.dom_add_ofNat, L.pow_add_ofNat hx]
-  refine ⟨by tauto, by tauto, ?_⟩
-  generalize P.pow x m = W at *
-  generalize P.pow (d + e * x ^ 2) q = U at *
-  generalize P.pow (a + b * I.fn .arctanh (c * x)⁻¹) p = V at *
-  field_simp
-  ring
-
-theorem rule104_fractional_real : rule104.HoldsF .real := rule104_linear Laws.real
-
-theorem rule104_fractional_complex : rule104.HoldsF .complex := rule104_linear Laws.complex
-/-- Two residuals eliminate or introduce a quadratic factor. -/
-theorem rule104_real : rule104.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule104.conditions rule104.body rule104.result rule104.integrals
-  intro env gs t source
-  have hd := gs _ (show rule104.conditions[0]! ∈ rule104.conditions by simp [rule104])
-  norm_num [rule104,Defined,eval,Interp.real,Cond.Holds] at hd
-  rcases hq : intValue? (env "q") with _ | q
-  · have hs := source.self_of_nhds
-    simp [rule104,Defined,eval,Interp.real,hq] at hs
-  rcases hm : intValue? (env "m") with _ | m
-  · have hs := source.self_of_nhds
-    simp [rule104,Defined,eval,Interp.real,hq,hm] at hs
-  rcases hp : intValue? (env "p") with _ | p
-  · have hs := source.self_of_nhds
-    simp [rule104,Defined,eval,Interp.real,hq,hm,hp] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have eq := (intValue?_eq _ _).1 hq
-  have q1 : intValue? (env "q"+1) = some (q+1) := (intValue?_eq _ _).2 (by rw [eq]; push_cast; rfl)
-  have m2 : intValue? (env "m"+(2)) = some (m+(2)) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
-  have reg (z:ℝ) (h : Defined Interp.real (Function.update env "x" z) rule104.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ (q < 0 → env "d"+env "e"*z^2 ≠ 0) := by
-    norm_num [rule104,Defined,eval,Interp.real,hq,hm,hp,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two] at h
-    grind
-  obtain ⟨hc,ht,hQ⟩ := reg t source.self_of_nhds
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule104,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl|rfl <;> filter_upwards [source] with z h <;> have hz := reg z h <;>
-      norm_num [rule104,Defined,eval,Interp.real,hq,hp,hm,q1,m2,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two] at h ⊢ <;> grind
-  · filter_upwards with z
-    norm_num [rule104,Defined,eval,Interp.real,recEnv,hd,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two]
-  · have s₁ := slopes _ (show rule104.integrals[0]! ∈ rule104.integrals by simp [rule104])
-    have s₂ := slopes _ (show rule104.integrals[1]! ∈ rule104.integrals by simp [rule104])
-    norm_num [rule104,Defined,eval,Interp.real,recEnv,hm,hp,hq,q1,m2,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_two] at s₁ s₂ ⊢
-    apply ((s₁.const_mul (env "d")⁻¹).add (s₂.const_mul (env "e"*(env "d")⁻¹)).neg).congr_deriv
-    have qstep : (env "d"+env "e"*t^2)^(q+1) = (env "d"+env "e"*t^2)^q*(env "d"+env "e"*t^2) := by
-      by_cases hz : env "d"+env "e"*t^2 = 0
-      · rw [hz, mul_zero, zero_zpow _ (by have := mt hQ (not_not.2 hz); omega)]
-      · exact zpow_add_one₀ hz q
-    have mstep : t^(m : ℤ)*t^2 = t^(m+2 : ℤ) := by
-      rw [← zpow_natCast t 2, ← zpow_add₀ ht]
-      congr 1
-    rw [qstep, ← mstep]
-    field_simp [hd]
-    ring
-
-theorem rule120_linear [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule120.conditions rule120.body
-      rule120.result rule120.integrals := by
-  refine L.linear (by decide) fun env _ x hF => ?_
-  simp only [rule120, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
-    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
-    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, one_mul, neg_mul,
-    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero,
-    one_ne_zero, neg_eq_zero] at hF ⊢
-  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
-      env "b" = b, env "c" = c at *
-  refine ⟨by tauto, ?_⟩
-  ring
-
-theorem rule120_fractional_real : rule120.HoldsF .real := rule120_linear Laws.real
-
-theorem rule120_fractional_complex : rule120.HoldsF .complex := rule120_linear Laws.complex
-
-end
-end OSR.Rubi.S7_3_4
