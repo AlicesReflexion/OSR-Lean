@@ -14,7 +14,12 @@ the values.  A sample counts as a failure only if it also fails with many more d
 small but not 0, such as a high power of a large base in a denominator, must not be read as 0.
 This is a test with samples, not a proof.  It needs mpmath.
 
-Two rules that Lean proves over ℝ (SELF_TEST) are always run first, as a test of this script.
+The integrals that remain get random values that are not 0, new ones in each sample.  The result is
+linear in them, so a coefficient that contains x adds its derivative times such a value: a formula
+with a wrong coefficient of this kind fails here, although it would pass with the value 0.
+
+Two rules that Lean proves over ℝ (SELF_TEST) are always run first, as a test of this script, and
+then a rule without the condition it needs (MUST_FAIL), whose formula must fail in every sample.
 """
 from __future__ import annotations
 
@@ -36,6 +41,11 @@ TOL = mp.mpf(10) ** -12
 # over ℝ: the formula must hold in every sample inside the conditions.
 SELF_TEST = {"integration.rubi_6_7_8_r28": [("int", ("var", "p"))],
              "integration.rubi_6_7_8_r32": [("int", ("var", "p"))]}
+# (a csc(e+fx))^m (b sec(e+fx))^n / tan(e+fx)^n is the factor of the remaining integral.  It is
+# constant only if m + n = 0, the condition of this rule that is replaced by m + n ≠ 0 here.
+MUST_FAIL = {"integration.rubi_4_1_0_3_r11": ("eq", ("app2", "add", ("var", "m"), ("var", "n")), ("int", 0))}
+# Points x on both sides of 0, and in several half periods of sin and cos.
+POINTS = ("0.37", "1.71", "-0.63", "2.6", "-2.3", "4.4", "-7.1")
 
 
 @contextlib.contextmanager
@@ -154,16 +164,17 @@ def holds(c, env, D: Domain) -> bool:
             "rat": lambda: True, "nrat": lambda: False}[c[0]]()
 
 
-def formula(d, env, points, D: Domain) -> bool | None:
-    """Whether the formula holds at the points; None if the integrand has no value there or is 0."""
-    ok = formula_once(d, env, points, D)
+def formula(d, env, points, holes, D: Domain) -> bool | None:
+    """Whether the formula holds at the points; None if the integrand has no value there or is 0.
+    `holes` has the values of the integrals that remain."""
+    ok = formula_once(d, env, points, holes, D)
     if ok is False:
         with many_digits():
-            ok = formula_once(d, env, points, D)
+            ok = formula_once(d, env, points, holes, D)
     return ok
 
 
-def formula_once(d, env, points, D: Domain) -> bool | None:
+def formula_once(d, env, points, I0, D: Domain) -> bool | None:
     x, seen = d["x"], False
     for t in points:
         try:
@@ -174,11 +185,10 @@ def formula_once(d, env, points, D: Domain) -> bool | None:
             continue
         seen = True
         try:
-            I0 = {h: mp.mpf(0) for h, _ in d["integrals"]}
             dG = mp.diff(lambda s: value(d["result"], env | {x: s} | I0, D), t)
             base = value(d["result"], env | {x: t} | I0, D)
             for h, H in d["integrals"]:
-                dG += value(H, env | {x: t}, D) * (value(d["result"], env | {x: t} | I0 | {h: mp.mpf(1)}, D) - base)
+                dG += value(H, env | {x: t}, D) * (value(d["result"], env | {x: t} | I0 | {h: I0[h] + 1}, D) - base)
         except (NoValue, ZeroDivisionError):
             return False
         if abs(dG - F) > mp.mpf(10) ** -8 * abs(F):
@@ -240,10 +250,15 @@ def main() -> int:
     lists = tuple(st.load_tsv_index(st.ROOT / "data" / f) for f in ("rubi-rules.tsv", "rubi-release-rules.tsv"))
     bad = 0
     todo = [(rule, SELF_TEST[rule], ("proved", None)) for rule in SELF_TEST]
+    todo += [(rule, [("ne", c[1], c[2])], ("must fail", "must fail")) for rule, c in MUST_FAIL.items()]
     todo += [(rule, [], next((r[2:4] for r in st.RANGES[rule] if r[0] == "*"), ("-", "-"))) for rule in a.rules or st.RANGES]
     for rule, extra, claims in todo:
         d = rule_data(rule, layout, lists)
-        d = d | {"conditions": [*d["conditions"], *extra]}
+        must_fail = claims[0] == "must fail"
+        if must_fail and MUST_FAIL[rule] not in d["conditions"]:
+            raise ValueError(f"{rule} no longer has the condition of MUST_FAIL")
+        kept = [c for c in d["conditions"] if not (must_fail and c == MUST_FAIL[rule])]
+        d = d | {"conditions": [*kept, *extra]}
         used = [d["body"], d["result"], *[list(c) for c in d["conditions"]], *[H for _, H in d["integrals"]]]
         holes = {h for h, _ in d["integrals"]}
         vs = [v for v in names([u if isinstance(u, tuple) else list(u) for u in used], {}) if v != d["x"] and v not in holes]
@@ -255,11 +270,12 @@ def main() -> int:
             pool = [mp.mpf(k) / 2 for k in (-6, -4, -3, -2, -2, -1, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6)]
             if not D.real:
                 pool += [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
-            points = [mp.mpf(s) for s in ("0.37", "1.71", "-0.63")] + ([] if D.real else [mp.mpc("0.4", "0.9")])
+            points = [mp.mpf(s) for s in POINTS] + ([] if D.real else [mp.mpc("0.4", "0.9")])
             for _ in range(a.samples):
                 env = {v: rng.choice(pool) for v in vs}
                 solve(d, env, D, rng)
-                ok = formula(d, env, points, D)
+                values = {h: rng.choice((-1, 1)) * mp.mpf(rng.randint(1, 20)) / 7 for h, _ in d["integrals"]}
+                ok = formula(d, env, points, values, D)
                 if ok is None:
                     continue
                 inside = all(holds(c, env, D) for c in d["conditions"])
@@ -267,13 +283,19 @@ def main() -> int:
                     with many_digits():
                         inside = all(holds(c, env, D) for c in d["conditions"])
                 count["ok" if inside else "outside"] += 1
+                if must_fail:
+                    if inside and ok:
+                        wider.append({v: mp.nstr(u, 4) for v, u in env.items()})
+                    continue
                 if inside != ok:
                     (wrong if inside else wider).append({v: mp.nstr(u, 4) for v, u in env.items()})
             print(f"{rule} {D.name}: {count['ok']} samples inside, {count['outside']} outside; claimed {claim}")
-            for text, found in (("WRONG: fails inside", wrong), ("holds outside", wider)):
+            for text, found in (("WRONG: fails inside", wrong),
+                                ("WRONG: this script accepts a false formula" if must_fail else "holds outside", wider)):
                 if found:
                     print(f"  {text} ({len(found)}): {found[0]}")
-            bad += bool(wrong) + (claim == "exact" and bool(wider))
+            bad += bool(wrong) + (claim in ("exact", "must fail") and bool(wider))
+            bad += must_fail and not count["ok"]
     return 1 if bad else 0
 
 
