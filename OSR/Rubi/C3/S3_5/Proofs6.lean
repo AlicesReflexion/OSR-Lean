@@ -1,11 +1,14 @@
 module
 
 public import OSR.Registry
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C3.S3_5.Stated5
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ReductionDerivative
+public import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section
@@ -148,6 +151,41 @@ theorem rule12_v2fractional_real : CRule.HoldsFX rule12.heads rule12 .real :=
 
 theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
   ⟨by simp [Supported, rule12.heads, Heads.polyQ], fun E _ => rule12_linear (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule32_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I)
+    (hi : Invertible I.ln I.lnDefined)
+    (rd : ReadsDerivative I) (dd : ReadsDifferentiable I) :
+    AntiderivRecHoldsF I P "x" rule32.conditions rule32.body rule32.result rule32.integrals := by
+  refine L.reduction_near (derivative% rule32) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule32, List.cons_append, List.nil_append, Conds, CondVal, CondF, Doms, Dom, val,
+      withHoles,
+    Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, ite_true,
+    ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+        Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+        Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
+    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+        DefinedF,
+    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+        or_false] at hc hF hN ⊢
+  have hN1 := hN.mono fun _ h => h.1
+  obtain ⟨k1, k2⟩ := rd.at hN1 ((dd _).1 hc.2 x hN1)
+  have h0 := lc.ln_ne _ hF.2
+  refine ⟨⟨k1, hF.1, h0⟩, ⟨hF, ⟨k2, hN1⟩, FnDeriv.ln lc hF.2 rfl⟩, ?_⟩
+  ring
+
+theorem rule32_v2fractional_real : CRule.HoldsFX rule32.heads rule32 .real :=
+  ⟨by simp [Supported, rule32.heads, Heads.derivative, Heads.differentiable],
+    fun E hE => rule32_reduction (.realWith E) (LogCalc.realWith E) (.lnReal E)
+      (readsDerivative_real (by simp [rule32.heads]) hE) (readsDifferentiable_real (by simp
+          [rule32.heads]) hE)⟩
 
 end
 
