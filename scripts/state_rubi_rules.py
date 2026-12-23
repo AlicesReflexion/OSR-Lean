@@ -66,6 +66,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import rubi_readings
 import rubi_shapes  # noqa: E402
+import extra_conditions  # noqa: E402
+import implied  # noqa: E402
 import rule_notes  # noqa: E402
 import status_inventory as si  # noqa: E402
 
@@ -568,6 +570,7 @@ REAL_EMPTY = {row[0]: row[2] for row in (
     (ROOT / "data" / "no-instance.tsv").read_text(encoding="utf-8").splitlines()
     if line and not line.startswith("#")) if row[1] == "real"}
 MARKER = "\u0001"
+NO_SAMPLE = "sufficient, no sample outside"
 RANGES_PATH = ROOT / "data" / "condition-ranges.tsv"
 
 
@@ -2558,10 +2561,13 @@ def without_conditions(e):
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
-    added, whole_pattern = [], False
+    added, marked, whole_pattern = [], [], False
     for test, stated, *_ in RANGES[rule]:
         new = [] if stated == "-" else stated.split("; ")
         if test == "*":
+            continue
+        if test in ("added", "follows"):
+            marked.append((test, stated))
             continue
         if test in ("+", "pattern", "all"):
             added += new
@@ -2602,21 +2608,116 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         left_out = [literal(t) for t in d["pattern_conditions"]]
         d["conditions"] = [c for c in d["conditions"] if c not in left_out]
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
+    d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
     return d
 
 
-def range_notes(rows: list, rubi_tests: str) -> list[str]:
+def open_math(t) -> dict:
+    """A condition or term of condition-ranges.tsv as OpenMath JSON, for extra_conditions.text."""
+    if not isinstance(t, list):
+        s = str(t)
+        return {"kind": "OMI", "integer": int(s)} if re.fullmatch(r"-?\d+", s) else {"kind": "OMV", "name": s}
+
+    def om(name: str, *args) -> dict:
+        return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": "", "name": name}, "arguments": list(args)}
+    h, args = t[0], [open_math(a) for a in t[1:]]
+    if h == "Multiply":
+        number, above, below = 1, [], []
+        todo = list(t[1:])
+        while todo:
+            f = todo.pop(0)
+            if isinstance(f, list) and f[0] == "Multiply":
+                todo = f[1:] + todo
+            elif isinstance(f, list) and f[0] == "Power" and str(f[2]) == "-1":
+                below.append(open_math(f[1]))
+            elif not isinstance(f, list) and re.fullmatch(r"-?\d+", str(f)):
+                number *= int(f)
+            else:
+                above.append(open_math(f))
+        if abs(number) != 1 or not above:
+            above.insert(0, open_math(abs(number)))
+        up, down = (x[0] if len(x) == 1 else om("times", *x) if x else None for x in (above, below))
+        out = om("divide", up, down) if below else up
+        return om("unary_minus", out) if number < 0 else out
+    integers = {"kind": "OMS", "cd": "", "name": "Z"}
+    if h == "Not" and t[1][0] == "IntegerQ":
+        return om("notin", open_math(t[1][1]), integers)
+    if h == "IntegerQ":
+        return om("in", args[0], integers)
+    if h == "Defined":
+        return om("defined", args[0])
+    return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
+               "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root"}[h], *args)
+
+
+OUTCOMES = ("fails", "has no value")
+
+
+def added_notes(stated: str, real: str, complex_: str) -> list[str]:
+    """The notes of a condition that does not follow from RUBI's tests. scripts/extra_conditions.py
+    reads them for the status page."""
+    said = extra_conditions.text(open_math(si.parse_full_form(stated)))
+    if real == complex_:
+        return [f"added: {said}, RUBI's rule {real} without it"]
+    return [f"added over {name}: {said}, RUBI's rule {how} without it"
+            for name, how in (("ℝ", real), ("ℂ", complex_)) if how != "-"]
+
+
+def check_added(rule: str, rows: list, stated: list, rubi: list, marked: set) -> None:
+    """Every condition of the statement follows from RUBI's tests by the steps of implied.py, or has
+    a row that says why it follows ("follows"), or a row that names it as an addition ("added")."""
+    literals = {(test, text): c for (test, text), c in marked.items()}
+    said: dict = {}
+    for test, text, real, complex_, why in rows:
+        if test in ("added", "follows"):
+            c = literals[test, text]
+            if c not in stated:
+                raise ValueError(f"{RANGES_PATH.name}: {rule} has no condition {text}")
+            for domain, value in (("R", real), ("C", complex_)):
+                if value == "-":
+                    continue
+                if value not in (OUTCOMES if test == "added" else ("yes",)) or (c, domain) in said:
+                    raise ValueError(f"{RANGES_PATH.name}: {rule}: {test} {text}: {value}")
+                if test == "follows" and not why:
+                    raise ValueError(f"{RANGES_PATH.name}: {rule}: why does {text} follow?")
+                said[c, domain] = test
+    for c in stated:
+        for domain in "RC":
+            implied_ = implied.follows(c, rubi, domain)
+            if implied_ and (c, domain) in said:
+                raise ValueError(f"{RANGES_PATH.name}: {rule}: {c} follows from RUBI's tests (over {domain})")
+            if not implied_ and (c, domain) not in said:
+                raise ValueError(f"{RANGES_PATH.name}: {rule}: {c} does not follow from RUBI's tests (over "
+                                 f"{domain}): it needs a row \"added\" or \"follows\"")
+
+
+def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> list[str]:
     """The notes of a rule for its rows in data/condition-ranges.tsv."""
     out = []
     for test, stated, real, complex_, why in rows:
+        if test == "added":
+            out += added_notes(stated, real, complex_)
+            continue
+        if test == "follows":
+            said = extra_conditions.text(open_math(si.parse_full_form(stated)))
+            over = "" if real == complex_ else " over ℝ" if real == "yes" else " over ℂ"
+            out.append(f"range: {said} follows from RUBI's tests{over}. {why}")
+            continue
         said = "no condition" if stated == "-" else and_list(stated.split("; "))
         if test == "*":
-            for name, value in (("ℝ", real), ("ℂ", complex_)):
-                if value == "exact":
-                    out.append(f"range over {name}: exact, by samples (scripts/check_ranges.py), not proved. {why}")
+            for name, value, other in (("ℝ", real, complex_), ("ℂ", complex_, real)):
+                # A reason that names no domain is that of the exact one, if only one is.
+                own = why if why.startswith(f"Over {name}") or not why.startswith("Over ") and (
+                    value == "exact" or other != "exact") else ""
+                if value == "exact" and unconditional:
+                    out.append(f"range over {name}: exact, the statement has no condition. {own}")
+                elif value == NO_SAMPLE:
+                    out.append(f"range over {name}: sufficient; no sample outside the condition.")
+                elif value == "exact":
+                    out.append(f"range over {name}: exact, by samples (scripts/check_ranges.py), not proved. {own}")
                 elif value == "sufficient":
-                    out.append(f"range over {name}: sufficient; not known to be necessary.")
+                    out.append(f"range over {name}: sufficient; not known to be necessary. {own}")
         elif test == "+":
             out.append(f"range: {said} is not one of RUBI's tests. {why}")
         elif test == "pattern":
@@ -2667,15 +2768,17 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         # A condition of the rule that the statement did without stays out.
         keep = [c for c in d["conditions"]
                 if c in d["ranged"] or c not in rubi["conditions"] or flat(lean_cond(c)) in flat(old)]
+        if not any(x.startswith("strengthened:") for x in notes.get(i, [])):  # a variant names its conditions itself
+            check_added(i, rs, keep, rubi["conditions"], d["marked"])
         new = "[" + ",\n    ".join(lean_cond(c) for c in keep) + "]"
         if flat(old) != flat(new):
             whole = files.get(path) or path.read_text(encoding="utf-8")
             files[path] = whole.replace(text, text.replace(old, new))
-        gone = ["range"] + ([] if d["signs"] else ["signs: "]) + (
+        gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])
         notes[i] = [x for x in notes.get(i, []) if not x.startswith(tuple(gone))] + range_notes(
-            rs, rubi["conditions_text"])
+            rs, rubi["conditions_text"], not keep)
     if RANGES:
         notes = {i: [x.strip() for x in xs] for i, xs in notes.items()}
         files[rule_notes.PATH] = rule_notes.render(notes, rule_notes.keys())

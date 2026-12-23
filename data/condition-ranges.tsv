@@ -5,6 +5,9 @@
 #   test     a test of RUBI's rule, as in data/rubi-rules.tsv or data/rubi-release-rules.tsv;
 #            "pattern" for the nonzero parameters that its pattern implies; "all" for all its tests
 #            and its pattern; + for a condition that RUBI does not have; * for the whole rule
+#            "added" for a condition of the statement that does not follow from RUBI's tests, and
+#            "follows" for one that does, by the argument in the last column; the script finds the
+#            simple cases itself (scripts/implied.py) and wants a row for each of the others
 #   stated   the conditions that stand in its place (FullForm, separated by "; "), or - if none.
 #            A condition on a term holds only if the term has a value, so NeQ[Rt[u, 2], 0]
 #            says that the root has a value and is not 0.  Defined[u] says only that u has a value; its
@@ -13,6 +16,9 @@
 #            samples of scripts/check_ranges.py; this is not proved in Lean
 #            (apart from those that make the integrand 0 everywhere, or leave it without a value),
 #            "sufficient" if that is not known, - if not examined
+#            "sufficient, no sample outside" if the samples had no case outside the condition.
+#            With "added": what RUBI's rule does without the condition in that domain, "fails" or
+#            "has no value", or - if it follows there; with "follows": "yes" or -
 # id	test	stated	real	complex	reason
 integration.release4173_1_2_2_3_r82	all	NeQ[Add[Multiply[c, d], Multiply[e, Rt[Multiply[-1, a, c], 2]]], 0]	-	-	RUBI's tests only choose between rules. The condition says that the root has a value and that the denominator c d + e √(-a c) is not 0; RUBI's c d² + a e² ≠ 0 is stronger.
 integration.release4173_1_2_2_3_r82	*	-	exact	exact	For all other parameters the result has no value.
@@ -21,7 +27,7 @@ integration.release4173_1_2_1_2_r12	*	-	exact	exact	If p (2 c d - b e) ≠ 0, th
 integration.release4173_4_1_1_3_r13	all	-	-	-	RUBI's tests only choose between rules. The formula is 1/tan⁴ = 1 + (1 - 2 sin²)/sin⁴.
 integration.release4173_4_1_1_3_r13	*	-	exact	exact	The formula holds for all parameters.
 integration.release4173_4_3_4_2_r22	all	NeQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	RUBI's tests only choose between rules.
-integration.release4173_4_3_4_2_r22	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_4_3_4_2_r22	*	-	sufficient, no sample outside	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_7_r21	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_2_2_7_r21	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_1_2_7_r18	all	NeQ[b, 0]; NeQ[p, -1]	-	-	RUBI's tests only choose between rules. The formula also holds for p < -1.
@@ -29,20 +35,26 @@ integration.rubi_1_1_2_7_r18	*	-	exact	exact	For all other parameters the result
 integration.release4173_4_1_0_3_r7	all	NeQ[m, 1]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_4_1_0_3_r7	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_2_r30	all	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[-1, b, Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that c ≠ 0, that both roots of the result have a value, and that the second is not 0.
+integration.release4173_1_2_2_2_r30	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[-1, b, Power[c, -1]]], 2], 0]	-	has no value	
 integration.release4173_1_2_2_2_r30	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_2_r31	all	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[-1, b, Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that c ≠ 0, that both roots of the result have a value, and that the second is not 0.
+integration.release4173_1_2_2_2_r31	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[-1, b, Power[c, -1]]], 2], 0]	-	has no value	
 integration.release4173_1_2_2_2_r31	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_4_r85	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_2_2_4_r85	*	-	exact	exact	For all other parameters the result has no value.
 # waits for Cond.defined: integration.release4173_1_2_2_4_r87	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]	-	-	RUBI's tests only choose between rules. The second condition says that a ≠ 0 and that the root √(c/a) of the result has a value.
 # waits for Cond.defined: integration.release4173_1_2_2_4_r87	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_7_r17	all	NeQ[Add[Multiply[B, d], Multiply[A, e]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_7_r17	follows	NeQ[Add[Multiply[B, d], Multiply[A, e]], 0]	yes	yes	If B d + A e = 0, then c B² d² = c A² e² = a B² e², so c d² = a e², which RUBI's first test excludes.
 integration.release4173_1_2_2_7_r17	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_2_1_4_r21	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	-	-	The second condition says that the root √(b² - 4 a c) has a value and is not 0; over ℝ this is RUBI's test b² - 4 a c > 0.
 integration.rubi_1_2_1_4_r21	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_2_1_4_r24	all	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[-1, a, f]], 2], Multiply[-1, Add[Multiply[b, d], Multiply[-1, a, e]], Add[Multiply[c, e], Multiply[-1, b, f]]]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that the root of the result has a value and is not 0; for real parameters with b² - 4 a c < 0 it always has one.
+integration.rubi_1_2_1_4_r24	added	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[-1, a, f]], 2], Multiply[-1, Add[Multiply[b, d], Multiply[-1, a, e]], Add[Multiply[c, e], Multiply[-1, b, f]]]], 2], 0]	-	has no value	
+integration.rubi_1_2_1_4_r24	follows	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[-1, a, f]], 2], Multiply[-1, Add[Multiply[b, d], Multiply[-1, a, e]], Add[Multiply[c, e], Multiply[-1, b, f]]]], 2], 0]	yes	-	With u = c d - a f and v = c e - b f, the term under the root is ((2 c u - b v)² + (4 a c - b²) v²)/(4 c²), which is positive for v ≠ 0 and b² < 4 a c.
 integration.rubi_1_2_1_4_r24	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_2_3_3_r64	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Multiply[-1, a, Power[c, -1]], 2], 0]	-	-	The last condition says that c ≠ 0 and that the root √(-a/c) of the result has a value and is not 0; over ℝ this is RUBI's test a c < 0. The formula also holds if n is not an integer.
+integration.rubi_1_2_3_3_r64	added	NeQ[Rt[Multiply[-1, a, Power[c, -1]], 2], 0]	-	has no value	
 integration.rubi_1_2_3_3_r64	*	-	exact	exact	If n2 ≠ 2 n, the derivative of the result is not the integrand; for the other excluded parameters the result has no value.
 integration.rubi_1_2_2_3_r65	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	-	-	The second condition says that the root √(b² - 4 a c) has a value and is not 0; over ℝ this is RUBI's test b² - 4 a c > 0.
 integration.rubi_1_2_2_3_r65	*	-	exact	exact	For all other parameters the result has no value.
@@ -57,14 +69,20 @@ integration.release4173_1_1_1_2_r22	*	-	exact	exact
 integration.release4173_1_1_1_3_r3	all	-	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_1_1_3_r3	*	-	exact	exact	
 integration.release4173_1_1_1_3_r6	all	NeQ[Add[p, 1], 0]; NeQ[f, 0]; NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_3_r6	added	NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	has no value	has no value	
 integration.release4173_1_1_1_3_r6	*	-	exact	exact	
 integration.release4173_1_1_1_4_r4	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_4_r4	added	NeQ[Add[m, 1], 0]	has no value	has no value	
+integration.release4173_1_1_1_4_r4	added	NeQ[Add[m, 2], 0]	has no value	has no value	
+integration.release4173_1_1_1_4_r4	added	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	has no value	has no value	
 integration.release4173_1_1_1_4_r4	*	-	exact	exact	
 integration.release4173_1_2_1_2_r15	all	EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_2_r15	added	NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	has no value	has no value	
 integration.release4173_1_2_1_2_r15	*	-	exact	exact	
 integration.release4173_1_2_2_4_r86	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_2_2_4_r86	*	-	exact	exact	
 integration.release4173_1_2_2_7_r18	all	NeQ[Add[Multiply[B, d], Multiply[A, e]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_7_r18	follows	NeQ[Add[Multiply[B, d], Multiply[A, e]], 0]	yes	yes	If B d + A e = 0, then c B² d² = c A² e² = a B² e², so c d² = a e², which RUBI's first test excludes.
 integration.release4173_1_2_2_7_r18	*	-	exact	exact	
 integration.rubi_1_1_1_2_r13	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_1_2_r13	*	-	exact	exact	
@@ -73,8 +91,12 @@ integration.rubi_1_1_1_2_r14	*	-	exact	exact
 integration.rubi_1_1_1_3_r3	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_1_3_r3	*	-	exact	exact	
 integration.rubi_1_1_1_3_r6	all	NeQ[Add[p, 1], 0]; NeQ[f, 0]; NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_3_r6	added	NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	has no value	has no value	
 integration.rubi_1_1_1_3_r6	*	-	exact	exact	
 integration.rubi_1_1_1_4_r4	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_4_r4	added	NeQ[Add[m, 1], 0]	has no value	has no value	
+integration.rubi_1_1_1_4_r4	added	NeQ[Add[m, 2], 0]	has no value	has no value	
+integration.rubi_1_1_1_4_r4	added	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	has no value	has no value	
 integration.rubi_1_1_1_4_r4	*	-	exact	exact	
 integration.rubi_1_1_2_3_r33	all	EqQ[Multiply[Multiply[b, d], Add[Multiply[2, Add[Add[p, q], 2]], 1]], 0]; NeQ[Add[p, 1], 0]; NeQ[a, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_2_3_r33	*	-	exact	exact	
@@ -85,6 +107,7 @@ integration.rubi_1_1_2_8_r122	*	-	exact	exact
 integration.rubi_1_1_2_8_r126	all	EqQ[Multiply[n, Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]]], 0]; EqQ[Multiply[b, Add[n, p]], 0]; NeQ[Add[m, 1], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_2_8_r126	*	-	exact	exact	
 integration.rubi_1_1_2_8_r139	all	NeQ[Add[n, 1], 0]; NeQ[d, 0]; NeQ[Add[n, 2], 0]; NeQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_8_r139	added	NeQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]	has no value	has no value	
 integration.rubi_1_1_2_8_r139	*	-	exact	exact	
 integration.rubi_1_1_2_8_r140	all	NeQ[Add[n, 1], 0]; NeQ[d, 0]; NeQ[Add[Add[n, Multiply[2, p]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_2_8_r140	*	-	exact	exact	
@@ -99,6 +122,7 @@ integration.rubi_1_1_2_8_r99	*	-	exact	exact
 integration.rubi_1_1_2_9_r116	all	NeQ[Add[p, 1], 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, p], 3], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_2_9_r116	*	-	exact	exact	
 integration.rubi_1_1_2_9_r119	all	NeQ[Add[m, 1], 0]; NeQ[e, 0]; NeQ[Add[m, 2], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_9_r119	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	has no value	has no value	
 integration.rubi_1_1_2_9_r119	*	-	exact	exact	
 integration.rubi_1_1_2_9_r123	all	NeQ[Add[p, 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_2_9_r123	*	-	exact	exact	
@@ -141,6 +165,7 @@ integration.rubi_1_2_1_2_r60	*	-	exact	exact
 integration.rubi_1_2_1_3_r144	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_3_r144	*	-	exact	exact	
 integration.rubi_1_2_1_3_r30	all	EqQ[Multiply[Multiply[m, Add[Multiply[d, g], Multiply[Multiply[-1, e], f]]], Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]]], 0]; NeQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]; NeQ[Add[Add[m, p], 1], 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_3_r30	follows	NeQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]	yes	yes	(2 c d - b e)² = e² (b² - 4 a c), because c d² - b d e + a e² = 0.
 integration.rubi_1_2_1_3_r30	*	-	exact	exact	
 integration.rubi_1_2_1_3_r31	all	EqQ[Multiply[Multiply[m, Add[Multiply[d, g], Multiply[Multiply[-1, e], f]]], Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]]], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[Add[Add[m, p], 1], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_3_r31	*	-	exact	exact	
@@ -173,6 +198,7 @@ integration.rubi_1_2_1_4_r38	*	-	exact	exact
 integration.rubi_1_2_1_4_r40	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_4_r40	*	-	exact	exact	
 integration.rubi_1_2_1_5_r10	all	NeQ[Add[p, 1], 0]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[Multiply[Multiply[a, c], Power[e, 2]], Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r10	added	NeQ[a, 0]	has no value	has no value	
 integration.rubi_1_2_1_5_r10	*	-	exact	exact	
 integration.rubi_1_2_1_5_r12	all	NeQ[f, 0]; NeQ[Add[p, q], 0]; NeQ[Add[Add[Multiply[2, p], Multiply[2, q]], 1], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_5_r12	*	-	exact	exact	
@@ -185,6 +211,7 @@ integration.rubi_1_2_1_5_r5	*	-	exact	exact
 integration.rubi_1_2_1_5_r6	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_5_r6	*	-	exact	exact	
 integration.rubi_1_2_1_5_r7	all	NeQ[Add[p, 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r7	added	NeQ[a, 0]	has no value	has no value	
 integration.rubi_1_2_1_5_r7	*	-	exact	exact	
 integration.rubi_1_2_1_5_r8	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[-1, Add[Multiply[b, d], Multiply[Multiply[-1, a], e]]], Add[Multiply[c, e], Multiply[Multiply[-1, b], f]]]], 0]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_5_r8	*	-	exact	exact	
@@ -233,12 +260,15 @@ integration.rubi_1_2_1_7_r26	*	-	exact	exact
 integration.rubi_1_2_1_7_r9	all	NeQ[Add[p, 1], 0]; NeQ[c, 0]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_1_7_r9	*	-	exact	exact	
 integration.rubi_1_2_2_2_r24	all	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_2_r24	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
 integration.rubi_1_2_2_2_r24	*	-	exact	exact	
 integration.rubi_1_2_2_2_r25	all	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_2_r25	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
 integration.rubi_1_2_2_2_r25	*	-	exact	exact	
 integration.rubi_1_2_2_2_r35	all	NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_2_2_r35	*	-	exact	exact	
 integration.rubi_1_2_2_3_r64	all	NeQ[Rt[Multiply[Multiply[-2, d], Power[e, -1]], 2], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_3_r64	added	NeQ[Rt[Multiply[Multiply[-2, d], Power[e, -1]], 2], 0]	-	has no value	
 integration.rubi_1_2_2_3_r64	*	-	exact	exact	
 integration.rubi_1_2_2_3_r66	all	NeQ[Rt[Multiply[Multiply[-1, a], c], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_2_3_r66	*	-	exact	exact	

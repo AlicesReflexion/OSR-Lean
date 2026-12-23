@@ -251,6 +251,9 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
   RUBI's tests often only choose between rules. `data/condition-ranges.tsv` lists the rules
   whose statement has other conditions than RUBI's tests, or whose range was examined, and
   `python3 scripts/state_rubi_rules.py --write` brings the statement and its note in step.
+  A condition of the statement that does not follow from RUBI's tests needs a row `added` there; the
+  status page then counts the rule as proved only with an extra condition. Never call a range
+  `exact` if `scripts/check_ranges.py` finds no sample outside it.
 - No vacuous proofs. A proof that works because the hypotheses can never hold
   proves nothing. Examples are a variant whose added condition contradicts the
   others, or a v1 proof of a rule whose conditions no integer exponent meets

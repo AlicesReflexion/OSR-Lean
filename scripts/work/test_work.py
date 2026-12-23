@@ -13,8 +13,11 @@ sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
 import claims  # noqa: E402
 import extra_conditions  # noqa: E402
 import fullform as ff  # noqa: E402
+import implied  # noqa: E402
 import layout  # noqa: E402
 import scratch  # noqa: E402
+import state_rubi_rules  # noqa: E402
+import status_inventory  # noqa: E402
 import work_lists  # noqa: E402
 
 D = dt.date
@@ -32,7 +35,20 @@ class ExtraConditions(unittest.TestCase):
     def extra(self, base: list, variant: list, marker: str = "strengthened: x") -> str:
         rules = [{"id": "r1", "legacy_id": "l", "conditions": base, "findings": []},
                  {"id": "r1_more", "legacy_id": "l", "conditions": variant, "findings": [marker]}]
-        return extra_conditions.extra_text(rules[1], {r["id"]: r for r in rules})
+        return extra_conditions.extra_text(rules[1], {r["id"]: r for r in rules}, "R")
+
+    def own(self, domain: str, *findings: str) -> str:
+        """The extra conditions of a rule that is no variant, from its findings."""
+        rule = {"id": "r1", "legacy_id": "l", "conditions": [], "findings": list(findings)}
+        return extra_conditions.extra_text(rule, {"r1": rule}, domain)
+
+    def test_added_condition_of_the_rule_itself(self):
+        b, r = "added: b ≠ 0, RUBI's rule has no value without it", "added over ℂ: √(c) ≠ 0, RUBI's rule fails without it"
+        self.assertEqual(self.own("R", "range: x", b, r), "b ≠ 0")
+        self.assertEqual(self.own("C", b, r), "b ≠ 0; √(c) ≠ 0")
+        self.assertEqual(self.own("C", "range: x", "added guards at every point."), "")
+        with self.assertRaises(ValueError):
+            self.own("R", "added: b ≠ 0")
 
     def test_added_condition_is_named(self):
         b, d = om("relation1#neq", "b", 0), om("relation1#neq", om("arith1#plus", "m", 1), 0)
@@ -49,6 +65,54 @@ class ExtraConditions(unittest.TestCase):
 
     def test_other_variants_have_none(self):
         self.assertEqual(self.extra([], [om("relation1#neq", "b", 0)], "corrected: x"), "")
+
+
+class AddedConditions(unittest.TestCase):
+    """scripts/implied.py, and the rows "added" and "follows" of data/condition-ranges.tsv."""
+
+    a, b, c = (("var", v) for v in "abc")
+    zero = ("int", 0)
+    disc = ("app2", "add", ("pow", b, ("int", 2)),
+            ("app2", "mul", ("app2", "mul", ("app2", "mul", ("int", -1), ("int", 4)), a), c))
+
+    def test_simple_steps(self):
+        minus = ("app2", "mul", ("app2", "mul", ("int", -1), self.a), ("pow", self.c, ("int", -1)))
+        known = [("gt", self.zero, ("app2", "mul", self.a, self.c))]
+        root = ("ne", ("app2", "root", minus, ("int", 2)), self.zero)
+        self.assertTrue(implied.follows(("ne", self.a, self.zero), known, "R"))
+        self.assertTrue(implied.follows(root, known, "R"))
+        self.assertFalse(implied.follows(root, known, "C"))  # a = c = i: the root of -1
+        self.assertTrue(implied.follows(("ne", ("app2", "add", self.a, ("int", 1)), self.zero),
+                                        [("nint", self.a)], "C"))
+
+    def test_what_does_not_follow(self):
+        ne = [("ne", v, self.zero) for v in (self.a, self.b, self.c)]
+        for domain in "RC":
+            self.assertFalse(implied.follows(("ne", self.disc, self.zero), ne, domain))
+            self.assertFalse(implied.follows(("ne", self.a, self.zero), [("or", ne[0], ne[1])], domain))
+            self.assertFalse(implied.follows(("ne", self.a, self.zero), [("ge", self.a, self.zero)], domain))
+
+    def test_a_condition_without_a_row_is_an_error(self):
+        rows, c = [("all", "NeQ[a, 0]", "-", "-", "")], ("ne", self.a, self.zero)
+        with self.assertRaises(ValueError):
+            state_rubi_rules.check_added("r1", rows, [c], [], {})
+        added = ("added", "NeQ[a, 0]", "has no value", "has no value", "")
+        state_rubi_rules.check_added("r1", [*rows, added], [c], [], {("added", "NeQ[a, 0]"): c})
+        self.assertEqual(state_rubi_rules.added_notes(*added[1:4]),
+                         ["added: a ≠ 0, RUBI's rule has no value without it"])
+        with self.assertRaises(ValueError):  # it follows, so it must not be counted as added
+            state_rubi_rules.check_added("r1", [*rows, added], [c], [c], {("added", "NeQ[a, 0]"): c})
+
+
+class ProvedAsWritten(unittest.TestCase):
+    """Must fail: a rule with an added condition counted as proved as RUBI writes it."""
+
+    def test_added_condition_is_counted(self):
+        counted = [{"id": "r1", "R": "p", "C": "p"}, {"id": "r2", "R": "u", "C": "p"}]
+        extra = {("r1", "R"): "a ≠ 0", ("r1", "C"): "a ≠ 0"}
+        self.assertEqual(status_inventory.only_with(counted[:1], extra, "R"), "a ≠ 0")
+        self.assertEqual(status_inventory.only_with(counted, extra, "R"), "a ≠ 0")
+        self.assertEqual(status_inventory.only_with(counted, extra, "C"), "")  # r2 is proved without it
 
 
 class FullForm(unittest.TestCase):
