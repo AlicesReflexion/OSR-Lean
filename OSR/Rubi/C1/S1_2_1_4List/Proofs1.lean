@@ -685,48 +685,16 @@ end OSR.Rubi.S1_2_1_4List
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-open OSR OSR.Calculus OSR.FractionalPower in
-theorem OSR.Rubi.S1_2_1_4List.listRule19_old_fractional_complex : OSR.Rubi.S1_2_1_4List.listRule19_old.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_9.rule65) rfl
-    [.eq (.app2 .mul (.var "m") (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
-      (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int 0),
-      .eq (.app2 .mul (.var "c") (.app2 .add (.var "m") (.var "p"))) (.int 0),
-      .ne (.app2 .add (.var "n") (.int 1)) (.int 0)]
-    (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old, OSR.Rubi.S1_1_2_9.rule65])
-    (by
-      intro env h
-      have h1 := h (.eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
-        (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0))
-        (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old])
-      have h2 := h (.eq (.app2 .add (.var "m") (.var "p")) (.int 0))
-        (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old])
-      have h3 := h (.gt (.int (-1)) (.var "n")) (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old])
-      simp [CondF, DefinedF, evalF] at h1 h2 h3 ⊢
-      have h4 := OrdCalc.complex.ne _ _ h3
-      exact ⟨.inr h1, .inr h2, fun h => h4 (by linear_combination h)⟩)
-    OSR.Rubi.S1_1_2_9.rule65_fractional_complex
-
-open OSR OSR.Calculus OSR.FractionalPower in
 theorem OSR.Rubi.S1_2_1_4List.listRule19_old_fractional_real : OSR.Rubi.S1_2_1_4List.listRule19_old.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_9.rule65) rfl
-    [.eq (.app2 .mul (.var "m") (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
-      (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int 0),
-      .eq (.app2 .mul (.var "c") (.app2 .add (.var "m") (.var "p"))) (.int 0),
-      .ne (.app2 .add (.var "n") (.int 1)) (.int 0)]
-    (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old, OSR.Rubi.S1_1_2_9.rule65])
-    (by
-      intro env h
-      have h1 := h (.eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
-        (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0))
-        (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old])
-      have h2 := h (.eq (.app2 .add (.var "m") (.var "p")) (.int 0))
-        (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old])
-      have h3 := h (.gt (.int (-1)) (.var "n")) (by simp [OSR.Rubi.S1_2_1_4List.listRule19_old])
-      simp [CondF, DefinedF, evalF] at h1 h2 h3 ⊢
-      have h4 := OrdCalc.real.ne _ _ h3
-      exact ⟨.inr h1, .inr h2, fun h => h4 (by linear_combination h)⟩)
-    OSR.Rubi.S1_1_2_9.rule65_fractional_real
+  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_9.rule65) rfl []
+    (fun _ h => .inl h) (fun _ _ _ h => nomatch h) OSR.Rubi.S1_1_2_9.rule65_fractional_real
 
+theorem OSR.Rubi.S1_2_1_4List.listRule19_old_fractional_complex : OSR.Rubi.S1_2_1_4List.listRule19_old.HoldsF .complex :=
+  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_9.rule65) rfl []
+    (fun _ h => .inl h) (fun _ _ _ h => nomatch h) OSR.Rubi.S1_1_2_9.rule65_fractional_complex
+
+open OSR OSR.Calculus OSR.FractionalPower in
+open OSR OSR.Calculus OSR.FractionalPower in
 theorem OSR.Rubi.S1_2_1_4List.listRule1_complex : OSR.Rubi.S1_2_1_4List.listRule1.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_4List.listRule1_nondegenerate) rfl [(.ne (.app2 .mul (.var "g") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.int 0))]
     (by simp [OSR.Rubi.S1_2_1_4List.listRule1, OSR.Rubi.S1_2_1_4List.listRule1_nondegenerate]) (by

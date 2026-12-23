@@ -10,8 +10,8 @@
 #            simple cases itself (scripts/implied.py) and wants a row for each of the others
 #   stated   the conditions that stand in its place (FullForm, separated by "; "), or - if none.
 #            A condition on a term holds only if the term has a value, so NeQ[Rt[u, 2], 0]
-#            says that the root has a value and is not 0.  Defined[u] says only that u has a value; its
-#            rules wait in comments until the core has that condition.
+#            says that the root has a value and is not 0.  Defined[u] says only that u has a value
+#            (Cond.defined).
 #   real, complex   only with *: "exact" if the formula fails for all other parameters, by the
 #            samples of scripts/check_ranges.py; this is not proved in Lean
 #            (apart from those that make the integrand 0 everywhere, or leave it without a value),
@@ -44,8 +44,6 @@ integration.release4173_1_2_2_2_r31	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, 
 integration.release4173_1_2_2_2_r31	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_4_r85	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_2_2_4_r85	*	-	exact	exact	For all other parameters the result has no value.
-# waits for Cond.defined: integration.release4173_1_2_2_4_r87	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]	-	-	RUBI's tests only choose between rules. The second condition says that a ≠ 0 and that the root √(c/a) of the result has a value.
-# waits for Cond.defined: integration.release4173_1_2_2_4_r87	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_1_2_2_7_r17	all	NeQ[Add[Multiply[B, d], Multiply[A, e]], 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_2_2_7_r17	follows	NeQ[Add[Multiply[B, d], Multiply[A, e]], 0]	yes	yes	If B d + A e = 0, then c B² d² = c A² e² = a B² e², so c d² = a e², which RUBI's first test excludes.
 integration.release4173_1_2_2_7_r17	*	-	exact	exact	For all other parameters the result has no value.
@@ -385,6 +383,114 @@ integration.rubi_8_9_r2	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules
 integration.rubi_8_9_r2	*	-	exact	exact	
 integration.rubi_1_1_3_1_r8	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_1_1_3_1_r26	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_1_1_3_3_r42	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0]; NeQ[a, 0]	-	-	The formula also holds for b = 0.
+integration.rubi_1_1_3_3_r42	*	-	-	sufficient	Over ℝ see the variant with a > 0.
+integration.rubi_1_1_3_3_r42_nondegenerate	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0]; GtQ[a, 0]	-	-	The formula also holds for b = 0.
+integration.rubi_1_1_3_3_r42_nondegenerate	*	-	exact	sufficient	
+integration.rubi_1_1_3_3_r47	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0]	-	-	The formula also holds for b = 0.
+integration.rubi_1_1_3_3_r47	*	-	-	sufficient	Over ℝ see the variant with a ≥ 0.
+integration.rubi_1_1_3_3_r47_nondegenerate	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0]; GeQ[a, 0]	-	-	The formula also holds for b = 0.
+integration.rubi_1_1_3_3_r47_nondegenerate	*	-	exact	sufficient	
+integration.release4173_1_2_1_2_r13	all	EqQ[Multiply[p, Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]]], 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[Add[Add[m, Multiply[2, p]], 1], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_2_r13	*	-	exact	exact	
+integration.rubi_1_2_1_2_r58	all	EqQ[Multiply[p, Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]]], 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[Add[Add[m, Multiply[2, p]], 1], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_2_r58	*	-	exact	exact	
+integration.rubi_1_2_1_3_r17	all	NeQ[Add[p, 1], 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, p], 3], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_3_r17	*	-	exact	exact	
+integration.rubi_1_2_1_3_r18	all	NeQ[Add[p, 1], 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, p], 3], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_3_r18	*	-	exact	exact	
+integration.rubi_1_1_3_2_r23	all	NeQ[Add[m, 1], 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_2_r23	*	-	exact	exact	
+integration.release4173_1_1_1_2_r49	all	Or[IntegerQ[n], GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], -1]], 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; NeQ[b, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_2_r49	*	-	sufficient	sufficient	The formula also holds for some negative integers n, where the argument of the hypergeometric function stays below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_1_2_r31	all	Or[IntegerQ[n], GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], -1]], 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; NeQ[b, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_2_r31	*	-	sufficient	sufficient	The formula also holds for some negative integers n, where the argument of the hypergeometric function stays below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_2_2_r40	all	Or[IntegerQ[p], GtQ[a, 0]]; Or[Not[IntegerQ[p]], GeQ[p, 0]]; NeQ[a, 0]; Or[Not[IntegerQ[Multiply[Add[m, 1], Power[2, -1]]]], GtQ[Multiply[Add[m, 1], Power[2, -1]], 0]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_2_r40	added	Or[Not[IntegerQ[p]], GeQ[p, 0]]	can have no value	can have no value	
+integration.rubi_1_1_2_2_r40	added	Or[Not[IntegerQ[Multiply[Add[m, 1], Power[2, -1]]]], GtQ[Multiply[Add[m, 1], Power[2, -1]], 0]]	has no value	has no value	
+integration.rubi_1_1_2_2_r40	*	-	sufficient	sufficient	The formula also holds for some negative integers p, where the argument of the hypergeometric function stays below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_3_1_r42	all	Or[IntegerQ[p], GtQ[a, 0]]; Or[Not[IntegerQ[p]], GeQ[p, 0]]; NeQ[a, 0]; Or[Not[IntegerQ[Power[n, -1]]], GtQ[Power[n, -1], 0]]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_1_r42	added	Or[Not[IntegerQ[p]], GeQ[p, 0]]	can have no value	can have no value	
+integration.rubi_1_1_3_1_r42	*	-	sufficient	sufficient	The formula also holds for some negative integers p, where the argument of the hypergeometric function stays below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_3_2_r80	all	Or[IntegerQ[p], GtQ[a, 0]]; Or[Not[IntegerQ[p]], GeQ[p, 0]]; NeQ[a, 0]; Or[Not[IntegerQ[Multiply[Add[m, 1], Power[n, -1]]]], GtQ[Multiply[Add[m, 1], Power[n, -1]], 0]]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_2_r80	added	Or[Not[IntegerQ[p]], GeQ[p, 0]]	can have no value	can have no value	
+integration.rubi_1_1_3_2_r80	added	Or[Not[IntegerQ[Multiply[Add[m, 1], Power[n, -1]]]], GtQ[Multiply[Add[m, 1], Power[n, -1]], 0]]	has no value	has no value	
+integration.rubi_1_1_3_2_r80	*	-	sufficient	sufficient	The formula also holds for some negative integers p, where the argument of the hypergeometric function stays below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_1_2_r26	all	Or[IntegerQ[n], GtQ[c, 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; NeQ[c, 0]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_2_r26	added	Or[Not[IntegerQ[n]], GeQ[n, 0]]	can have no value	can have no value	
+integration.rubi_1_1_1_2_r26	*	-	sufficient	sufficient	The formula also holds for some negative integers n, where the argument of the hypergeometric function stays below 1. Over ℂ it also holds for some parameters that are not real.
+integration.release4173_1_1_1_1_r11	all	Or[IntegerQ[Multiply[p, r]], GtQ[e, 0]]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_1_r11	*	-	sufficient	sufficient	The proof needs that p is an integer. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
+integration.release4173_1_1_1_1_r12	all	Or[IntegerQ[Multiply[p, r]], GtQ[e, 0]]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_1_r12	*	-	sufficient	sufficient	The proof needs that p is an integer. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
+integration.release4173_1_1_1_1_r13	all	Or[IntegerQ[Multiply[p, r]], GtQ[e, 0]]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_1_r13	*	-	sufficient	sufficient	The proof needs that p is an integer. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
+integration.rubi_1_1_3_2_r5	all	IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_2_r5	*	-	sufficient	sufficient	The proof needs that p is an integer. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
+integration.rubi_1_1_3_3_r2	all	IntegerQ[p]; IntegerQ[q]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_3_r2	*	-	sufficient	sufficient	The proof needs that p and q are integers. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
+integration.rubi_1_1_3_4_r10	all	IntegerQ[p]; IntegerQ[q]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_4_r10	*	-	sufficient	sufficient	The proof needs that p and q are integers. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
+integration.rubi_1_1_3_3_r41	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_3_r41	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
+integration.rubi_1_1_3_3_r46	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_3_r46	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
+integration.rubi_1_1_3_5_r17	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[e, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_5_r17	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
+integration.rubi_1_1_2_14_r2	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_14_r2	*	-	exact	exact	
+integration.rubi_1_1_3_8_r10	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_8_r10	*	-	exact	exact	
+integration.rubi_1_1_3_8_r14	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_8_r14	*	-	exact	exact	
+integration.rubi_1_2_1_8_p_r2	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_8_p_r2	*	-	exact	exact	
+integration.release4173_1_1_1_3_r78	all	Or[IntegerQ[n], GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], -1]], 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; Or[IntegerQ[p], GtQ[Multiply[b, Power[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], -1]], 0]]; Or[Not[IntegerQ[p]], GeQ[p, 0]]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]; NeQ[b, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_3_r78	*	-	sufficient	sufficient	The formula also holds for some negative integers n or p, where the arguments of the Appell function stay below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_1_3_r66	all	Or[IntegerQ[n], GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], -1]], 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; Or[IntegerQ[p], GtQ[Multiply[b, Power[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], -1]], 0]]; Or[Not[IntegerQ[p]], GeQ[p, 0]]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]; NeQ[b, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_3_r66	*	-	sufficient	sufficient	The formula also holds for some negative integers n or p, where the arguments of the Appell function stay below 1. Over ℂ it also holds for some parameters that are not real.
+integration.release4173_1_1_1_3_r76	all	Or[IntegerQ[n], GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], -1]], 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; IntegerQ[p]; GeQ[p, 0]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]; NeQ[b, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_3_r76	added	GeQ[p, 0]	can have no value	can have no value	
+integration.release4173_1_1_1_3_r76	added	NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0]	has no value	has no value	
+integration.release4173_1_1_1_3_r76	*	-	sufficient	sufficient	The formula also holds for some negative integers n or p, where the arguments of the Appell function stay below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_1_1_3_r64	all	Or[IntegerQ[n], GtQ[Multiply[b, Power[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], -1]], 0]]; Or[Not[IntegerQ[n]], GeQ[n, 0]]; IntegerQ[p]; GeQ[p, 0]; Or[Not[IntegerQ[Add[m, 1]]], GtQ[Add[m, 1], 0]]; NeQ[b, 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]; NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_3_r64	added	GeQ[p, 0]	can have no value	can have no value	
+integration.rubi_1_1_1_3_r64	added	NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0]	has no value	has no value	
+integration.rubi_1_1_1_3_r64	*	-	sufficient	sufficient	The formula also holds for some negative integers n or p, where the arguments of the Appell function stay below 1. Over ℂ it also holds for some parameters that are not real.
+integration.rubi_1_2_1_4_old_r19	all	EqQ[Multiply[m, Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]]], 0]; EqQ[Multiply[c, Add[m, p]], 0]; NeQ[Add[n, 1], 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_4_old_r19	*	-	exact	exact	
+integration.release4173_1_1_1_2_r31	all	-	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_2_r31	*	-	exact	exact	
+integration.rubi_1_2_1_4_r22	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_4_r22	*	-	exact	exact	
+integration.rubi_1_2_1_5_r51	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r51	*	-	exact	exact	
+integration.rubi_1_2_1_5_r53	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r53	*	-	exact	exact	
+integration.rubi_1_2_1_4_r25	all	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_4_r25	follows	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]	yes	-	a c > 0 by the NegQ test, and e ≠ 0 by the pattern.
+integration.rubi_1_2_1_4_r25	added	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]	-	has no value	
+integration.rubi_1_2_1_4_r25	*	-	exact	exact	
+integration.rubi_1_2_1_4_r26	all	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_4_r26	follows	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]	yes	-	As a polynomial in d the term under the root has the discriminant b² f² (b² - 4 a c), which is negative.
+integration.rubi_1_2_1_4_r26	added	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]	-	has no value	
+integration.rubi_1_2_1_4_r26	*	-	exact	exact	
+integration.rubi_1_2_1_5_r54	all	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[-1, Add[Multiply[b, d], Multiply[Multiply[-1, a], e]]], Add[Multiply[c, e], Multiply[Multiply[-1, b], f]]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r54	follows	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[-1, Add[Multiply[b, d], Multiply[Multiply[-1, a], e]]], Add[Multiply[c, e], Multiply[Multiply[-1, b], f]]]], 2], 0]	yes	-	With u = c d - a f and v = c e - b f, the term under the root is ((2 c u - b v)² + (4 a c - b²) v²)/(4 c²). It is 0 only for u = v = 0, and then b d = a e, which RUBI excludes.
+integration.rubi_1_2_1_5_r54	added	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[-1, Add[Multiply[b, d], Multiply[Multiply[-1, a], e]]], Add[Multiply[c, e], Multiply[Multiply[-1, b], f]]]], 2], 0]	-	has no value	
+integration.rubi_1_2_1_5_r54	*	-	exact	exact	
+integration.rubi_1_2_1_5_r55	all	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r55	follows	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]	yes	-	a c > 0 by the NegQ test, and e ≠ 0 by the pattern.
+integration.rubi_1_2_1_5_r55	added	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]	-	has no value	
+integration.rubi_1_2_1_5_r55	*	-	exact	exact	
+integration.rubi_1_2_1_5_r56	all	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r56	follows	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]	yes	-	As a polynomial in d the term under the root has the discriminant b² f² (b² - 4 a c), which is negative.
+integration.rubi_1_2_1_5_r56	added	NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]	-	has no value	
+integration.rubi_1_2_1_5_r56	*	-	exact	exact	
+integration.rubi_1_2_1_5_r52	all	NeQ[Rt[Multiply[Multiply[-1, a], c], 2], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r52	*	-	exact	exact	
+integration.rubi_1_2_1_5_r15	all	NeQ[a, 0]; Defined[Rt[Multiply[Multiply[-1, a], c], 2]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_5_r15	*	-	exact	exact	
 integration.rubi_4_1_12_r29	all	Or[IntegerQ[m], GtQ[e, 0]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
 integration.rubi_4_1_12_r29	*	-	sufficient	-	
 integration.rubi_4_1_12_r29	follows	Or[IntegerQ[m], GtQ[e, 0]]	yes	-	If m is not an integer, RUBI's tests make n one that is not either, so x^n needs x > 0 and (e x)^m needs e > 0; for other e the integrand has no real value.
@@ -644,3 +750,11 @@ integration.rubi_4_5_1_1_r13_nondegenerate	added	Or[IntegerQ[n], GtQ[a, 0]]	can 
 integration.rubi_4_5_1_2_r42_nondegenerate	all	Or[IntegerQ[m], GtQ[a, 0]]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
 integration.rubi_4_5_1_2_r42_nondegenerate	*	-	sufficient	-	
 integration.rubi_4_5_1_2_r42_nondegenerate	added	Or[IntegerQ[m], GtQ[a, 0]]	can have no value	not examined	
+integration.release4173_1_1_3_1_r39_nondegenerate	+	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], IntegerQ[p]], GtQ[0, a]]; Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], IntegerQ[p]], GtQ[b, 0]]	-	-	Together they say: n is not an odd integer, or p is an integer, or a < 0 < b.
+integration.release4173_1_1_3_1_r39_nondegenerate	*	-	exact	-	Lean proves both directions (theorem `rule39_nondegenerate_range`): if RUBI's conditions hold, the formula holds exactly for these parameters.
+integration.release4173_1_1_3_1_r39_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], IntegerQ[p]], GtQ[0, a]]	can have no value	not examined	
+integration.release4173_1_1_3_1_r39_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], IntegerQ[p]], GtQ[b, 0]]	can have no value	not examined	
+integration.release4173_1_1_3_2_r97_nondegenerate	+	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[0, a]]; Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[b, 0]]	-	-	Together they say: n is not an odd integer, or m is not an integer, or p is an integer, or a < 0 < b.
+integration.release4173_1_1_3_2_r97_nondegenerate	*	-	exact	-	Lean proves both directions (theorem `rule97_nondegenerate_range`): if RUBI's conditions hold, the formula holds exactly for these parameters.
+integration.release4173_1_1_3_2_r97_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[0, a]]	can have no value	not examined	
+integration.release4173_1_1_3_2_r97_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[b, 0]]	can have no value	not examined	

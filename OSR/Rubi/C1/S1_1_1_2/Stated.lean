@@ -100,7 +100,7 @@ def rule31 : CRule where
   body := .app2 .mul (.int (1)) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.var "x")) (.int 2)) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2))) (.int (-1)))
   result := .app2 .mul (.app2 .mul (.int (2)) (.pow (.var "b") (.int (-1)))) (.var "I1")
   integrals := [("I1",.app2 .mul (.int (1)) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "x") (.int (2)))) (.pow (.var "b") (.int (-1))))) (.int 2)) (.int (-1))))]
-  conditions := [.gt (.var "c") (.int (0))]
+  conditions := []
   independent := ["b", "c", "d"]
   priority := 63
   description := "Substitute a real square root in a rational or radical integrand."

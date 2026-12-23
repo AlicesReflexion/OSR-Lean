@@ -924,7 +924,8 @@ def range_note(m: dict) -> str:
     R, C = m["ranges"]["R"], m["ranges"]["C"]
     return ("A proof shows that a rule's conditions are sufficient, not that they are necessary. "
             f"For {fmt(R['exact'])} of the proved rules over ℝ and {fmt(C['exact'])} over ℂ, tests with sampled "
-            "values, not proofs, show that the conditions are exact: the formula fails for all other parameters. "
+            "values, not proofs, show that the conditions are exact: the formula fails for all other parameters, "
+            "or there is no condition and it holds wherever both sides have a value. "
             f"They are only known to be sufficient for {fmt(R['sufficient'])} over ℝ and {fmt(C['sufficient'])} "
             f"over ℂ. The other {fmt(R[''])} and {fmt(C[''])} have not been examined "
             "(`data/condition-ranges.tsv`).")
