@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
@@ -1314,8 +1315,18 @@ theorem rule41_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (S : S
   subst eD1 eD2
   ring
 
-theorem rule41_fractional_real : rule41.HoldsF .real := rule41_reduction Laws.real .real .real
-    .real .real
+theorem rule41_v2fractional_real : CRule.HoldsFX rule41.heads rule41 .real :=
+  ⟨by simp [Supported, rule41.heads], fun E _ =>
+    rule41_reduction (Laws.realWith E) (OrderLaws.realWith E) (ScaleLaws.realWith E)
+      (LogCalc.realWith E) (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule41_v2fractional_complex : CRule.HoldsFX rule41.heads rule41 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule41.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule41_reduction (Laws.offLog E) (OrderLaws.offLog E) (ScaleLaws.offLog E) (LogCalc.offLog E)
+        (invCalc_offLog E)
 
 theorem rule41_listRule29_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I)
     (S : ScaleLaws I P) (lc : LogCalc I) (ic : InvCalc I) :
@@ -1398,8 +1409,20 @@ theorem rule41_listRule29_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaw
   subst eD1 eD2
   ring
 
-theorem rule41_listRule29_fractional_real : rule41_listRule29.HoldsF .real :=
-    rule41_listRule29_reduction Laws.real .real .real .real .real
+theorem rule41_listRule29_v2fractional_real :
+    CRule.HoldsFX rule41_listRule29.heads rule41_listRule29 .real :=
+  ⟨by simp [Supported, rule41_listRule29.heads], fun E _ =>
+    rule41_listRule29_reduction (Laws.realWith E) (OrderLaws.realWith E) (ScaleLaws.realWith E)
+      (LogCalc.realWith E) (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule41_listRule29_v2fractional_complex :
+    CRule.HoldsFX rule41_listRule29.heads rule41_listRule29 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule41_listRule29.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule41_listRule29_reduction (Laws.offLog E) (OrderLaws.offLog E) (ScaleLaws.offLog E)
+        (LogCalc.offLog E) (invCalc_offLog E)
 
 theorem rule42_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (S : ScaleLaws I P)
     (lc : LogCalc I) (ic : InvCalc I) :
@@ -1481,8 +1504,18 @@ theorem rule42_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (S : S
   subst eD1 eD2
   ring
 
-theorem rule42_fractional_real : rule42.HoldsF .real := rule42_reduction Laws.real .real .real
-    .real .real
+theorem rule42_v2fractional_real : CRule.HoldsFX rule42.heads rule42 .real :=
+  ⟨by simp [Supported, rule42.heads], fun E _ =>
+    rule42_reduction (Laws.realWith E) (OrderLaws.realWith E) (ScaleLaws.realWith E)
+      (LogCalc.realWith E) (invCalc_realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule42_v2fractional_complex : CRule.HoldsFX rule42.heads rule42 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule42.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule42_reduction (Laws.offLog E) (OrderLaws.offLog E) (ScaleLaws.offLog E) (LogCalc.offLog E)
+        (invCalc_offLog E)
 
 end
 

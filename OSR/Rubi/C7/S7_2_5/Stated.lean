@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -127,9 +128,13 @@ def rule23 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "e1") (.int 0),
     .ne (.var "e2") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "h") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")))]
   priority := 11998
   description := "RUBI 7.2.5 #17"
   provenance := Helpers.migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:17" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#17"
+
+/-- The heads `rule23` uses, with their registered meanings. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 end
 

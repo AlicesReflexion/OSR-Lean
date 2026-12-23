@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -667,9 +668,13 @@ def rule127 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "p"]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")))]
   priority := 6707
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#127", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule127` uses, with their registered meanings. -/
+noncomputable def rule127.heads : List OSR.HeadSem := []
 
 end
 
@@ -909,9 +914,13 @@ def rule127_listRule135Section7_3_1 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")))]
   priority := 10002
   description := "RUBI 7.3.1 #135"
   provenance := Toolkit.Statements.Helpers.integrationRec125_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:135" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p.m#135"
+
+/-- The heads `rule127_listRule135Section7_3_1` uses, with their registered meanings. -/
+noncomputable def rule127_listRule135Section7_3_1.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.1 #164 -/
 def rule160_listRule164Section7_3_1 : CRule where
@@ -1452,9 +1461,13 @@ def rule127_listRule115 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")))]
   priority := 10110
   description := "RUBI 7.3.4 #115"
   provenance := Toolkit.Statements.Helpers.integrationRec126_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:115" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#115"
+
+/-- The heads `rule127_listRule115` uses, with their registered meanings. -/
+noncomputable def rule127_listRule115.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.4 #144 -/
 def rule160_listRule144 : CRule where

@@ -4527,6 +4527,8 @@
 =4526	matching: the optional wildcards a., b., e., f., m., c., d., A., B. and C. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 =4527	matching: the optional wildcards a., b., e., f., m., c., d., A. and C. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 =4528	conditions: RUBI's EqQ[Add[Power[a, 2], Power[b, 2]], 0]; LtQ[n, -1]; Or[Or[Or[And[ILtQ[Multiply[n, Power[2, -1]], 0], IGtQ[Add[m, Multiply[-1, 1, Power[2, -1]]], 0]], EqQ[n, -2]], IGtQ[Add[m, n], 0]], And[IntegersQ[n, Add[m, Multiply[1, Power[2, -1]]]], GtQ[Add[Multiply[2, m], n, 1], 0]]]; IntegerQ[Multiply[2, m]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=4529	branch cut left out: ln(z) has a value where z is a negative real number, but it is not continuous there, and the integrand contains such a logarithm. The integrand itself jumps there (checked numerically at 12 random points of each cut, not proved in Lean). A function with a derivative near a point has a continuous derivative there over ℂ, so no formula can hold near such a point: for general parameters the range is exact.
+=4530	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the integrand contains such an arctangent. The integrand itself jumps there (checked numerically at 12 random points of each cut, not proved in Lean). A function with a derivative near a point has a continuous derivative there over ℂ, so no formula can hold near such a point: for general parameters the range is exact.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -4582,9 +4584,9 @@ integration.power_log_monomial_log_linear	=13	=55	=56	=3318	=445
 integration.log_monomial_log_linear_over_x	=13	=57	=3319	=445
 integration.log_power_log_binomial_over_x	=13	=58	=59	nonzero: RUBI's pattern cannot match with f = 0 or q = 0 or m = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, q ≠ 0, m ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=445
 integration.power_two_log_linear	=13	=58	=60	=3320	=445
-integration.two_log_linear	=13	=61	=3321	=4480
+integration.two_log_linear	=13	=61	=3321	=4529
 integration.two_log_linear_over_x	=13	=61	=3321
-integration.log_monomial_log_linear	=13	=57	=3319	=4480
+integration.log_monomial_log_linear	=13	=57	=3319	=4529
 integration.log_product_power	=13	=62	=63	=3322
 integration.log_product_over_linear	=13	=64	=65	=3323
 integration.log_square_product_over_linear	=13	=64	=65	=3323
@@ -4617,9 +4619,9 @@ integration.rubi_3_1_5_r28	=93	=13	=94	=95	nonzero: RUBI's pattern cannot match 
 integration.rubi_3_1_5_r33	=71	=13	=96	=97	=3334
 integration.rubi_3_2_1_r1	=71	=13	=98	=99	nonzero: RUBI's pattern cannot match with B = 0 or e = 0 or b = 0 or d = 0 or n = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions B ≠ 0, e ≠ 0, b ≠ 0, d ≠ 0, n ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_3_3_r31	=71	=13	=91	=100	=3319
-integration.rubi_3_3_r35	=71	=13	=91	matching: the optional wildcards a., b., c., e., n., p., f., g., h., i., j. and m. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=3335	=4480
+integration.rubi_3_3_r35	=71	=13	=91	matching: the optional wildcards a., b., c., e., n., p., f., g., h., i., j. and m. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=3335	=4529
 integration.rubi_3_4_r2	=74	=13	=101	=102	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or e = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
-integration.rubi_3_4_r9	=103	=13	conditions: RUBI's IGtQ[q, 1]; IntegerQ[n]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=43	=3312	=4480
+integration.rubi_3_4_r9	=103	=13	conditions: RUBI's IGtQ[q, 1]; IntegerQ[n]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=43	=3312	=4529
 integration.rubi_4_1_12_r33	=104	=13	=105	=106	=3336
 integration.rubi_4_1_12_r34	=104	=13	=105	=106	=3336
 integration.rubi_4_1_13_r19	=85	=13	=107	=33	=3303
@@ -4702,7 +4704,7 @@ integration.rubi_4_1_12_r54	=117	=13	=190	=18	=3161
 integration.quadratic_power_reduction	=71	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; LtQ[p, -1]; NeQ[p, Multiply[-3, Power[2, -1]]]; IntegerQ[Multiply[4, p]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=37
 integration.linear_quadratic_power_reduction	=71	=13	conditions: RUBI's NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; LtQ[p, -1]; NeQ[p, Multiply[-3, Power[2, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=33
 integration.rubi_1_2_2_2_r19	=85	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; GtQ[m, 3] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=143	=3345
-integration.rubi_3_1_4_r11	=191	=13	conditions: RUBI's ILtQ[Add[m, q, 2], 0]; IGtQ[p, 0]; LtQ[q, -1]; GtQ[m, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=192	=3347	=4480
+integration.rubi_3_1_4_r11	=191	=13	conditions: RUBI's ILtQ[Add[m, q, 2], 0]; IGtQ[p, 0]; LtQ[q, -1]; GtQ[m, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=192	=3347	=4529
 integration.quartic_power_reduction	=71	=13	=193	=166
 integration.rubi_1_1_1_2_r1	=13	=194	=195	=3350
 integration.rubi_1_1_1_3_r2	=13	=196	=42	=3311
@@ -5172,9 +5174,9 @@ integration.rubi_5_1_5_r15	=104	=13	=478	=479	=3415
 integration.rubi_5_1_5_r16	=104	=13	=478	=479	=3415
 integration.rubi_5_1_5_r21	=104	=13	=480	=481	=3416
 integration.rubi_5_1_5_r22	=474	=104	=13	=480	=481	=3416
-integration.rubi_5_1_5_r29	=77	=13	=482	=483	=3417	=4480
+integration.rubi_5_1_5_r29	=77	=13	=482	=483	=3417	=4529
 integration.rubi_5_1_5_r3	=77	=13	=477	=484	=3418
-integration.rubi_5_1_5_r30	=77	=13	=482	=483	=3417	=4480
+integration.rubi_5_1_5_r30	=77	=13	=482	=483	=3417	=4529
 integration.rubi_5_1_5_r4	=77	=13	=477	=484	=3418
 integration.rubi_5_1_6_r12	=485	=77	=13	=486	=279	=3157	=4481
 integration.rubi_5_1_6_r13	=474	=77	=13	=486	=279	=3157	=4482
@@ -5185,7 +5187,7 @@ integration.rubi_5_1_6_r37	=474	=13	=488	=279	=3180
 integration.rubi_5_3_2_r15	=13	=489	=1	=3300
 integration.rubi_5_3_3_r1	=71	=13	=490	=491	=3182
 integration.rubi_5_3_3_r13	=13	=492	=70	=3314
-integration.rubi_5_3_3_r15	=13	=58	=493	=3419	=4483
+integration.rubi_5_3_3_r15	=13	=58	=493	=3419	=4530
 integration.rubi_5_3_3_r9	=13	=55	=494	=3420
 integration.rubi_5_3_4_r1	=120	=13	conditions: RUBI's IGtQ[p, 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]; GtQ[m, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=495	=3421
 integration.rubi_5_3_4_r103	=13	=55	=496	=3422
@@ -5196,23 +5198,23 @@ integration.rubi_5_3_4_r23	=71	=13	=501	=491	=3182
 integration.rubi_5_3_4_r27	=74	=13	=502	=319	=3360
 integration.rubi_5_3_4_r3	=408	=71	=13	=490	=491	=3182
 integration.rubi_5_3_4_r31	=93	=13	=503	=319	=3360
-integration.rubi_5_3_4_r33	=93	=13	=504	=319	=3360	=4483
+integration.rubi_5_3_4_r33	=93	=13	=504	=319	=3360	=4530
 integration.rubi_5_3_4_r45	=120	=13	=505	=506	=3421
 integration.rubi_5_3_4_r47	=120	=13	=507	=506	=3421
-integration.rubi_5_3_4_r55	=71	=13	=508	=509	=3425	=4483
+integration.rubi_5_3_4_r55	=71	=13	=508	=509	=3425	=4530
 integration.rubi_5_3_4_r59	=71	=13	=510	=511	=3420
-integration.rubi_5_3_4_r61	=71	=13	=512	=70	=3182	=4483
+integration.rubi_5_3_4_r61	=71	=13	=512	=70	=3182	=4530
 integration.rubi_5_3_4_r63	=74	=13	=513	=319	=3360
 integration.rubi_5_3_4_r65	=71	=13	=501	=491	=3182
 integration.rubi_5_3_4_r67	=514	=13	=515	=516	=3426
 integration.rubi_5_3_4_r69	=93	=13	=517	=516	=3426
-integration.rubi_5_3_4_r71	=71	=13	=518	=519	=3427	=4483
+integration.rubi_5_3_4_r71	=71	=13	=518	=519	=3427	=4530
 integration.rubi_5_3_4_r73	=71	=13	=520	=521	=3427
-integration.rubi_5_3_4_r75	=455	=13	=522	=516	=3426	=4483
+integration.rubi_5_3_4_r75	=455	=13	=522	=516	=3426	=4530
 integration.rubi_5_3_4_r81	=120	=13	=523	=506	=3421
 integration.rubi_5_3_4_r9	=74	=13	=524	=494	=3360
 integration.rubi_5_3_4_r93	=191	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; IntegersQ[p, Multiply[2, q]]; LtQ[q, -1]; IGtQ[m, 1]; NeQ[p, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=226	=3359
-integration.rubi_5_3_4_r97	=93	=13	=525	=526	=3428	=4483
+integration.rubi_5_3_4_r97	=93	=13	=525	=526	=3428	=4530
 integration.rubi_5_3_7_r15	=455	=13	=527	=528	=3170
 integration.rubi_5_3_7_r17	=13	=529	=530	=3429
 integration.rubi_5_3_7_r21	=529	=531	=3430
@@ -5288,7 +5290,7 @@ integration.rubi_7_1_2_r2	=77	=13	=477	=154	=3414
 integration.rubi_7_1_2_r5	=104	=13	=475	=476	=3184
 integration.rubi_7_1_4_r23	=13	=552	=553	=3433
 integration.rubi_7_1_5_r11	=104	=13	=554	=481	=3416
-integration.rubi_7_1_5_r15	=77	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; GtQ[d, 0]; IGtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=483	=3417	=4480
+integration.rubi_7_1_5_r15	=77	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; GtQ[d, 0]; IGtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=483	=3417	=4529
 integration.rubi_7_1_5_r2	=77	=13	=477	=555	=3434
 integration.rubi_7_1_5_r8	=104	=13	=556	=557	=3435
 integration.rubi_7_2_6_r16	=558	=77	=13	=487	=279	=3157	points left out: RUBI's result has the factor 1/x, which has no value at x = 0, although a power of a + b ArcCosh[c + d x^2] with c^2 = 1 can have one there. Leaving out x = 0 is necessary: for a = 4, b = 1, c = 1, d = 1, n = -3 the rule is false over ℝ at x = 0 (checked in Lean).
@@ -5298,7 +5300,7 @@ integration.rubi_7_3_1_r11	=560	=13	=561	=70	=3182
 integration.rubi_7_3_1_r113	=191	=13	=562	=226	=3359
 integration.rubi_7_3_1_r117	=191	=13	=563	=526	=3428
 integration.rubi_7_3_1_r123	=13	=55	=496	=3422
-integration.rubi_7_3_1_r135	=71	=13	=564	=499	=3423	=4480
+integration.rubi_7_3_1_r135	=71	=13	=564	=499	=3423	=4529
 integration.rubi_7_3_1_r164	=13	=565	=566	=3305
 integration.rubi_7_3_1_r17	=13	=55	=494	=3420
 integration.rubi_7_3_1_r174	=13	=58	=567	=3300
@@ -5341,7 +5343,7 @@ integration.rubi_7_3_4_misc_r45	=85	=13	=86	=532	=3431
 integration.rubi_7_3_4_r1	=120	=13	=568	=495	=3421
 integration.rubi_7_3_4_r103	=13	=55	=496	=3422
 integration.rubi_7_3_4_r11	=93	=13	=571	=494	=3360
-integration.rubi_7_3_4_r115	=71	=13	=564	=499	=3423	=4480
+integration.rubi_7_3_4_r115	=71	=13	=564	=499	=3423	=4529
 integration.rubi_7_3_4_r144	=13	=565	=566	=3305
 integration.rubi_7_3_4_r15	=572	=491	=3424
 integration.rubi_7_3_4_r23	=71	=13	=573	=491	=3182
@@ -5595,7 +5597,7 @@ integration.rubi_1_2_1_7_r29	=13	=456	=678	nonzero: RUBI's pattern cannot match 
 integration.rubi_1_2_3_4_r63	=409	=13	conditions: RUBI's EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IGtQ[n, 0]; GtQ[p, 0]; LtQ[m, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=414	=3339
 integration.rubi_1_2_3_4_r63_nondegenerate	=4442
 integration.rubi_7_3_4_r73	=71	=13	=668	=521	=3427
-integration.rubi_7_2_5_r17	=77	=13	conditions: RUBI's EqQ[Add[e1, Multiply[-1, c, d1]], 0]; EqQ[Add[e2, Multiply[c, d2]], 0]; GtQ[d1, 0]; LtQ[d2, 0]; IGtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards h., f., g., m., a., b., c., n., e1. and e2. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with h = 0 or g = 0 or m = 0 or b = 0 or c = 0 or e1 = 0 or e2 = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, g ≠ 0, m ≠ 0, b ≠ 0, c ≠ 0, e1 ≠ 0, e2 ≠ 0, which RUBI's rule leaves to its pattern.	=4480
+integration.rubi_7_2_5_r17	=77	=13	conditions: RUBI's EqQ[Add[e1, Multiply[-1, c, d1]], 0]; EqQ[Add[e2, Multiply[c, d2]], 0]; GtQ[d1, 0]; LtQ[d2, 0]; IGtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards h., f., g., m., a., b., c., n., e1. and e2. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with h = 0 or g = 0 or m = 0 or b = 0 or c = 0 or e1 = 0 or e2 = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions h ≠ 0, g ≠ 0, m ≠ 0, b ≠ 0, c ≠ 0, e1 ≠ 0, e2 ≠ 0, which RUBI's rule leaves to its pattern.	=4529
 integration.rubi_7_3_7_r37	=85	=13	=679	=680	=3452
 integration.rubi_7_3_4_misc_r33	=85	=13	=681	=680	=3452
 integration.rubi_7_3_7_r39	=682	=85	=13	=679	=680	=3452
@@ -6075,23 +6077,23 @@ integration.rubi_7_3_4_r104	=13	=55	=496	=3422
 integration.rubi_5_3_3_r14	=408	=13	=492	=70	=3314
 integration.rubi_5_3_4_r24	=71	=13	=501	=491	=3182
 integration.rubi_5_3_4_r60	=71	=13	=510	=511	=3420
-integration.rubi_5_3_4_r76	=455	=13	=522	=516	=3426	=4483
+integration.rubi_5_3_4_r76	=455	=13	=522	=516	=3426	=4530
 integration.rubi_5_3_2_r16	=13	=489	=1	=3300
 integration.rubi_5_3_6_r55	=684	=685	=3454
-integration.rubi_5_3_3_r16	=13	=58	=493	=3419	=4483
+integration.rubi_5_3_3_r16	=13	=58	=493	=3419	=4530
 integration.rubi_5_3_4_r46	=120	=13	=505	=506	=3421
 integration.rubi_5_3_4_r62	=71	=13	=512	=70	=3182
 integration.rubi_5_3_5_r8	=120	=13	=587	=588	=3436
 integration.rubi_5_3_6_r60	=71	=985	=986	=3570
 integration.rubi_5_3_3_r10	=13	=55	=494	=3420
 integration.rubi_5_3_4_r16	=500	=491	=3424
-integration.rubi_5_3_4_r34	=93	=13	=504	=319	=3360	=4483
-integration.rubi_5_3_4_r56	=71	=13	=508	=509	=3425	=4483
+integration.rubi_5_3_4_r34	=93	=13	=504	=319	=3360	=4530
+integration.rubi_5_3_4_r56	=71	=13	=508	=509	=3425	=4530
 integration.rubi_5_3_4_r66	=71	=13	=501	=491	=3182
 integration.rubi_5_3_4_r74	=71	=13	=520	=521	=3427
 integration.rubi_5_3_4_r104	=13	=55	=496	=3422
 integration.rubi_5_3_4_r48	=120	=13	=507	=506	=3421
-integration.rubi_5_3_4_r72	=71	=13	=518	=519	=3427	=4483
+integration.rubi_5_3_4_r72	=71	=13	=518	=519	=3427	=4530
 integration.rubi_5_3_4_r125	=749	=319	=3360
 integration.rubi_5_3_2_r13	=117	=13	=981	=476	=3569
 integration.rubi_5_3_1_r5	=127	=13	=981	=37	=3184
@@ -6127,7 +6129,7 @@ integration.rubi_7_3_4_r137	=560	=13	=565	=613	=3571
 integration.rubi_7_3_1_r157	=560	=13	=565	=613	=3571
 integration.rubi_5_3_7_r18	=455	=13	=529	=530	=3429
 integration.rubi_5_3_7_r16	=455	=13	=527	=528	=3170
-integration.rubi_5_3_4_r98	=93	=13	=525	=526	=3428	=4483
+integration.rubi_5_3_4_r98	=93	=13	=525	=526	=3428	=4530
 integration.rubi_7_2_4_r26	=558	=77	=13	=739	=734	=3471
 integration.rubi_7_2_4_r27	=558	=77	=13	conditions: RUBI's EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; LtQ[n, -1]; EqQ[Add[m, Multiply[2, p], 1], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=989	=3572
 integration.rubi_3_1_3_r13	=13	conditions: RUBI's Not[GtQ[d, 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=736	=3314
@@ -6206,15 +6208,15 @@ integration.rubi_4_1_4_1_r5	=13	=1008	=898	=3536
 integration.rubi_4_3_11_r20	=1029	=13	=1030	=1031	=3383
 integration.rubi_7_3_1_r108	=71	=13	=1010	=491	=3182
 integration.rubi_7_2_4_r16	=558	=127	=13	=1020	=751	=3426
-integration.rubi_3_4_r3	=74	=13	=1037	=102	=3585	=4480
-integration.rubi_3_1_4_r5	=71	=13	=1038	=1039	=3377	=4480
+integration.rubi_3_4_r3	=74	=13	=1037	=102	=3585	=4529
+integration.rubi_3_1_4_r5	=71	=13	=1038	=1039	=3377	=4529
 integration.rubi_1_2_1_3_r32	=13	=1040	=140	=3330
 integration.rubi_1_2_2_4_r34	=85	=13	=1041	=389	=3405
 integration.rubi_4_1_1_2_r3_x	=13	=1042	=760	=3521
 integration.rubi_4_1_2_1_r36	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[IntegerQ[Multiply[2, n]], EqQ[c, 0]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=851	=3540
 integration.rubi_4_1_2_3_r1	=455	=13	=1043	=789	=3489
 integration.rubi_4_3_1_2_r1	=13	=1044	=806	=3496
-integration.rubi_3_1_5_r6	=71	=13	=1038	=1039	=3377	=4480
+integration.rubi_3_1_5_r6	=71	=13	=1038	=1039	=3377	=4529
 integration.rubi_1_1_3_3_r9	=71	=13	=1045	=24	=3355
 integration.rubi_1_2_2_4_r32	=85	=13	=1046	=389	=3405
 integration.rubi_1_2_2_2_r16	=85	=13	=1047	=143	=3224
@@ -7891,18 +7893,18 @@ integration.release4173_3_1_2_r9	independence: the source IntegerQ[m] accepts an
 integration.release4173_3_1_3_r7	=1299	=3314
 integration.release4173_3_1_3_r10	=1443	=3346
 integration.release4173_3_1_4_r6	=1299	=3588
-integration.release4173_3_1_4_r7	=1299	=3377	=4480
+integration.release4173_3_1_4_r7	=1299	=3377	=4529
 integration.release4173_3_1_4_r10	Rubi requires integer r/n; definedness of that guard implies n ≠ 0. The source also permits noninteger n and r. The proof covers all integer-power source instances of x^n and x^r, with arbitrary positive or negative integer n, on the full defined input neighbourhood. No guards were added.	Both the substituted argument and the residual domain are checked in neighbourhoods. On ℂ the principal log is evaluated without being differentiated.	independence: The source explicitly requires a, b, c, d, e, n, r free of x.
 integration.release4173_3_1_4_r18	=1333	=3347
 integration.release4173_3_1_5_r7	=1299	=3588
-integration.release4173_3_1_5_r8	=1299	=3377	=4480
+integration.release4173_3_1_5_r8	=1299	=3377	=4529
 integration.release4173_3_1_5_r10	=1333	=3347
 integration.release4173_3_3_r12	=1443	=3349
 integration.release4173_3_3_r25	=1299	=3379
-integration.release4173_3_3_r45	=1299	=3335	=4480
-integration.release4173_3_3_r55	independence: r, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	nonzero: RUBI's pattern cannot match with r = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or g = 0 or h = 0 or j = 0 or m = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions r ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, g ≠ 0, h ≠ 0, j ≠ 0, m ≠ 0, which RUBI's rule leaves to its pattern.	=4480
-integration.release4173_3_4_r4	=1333	=3585	=4480
-integration.release4173_3_4_r12	independence: n, q are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	=3312	=4480
+integration.release4173_3_3_r45	=1299	=3335	=4529
+integration.release4173_3_3_r55	independence: r, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	nonzero: RUBI's pattern cannot match with r = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or g = 0 or h = 0 or j = 0 or m = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions r ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, g ≠ 0, h ≠ 0, j ≠ 0, m ≠ 0, which RUBI's rule leaves to its pattern.	=4529
+integration.release4173_3_4_r4	=1333	=3585	=4529
+integration.release4173_3_4_r12	independence: n, q are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	=3312	=4529
 integration.release4173_3_2_1_r13	independence: mn is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent.	=3403
 integration.release4173_3_2_3_r1	=1444	=1445	domain: set a=c=e=f=r=u=1, b=d=s=0 and p=q=1. The source integrand is constantly 1. Its residual would require 1/(0^1).	=1446	nonzero: RUBI's pattern cannot match with u = 0 or e = 0 or f = 0 or b = 0 or p = 0 or d = 0 or q = 0 or r = 0 or s = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions u ≠ 0, e ≠ 0, f ≠ 0, b ≠ 0, p ≠ 0, d ≠ 0, q ≠ 0, r ≠ 0, s ≠ 0, which RUBI's rule leaves to its pattern.
 integration.release4173_3_2_3_r1_nondegenerate	=1444	=1445	strengthened: append d distinct from zero or p equal to zero. The OSR coefficient 1/(d^p) forces exactly this disjunction. When p=0, OSR gives d^0=1 even at d=0; the native branch certificate requires nonzero bases.	=1446
@@ -8216,7 +8218,7 @@ integration.release4173_5_1_5_r35	=1571	=1572	=1401	=3704
 integration.release4173_5_1_5_r35_nondegenerate	=1571	=1572	=1573	=1401
 integration.release4173_5_1_5_r36	=1571	=1572	=1401	=3704
 integration.release4173_5_1_5_r36_nondegenerate	=1571	=1572	=1573	=1401
-integration.release4173_5_1_5_r41	=1356	=3417	=4480
+integration.release4173_5_1_5_r41	=1356	=3417	=4529
 integration.release4173_5_1_6_r12	=1356	=3157	=4481
 integration.release4173_5_1_6_r13	=1356	=3157	=4482
 integration.release4173_5_3_1_r1	=1574	=1575	=1576
@@ -8234,19 +8236,19 @@ integration.release4173_5_3_4_r16	scope: The source order guards allow real expo
 integration.release4173_5_3_4_r29	=1299	=3182
 integration.release4173_5_3_4_r34	=1582	=1583	=1359
 integration.release4173_5_3_4_r37	=1443	=3360
-integration.release4173_5_3_4_r39	=1443	=3360	=4483
+integration.release4173_5_3_4_r39	=1443	=3360	=4530
 integration.release4173_5_3_4_r41	=1585	=1586	=1587	=3705
 integration.release4173_5_3_4_r41_nondegenerate	strengthened: append c != 0. The original allows c=0, for which the source can equal one and the substitution coefficient divides by zero. The appended c≠0 guard suffices on the OSR integer-power domain. The separate real-power derivative extends to positive d and positive angle-power base, including admissible half-integer q.	=1586	=1587	=1585
 integration.release4173_5_3_4_r43	scope: The source requires integer q with q < -1. The OSR input also admits only integer p, while the separate native positive-domain theorem permits a real p. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.	=1588	=1587
 integration.release4173_5_3_4_r53	=1322	=3421
-integration.release4173_5_3_4_r63	=1299	=3425	=4483
+integration.release4173_5_3_4_r63	=1299	=3425	=4530
 integration.release4173_5_3_4_r67	=1299	=3420
 integration.release4173_5_3_4_r71	=1333	=3360
 integration.release4173_5_3_4_r72	=1582	=1583	=1359
 integration.release4173_5_3_4_r76	scope: The source fixes m=-2q-2 and q < -1. For the integer-power projection q <= -2 entails m >= 2. Source exponent pairs can also be fractional. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.	=1589	=1327
 integration.release4173_5_3_4_r77	=1443	=3426
 integration.release4173_5_3_4_r78	scope: The source fixes m=-2q-2 with q < -1 and p>1. The projection uses integer p,q,m; its real-power companion treats positive bases. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.	=1590	=1494
-integration.release4173_5_3_4_r79	=1299	=3427	=4483
+integration.release4173_5_3_4_r79	=1299	=3427	=4530
 integration.release4173_5_3_4_r81	=1299	=3427
 integration.release4173_5_3_4_r89	=1322	=3421
 integration.release4173_5_3_4_r90	scope: The source order guards allow real exponents. The OSR input admits integer m, p. A separate theorem uses real powers on the open components where their bases are positive. The real projection uses arctan(1/(c*x)) with c*x != 0. The real input denominator forces strict positivity of the square-root argument and hence d != 0. The released native input remains finite and nonzero at c=0. The first coefficient in its result then divides by zero.	=1591	=1327
@@ -8254,7 +8256,7 @@ integration.release4173_5_3_4_r98	scope: The source order guards allow real expo
 integration.release4173_5_3_4_r100	scope: The source uses m < -1, m != -2 and p>0. Its input forces f*x and the square root to be nonzero on the source neighbourhood. The real-power companion covers positive bases. The real projection uses arctan(1/(c*x)) on c*x != 0. The native positive-domain proof also covers c=0 where the composed angle is constant.	=1593	=1327
 integration.release4173_5_3_4_r102	scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive quadratic branch. At c=e=0 native ArcCot is defined and the coefficient 1/e is undefined. This native counterexample is outside the projected source.	=1594	=1359
 integration.release4173_5_3_4_r104	=1595	=1594	=1359
-integration.release4173_5_3_4_r105	=1443	=3428	=4483
+integration.release4173_5_3_4_r105	=1443	=3428	=4530
 integration.release4173_5_3_4_r120	=1596	=1597	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_4.rule120_complex).
 integration.release4173_5_3_4_r127	=1299	=3423
 integration.release4173_5_3_4_r145	=1596	=1382	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_4.rule145_complex).
@@ -8352,7 +8354,7 @@ integration.release4173_7_1_5_r14	=1298	=3435
 integration.release4173_7_1_5_r17	=1298	=3416
 integration.release4173_7_1_5_r18	=1571	=1572	=1401	=3704
 integration.release4173_7_1_5_r18_nondegenerate	=1571	=1572	=1573	=1401
-integration.release4173_7_1_5_r21	=1356	=3417	=4480
+integration.release4173_7_1_5_r21	=1356	=3417	=4529
 integration.release4173_7_2_4_r8	=1562	=1563	=1359	=3360
 integration.release4173_7_2_4_r13	=1564	=1565	=1327
 integration.release4173_7_2_5_r20	scope: The positive and negative factor scales together with the nonzero real roots in the input force c*x>1 on the source neighbourhood, and consequently c != 0. The principal arcosh derivative applies on that open component. Integer m is a source restriction; n is evaluated in the OSR integer-power fragment.	=1572	independence: The source explicitly requires a, b, c, d1, d2, e1, e2, f, g, n free of x.
@@ -8390,7 +8392,7 @@ integration.release4173_7_3_4_r102	=1595	=1594	=1359
 integration.release4173_7_3_4_r104	=1595	=1594	=1359
 integration.release4173_7_3_4_r105	independence: m, q, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.	=3428
 integration.release4173_7_3_4_r120	=1630	=1597	complex: proved with the principal inverse hyperbolic tangent off its branch cuts (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S7_3_4.rule120_complex).
-integration.release4173_7_3_4_r127	=1299	=3423	=4480
+integration.release4173_7_3_4_r127	=1299	=3423	=4529
 integration.release4173_7_3_4_r137	vacuous: The real domain constraints |cx|<1 and |1/(cx)|<1 cannot simultaneously hold. They arise from the two inverse hyperbolic functions in the source itself.	scope: The real domain constraints |cx|<1 and |1/(cx)|<1 cannot simultaneously hold. They arise from the two inverse hyperbolic functions in the source itself.	=1631	=1359
 integration.release4173_7_3_4_r141	=1629	independence: Rubi IntegerQ[n] tests the evaluated exponent n, which must be an integer independent of the integration variable; the IntegerQ premise is retained.	independence: The source explicitly requires a, c, d free of x.
 integration.release4173_7_3_4_r143	=1630	independence: The source explicitly requires c, d, m, n free of x.
@@ -10422,8 +10424,8 @@ integration.rubi_2_3_r89	=1650	=13	conditions: RUBI's EqQ[Add[Multiply[C, d, f],
 integration.rubi_2_3_r6	=1650	conditions: RUBI's EqQ[Add[e, Multiply[-1, f, h, Add[n, 1]]], 0]; EqQ[Add[Multiply[g, h, Add[n, 1]], Multiply[-1, b, c, e, Log[F]]], 0]; NeQ[n, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards c., a., b., d., n., h., f. and g. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_2_3_r7	=1650	conditions: RUBI's EqQ[Add[Multiply[e, Add[m, 1]], Multiply[-1, f, h, Add[n, 1]]], 0]; EqQ[Add[Multiply[g, h, Add[n, 1]], Multiply[-1, b, c, e, Log[F]]], 0]; NeQ[n, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards m., c., a., b., d., n., h., f. and g. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_3_1_1_r5	=1650	=13	conditions: RUBI's IntegerQ[Multiply[1, Power[n, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=1	=3615
-integration.rubi_3_1_3_r6	=1650	=13	conditions: RUBI's GtQ[p, 0]; NeQ[q, -1]; Or[Or[EqQ[p, 1], And[IntegersQ[Multiply[2, p], Multiply[2, q]], Not[IGtQ[q, 0]]]], And[EqQ[p, 2], NeQ[q, 1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1866	=179	=3833	=4480
-integration.rubi_3_1_3_r9	=1650	=13	=1663	=736	=3314	=4480
+integration.rubi_3_1_3_r6	=1650	=13	conditions: RUBI's GtQ[p, 0]; NeQ[q, -1]; Or[Or[EqQ[p, 1], And[IntegersQ[Multiply[2, p], Multiply[2, q]], Not[IGtQ[q, 0]]]], And[EqQ[p, 2], NeQ[q, 1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1866	=179	=3833	=4529
+integration.rubi_3_1_3_r9	=1650	=13	=1663	=736	=3314	=4529
 integration.rubi_3_1_3_r11	=1650	=13	conditions: RUBI's GtQ[d, 0]; PosQ[e] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=736	=3269
 integration.rubi_3_1_3_r12	=1650	=13	conditions: RUBI's GtQ[d, 0]; NegQ[e] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=1671	=736	=3269
 integration.rubi_3_1_3_r15	=1650	=13	=1765	=2373
@@ -10449,7 +10451,7 @@ integration.rubi_3_2_2_r10	=1650	=13	conditions: RUBI's EqQ[Add[n, mn], 0]; IGtQ
 integration.rubi_3_2_2_r11	=1650	=13	=1765	=1151
 integration.rubi_3_2_2_r12	=1650	=13	=2028	=400	=1765	=1111	nonzero: RUBI's pattern cannot match with g = 0 or m = 0 or i = 0 or q = 0 or B = 0 or e = 0 or b = 0 or n = 0 or d = 0 or mn = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions g ≠ 0, m ≠ 0, i ≠ 0, q ≠ 0, B ≠ 0, e ≠ 0, b ≠ 0, n ≠ 0, d ≠ 0, mn ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_3_2_3_r10	=1650	=13	=64	=1765	matching: the optional wildcards s., t., i., g., h., n., m., e., f., a., b., p., c., d., q., r., u., j. and k. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
-integration.rubi_3_3_r10	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; GtQ[p, 0]; NeQ[q, -1]; IntegersQ[Multiply[2, p], Multiply[2, q]]; Or[Not[IGtQ[q, 0]], And[EqQ[p, 2], NeQ[q, 1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	=1866	=54	=3317	=4480
+integration.rubi_3_3_r10	=1650	=13	conditions: RUBI's NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; GtQ[p, 0]; NeQ[q, -1]; IntegersQ[Multiply[2, p], Multiply[2, q]]; Or[Not[IGtQ[q, 0]], And[EqQ[p, 2], NeQ[q, 1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=71	=1866	=54	=3317	=4529
 integration.rubi_3_3_r11	=1650	=13	=2029	=74	=1664	=54
 integration.rubi_3_3_r13	=1650	=13	=2029	=74	=1664	=54
 integration.rubi_3_3_r18	=1650	=13	conditions: RUBI's IGtQ[p, 0]; IntegerQ[q]; Or[GtQ[q, 0], And[IntegerQ[r], NeQ[r, 1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=93	=1664	=1213
@@ -10465,7 +10467,7 @@ integration.rubi_3_4_r8	=1650	=13	conditions: RUBI's IntegerQ[Simplify[Multiply[
 integration.rubi_3_4_r10	=1650	=13	=2376	=77	=1666	=2030	nonzero: RUBI's pattern cannot match with f = 0 or m = 0 or b = 0 or c = 0 or d = 0 or e = 0 or p = 0 or q = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, m ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, p ≠ 0, q ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_3_4_r11	=1650	=13	=1765	matching: the optional wildcards f., m., a., b., c., e., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_3_4_r13	=1650	=13	=2031	matching: the optional wildcards a., b., c., e., p., f. and g. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or p = 0 or g = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, p ≠ 0, g ≠ 0, which RUBI's rule leaves to its pattern.
-integration.rubi_3_4_r14	=1650	=13	conditions: RUBI's Or[IGtQ[r, 0], RationalQ[n]]; NeQ[r, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards f., g., r., a., b., c., e. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with g = 0 or r = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions g ≠ 0, r ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=4480
+integration.rubi_3_4_r14	=1650	=13	conditions: RUBI's Or[IGtQ[r, 0], RationalQ[n]]; NeQ[r, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards f., g., r., a., b., c., e. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with g = 0 or r = 0 or b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions g ≠ 0, r ≠ 0, b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.	=4529
 integration.rubi_3_4_r15	=1650	=13	=1765	matching: the optional wildcards f., g., r., a., b., c., e., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_3_4_r17	=1650	=13	conditions: RUBI's IntegerQ[m]; IntegerQ[r] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2377	=1664	matching: the optional wildcards m., f., g., r., a., b., c., e., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_3_4_r18	=1650	=13	=1765	matching: the optional wildcards h., m., f., g., r., a., b., c., e., p. and q. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
@@ -11102,8 +11104,8 @@ integration.rubi_5_3_2_r10	=1650	=13	=2171	=71	=1657	=2172	=3872
 integration.rubi_5_3_2_r19	=1650	=13	=1765	=90
 integration.rubi_5_3_2_r20	=1650	=13	=1765	=90
 integration.rubi_5_3_3_r2	=1650	=13	=490	=71	=491	=3182
-integration.rubi_5_3_3_r11	=1650	=13	=2173	=93	=1664	=494	=3420	=4483
-integration.rubi_5_3_3_r12	=1650	=13	=2173	=93	=1664	=494	=3420	=4483
+integration.rubi_5_3_3_r11	=1650	=13	=2173	=93	=1664	=494	=3420	=4530
+integration.rubi_5_3_3_r12	=1650	=13	=2173	=93	=1664	=494	=3420	=4530
 integration.rubi_5_3_3_r17	=1650	=13	=2174	=120	=1664	=493
 integration.rubi_5_3_3_r18	=1650	=13	=2174	=120	=1664	=493
 integration.rubi_5_3_3_r19	=1650	=13	=1765	=258
@@ -11114,15 +11116,15 @@ integration.rubi_5_3_4_r20	=1650	=13	=1205	=71	=491	=3183
 integration.rubi_5_3_4_r22	=1650	=13	=2176	=71	=491	=3182	=4038
 integration.rubi_5_3_4_r25	=1650	=749	=1663	=70	=3182
 integration.rubi_5_3_4_r26	=1650	=749	=1663	=70
-integration.rubi_5_3_4_r29	=1650	=13	=2177	=71	=1663	=70	=3182	=4483
+integration.rubi_5_3_4_r29	=1650	=13	=2177	=71	=1663	=70	=3182	=4530
 integration.rubi_5_3_4_r30	=1650	=13	=2177	=71	=1663	=70
 integration.rubi_5_3_4_r32	=1650	=13	=503	=93	=319
 integration.rubi_5_3_4_r36	=1650	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; ILtQ[Multiply[2, Add[q, 1]], 0]; Not[Or[IntegerQ[q], GtQ[d, 0]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=74	=1866	=226	=3705	=4038
 integration.rubi_5_3_4_r38	=1650	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; ILtQ[Multiply[2, Add[q, 1]], 0]; Not[IntegerQ[q]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=74	=1866	=226	=3359
 integration.rubi_5_3_4_r43	=1650	=13	=2178	=93	=1664	=511
 integration.rubi_5_3_4_r44	=1650	=13	=2178	=93	=1664	=511
-integration.rubi_5_3_4_r51	=1650	=13	=2179	=71	=1654	=70	=3424	=4483
-integration.rubi_5_3_4_r52	=1650	=13	=2179	=71	=1654	=70	=3424	=4483
+integration.rubi_5_3_4_r51	=1650	=13	=2179	=71	=1654	=70	=3424	=4530
+integration.rubi_5_3_4_r52	=1650	=13	=2179	=71	=1654	=70	=3424	=4530
 integration.rubi_5_3_4_r57	=1650	=13	=2180	=85	=1664	=2181
 integration.rubi_5_3_4_r58	=1650	=13	=2180	=85	=1664	=2181
 integration.rubi_5_3_4_r77	=1650	=13	=2182	=93	=1664	=2183
@@ -11142,8 +11144,8 @@ integration.rubi_5_3_4_r106_nondegenerate	=4451
 integration.rubi_5_3_4_r109	=1650	=13	=2186	=120	=1664	=2187
 integration.rubi_5_3_4_r110	=1650	=13	=2186	=120	=1664	=2187
 integration.rubi_5_3_4_r116	=1650	=13	=498	=71	=499	=3423
-integration.rubi_5_3_4_r126	=1650	=13	=2188	=93	=2189	=3873	=4483
-integration.rubi_5_3_4_r127	=1650	=13	=2188	=93	=2189	=3873	=4483
+integration.rubi_5_3_4_r126	=1650	=13	=2188	=93	=2189	=3873	=4530
+integration.rubi_5_3_4_r127	=1650	=13	=2188	=93	=2189	=3873	=4530
 integration.rubi_5_3_5_r3	=1650	=13	=2190	=1765	=1654	=279
 integration.rubi_5_3_5_r4	=1650	=13	=2190	=1765	=1654	=279
 integration.rubi_5_3_5_r11	=1650	=13	=2190	=1765	=1654	=2191
@@ -13473,7 +13475,7 @@ integration.rubi_7_3_1_r15_nondegenerate	=4425	=1222
 integration.rubi_7_3_1_r16	=2397	=2885	=3182	=561	=70	=4421
 integration.rubi_7_3_1_r37	=2397	=2888	=3183	=2890	=70
 integration.rubi_7_3_1_r38	=2397	=2888	=3183	=2890	=70
-integration.rubi_7_3_1_r103	=2397	=2885	=3183	branch cut left out: The arctanh(y) and PolyLog[2, y] in the result have no value where y is a real number of at least 1; the integrand has a value there. For a = 0 the values of the result on the two sides agree there, otherwise they differ (both checked numerically at 12 random points, not proved in Lean). Over ℝ, y is at least 1 where c x <= 0.	=2890	=70
+integration.rubi_7_3_1_r103	=2397	=2885	=3183	branch cut left out: The arctanh(y) and PolyLog[2, y] in the result have no value where y is a real number of at least 1; the integrand has a value there. For a = 0 the values of the result on the two sides agree there, otherwise they differ (both checked numerically at 12 random points, not proved in Lean). Over ℝ the integrand itself needs |c x| < 1 and x to be nonzero, and y is at least 1 where c x < 0, so c x > 0 is exactly the range where both the integrand and the result have values.	=2890	=70
 integration.rubi_7_3_1_r104	=2397	=2885	=3183	=2890	=70
 integration.rubi_8_8_r1	=2397	=2885	=3185	=13	=626	=77	=2891
 integration.rubi_8_8_r2	=2397	=2885	=3185	=13	=473	=77	=2891
@@ -14326,11 +14328,11 @@ integration.release4173_3_2_3_r9	=3378
 integration.release4173_3_3_r6	=3321
 integration.release4173_3_3_r7	=3317
 integration.release4173_3_3_r8	=3321
-integration.release4173_3_3_r34	=3319	=4480
+integration.release4173_3_3_r34	=3319	=4529
 integration.release4173_3_3_r38	=3318
-integration.release4173_3_3_r44	=3321	=4480
+integration.release4173_3_3_r44	=3321	=4529
 integration.release4173_3_3_r49	=3320
-integration.release4173_3_4_r2	=3306	=4480
+integration.release4173_3_4_r2	=3306	=4529
 integration.release4173_3_4_r10	=3312
 integration.release4173_3_5_r3	=3301	=4480
 integration.release4173_3_5_r5	=3310
@@ -14382,8 +14384,8 @@ integration.release4173_5_1_6_r36	=3180
 integration.release4173_5_3_2_r19	=3300
 integration.release4173_5_3_3_r9	=3420
 integration.release4173_5_3_3_r13	=3314
-integration.release4173_5_3_3_r17	=3419	=4483
-integration.release4173_5_3_4_r83	=3426	=4483
+integration.release4173_5_3_3_r17	=3419	=4530
+integration.release4173_5_3_4_r83	=3426	=4530
 integration.release4173_5_3_4_r111	=3422
 integration.release4173_5_3_4_r160	=3305
 integration.release4173_5_3_7_r17	=3429

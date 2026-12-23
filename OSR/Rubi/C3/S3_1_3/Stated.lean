@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -312,9 +313,13 @@ def rule9 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203456
   description := "RUBI 3.1.3 #6"
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:6" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#6"
+
+/-- The heads `rule9` uses, with their registered meanings. -/
+noncomputable def rule9.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.3 #9 -/
 def rule12 : CRule where
@@ -329,9 +334,13 @@ def rule12 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203459
   description := "RUBI 3.1.3 #9"
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:9" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#9"
+
+/-- The heads `rule12` uses, with their registered meanings. -/
+noncomputable def rule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.3 #11 -/
 def rule15 : CRule where

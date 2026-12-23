@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -3228,7 +3229,15 @@ theorem rule59_reduction [CharZero 𝕜] (L : Laws I P) (ac : ArctanCalc I) :
   subst eD1 eD2 eD3
   ring
 
-theorem rule59_fractional_real : rule59.HoldsF .real := rule59_reduction Laws.real .real
+theorem rule59_v2fractional_real : CRule.HoldsFX rule59.heads rule59 .real :=
+  ⟨by simp [Supported, rule59.heads], fun E _ =>
+    rule59_reduction (Laws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule59_v2fractional_complex : CRule.HoldsFX rule59.heads rule59 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule59.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule59_reduction (Laws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule60_reduction [CharZero 𝕜] (L : Laws I P) (ac : ArctanCalc I) :
     AntiderivRecHoldsF I P "x" rule60.conditions rule60.body rule60.result rule60.integrals := by
@@ -3267,7 +3276,15 @@ theorem rule60_reduction [CharZero 𝕜] (L : Laws I P) (ac : ArctanCalc I) :
   field_simp
   ring
 
-theorem rule60_fractional_real : rule60.HoldsF .real := rule60_reduction Laws.real .real
+theorem rule60_v2fractional_real : CRule.HoldsFX rule60.heads rule60 .real :=
+  ⟨by simp [Supported, rule60.heads], fun E _ =>
+    rule60_reduction (Laws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule60_v2fractional_complex : CRule.HoldsFX rule60.heads rule60 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule60.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule60_reduction (Laws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule63_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : ArctanCalc I) :
     AntiderivRecHoldsF I P "x" rule63.conditions rule63.body rule63.result rule63.integrals := by
@@ -3313,7 +3330,15 @@ theorem rule63_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : 
   subst eD1 eD2 eD3
   ring
 
-theorem rule63_fractional_real : rule63.HoldsF .real := rule63_reduction Laws.real .real .real
+theorem rule63_v2fractional_real : CRule.HoldsFX rule63.heads rule63 .real :=
+  ⟨by simp [Supported, rule63.heads], fun E _ =>
+    rule63_reduction (Laws.realWith E) (OrderLaws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule63_v2fractional_complex : CRule.HoldsFX rule63.heads rule63 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule63.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule63_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule63_listRule55_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I)
     (ac : ArctanCalc I) :
@@ -3361,8 +3386,18 @@ theorem rule63_listRule55_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaw
   subst eD1 eD2 eD3
   ring
 
-theorem rule63_listRule55_fractional_real : rule63_listRule55.HoldsF .real :=
-    rule63_listRule55_reduction Laws.real .real .real
+theorem rule63_listRule55_v2fractional_real :
+    CRule.HoldsFX rule63_listRule55.heads rule63_listRule55 .real :=
+  ⟨by simp [Supported, rule63_listRule55.heads], fun E _ =>
+    rule63_listRule55_reduction (Laws.realWith E) (OrderLaws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule63_listRule55_v2fractional_complex :
+    CRule.HoldsFX rule63_listRule55.heads rule63_listRule55 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule63_listRule55.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ =>
+      rule63_listRule55_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule64_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : ArctanCalc I) :
     AntiderivRecHoldsF I P "x" rule64.conditions rule64.body rule64.result rule64.integrals := by
@@ -3409,7 +3444,15 @@ theorem rule64_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : 
   field_simp
   ring
 
-theorem rule64_fractional_real : rule64.HoldsF .real := rule64_reduction Laws.real .real .real
+theorem rule64_v2fractional_real : CRule.HoldsFX rule64.heads rule64 .real :=
+  ⟨by simp [Supported, rule64.heads], fun E _ =>
+    rule64_reduction (Laws.realWith E) (OrderLaws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule64_v2fractional_complex : CRule.HoldsFX rule64.heads rule64 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule64.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule64_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule69_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : ArctanCalc I) :
     AntiderivRecHoldsF I P "x" rule69.conditions rule69.body rule69.result rule69.integrals := by
@@ -3470,7 +3513,15 @@ theorem rule69_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) (ac : 
   subst eD1 eD2 eD3 eD4
   ring
 
-theorem rule69_fractional_real : rule69.HoldsF .real := rule69_reduction Laws.real .real .real
+theorem rule69_v2fractional_real : CRule.HoldsFX rule69.heads rule69 .real :=
+  ⟨by simp [Supported, rule69.heads], fun E _ =>
+    rule69_reduction (Laws.realWith E) (OrderLaws.realWith E) (ArctanCalc.realWith E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rule69_v2fractional_complex : CRule.HoldsFX rule69.heads rule69 .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule69.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rule69_reduction (Laws.offLog E) (OrderLaws.offLog E) (ArctanCalc.offLog E)
 
 end
 

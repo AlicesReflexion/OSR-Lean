@@ -270,8 +270,59 @@ _JUMPS_SEGMENT = ("For a = 0 the values of the result on the two sides agree the
                   "checked numerically at 12 random points, not proved in Lean).")
 _ROOT_SEGMENT = (" The other expression, 1 + (c x)^2, leaves out nothing: where it is a negative real number or 0, "
                  "the root in the integrand has no value or is 0.")
-_REAL_SEGMENT = " Over ℝ, y is at least 1 where c x <= 0."
+_REAL_SEGMENT = (" Over ℝ the integrand itself needs |c x| < 1 and x to be nonzero, and y is at least 1 where c x < 0, so "
+                 "c x > 0 is exactly the range where both the integrand and the result have values.")
+_INTEGRAND_JUMPS = (" The integrand itself jumps there (checked numerically at 12 random points of each cut, not proved in "
+                    "Lean). A function with a derivative near a point has a continuous derivative there over ℂ, so no "
+                    "formula can hold near such a point: for general parameters the range is exact.")
+_LN_BODY = ("ln(z) has a value where z is a negative real number, but it is not continuous there, and the integrand "
+            "contains such a logarithm.")
+_ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the "
+                "integrand contains such an arctangent.")
+_3_1, _3_3, _3_4 = ("3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p", "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p",
+                    "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p")
+_7_3 = "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+_LN_LINEAR = "Multiply[c, Power[Add[d, Multiply[e, x]], n]]"
+_LN_LINEAR_2 = "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"
+_LN_LINEAR_3 = "Multiply[h, Power[Add[f, Multiply[g, x]], m]]"
+_LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
+# Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
+_LN_BODIES = [
+    ([_CXN], [f"rubi:{_3_1}:5", f"rubi:{_3_1}:11", f"rubi@{RELEASE}:{_3_1}.m:7",
+              "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:6",
+              f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:8",
+              *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (6, 9))]),
+    ([_LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (10, 34)), f"rubi@{RELEASE}:{_3_3}.m:44"]),
+    (["Multiply[f, Power[x, m]]", _LN_LINEAR], [f"rubi:{_3_3}:27", f"rubi@{RELEASE}:{_3_3}.m:34"]),
+    ([_LN_LINEAR, _LN_LINEAR_2], [f"rubi:{_3_3}:35", *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (45, 55))]),
+    ([_LN_BINOMIAL], [*(f"rubi:{_3_4}:{n}" for n in (3, 9, 14)), *(f"rubi@{RELEASE}:{_3_4}.m:{n}" for n in (2, 4, 12))]),
+    ([_LN_LINEAR_3], [
+        *(f"rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:{n}" for n in (29, 30)),
+        f"rubi@{RELEASE}:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m:41",
+        "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:15",
+        f"rubi@{RELEASE}:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m:21",
+        "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:17"]),
+    (["Add[f, Multiply[g, x]]"], [f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:135",
+                                  f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:115",
+                                  f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:127"]),
+]
+_5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
+_533, _534 = f"{_5_3}5.3.3 (d+e x)^m (a+b arctan(c x^n))^p", f"{_5_3}5.3.4 u (a+b arctan(c x))^p"
+_SQUARE = "Add[1, Power[Multiply[c, x], 2]]"
+_SQUARE_INVERSE = "Add[1, Power[Power[Multiply[c, x], -1], 2]]"
+# The same for arctangents: 1 + z^2 for their arguments z -> the rules.
+_ARCTAN_BODIES = [
+    ([_SQUARE], [f"rubi:{_533}:11", *(f"rubi:{_534}:{n}" for n in (29, 33, 51, 55, 61, 71, 75, 97)),
+                 *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (39, 63, 79, 83, 105))]),
+    ([_SQUARE_INVERSE], [f"rubi:{_533}:12", *(f"rubi:{_534}:{n}" for n in (34, 52, 56, 72, 76, 98))]),
+    ([_SQUARE_INVERSE, _SQUARE], [f"rubi:{_534}:126"]),
+    ([_SQUARE, _SQUARE_INVERSE], [f"rubi:{_534}:127"]),
+    (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_533}:15", f"rubi@{RELEASE}:{_533}.m:17"]),
+    (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_533}:16"]),
+]
 BRANCH_CUTS = {
+    **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
+    **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":

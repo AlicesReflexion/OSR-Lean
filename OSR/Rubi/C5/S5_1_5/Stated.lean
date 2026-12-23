@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -228,9 +229,13 @@ def rule41 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "h", "m", "n"]
+  offCutComplex := [(.app2 .mul (.var "h") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")))]
   priority := 5369
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m#41", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule41` uses, with their registered meanings. -/
+noncomputable def rule41.heads : List OSR.HeadSem := []
 
 end
 
@@ -349,9 +354,13 @@ def rule41_listRule29 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "h") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")))]
   priority := 9606
   description := "RUBI 5.1.5 #29"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:29" "5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m#29"
+
+/-- The heads `rule41_listRule29` uses, with their registered meanings. -/
+noncomputable def rule41_listRule29.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.1.5 #3 -/
 def rule3_listRule3 : CRule where
@@ -391,9 +400,13 @@ def rule42 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "h") (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")))]
   priority := 9608
   description := "RUBI 5.1.5 #30"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:30" "5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m#30"
+
+/-- The heads `rule42` uses, with their registered meanings. -/
+noncomputable def rule42.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.1.5 #4 -/
 def rule4 : CRule where
