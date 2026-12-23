@@ -22,7 +22,9 @@ listed there must be one of them).  For each candidate that exists:
 
 1. it is a theorem whose type is *exactly* the expression above (a correctly named theorem with
    any other type is an error);
-2. it is declared in the row's `proofs_module` (anywhere else is an error);
+2. it is declared in the row's `proofs_module`, or in another `Proofs<k>` module of the same
+   section that this module imports, so that a later proof of a rule can go to a new module
+   (anywhere else is an error);
 3. it depends only on `propext`, `Classical.choice` and `Quot.sound`;
 4. a counterexample has a non-empty docstring, which is its finding;
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
@@ -272,6 +274,30 @@ unsafe def evalCRule (decl : Name) : MetaM Calculus.CRule := do
 def moduleOf (env : Environment) (n : Name) : Option Name :=
   (env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!
 
+/-- Whether the proofs of a row with the proofs module `main` may be in `m`: `m` is `main`, or a
+`Proofs<k>` module of the same section that `main` imports, directly or through other such
+modules. -/
+def isProofsModule (env : Environment) (main m : Name) : Bool := Id.run do
+  let inSection (n : Name) : Bool :=
+    match n with
+    | .str p last => p == main.getPrefix && last.startsWith "Proofs"
+    | _ => false
+  if m == main then return true
+  unless inSection m do return false
+  let mut seen : NameSet := {}
+  let mut todo := [main]
+  while !todo.isEmpty do
+    let n := todo.head!
+    todo := todo.tail!
+    if n == m then return true
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some i := env.getModuleIdx? n | continue
+    let some d := env.header.moduleData[i.toNat]? | continue
+    for x in d.imports do
+      if inSection x.module then todo := x.module :: todo
+  return false
+
 /-- `s` without leading and trailing whitespace. -/
 def strip (s : String) : String :=
   String.ofList ((s.toList.dropWhile Char.isWhitespace).reverse.dropWhile Char.isWhitespace).reverse
@@ -291,7 +317,7 @@ def locateCandidate (row : Row) (isV1 : Bool) (c : Claim) (thm : Name) : MetaM F
       (`{candidateName row.ruleDecl { c with kind := if c.kind == .holds then .holdsX else .holdsFX }}`)"
   match moduleOf env thm with
   | some m =>
-    unless m == row.proofsModule do
+    unless isProofsModule env row.proofsModule m do
       throwError "{row.id}: {thm} is declared in {m}; the proofs of this rule must be in {row.proofsModule}"
   | none =>
     throwError "{row.id}: {thm} is not declared in an imported module; it must be in {row.proofsModule}"

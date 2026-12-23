@@ -380,7 +380,9 @@ namespaces, with a median of 4 rules each (maximum 185). A section's rules
 are spread over a median of 16.5 of them. After the rename: 171 sections
 have rules (median 30 rules, maximum 244), which gives 242 proof modules
 (46 sections split at 50 rules) and 171 `Stated` modules. **Each rule is in
-exactly one proofs module.** There are about 24,000 theorem declarations,
+exactly one proofs module.** A later proof of a rule may go to a new
+`Proofs<k>` module of the section, so that old proofs are not checked again:
+the rule's row then names the new module, which imports the old one. There are about 24,000 theorem declarations,
 about 10,000 of them helpers. Each helper moves by where it is used: to its
 section's `Lemmas`, or to the lowest common ancestor section's `Lemmas`.
 Helpers keep their names unless two clash in the new namespace; then the
