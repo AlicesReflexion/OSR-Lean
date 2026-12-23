@@ -426,12 +426,7 @@ def rule28 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.pow (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.var "b") (.app1 .sec (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "m")) (.pow (.pow (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")) (.int (-1)))))]
   independent := ["a", "e", "f", "m", "b", "n"]
-  conditions := [.nint (.var "m"),
-    .nint (.var "n"),
-    .gt (.int 1) (.var "n"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := []
   priority := 203790
   description := "RUBI 4.1.0.1 #22"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:22" "4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n.m#22"
@@ -444,11 +439,7 @@ def rule29 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "b") (.app1 .sec (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "m")) (.pow (.pow (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")) (.int (-1)))))]
   independent := ["a", "e", "f", "m", "b", "n"]
-  conditions := [.nint (.var "m"),
-    .nint (.var "n"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := []
   priority := 203791
   description := "RUBI 4.1.0.1 #23"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:23" "4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n.m#23"

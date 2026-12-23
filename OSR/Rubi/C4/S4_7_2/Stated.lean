@@ -64,9 +64,7 @@ def rule3 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := []
   priority := 205464
   description := "RUBI 4.7.2 #3"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:3" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#3"
@@ -82,9 +80,7 @@ def rule4 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.pow (.app2 .mul (.var "c") (.app1 .tan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m"))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.app2 .mul (.var "c") (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "m")) (.int (-1)))))]
   independent := ["c", "a", "b", "m"]
-  conditions := [.nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := []
   priority := 205465
   description := "RUBI 4.7.2 #4"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:4" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#4"

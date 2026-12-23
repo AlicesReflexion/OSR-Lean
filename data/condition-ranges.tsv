@@ -52,3 +52,44 @@ integration.rubi_8_9_r16	all	NeQ[b, 0]; NeQ[Rt[Multiply[-1, c], 2], 0]	-	-	The l
 integration.rubi_8_9_r16	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_1_3_1_r29	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_1_1_3_1_r30	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_4_1_0_1_r22	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_0_1_r23	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_0_2_r13	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_0_2_r28	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_0_3_r13	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_1_2_r37	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_1_3_r28	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_2_2_r93	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_2_2_r94	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_6_r48	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_6_r49	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_6_r52	all	EqQ[Add[m, n], 0]; Or[IntegerQ[n], Not[IntegerQ[m]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_1_6_r52	*	-	sufficient	-	
+integration.rubi_4_1_6_r53	all	EqQ[Add[m, n], 0]; Or[IntegerQ[n], Not[IntegerQ[m]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_1_6_r53	*	-	sufficient	-	
+integration.rubi_4_1_7_r17	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[n, -1], Power[2, -1]]], Not[IntegerQ[n]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[n]], GtQ[b, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_1_7_r17	*	-	sufficient	-	
+integration.rubi_4_1_7_r29	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_7_r30	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_7_r32	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_3_1_3_r4	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_3_7_r2	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[n, -1], Power[2, -1]]], Not[IntegerQ[n]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[n]], GtQ[b, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_3_7_r2	*	-	sufficient	-	
+integration.rubi_4_3_7_r7	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_3_7_r11	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_3_7_r14	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_5_1_2_r63	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_5_1_2_r85	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_5_7_r5	all	Or[IntegerQ[Multiply[n, p]], Or[IntegerQ[Multiply[Add[n, -1], Power[2, -1]]], Not[IntegerQ[n]]]]; Or[IntegerQ[Multiply[n, p]], Or[Not[IntegerQ[n]], GtQ[b, 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_5_7_r5	*	-	sufficient	-	
+integration.rubi_4_5_7_r10	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_5_7_r14	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_5_7_r17	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_7_1_r9	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_7_1_r10	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_7_2_r3	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_7_2_r4	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_7_3_r7	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_7_3_r8	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
+integration.rubi_4_1_0_1_r24	all	Or[IntegerQ[n], Or[Not[IntegerQ[m]], GtQ[Multiply[a, b], 0]]]	-	-	RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved. In the samples the formula failed for all other parameters tried.
+integration.rubi_4_1_0_1_r24	*	-	sufficient	-	
