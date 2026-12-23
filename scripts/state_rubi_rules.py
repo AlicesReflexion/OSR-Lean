@@ -2318,6 +2318,7 @@ def findings_v2(rule: dict) -> list[str]:
     stmt = ("v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX "
             "under fractional_powers/1) with the head list `<rule>.heads`")
     stmt += (" (" + and_list(heads) + ")" if heads else
+             " (empty: a condition says only that a term has a value)" if "'defined'" in str(rule["conditions"]) else
              " (empty: only function metavariables)" if rule["funcs"] or not rule.get("excluded") else
              " (empty: the rule only leaves out points)")
     if rule["domains"] != ["real", "complex"]:
@@ -2727,6 +2728,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
+    if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
+        d["v2"], d["heads"] = True, []
     return d
 
 
@@ -2882,6 +2885,20 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
 
 
+def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
+    """Give a rule its (empty) list of heads: Cond.defined is a core v2 construct, so the rule is
+    proved by CRule.HoldsFX."""
+    whole = files.get(path) or path.read_text(encoding="utf-8")
+    if re.search(rf"def {re.escape(name)}\.heads\b", whole):
+        return
+    end = whole.index("\n\n", re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule", whole, re.M).start())
+    whole = (whole[:end] + f"\n\n/-- The heads `{name}` uses, with their registered meanings. -/\n"
+             f"noncomputable def {name}.heads : List OSR.HeadSem := []" + whole[end:])
+    if "import OSR.HeadSemantics\n" not in whole:
+        whole = whole.replace("public import ", "public import OSR.HeadSemantics\npublic import ", 1)
+    files[path] = whole
+
+
 def ranged_files(files: dict, layout: list[list[str]]) -> None:
     """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
     rows = {c[0]: c for c in layout}
@@ -2910,6 +2927,8 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         if flat(old) != flat(new):
             whole = files.get(path) or path.read_text(encoding="utf-8")
             files[path] = whole.replace(text, text.replace(old, new))
+        if "'defined'" in str(keep):
+            with_heads(files, path, rows[i][4].rsplit(".", 1)[-1])
         gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])

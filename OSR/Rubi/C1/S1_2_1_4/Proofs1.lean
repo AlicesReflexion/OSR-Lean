@@ -941,9 +941,13 @@ theorem rule29_linear [CharZero 𝕜] (L : Laws I P) :
   subst e1 e2
   ring
 
-theorem rule29_fractional_real : rule29.HoldsF .real := rule29_linear Laws.real
+theorem rule29_v2fractional_real : CRule.HoldsFX rule29.heads rule29 .real :=
+  ⟨by simp [Supported, rule29.heads], fun E _ =>
+    rule29_linear (Laws.realWith E)⟩
 
-theorem rule29_fractional_complex : rule29.HoldsF .complex := rule29_linear Laws.complex
+theorem rule29_v2fractional_complex : CRule.HoldsFX rule29.heads rule29 .complex :=
+  ⟨by simp [Supported, rule29.heads], fun E _ =>
+    rule29_linear (Laws.complexWith E)⟩
 
 end
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -441,6 +442,9 @@ def rule29 : CRule where
   priority := 201916
   description := "RUBI 1.2.1.5 #15"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (a+b x+c x^2)^p (d+e x+f x^2)^q:15" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (a+b x+c x^2)^p (d+e x+f x^2)^q.m#15"
+
+/-- The heads `rule29` uses, with their registered meanings. -/
+noncomputable def rule29.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.1.4 #24 -/
 def rule30 : CRule where
