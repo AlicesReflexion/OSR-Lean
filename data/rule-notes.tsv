@@ -7892,7 +7892,7 @@ integration.release4173_4_1_0_2_r24	=1463	=1464	=1459	=1460	=3499
 integration.release4173_4_1_0_2_r24_nondegenerate	=1463	=1464	=1462	=1461	=1460
 integration.release4173_4_1_0_2_r25	=1463	=1464	=1459	=1460	=3499
 integration.release4173_4_1_0_2_r25_nondegenerate	=1463	=1464	=1465	=1461	=1460
-integration.release4173_4_1_0_3_r7	=1469	=1464	=1459	=1460	range: the statement has NeQ[m, 1] and NeQ[f, 0] in place of RUBI's tests (GtQ[m, 1]; IntegersQ[Multiply[2, m], Multiply[2, n]]; Not[GtQ[n, m]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules.	=4480	=4481
+integration.release4173_4_1_0_3_r7	=1469	=1464	=1459	=1460	integer exponents: in the older reading, where a power has a value only for integer exponents, this statement also needs b ≠ 0 or n ≠ 0; it was proved over ℝ with that condition, and the theorem was dropped when the conditions were weakened.	range: the statement has NeQ[m, 1] and NeQ[f, 0] in place of RUBI's tests (GtQ[m, 1]; IntegersQ[Multiply[2, m], Multiply[2, n]]; Not[GtQ[n, m]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules.	=4480	=4481
 integration.release4173_4_1_0_3_r8	=1469	=1464	=1459	=1468	=3695
 integration.release4173_4_1_0_3_r8_nondegenerate	=1469	=1464	=1465	=1470	=1468
 integration.release4173_4_1_0_3_r9	=1469	=1464	=1459	=1460	=3694

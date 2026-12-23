@@ -10,11 +10,16 @@ result or a new integrand has no value; "has a value" is the rule of OSR/Interp.
 
 A condition is wrong if the formula fails although all conditions hold, and a range is not exact if
 the formula holds although a condition fails (and the integrand is not 0).  Both are printed with
-the values.  This is a test with samples, not a proof.  It needs mpmath.
+the values.  A sample counts as a failure only if it also fails with many more digits: a value that is
+small but not 0, such as a high power of a large base in a denominator, must not be read as 0.
+This is a test with samples, not a proof.  It needs mpmath.
+
+Two rules that Lean proves over ℝ (SELF_TEST) are always run first, as a test of this script.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import pathlib
 import random
 import re
@@ -27,6 +32,22 @@ import state_rubi_rules as st  # noqa: E402
 
 mp.mp.dps = 30
 TOL = mp.mpf(10) ** -12
+# Rules whose integrands take very small values, with the conditions of the variant that Lean proves
+# over ℝ: the formula must hold in every sample inside the conditions.
+SELF_TEST = {"integration.rubi_6_7_8_r28": [("int", ("var", "p"))],
+             "integration.rubi_6_7_8_r32": [("int", ("var", "p"))]}
+
+
+@contextlib.contextmanager
+def many_digits():
+    global TOL
+    old = TOL
+    with mp.workdps(120):
+        TOL = mp.mpf(10) ** -80
+        try:
+            yield
+        finally:
+            TOL = old
 
 
 class NoValue(Exception):
@@ -134,6 +155,14 @@ def holds(c, env, D: Domain) -> bool:
 
 def formula(d, env, points, D: Domain) -> bool | None:
     """Whether the formula holds at the points; None if the integrand has no value there or is 0."""
+    ok = formula_once(d, env, points, D)
+    if ok is False:
+        with many_digits():
+            ok = formula_once(d, env, points, D)
+    return ok
+
+
+def formula_once(d, env, points, D: Domain) -> bool | None:
     x, seen = d["x"], False
     for t in points:
         try:
@@ -151,7 +180,7 @@ def formula(d, env, points, D: Domain) -> bool | None:
                 dG += value(H, env | {x: t}, D) * (value(d["result"], env | {x: t} | I0 | {h: mp.mpf(1)}, D) - base)
         except (NoValue, ZeroDivisionError):
             return False
-        if abs(dG - F) > mp.mpf(10) ** -8 * (1 + abs(F)):
+        if abs(dG - F) > mp.mpf(10) ** -8 * abs(F):
             return False
     return True if seen else None
 
@@ -180,6 +209,11 @@ def rule_data(rule: str, layout: dict, lists: tuple) -> dict:
 
 def solve(d, env, D: Domain, rng) -> None:
     """Make some of the equations u = v hold, by the value of a parameter they are linear in."""
+    with many_digits():
+        solve_once(d, env, D, rng)
+
+
+def solve_once(d, env, D: Domain, rng) -> None:
     for c in d["conditions"]:
         if c[0] != "eq" or c[1] == c[2] or rng.random() < 0.2:
             continue
@@ -204,13 +238,17 @@ def main() -> int:
         st.ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()) if len(c) > 4}
     lists = tuple(st.load_tsv_index(st.ROOT / "data" / f) for f in ("rubi-rules.tsv", "rubi-release-rules.tsv"))
     bad = 0
-    for rule in a.rules or st.RANGES:
+    todo = [(rule, SELF_TEST[rule], ("proved", None)) for rule in SELF_TEST]
+    todo += [(rule, [], next((r[2:4] for r in st.RANGES[rule] if r[0] == "*"), ("-", "-"))) for rule in a.rules or st.RANGES]
+    for rule, extra, claims in todo:
         d = rule_data(rule, layout, lists)
-        claims = next((r[2:4] for r in st.RANGES[rule] if r[0] == "*"), ("-", "-"))
+        d = d | {"conditions": [*d["conditions"], *extra]}
         used = [d["body"], d["result"], *[list(c) for c in d["conditions"]], *[H for _, H in d["integrals"]]]
         holes = {h for h, _ in d["integrals"]}
         vs = [v for v in names([u if isinstance(u, tuple) else list(u) for u in used], {}) if v != d["x"] and v not in holes]
         for D, claim in zip((Domain("real"), Domain("complex")), claims):
+            if claim is None:
+                continue
             rng, count = random.Random(1), {"ok": 0, "outside": 0}
             wrong, wider = [], []
             pool = [mp.mpf(k) / 2 for k in (-6, -4, -3, -2, -2, -1, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6)]
@@ -224,6 +262,9 @@ def main() -> int:
                 if ok is None:
                     continue
                 inside = all(holds(c, env, D) for c in d["conditions"])
+                if inside != ok:
+                    with many_digits():
+                        inside = all(holds(c, env, D) for c in d["conditions"])
                 count["ok" if inside else "outside"] += 1
                 if inside != ok:
                     (wrong if inside else wider).append({v: mp.nstr(u, 4) for v, u in env.items()})
