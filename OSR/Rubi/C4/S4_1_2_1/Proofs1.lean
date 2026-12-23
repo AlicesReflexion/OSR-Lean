@@ -3645,6 +3645,93 @@ theorem rule20_fractional_complex : rule20.HoldsF .complex := rule20_reduction L
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule5_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule5.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b")
+          (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int
+          (-1)))) rule5.body)
+      rule5.result rule5.integrals := by
+  refine L.reduction (derivative% rule5) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule5, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "c" = c, env "d" = d,
+      env "n" = n at *
+  obtain ⟨hq1, hq2, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain rfl : c = -(a * d) / b := (eq_div_iff (H3)).2 (by linear_combination hq1)
+  obtain ⟨H8, H9, H10⟩ := hF
+  have hp1 := L.shift (v := -(a * d) / b + d * I.sin (e + f * x)) (e := n + -1) (r := P.pow
+      (-(a * d) / b + d * I.sin (e + f * x)) n * (-(a * d) / b + d * I.sin (e + f * x))⁻¹) 1
+      (-1) H10 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  have hn1 : 2 * n + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination (1 / 2) * h)
+  have hn2 : f * (2 * n + 1) * I.root (a + b * I.sin (e + f * x)) 2 ≠ 0 := by
+    rw [show f * (2 * n + 1) * I.root (a + b * I.sin (e + f * x)) 2 = f * I.root (a + b * I.sin
+        (e + f * x)) 2 * (2 * n + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (H4) ((L.root_ne H9 H8))) (hn1)
+  refine ⟨⟨⟨H10, H9, hn2⟩, fun _ => H8⟩, ?_⟩
+  refine eq_of_relation ((P.pow (-(a * d) / b + d * I.sin (e + f * x)) n * b ^ 2 *
+      (2 * a * n + a + 2 * b * n * I.sin (e + f * x) - b * I.sin (e + f * x))) / (I.root
+      (a + b * I.sin (e + f * x)) 2 * (2 * n + 1) * (a - b * I.sin (e + f * x)) * (a + b * I.sin
+      (e + f * x)))) (L.fn.cos_sq_eq (e + f * x)) ?_
+  have hs1 := L.root_sq _ H9
+  refine eq_of_relation ((-P.pow (-(a * d) / b + d * I.sin (e + f * x)) n) / I.root (a + b * I.sin
+      (e + f * x)) 2) hs1 ?_
+  refine eq_of_relation ((-(P.pow (-(a * d) / b + d * I.sin (e + f * x)) n *
+      (2 * a * n + a + 2 * b * n * I.sin (e + f * x) - b * I.sin (e + f * x)))) / (I.root
+      (a + b * I.sin (e + f * x)) 2 * (2 * n + 1) * (a - b * I.sin (e + f * x)) * (a + b * I.sin
+      (e + f * x)))) hq2 ?_
+  have hx1 : I.root (a + b * I.sin (e + f * x)) 2 ≠ 0 := (L.root_ne H9 H8)
+  have hx2 : -(a * d) / b + d * I.sin (e + f * x) ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn3 : 2 * n + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn4 : a - b * I.sin (e + f * x) ≠ 0 := fun h => (L.pow.ne_zero _ _ H10) (by
+    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hn5 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn4 (by linear_combination h)
+  generalize I.sin (e + f * x) = X1 at *
+  generalize P.pow (-(a * d) / b + d * X1) n = X2 at *
+  generalize I.root (a + b * X1) 2 = X3 at *
+  generalize I.cos (e + f * x) = X4 at *
+  generalize eD1 : -(a * d) / b + d * X1 = D1 at *
+  generalize eD2 : 2 * n + 1 = D2 at *
+  generalize eD3 : a + b * X1 = D3 at *
+  generalize eD4 : a - b * X1 = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  field_simp
+  ring
+
+theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
+  ⟨by
+      simp [Supported, rule5.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.realWith E)
+        (by decide) (by decide) (by decide)
+    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl)),
+      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 5) rfl))⟩,
+    ((rule5_reduction (Laws.realWith E)).away_one _).noIntegrals⟩⟩
+
+theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
+  ⟨by
+      simp [Supported, rule5.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.complexWith E)
+        (by decide) (by decide) (by decide)
+    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 4) rfl)),
+      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 5) rfl))⟩,
+    ((rule5_reduction (Laws.complexWith E)).away_one _).noIntegrals⟩⟩
+
+end
+
 end OSR.Rubi.S4_1_2_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

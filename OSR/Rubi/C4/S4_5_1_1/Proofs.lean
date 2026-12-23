@@ -1253,6 +1253,57 @@ theorem rule16_fractional_complex : rule16.HoldsF .complex := rule16_linear Laws
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule18_listRule17_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule18_listRule17.conditions rule18_listRule17.body
+        rule18_listRule17.result rule18_listRule17.integrals := by
+  refine L.reduction (derivative% rule18_listRule17) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule18_listRule17, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
+      evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2, H3, H4⟩ := hc
+  obtain ⟨H5, H6⟩ := hF
+  have hn1 : 1 + a * b⁻¹ * I.sin (c + d * x) ≠ 0 := by
+    rw [show 1 + a * b⁻¹ * I.sin (c + d * x) = ((a * I.sin (c + d * x) + b)) / (b) by
+        (generalize I.sin (c + d * x) = X2 at *; field_simp <;> ring)]
+    exact div_ne_zero ((fun h => (L.fn.sine_sum_of_csc (a := a) (b := b) (u := c + d * x)
+        (L.fn.csc_ne _ H5) H6) (by linear_combination h))) (H3)
+  refine ⟨⟨H3, hn1⟩, ⟨H2, H2⟩, ?_⟩
+  refine eq_of_relation ((b * I.fn .csc (c + d * x)) / ((a + b * I.fn .csc (c + d * x)) *
+      (a * I.sin (c + d * x) + b))) (L.fn.sin_csc (c + d * x)) ?_
+  have hx1 : I.fn .csc (c + d * x) ≠ 0 := (L.fn.csc_ne_zero H5)
+  have hn2 : a * I.sin (c + d * x) + b ≠ 0 := fun h => (fun h => (L.fn.sine_sum_of_csc (a := a)
+      (b := b) (u := c + d * x) (L.fn.csc_ne _ H5) H6) (by linear_combination h))
+    (show a * I.sin (c + d * x) + b = 0 by linear_combination h)
+  generalize I.fn .csc (c + d * x) = X1 at *
+  generalize I.sin (c + d * x) = X2 at *
+  generalize eD1 : 1 + a * b⁻¹ * X2 = D1 at *
+  generalize eD2 : a + b * X1 = D2 at *
+  generalize eD3 : a * X2 + b = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rule18_listRule17_fractional_real : rule18_listRule17.HoldsF .real :=
+    rule18_listRule17_reduction Laws.real
+
+theorem rule18_listRule17_fractional_complex : rule18_listRule17.HoldsF .complex :=
+    rule18_listRule17_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S4_5_1_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

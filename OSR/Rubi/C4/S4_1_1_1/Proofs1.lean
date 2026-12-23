@@ -1211,6 +1211,106 @@ theorem rule16_fractional_complex : rule16.HoldsF .complex := rule16_reduction L
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule15_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule15.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b")
+          (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int
+          (-1)))) rule15.body)
+      rule15.result rule15.integrals := by
+  refine L.reduction (derivative% rule15) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule15, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hq1, H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5⟩ := hF
+  have hn1 : d * I.root (a + b * I.sin (c + d * x)) 2 ≠ 0 := by
+    rw [show d * I.root (a + b * I.sin (c + d * x)) 2 = d * I.root (a + b * I.sin
+        (c + d * x)) 2 by ring]
+    exact mul_ne_zero (H3) ((L.root_ne H5 H4))
+  refine ⟨⟨⟨H5, hn1⟩, fun _ => H4⟩, ?_⟩
+  refine eq_of_relation ((b ^ 2) / (I.root (a + b * I.sin (c + d * x)) 2 * (a + b * I.sin
+      (c + d * x)))) (L.fn.cos_sq_eq (c + d * x)) ?_
+  have hs1 := L.root_sq _ H5
+  refine eq_of_relation ((-1) / I.root (a + b * I.sin (c + d * x)) 2) hs1 ?_
+  refine eq_of_relation ((-1) / (I.root (a + b * I.sin (c + d * x)) 2 * (a + b * I.sin
+      (c + d * x)))) hq1 ?_
+  have hx1 : I.root (a + b * I.sin (c + d * x)) 2 ≠ 0 := (L.root_ne H5 H4)
+  generalize I.sin (c + d * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  generalize I.cos (c + d * x) = X3 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule15_v2fractional_real : CRule.HoldsFX rule15.heads rule15 .real :=
+  ⟨by
+      simp [Supported, rule15.heads], fun E _ => ⟨excludedIsolatedF_sine_sum (FunCalc.realWith E)
+        (by decide) (by decide) (by decide)
+    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
+    ((rule15_reduction (Laws.realWith E)).away_one _).noIntegrals⟩⟩
+
+theorem rule15_v2fractional_complex : CRule.HoldsFX rule15.heads rule15 .complex :=
+  ⟨by
+      simp [Supported, rule15.heads], fun E _ => ⟨excludedIsolatedF_sine_sum
+        (FunCalc.complexWith E) (by decide) (by decide) (by decide)
+    (by decide) fun _ hc => ⟨ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 2) rfl)),
+      ne_zero_of_ne (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
+    ((rule15_reduction (Laws.complexWith E)).away_one _).noIntegrals⟩⟩
+
+theorem rule17_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals := by
+  refine L.reduction (derivative% rule17) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule17, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hq1, H1, H2, H3⟩ := hc
+  have hn1 : d * (b + a * I.sin (c + d * x)) ≠ 0 := by
+    rw [show d * (b + a * I.sin (c + d * x)) = d * (a * I.sin (c + d * x) + b) by ring]
+    exact mul_ne_zero (H3) ((fun h => mul_ne_zero H1 hF (by
+        linear_combination (1) * b * h + 1 * hq1)))
+  refine ⟨hn1, ?_⟩
+  refine eq_of_relation ((a) / (a * I.sin (c + d * x) + b) ^ 2) (L.fn.cos_sq_eq (c + d * x)) ?_
+  refine eq_of_relation ((-((I.sin (c + d * x) - 1) * (I.sin (c + d * x) + 1))) / ((a + b * I.sin
+      (c + d * x)) * (a * I.sin (c + d * x) + b) ^ 2)) hq1 ?_
+  have hn2 : b + a * I.sin (c + d * x) ≠ 0 := fun h => (fun h => mul_ne_zero H1 hF
+      (by linear_combination (1) * b * h + 1 * hq1))
+    (show a * I.sin (c + d * x) + b = 0 by linear_combination h)
+  rw [show a * I.sin (c + d * x) + b = b + a * I.sin (c + d * x) by ring]
+  generalize I.sin (c + d * x) = X1 at *
+  generalize I.cos (c + d * x) = X2 at *
+  generalize eD1 : b + a * X1 = D1 at *
+  generalize eD2 : a + b * X1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule17_fractional_real : rule17.HoldsF .real := (rule17_reduction Laws.real).noIntegrals
+
+theorem rule17_fractional_complex : rule17.HoldsF .complex :=
+    (rule17_reduction Laws.complex).noIntegrals
+
+end
+
 end OSR.Rubi.S4_1_1_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

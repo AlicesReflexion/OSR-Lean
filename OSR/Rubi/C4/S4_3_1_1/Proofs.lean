@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -31,19 +30,21 @@ public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LogarithmProducts
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.MonomialCarry
 public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.Tangent
+public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.MonomialCarry
+public import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section
@@ -1284,6 +1285,57 @@ theorem rule15_fractional_real : CRule.HoldsF rule15 .real :=
 
 theorem rule15_fractional_complex : CRule.HoldsF rule15 .complex :=
   rule15_substF PowerCalc.complex FunCalc.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule9_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
+    AntiderivRecHoldsF I P "x" rule9.conditions rule9.body rule9.result rule9.integrals := by
+  refine L.reduction (derivative% rule9) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule9, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n at *
+  obtain ⟨hq1, Ho1, H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5⟩ := hF
+  have hp1 := L.shift (v := a + b * I.tan (c + d * x)) (e := n + -1) (r := P.pow (a + b * I.tan
+      (c + d * x)) n * (a + b * I.tan (c + d * x))⁻¹) 1 (-1) H5 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp2 := L.shift (v := a + b * I.tan (c + d * x)) (e := n + 1) (r := P.pow (a + b * I.tan
+      (c + d * x)) n * (a + b * I.tan (c + d * x))) 1 1 H5 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, hp2.2, and_true]
+  have hn1 : n ≠ 0 := fun h => O.combination _ _ _ _ 1 0 0 (by decide) Ho1 Ho1
+      (by push_cast; linear_combination -h)
+  have hn2 : 2 * b * d * n ≠ 0 := by
+    rw [show 2 * b * d * n = 2 * b * d * n by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (H3)) (hn1)
+  refine ⟨⟨H4, hp2.1⟩, ⟨⟨⟨⟨H4, H5⟩, hn2⟩, mul_ne_zero (by norm_num) (H1)⟩,
+      fun _ => FnDeriv.tan L.fn H4 rfl⟩, ?_⟩
+  refine eq_of_relation ((P.pow (a + b * I.tan (c + d * x)) n * I.tan (c + d * x) ^ 2) / (2 * a *
+      (a + b * I.tan (c + d * x)))) hq1 ?_
+  have hx1 : a + b * I.tan (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H5)
+  generalize I.tan (c + d * x) = X1 at *
+  generalize P.pow (a + b * X1) n = X2 at *
+  generalize eD1 : a + b * X1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule9_fractional_complex : rule9.HoldsF .complex := rule9_reduction Laws.complex .complex
 
 end
 
