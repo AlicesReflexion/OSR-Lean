@@ -139,6 +139,7 @@ def rule7 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205468
   description := "RUBI 4.7.2 #7"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:7" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#7"
@@ -157,6 +158,7 @@ def rule8 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205469
   description := "RUBI 4.7.2 #8"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:8" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#8"
@@ -255,6 +257,7 @@ def rule13 : CRule where
   conditions := [.ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "C") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205474
   description := "RUBI 4.7.2 #13"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:13" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#13"
@@ -273,6 +276,7 @@ def rule14 : CRule where
   conditions := [.ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "C") (.int 0)]
+  excluded := [(.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205475
   description := "RUBI 4.7.2 #14"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:14" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#14"
@@ -291,6 +295,7 @@ def rule15 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "C") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205476
   description := "RUBI 4.7.2 #15"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:15" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#15"
@@ -309,6 +314,7 @@ def rule16 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "C") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205477
   description := "RUBI 4.7.2 #16"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules:16" "4 Trig functions/4.7 Miscellaneous/4.7.2 Tangent normalization rules.m#16"

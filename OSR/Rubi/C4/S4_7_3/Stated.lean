@@ -255,6 +255,7 @@ def rule13 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205493
   description := "RUBI 4.7.3 #13"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:13" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#13"
@@ -273,6 +274,7 @@ def rule14 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205494
   description := "RUBI 4.7.3 #14"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:14" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#14"
@@ -371,6 +373,7 @@ def rule19 : CRule where
   conditions := [.ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "C") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205499
   description := "RUBI 4.7.3 #19"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:19" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#19"
@@ -389,6 +392,7 @@ def rule20 : CRule where
   conditions := [.ne (.var "B") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "C") (.int 0)]
+  excluded := [(.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205500
   description := "RUBI 4.7.3 #20"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:20" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#20"
@@ -407,6 +411,7 @@ def rule21 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "C") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205501
   description := "RUBI 4.7.3 #21"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:21" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#21"
@@ -425,6 +430,7 @@ def rule22 : CRule where
   conditions := [.ne (.var "A") (.int 0),
     .ne (.var "C") (.int 0),
     .ne (.var "b") (.int 0)]
+  excluded := [(.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
   priority := 205502
   description := "RUBI 4.7.3 #22"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules:22" "4 Trig functions/4.7 Miscellaneous/4.7.3 Secant normalization rules.m#22"

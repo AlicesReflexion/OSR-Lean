@@ -4617,6 +4617,10 @@
 =4616	range: the statement has Or[IntegerQ[m], Not[IntegerQ[n]]] and Or[IntegerQ[m], GtQ[c, 0]] in place of RUBI's tests (KnownSecantIntegrandQ[u, x]; Not[IntegerQ[m]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. Over ℝ the powers in the result must have a value wherever the integrand has one; a power that is not an integer needs a positive base. Only sufficiency is proved, and the formula also holds for some other parameters, for example c = 2, a = 0.5, b = 0, m = 1.5, d = 2, n = -3.
 =4617	real: not proved; false as written for a < 0 or c < 0 with an integer exponent m or n: the integrand has a value, but the result has the square root of a negative number.
 =4618	strengthened: the condition "a > 0 and c > 0" is appended. Over ℝ the condition is necessary, by an argument on paper, not in Lean: a² = b² and c² = d², so with a < 0 or c < 0 one of the bases is never positive and its square root in the result has a value at isolated points at most. The integrand can have a value everywhere between, for example with a = b = -1, c = 1, d = -1, and m = n = p = 1.
+=4619	points left out: RUBI writes the integrand with tan(a + b x), which has no value where cos(a + b x) = 0, although the integrand can have one there.
+=4620	points left out: RUBI writes the integrand with cot(a + b x), which has no value where sin(a + b x) = 0, although the integrand can have one there.
+=4621	points left out: RUBI writes the integrand with sec(a + b x), which has no value where cos(a + b x) = 0, although the integrand can have one there.
+=4622	points left out: RUBI writes the integrand with csc(a + b x), which has no value where sin(a + b x) = 0, although the integrand can have one there.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060
 integration.log_linear_over_x	=1	=3269
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -12710,16 +12714,16 @@ integration.rubi_4_7_2_r3	=2397	=2398	=2399	=2699	=2649	=13	=1746	=531	range: th
 integration.rubi_4_7_2_r4	=2397	=2398	=2399	=2701	=2649	=13	=1746	=531	range: the statement has no condition in place of RUBI's tests (Not[IntegerQ[m]]; KnownCotangentIntegrandQ[u, x]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
 integration.rubi_4_7_2_r5	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2690	=3964
 integration.rubi_4_7_2_r6	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2690	=3964
-integration.rubi_4_7_2_r7	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2691	=3965
-integration.rubi_4_7_2_r8	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2691	=3965
+integration.rubi_4_7_2_r7	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2691	=3965	=4619
+integration.rubi_4_7_2_r8	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2691	=3965	=4620
 integration.rubi_4_7_2_r9	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2692	=3966
 integration.rubi_4_7_2_r10	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2692	=3966
 integration.rubi_4_7_2_r11	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2693	=3967
 integration.rubi_4_7_2_r12	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2693	=3967
-integration.rubi_4_7_2_r13	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2694	=3968
-integration.rubi_4_7_2_r14	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2694	=3968
-integration.rubi_4_7_2_r15	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2695	=3969
-integration.rubi_4_7_2_r16	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2695	=3969
+integration.rubi_4_7_2_r13	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2694	=3968	=4619
+integration.rubi_4_7_2_r14	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2694	=3968	=4620
+integration.rubi_4_7_2_r15	=2397	=2398	=2399	=2699	=2649	=13	=2700	=2695	=3969	=4619
+integration.rubi_4_7_2_r16	=2397	=2398	=2399	=2701	=2649	=13	=2702	=2695	=3969	=4620
 integration.rubi_4_7_2_r17	=2397	=2398	=2399	=2649	=13	=2694	=3968
 integration.rubi_4_7_2_r18	=2397	=2398	=2399	=2649	=13	=2696	=2697	=2698	=3970
 integration.rubi_4_7_2_r19	=2397	=2398	=2399	=2649	=13	=2696	=2697	=2698	=3970
@@ -12735,16 +12739,16 @@ integration.rubi_4_7_3_r9	=2397	=2398	=2399	=2703	=2649	=13	=2706	=1746	=531	=31
 integration.rubi_4_7_3_r10	=2397	=2398	=2399	=2703	=2649	=13	=2706	=1746	=531	=3170
 integration.rubi_4_7_3_r11	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2690	=3964
 integration.rubi_4_7_3_r12	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2690	=3964
-integration.rubi_4_7_3_r13	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2691	=3965
-integration.rubi_4_7_3_r14	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2691	=3965
+integration.rubi_4_7_3_r13	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2691	=3965	=4621
+integration.rubi_4_7_3_r14	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2691	=3965	=4622
 integration.rubi_4_7_3_r15	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2692	=3966
 integration.rubi_4_7_3_r16	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2692	=3966
 integration.rubi_4_7_3_r17	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2693	=3967
 integration.rubi_4_7_3_r18	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2693	=3967
-integration.rubi_4_7_3_r19	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2694	=3968
-integration.rubi_4_7_3_r20	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2694	=3968
-integration.rubi_4_7_3_r21	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2695	=3969
-integration.rubi_4_7_3_r22	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2695	=3969
+integration.rubi_4_7_3_r19	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2694	=3968	=4621
+integration.rubi_4_7_3_r20	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2694	=3968	=4622
+integration.rubi_4_7_3_r21	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2695	=3969	=4621
+integration.rubi_4_7_3_r22	=2397	=2398	=2399	=2703	=2649	=13	=2704	=2695	=3969	=4622
 integration.rubi_4_7_3_r23	=2397	=2398	=2399	=2649	=13	=2696	=2697	=2698	=3970
 integration.rubi_4_7_3_r24	=2397	=2398	=2399	=2649	=13	=2696	=2697	=2698	=3970
 integration.release4173_4_7_5_r1	=2397	=2398	=2707	=13	=2708	=117	=1657	=2709	=3971
