@@ -51,12 +51,7 @@ def rule2 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "Px" (.args [(.var "x")])) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   independent := ["c", "d", "m", "e", "f", "n", "a", "b", "p"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args []),
-    .or (.int (.var "p")) (.int (.app2 .mul (.int 2) (.var "p"))),
-    .or (.int (.var "p")) (.int (.var "m")),
-    .or (.int (.var "p")) (.int (.var "n")),
-    .or (.int (.var "p")) (.gt (.int 0) (.var "n")),
-    .or (.or (.or (.nint (.var "m")) (.ge (.int 0) (.var "m"))) (.nint (.var "n"))) (.ge (.int 0) (.var "n"))]
+  conditions := []
   priority := 200968
   description := "RUBI 1.1.2.14 #2"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.14 P(x) (c+d x)^m (e+f x)^n (a+b x^2)^p:2" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.14 P(x) (c+d x)^m (e+f x)^n (a+b x^2)^p.m#2"

@@ -398,9 +398,8 @@ def rule11 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "e") (.app2 .mul (.var "p") (.var "r"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "r"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r")))))) (.var "p"))))]
   independent := ["u", "e", "m", "a", "r", "b", "s", "p"]
-  conditions := [.int (.var "p"),
-    .or (.int (.app2 .mul (.var "p") (.var "r"))) (.gt (.var "e") (.int 0)),
-    .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0)]
+  conditions := [.or (.int (.app2 .mul (.var "p") (.var "r"))) (.gt (.var "e") (.int 0)),
+    .int (.var "p")]
   priority := 200009
   description := "Rubi 4.17.3.0 1.1.1.1 #11"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#11"
@@ -413,10 +412,8 @@ def rule12 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "e") (.app2 .mul (.var "p") (.var "r"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "r"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r")))))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r")))))) (.var "p"))))]
   independent := ["u", "e", "m", "a", "r", "b", "s", "c", "t", "p"]
-  conditions := [.int (.var "p"),
-    .or (.int (.app2 .mul (.var "p") (.var "r"))) (.gt (.var "e") (.int 0)),
-    .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .gt (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0)]
+  conditions := [.or (.int (.app2 .mul (.var "p") (.var "r"))) (.gt (.var "e") (.int 0)),
+    .int (.var "p")]
   priority := 200010
   description := "Rubi 4.17.3.0 1.1.1.1 #12"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#12"
@@ -429,11 +426,8 @@ def rule13 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "e") (.app2 .mul (.var "p") (.var "r"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.var "r"))))) (.pow (.app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r")))))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r")))))) (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.var "r")))))) (.var "p"))))]
   independent := ["u", "e", "m", "a", "r", "b", "s", "c", "t", "d", "q", "p"]
-  conditions := [.int (.var "p"),
-    .or (.int (.app2 .mul (.var "p") (.var "r"))) (.gt (.var "e") (.int 0)),
-    .gt (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .gt (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0),
-    .gt (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.var "r"))) (.int 0)]
+  conditions := [.or (.int (.app2 .mul (.var "p") (.var "r"))) (.gt (.var "e") (.int 0)),
+    .int (.var "p")]
   priority := 200011
   description := "Rubi 4.17.3.0 1.1.1.1 #13"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#13"

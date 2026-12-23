@@ -154,19 +154,3 @@ theorem rule3_nondegenerate_real : rule3_nondegenerate.Holds .real := by
 end
 
 end OSR.Rubi.S6_3_12
-
-/-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S6_3_12.rule3_real : OSR.Rubi.S6_3_12.rule3.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_3_12.rule3_nondegenerate) rfl [(.ne (.app2 .mul (.int 2) (.var "c")) (.int 0))]
-    (by simp [OSR.Rubi.S6_3_12.rule3, OSR.Rubi.S6_3_12.rule3_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S6_3_12.rule3])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_3_12.rule3_nondegenerate_real

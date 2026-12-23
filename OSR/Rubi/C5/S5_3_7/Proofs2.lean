@@ -319,22 +319,6 @@ theorem OSR.Rubi.S5_3_7.rule50_real : OSR.Rubi.S5_3_7.rule50.Holds .real :=
     (by simp [OSR.Rubi.S5_3_7.rule50, OSR.Rubi.S5_3_7.rule50_nondegenerate, OSR.Toolkit.weightedCotTanhNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
     OSR.Rubi.S5_3_7.rule50_nondegenerate_real
 
-theorem OSR.Rubi.S5_3_7.rule49_listRule47_real : OSR.Rubi.S5_3_7.rule49_listRule47.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule49_nondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_7.rule49_listRule47, OSR.Rubi.S5_3_7.rule49_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "m")) (by simp [OSR.Rubi.S5_3_7.rule49_listRule47])
-      have h1 := h (.gt (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule49_listRule47])
-      have h2 := h (.ne (.var "f") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule49_listRule47])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_7.rule49_nondegenerate_real
-
 /-! ### Results that are linear combinations of integrals -/
 
 namespace OSR.Rubi.S5_3_7

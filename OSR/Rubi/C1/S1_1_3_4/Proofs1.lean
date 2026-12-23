@@ -2226,32 +2226,48 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.3.4 #10: `x^m (a + b x^n)^p (c + d x^n)^q` is
-`x^(m + n (p + q)) (b + a x^(-n))^p (d + c x^(-n))^q` for integers `p` and `q`. -/
-theorem rule5_fractional_real : rule5.HoldsF .real := by
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule5.conditions
-    rule5.body rule5.result
-      rule5.integrals
+/-- With an integer exponent the power `x^n` moves out of the binomials. -/
+theorem rule5_flip_holdsF {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
+    (A : PowerAlg I P) :
+    AntiderivRecHoldsF I P "x" rule5.conditions rule5.body rule5.result rule5.integrals := by
   intro env hcs t hF
-  simp [rule5, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p,
-    env "q" = q, env "m" = m at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
-  obtain ⟨-, ⟨k, hk⟩, ⟨l, hl⟩, -⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hk hl
-  subst hk hl
-  obtain ⟨⟨hM, hX, hA⟩, -, hC⟩ := hF
-  have hP := hM.and (hX.and (hA.and hC))
-  rw [show (k : ℝ) + l = ((k + l : ℤ) : ℝ) by push_cast; ring]
-  refine ⟨⟨⟨hP.mono fun x h => def_add_mul (k + l) h.1 h.2.1, hP.mono fun x h => S1_1_3.def_neg h.2.1,
-    hP.mono fun x h => Or.inr ⟨S1_1_3.flip_ne h.2.1 (Toolkit.base_ne_zero_of_powDefined h.2.2.1), k, rfl⟩⟩,
-    hP.mono fun x h => S1_1_3.def_neg h.2.1,
-    hP.mono fun x h => Or.inr ⟨S1_1_3.flip_ne h.2.1 (Toolkit.base_ne_zero_of_powDefined h.2.2.2), l, rfl⟩⟩,
-    fun Φ i1 => i1.congr_deriv ?_⟩
-  obtain ⟨hm0, h0, -⟩ := hP.self_of_nhds
-  rw [pow_add_mul (k + l) hm0 h0, Toolkit.flip_eq a b h0, Toolkit.flip_eq c d h0]
-  simp only [Real.rpow_intCast]
-  linear_combination t ^ m * S1_1_3.flip_id (a := a) (b := b) (c := c) (d := d) k l (Toolkit.npow_inv h0).2
+  simp [rule5, CondF, DefinedF, evalF, recEnv, I.toInt?_eq] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p, env "q" = q at *
+  obtain ⟨⟨k, rfl⟩, l, rfl⟩ := hcs
+  obtain ⟨⟨hX, hN, hB⟩, -, hD⟩ := hF
+  have hn : ∀ x : 𝕜, P.powDefined x n → P.powDefined x (-n) ∧ P.pow x (-n) = (P.pow x n)⁻¹ :=
+    fun x h => by simpa using A.mul_int x n (-1) h
+  have hf : ∀ (u v x : 𝕜) (j : ℤ), P.powDefined x n → P.powDefined (u + v * P.pow x n) (j : 𝕜) →
+      P.powDefined (v + u * P.pow x (-n)) (j : 𝕜) ∧ P.pow (u + v * P.pow x n) (j : 𝕜) =
+        P.pow x n ^ j * P.pow (v + u * P.pow x (-n)) (j : 𝕜) := fun u v x j h h' => by
+    have h0 := A.ne_zero _ _ h
+    have e : u + v * P.pow x n = P.pow x n * (v + u * P.pow x (-n)) := by
+      rw [(hn x h).2]
+      field_simp
+      ring
+    have h1 := K.ne_zero _ _ h'
+    rw [e] at h1
+    exact ⟨K.int_defined _ j (right_ne_zero_of_mul h1), by
+      rw [e, K.pow_int, K.pow_int, mul_zpow]⟩
+  have he : ∀ x : 𝕜, P.powDefined x m → P.powDefined x n → P.powDefined x (m + n * (k + l)) ∧
+      P.pow x (m + n * (k + l)) = P.pow x m * (P.pow x n ^ k * P.pow x n ^ l) := fun x h h' => by
+    have := PowerAlg.combo K A 1 (k + l) 0 (m + n * (k + l)) h h' (by push_cast; ring)
+    rw [zpow_add₀ (A.ne_zero _ _ h')] at this
+    simpa using this
+  refine ⟨⟨⟨(hX.and hN).mono fun x h => (he x h.1 h.2).1, hN.mono fun x h => (hn x h).1,
+    (hN.and hB).mono fun x h => (hf a b x k h.1 h.2).1⟩, hN.mono fun x h => (hn x h).1,
+    (hN.and hD).mono fun x h => (hf c d x l h.1 h.2).1⟩, fun Φ hΦ => hΦ.congr_deriv ?_⟩
+  have h1 := hN.self_of_nhds
+  rw [(he t hX.self_of_nhds h1).2, (hf a b t k h1 hB.self_of_nhds).2,
+    (hf c d t l h1 hD.self_of_nhds).2]
+  ring
+
+theorem rule5_fractional_real : rule5.HoldsF .real :=
+  rule5_flip_holdsF Interp.real PowerExt.real PowerCalc.real PowerAlg.real
+
+theorem rule5_fractional_complex : rule5.HoldsF .complex :=
+  rule5_flip_holdsF Interp.complex PowerExt.complex PowerCalc.complex PowerAlg.complex
 
 end
 

@@ -179,19 +179,3 @@ theorem OSR.Rubi.S5_3_6.rule7_complex : OSR.Rubi.S5_3_6.rule7.Holds .complex :=
     (by simp [OSR.Rubi.S5_3_6.rule7, OSR.Rubi.S5_3_6.rule7_nondegenerate]) (by simp)
     OSR.Rubi.S5_3_6.rule7_nondegenerate_complex
 
-theorem OSR.Rubi.S5_3_6.rule13_real : OSR.Rubi.S5_3_6.rule13.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_6.rule13_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_6.rule13, OSR.Rubi.S5_3_6.rule13_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c"))) (by simp [OSR.Rubi.S5_3_6.rule13])
-      have h1 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S5_3_6.rule13])
-      have h2 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S5_3_6.rule13])
-      have h3 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S5_3_6.rule13])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_6.rule13_nondegenerate_real

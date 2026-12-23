@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
+public import OSR.HeadSemantics
 public import OSR.Expr
 public import OSR.IntegrationFindings
 public import OSR.Toolkit.Statements
@@ -31,9 +32,13 @@ def rule3 : CRule where
   conditions := [.ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app1 .cosh (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))]
   priority := 11899
   description := "RUBI 6.3.12 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec159_migrated "rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:3" "6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n.m#3"
+
+/-- The heads `rule3` uses, with their registered meanings. -/
+noncomputable def rule3.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.3.12 #4 -/
 def rule4 : CRule where
@@ -46,9 +51,13 @@ def rule4 : CRule where
   conditions := [.ne (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app1 .sinh (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))]
   priority := 11900
   description := "RUBI 6.3.12 #4"
   provenance := Toolkit.Statements.Helpers.integrationRec159_migrated "rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:4" "6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n.m#4"
+
+/-- The heads `rule4` uses, with their registered meanings. -/
+noncomputable def rule4.heads : List OSR.HeadSem := []
 
 end
 
