@@ -573,18 +573,17 @@ def rule17 : CRule where
     ("I2", (.app2 .mul (.int 1) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "e")) (.int 2))) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["d", "e", "n", "a", "c", "n2"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))) (.int 0),
-    .gt (.app2 .mul (.var "d") (.var "e")) (.int 0),
-    .ne (.var "d") (.int 0),
+    .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .defined (.app2 .root (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "e")) (.int 2))]
   priority := 202755
   description := "RUBI 1.2.3.3 #60"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:60" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#60"
+
+/-- The heads `rule17` uses, with their registered meanings. -/
+noncomputable def rule17.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.3.3 #61 -/
 def rule18 : CRule where
@@ -596,18 +595,17 @@ def rule18 : CRule where
     ("I2", (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.var "e")) (.int 2)) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.var "e")) (.int 2)) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["d", "e", "n", "a", "c", "n2"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))) (.int 0),
-    .gt (.int 0) (.app2 .mul (.var "d") (.var "e")),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .ne (.var "d") (.int 0),
+    .defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.var "e")) (.int 2))]
   priority := 202756
   description := "RUBI 1.2.3.3 #61"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:61" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#61"
+
+/-- The heads `rule18` uses, with their registered meanings. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.3.3 #62 -/
 def rule19 : CRule where
@@ -619,19 +617,14 @@ def rule19 : CRule where
     ("I2", (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.var "d")) (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1))))) (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1)))) (.int 2)))) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.app2 .add (.pow (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1)))) (.int 2)) (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1))))) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.pow (.var "x") (.var "n"))) (.int (-1)))))]
   independent := ["d", "e", "n", "a", "c", "n2"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))) (.int 0),
-    .gt (.app2 .mul (.var "a") (.var "c")) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))),
+    .defined (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1))))]
   priority := 202757
   description := "RUBI 1.2.3.3 #62"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:62" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#62"
+
+/-- The heads `rule19` uses, with their registered meanings. -/
+noncomputable def rule19.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.3.3 #63 -/
 def rule20 : CRule where
@@ -643,15 +636,13 @@ def rule20 : CRule where
     ("I2", (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1)))) (.int 2))) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1)))) (.int 3))) (.var "d")) (.app2 .mul (.int (-1)) (.var "e")))) (.var "x"))) (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.int 3) (.int 2))) (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1))))) (.var "x"))) (.app2 .mul (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1)))) (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1))))),
     ("I3", (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1)))) (.int 2))) (.var "d")) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1)))) (.int 3))) (.var "d")) (.var "e")) (.var "x"))) (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1))))) (.var "x"))) (.app2 .mul (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1)))) (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["d", "e", "a", "c"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.defined (.pow (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.pow (.int 6) (.int (-1))))]
   priority := 202758
   description := "RUBI 1.2.3.3 #63"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:63" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#63"
+
+/-- The heads `rule20` uses, with their registered meanings. -/
+noncomputable def rule20.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.2.3.3 #64 -/
 def rule21 : CRule where
@@ -791,17 +782,9 @@ def rule27 : CRule where
     ("I2", (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2))) (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2)))) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.app2 .add (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.pow (.var "x") (.var "n"))) (.int (-1)))))]
   independent := ["d", "e", "n", "a", "b", "c", "n2"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))) (.int 0),
-    .gt (.int 0) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))),
+    .ne (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2)) (.int 0),
+    .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
   priority := 202765
   description := "RUBI 1.2.3.3 #69"
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:69" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#69"

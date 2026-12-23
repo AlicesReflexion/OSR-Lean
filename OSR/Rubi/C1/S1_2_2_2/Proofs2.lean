@@ -29,6 +29,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSRTest.Calculus
+public import OSR.Toolkit.DefinedCondition
 
 @[expose] public section
 noncomputable section
@@ -414,27 +415,30 @@ theorem rule41_fractional_real : rule41.HoldsF .real := rule41_linear Laws.real
 
 theorem rule41_fractional_complex : rule41.HoldsF .complex := rule41_linear Laws.complex
 
-/-- 1.2.2.2 #23: the integrand is half the difference of the two integrands. -/
-theorem rule29_fractional_real : rule29.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule29.conditions
-    rule29.body rule29.result
-      rule29.integrals
-  intro env hcs t hF
-  simp [rule29, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+theorem rule29_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : PowerExt I} (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule29.conditions rule29.body rule29.result rule29.integrals := by
+  refine L.linear_defined (by decide) fun env hc hv x hF => ?_
+  simp only [rule29, Conds, CondVal, Values, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero] at hc hv hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  have h1 := hF
-  obtain ⟨-, hl⟩ := hcs
-  have c0 := right_ne_zero_of_mul hl.ne'
-  have hr : 0 ≤ a * c⁻¹ := by
-    have e : a * c⁻¹ = a * c * (c⁻¹) ^ 2 := by field_simp
-    rw [e]
-    positivity
-  refine ⟨⟨⟨Or.inl c0, hr⟩, h1⟩, fun Φ i1 i2 => ?_⟩
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
-  ring
+  have h1 : I.rootDefined (a * c⁻¹) 2 := by tauto
+  have hc0 : c ≠ 0 := by tauto
+  have hT : a + b * x ^ 2 + c * x ^ 4 ≠ 0 := by tauto
+  exact ⟨by tauto, by ring⟩
+
+theorem rule29_v2fractional_real : CRule.HoldsFX rule29.heads rule29 .real :=
+  ⟨by simp [Supported, rule29.heads], fun E _ =>
+    rule29_linear (Laws.realWith E)⟩
+
+theorem rule29_v2fractional_complex : CRule.HoldsFX rule29.heads rule29 .complex :=
+  ⟨by simp [Supported, rule29.heads], fun E _ =>
+    rule29_linear (Laws.complexWith E)⟩
 
 end
 
