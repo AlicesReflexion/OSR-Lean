@@ -62,6 +62,40 @@ theorem rule1_nonconstant_v2fractional_complex : CRule.HoldsFX rule1_nonconstant
       (fun z hz => ⟨(ln_offLog_polyLog z hz).1, (ln_offLog_polyLog z hz).2.1⟩)
       (Heads.differentiableAt_complexPolyLog 2 (.inr (by simp))))
 
+/-- What the condition of `rule1_nonconstant` leaves out: where `p/q` is constant around a point, the
+integrand of RUBI 3.4 #30 is 0 there, by the condition on `k`. -/
+theorem rule1_constant_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule1.heads)
+    {env : String → ℂ} {t : ℂ}
+    (hcs : ∀ c ∈ rule1.conditions, CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env c)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E)
+      (Function.update env "x" v) rule1.body)
+    (hc : ∀ᶠ v in 𝓝 t, E.fn "p" [v] * (E.fn "q" [v])⁻¹ = E.fn "p" [t] * (E.fn "q" [t])⁻¹) :
+    evalF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" t)
+      rule1.body = 0 := by
+  have K := PowerCalc.complexWith E
+  have hD := readsDerivative_complex (by simp [rule1.heads]) hE
+  have ha := readsAgree_complex (by simp [rule1.heads]) hE
+  simp [rule1, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, K.pow_neg_one, hD.val,
+    hD.dom, ha _ _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hcs hF ⊢
+  generalize env "m" = m at *
+  obtain ⟨⟨n, hn⟩, -, -, -, ⟨⟨-, hk, -⟩, hag⟩, m0⟩ := hcs
+  obtain ⟨⟨hP, hPm⟩, ⟨hp1, hq1, hq2⟩, hL⟩ := hF
+  have hq3 := hq2.mono fun v hv => K.ne_of_closed_neg_one hv
+  obtain rfl : m = n := ((Interp.complex.withExt E).toInt?_eq _ _).1 hn
+  have hd := (hasDerivAt_const t (E.fn "p" [t] * (E.fn "q" [t])⁻¹)).congr_of_eventuallyEq hc
+  have hag := hag t
+  simp only [hn] at hag
+  have hag := hag hP.self_of_nhds n rfl (fun _ => K.ne_zero _ _ hPm.self_of_nhds)
+    hp1.self_of_nhds hq1.self_of_nhds hq3.self_of_nhds hk t hp1.self_of_nhds hq1.self_of_nhds
+    hq3.self_of_nhds hp1 hq1 hq3 hd.differentiableAt
+  rw [K.pow_int]
+  have hag := hag.trans ((congrArg (E.fn "k" [(n : ℂ)] * ·) hd.deriv).trans (mul_zero _))
+  refine (mul_eq_zero.1 hag).imp_right fun h => ?_
+  have h : 1 + -(E.fn "p" [t] * (E.fn "q" [t])⁻¹) = 0 := h
+  have h1 : E.fn "p" [t] * (E.fn "q" [t])⁻¹ = 1 := by
+    linear_combination -h
+  exact (congrArg Complex.log h1).trans Complex.log_one
+
 end
 
 end OSR.Rubi.S3_4

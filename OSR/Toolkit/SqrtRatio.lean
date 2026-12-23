@@ -298,16 +298,21 @@ theorem SqrtRatioCalc.arctan_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCalc
     rw [one_add_one_eq_two] at g1 g2
     exact (g1.fun_sub g2).congr_deriv (by linear_combination κ * (1 - (κ * t) ^ 2)⁻¹ * e3)
 
+/-- What `arctanh_deriv` uses of `y = √(1 + u) / √(1 - u)`: `arctanh` and `Li₂` are defined at `±y`. -/
+def RatioArctanh (I : Interp 𝕜) (L : 𝕜 → 𝕜 → 𝕜) (D : Set 𝕜) (u : 𝕜) : Prop :=
+  I.fnDefined .arctanh (sqrtRatio I u) ∧ -sqrtRatio I u ∈ D ∧ sqrtRatio I u ∈ D ∧
+    L 1 (-sqrtRatio I u) - L 1 (sqrtRatio I u) = -(2 * I.fn .arctanh (sqrtRatio I u))
+
 /-- `arctanh y` and `Li₂(-y) - Li₂(y)`. -/
-theorem SqrtRatioCalc.arctanh_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCalc I L D)
+theorem RatioArctanh.deriv (pl : PolyLogCalc I L D)
     (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t))
-    (ha : I.fnDefined .arctanh (-(κ * t))⁻¹) (h0 : κ * t ≠ 0) :
+    (ha : RatioArctanh I L D (κ * t)) (h0 : κ * t ≠ 0) :
     HasDerivAt (fun v => I.fn .arctanh (sqrtRatio I (κ * v)))
         (-(2⁻¹ * t⁻¹ * (I.root (1 + κ * t) 2 * I.root (1 + -(κ * t)) 2)⁻¹)) t ∧
       HasDerivAt (fun v => L 2 (-sqrtRatio I (κ * v)) - L 2 (sqrtRatio I (κ * v)))
         (-(2 * I.fn .arctanh (sqrtRatio I (κ * t)) * (κ * (1 - (κ * t) ^ 2)⁻¹))) t := by
   obtain ⟨d, n, hz, e1, e2⟩ := sqrtRatio_deriv ic h2 h
-  obtain ⟨d1, m1, m2, e3⟩ := R.arctanh _ h ha h0
+  obtain ⟨d1, m1, m2, e3⟩ := ha
   have q := hz
   rw [show 1 - (κ * t) ^ 2 = (1 + κ * t) * (1 + -(κ * t)) by ring] at q
   have q1 := left_ne_zero_of_mul q
@@ -327,6 +332,16 @@ theorem SqrtRatioCalc.arctanh_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCal
     have g2 := pl.comp (s := 1) (w := fun v => sqrtRatio I (κ * v)) m2 n d
     rw [one_add_one_eq_two] at g1 g2
     exact (g1.fun_sub g2).congr_deriv (by linear_combination κ * (1 - (κ * t) ^ 2)⁻¹ * e3)
+
+/-- `arctanh y` and `Li₂(-y) - Li₂(y)`. -/
+theorem SqrtRatioCalc.arctanh_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCalc I L D)
+    (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t))
+    (ha : I.fnDefined .arctanh (-(κ * t))⁻¹) (h0 : κ * t ≠ 0) :
+    HasDerivAt (fun v => I.fn .arctanh (sqrtRatio I (κ * v)))
+        (-(2⁻¹ * t⁻¹ * (I.root (1 + κ * t) 2 * I.root (1 + -(κ * t)) 2)⁻¹)) t ∧
+      HasDerivAt (fun v => L 2 (-sqrtRatio I (κ * v)) - L 2 (sqrtRatio I (κ * v)))
+        (-(2 * I.fn .arctanh (sqrtRatio I (κ * t)) * (κ * (1 - (κ * t) ^ 2)⁻¹))) t :=
+  RatioArctanh.deriv pl ic h2 h (R.arctanh _ h ha h0) h0
 
 /-- `√(d + e x²) = √d √(1 + κ x) √(1 - κ x)` near `t`, for `d > 0` and `e = -κ² d`. -/
 theorem SqrtRatioCalc.near (R : SqrtRatioCalc I L D i) (K : PowerCalc I P) {d e κ p : 𝕜}
