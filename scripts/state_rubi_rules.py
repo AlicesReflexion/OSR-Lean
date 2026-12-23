@@ -258,9 +258,9 @@ def _root_ratios(section: str, argument: str, rules: tuple) -> dict:
         "have one.") for n in rules}
 
 
-def _half_angles(section: str, inverse: str, factors: dict) -> dict:
+def _half_angles(section: str, inverse: str, factors: dict, source: str = "rubi:{}:{}") -> dict:
     """The rules for powers of a + b `inverse`[c + d x^2]: factor of the result -> rules."""
-    return {f"rubi:{section}:{n}": (
+    return {source.format(section, n): (
         ["x"],
         f"RUBI's result has the factor {factor}, which has no value at x = 0, although a power of "
         f"a + b {inverse}[c + d x^2] with c^2 = 1 can have one there.")
@@ -347,13 +347,14 @@ EXCLUDED_POINTS = {
     **_half_angles(
         "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
         "7.2.6 Miscellaneous inverse hyperbolic cosine", "ArcCosh",
-        {"1/x": (5, 10, 12, 14), "x/Sqrt[d x^2]": (8,)}),
+        {"1/x": (5, 7, 10, 12, 14, 16), "x/Sqrt[d x^2]": (8,)}),
     **_half_angles(
         "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcSin",
-        {"x/(Cos[ArcSin[c + d x^2]/2] - c Sin[ArcSin[c + d x^2]/2])": (9, 14, 17, 20, 23)}),
+        {"x/(Cos[ArcSin[c + d x^2]/2] - c Sin[ArcSin[c + d x^2]/2])": (9, 14, 17, 20, 23),
+         "1/x": (12, 26)}),
     **_half_angles(
         "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcCos",
-        {"1/x": (10, 11, 18, 19, 21, 22, 24, 25), "x/Sqrt[-d x^2]": (15,),
+        {"1/x": (10, 11, 13, 18, 19, 21, 22, 24, 25, 27), "x/Sqrt[-d x^2]": (15,),
          "x/Sqrt[d x^2]": (16,)}),
     **{f"rubi:4 Trig functions/4.1 Sine/4.1.7 (d trig)^m (a+b (c sin)^n)^p:{n}": (
         ["Cos[Add[e, Multiply[f, x]]]"],
@@ -367,6 +368,17 @@ EXCLUDED_POINTS = {
         ["x"],
         "RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, "
         "although ArcSin[Sqrt[1 + b x^2]]^n/Sqrt[1 + b x^2] has one there."),
+    **_half_angles(
+        "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcSin",
+        {"1/x": (12,)}, "rubi@" + RELEASE + ":{}.m:{}"),
+    **_half_angles(
+        "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine", "ArcCos",
+        {"1/x": (13,)}, "rubi@" + RELEASE + ":{}.m:{}"),
+    **{"rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/"
+       f"1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:{n}": (
+        ["x"],
+        "RUBI's result has the factor x^(2 q - 3), and a power with a symbolic exponent has no value "
+        "here at base 0, although the integrand has one.") for n in (30, 31)},
     **_by_parts("8.4 Trig integral functions", "SinIntegral", "Sin"),
     **_by_parts("8.5 Hyperbolic integral functions", "SinhIntegral", "Sinh"),
     "rubi:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n:10": (

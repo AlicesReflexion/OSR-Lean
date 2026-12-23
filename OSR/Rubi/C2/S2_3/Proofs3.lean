@@ -1,8 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import OSR.Calculus
@@ -20,11 +17,16 @@ public import OSR.Rubi.C2.S2_3.Lemmas
 public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombinationRoots
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionExponent
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.Syntax
+public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
 
 @[expose] public section
@@ -642,6 +644,138 @@ theorem rule76_v2fractional_real : CRule.HoldsFX rule76.heads rule76 .real :=
 
 theorem rule76_v2fractional_complex : CRule.HoldsFX rule76.heads rule76 .complex :=
   ⟨by simp [Supported, rule76.heads], fun E _ => rule76_linear (Laws.complexWith E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule70_reduction [CharZero 𝕜] (L : Laws I P) (K : ExpBase I P) :
+    AntiderivRecHoldsF I P "x" rule70.conditions rule70.body rule70.result rule70.integrals := by
+  refine L.reduction_exp (derivative% rule70) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule70, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero, Smooth, ExpSmooth] at hc hF hN ⊢
+  generalize env "F" = F, env "e" = e, env "c" = c, env "d" = d, env "a" = a, env "n" = n,
+      env "b" = b, env "p" = p at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain ⟨H9, ⟨H10, H11⟩, H12⟩ := hF
+  have hp1 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := x) (e := n + -1 * 1) (r := P.pow x n * x⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2]
+  have hp3 := L.shift (v := a * P.pow x n + b * P.pow F (e * (c + d
+      * x))) (e := p + 1) (r := P.pow (a * P.pow x n + b * P.pow F (e * (c + d * x))) p * (a
+      * P.pow x n + b * P.pow F (e * (c + d * x)))) 1 1 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := a * P.pow x n + b * P.pow F (e * (c + d
+      * x))) (e := p + 1 + -1) (r := P.pow (a * P.pow x n + b * P.pow F (e * (c + d
+      * x))) p) 1 0 H12 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp4.2]
+  have hn1 : d * e ≠ 0 := by
+    rw [show d * e = d * e by ring]
+    exact mul_ne_zero (H3) (H2)
+  obtain ⟨hb1, hb1p⟩ := K.defined F (c * e) (d * e) 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (P.powDefined _) (by ring)) hv.1) (Or.inl hn1)
+  have hn2 : I.ln F ≠ 0 := K.ln_ne _ hb1 (sub_ne_zero.1 (sub_ne_zero.2 H8))
+  have hn3 : p + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn4 : b * d * e * (p + 1) * I.ln F ≠ 0 := by
+    rw [show b * d * e * (p + 1) * I.ln F = b * d * e * I.ln F * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H3)) (H2)) (hn2)) (hn3)
+  have hn5 : b * d * e * I.ln F ≠ 0 := by
+    rw [show b * d * e * I.ln F = b * d * e * I.ln F by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H6) (H3)) (H2)) (hn2)
+  refine ⟨⟨hp2.1, ⟨H10, H9⟩, H12⟩, ⟨⟨⟨⟨⟨H10, H9⟩, hp3.1⟩, hb1, hn4⟩, hb1, hn5⟩,
+      ⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      ⟨⟨⟨fun h => absurd h (by decide), fun _ => ⟨rfl, hb1, hb1p⟩⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩, ?_⟩
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn6 : p + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  generalize P.pow x n = X1 at *
+  generalize P.pow F (e * (c + d * x)) = X2 at *
+  generalize P.pow (a * X1 + b * X2) p = X3 at *
+  generalize I.ln F = X4 at *
+  generalize eD1 : p + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule70_fractional_real : rule70.HoldsF .real := rule70_reduction Laws.real (.real .none)
+
+theorem rule70_fractional_complex : rule70.HoldsF .complex := rule70_reduction Laws.complex
+    (.complex .none)
+
+theorem rule71_reduction [CharZero 𝕜] (L : Laws I P) (K : ExpBase I P) :
+    AntiderivRecHoldsF I P "x" rule71.conditions rule71.body rule71.result rule71.integrals := by
+  refine L.reduction_exp (derivative% rule71) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule71, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero, Smooth, ExpSmooth] at hc hF hN ⊢
+  generalize env "m" = m, env "F" = F, env "e" = e, env "c" = c, env "d" = d, env "a" = a,
+      env "n" = n, env "b" = b, env "p" = p at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7, H8, H9⟩ := hc
+  obtain ⟨⟨H10, H11⟩, ⟨H12, H13⟩, H14⟩ := hF
+  have hp1 := L.shift (v := x) (e := m + -1) (r := P.pow x m * x⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H12 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift₂ (v := x) (e := m + n + -1 * 1) (r := P.pow x m * P.pow x n
+      * x⁻¹) 1 1 (-1) H10 H12
+      rfl (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := x) (e := m + -1 * 1) (r := P.pow x m * x⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  have hp5 := L.shift (v := a * P.pow x n + b * P.pow F (e * (c + d
+      * x))) (e := p + 1) (r := P.pow (a * P.pow x n + b * P.pow F (e * (c + d * x))) p * (a
+      * P.pow x n + b * P.pow F (e * (c + d * x)))) 1 1 H14 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := a * P.pow x n + b * P.pow F (e * (c + d
+      * x))) (e := p + 1 + -1) (r := P.pow (a * P.pow x n + b * P.pow F (e * (c + d
+      * x))) p) 1 0 H14 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp5.2, hp6.2]
+  have hn1 : d * e ≠ 0 := by
+    rw [show d * e = d * e by ring]
+    exact mul_ne_zero (H4) (H3)
+  obtain ⟨hb1, hb1p⟩ := K.defined F (c * e) (d * e) 0 x
+      (hN.mono fun v hv => Eq.mp (congrArg (P.powDefined _) (by ring)) hv.1.2) (Or.inl hn1)
+  have hn2 : I.ln F ≠ 0 := K.ln_ne _ hb1 (sub_ne_zero.1 (sub_ne_zero.2 H9))
+  have hn3 : p + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn4 : b * d * e * (p + 1) * I.ln F ≠ 0 := by
+    rw [show b * d * e * (p + 1) * I.ln F = b * d * e * I.ln F * (p + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (H7) (H4)) (H3)) (hn2)) (hn3)
+  have hn5 : b * d * e * I.ln F ≠ 0 := by
+    rw [show b * d * e * I.ln F = b * d * e * I.ln F by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H7) (H4)) (H3)) (hn2)
+  refine ⟨⟨⟨hp3.1, ⟨H12, H11⟩, H14⟩, hp4.1, ⟨H12, H11⟩, hp5.1⟩, ⟨⟨⟨⟨⟨H10, ⟨H12, H11⟩, hp5.1⟩, hb1,
+      hn4⟩, hb1, hn5⟩, hb1, hn4⟩, ⟨⟨fun h => absurd h (by decide), fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, ⟨⟨⟨fun h => absurd h (by decide),
+      ⟨fun h => absurd h (by decide), fun _ => ⟨rfl, hb1, hb1p⟩⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, fun h => absurd h (by decide)⟩,
+      fun h => absurd h (by decide)⟩, ?_⟩
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn6 : p + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  generalize P.pow x m = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize P.pow F (e * (c + d * x)) = X3 at *
+  generalize P.pow (a * X2 + b * X3) p = X4 at *
+  generalize I.ln F = X5 at *
+  generalize eD1 : p + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule71_fractional_real : rule71.HoldsF .real := rule71_reduction Laws.real (.real .none)
+
+theorem rule71_fractional_complex : rule71.HoldsF .complex := rule71_reduction Laws.complex
+    (.complex .none)
 
 end
 

@@ -12,12 +12,14 @@ public import OSR.Registry
 public import OSR.Rubi.C5.S5_5.Lemmas
 public import OSR.Rubi.C5.S5_5_2.Stated
 public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.General
 public import OSR.Toolkit.InverseTrigonometric
-public import OSRTest.Calculus
 public import OSR.Toolkit.LiteralSubstitution
-public import OSR.Toolkit.AffineSubstitution
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.ReductionScale
+public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
@@ -264,6 +266,109 @@ theorem rule12_fractional_real : CRule.HoldsF rule12 .real :=
 
 theorem rule12_fractional_complex : CRule.HoldsF rule12 .complex :=
   rule12_substF PowerCalc.complex PowerAlg.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule1_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
+  refine L.reduction_near (derivative% rule1) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule1, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    Smooth] at hc hF hN ⊢
+  generalize env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2⟩ := hc
+  obtain ⟨H3, H4⟩ := hF
+  have hr1 : (1 + -1 * 1 * ((c + d * x) ^ 2)⁻¹ : 𝕜) = 1 + -(c + d * x)⁻¹ ^ 2 := by
+    simp only [inv_pow]
+    ring
+  simp only [hr1]
+  have hn1 : 1 - (c + d * x)⁻¹ ^ 2 ≠ 0 := arccos_inv ic (a := c) (b := d) (x := x)
+      (hN.mono fun v hv => Eq.mp (congrArg (I.fnDefined .arccos) (by ring)) hv.2) H2 (fun h => H3
+          (by linear_combination h)) (by ring)
+  have hn2 : (c + d * x) ^ 2 - 1 ≠ 0 := inv_sq_sub_ne (fun h => H3 (by linear_combination h)) hn1
+      (by ring)
+  have hn3 : c + d * x - 1 ≠ 0 := fun h => hn2 (by linear_combination (c + d * x + 1) * h)
+  have hn4 : c + d * x - 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  have hn5 : c + d * x + 1 ≠ 0 := fun h => hn2 (by linear_combination (c + d * x - 1) * h)
+  have hn6 : 1 + -(c + d * x)⁻¹ ^ 2 ≠ 0 := by
+    rw [show 1 + -(c + d * x)⁻¹ ^ 2 = ((c + d * x - 1) * (c + d * x + 1)) / ((c + d
+        * x) ^ 2) by (field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (hn4) (hn5)) (pow_ne_zero _ H3)
+  have hn7 : (c + d * x) * I.root (1 + -(c + d * x)⁻¹ ^ 2) 2 ≠ 0 := by
+    rw [show (c + d * x) * I.root (1 + -(c + d * x)⁻¹ ^ 2) 2 = I.root (1 + -(c + d * x)⁻¹ ^ 2) 2
+        * (c + d * x) by ring]
+    exact mul_ne_zero ((L.root_ne (Eq.mp (congrArg (I.rootDefined · 2) (by ring)) (ic.arcsin_root _
+        ((ic.arccos_iff _).1 H4))) hn6)) (H3)
+  refine ⟨⟨⟨pow_ne_zero 2 H3, (Eq.mp (congrArg (I.rootDefined · 2) (by ring)) (ic.arcsin_root _
+      ((ic.arccos_iff _).1 H4)))⟩, hn7⟩, ⟨⟨⟨H3, H4⟩, H2⟩, fun _ => FnDeriv.arccos ic H4 hn1 rfl⟩,
+      ?_⟩
+  have hx1 : I.root (1 + -(c + d
+      * x)⁻¹ ^ 2) 2 ≠ 0 := (L.root_ne (Eq.mp (congrArg (I.rootDefined · 2) (by ring))
+          (ic.arcsin_root _ ((ic.arccos_iff _).1 H4))) hn6)
+  generalize I.fn .arccos (c + d * x)⁻¹ = X1 at *
+  generalize I.root (1 + -(c + d * x)⁻¹ ^ 2) 2 = X2 at *
+  generalize eD1 : c + d * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule1_fractional_real : rule1.HoldsF .real := rule1_reduction Laws.real .real
+
+theorem rule1_fractional_complex : rule1.HoldsF .complex := rule1_reduction Laws.complex .complex
+
+theorem rule2_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule2.conditions rule2.body rule2.result rule2.integrals := by
+  refine L.reduction_near (derivative% rule2) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule2, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    Smooth] at hc hF hN ⊢
+  generalize env "c" = c, env "d" = d at *
+  obtain ⟨H1, H2⟩ := hc
+  obtain ⟨H3, H4⟩ := hF
+  have hr1 : (1 + -1 * 1 * ((c + d * x) ^ 2)⁻¹ : 𝕜) = 1 + -(c + d * x)⁻¹ ^ 2 := by
+    simp only [inv_pow]
+    ring
+  simp only [hr1]
+  have hn1 : 1 - (c + d * x)⁻¹ ^ 2 ≠ 0 := arcsin_inv ic (a := c) (b := d) (x := x)
+      (hN.mono fun v hv => Eq.mp (congrArg (I.fnDefined .arcsin) (by ring)) hv.2) H2 (fun h => H3
+          (by linear_combination h)) (by ring)
+  have hn2 : (c + d * x) ^ 2 - 1 ≠ 0 := inv_sq_sub_ne (fun h => H3 (by linear_combination h)) hn1
+      (by ring)
+  have hn3 : c + d * x - 1 ≠ 0 := fun h => hn2 (by linear_combination (c + d * x + 1) * h)
+  have hn4 : c + d * x - 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  have hn5 : c + d * x + 1 ≠ 0 := fun h => hn2 (by linear_combination (c + d * x - 1) * h)
+  have hn6 : 1 + -(c + d * x)⁻¹ ^ 2 ≠ 0 := by
+    rw [show 1 + -(c + d * x)⁻¹ ^ 2 = ((c + d * x - 1) * (c + d * x + 1)) / ((c + d
+        * x) ^ 2) by (field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (hn4) (hn5)) (pow_ne_zero _ H3)
+  have hn7 : (c + d * x) * I.root (1 + -(c + d * x)⁻¹ ^ 2) 2 ≠ 0 := by
+    rw [show (c + d * x) * I.root (1 + -(c + d * x)⁻¹ ^ 2) 2 = I.root (1 + -(c + d * x)⁻¹ ^ 2) 2
+        * (c + d * x) by ring]
+    exact mul_ne_zero ((L.root_ne (Eq.mp (congrArg (I.rootDefined · 2) (by ring))
+        (ic.arcsin_root _ H4)) hn6)) (H3)
+  refine ⟨⟨⟨pow_ne_zero 2 H3, (Eq.mp (congrArg (I.rootDefined · 2) (by ring))
+      (ic.arcsin_root _ H4))⟩, hn7⟩, ⟨⟨⟨H3, H4⟩, H2⟩, fun _ => FnDeriv.arcsin ic H4 hn1 rfl⟩, ?_⟩
+  have hx1 : I.root (1 + -(c + d
+      * x)⁻¹ ^ 2) 2 ≠ 0 := (L.root_ne (Eq.mp (congrArg (I.rootDefined · 2) (by ring))
+          (ic.arcsin_root _ H4)) hn6)
+  generalize I.fn .arcsin (c + d * x)⁻¹ = X1 at *
+  generalize I.root (1 + -(c + d * x)⁻¹ ^ 2) 2 = X2 at *
+  generalize eD1 : c + d * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule2_fractional_real : rule2.HoldsF .real := rule2_reduction Laws.real .real
+
+theorem rule2_fractional_complex : rule2.HoldsF .complex := rule2_reduction Laws.complex .complex
 
 end
 

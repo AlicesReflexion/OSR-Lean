@@ -1372,6 +1372,83 @@ theorem rule16_fractional_complex : rule16.HoldsF .complex := rule16_reduction L
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule25_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule25.conditions rule25.body rule25.result rule25.integrals := by
+  refine L.reduction (derivative% rule25) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule25, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b at *
+  obtain ⟨-, ⟨k1, hi1⟩, Hg1, H1, H2, H3⟩ := hc
+  obtain rfl : m = 4 * (k1 : 𝕜) + 2 := by linear_combination 4 * hi1
+  obtain ⟨H4, H5, H6⟩ := hF
+  replace H5 := H5.resolve_left (Laws.not_int 5 4 (by decide) (by norm_num))
+  have hz1 : x ^ (4 * k1 + 2) = (x ^ k1) ^ 4
+      * x ^ 2 := zpow_shift (n := k1) (L.pow.ne_zero _ _ H4) 4 2 (by ring)
+          (by simp only [zpow_ofNat])
+  have hp1 := L.int_pow (v := x) (e := 4 * (k1 : 𝕜) + 2) (r := (x ^ k1) ^ 4 * x ^ 2) (4
+      * k1 + 2) (L.pow.ne_zero _ _ H4)
+      (by push_cast; ring) (hz1)
+  have hz2 : x ^ (4 * k1 - 1) = (x ^ k1) ^ 4
+      * x⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H4) 4 (-1) (by ring)
+          (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.int_pow (v := x) (e := 4 * (k1 : 𝕜) + 2 + -1 * 3) (r := (x ^ k1) ^ 4 * x⁻¹) (4
+      * k1 - 1) ((L.pow.ne_zero _ _ H4))
+      (by push_cast; ring) (hz2)
+  have hp3 := L.shift (v := a + b * x ^ 4) (e := 1 * 4⁻¹) (r := P.pow (a + b * x ^ 4) (5 * 4⁻¹)
+      * (a + b * x ^ 4)⁻¹) 1 (-1) H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hz3 : x ^ (4 * k1 - 2) = (x ^ k1) ^ 4
+      * (x ^ 2)⁻¹ := zpow_shift (n := k1) (L.pow.ne_zero _ _ H4) 4 (-2) (by ring)
+          (by simp only [zpow_neg, zpow_ofNat])
+  have hp4 := L.int_pow (v := x) (e := 4 * (k1 : 𝕜) + 2 + -1 * 3 + -1) (r := (x ^ k1) ^ 4
+      * (x ^ 2)⁻¹) (4 * k1 - 2) ((L.pow.ne_zero _ _ H4))
+      (by push_cast; ring) (hz3)
+  have hp5 := L.shift (v := a + b * x ^ 4) (e := 1 * 4⁻¹ + -1) (r := P.pow (a + b * x ^ 4) (5
+      * 4⁻¹) * ((a + b * x ^ 4) ^ 2)⁻¹) 1 (-2) H5 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.int_pow (v := x) (e := 4 * (k1 : 𝕜) + 2 + -1 * 4) (r := (x ^ k1) ^ 4
+      * (x ^ 2)⁻¹) (4 * k1 - 2) ((L.pow.ne_zero _ _ H4))
+      (by push_cast; ring) (hz3)
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn1 : 2 * (k1 : 𝕜) - 1 ≠ 0 := by exact_mod_cast (by omega : 2 * k1 - 1 ≠ 0)
+  have hx1 : a + b * x ^ 4 ≠ 0 := (L.pow.ne_zero _ _ H5)
+  have hn2 : b * (4 * (k1 : 𝕜) + 2 + -1 * 4) * (P.pow (a + b * x ^ 4) (5 * 4⁻¹) * (a + b
+      * x ^ 4)⁻¹) ≠ 0 := by
+    rw [show b * (4 * (k1 : 𝕜) + 2 + -1 * 4) * (P.pow (a + b * x ^ 4) (5 * 4⁻¹) * (a + b
+        * x ^ 4)⁻¹) = (2 * P.pow (a + b * x ^ 4) (5 * 4⁻¹) * b * (2 * (k1 : 𝕜) - 1)) / ((a + b
+        * x ^ 4)) by (generalize P.pow (a + b * x ^ 4) (5 * 4⁻¹) = X1 at *; field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H6)) (H3)) (hn1))
+        ((L.pow.ne_zero _ _ H5))
+  have hn3 : b * (4 * (k1 : 𝕜) + 2 + -1 * 4) ≠ 0 := by
+    rw [show b * (4 * (k1 : 𝕜) + 2 + -1 * 4) = 2 * b * (2 * (k1 : 𝕜) - 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (H3)) (hn1)
+  refine ⟨⟨hp6.1, Or.inr H5, H6⟩, ⟨⟨hp2.1, Or.inr hp3.1, hn2⟩, hn3⟩, ?_⟩
+  have hx2 : x ≠ 0 := (L.pow.ne_zero _ _ H4)
+  have hn4 : 4 * (k1 : 𝕜) + 2 + -1 * 4 ≠ 0 := by
+    rw [show 4 * (k1 : 𝕜) + 2 + -1 * 4 = 2 * (2 * (k1 : 𝕜) - 1) by ring]
+    exact mul_ne_zero (by norm_num) (hn1)
+  have hx3 : a + b * x ^ 4 ≠ 0 := (L.pow.ne_zero _ _ H5)
+  generalize P.pow (a + b * x ^ 4) (5 * 4⁻¹) = X1 at *
+  generalize x ^ k1 = X2 at *
+  generalize eD1 : 4 * (k1 : 𝕜) + 2 + -1 * 4 = D1 at *
+  generalize eD2 : a + b * x ^ 4 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule25_fractional_real : rule25.HoldsF .real := rule25_reduction Laws.real
+
+theorem rule25_fractional_complex : rule25.HoldsF .complex := rule25_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S1_1_3_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/

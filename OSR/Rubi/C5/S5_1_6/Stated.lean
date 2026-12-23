@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
@@ -62,9 +63,13 @@ def rule12 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
   independent := ["a", "b", "c", "d", "n"]
+  excluded := [(.var "x")]
   priority := 5404
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#12", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule12` uses, with their registered meanings. -/
+noncomputable def rule12.heads : List OSR.HeadSem := []
 
 def rule13 : CRule where
   id := "integration.release4173_5_1_6_r13"
@@ -79,9 +84,13 @@ def rule13 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
   independent := ["a", "b", "c", "d", "n"]
+  excluded := [(.var "x")]
   priority := 5405
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#13", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule13` uses, with their registered meanings. -/
+noncomputable def rule13.heads : List OSR.HeadSem := []
 
 def rule36 : CRule where
   id := "integration.release4173_5_1_6_r36"
@@ -123,9 +132,13 @@ def rule12_listRule12 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 9610
   description := "RUBI 5.1.6 #12"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:12" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#12"
+
+/-- The heads `rule12_listRule12` uses, with their registered meanings. -/
+noncomputable def rule12_listRule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.1.6 #13 -/
 def rule13_listRule13 : CRule where
@@ -140,9 +153,13 @@ def rule13_listRule13 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 9611
   description := "RUBI 5.1.6 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:13" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#13"
+
+/-- The heads `rule13_listRule13` uses, with their registered meanings. -/
+noncomputable def rule13_listRule13.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.1.6 #26 -/
 def rule26 : CRule where
@@ -158,9 +175,13 @@ def rule26 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 9612
   description := "RUBI 5.1.6 #26"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:26" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#26"
+
+/-- The heads `rule26` uses, with their registered meanings. -/
+noncomputable def rule26.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.1.6 #27 -/
 def rule27 : CRule where
@@ -176,9 +197,13 @@ def rule27 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
+  excluded := [(.var "x")]
   priority := 9613
   description := "RUBI 5.1.6 #27"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:27" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#27"
+
+/-- The heads `rule27` uses, with their registered meanings. -/
+noncomputable def rule27.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.1.6 #36 -/
 def rule36_listRule36 : CRule where
