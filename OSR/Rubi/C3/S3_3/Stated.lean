@@ -875,7 +875,7 @@ def rule54 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .mul (.var "h") (.pow (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.var "m")))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))))))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "m", "n"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "e") (.var "i")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "j"))) (.int 0)]
+  conditions := []
   priority := 700
   description := "Split f + g log(h (i + j x)^m) under the integral"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:44" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#44"

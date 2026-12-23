@@ -181,21 +181,14 @@ set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
 def rule2 : CRule where
-  id := "integration.release4173_1_1_3_5_r2"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m:2"
-  x := "x"
-  shape := .antiderivRec
+  id := "integration.release4173_1_1_3_5_r2"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m:2"
+  shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2"))))
-  integrals := [("I1", (.app2 .mul (.int (1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))), ("I2", (.app2 .mul (.int (1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))),
+    ("I2", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "n"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
   priority := 1056
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#2", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
@@ -223,43 +216,30 @@ def rule10 : CRule where
 /-- `Int[(a + b x^n)^p (e + f x^n)/(c + d x^n), x] := f/d Int[(a + b x^n)^p, x]
 + (d e - c f)/d Int[(a + b x^n)^p/(c + d x^n), x]`. -/
 def rule9_powerRatioSplit : CRule where
-  id := "integration.power_ratio_split"; legacyId := some s!"{Helpers.binTriple}:10"
+  id := "integration.power_ratio_split"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:10"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.binA (Toolkit.Statements.Helpers.integrationRec_v "p")) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "e") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "n"))))) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binB)
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "d"))) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "d") (Toolkit.Statements.Helpers.integrationRec_v "e")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "c")) (Toolkit.Statements.Helpers.integrationRec_v "f"))) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "d"))) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", .pow Toolkit.Statements.Helpers.binA (Toolkit.Statements.Helpers.integrationRec_v "p")), ("I2", Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.binA (Toolkit.Statements.Helpers.integrationRec_v "p")) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binB))]
-  conditions := [.ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
-  independent := ["a", "b", "c", "d", "e", "f", "p", "n"]; priority := 340
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.pow (.var "d") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.var "d") (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "p", "n"]
+  conditions := [.ne (.var "d") (.int 0)]
+  priority := 340
   description := "Split (a + b x^n)^p (e + f x^n)/(c + d x^n)"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.binTriple}:10" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#10"
 
 /-- `Int[(e + f x^n)/((a + b x^n) (c + d x^n)), x] := (b e - a f)/(b c - a d)
 Int[1/(a + b x^n), x] - (d e - c f)/(b c - a d) Int[1/(c + d x^n), x]`. -/
 def rule2_partialFractionsGeneral : CRule where
-  id := "integration.partial_fractions_general"; legacyId := some s!"{Helpers.binTriple}:2"
+  id := "integration.partial_fractions_general"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:2"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "e") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "f") (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "n")))) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.binA Toolkit.Statements.Helpers.binB))
-  result := Toolkit.Statements.Helpers.integrationRec_add
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") (Toolkit.Statements.Helpers.integrationRec_v "e")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "a")) (Toolkit.Statements.Helpers.integrationRec_v "f"))) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.detBC)) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "d") (Toolkit.Statements.Helpers.integrationRec_v "e")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "c")) (Toolkit.Statements.Helpers.integrationRec_v "f"))))
-      (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.detBC)) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binA)), ("I2", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binB))]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
-  independent := ["a", "b", "c", "d", "e", "f", "n"]; priority := 400
+  body := (.app2 .mul (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))),
+    ("I2", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "n"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  priority := 400
   description := "Partial fractions of (e + f x^n)/((a + b x^n) (c + d x^n))"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.binTriple}:2" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#2"
 

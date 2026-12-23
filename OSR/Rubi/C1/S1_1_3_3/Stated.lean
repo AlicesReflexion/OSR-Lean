@@ -203,31 +203,29 @@ def Helpers.binPair : String := "rubi:1 Algebraic functions/1.1 Binomial product
 
 /-- `Int[1/((a + b x^n) (c + d x^n)), x]`, the same partial fractions. -/
 def rule22 : CRule where
-  id := "integration.partial_fractions_power"; legacyId := some s!"{Helpers.binPair}:19"
+  id := "integration.partial_fractions_power"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:19"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.binA Toolkit.Statements.Helpers.binB))
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.detBC)) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "d")) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.detBC)) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binA)), ("I2", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binB))]
-  independent := ["a", "b", "c", "d", "n"]; conditions := [.ne Toolkit.Statements.Helpers.detBC (.int 0)]; priority := 260
+  body := (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))),
+    ("I2", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "n"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
+  priority := 260
   description := "Partial fractions of 1/((a + b x^n) (c + d x^n))"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.binPair}:19" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#19"
 
 /-- `Int[(c + d x^n)/(a + b x^n), x] := c x/a - (b c - a d)/a Int[1/(b + a x^(-n)), x]`
 for `b c - a d ≠ 0`, `n < 0`. -/
 def rule17_binomialRatioNegativePower : CRule where
-  id := "integration.binomial_ratio_negative_power"; legacyId := some s!"{Helpers.binPair}:14"
+  id := "integration.binomial_ratio_negative_power"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:14"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.binB (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binA)
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "c") Toolkit.Statements.Helpers.integrationRec_x) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "a")))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) Toolkit.Statements.Helpers.detBC) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_v "a"))) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.int 1) (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "b") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "a") (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "n")))))))]
+  body := (.app2 .mul (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.var "a") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "a") (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "n"]
-  conditions := [.ne Toolkit.Statements.Helpers.detBC (.int 0), .gt (.int 0) (Toolkit.Statements.Helpers.integrationRec_v "n"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]; priority := 440
+  conditions := [.ne (.var "a") (.int 0)]
+  priority := 440
   description := "Antiderivative of (c + d x^n)/(a + b x^n) for n < 0"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.binPair}:14" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q.m#14"
 

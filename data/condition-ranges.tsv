@@ -1149,3 +1149,65 @@ integration.rubi_4_5_4_2_r5	all	NeQ[f, 0]; NeQ[Add[n, 2], 0]	-	-	RUBI's tests on
 integration.rubi_4_5_4_2_r5	*	-	exact	exact	
 integration.rubi_4_5_4_2_r6	all	NeQ[f, 0]; NeQ[Add[n, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_4_2_r6	*	-	exact	exact	
+integration.partial_fractions_power	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.partial_fractions_power	*	-	exact	exact	For all other parameters the result has no value.
+integration.partial_fractions_monomial_binomial_pair	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.partial_fractions_monomial_binomial_pair	*	-	exact	exact	For all other parameters the result has no value.
+integration.partial_fractions_power_weighted	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.partial_fractions_power_weighted	*	-	exact	exact	For all other parameters the result has no value.
+integration.partial_fractions_general	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.partial_fractions_general	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.partial_fractions_general	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_3_5_r2	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_3_5_r2	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.release4173_1_1_3_5_r2	*	-	exact	exact	For all other parameters the result has no value.
+integration.power_ratio_split	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.power_ratio_split	*	-	exact	exact	For all other parameters the result has no value.
+integration.binomial_ratio_negative_power	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.binomial_ratio_negative_power	*	-	exact	exact	For all other parameters the result has no value. If a power with an integer exponent also has its usual value at base 0, the rule needs n < 0 as well; integration.binomial_ratio_negative_power_nondegenerate states that.
+integration.polynomial_binomial_split	all	-	-	-	RUBI's tests only choose between rules.
+integration.polynomial_binomial_split	*	-	exact	exact	The formula holds for all parameters.
+integration.polynomial_binomial_binomial_split	all	-	-	-	RUBI's tests only choose between rules.
+integration.polynomial_binomial_binomial_split	*	-	exact	exact	The formula holds for all parameters.
+integration.split_linear_factor_quadratic	all	-	-	-	RUBI's tests only choose between rules.
+integration.split_linear_factor_quadratic	*	-	exact	exact	The formula holds for all parameters.
+integration.linear_split_binomial_trinomial	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's tests only choose between rules.
+integration.linear_split_binomial_trinomial	*	-	sufficient	sufficient	The formula also holds if c = 0.
+integration.linear_split_binomial_binomial	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's tests only choose between rules.
+integration.linear_split_binomial_binomial	*	-	sufficient	sufficient	The formula also holds if c = 0.
+integration.split_power_linear_log_over_x	all	-	-	-	RUBI's tests only choose between rules.
+integration.split_power_linear_log_over_x	*	-	exact	exact	The formula holds for all parameters. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.split_power_linear_log_over_x_nondegenerate states that with RUBI's own condition q > 0.
+integration.split_power_linear_log_over_x_monomial	all	-	-	-	RUBI's tests only choose between rules.
+integration.split_power_linear_log_over_x_monomial	*	-	exact	exact	The formula holds for all parameters. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.split_power_linear_log_over_x_monomial_nondegenerate states that with RUBI's own condition q > 0.
+integration.split_log_linear_factor	all	-	-	-	RUBI's tests only choose between rules.
+integration.split_log_linear_factor	*	-	exact	exact	The formula holds for all parameters.
+integration.sin_add_power_over_x	all	-	-	-	RUBI's tests only choose between rules.
+integration.sin_add_power_over_x	*	-	exact	exact	The formula holds for all parameters.
+integration.cos_add_power_over_x	all	-	-	-	RUBI's tests only choose between rules.
+integration.cos_add_power_over_x	*	-	exact	exact	The formula holds for all parameters.
+integration.power_sin_square	all	-	-	-	RUBI's tests only choose between rules.
+integration.power_sin_square	*	-	exact	exact	The formula holds for all parameters.
+integration.power_cos_square	all	-	-	-	RUBI's tests only choose between rules.
+integration.power_cos_square	*	-	exact	exact	The formula holds for all parameters.
+integration.exp_linear_cos_over_sin	all	-	-	-	RUBI's tests only choose between rules.
+integration.exp_linear_cos_over_sin	*	-	exact	exact	The formula holds for all parameters: h + i cos = 2 i cos + (h - i cos).
+integration.exp_linear_sin_over_cos	all	-	-	-	RUBI's tests only choose between rules.
+integration.exp_linear_sin_over_cos	*	-	exact	exact	The formula holds for all parameters: h + i sin = 2 i sin + (h - i sin).
+integration.cos_power_over_sin_binomial	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.cos_power_over_sin_binomial	*	-	exact	exact	For all other parameters the derivative of the result is not the integrand. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.cos_power_over_sin_binomial_nondegenerate states that with RUBI's own condition n > 1.
+integration.sin_power_over_cos_binomial	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.sin_power_over_cos_binomial	*	-	exact	exact	For all other parameters the derivative of the result is not the integrand. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.sin_power_over_cos_binomial_nondegenerate states that with RUBI's own condition n > 1.
+integration.release4173_7_3_4_r120	all	-	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r120	*	-	exact	exact	The formula holds for all parameters.
+integration.release4173_7_3_4_r145	all	-	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r145	*	-	exact	exact	The formula holds for all parameters.
+integration.release4173_7_3_4_r2	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r2	*	-	exact	exact	For all other parameters the result has no value. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.release4173_7_3_4_r2_nondegenerate states that with RUBI's own condition m > 0.
+integration.release4173_7_3_4_r6	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r6	*	-	exact	exact	For all other parameters the result has no value. If a power with an integer exponent also has its usual value at base 0, the rule needs more; integration.release4173_7_3_4_r6_nondegenerate states that with RUBI's own condition m < -1.
+integration.release4173_7_3_4_r102	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r102	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_7_3_4_r104	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r104	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_7_3_4_r143	all	-	-	-	RUBI's tests only choose between rules.
+integration.release4173_7_3_4_r143	*	-	exact	exact	The formula holds for all parameters.

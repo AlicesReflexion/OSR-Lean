@@ -1561,32 +1561,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-/-- ∫ (a + b x^n)^p (e + f x^n)/(c + d x^n), split, when d ≠ 0 -/
-def rule9_powerRatioSplitNondegenerate : CRule where
-  id := "integration.power_ratio_split_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:10"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "f") (.pow (.var "d") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.var "d") (.int (-1)))) (.var "I2")))
-  integrals := [("I1", .pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")), ("I2", .app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1))))]
-  independent := ["a", "b", "c", "d", "e", "f", "p", "n"]
-  conditions := [.ne (.var "d") (.int 0)]
-  priority := 9102
-  description := "∫ (a + b x^n)^p (e + f x^n)/(c + d x^n), split, when d ≠ 0"
-  provenance := S1.Helpers.integrationRec92_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:10" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#10"
-
-/-- Partial fractions of (e + f x^n)/((a + b x^n) (c + d x^n)), when b c - a d ≠ 0 -/
-def rule2_partialFractionsGeneralNondegenerate : CRule where
-  id := "integration.partial_fractions_general_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:2"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2")))
-  integrals := [("I1", .app2 .mul (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1)))), ("I2", .app2 .mul (.int 1) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1))))]
-  independent := ["a", "b", "c", "d", "e", "f", "n"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
-  priority := 9103
-  description := "Partial fractions of (e + f x^n)/((a + b x^n) (c + d x^n)), when b c - a d ≠ 0"
-  provenance := S1.Helpers.integrationRec92_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:2" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#2"
-
 end
 
 section
@@ -1598,78 +1572,78 @@ open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem powerRatioNondeg_holds (I : Interp 𝕜) :
-    AntiderivRecHolds I "x" rule9_powerRatioSplitNondegenerate.conditions rule9_powerRatioSplitNondegenerate.body rule9_powerRatioSplitNondegenerate.result rule9_powerRatioSplitNondegenerate.integrals := by
+    AntiderivRecHolds I "x" rule9_powerRatioSplit.conditions rule9_powerRatioSplit.body rule9_powerRatioSplit.result rule9_powerRatioSplit.integrals := by
   intro env hc t hF
-  have hN0 := hc (.ne (.var "d") (.int 0)) (by simp [rule9_powerRatioSplitNondegenerate])
+  have hN0 := hc (.ne (.var "d") (.int 0)) (by simp [rule9_powerRatioSplit])
   simp [Cond.Holds, Defined, eval, Toolkit.toInt_two] at hN0
   rcases hk_n : I.toInt? (env "n") with _ | j
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule9_powerRatioSplitNondegenerate, Defined, eval, hk_n] at h
+    simp [rule9_powerRatioSplit, Defined, eval, hk_n] at h
   rcases hk_p : I.toInt? (env "p") with _ | k
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule9_powerRatioSplitNondegenerate, Defined, eval, hk_n, hk_p] at h
+    simp [rule9_powerRatioSplit, Defined, eval, hk_n, hk_p] at h
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule9_powerRatioSplitNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+  · simp only [rule9_powerRatioSplit, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-      simp [rule9_powerRatioSplitNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto
+      simp [rule9_powerRatioSplit, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
-    simp [rule9_powerRatioSplitNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, hN0] at hw ⊢
+    simp [rule9_powerRatioSplit, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, hN0] at hw ⊢
     first | done | exact hw | tauto | (trace_state; sorry)
-  · simp only [rule9_powerRatioSplitNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
+  · simp only [rule9_powerRatioSplit, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
-    simp [rule9_powerRatioSplitNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw
+    simp [rule9_powerRatioSplit, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw
     try casesm* _ ∧ _
-    have hfun : (fun w => eval I (recEnv env (rule9_powerRatioSplitNondegenerate.integrals.map (·.1)) Φ "x" w) rule9_powerRatioSplitNondegenerate.result) =
+    have hfun : (fun w => eval I (recEnv env (rule9_powerRatioSplit.integrals.map (·.1)) Φ "x" w) rule9_powerRatioSplit.result) =
         fun w => (((env "f" * (env "d")⁻¹) * Φ "I1" w) + ((((env "d" * env "e") + (((-1) * env "c") * env "f")) * (env "d")⁻¹) * Φ "I2" w)) := by
       funext w
-      simp [rule9_powerRatioSplitNondegenerate, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff]
+      simp [rule9_powerRatioSplit, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff]
       try first | ring1 | simp
     rw [hfun]
     refine ((hΦ1.const_mul _).add (hΦ2.const_mul _)).congr_deriv ?_
-    simp [rule9_powerRatioSplitNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p]
+    simp [rule9_powerRatioSplit, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p]
     first | (field_simp; ring) | (trace_state; sorry)
 
 theorem pfGeneralNondeg_holds (I : Interp 𝕜) :
-    AntiderivRecHolds I "x" rule2_partialFractionsGeneralNondegenerate.conditions rule2_partialFractionsGeneralNondegenerate.body rule2_partialFractionsGeneralNondegenerate.result rule2_partialFractionsGeneralNondegenerate.integrals := by
+    AntiderivRecHolds I "x" rule2_partialFractionsGeneral.conditions rule2_partialFractionsGeneral.body rule2_partialFractionsGeneral.result rule2_partialFractionsGeneral.integrals := by
   intro env hc t hF
-  have hN0 := hc (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rule2_partialFractionsGeneralNondegenerate])
+  have hN0 := hc (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rule2_partialFractionsGeneral])
   simp [Cond.Holds, Defined, eval, Toolkit.toInt_two] at hN0
   rcases hk_n : I.toInt? (env "n") with _ | j
   · exfalso
     have h := hF.self_of_nhds
-    simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, hk_n] at h
+    simp [rule2_partialFractionsGeneral, Defined, eval, hk_n] at h
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule2_partialFractionsGeneralNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+  · simp only [rule2_partialFractionsGeneral, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-      simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw ⊢ <;> first | exact hw | tauto
+      simp [rule2_partialFractionsGeneral, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
-    simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hN0] at hw ⊢
+    simp [rule2_partialFractionsGeneral, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hN0] at hw ⊢
     first | done | exact hw | tauto | (trace_state; sorry)
-  · simp only [rule2_partialFractionsGeneralNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
+  · simp only [rule2_partialFractionsGeneral, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
-    simp [rule2_partialFractionsGeneralNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw
+    simp [rule2_partialFractionsGeneral, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw
     try casesm* _ ∧ _
-    have hfun : (fun w => eval I (recEnv env (rule2_partialFractionsGeneralNondegenerate.integrals.map (·.1)) Φ "x" w) rule2_partialFractionsGeneralNondegenerate.result) =
+    have hfun : (fun w => eval I (recEnv env (rule2_partialFractionsGeneral.integrals.map (·.1)) Φ "x" w) rule2_partialFractionsGeneral.result) =
         fun w => (((((env "b" * env "e") + (((-1) * env "a") * env "f")) * ((env "b" * env "c") + (((-1) * env "a") * env "d"))⁻¹) * Φ "I1" w) + ((((-1) * ((env "d" * env "e") + (((-1) * env "c") * env "f"))) * ((env "b" * env "c") + (((-1) * env "a") * env "d"))⁻¹) * Φ "I2" w)) := by
       funext w
-      simp [rule2_partialFractionsGeneralNondegenerate, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff]
+      simp [rule2_partialFractionsGeneral, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff]
       try first | ring1 | simp
     rw [hfun]
     refine ((hΦ1.const_mul _).add (hΦ2.const_mul _)).congr_deriv ?_
-    simp [rule2_partialFractionsGeneralNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n]
+    simp [rule2_partialFractionsGeneral, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n]
     first | (field_simp; ring) | (trace_state; sorry)
 
-theorem rule9_powerRatioSplitNondegenerate_real : rule9_powerRatioSplitNondegenerate.Holds .real := powerRatioNondeg_holds Interp.real
+theorem rule9_powerRatioSplit_real : rule9_powerRatioSplit.Holds .real := powerRatioNondeg_holds Interp.real
 
-theorem rule9_powerRatioSplitNondegenerate_complex : rule9_powerRatioSplitNondegenerate.Holds .complex := powerRatioNondeg_holds Interp.complex
+theorem rule9_powerRatioSplit_complex : rule9_powerRatioSplit.Holds .complex := powerRatioNondeg_holds Interp.complex
 
-theorem rule2_partialFractionsGeneralNondegenerate_real : rule2_partialFractionsGeneralNondegenerate.Holds .real := pfGeneralNondeg_holds Interp.real
+theorem rule2_partialFractionsGeneral_real : rule2_partialFractionsGeneral.Holds .real := pfGeneralNondeg_holds Interp.real
 
-theorem rule2_partialFractionsGeneralNondegenerate_complex : rule2_partialFractionsGeneralNondegenerate.Holds .complex := pfGeneralNondeg_holds Interp.complex
+theorem rule2_partialFractionsGeneral_complex : rule2_partialFractionsGeneral.Holds .complex := pfGeneralNondeg_holds Interp.complex
 
 end
 
@@ -2059,16 +2033,6 @@ end
 end OSR.Rubi.S1_1_3_5
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_complex : OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_1_3_5.rule9_powerRatioSplitNondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit, OSR.Rubi.S1_1_3_5.rule9_powerRatioSplitNondegenerate]) (by simp)
-    OSR.Rubi.S1_1_3_5.rule9_powerRatioSplitNondegenerate_complex
-
-theorem OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_real : OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_1_3_5.rule9_powerRatioSplitNondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit, OSR.Rubi.S1_1_3_5.rule9_powerRatioSplitNondegenerate]) (by simp)
-    OSR.Rubi.S1_1_3_5.rule9_powerRatioSplitNondegenerate_real
 
 theorem OSR.Rubi.S1_1_3_5.rule3_fractional_complex : OSR.Rubi.S1_1_3_5.rule3.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_3_5.rule3_nondegenerate) rfl []

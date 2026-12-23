@@ -207,13 +207,14 @@ def Helpers.binW : String := "rubi:1 Algebraic functions/1.1 Binomial products/1
 /-- `Int[(e x)^m/((a + b x^n) (c + d x^n)), x]`, the partial fractions of
 `pfPower` with the factor `(e x)^m`. -/
 def rule71 : CRule where
-  id := "integration.partial_fractions_power_weighted"; legacyId := some s!"{Helpers.binW}:63"
+  id := "integration.partial_fractions_power_weighted"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:63"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.exm (Toolkit.Statements.Helpers.integrationRec_inv (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.binA Toolkit.Statements.Helpers.binB))
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "b") (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.detBC)) (Toolkit.Statements.Helpers.integrationRec_v "I1"))
-    (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationRec_v "d")) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.detBC)) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.exm (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binA)), ("I2", Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.exm (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.binB))]
-  independent := ["a", "b", "c", "d", "e", "n", "m"]; conditions := [.ne Toolkit.Statements.Helpers.detBC (.int 0)]
+  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))),
+    ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "n", "m"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
   priority := 380
   description := "Partial fractions of (e x)^m/((a + b x^n) (c + d x^n))"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.binW}:63" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#63"
@@ -555,9 +556,7 @@ def rule42 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))),
     ("I2", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "m", "n"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)]
   priority := 6200
   description := "x^m/((a + b x^n)(c + d x^n)) in partial fractions"
   provenance := Helpers.migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:45" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q.m#45"

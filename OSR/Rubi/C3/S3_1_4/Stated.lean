@@ -916,10 +916,7 @@ def rule22_splitPowerLinearLogOverX : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .gt (.var "q") (.int 0),
-    .int (.app2 .mul (.int 2) (.var "q"))]
+  conditions := []
   priority := 2400
   description := "Split (d + e x)^q (a + b log(c x^n))^p / x"
   provenance := Toolkit.Statements.Helpers.integrationRec7_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:15" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#15"
@@ -933,10 +930,7 @@ def rule22_splitPowerLinearLogOverXMonomial : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .gt (.var "q") (.int 0),
-    .int (.app2 .mul (.int 2) (.var "q"))]
+  conditions := []
   priority := 2460
   description := "Split (d + e x)^q (a + b log(c x^n))^p / x (RUBI 3.1.4)"
   provenance := Toolkit.Statements.Helpers.integrationRec7_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:16" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#16"

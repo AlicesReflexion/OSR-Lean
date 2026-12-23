@@ -128,13 +128,15 @@ abbrev Helpers.quadD : Expr := Toolkit.Statements.Helpers.integrationRec_add (To
 /-- `Int[(g + h x) (a + c x^2)^p (d + f x^2)^q, x] :=
 g Int[(a + c x^2)^p (d + f x^2)^q, x] + h Int[x (a + c x^2)^p (d + f x^2)^q, x]`. -/
 def rule23 : CRule where
-  id := "integration.split_linear_factor_quadratic"; legacyId := some s!"{Helpers.quadPair}:13"
+  id := "integration.split_linear_factor_quadratic"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:13"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "g") (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "h") Toolkit.Statements.Helpers.integrationRec_x)) (.pow Toolkit.Statements.Helpers.quadA (Toolkit.Statements.Helpers.integrationRec_v "p"))) (.pow Helpers.quadD (Toolkit.Statements.Helpers.integrationRec_v "q"))
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "g") (Toolkit.Statements.Helpers.integrationRec_v "I1")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_v "h") (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.quadA (Toolkit.Statements.Helpers.integrationRec_v "p")) (.pow Helpers.quadD (Toolkit.Statements.Helpers.integrationRec_v "q"))),
-    ("I2", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul Toolkit.Statements.Helpers.integrationRec_x (.pow Toolkit.Statements.Helpers.quadA (Toolkit.Statements.Helpers.integrationRec_v "p"))) (.pow Helpers.quadD (Toolkit.Statements.Helpers.integrationRec_v "q")))]
-  independent := ["a", "c", "d", "f", "g", "h", "p", "q"]; priority := 280
+  body := (.app2 .mul (.app2 .mul (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q")))
+  result := (.app2 .add (.app2 .mul (.var "g") (.var "I1")) (.app2 .mul (.var "h") (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q")))),
+    ("I2", (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "f") (.pow (.var "x") (.int 2)))) (.var "q"))))]
+  independent := ["a", "c", "d", "f", "g", "h", "p", "q"]
+  conditions := []
+  priority := 280
   description := "Split the factor g + h x under the integral"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.quadPair}:13" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q.m#13"
 

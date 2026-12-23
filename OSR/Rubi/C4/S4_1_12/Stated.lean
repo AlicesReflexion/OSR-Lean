@@ -155,23 +155,29 @@ def rule4 : CRule where
 
 /-- `Int[Sin[c + d x^n]/x, x] := Sin[c] Int[Cos[d x^n]/x, x] + Cos[c] Int[Sin[d x^n]/x, x]`. -/
 def rule27 : CRule where
-  id := "integration.sin_add_power_over_x"; legacyId := some s!"{Helpers.sine}:25"
+  id := "integration.sin_add_power_over_x"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:25"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.sin (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "c") Helpers.powArg)) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_x)
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.sin (Toolkit.Statements.Helpers.integrationRec_v "c")) (Toolkit.Statements.Helpers.integrationRec_v "I1")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.cos (Toolkit.Statements.Helpers.integrationRec_v "c")) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.cos Helpers.powArg) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_x)), ("I2", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.sin Helpers.powArg) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_x))]
-  independent := ["c", "d", "n"]; priority := 160
+  body := (.app2 .mul (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.pow (.var "x") (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app1 .sin (.var "c")) (.var "I1")) (.app2 .mul (.app1 .cos (.var "c")) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1))))),
+    ("I2", (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1)))))]
+  independent := ["c", "d", "n"]
+  conditions := []
+  priority := 160
   description := "sin(c + d x^n)/x split by the addition formula"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.sine}:25" s!"{Helpers.sineM}#25"
 
 /-- `Int[Cos[c + d x^n]/x, x] := Cos[c] Int[Cos[d x^n]/x, x] - Sin[c] Int[Sin[d x^n]/x, x]`. -/
 def rule28 : CRule where
-  id := "integration.cos_add_power_over_x"; legacyId := some s!"{Helpers.sine}:26"
+  id := "integration.cos_add_power_over_x"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:26"
   shape := .antiderivRec; x := "x"
-  body := Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.cos (Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_v "c") Helpers.powArg)) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_x)
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.cos (Toolkit.Statements.Helpers.integrationRec_v "c")) (Toolkit.Statements.Helpers.integrationRec_v "I1")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.neg (Toolkit.Statements.Helpers.sin (Toolkit.Statements.Helpers.integrationRec_v "c"))) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.cos Helpers.powArg) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_x)), ("I2", Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.sin Helpers.powArg) (Toolkit.Statements.Helpers.integrationRec_inv Toolkit.Statements.Helpers.integrationRec_x))]
-  independent := ["c", "d", "n"]; priority := 170
+  body := (.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))) (.pow (.var "x") (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app1 .cos (.var "c")) (.var "I1")) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .sin (.var "c"))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app1 .cos (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1))))),
+    ("I2", (.app2 .mul (.app1 .sin (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.pow (.var "x") (.int (-1)))))]
+  independent := ["c", "d", "n"]
+  conditions := []
+  priority := 170
   description := "cos(c + d x^n)/x split by the addition formula"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.sine}:26" s!"{Helpers.sineM}#26"
 
@@ -187,21 +193,29 @@ abbrev Helpers.half : Expr := Toolkit.Statements.Helpers.integrationRec_mul (.in
 
 /-- `Int[x^m Sin[a + b x^n/2]^2, x] := 1/2 Int[x^m, x] - 1/2 Int[x^m Cos[2 a + b x^n], x]`. -/
 def rule41 : CRule where
-  id := "integration.power_sin_square"; legacyId := some s!"{Helpers.sine}:39"; shape := .antiderivRec
-  x := "x"; body := Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "m")) (Toolkit.Statements.Helpers.integrationRec_sq (Toolkit.Statements.Helpers.sin Helpers.halfArg))
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul Helpers.half (Toolkit.Statements.Helpers.integrationRec_v "I1")) (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (Toolkit.Statements.Helpers.integrationRec_mul (.int (-1)) (.int 1)) (Toolkit.Statements.Helpers.integrationRec_inv (.int 2))) (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", .pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "m")), ("I2", Helpers.doubleArg)]
-  independent := ["a", "b", "m", "n"]; priority := 180
+  id := "integration.power_sin_square"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:39"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.pow (.int 2) (.int (-1)))))) (.int 2)))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.pow (.var "x") (.var "m"))),
+    ("I2", (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .cos (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))))]
+  independent := ["a", "b", "m", "n"]
+  conditions := []
+  priority := 180
   description := "x^m sin(θ)^2 = x^m/2 - x^m cos(2θ)/2 under the integral"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.sine}:39" s!"{Helpers.sineM}#39"
 
 /-- `Int[x^m Cos[a + b x^n/2]^2, x] := 1/2 Int[x^m, x] + 1/2 Int[x^m Cos[2 a + b x^n], x]`. -/
 def rule42 : CRule where
-  id := "integration.power_cos_square"; legacyId := some s!"{Helpers.sine}:40"; shape := .antiderivRec
-  x := "x"; body := Toolkit.Statements.Helpers.integrationRec_mul (.pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "m")) (Toolkit.Statements.Helpers.integrationRec_sq (Toolkit.Statements.Helpers.cos Helpers.halfArg))
-  result := Toolkit.Statements.Helpers.integrationRec_add (Toolkit.Statements.Helpers.integrationRec_mul Helpers.half (Toolkit.Statements.Helpers.integrationRec_v "I1")) (Toolkit.Statements.Helpers.integrationRec_mul Helpers.half (Toolkit.Statements.Helpers.integrationRec_v "I2"))
-  integrals := [("I1", .pow Toolkit.Statements.Helpers.integrationRec_x (Toolkit.Statements.Helpers.integrationRec_v "m")), ("I2", Helpers.doubleArg)]
-  independent := ["a", "b", "m", "n"]; priority := 190
+  id := "integration.power_cos_square"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:40"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.pow (.int 2) (.int (-1)))))) (.int 2)))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.pow (.var "x") (.var "m"))),
+    ("I2", (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .cos (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))))]
+  independent := ["a", "b", "m", "n"]
+  conditions := []
+  priority := 190
   description := "x^m cos(θ)^2 = x^m/2 + x^m cos(2θ)/2 under the integral"
   provenance := Toolkit.Statements.Helpers.integrationRec_migrated s!"{Helpers.sine}:40" s!"{Helpers.sineM}#40"
 

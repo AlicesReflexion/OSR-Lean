@@ -42,6 +42,50 @@ noncomputable section
 namespace OSR.Rubi.S3_1_4
 
 section
+open OSR OSR.Calculus
+
+/-- `rule22_splitPowerLinearLogOverXMonomial` with RUBI's own conditions, for integer exponents. -/
+def rule22_splitPowerLinearLogOverXMonomial_nondegenerate : CRule where
+  id := "integration.split_power_linear_log_over_x_monomial_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:16"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.var "d") (.var "I1")) (.app2 .mul (.var "e") (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
+  independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .gt (.var "q") (.int 0),
+    .int (.app2 .mul (.int 2) (.var "q"))]
+  priority := 2460
+  description := "Split (d + e x)^q (a + b log(c x^n))^p / x (RUBI 3.1.4)"
+  provenance := Toolkit.Statements.Helpers.integrationRec7_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:16" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#16"
+
+end
+
+section
+open OSR OSR.Calculus
+
+/-- `rule22_splitPowerLinearLogOverX` with RUBI's own conditions, for integer exponents. -/
+def rule22_splitPowerLinearLogOverX_nondegenerate : CRule where
+  id := "integration.split_power_linear_log_over_x_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:15"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.var "d") (.var "I1")) (.app2 .mul (.var "e") (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "x") (.int (-1))))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
+  independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
+  conditions := [.int (.var "p"),
+    .gt (.var "p") (.int 0),
+    .gt (.var "q") (.int 0),
+    .int (.app2 .mul (.int 2) (.var "q"))]
+  priority := 2400
+  description := "Split (d + e x)^q (a + b log(c x^n))^p / x"
+  provenance := Toolkit.Statements.Helpers.integrationRec7_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:15" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#15"
+
+end
+
+section
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.IntegrationNum1.Helpers (migrated)
 
