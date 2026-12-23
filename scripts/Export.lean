@@ -98,7 +98,9 @@ def auditRegistry : MetaM Unit := do
   for e in Registry.entries do
     if (Registry.entries.filter (·.symbol == e.symbol)).length != 1 then
       throwError "registry: duplicate entry for {e.symbol.uri}"
-    if (Registry.cds.find? (·.cd == e.symbol.cd)).isNone then
+    -- `osr1` holds this project's own symbols; its entries state their meaning, and there is no
+    -- OpenMath dictionary to pin.
+    if e.symbol.cd != "osr1" && (Registry.cds.find? (·.cd == e.symbol.cd)).isNone then
       throwError "registry: CD {e.symbol.cd} is not pinned"
     for i in e.interpretations do
       unless env.contains i.leanConst do
