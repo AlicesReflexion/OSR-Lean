@@ -68,7 +68,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # (`exponent_class`), or a proof under the non-integer power extension
 # (`integration.<name>.json` beside the v1 files). Other v1 proofs give
 # "i"/"iv", proved for integer exponents only. "pd" is a proof over ℝ of a rule that leaves out a
-# branch cut (`CRule.offCutReal`): there the cut is an interval, so the rule covers a part of the line.
+# branch cut (`CRule.offCutReal`) that is an interval there, so the rule covers a part of the line.
 LABELS = {
     "p": "fully proved",
     "pv": "fully proved, mapping provisional",

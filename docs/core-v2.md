@@ -219,9 +219,21 @@ So an exclusion that covers everything is refuted in both domains, and over ℂ 
 that hides a region is refuted too (`OSRTest/BranchCuts.lean`). A rule that is
 wrong off the cut is false, as before. Over ℝ part 2 doesn't bound how much is
 left out, so the page has to say it: a rule proved this way over ℝ has the status
-"proved on part of the domain" and never "fully proved". Over ℂ it counts as
-proved, like a rule with isolated points left out. Next to the rule the page shows
+"proved on part of the domain", unless the stronger guard of ℂ is proved over ℝ too
+(see below). Over ℂ it counts as proved, like a rule with isolated points left out. Next to the rule the page shows
 `over ℝ where x > 0` and `over ℂ where x is not 0 or a negative real number`.
+
+**Over ℝ, points that contain no interval.** Some rules leave out less than an interval over ℝ. For
+`arcsin(u(x))` with a differentiable `u` that is constant near no point, only the points with `u = ±1` are
+left out. That set contains no interval, but its points need not be isolated: they can have accumulation
+points, as for `u = 1 - x^4 sin(1/x)^2` at `0`. So `excluded` can't state it, and asking for isolated points
+would add a condition that the formula doesn't need. For such a rule a second theorem,
+`<rule>_offCutThin_real : <rule>.OffCutThinReal <rule>.heads` (`OSR/Toolkit/OffCutThin.lean`), proves
+`CutThin` over ℝ, which is the guard that `HoldsFX` has over ℂ. The exporter finds it by its name, checks its
+exact type and its axioms, and then writes the condition as `osr1#off_cut_real_thin(λx. e)` instead of
+`osr1#off_cut_real(λx. e)` (a provisional name). A consumer still must not use the rule at the points left
+out, and the page still shows them. The rule then counts over ℝ as it would over ℂ: "fully proved", or "only
+with an extra condition" if it has one.
 
 What to list, and what to write in the note:
 
@@ -234,7 +246,7 @@ What to list, and what to write in the note:
   out, and say whether that was proved in Lean or checked numerically.
 
 Only `HoldsFX` reads the fields. The exporter writes each expression as the
-condition `osr1#off_cut_real(λx. e)` or `osr1#off_cut_complex(λx. e)`, which
+condition `osr1#off_cut_real(λx. e)`, `osr1#off_cut_real_thin(λx. e)`, or `osr1#off_cut_complex(λx. e)`, which
 restricts the use of the rule over that domain: a consumer that doesn't know it
 can't decide it, and so must not apply the rule. It also writes the findings `branch cut over R:` and
 `branch cut over C:`.
@@ -551,6 +563,26 @@ Per-declaration times need `-Dtrace.profiler=true` as well. That costs
 `python3 scripts/build_profile.py LOG` lists the slowest modules,
 declarations and categories.
 
+## The real part of the polylogarithm
+
+`osr1#re_polylog(n, z)` (a provisional name) is the real part of the principal polylogarithm `Li_n z`, for
+real `z ≠ 1` and `n = 2, 3, 4`. For `z < 1` the polylogarithm is real, and this is RUBI's `PolyLog[n, z]`. For
+`z > 1`, on the branch cut, `Li_n` is complex; its values just above and just below the cut are conjugates,
+so their real part is the same. With `l = ln z`:
+
+- `n = 2`: `π²/3 - l²/2 - Li_2(1/z)`
+- `n = 3`: `Li_3(1/z) + π² l/3 - l³/6`
+- `n = 4`: `-Li_4(1/z) + π⁴/45 + π² l²/6 - l⁴/24`
+
+For example, in Mathematica it is `Re[PolyLog[2, 3]]`. `OSR/Toolkit/RePolyLogLimit.lean` proves that these
+are the limits of `Re (Li_n w)` as a non-real `w` tends to `z`. The derivatives are `-ln|1 - z|/z` for `n = 2` and
+`osr1#re_polylog(n - 1, z)/z` for `n = 3, 4`, on both sides of `1`. The point `z = 1` is left out, because
+`Li_2` has no derivative there. No rule needs it: `z = 1` is a point where the integrand has no value.
+
+Over ℝ RUBI's results for `(a + b arctanh(c x))^p/(d + e x)` and for `(a + b arctanh(c x))/(x √(d + e x²))`
+have a value on a part of the domain only, because an argument of `PolyLog` passes `1`. Their `corrected`
+variants use this function and hold on the whole domain.
+
 ## New names for approval
 
 Core: `Expr.head`, `Expr.fn`, `Expr.bind`, `Cond.pred`, `Cond.nrat`,
@@ -572,12 +604,15 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 `OSR/Heads/Comparison` (`osr1#agree`, `osr1#apart`, `osr1#above`,
 `osr1#differentiable`, `osr1#piecewiseLinear`),
 `OSR/Heads/Nonconstant` (`osr1#nonconstant`, provisional name),
-`OSR/Heads/Gamma` (`hypergeo0#gamma`). The `rubi1` and `osr1` names are
+`OSR/Heads/Gamma` (`hypergeo0#gamma`), `OSR/Heads/RePolyLog`
+(`osr1#re_polylog`, provisional name). In exported conditions:
+`osr1#off_cut_real_thin` (provisional name; `CRule.OffCutThinReal`, `<rule>_offCutThin_real`): points left
+out over ℝ that contain no interval. The `rubi1` and `osr1` names are
 new content dictionaries for Rubi's helpers and OSR's predicates; OpenMath
 has no standard symbol for them.
 
 Layout and names: `OSR/Rubi/C<n>/S<section>/{Stated,Proofs,Proofs<k>,Lemmas}.lean`,
 `OSR/Heads/`, `OSR/Toolkit/`, namespace `OSR.Rubi.S<section>`, `rule<n>`,
 `listRule<n>`, `_<qualifier>`, `_real`/`_complex`, `_fractional_`,
-`_counterexample_`, `_v2_`, `_v2fractional_`, `data/rename-v2.tsv`,
+`_counterexample_`, `_v2_`, `_v2fractional_`, `_offCutThin_`, `data/rename-v2.tsv`,
 `scripts/rename_v2/`.

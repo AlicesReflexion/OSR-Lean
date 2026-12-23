@@ -121,6 +121,9 @@ class ProvedAsWritten(unittest.TestCase):
             self.assertEqual(status_inventory.on_part_of_domain(rule, proved), "pd")
             self.assertEqual(status_inventory.on_part_of_domain({"conditions": []}, proved), proved)
         self.assertEqual(status_inventory.on_part_of_domain(rule, "u"), "u")
+        # The exporter writes this symbol only where Lean proves that no interval is left out.
+        thin = {"conditions": [{"cd": "osr1", "name": "off_cut_real_thin"}]}
+        self.assertEqual(status_inventory.on_part_of_domain(thin, "p"), "p")
         part, variant = {"id": "r1", "R": "pd"}, {"id": "r1_nondegenerate", "R": "p"}
         extra = {("r1_nondegenerate", "R"): "a ≠ 0"}
         self.assertTrue(status_inventory.variant_only([part, variant], extra, "R"))
