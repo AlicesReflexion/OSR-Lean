@@ -46,14 +46,19 @@ theorem even_pow_pos (h : (∃ k : ℤ, n * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, n = 
   · exact Real.rpow_pos_of_pos (pos_of_not_int h hv) _
 
 /-- `(P / Q) ^ p Q ^ p = P ^ p`. -/
-theorem quotient_rpow (hP : 0 < P) (hQ : 0 < Q ∨ Q ≠ 0 ∧ ∃ k : ℤ, p = k) :
+theorem quotient_power (hP : 0 < P ∨ P ≠ 0 ∧ ∃ k : ℤ, p = k) (hQ : 0 < Q ∨ Q ≠ 0 ∧ ∃ k : ℤ, p = k) :
     (P * Q⁻¹) ^ p * Q ^ p = P ^ p ∧ (0 < P * Q⁻¹ ∨ P * Q⁻¹ ≠ 0 ∧ ∃ k : ℤ, p = k) := by
-  rcases hQ with h | ⟨h, k, rfl⟩
-  · exact ⟨by rw [← Real.mul_rpow (by positivity) h.le, inv_mul_cancel_right₀ h.ne'],
-      .inl (by positivity)⟩
-  · refine ⟨?_, .inr ⟨by positivity, k, rfl⟩⟩
+  have hP₀ : P ≠ 0 := hP.elim (fun h => h.ne') And.left
+  have hQ₀ : Q ≠ 0 := hQ.elim (fun h => h.ne') And.left
+  by_cases hp : ∃ k : ℤ, p = k
+  · obtain ⟨k, rfl⟩ := hp
+    refine ⟨?_, .inr ⟨mul_ne_zero hP₀ (inv_ne_zero hQ₀), k, rfl⟩⟩
     rw [Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, ← mul_zpow,
-      inv_mul_cancel_right₀ h]
+      inv_mul_cancel_right₀ hQ₀]
+  · have hP := pos_of_not_int hp hP
+    have h := pos_of_not_int hp hQ
+    exact ⟨by rw [← Real.mul_rpow (by positivity) h.le, inv_mul_cancel_right₀ h.ne'],
+      .inl (by positivity)⟩
 
 /-- `y ^ (K - p - 1)` for an integer `K`. -/
 theorem rpow_int_sub {K q : ℝ} (hy : 0 < y ∨ y ≠ 0 ∧ ∃ k : ℤ, p = k) (hK : ∃ k : ℤ, K = k)
