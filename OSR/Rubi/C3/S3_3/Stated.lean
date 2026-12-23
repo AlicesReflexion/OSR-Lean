@@ -329,9 +329,13 @@ def rule25_listRule22 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 3810
   description := "RUBI 3.3 #22"
   provenance := Toolkit.Statements.Helpers.integrationRec14_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:22" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#22"
+
+/-- The heads `rule25_listRule22` uses, with their registered meanings. -/
+noncomputable def rule25_listRule22.heads : List OSR.HeadSem := []
 
 def rule50 : CRule where
   id := "integration.rubi_3_3_r40"; legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:40"
@@ -927,9 +931,13 @@ def rule39 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "f") (.pow (.var "x") (.var "m"))), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 1000
   description := "RUBI 3.3 #31"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:31" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#31"
+
+/-- The heads `rule39` uses, with their registered meanings. -/
+noncomputable def rule39.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.3 #35 -/
 def rule45_listRule35 : CRule where
@@ -986,9 +994,13 @@ def rule12_listRule12 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 2100
   description := "RUBI 3.3 #12"
   provenance := Toolkit.Statements.Helpers.integrationRec6_migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:12" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#12"
+
+/-- The heads `rule12_listRule12` uses, with their registered meanings. -/
+noncomputable def rule12_listRule12.heads : List OSR.HeadSem := []
 
 end
 

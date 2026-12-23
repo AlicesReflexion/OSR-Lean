@@ -275,8 +275,9 @@ _ROOT_SEGMENT = (" The other expression, 1 + (c x)^2, leaves out nothing: where 
 _REAL_SEGMENT = (" Over ℝ the integrand itself needs |c x| < 1 and x to be nonzero, and y is at least 1 where c x < 0, so "
                  "c x > 0 is exactly the range where both the integrand and the result have values.")
 _INTEGRAND_JUMPS = (" The integrand itself jumps there (checked numerically at 12 random points of each cut, not proved in "
-                    "Lean). A function with a derivative near a point has a continuous derivative there over ℂ, so no "
-                    "formula can hold near such a point: for general parameters the range is exact.")
+                    "Lean). Over ℂ, a function that is not continuous at a point has no antiderivative near it (proved in "
+                    "Lean: no_antiderivative_of_not_continuousAt in OSR/Toolkit/JumpNoAntiderivative.lean), so no formula "
+                    "can hold near such a point: for general parameters the range is exact.")
 _LN_BODY = ("ln(z) has a value where z is a negative real number, but it is not continuous there, and the integrand "
             "contains such a logarithm.")
 _ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the "
@@ -290,12 +291,19 @@ _LN_LINEAR_3 = "Multiply[h, Power[Add[f, Multiply[g, x]], m]]"
 _LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
 # Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
 _LN_BODIES = [
-    ([_CXN], [f"rubi:{_3_1}:5", f"rubi:{_3_1}:11", f"rubi@{RELEASE}:{_3_1}.m:7",
-              "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:6",
+    ([_CXN], ["rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:3",
+              *(f"rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:{n}" for n in (3, 5, 6)),
+              *(f"rubi:{_3_1}:{n}" for n in (2, 5, 10, 11, 12, 13, 22)), f"rubi@{RELEASE}:{_3_1}.m:7",
+              *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (3, 6, 8, 9)),
+              *(f"rubi:3 Logarithms/3.5 Miscellaneous logarithms:{n}" for n in (16, 21, 23)),
               f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:8",
-              *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (6, 9))]),
-    ([_LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (10, 34)), f"rubi@{RELEASE}:{_3_3}.m:44"]),
-    (["Multiply[f, Power[x, m]]", _LN_LINEAR], [f"rubi:{_3_3}:27", f"rubi@{RELEASE}:{_3_3}.m:34"]),
+              *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (1, 6, 7, 9, 10))]),
+    ([_CXN, "Multiply[f, Power[x, r]]"], ["rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:28"]),
+    (["Multiply[d, Power[Add[e, Multiply[f, Power[x, m]]], r]]", _CXN],
+     ["rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:33"]),
+    ([_LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (10, 12, 22, 34)), f"rubi@{RELEASE}:{_3_3}.m:44"]),
+    (["Multiply[f, Power[x, m]]", _LN_LINEAR], [*(f"rubi:{_3_3}:{n}" for n in (27, 31)), f"rubi@{RELEASE}:{_3_3}.m:34"]),
+    (["Multiply[c, Power[Add[d, Multiply[e, Power[x, -1]]], p]]"], [f"rubi:{_3_4}:2"]),
     ([_LN_LINEAR, _LN_LINEAR_2], [f"rubi:{_3_3}:35", *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (45, 55))]),
     ([_LN_BINOMIAL], [*(f"rubi:{_3_4}:{n}" for n in (3, 9, 14)), *(f"rubi@{RELEASE}:{_3_4}.m:{n}" for n in (2, 4, 12))]),
     ([_LN_LINEAR_3], [
@@ -309,19 +317,46 @@ _LN_BODIES = [
                                   f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:127"]),
 ]
 _5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
+_532 = f"{_5_3}5.3.2 (d x)^m (a+b arctan(c x^n))^p"
 _533, _534 = f"{_5_3}5.3.3 (d+e x)^m (a+b arctan(c x^n))^p", f"{_5_3}5.3.4 u (a+b arctan(c x))^p"
 _SQUARE = "Add[1, Power[Multiply[c, x], 2]]"
 _SQUARE_INVERSE = "Add[1, Power[Power[Multiply[c, x], -1], 2]]"
 # The same for arctangents: 1 + z^2 for their arguments z -> the rules.
 _ARCTAN_BODIES = [
-    ([_SQUARE], [f"rubi:{_533}:11", *(f"rubi:{_534}:{n}" for n in (29, 33, 51, 55, 61, 71, 75, 97)),
+    ([_SQUARE], [*(f"rubi:{_533}:{n}" for n in (9, 11)),
+                 *(f"rubi:{_534}:{n}" for n in (9, 11, 15, 23, 27, 29, 31, 33, 47, 51, 55, 59, 61, 63, 65, 67, 69, 71,
+                                                73, 75, 97, 103)),
                  *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (39, 63, 79, 83, 105))]),
-    ([_SQUARE_INVERSE], [f"rubi:{_533}:12", *(f"rubi:{_534}:{n}" for n in (34, 52, 56, 72, 76, 98))]),
+    ([_SQUARE_INVERSE], [*(f"rubi:{_533}:{n}" for n in (10, 12)),
+                         *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104))]),
+    (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:60"]),
     ([_SQUARE_INVERSE, _SQUARE], [f"rubi:{_534}:126"]),
     ([_SQUARE, _SQUARE_INVERSE], [f"rubi:{_534}:127"]),
-    (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_533}:15", f"rubi@{RELEASE}:{_533}.m:17"]),
-    (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_533}:16"]),
+    (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_532}:15", f"rubi:{_533}:15",
+                                                         f"rubi@{RELEASE}:{_533}.m:17"]),
+    (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_532}:16", f"rubi:{_533}:16"]),
 ]
+_LOG_OF_POWER = f"Multiply[d, Add[a, Multiply[b, Log[{_CXN}]]]]"
+_SHIFTED_POWER = ("the integrand contains ln(c x^n), which is not continuous where c x^n is a negative real number, and the "
+                  "result and the new integral contain (e x)^(b d n), which is not continuous where e x is a negative "
+                  "real number unless b d n is an integer.")
+_SHIFT_JUMPS = (" On the first cut the integrand itself jumps, and on the second one the new integrand does (both by the "
+                "jump of ln, checked by hand). Over ℂ, a function that is not continuous at a point has no antiderivative "
+                "near it (proved in Lean: no_antiderivative_of_not_continuousAt in OSR/Toolkit/JumpNoAntiderivative.lean). If "
+                "m is not an integer, the integrand has no value on the second cut, so nothing is lost there; if b d n is "
+                "an integer, the second cut is not needed: see the variant integer_shift. By this argument the "
+                "two together give the exact range for general parameters.")
+_SEVEN_LOGS = [
+    "Multiply[-1, b, x, Power[a, -1]]", _ABX, _CDX, "Multiply[-1, d, x, Power[c, -1]]",
+    f"Multiply[a, {_CDX}, Power[Multiply[c, {_ABX}], -1]]",
+    f"Multiply[-1, Add[Multiply[b, c], Multiply[-1, a, d]], x, Power[Multiply[a, {_CDX}], -1]]",
+    f"Multiply[Add[Multiply[b, c], Multiply[-1, a, d]], Power[Multiply[b, {_CDX}], -1]]"]
+_SEVEN_LOGS_WHY = (" The result jumps on six of the seven cuts (checked numerically at 14 random points of each, not proved in "
+                   "Lean), so there the exclusion is necessary for general parameters. On the cut of "
+                   "ln(-(b c - a d) x/(a (c + d x))) the jumps of this logarithm and of PolyLog[k, c (a + b x)/(a (c + d x))] "
+                   "cancel (checked numerically in the same way); it is left out because in our definition PolyLog[k, z] has "
+                   "no value where z is a real number of at least 1. With the principal value there, this cut "
+                   "would not be needed.")
 BRANCH_CUTS = {
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
@@ -386,6 +421,12 @@ BRANCH_CUTS = {
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
+    "rubi:8 Special functions/8.3 Exponential integral functions:22": (
+        [], [_CXN, "Multiply[e, x]"], _SHIFTED_POWER, _SHIFT_JUMPS),
+    "rubi:8 Special functions/8.6 Gamma functions:20": (
+        [], [_CXN, "Multiply[e, x]"], _SHIFTED_POWER, _SHIFT_JUMPS),
+    f"rubi:{_3_3}:41": ([], _SEVEN_LOGS, "the logarithms in the result have values where their arguments are negative real "
+                        "numbers, but they are not continuous there, and the integrand has a value there.", _SEVEN_LOGS_WHY),
     "rubi:8 Special functions/8.9 Product logarithm function:30": (
         ["ProductLog[Multiply[a, x]]"], ["ProductLog[Multiply[a, x]]"],
         "the result contains the logarithm of ProductLog[a x], which has no value over R where "
@@ -485,6 +526,11 @@ _A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
 
 
 EXCLUDED_POINTS = {
+    "rubi:8 Special functions/8.6 Gamma functions:20": (
+        [_LOG_OF_POWER],
+        "for p = 1, 2, ... the new integral has u^(p - 1), a power with a variable exponent, which has no value where "
+        "u = d (a + b ln(c x^n)) is 0, although the integrand has one. These are isolated points; for any other p the "
+        "integrand has no value there either."),
     **_new_denominators({
         (_TRINOMIAL + "1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", *_D_MINUS_E_X):
             (119, 120, 126),
