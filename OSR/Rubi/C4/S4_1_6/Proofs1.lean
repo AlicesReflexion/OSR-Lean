@@ -10,6 +10,7 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
+public import OSR.HeadSemantics
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
@@ -18,15 +19,22 @@ public import OSR.Rewrite
 public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_1.Lemmas
 public import OSR.Rubi.C4.S4_1_6.Lemmas
+public import OSR.Rubi.C4.S4_1_6.Lemmas.CosineSineSum
 public import OSR.Rubi.C4.S4_1_6.Proofs2
 public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
+public import OSR.Toolkit.BranchCutOpenMap
 public import OSR.Toolkit.ComplexSquareRoots
+public import OSR.Toolkit.CutResultLaws
+public import OSR.Toolkit.EllipticPiFactor
+public import OSR.Toolkit.EllipticRoot
+public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
+public import OSR.Toolkit.LocallyConstantSums
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Sine
 public import OSR.Toolkit.Statements
@@ -1590,6 +1598,557 @@ theorem rule19_reduction [CharZero 𝕜] (L : Laws I P) :
 theorem rule19_fractional_real : rule19.HoldsF .real := rule19_reduction Laws.real
 
 theorem rule19_fractional_complex : rule19.HoldsF .complex := rule19_reduction Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+
+/-- `a = d = 0`, `b = c = e = B = 1`, `C = -1`, with `A` as given. -/
+def atPi {𝕜 : Type} [NontriviallyNormedField 𝕜] (A : 𝕜) (s : String) : 𝕜 :=
+  if s = "A" then A else if s = "C" then -1 else if s = "a" ∨ s = "d" then 0 else 1
+
+theorem atPi_near_real : ∀ᶠ v : ℝ in 𝓝 Real.pi, Real.cos v + Real.sin v ≠ 0 :=
+  (by fun_prop : ContinuousAt (fun v : ℝ => Real.cos v + Real.sin v) Real.pi).eventually_ne (by simp)
+
+theorem atPi_near_complex : ∀ᶠ v : ℂ in 𝓝 (Real.pi : ℂ), Complex.cos v + Complex.sin v ≠ 0 :=
+  (by fun_prop : ContinuousAt (fun v : ℂ => Complex.cos v + Complex.sin v) (Real.pi : ℂ)).eventually_ne
+    (by simp)
+
+/-- A multiple of `ln(cos x + sin x)` jumps at `x = π`, where `cos x + sin x = -1`. -/
+theorem atPi_jump {f : ℂ → ℂ} {k : ℂ} (hk : k ≠ 0) (hf : ContinuousAt f (Real.pi : ℂ)) :
+    ¬ ContinuousAt (fun v => f v + k * Complex.log (Complex.cos v + Complex.sin v)) (Real.pi : ℂ) := by
+  intro h
+  have hs := (Complex.hasStrictDerivAt_cos (Real.pi : ℂ)).fun_add (Complex.hasStrictDerivAt_sin (Real.pi : ℂ))
+  refine OSR.Rubi.S1_1_1_1.cut_of_open_argument hs (by simp) (by simp) (by simp) ?_
+  refine ((h.sub hf).const_mul k⁻¹).congr (.of_forall fun v => ?_)
+  simp only [Pi.sub_apply, add_sub_cancel_left]
+  field_simp
+
+/-- counterexample: at a = d = 0, b = c = e = B = 1, C = -1, A = 0, x = π, cos x + sin x = -1, so the
+logarithm has no value. -/
+theorem rule24_counterexample_real : ¬ rule24.Holds .real := by
+  refine not_antiderivHoldsUnder (atPi 0) Real.pi ?_ (atPi_near_real.mono fun v hv => ?_) ?_
+  · norm_num [rule24, atPi, Cond.Holds, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+  · simpa [rule24, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real] using hv
+  · norm_num [rule24, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+
+/-- counterexample: at a = d = 0, b = c = e = 1, C = -1, A = 0, x = π, cos x + sin x = -1, so the
+logarithm has no value. -/
+theorem rule25_counterexample_real : ¬ rule25.Holds .real := by
+  refine not_antiderivHoldsUnder (atPi 0) Real.pi ?_ (atPi_near_real.mono fun v hv => ?_) ?_
+  · norm_num [rule25, atPi, Cond.Holds, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+  · simpa [rule25, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real] using hv
+  · norm_num [rule25, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+
+/-- counterexample: at a = d = 0, b = c = e = B = 1, A = 0, x = π, cos x + sin x = -1, so the logarithm
+has no value. -/
+theorem rule26_counterexample_real : ¬ rule26.Holds .real := by
+  refine not_antiderivHoldsUnder (atPi 0) Real.pi ?_ (atPi_near_real.mono fun v hv => ?_) ?_
+  · norm_num [rule26, atPi, Cond.Holds, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+  · simpa [rule26, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real] using hv
+  · norm_num [rule26, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+
+/-- counterexample: at a = d = 0, b = c = e = B = 1, C = -1, A = 1, x = π, cos x + sin x = -1, so the
+logarithm has no value. -/
+theorem rule27_counterexample_real : ¬ rule27.Holds .real := by
+  intro h
+  have h1 := (h (atPi 1) (by
+    norm_num [rule27, atPi, Cond.Holds, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real])
+    Real.pi (atPi_near_real.mono fun v hv => by
+      simpa [rule27, atPi, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real] using hv)).2
+    (fun _ v => -1 * v) (fun i hi => by
+      obtain rfl := List.mem_singleton.1 hi
+      refine ((hasDerivAt_id' Real.pi).const_mul (-1)).congr_deriv ?_
+      dsimp only [rule27]
+      norm_num [atPi, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real])
+  have h2 := h1.1.self_of_nhds
+  norm_num [rule27, atPi, Defined, eval, recEnv, Interp.real, intValue?_neg_one_real, intValue?_two_real] at h2
+
+/-- counterexample: at a = d = 0, b = c = e = B = 1, C = -1, A = 0, x = π, the result jumps, because
+cos x + sin x = -1 is on the branch cut of the logarithm. -/
+theorem rule24_counterexample_complex : ¬ rule24.Holds .complex := by
+  intro h
+  have h1 := (h (atPi 0) (by
+    norm_num [rule24, atPi, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex])
+    Real.pi (atPi_near_complex.mono fun v hv => by
+      simpa [rule24, atPi, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex] using hv)).2.continuousAt
+  refine atPi_jump (k := 1) (f := fun _ => 0) (by norm_num) (by fun_prop) (h1.congr (.of_forall fun v => ?_))
+  norm_num [rule24, atPi, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex]
+  ring
+
+/-- counterexample: at a = d = 0, b = c = e = 1, C = -1, A = 0, x = π, the result jumps, because
+cos x + sin x = -1 is on the branch cut of the logarithm. -/
+theorem rule25_counterexample_complex : ¬ rule25.Holds .complex := by
+  intro h
+  have h1 := (h (atPi 0) (by
+    norm_num [rule25, atPi, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex])
+    Real.pi (atPi_near_complex.mono fun v hv => by
+      simpa [rule25, atPi, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex] using hv)).2.continuousAt
+  refine atPi_jump (k := 2⁻¹) (f := fun v => -v * 2⁻¹) (by norm_num) (by fun_prop) (h1.congr (.of_forall fun v => ?_))
+  norm_num [rule25, atPi, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex]
+  ring
+
+/-- counterexample: at a = d = 0, b = c = e = B = 1, A = 0, x = π, the result jumps, because
+cos x + sin x = -1 is on the branch cut of the logarithm. -/
+theorem rule26_counterexample_complex : ¬ rule26.Holds .complex := by
+  intro h
+  have h1 := (h (atPi 0) (by
+    norm_num [rule26, atPi, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex])
+    Real.pi (atPi_near_complex.mono fun v hv => by
+      simpa [rule26, atPi, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex] using hv)).2.continuousAt
+  refine atPi_jump (k := 2⁻¹) (f := fun v => v * 2⁻¹) (by norm_num) (by fun_prop) (h1.congr (.of_forall fun v => ?_))
+  norm_num [rule26, atPi, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex]
+  ring
+
+/-- counterexample: at a = d = 0, b = c = e = B = 1, C = -1, A = 1, x = π, the result jumps, because
+cos x + sin x = -1 is on the branch cut of the logarithm. -/
+theorem rule27_counterexample_complex : ¬ rule27.Holds .complex := by
+  intro h
+  have h1 := ((h (atPi 1) (by
+    norm_num [rule27, atPi, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex])
+    Real.pi (atPi_near_complex.mono fun v hv => by
+      simpa [rule27, atPi, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex] using hv)).2
+    (fun _ v => -1 * v) (fun i hi => by
+      obtain rfl := List.mem_singleton.1 hi
+      refine ((hasDerivAt_id' (Real.pi : ℂ)).const_mul (-1)).congr_deriv ?_
+      dsimp only [rule27]
+      norm_num [atPi, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex])).2.continuousAt
+  refine atPi_jump (k := 1) (f := fun v => -v) (by norm_num) (by fun_prop) (h1.congr (.of_forall fun v => ?_))
+  norm_num [rule27, atPi, eval, recEnv, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex]
+  ring
+
+end
+
+section
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+
+/-- `a = 5`, `b = 3`, `c = 4`, `d = 0`, `e = 1`. -/
+def pythagorean {𝕜 : Type} [NontriviallyNormedField 𝕜] (s : String) : 𝕜 :=
+  if s = "a" then 5 else if s = "b" then 3 else if s = "c" then 4 else if s = "d" then 0 else 1
+
+theorem cos_near : Real.cos (Real.arccos (3 / 5)) = 3 / 5 := Real.cos_arccos (by norm_num) (by norm_num)
+
+theorem sin_near : Real.sin (Real.arccos (3 / 5)) = 4 / 5 := by
+  rw [Real.sin_arccos, show (1 : ℝ) - (3 / 5) ^ 2 = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+theorem ccos_near : Complex.cos (Real.arccos (3 / 5) : ℝ) = 3 / 5 := by
+  rw [← Complex.ofReal_cos, cos_near]; norm_num
+
+theorem csin_near : Complex.sin (Real.arccos (3 / 5) : ℝ) = 4 / 5 := by
+  rw [← Complex.ofReal_sin, sin_near]; norm_num
+
+/-- counterexample: at a = 5, b = 3, c = 4, d = 0, e = 1, x = arccos(3/5), the integrand is 1/10, but the
+result divides by 4 cos x - 3 sin x = 0. -/
+theorem rule3_counterexample_real : ¬ rule3.Holds .real := by
+  have h0 : ∀ᶠ v : ℝ in 𝓝 (Real.arccos (3 / 5)), 5 + 3 * Real.cos v + 4 * Real.sin v ≠ 0 :=
+    (by fun_prop : ContinuousAt (fun v : ℝ => 5 + 3 * Real.cos v + 4 * Real.sin v) _).eventually_ne
+      (by rw [cos_near, sin_near]; norm_num)
+  refine not_antiderivHoldsUnder pythagorean (Real.arccos (3 / 5)) ?_ (h0.mono fun v hv => ?_) ?_
+  · norm_num [rule3, pythagorean, Cond.Holds, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+  · simpa [rule3, pythagorean, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real] using hv
+  · norm_num [rule3, pythagorean, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real, cos_near, sin_near]
+
+/-- counterexample: at a = 5, b = 3, c = 4, d = 0, e = 1, x = arccos(3/5), the integrand is 1/10, but the
+result divides by 4 cos x - 3 sin x = 0. -/
+theorem rule3_counterexample_complex : ¬ rule3.Holds .complex := by
+  have h0 : ∀ᶠ v : ℂ in 𝓝 ((Real.arccos (3 / 5) : ℝ) : ℂ), 5 + 3 * Complex.cos v + 4 * Complex.sin v ≠ 0 :=
+    (by fun_prop : ContinuousAt (fun v : ℂ => 5 + 3 * Complex.cos v + 4 * Complex.sin v) _).eventually_ne
+      (by rw [ccos_near, csin_near]; norm_num)
+  refine not_antiderivHoldsUnder pythagorean ((Real.arccos (3 / 5) : ℝ) : ℂ) ?_ (h0.mono fun v hv => ?_) ?_
+  · norm_num [rule3, pythagorean, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex]
+  · simpa [rule3, pythagorean, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex] using hv
+  · norm_num [rule3, pythagorean, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex,
+      ccos_near, csin_near, -Complex.ofReal_cos, -Complex.ofReal_sin]
+
+/-- counterexample: at a = 5, b = 3, c = 4, d = 0, e = 1, x = arccos(3/5) + π, the integrand is √0 = 0,
+but the result divides by it. -/
+theorem rule1_counterexample_real : ¬ rule1.Holds .real := by
+  refine not_antiderivHoldsUnder pythagorean (Real.arccos (3 / 5) + Real.pi) ?_ (.of_forall fun v => ?_) ?_
+  · norm_num [rule1, pythagorean, Cond.Holds, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real]
+  · have h : 0 ≤ 5 + 3 * Real.cos v + 4 * Real.sin v := by
+      nlinarith [Real.sin_sq_add_cos_sq v, sq_nonneg (4 * Real.cos v - 3 * Real.sin v)]
+    simpa [rule1, pythagorean, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real] using h
+  · norm_num [rule1, pythagorean, Defined, eval, Interp.real, intValue?_neg_one_real, intValue?_two_real, cos_near, sin_near,
+      Real.cos_add_pi, Real.sin_add_pi]
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `a + b cos θ + c sin θ` is off the branch cut at `t`, and not `0`, where its root has a value near `t`. -/
+theorem cosine_add_sine_slit {a b c d e t : ℂ} (hb : b ≠ 0) (he : e ≠ 0)
+    (h : ∀ᶠ v in 𝓝 t, a + b * Complex.cos (d + e * v) + c * Complex.sin (d + e * v) ∈ Complex.slitPlane ∨
+      a + b * Complex.cos (d + e * v) + c * Complex.sin (d + e * v) = 0) :
+    a + b * Complex.cos (d + e * t) + c * Complex.sin (d + e * t) ∈ Complex.slitPlane :=
+  (varies_cosine_add_sine (E := Ext.none) (b := a) (a := b) (c := c) (d := d) (.inl hb) he).slit
+    (.of_forall fun v => by
+      change DifferentiableAt ℂ (fun v => a + b * Complex.cos (d + e * v) + c * Complex.sin (d + e * v)) v
+      fun_prop) h
+
+/-- A root off the branch cut is not `0`. -/
+theorem sqrt_ne {u : ℂ} (h : u ∈ Complex.slitPlane) : FnC.sqrt u ≠ 0 := by
+  have h1 := Laws.complex.root_ne (u := u) (by simpa [Interp.complex, intValue?_two_complex] using Or.inl h)
+    (Complex.slitPlane_ne_zero h)
+  simpa [Interp.complex] using h1
+
+/-- Over ℂ the integrand has no value near a zero of `a + b cos θ + c sin θ`, so the result has one. -/
+theorem rule1_complex : rule1.Holds .complex := by
+  intro env hc t hF
+  simp [rule1, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex, -eventually_and] at hc hF ⊢
+  obtain ⟨h1, -, b0, e0, c0⟩ := hc
+  have h2 := hF.eventually_nhds.mono fun v hv => cosine_add_sine_slit b0 e0 hv
+  refine ⟨h2.mono fun v hv => ⟨.inl hv, e0, sqrt_ne hv⟩, ?_⟩
+  have h3 := h2.self_of_nhds
+  have h4 := hasDerivAt_root_form (a := env "a") (b := env "b") (c := env "c") (d := env "d") (t := t)
+    Laws.complex InvCalc.complex e0 (by linear_combination h1)
+    (by simpa [Interp.complex, intValue?_two_complex] using Or.inl h3) (Complex.slitPlane_ne_zero h3)
+  simp only [Interp.complex] at h4
+  refine h4.congr_of_eventuallyEq (.of_forall fun v => ?_)
+  simp only [mul_inv]
+  ring
+
+/-- Where `b² + c² = 0`, `T = b cos θ + c sin θ` is not `0`, and `b T'/(c e) = T`. -/
+theorem isotropic_sum {b c d e t : ℂ} (h : b ^ 2 + c ^ 2 = 0) (b0 : b ≠ 0) (c0 : c ≠ 0) (e0 : e ≠ 0) :
+    b * Complex.cos (d + e * t) + c * Complex.sin (d + e * t) ≠ 0 ∧
+      HasDerivAt (fun v => b * Complex.cos (d + e * v) + c * Complex.sin (d + e * v))
+        ((b * (e⁻¹ * c⁻¹))⁻¹ * (b * Complex.cos (d + e * t) + c * Complex.sin (d + e * t))) t := by
+  have h1 := Complex.sin_sq_add_cos_sq (d + e * t)
+  refine ⟨fun h2 => pow_ne_zero 2 b0 ?_, ?_⟩
+  · linear_combination (b * Complex.cos (d + e * t) - c * Complex.sin (d + e * t)) * h2 - b ^ 2 * h1 +
+      Complex.sin (d + e * t) ^ 2 * h
+  · have h3 := hasDerivAt_cosine_add_sine (a := 0) (b := b) (c := c) (d := d) (e := e) (t := t) FunCalc.complex
+    simp only [zero_add] at h3
+    refine h3.congr_deriv ?_
+    change e * (c * Complex.cos (d + e * t) + -1 * b * Complex.sin (d + e * t)) = _
+    field_simp
+    linear_combination -Complex.sin (d + e * t) * h
+
+/-- The residual integrand of `rule6` and `rule16` has a value around `T(t)`. -/
+theorem isotropic_near {a b c d e t : ℂ} (h : b ^ 2 + c ^ 2 = 0) (b0 : b ≠ 0) (c0 : c ≠ 0) (e0 : e ≠ 0)
+    (hs : a + b * Complex.cos (d + e * t) + c * Complex.sin (d + e * t) ∈ Complex.slitPlane) :
+    ∀ᶠ u in 𝓝 (b * Complex.cos (d + e * t) + c * Complex.sin (d + e * t)), a + u ∈ Complex.slitPlane ∧ u ≠ 0 := by
+  refine ((by fun_prop : ContinuousAt (fun u : ℂ => a + u) _).eventually_mem
+    (Complex.isOpen_slitPlane.mem_nhds ?_)).and (eventually_ne_nhds (isotropic_sum h b0 c0 e0).1)
+  simpa only [add_assoc] using hs
+
+/-- Where the root has a value near `t`, `a + T(t)` is off the branch cut, so the residual integrand has a
+value around `T(t)`. -/
+theorem rule6_complex : rule6.Holds .complex := by
+  intro env hc t hF
+  simp [rule6, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex, substAt, substEnv, List.lookup, -eventually_and] at hc hF ⊢
+  obtain ⟨h, -, b0, e0, c0⟩ := hc
+  refine ⟨(isotropic_near h b0 c0 e0 (cosine_add_sine_slit b0 e0 hF)).mono fun u hu => ⟨.inl hu.1, hu.2⟩,
+    fun Φ hΦ => ⟨⟨c0, e0⟩, ?_⟩⟩
+  obtain ⟨h1, h2⟩ := isotropic_sum (d := env "d") (t := t) h b0 c0 e0
+  refine ((hΦ.comp t h2).const_mul _).congr_deriv ?_
+  rw [← add_assoc]
+  field_simp
+
+theorem rule16_complex : rule16.Holds .complex := by
+  intro env hc t hF
+  simp [rule16, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex, substAt, substEnv, List.lookup, -eventually_and] at hc hF ⊢
+  obtain ⟨h, -, b0, e0, c0⟩ := hc
+  have hs := cosine_add_sine_slit b0 e0 (hF.mono fun v hv => hv.1)
+  refine ⟨(isotropic_near h b0 c0 e0 hs).mono fun u hu => ⟨.inl hu.1, hu.2, sqrt_ne hu.1⟩,
+    fun Φ hΦ => ⟨⟨c0, e0⟩, ?_⟩⟩
+  obtain ⟨h1, h2⟩ := isotropic_sum (d := env "d") (t := t) h b0 c0 e0
+  refine ((hΦ.comp t h2).const_mul _).congr_deriv ?_
+  have h3 := sqrt_ne hs
+  rw [← add_assoc]
+  field_simp
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- The branch cut of `ln(a + b cos θ + c sin θ)` is thin. -/
+theorem log_thin {E : Ext ℂ} {cs : List Cond} {F : Expr} (hb : .ne (.var "b") (.int 0) ∈ cs) (he : .ne (.var "e") (.int 0) ∈ cs) :
+    CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x" cs F [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))] :=
+  cutThin_of_varies fun env hc t _ e' he' => by
+    obtain rfl := List.mem_singleton.1 he'
+    have b0 : env "b" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hc _ hb
+    have e0 : env "e" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hc _ he
+    have L := Laws.complexWith E
+    refine ⟨.of_forall fun v => (L.read _ _).2.2 (by simp [Dom]), ?_⟩
+    have h := varies_cosine_add_sine (E := E) (b := env "a") (a := env "b") (c := env "c") (d := env "d") (t := t) (.inl b0) e0
+    refine h.congr (fun v => ?_)
+    rw [(L.read _ _).1]
+    simp [val]
+
+/-- `rule24` over ℝ with a change: `ln|a + b cos θ + c sin θ|` for `ln(a + b cos θ + c sin θ)`. Without it:
+the integrand has a value where a + b cos θ + c sin θ < 0, but the logarithm has none there. -/
+def rule24_corrected : CRule := {rule24 with
+  id := rule24.id ++ "_corrected"
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.var "x")) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "c") (.var "B")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "C"))) (.app1 .ln (.app1 .abs (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int (-1)))))}
+
+/-- The heads `rule24_corrected` uses. -/
+def rule24_corrected.heads : List OSR.HeadSem := []
+
+/-- `rule24` over ℂ with a change: the points where a + b cos θ + c sin θ is a real number ≤ 0 are left
+out (`offCutComplex`). Without it: the integrand has a value there, but the logarithm jumps. -/
+def rule24_off_cut_nondegenerate : CRule := {rule24 with
+  id := rule24.id ++ "_off_cut_nondegenerate"
+  offCutComplex := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]}
+
+/-- The heads `rule24_off_cut_nondegenerate` uses. -/
+def rule24_off_cut_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule24_corrected_v2fractional_real : CRule.HoldsFX rule24_corrected.heads rule24_corrected .real := by
+  refine ⟨by simp [Supported, rule24_corrected.heads], fun E _ => ?_⟩
+  refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
+  simp only [rule24_corrected, rule24] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, hA, -, e0, -⟩ := hc
+  have L := Laws.realWith E
+  refine ⟨_, _, hasDerivAt_log_form (A := env "A") (B := env "B") (C := env "C") L.fn (LogOn.abs E) N0 e0 (by simpa using hF.self_of_nhds), ?_,
+    hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · linear_combination hA * (env "b" ^ 2 + env "c" ^ 2)⁻¹ * (env "a" + env "b" * (Interp.real.withExt E).cos (env "d" + env "e" * t) +
+      env "c" * (Interp.real.withExt E).sin (env "d" + env "e" * t))⁻¹
+  · simpa [N0, e0, absDefined_real, lnDefined_abs_real] using hv
+
+theorem rule24_off_cut_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule24_off_cut_nondegenerate.heads rule24_off_cut_nondegenerate .complex := by
+  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule24_off_cut_nondegenerate.heads])
+    (fun E _ => log_thin (by simp [rule24_off_cut_nondegenerate, rule24]) (by simp [rule24_off_cut_nondegenerate, rule24])) fun E _ env hc t hF => ?_
+  simp only [rule24_off_cut_nondegenerate, rule24, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, hA, -, e0, -⟩ := hc
+  have L := Laws.offLog E
+  refine ⟨_, _, hasDerivAt_log_form (A := env "A") (B := env "B") (C := env "C") L.fn (LogOn.offLog E) N0 e0 hF.self_of_nhds.2, ?_,
+    hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · linear_combination hA * (env "b" ^ 2 + env "c" ^ 2)⁻¹ * (env "a" + env "b" * (offLog E).cos (env "d" + env "e" * t) +
+      env "c" * (offLog E).sin (env "d" + env "e" * t))⁻¹
+  · exact ⟨N0, hv.2, mul_ne_zero e0 N0⟩
+
+/-- `rule25` over ℝ with a change: `ln|a + b cos θ + c sin θ|` for `ln(a + b cos θ + c sin θ)`. Without it:
+the integrand has a value where a + b cos θ + c sin θ < 0, but the logarithm has none there. -/
+def rule25_corrected : CRule := {rule25 with
+  id := rule25.id ++ "_corrected"
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "C")) (.var "x")) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "C")) (.app1 .ln (.app1 .abs (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int (-1)))))}
+
+/-- The heads `rule25_corrected` uses. -/
+def rule25_corrected.heads : List OSR.HeadSem := []
+
+/-- `rule25` over ℂ with a change: the points where a + b cos θ + c sin θ is a real number ≤ 0 are left
+out (`offCutComplex`). Without it: the integrand has a value there, but the logarithm jumps. -/
+def rule25_off_cut_nondegenerate : CRule := {rule25 with
+  id := rule25.id ++ "_off_cut_nondegenerate"
+  offCutComplex := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]}
+
+/-- The heads `rule25_off_cut_nondegenerate` uses. -/
+def rule25_off_cut_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule25_corrected_v2fractional_real : CRule.HoldsFX rule25_corrected.heads rule25_corrected .real := by
+  refine ⟨by simp [Supported, rule25_corrected.heads], fun E _ => ?_⟩
+  refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
+  simp only [rule25_corrected, rule25] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, hA, -, e0, -⟩ := hc
+  have L := Laws.realWith E
+  refine ⟨_, _, hasDerivAt_log_form (A := env "A") (B := 0) (C := env "C") L.fn (LogOn.abs E) N0 e0 (by simpa using hF.self_of_nhds), ?_,
+    hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · linear_combination hA * (env "b" ^ 2 + env "c" ^ 2)⁻¹ * (env "a" + env "b" * (Interp.real.withExt E).cos (env "d" + env "e" * t) +
+      env "c" * (Interp.real.withExt E).sin (env "d" + env "e" * t))⁻¹
+  · simpa [N0, e0, absDefined_real, lnDefined_abs_real] using hv
+
+theorem rule25_off_cut_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule25_off_cut_nondegenerate.heads rule25_off_cut_nondegenerate .complex := by
+  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule25_off_cut_nondegenerate.heads])
+    (fun E _ => log_thin (by simp [rule25_off_cut_nondegenerate, rule25]) (by simp [rule25_off_cut_nondegenerate, rule25])) fun E _ env hc t hF => ?_
+  simp only [rule25_off_cut_nondegenerate, rule25, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, hA, -, e0, -⟩ := hc
+  have L := Laws.offLog E
+  refine ⟨_, _, hasDerivAt_log_form (A := env "A") (B := 0) (C := env "C") L.fn (LogOn.offLog E) N0 e0 hF.self_of_nhds.2, ?_,
+    hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · linear_combination hA * (env "b" ^ 2 + env "c" ^ 2)⁻¹ * (env "a" + env "b" * (offLog E).cos (env "d" + env "e" * t) +
+      env "c" * (offLog E).sin (env "d" + env "e" * t))⁻¹
+  · exact ⟨N0, hv.2, mul_ne_zero e0 N0⟩
+
+/-- `rule26` over ℝ with a change: `ln|a + b cos θ + c sin θ|` for `ln(a + b cos θ + c sin θ)`. Without it:
+the integrand has a value where a + b cos θ + c sin θ < 0, but the logarithm has none there. -/
+def rule26_corrected : CRule := {rule26 with
+  id := rule26.id ++ "_corrected"
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "B")) (.var "x")) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "B")) (.app1 .ln (.app1 .abs (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int (-1)))))}
+
+/-- The heads `rule26_corrected` uses. -/
+def rule26_corrected.heads : List OSR.HeadSem := []
+
+/-- `rule26` over ℂ with a change: the points where a + b cos θ + c sin θ is a real number ≤ 0 are left
+out (`offCutComplex`). Without it: the integrand has a value there, but the logarithm jumps. -/
+def rule26_off_cut_nondegenerate : CRule := {rule26 with
+  id := rule26.id ++ "_off_cut_nondegenerate"
+  offCutComplex := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]}
+
+/-- The heads `rule26_off_cut_nondegenerate` uses. -/
+def rule26_off_cut_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule26_corrected_v2fractional_real : CRule.HoldsFX rule26_corrected.heads rule26_corrected .real := by
+  refine ⟨by simp [Supported, rule26_corrected.heads], fun E _ => ?_⟩
+  refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
+  simp only [rule26_corrected, rule26] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, hA, -, e0, -⟩ := hc
+  have L := Laws.realWith E
+  refine ⟨_, _, hasDerivAt_log_form (A := env "A") (B := env "B") (C := 0) L.fn (LogOn.abs E) N0 e0 (by simpa using hF.self_of_nhds), ?_,
+    hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · linear_combination hA * (env "b" ^ 2 + env "c" ^ 2)⁻¹ * (env "a" + env "b" * (Interp.real.withExt E).cos (env "d" + env "e" * t) +
+      env "c" * (Interp.real.withExt E).sin (env "d" + env "e" * t))⁻¹
+  · simpa [N0, e0, absDefined_real, lnDefined_abs_real] using hv
+
+theorem rule26_off_cut_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule26_off_cut_nondegenerate.heads rule26_off_cut_nondegenerate .complex := by
+  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule26_off_cut_nondegenerate.heads])
+    (fun E _ => log_thin (by simp [rule26_off_cut_nondegenerate, rule26]) (by simp [rule26_off_cut_nondegenerate, rule26])) fun E _ env hc t hF => ?_
+  simp only [rule26_off_cut_nondegenerate, rule26, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, hA, -, e0, -⟩ := hc
+  have L := Laws.offLog E
+  refine ⟨_, _, hasDerivAt_log_form (A := env "A") (B := env "B") (C := 0) L.fn (LogOn.offLog E) N0 e0 hF.self_of_nhds.2, ?_,
+    hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · linear_combination hA * (env "b" ^ 2 + env "c" ^ 2)⁻¹ * (env "a" + env "b" * (offLog E).cos (env "d" + env "e" * t) +
+      env "c" * (offLog E).sin (env "d" + env "e" * t))⁻¹
+  · exact ⟨N0, hv.2, mul_ne_zero e0 N0⟩
+
+/-- `rule27` over ℝ with a change: `ln|a + b cos θ + c sin θ|` for `ln(a + b cos θ + c sin θ)`. Without it:
+the integrand has a value where a + b cos θ + c sin θ < 0, but the logarithm has none there. -/
+def rule27_corrected : CRule := {rule27 with
+  id := rule27.id ++ "_corrected"
+  result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))) (.var "x")) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "c") (.var "B")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "C"))) (.app1 .ln (.app1 .abs (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "A") (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.app2 .add (.app2 .mul (.var "b") (.var "B")) (.app2 .mul (.var "c") (.var "C"))))) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int (-1)))) (.var "I1")))}
+
+/-- The heads `rule27_corrected` uses. -/
+def rule27_corrected.heads : List OSR.HeadSem := []
+
+/-- `rule27` over ℂ with a change: the points where a + b cos θ + c sin θ is a real number ≤ 0 are left
+out (`offCutComplex`). Without it: the integrand has a value there, but the logarithm jumps. -/
+def rule27_off_cut_nondegenerate : CRule := {rule27 with
+  id := rule27.id ++ "_off_cut_nondegenerate"
+  offCutComplex := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]}
+
+/-- The heads `rule27_off_cut_nondegenerate` uses. -/
+def rule27_off_cut_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule27_corrected_v2fractional_real : CRule.HoldsFX rule27_corrected.heads rule27_corrected .real := by
+  refine ⟨by simp [Supported, rule27_corrected.heads], fun E _ env hc t hF => ?_⟩
+  have L := Laws.realWith E
+  replace hc := L.conds hc
+  refine L.rec_one_at (hF.eventually_nhds.mono fun s hs => ?_)
+  replace hs := (L.read _ _).2.1 hs.self_of_nhds
+  simp only [rule27_corrected, rule27] at hc hs ⊢
+  read_rule at hc hs ⊢
+  obtain ⟨N0, -, -, e0, -⟩ := hc
+  refine ⟨_, fun _ => _, _, fun v z => rfl, hasDerivAt_log_form (A := env "A") L.fn (LogOn.abs E) N0 e0 (by simpa using hs),
+    hasDerivAt_const _ _, by simpa using hs, by simpa [N0, e0, absDefined_real, lnDefined_abs_real] using hs, by ring⟩
+
+theorem rule27_off_cut_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule27_off_cut_nondegenerate.heads rule27_off_cut_nondegenerate .complex := by
+  refine holdsFX_offCut_near_rec (by decide) rfl (by simp [Supported, rule27_off_cut_nondegenerate.heads])
+    (fun E _ => log_thin (by simp [rule27_off_cut_nondegenerate, rule27]) (by simp [rule27_off_cut_nondegenerate, rule27])) fun E _ env hc t hF => ?_
+  replace hF := hF.self_of_nhds
+  simp only [rule27_off_cut_nondegenerate, rule27, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨N0, -, -, e0, -⟩ := hc
+  have L := Laws.offLog E
+  exact ⟨_, fun _ => _, _, fun v z => rfl, hasDerivAt_log_form (A := env "A") L.fn (LogOn.offLog E) N0 e0 hF.2,
+    hasDerivAt_const _ _, hF.1, ⟨⟨N0, hF.2, mul_ne_zero e0 N0⟩, N0⟩, by ring⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule3` with a change: the zeros of c cos θ - b sin θ are left out (`excluded`). Without it: the
+integrand has a value where a = b cos θ + c sin θ, but the result divides by 0 there. -/
+def rule3_nondegenerate : CRule := {rule3 with
+  id := rule3.id ++ "_nondegenerate"
+  excluded := [(.app2 .add (.app2 .mul (.var "c") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]}
+
+/-- The heads `rule3_nondegenerate` uses. -/
+def rule3_nondegenerate.heads : List OSR.HeadSem := []
+
+/-- `rule1` with a change: the zeros of a + b cos θ + c sin θ are left out (`excluded`). Without it: over
+ℝ the integrand is 0 there, but the result divides by it. -/
+def rule1_nondegenerate : CRule := {rule1 with
+  id := rule1.id ++ "_nondegenerate"
+  excluded := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))))) (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))))]}
+
+/-- The heads `rule1_nondegenerate` uses. -/
+def rule1_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule3_nondegenerate_isolated (L : Laws I P) :
+    ExcludedIsolatedF I P "x" rule3_nondegenerate.conditions rule3_nondegenerate.body rule3_nondegenerate.excluded := by
+  intro env hc t _ e' he'
+  obtain rfl := List.mem_singleton.1 he'
+  replace hc := L.conds hc
+  simp only [rule3_nondegenerate, rule3] at hc
+  read_rule at hc
+  obtain ⟨ha, a0, -, e0, -⟩ := hc
+  refine (cosine_sub_sine_isolated (b := env "b") (c := env "c") (d := env "d") L.fn e0 (fun h => pow_ne_zero 2 a0 ?_)).mono fun v hv =>
+    ⟨(L.read _ _).2.2 (by simp [Dom]), by rw [(L.read _ _).1]; simpa [val] using hv⟩
+  linear_combination ha + h
+
+theorem rule1_nondegenerate_isolated (L : Laws I P) :
+    ExcludedIsolatedF I P "x" rule1_nondegenerate.conditions rule1_nondegenerate.body rule1_nondegenerate.excluded := by
+  intro env hc t _ e' he'
+  obtain rfl := List.mem_singleton.1 he'
+  replace hc := L.conds hc
+  simp only [rule1_nondegenerate, rule1] at hc
+  read_rule at hc
+  obtain ⟨ha, a0, -, e0, -⟩ := hc
+  exact (cosine_add_sine_isolated (b := env "b") (c := env "c") (d := env "d") L.fn e0 (by linear_combination ha) a0).mono fun v hv =>
+    ⟨(L.read _ _).2.2 (by simp [Dom]), by rw [(L.read _ _).1]; simpa [val] using hv⟩
+
+theorem rule3_nondegenerate_away (L : Laws I P) : AntiderivHoldsUnderF I P "x" rule3_nondegenerate.conditions
+    (away rule3_nondegenerate.body rule3_nondegenerate.excluded) rule3_nondegenerate.result := by
+  refine antiderivHoldsUnderF_away.2 fun env hc t hF => ?_
+  replace hc := L.conds hc
+  have hF : ∀ᶠ v in 𝓝 t, Dom I P (Function.update env "x" v) rule3_nondegenerate.body ∧
+      ∀ e ∈ rule3_nondegenerate.excluded, val I P (Function.update env "x" v) e ≠ 0 :=
+    hF.mono fun v hv => ⟨(L.read _ _).2.1 hv.1, fun e he => (L.read _ _).1 ▸ (hv.2 e he).2⟩
+  simp only [rule3_nondegenerate, rule3, List.mem_singleton, forall_eq] at hc hF
+  read_rule at hc hF
+  obtain ⟨ha, a0, b0, e0, c0⟩ := hc
+  refine L.antideriv_at (hasDerivAt_quotient_form (a := env "a") L.fn e0 c0 (by linear_combination ha) (by simpa using hF.self_of_nhds.1)
+    hF.self_of_nhds.2) ?_ (hF.mono fun v hv => ⟨?_, ?_⟩)
+  · simp only [rule3_nondegenerate, rule3]; read_rule; simp
+  · simp only [rule3_nondegenerate, rule3]; read_rule; exact mul_ne_zero (mul_ne_zero c0 e0) hv.2
+  · simp only [rule3_nondegenerate, rule3]; read_rule
+
+theorem rule1_nondegenerate_away (L : Laws I P) (ic : InvCalc I) : AntiderivHoldsUnderF I P "x" rule1_nondegenerate.conditions
+    (away rule1_nondegenerate.body rule1_nondegenerate.excluded) rule1_nondegenerate.result := by
+  refine antiderivHoldsUnderF_away.2 fun env hc t hF => ?_
+  replace hc := L.conds hc
+  have hF : ∀ᶠ v in 𝓝 t, Dom I P (Function.update env "x" v) rule1_nondegenerate.body ∧
+      ∀ e ∈ rule1_nondegenerate.excluded, val I P (Function.update env "x" v) e ≠ 0 :=
+    hF.mono fun v hv => ⟨(L.read _ _).2.1 hv.1, fun e he => (L.read _ _).1 ▸ (hv.2 e he).2⟩
+  simp only [rule1_nondegenerate, rule1, List.mem_singleton, forall_eq] at hc hF
+  read_rule at hc hF
+  obtain ⟨ha, a0, b0, e0, c0⟩ := hc
+  refine L.antideriv_at (hasDerivAt_root_form (a := env "a") (d := env "d") L ic e0 (by linear_combination ha) hF.self_of_nhds.1 hF.self_of_nhds.2)
+    ?_ (hF.mono fun v hv => ⟨?_, ?_⟩)
+  · simp only [rule1_nondegenerate, rule1]; read_rule
+  · simp only [rule1_nondegenerate, rule1]; read_rule; exact ⟨hv.1, mul_ne_zero e0 (L.root_ne hv.1 hv.2)⟩
+  · simp only [rule1_nondegenerate, rule1]; read_rule
+
+theorem rule3_nondegenerate_v2fractional_real : CRule.HoldsFX rule3_nondegenerate.heads rule3_nondegenerate .real :=
+  ⟨by simp [Supported, rule3_nondegenerate.heads], fun E _ =>
+    ⟨rule3_nondegenerate_isolated (Laws.realWith E), rule3_nondegenerate_away (Laws.realWith E)⟩⟩
+
+theorem rule3_nondegenerate_v2fractional_complex : CRule.HoldsFX rule3_nondegenerate.heads rule3_nondegenerate .complex :=
+  ⟨by simp [Supported, rule3_nondegenerate.heads], fun E _ =>
+    ⟨rule3_nondegenerate_isolated (Laws.complexWith E), rule3_nondegenerate_away (Laws.complexWith E)⟩⟩
+
+theorem rule1_nondegenerate_v2fractional_real : CRule.HoldsFX rule1_nondegenerate.heads rule1_nondegenerate .real :=
+  ⟨by simp [Supported, rule1_nondegenerate.heads], fun E _ =>
+    ⟨rule1_nondegenerate_isolated (Laws.realWith E), rule1_nondegenerate_away (Laws.realWith E) (invCalc_realWith E)⟩⟩
+
+theorem rule1_nondegenerate_v2fractional_complex : CRule.HoldsFX rule1_nondegenerate.heads rule1_nondegenerate .complex :=
+  ⟨by simp [Supported, rule1_nondegenerate.heads], fun E _ =>
+    ⟨rule1_nondegenerate_isolated (Laws.complexWith E), rule1_nondegenerate_away (Laws.complexWith E) (invCalc_complexWith E)⟩⟩
 
 end
 
