@@ -33,7 +33,7 @@ def rule2 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q:2" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q.m#2"
 
 /-- The heads `rule2` uses, with their registered meanings. -/
-noncomputable def rule2.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
+noncomputable def rule2.heads : List OSR.HeadSem := []
 
 end
 

@@ -67,7 +67,10 @@ theorem rule49_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have x2 : P.pow x (2 * n + -1) = P.pow x n * P.pow x (n + -1) := by
     rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
     ring
-  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by grind
+  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (4 * c) * ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) =
       ((b + ((2 * c) * P.pow (x) (n)))) ^ 2 := by grind
   have u0 := L.pow.ne_zero _ _ h1
@@ -84,8 +87,9 @@ theorem rule49_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     generalize P.pow x n = y, P.pow x (n + -1) = y' at *
     clear * - q2 q3 q4
     grind)
-  refine ⟨by grind, by grind, by linear_combination p * l, by linear_combination (I.ext.fn "u" [x])
-      * h5⟩
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · linear_combination p * l
+  · linear_combination (I.ext.fn "u" [x]) * h5
 
 theorem rule49_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     rule49.conditions rule49.body rule49.offCutComplex := by

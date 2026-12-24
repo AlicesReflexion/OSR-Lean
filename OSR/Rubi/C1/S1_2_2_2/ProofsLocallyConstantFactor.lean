@@ -56,14 +56,18 @@ theorem listRule7_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
   generalize I.ext.fn "k" [p] = K at *
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
-  have h1 : P.powDefined ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) p := by grind
+  have h1 : P.powDefined ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) = (a) * ((1 + (((2 * c) * (x) ^ 2) * (b)⁻¹))) ^ 2
       := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_under (K := K) hj h1 hz0 (by grind) e0
   have l := square_slope_under (u' := ((b * (2 * x ^ 1 * 1)) + (c * (4 * x ^ 3 * 1))))
       (w' := (((2 * c) * (2 * x ^ 1 * 1)) * (b)⁻¹)) u0 w0 e0 (by grind)
-  refine ⟨by grind, by grind, by linear_combination (p + -1 * K) * l, by linear_combination
-      (P.pow ((d * x)) (m)) * h5⟩
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · linear_combination (p + -1 * K) * l
+  · linear_combination (P.pow ((d * x)) (m)) * h5
 
 theorem listRule7_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     listRule7.conditions listRule7.body listRule7.offCutComplex := by
@@ -74,11 +78,11 @@ theorem listRule7_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerE
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [listRule7] at hv ⊢
-      try grind,
+      grind,
       (((Varies.sq t).const_mul (c := (2 * (env "c")) * ((env "b"))⁻¹) (by grind)).const_add
         (1)).congr fun v => by
       slope_values [listRule7]
-      try ring⟩
+      ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem listRule7_v2fractional_complex : CRule.HoldsFX listRule7.heads listRule7 .complex :=

@@ -1728,6 +1728,8 @@ integration.rubi_2_3_r85	added	Or[NeQ[Add[Multiply[Log[G], w1], Multiply[Multipl
 integration.rubi_2_3_r85	*	-	sufficient	sufficient	
 integration.rubi_1_1_1_2_r9	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
 integration.rubi_1_1_1_2_r9	*	-	sufficient	sufficient	
+integration.rubi_9_1_r22	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; Not[IntegerQ[n]]	-	-	RUBI's other tests only choose between rules. Where a power of c + d v with an exponent that is not an integer has a value, every power of c + d v has one, so the sign of b/d does not matter.
+integration.rubi_9_1_r22	*	-	sufficient	sufficient	
 integration.release4173_1_1_1_3_r59	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[n, m]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
 integration.release4173_1_1_1_3_r59	*	-	sufficient	sufficient	
 integration.rubi_1_1_1_3_r51	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[n, m]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.

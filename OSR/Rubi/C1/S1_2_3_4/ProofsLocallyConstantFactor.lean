@@ -125,7 +125,10 @@ theorem listRule12_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have x2 : P.pow x (2 * n + -1) = P.pow x n * P.pow x (n + -1) := by
     rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
     ring
-  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by grind
+  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (c) * ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) =
       (((b * (2)⁻¹) + (c * P.pow (x) (n)))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -135,8 +138,9 @@ theorem listRule12_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     generalize P.pow x n = y, P.pow x (n + -1) = y' at *
     clear * - q2 q3 q4
     grind)
-  refine ⟨by grind, by grind, by linear_combination (p + -1 * K) * l, by linear_combination
-      (P.pow ((f * x)) (m)) * (P.pow ((d + (e * P.pow (x) (n)))) (q)) * h5⟩
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · linear_combination (p + -1 * K) * l
+  · linear_combination (P.pow ((f * x)) (m)) * (P.pow ((d + (e * P.pow (x) (n)))) (q)) * h5
 
 theorem listRule12_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     listRule12.conditions listRule12.body listRule12.offCutComplex := by
@@ -147,13 +151,12 @@ theorem listRule12_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Power
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [listRule12] at hv ⊢
-      try grind,
+      grind,
       (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
       slope_values [listRule12] at hv
       grind)).const_mul (c := (env "c")) (by grind)).const_add (((env "b") * (2)⁻¹))).congr fun v =>
         by
-      slope_values [listRule12]
-      try ring⟩
+      slope_values [listRule12]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem listRule12_v2fractional_complex : CRule.HoldsFX listRule12.heads listRule12 .complex :=
@@ -192,7 +195,10 @@ theorem listRule19_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have o0 : ((a * (d)⁻¹) + ((c * (e)⁻¹) * P.pow (x) (n))) =
       ((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)) := by ring
   simp only [o0] at hz0 hz1 ⊢
-  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by grind
+  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) = (1) *
       (((d + (e * P.pow (x) (n)))) * (((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)))) := by grind
   have h2 : P.powDefined (d + (e * P.pow (x) (n))) p := by grind
@@ -207,8 +213,10 @@ theorem listRule19_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     clear * - q2 q3 q4 q5 q6
     grind)
   obtain ⟨g0, g0'⟩ := L.alg.add ((d + (e * P.pow (x) (n)))) (q) (p) (by grind) (by grind)
-  refine ⟨by grind, by grind, by linear_combination (p + -1 * K) * l, by rw [g0'];
-      linear_combination (P.pow ((f * x)) (m)) * (P.pow ((d + (e * P.pow (x) (n)))) (q)) * h5⟩
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · linear_combination (p + -1 * K) * l
+  · rw [g0']; linear_combination (P.pow ((f * x)) (m)) * (P.pow ((d + (e * P.pow (x) (n)))) (q)) *
+      h5
 
 theorem listRule19_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     listRule19.conditions listRule19.body listRule19.offCutComplex := by
@@ -219,21 +227,19 @@ theorem listRule19_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Power
   rcases he with rfl | rfl
   · exact ⟨hF.mono fun v hv => by
       slope_values [listRule19] at hv ⊢
-      try grind,
+      grind,
       (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
       slope_values [listRule19] at hv
       grind)).const_mul (c := (env "e")) (by grind)).const_add ((env "d"))).congr fun v => by
-      slope_values [listRule19]
-      try ring⟩
+      slope_values [listRule19]⟩
   · exact ⟨hF.mono fun v hv => by
       slope_values [listRule19] at hv ⊢
-      try grind,
+      grind,
       (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
       slope_values [listRule19] at hv
       grind)).const_mul (c := ((env "c") * ((env "e"))⁻¹)) (by grind)).const_add
         (((env "a") * ((env "d"))⁻¹))).congr fun v => by
-      slope_values [listRule19]
-      try ring⟩
+      slope_values [listRule19]⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem listRule19_v2fractional_complex : CRule.HoldsFX listRule19.heads listRule19 .complex :=
@@ -272,7 +278,10 @@ theorem listRule20_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have o0 : ((a * (d)⁻¹) + ((c * (e)⁻¹) * P.pow (x) (n))) =
       ((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)) := by ring
   simp only [o0] at hz0 hz1 ⊢
-  have h1 : P.powDefined (a + (c * P.pow (x) ((2 * n)))) p := by grind
+  have h1 : P.powDefined (a + (c * P.pow (x) ((2 * n)))) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (a + (c * P.pow (x) ((2 * n)))) = (1) * (((d + (e * P.pow (x) (n)))) *
       (((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)))) := by grind
   have h2 : P.powDefined (d + (e * P.pow (x) (n))) p := by grind
@@ -287,8 +296,10 @@ theorem listRule20_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     clear * - q2 q3 q4 q5 q6
     grind)
   obtain ⟨g0, g0'⟩ := L.alg.add ((d + (e * P.pow (x) (n)))) (q) (p) (by grind) (by grind)
-  refine ⟨by grind, by grind, by linear_combination (p + -1 * K) * l, by rw [g0'];
-      linear_combination (P.pow ((f * x)) (m)) * (P.pow ((d + (e * P.pow (x) (n)))) (q)) * h5⟩
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · linear_combination (p + -1 * K) * l
+  · rw [g0']; linear_combination (P.pow ((f * x)) (m)) * (P.pow ((d + (e * P.pow (x) (n)))) (q)) *
+      h5
 
 theorem listRule20_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     listRule20.conditions listRule20.body listRule20.offCutComplex := by
@@ -299,21 +310,19 @@ theorem listRule20_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Power
   rcases he with rfl | rfl
   · exact ⟨hF.mono fun v hv => by
       slope_values [listRule20] at hv ⊢
-      try grind,
+      grind,
       (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
       slope_values [listRule20] at hv
       grind)).const_mul (c := (env "e")) (by grind)).const_add ((env "d"))).congr fun v => by
-      slope_values [listRule20]
-      try ring⟩
+      slope_values [listRule20]⟩
   · exact ⟨hF.mono fun v hv => by
       slope_values [listRule20] at hv ⊢
-      try grind,
+      grind,
       (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
       slope_values [listRule20] at hv
       grind)).const_mul (c := ((env "c") * ((env "e"))⁻¹)) (by grind)).const_add
         (((env "a") * ((env "d"))⁻¹))).congr fun v => by
-      slope_values [listRule20]
-      try ring⟩
+      slope_values [listRule20]⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem listRule20_v2fractional_complex : CRule.HoldsFX listRule20.heads listRule20 .complex :=

@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.C1.S1_1_2_3.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
 
 @[expose] public section
@@ -67,5 +68,273 @@ theorem rule10_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule10.heads]) rule10_cut (.inl rfl)
     fun E => rule10_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule10]))
+
+theorem rule4_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule4.conditions rule4.body F'
+      [((.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))), (.var "p"))])
+        :
+    AntiderivRecHoldsF I P "x" rule4.conditions F' rule4.result rule4.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule4] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "q" =
+      q, env "u" = u at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  have hz0 := hz
+  have hx : P.powDefined x n := by grind
+  have hx2 := L.pow_two_mul hx
+  have hx3 := L.dom_two_mul hx
+  have x0 := L.pow.ne_zero _ _ hx
+  have x1 := L.pow_sub_one (p := n) x0
+  have x2 : P.pow x (2 * n + -1) = P.pow x n * P.pow x (n + -1) := by
+    rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
+    ring
+  have k0 : (b * (d)⁻¹ : 𝕜) ≠ 0 := by simp_all
+  have kd : d ≠ 0 := fun h => k0 (by rw [h, inv_zero, mul_zero])
+  have kn : b ≠ 0 := fun h => k0 (by rw [h, zero_mul])
+  have e0 : (a + (b * P.pow (x) (n))) = (b * (d)⁻¹) * ((c + (d * P.pow (x) (n)))) := by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+  have v0 := L.pow.ne_zero _ _ hz0
+  have u0 : (a + (b * P.pow (x) (n))) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
+  have h1 : P.powDefined (a + (b * P.pow (x) (n))) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
+  have a0 := L.alg.ne_zero _ _ h1
+  have b0 := L.alg.ne_zero _ _ hz0
+  have h5 : P.pow ((a + (b * P.pow (x) (n)))) (p) * (P.pow ((c + (d * P.pow (x) (n)))) (p))⁻¹ *
+      P.pow ((c + (d * P.pow (x) (n)))) (p) = P.pow ((a + (b * P.pow (x) (n)))) (p) := by
+    rw [mul_assoc, inv_mul_cancel₀ b0, mul_one]
+  have l := ratio_slope (u' := (b * (n * P.pow x (n + -1)))) (v' := (d * (n * P.pow x (n + -1)))) u0
+      v0 e0 (by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
+  obtain ⟨g0, g0'⟩ := L.alg.add ((c + (d * P.pow (x) (n)))) (p) (q) (by grind) (by grind)
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · first | ring1 | linear_combination p * l
+  · rw [g0']; linear_combination (u) * (P.pow ((c + (d * P.pow (x) (n)))) (q)) * h5
+
+theorem rule4_v2fractional_real : CRule.HoldsFX rule4.heads rule4 .real := by
+  refine ⟨by simp [Supported, rule4.heads], fun E _ => rule4_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule4] at hc hx ⊢
+  have hk : (∃ j : ℤ, (env "p" : ℝ) = j) ∨ 0 < env "b" * (env "d")⁻¹ := by
+    obtain ⟨q1, q2, q3, q4⟩ := hc
+    exact q2.imp id fun h => (by
+      have h := positive_of_defined h
+      slope_values [rule4] at h
+      exact h)
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "q" =
+      q, env "u" = u at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  have e0 : (a + (b * (PowerExt.realWith E).pow (x) (n))) = (b * (d)⁻¹) *
+      ((c + (d * (PowerExt.realWith E).pow (x) (n)))) := by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+  have hx : (PowerExt.realWith E).powDefined x n := by grind
+  have hx2 := L.pow_two_mul hx
+  have hx3 := L.dom_two_mul hx
+  have x0 := L.pow.ne_zero _ _ hx
+  have x1 := L.pow_sub_one (p := n) x0
+  have x2 : (PowerExt.realWith E).pow x (2 * n + -1) = (PowerExt.realWith E).pow x n *
+      (PowerExt.realWith E).pow x (n + -1) := by
+    rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
+    ring
+  exact defined_of_mul_or (by grind) hk e0
+
+theorem rule4_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule4.conditions rule4.body rule4.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule4] at hc'
+  simp only [rule4, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule4] at hv ⊢
+      try grind,
+      (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
+      slope_values [rule4] at hv
+      grind)).const_mul (c := (env "d")) (by
+      slope_values [rule4] at hc
+      grind)).const_add ((env "c"))).congr fun v => by
+      slope_values [rule4] <;>
+      first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) |
+        (simp only [show ∀ z, (Interp.complex.withExt E).sin z = Complex.sin z from fun _ => rfl];
+          ring1)⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule4.heads]) rule4_cut (.inl rfl)
+    fun E => rule4_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule4]))
+
+theorem rule54_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule54.conditions rule54.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1))))
+        (.pow (.var "x") (.int 2)))), (.pow (.int 2) (.int (-1))))]) :
+    AntiderivRecHoldsF I P "x" rule54.conditions F' rule54.result rule54.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule54] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨q1, q2, q3⟩ := hc
+  have hz0 := hz
+  have k0 : (a : 𝕜) ≠ 0 := by simp_all
+  have e0 : (a + (b * (x) ^ 2)) = (a) * ((1 + ((b * (a)⁻¹) * (x) ^ 2))) := by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+  have v0 := L.pow.ne_zero _ _ hz0
+  have u0 : (a + (b * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
+  have ru : I.rootDefined ((a + (b * (x) ^ 2))) 2 := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
+  have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
+  have ru0 := L.root_ne ru u0
+  have rv0 := L.root_ne rv v0
+  have h5 : I.root ((a + (b * (x) ^ 2))) 2 * (I.root ((1 + ((b * (a)⁻¹) * (x) ^ 2))) 2)⁻¹ * I.root
+      ((1 + ((b * (a)⁻¹) * (x) ^ 2))) 2 = I.root ((a + (b * (x) ^ 2))) 2 := by
+    rw [mul_assoc, inv_mul_cancel₀ rv0, mul_one]
+  have l := ratio_slope (u' := (b * (2 * x ^ 1 * 1))) (v' := ((b * (a)⁻¹) * (2 * x ^ 1 * 1))) u0 v0
+      e0 (by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · first | ring1 | linear_combination 2⁻¹ * l
+  · linear_combination (I.root ((c + (d * (x) ^ 2))) 2)⁻¹ * h5
+
+theorem rule54_v2fractional_real : CRule.HoldsFX rule54.heads rule54 .real := by
+  refine ⟨by simp [Supported, rule54.heads], fun E _ => rule54_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule54] at hc hx ⊢
+  have hk : (∃ j : ℤ, ((2)⁻¹ : ℝ) = j) ∨ 0 < env "a" := by
+    obtain ⟨q1, q2, q3⟩ := hc
+    exact .inr (by
+      have h := positive_of_defined q1
+      slope_values [rule54] at h
+      exact h)
+  have u0 : (env "a" + (env "b" * (x) ^ 2)) ≠ 0 := by
+    obtain ⟨q1, q2, q3⟩ := hc
+    refine (NearLaws.realWith E).radicand_pow (a := env "a") (b := env "b") 1
+      (f := fun x => (env "a" + (env "b" * (x) ^ 2))) (hF.mono fun v hv => ?_)
+      (fun y => by ring) (by grind) (by grind)
+    slope_values [rule54] at hv
+    exact (by grind)
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨q1, q2, q3⟩ := hc
+  have e0 : (a + (b * (x) ^ 2)) = (a) * ((1 + ((b * (a)⁻¹) * (x) ^ 2))) := by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+  exact defined_of_mul_or (L.root_pow _ _ (by grind) u0) hk e0
+
+theorem rule54_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule54.conditions rule54.body rule54.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule54] at hc'
+  simp only [rule54, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule54] at hv ⊢
+      try grind,
+      (((Varies.sq t).const_mul (c := ((env "b") * ((env "a"))⁻¹)) (by
+      slope_values [rule54] at hc
+      grind)).const_add (1)).congr fun v => by
+      slope_values [rule54] <;>
+      first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) |
+        (simp only [show ∀ z, (Interp.complex.withExt E).sin z = Complex.sin z from fun _ => rfl];
+          ring1)⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule54_v2fractional_complex : CRule.HoldsFX rule54.heads rule54 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule54.heads]) rule54_cut (.inl rfl)
+    fun E => rule54_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule54]))
+
+theorem rule47_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule47.conditions rule47.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1))))
+        (.pow (.var "x") (.int 2)))), (.pow (.int 2) (.int (-1))))]) :
+    AntiderivRecHoldsF I P "x" rule47.conditions F' rule47.result rule47.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule47] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨q1, q2, q3⟩ := hc
+  have hz0 := hz
+  have k0 : (c : 𝕜) ≠ 0 := by simp_all
+  have e0 : (c + (d * (x) ^ 2)) = (c) * ((1 + ((d * (c)⁻¹) * (x) ^ 2))) := by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+  have v0 := L.pow.ne_zero _ _ hz0
+  have u0 : (c + (d * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
+  have ru : I.rootDefined ((c + (d * (x) ^ 2))) 2 := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
+  have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
+  have ru0 := L.root_ne ru u0
+  have rv0 := L.root_ne rv v0
+  have h5 : I.root ((1 + ((d * (c)⁻¹) * (x) ^ 2))) 2 * (I.root ((c + (d * (x) ^ 2))) 2)⁻¹ *
+      (I.root ((1 + ((d * (c)⁻¹) * (x) ^ 2))) 2)⁻¹ = (I.root ((c + (d * (x) ^ 2))) 2)⁻¹ := by
+    rw [mul_right_comm, mul_inv_cancel₀ rv0, one_mul]
+  have l := ratio_slope (u' := (d * (2 * x ^ 1 * 1))) (v' := ((d * (c)⁻¹) * (2 * x ^ 1 * 1))) u0 v0
+      e0 (by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · first | ring1 | linear_combination (-2⁻¹) * l
+  · first | linear_combination (1) * (I.root ((a + (b * (x) ^ 2))) 2)⁻¹ * h5 |
+      linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * (x) ^ 2))) 2)⁻¹ * h5 |
+      (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * (x) ^ 2))) 2)⁻¹ * h5)
+
+theorem rule47_v2fractional_real : CRule.HoldsFX rule47.heads rule47 .real := by
+  refine ⟨by simp [Supported, rule47.heads], fun E _ => rule47_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule47] at hc hx ⊢
+  have hk : (∃ j : ℤ, ((2)⁻¹ : ℝ) = j) ∨ 0 < env "c" := by
+    obtain ⟨q1, q2, q3⟩ := hc
+    exact .inr (by
+      have h := positive_of_defined q1
+      slope_values [rule47] at h
+      exact h)
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨q1, q2, q3⟩ := hc
+  have e0 : (c + (d * (x) ^ 2)) = (c) * ((1 + ((d * (c)⁻¹) * (x) ^ 2))) := by
+    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+  have u0 : (c + (d * (x) ^ 2)) ≠ 0 := L.of_root_ne (by grind) (by grind)
+  exact defined_of_mul_or (L.root_pow _ _ (by grind) u0) hk e0
+
+theorem rule47_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule47.conditions rule47.body rule47.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule47] at hc'
+  simp only [rule47, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule47] at hv ⊢
+      try grind,
+      (((Varies.sq t).const_mul (c := ((env "d") * ((env "c"))⁻¹)) (by
+      slope_values [rule47] at hc
+      grind)).const_add (1)).congr fun v => by
+      slope_values [rule47] <;>
+      first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) |
+        (simp only [show ∀ z, (Interp.complex.withExt E).sin z = Complex.sin z from fun _ => rfl];
+          ring1)⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule47_v2fractional_complex : CRule.HoldsFX rule47.heads rule47 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule47.heads]) rule47_cut (.inl rfl)
+    fun E => rule47_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule47]))
 
 end OSR.Rubi.S1_1_2_3

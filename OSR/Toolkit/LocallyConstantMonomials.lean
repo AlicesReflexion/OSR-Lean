@@ -70,4 +70,19 @@ theorem monomial_slope {u v u' v' k y s x : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) 
   field_simp at this
   linear_combination this
 
+/-- A trinomial in a power of `x` varies where the power has a value. -/
+theorem varies_power_trinomial {E : Ext ℂ} {t n : ℂ} (a : ℂ) {b c : ℂ} (hn : n ≠ 0)
+    (h : b ≠ 0 ∨ c ≠ 0) (hd : ∀ᶠ v in 𝓝 t, (PowerExt.complexWith E).powDefined v n) :
+    Varies t fun v => a + b * (PowerExt.complexWith E).pow v n +
+      c * (PowerExt.complexWith E).pow v (2 * n) := by
+  have L := Laws.complexWith E
+  obtain ⟨k, hk⟩ := (varies_quadratic (varies_power hn hd)
+    (hd.mono fun v hv => (L.pow.deriv v n hv).differentiableAt) h).const_add a
+  have hg : ∀ᶠ v in 𝓝 t, a + b * (PowerExt.complexWith E).pow v n +
+      c * (PowerExt.complexWith E).pow v (2 * n) =
+      a + (b * (PowerExt.complexWith E).pow v n + c * (PowerExt.complexWith E).pow v n ^ 2) :=
+    hd.mono fun v hv => by rw [L.pow_two_mul hv, add_assoc]
+  exact ⟨k, (hk.and (nhdsWithin_le_nhds hg.eventually_nhds)).mono fun v hv =>
+    ⟨hv.1.1.congr_of_eventuallyEq hv.2, hv.1.2⟩⟩
+
 end OSR.Toolkit

@@ -66,7 +66,7 @@ def listRule13 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:13" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#13"
 
 /-- The heads `listRule13` uses, with their registered meanings. -/
-noncomputable def listRule13.heads : List OSR.HeadSem := [OSR.Heads.denominator]
+noncomputable def listRule13.heads : List OSR.HeadSem := []
 
 end
 

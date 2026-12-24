@@ -42,7 +42,10 @@ theorem listRule5_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
   have x2 : P.pow x (2 * n + -1) = P.pow x n * P.pow x (n + -1) := by
     rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
     ring
-  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by grind
+  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
+    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
+      hF.2.2 |
+      exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((4 * c)) * ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) =
       ((b + ((2 * c) * P.pow (x) (n)))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -53,8 +56,9 @@ theorem listRule5_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
     generalize P.pow x n = y, P.pow x (n + -1) = y' at *
     clear * - q2 q3 q4
     grind)
-  refine ⟨by grind, by grind, by linear_combination (p + -1 * K) * l, by linear_combination
-      (P.pow ((d * x)) (m)) * (I.ext.fn "Pq" [x]) * h5⟩
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · linear_combination (p + -1 * K) * l
+  · linear_combination (P.pow ((d * x)) (m)) * (I.ext.fn "Pq" [x]) * h5
 
 theorem listRule5_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     listRule5.conditions listRule5.body listRule5.offCutComplex := by
@@ -65,12 +69,11 @@ theorem listRule5_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerE
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [listRule5] at hv ⊢
-      try grind,
+      grind,
       (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
       slope_values [listRule5] at hv
       grind)).const_mul (c := (2 * (env "c"))) (by grind)).const_add ((env "b"))).congr fun v => by
-      slope_values [listRule5]
-      try ring⟩
+      slope_values [listRule5]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem listRule5_v2fractional_complex : CRule.HoldsFX listRule5.heads listRule5 .complex :=

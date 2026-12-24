@@ -19,6 +19,16 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
+/-- A fraction that is not an integer. -/
+theorem not_integer {x : 𝕜} (a b : ℤ) (hd : ¬b ∣ a) (hx : (b : 𝕜) * x = a) (n : ℤ) : x ≠ n := by
+  rintro rfl
+  exact hd ⟨n, by exact_mod_cast hx.symm⟩
+
+/-- The two cases of a power with a numerical exponent. -/
+theorem Laws.defined_of_or (L : Laws I P) {u p : 𝕜} (u0 : u ≠ 0)
+    (h : (∃ n : ℤ, p = n ∧ (n < 0 → ¬u = 0)) ∨ P.powDefined u p) : P.powDefined u p :=
+  h.elim (fun ⟨n, hn, _⟩ => hn ▸ L.pow.int_defined _ _ u0) id
+
 /-- `c ^ k u ^ (p - k) / (d ^ k v ^ (p - k)) v ^ p = u ^ p` with `d u = c v`. -/
 theorem Laws.ratio_over (L : Laws I P) {u v c d p K : 𝕜} {j : ℤ} (hK : K = j)
     (h1 : P.powDefined u p) (h2 : P.powDefined v p) (c0 : c ≠ 0) (d0 : d ≠ 0) (e : d * u = c * v) :

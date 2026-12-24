@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C1.S1_4_1.StatedLocallyConstantFactor
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantSquares
 
@@ -256,5 +257,33 @@ theorem rule47_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 theorem rule47_v2fractional_complex : CRule.HoldsFX rule47.heads rule47 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule47.heads]) rule47_cut (.inl rfl)
     fun E => rule47_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule47]))
+
+/-- A power of a constant sum over the power of a proportional one: every power of `c + d v` has a
+value where the one with the exponent `n` has it. -/
+theorem rule14_linear {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : PolyLaws I P) :
+    AntiderivRecHoldsF I P "x" rule14.conditions rule14.body rule14.result rule14.integrals := by
+  refine L.linear (by decide) fun env hc x hF => ?_
+  simp only [rule14, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hc hF ⊢
+  generalize env "u" = u, env "a" = a, env "b" = b, env "v" = v, env "m" = m, env "c" = c,
+      env "d" = d, env "n" = n at *
+  obtain ⟨-, hn⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := L.pow_of_nonint _ _ m hn h2
+  have p1 := L.alg.add (c + d * v) m n h3 h2
+  have h4 := L.pow_ne h3
+  refine ⟨p1.1, ⟨h1, h3, h4⟩, ?_⟩
+  rw [p1.2]
+  generalize P.pow (a + b * v) m = X
+  generalize P.pow (c + d * v) m = Y at *
+  generalize P.pow (c + d * v) n = Z
+  field_simp
+
+theorem rule14_fractional_real : rule14.HoldsF .real := rule14_linear PolyLaws.real
+
+theorem rule14_fractional_complex : rule14.HoldsF .complex := rule14_linear PolyLaws.complex
 
 end OSR.Rubi.S1_4_1
