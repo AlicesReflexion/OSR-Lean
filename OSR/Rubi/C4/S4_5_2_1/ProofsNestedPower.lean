@@ -175,7 +175,7 @@ theorem rule48_nondegenerate_corrected_reduction [CharZero 𝕜] (L : Laws I P) 
         rule48_nondegenerate_corrected.result rule48_nondegenerate_corrected.integrals := by
   refine L.reduction_factor (derivative% (Laws.factorRule rule48_nondegenerate_corrected)) rfl
       (by decide) fun env hc x hF _ => ?_
-  simp only [rule48_nondegenerate_corrected, rule48_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF,
+  simp only [rule48_nondegenerate_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF,
       DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
