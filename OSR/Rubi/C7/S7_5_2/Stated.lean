@@ -290,9 +290,13 @@ def rule19 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "x") (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "x")))) (.int (-1)))) (.app2 .root (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "x"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "a") (.var "x"))) (.int (-1)))) (.int 2))))]
   independent := ["a"]
   conditions := [.ne (.var "a") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 207757
   description := "RUBI 7.5.2 #17"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:17" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#17"
+
+/-- The heads `rule19` uses. -/
+noncomputable def rule19.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #18 -/
 def rule20 : CRule where
@@ -309,6 +313,9 @@ def rule20 : CRule where
   description := "RUBI 7.5.2 #18"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:18" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#18"
 
+/-- The heads `rule20` uses. -/
+noncomputable def rule20.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #19 -/
 def rule21 : CRule where
   id := "integration.rubi_7_5_2_r19"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:19"
@@ -321,6 +328,9 @@ def rule21 : CRule where
   priority := 207759
   description := "RUBI 7.5.2 #19"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:19" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#19"
+
+/-- The heads `rule21` uses. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #20 -/
 def rule22 : CRule where
@@ -335,6 +345,9 @@ def rule22 : CRule where
   description := "RUBI 7.5.2 #20"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:20" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#20"
 
+/-- The heads `rule22` uses. -/
+noncomputable def rule22.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #21 -/
 def rule23 : CRule where
   id := "integration.rubi_7_5_2_r21"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:21"
@@ -347,6 +360,9 @@ def rule23 : CRule where
   priority := 207761
   description := "RUBI 7.5.2 #21"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:21" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#21"
+
+/-- The heads `rule23` uses. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #22 -/
 def rule24 : CRule where
@@ -361,6 +377,9 @@ def rule24 : CRule where
   priority := 207762
   description := "RUBI 7.5.2 #22"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:22" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#22"
+
+/-- The heads `rule24` uses. -/
+noncomputable def rule24.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #23 -/
 def rule25 : CRule where
@@ -379,6 +398,9 @@ def rule25 : CRule where
   description := "RUBI 7.5.2 #23"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:23" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#23"
 
+/-- The heads `rule25` uses. -/
+noncomputable def rule25.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #24 -/
 def rule26 : CRule where
   id := "integration.rubi_7_5_2_r24"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:24"
@@ -391,6 +413,9 @@ def rule26 : CRule where
   priority := 207764
   description := "RUBI 7.5.2 #24"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:24" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#24"
+
+/-- The heads `rule26` uses. -/
+noncomputable def rule26.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #25 -/
 def rule27 : CRule where
@@ -405,6 +430,9 @@ def rule27 : CRule where
   description := "RUBI 7.5.2 #25"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:25" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#25"
 
+/-- The heads `rule27` uses. -/
+noncomputable def rule27.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #26 -/
 def rule28 : CRule where
   id := "integration.rubi_7_5_2_r26"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:26"
@@ -417,6 +445,9 @@ def rule28 : CRule where
   priority := 207766
   description := "RUBI 7.5.2 #26"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:26" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#26"
+
+/-- The heads `rule28` uses. -/
+noncomputable def rule28.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #27 -/
 def rule29 : CRule where
@@ -432,6 +463,9 @@ def rule29 : CRule where
   description := "RUBI 7.5.2 #27"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:27" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#27"
 
+/-- The heads `rule29` uses. -/
+noncomputable def rule29.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #28 -/
 def rule30 : CRule where
   id := "integration.rubi_7_5_2_r28"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:28"
@@ -445,6 +479,9 @@ def rule30 : CRule where
   priority := 207768
   description := "RUBI 7.5.2 #28"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:28" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#28"
+
+/-- The heads `rule30` uses. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #29 -/
 def rule31 : CRule where
@@ -460,6 +497,9 @@ def rule31 : CRule where
   description := "RUBI 7.5.2 #29"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:29" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#29"
 
+/-- The heads `rule31` uses. -/
+noncomputable def rule31.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #30 -/
 def rule32 : CRule where
   id := "integration.rubi_7_5_2_r30"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:30"
@@ -473,6 +513,9 @@ def rule32 : CRule where
   priority := 207770
   description := "RUBI 7.5.2 #30"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:30" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#30"
+
+/-- The heads `rule32` uses. -/
+noncomputable def rule32.heads : List OSR.HeadSem := []
 
 end
 
