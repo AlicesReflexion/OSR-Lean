@@ -35,49 +35,6 @@ noncomputable section
 namespace OSR.Rubi.S6_7_9
 
 section
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.IntegrationNum1.Helpers (migrated)
 
@@ -350,24 +307,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
 theorem rule8_real : rule8.Holds .real := by
   show AntiderivRecHolds Interp.real "x" rule8.conditions rule8.body rule8.result rule8.integrals
   intro env hc t hF
@@ -558,117 +497,6 @@ theorem rule16_real : rule16.Holds .real := by
     generalize Real.cosh (env "c" + env "d" * t) = C at *
     field_simp
     linear_combination (M*env "a"*env "b"/P) * hrel + (C*M/P) * hab
-
-theorem rule17_real : rule17.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule17.conditions rule17.body rule17.result rule17.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  rcases hk_m : intValue? (env "m") with _ | km
-  · exfalso; have h := hF.self_of_nhds; simp [rule17, Defined, eval, Interp.real, hk_m] at h
-  rcases hk_n : intValue? (env "n") with _ | kn
-  · exfalso; have h := hF.self_of_nhds; simp [rule17, Defined, eval, Interp.real, hk_m, hk_n] at h
-  have hkn : env "n" = (kn : ℝ) := (intValue?_eq _ _).1 hk_n
-  have n1 : intValue? (env "n" + 1) = some (kn + 1) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n2 : intValue? (env "n" + 2) = some (kn + 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n3 : intValue? (env "n" + -2) = some (kn - 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n4 : intValue? (env "n" - 2) = some (kn - 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n5 : intValue? (env "n" + -1 * 2) = some (kn - 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have hab : ¬ (env "a" ^ 2 + env "b" ^ 2 = 0) := by
-    have h := hc (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)) (by simp [rule17])
-    simpa [Cond.Holds, Defined, eval, Interp.real, i2, im1] using h
-  have hD0 : env "a" + env "b" * Real.sinh (env "c" + env "d" * t) ≠ 0 := by
-    have h := hF.self_of_nhds
-    simp [rule17, Defined, eval, Interp.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule17, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule17, Defined, eval, Interp.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, Fn.sech, Fn.csch, Fn.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    simp [rule17, Defined, eval, recEnv, Interp.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, Fn.sech, Fn.csch, Fn.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢
-    first | tauto | (trace_state; sorry)
-  · simp only [rule17, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have ht := hF.self_of_nhds
-    simp [rule17, Defined, eval, recEnv, Interp.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, Fn.sech, Fn.csch, Fn.coth, Real.tanh_eq_sinh_div_cosh] at ht hΦ1 hΦ2 ⊢
-    refine HasDerivAt.congr_deriv (by
-      first
-        | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
-        | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
-        | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
-    have hrel := Real.cosh_sq_sub_sinh_sq (env "c" + env "d" * t)
-    have hCne : Real.cosh (env "c" + env "d" * t) ≠ 0 := (Real.cosh_pos _).ne'
-    have hB : Real.cosh (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
-    simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
-    generalize Real.cosh (env "c" + env "d" * t) ^ kn = P at *
-    generalize (env "e" + env "f" * t) ^ km = M at *
-    generalize Real.sinh (env "c" + env "d" * t) = S at *
-    generalize Real.cosh (env "c" + env "d" * t) = C at *
-    field_simp
-    linear_combination (M*env "b"^2/P) * hrel
-
-theorem rule18_real : rule18.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule18.conditions rule18.body rule18.result rule18.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  rcases hk_m : intValue? (env "m") with _ | km
-  · exfalso; have h := hF.self_of_nhds; simp [rule18, Defined, eval, Interp.real, hk_m] at h
-  rcases hk_n : intValue? (env "n") with _ | kn
-  · exfalso; have h := hF.self_of_nhds; simp [rule18, Defined, eval, Interp.real, hk_m, hk_n] at h
-  have hkn : env "n" = (kn : ℝ) := (intValue?_eq _ _).1 hk_n
-  have n1 : intValue? (env "n" + 1) = some (kn + 1) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n2 : intValue? (env "n" + 2) = some (kn + 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n3 : intValue? (env "n" + -2) = some (kn - 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n4 : intValue? (env "n" - 2) = some (kn - 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have n5 : intValue? (env "n" + -1 * 2) = some (kn - 2) := (intValue?_eq _ _).2 (by rw [hkn]; push_cast; ring)
-  have hab : ¬ (env "a" ^ 2 + -env "b" ^ 2 = 0) := by
-    have h := hc (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rule18])
-    simpa [Cond.Holds, Defined, eval, Interp.real, i2, im1] using h
-  have hD0 : env "a" + env "b" * Real.cosh (env "c" + env "d" * t) ≠ 0 := by
-    have h := hF.self_of_nhds
-    simp [rule18, Defined, eval, Interp.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule18, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule18, Defined, eval, Interp.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, Fn.sech, Fn.csch, Fn.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    simp [rule18, Defined, eval, recEnv, Interp.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, Fn.sech, Fn.csch, Fn.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢
-    first | tauto | (trace_state; sorry)
-  · simp only [rule18, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have ht := hF.self_of_nhds
-    simp [rule18, Defined, eval, recEnv, Interp.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, Fn.sech, Fn.csch, Fn.coth, Real.tanh_eq_sinh_div_cosh] at ht hΦ1 hΦ2 ⊢
-    refine HasDerivAt.congr_deriv (by
-      first
-        | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
-        | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
-        | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
-    have hrel := Real.cosh_sq_sub_sinh_sq (env "c" + env "d" * t)
-    have hCne : Real.cosh (env "c" + env "d" * t) ≠ 0 := (Real.cosh_pos _).ne'
-    have hB : Real.sinh (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
-    simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
-    generalize Real.sinh (env "c" + env "d" * t) ^ kn = P at *
-    generalize (env "e" + env "f" * t) ^ km = M at *
-    generalize Real.sinh (env "c" + env "d" * t) = S at *
-    generalize Real.cosh (env "c" + env "d" * t) = C at *
-    field_simp
-    linear_combination (-M*env "b"^2/P) * hrel
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -2844,11 +2672,6 @@ theorem rule4_nondegenerate_complex : rule4_nondegenerate.Holds .complex := by
 end
 
 section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
@@ -3117,21 +2940,6 @@ theorem OSR.Rubi.S6_7_9.rule10_real : OSR.Rubi.S6_7_9.rule10.Holds .real :=
         | grind)
     OSR.Rubi.S6_7_9.rule10_nondegenerate_real
 
-theorem OSR.Rubi.S6_7_9.rule11_listRule11_real : OSR.Rubi.S6_7_9.rule11_listRule11.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule11_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule11_listRule11, OSR.Rubi.S6_7_9.rule11_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule11_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule12_listRule12_real : OSR.Rubi.S6_7_9.rule12_listRule12.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule12_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule12_listRule12, OSR.Rubi.S6_7_9.rule12_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule12_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule13_real : OSR.Rubi.S6_7_9.rule13.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule13_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule13, OSR.Rubi.S6_7_9.rule13_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule13_nondegenerate_real
-
 theorem OSR.Rubi.S6_7_9.rule14_listRule14_complex : OSR.Rubi.S6_7_9.rule14_listRule14.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_9.rule14_nondegenerate) rfl []
     (by simp [OSR.Rubi.S6_7_9.rule14_listRule14, OSR.Rubi.S6_7_9.rule14_nondegenerate]) (by simp)
@@ -3142,11 +2950,6 @@ theorem OSR.Rubi.S6_7_9.rule14_listRule14_real : OSR.Rubi.S6_7_9.rule14_listRule
     (by simp [OSR.Rubi.S6_7_9.rule14_listRule14, OSR.Rubi.S6_7_9.rule14_nondegenerate]) (by simp)
     OSR.Rubi.S6_7_9.rule14_nondegenerate_real
 
-theorem OSR.Rubi.S6_7_9.rule19_listRule19_real : OSR.Rubi.S6_7_9.rule19_listRule19.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule19_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule19_listRule19, OSR.Rubi.S6_7_9.rule19_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule19_nondegenerate_real
-
 theorem OSR.Rubi.S6_7_9.rule2_listRule2_complex : OSR.Rubi.S6_7_9.rule2_listRule2.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_9.rule2_nondegenerate) rfl []
     (by simp [OSR.Rubi.S6_7_9.rule2_listRule2, OSR.Rubi.S6_7_9.rule2_nondegenerate]) (by simp)
@@ -3156,11 +2959,6 @@ theorem OSR.Rubi.S6_7_9.rule2_listRule2_real : OSR.Rubi.S6_7_9.rule2_listRule2.H
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule2_nondegenerate) rfl []
     (by simp [OSR.Rubi.S6_7_9.rule2_listRule2, OSR.Rubi.S6_7_9.rule2_nondegenerate]) (by simp)
     OSR.Rubi.S6_7_9.rule2_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule20_listRule20_real : OSR.Rubi.S6_7_9.rule20_listRule20.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule20_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule20_listRule20, OSR.Rubi.S6_7_9.rule20_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule20_nondegenerate_real
 
 theorem OSR.Rubi.S6_7_9.rule23_listRule23_complex : OSR.Rubi.S6_7_9.rule23_listRule23.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_9.rule23_nondegenerate) rfl []

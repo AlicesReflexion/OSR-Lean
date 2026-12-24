@@ -758,6 +758,7 @@ BRANCH_CUTS = {
             (10, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
             (21, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
             (22, ["Add[1, Multiply[-1, Exp[Multiply[-2, Add[d, Multiply[e, x]]]]]]"]),
+            (26, ["Cosh[Add[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[-1, f, Pi], Power[Multiply[4, g], -1]]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
             (27, ["Cosh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
             (28, ["Sinh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
         )),
@@ -893,6 +894,11 @@ BRANCH_CUTS = {
         [], ["Multiply[Add[c, Multiply[d, Power[x, 2]]], Power[c, -1]]"],
         "EllipticF[ArcSin[w], 1/2] has a branch cut where 1 - w^2/2 = c/(c + d x^2) is a negative real "
         "number, and the integrand has a value there."),
+    "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:19": (
+        [], ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"],
+        "Hypergeometric2F1 has a branch cut where 1 - z is a negative real number or 0, for its last "
+        "argument z, and the integrand has a value where 1 - z < 0. For n <= 0 the function is a polynomial "
+        "in z, and the exclusion is not necessary."),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
     "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:31": (
         [], [_QUADRATIC_RATIO],
@@ -3389,7 +3395,7 @@ def open_math(t) -> dict:
         return {"kind": "OMV", "name": f"{t[1]}'"}
     return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
-               "Log": "ln"}[h], *args)
+               "Log": "ln", "Sinh": "sinh"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,

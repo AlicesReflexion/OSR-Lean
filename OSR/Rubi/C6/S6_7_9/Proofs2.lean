@@ -30,35 +30,6 @@ noncomputable section
 namespace OSR.Rubi.S6_7_9
 
 section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus Filter Topology
 
 theorem sourceComplexHyperbolic_sameIntegrand {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜)
@@ -149,36 +120,6 @@ theorem cothRatio (v : ℝ) (hv : Real.sinh v ≠ 0) :
   field_simp [Real.exp_ne_zero, denom] at hv ⊢
   ring_nf at hv ⊢
   all_goals grind
-
-theorem rule46_source_real : rule46_source.Holds .real := by
-  apply Toolkit.holds_of_pointwise_integrand Interp.real
-  intro env _ w hw
-  have i1 : intValue? (-1:ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  normalise [rule46_source, Defined, eval, Interp.real, i1] at hw ⊢
-  have ratio := cothRatio _ (by simpa using hw)
-  obtain ⟨denom, eq⟩ := ratio
-  rw [eq, Real.cosh_eq]
-  constructor
-  · intro h
-    apply denom
-    linarith
-  · simp only [neg_add_rev, sub_eq_add_neg]
-    ring
-
-theorem rule47_source_real : rule47_source.Holds .real := by
-  apply Toolkit.holds_of_pointwise_integrand Interp.real
-  intro env _ w hw
-  have i1 : intValue? (-1:ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  normalise [rule47_source, Defined, eval, Interp.real, i1] at hw ⊢
-  have ratio := cothRatio _ (by simpa using hw)
-  obtain ⟨denom, eq⟩ := ratio
-  rw [eq, Real.sinh_eq]
-  constructor
-  · intro h
-    apply denom
-    linarith
-  · simp only [neg_add_rev, sub_eq_add_neg]
-    ring
 
 end
 
@@ -407,15 +348,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
 theorem rule45_real : rule45.Holds .real := by
   show AntiderivRecHolds Interp.real "x" rule45.conditions rule45.body rule45.result rule45.integrals
   intro env hc t hF
@@ -499,24 +431,6 @@ theorem rule48_real : rule48.Holds .real := by
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
       | (trace_state; sorry)
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -1727,26 +1641,6 @@ end OSR.Rubi.S6_7_9
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S6_7_9.rule26_listRule26_real : OSR.Rubi.S6_7_9.rule26_listRule26.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule26_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule26_listRule26, OSR.Rubi.S6_7_9.rule26_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule26_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule27_listRule27_real : OSR.Rubi.S6_7_9.rule27_listRule27.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule27_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule27_listRule27, OSR.Rubi.S6_7_9.rule27_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule27_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule28_listRule28_real : OSR.Rubi.S6_7_9.rule28_listRule28.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule28_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule28_listRule28, OSR.Rubi.S6_7_9.rule28_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule28_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule29_listRule29_real : OSR.Rubi.S6_7_9.rule29_listRule29.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule29_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule29_listRule29, OSR.Rubi.S6_7_9.rule29_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule29_nondegenerate_real
-
 theorem OSR.Rubi.S6_7_9.rule30_complex : OSR.Rubi.S6_7_9.rule30.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_9.rule30_nondegenerate) rfl []
     (by simp [OSR.Rubi.S6_7_9.rule30, OSR.Rubi.S6_7_9.rule30_nondegenerate]) (by simp)
@@ -1756,26 +1650,6 @@ theorem OSR.Rubi.S6_7_9.rule30_real : OSR.Rubi.S6_7_9.rule30.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule30_nondegenerate) rfl []
     (by simp [OSR.Rubi.S6_7_9.rule30, OSR.Rubi.S6_7_9.rule30_nondegenerate]) (by simp)
     OSR.Rubi.S6_7_9.rule30_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule31_real : OSR.Rubi.S6_7_9.rule31.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule31_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule31, OSR.Rubi.S6_7_9.rule31_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule31_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule32_listRule32_real : OSR.Rubi.S6_7_9.rule32_listRule32.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule32_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule32_listRule32, OSR.Rubi.S6_7_9.rule32_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule32_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule33_listRule33_real : OSR.Rubi.S6_7_9.rule33_listRule33.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule33_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule33_listRule33, OSR.Rubi.S6_7_9.rule33_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule33_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule34_listRule34_real : OSR.Rubi.S6_7_9.rule34_listRule34.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule34_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule34_listRule34, OSR.Rubi.S6_7_9.rule34_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule34_nondegenerate_real
 
 theorem OSR.Rubi.S6_7_9.rule49_complex : OSR.Rubi.S6_7_9.rule49.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S6_7_9.rule49_nondegenerate) rfl []
