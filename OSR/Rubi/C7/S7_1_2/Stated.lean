@@ -148,9 +148,7 @@ def rule1 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.app1 .coth (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.var "x") (.pow (.var "b") (.int (-1))))))))]
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
+  conditions := [.ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 19696
   description := "RUBI 7.1.2 #1"

@@ -426,6 +426,15 @@ class CheckMine(unittest.TestCase):
                 "  id := \"b\" }\n\ntheorem rule1_real : x := y\ndef c := 1\n")
         self.assertEqual(check_mine.declared(text), {f"OSR.R.S1.{n}" for n in ("rule1", "b_nondegenerate", "rule1_real")})
 
+    def test_name_that_two_files_declare(self):
+        one = ("@[expose] public section\nnoncomputable section\n\nnamespace OSR.A\n\nsection\ntheorem x : p := q\nend\n"
+               "private theorem z : p := q\n@[simp] theorem y : p := q\nend OSR.A\ntheorem _root_.OSR.B.w : p := q\n")
+        two = "namespace OSR\nnamespace A\nprotected def y := 1\ntheorem z : p := q\nend A\ndef y := 1\nend OSR\n"
+        self.assertEqual(check_mine.declarations(one), {"OSR.A.x": 7, "OSR.A.y": 10, "OSR.B.w": 12})
+        self.assertEqual(check_mine.declarations(two), {"OSR.A.y": 3, "OSR.A.z": 4, "OSR.y": 6})
+        self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, {"one"}), [("OSR.A.y", "one", 10, "two", 3)])
+        self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, set()), [])
+
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
                          for i, m, d in (("r1", "P1", "a"), ("r1_nondegenerate", "P2", "a_n"), ("r1_x_y", "P3", "a_xy"),
