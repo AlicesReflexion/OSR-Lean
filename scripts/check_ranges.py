@@ -112,6 +112,16 @@ def is_int(u) -> bool:
     return abs(mp.im(u)) < TOL and near(mp.re(u), mp.nint(mp.re(u)))
 
 
+def fraction(u):
+    """The fraction that a value stands for, or None.  Samples are floating-point numbers, which cannot
+    show that a number is irrational.  Tested is that u is real and a fraction with a denominator of at
+    most 1000, up to rounding; the parameters are multiples of 1/2, or follow from such numbers."""
+    if abs(mp.im(u)) > TOL:
+        return None
+    q = fractions.Fraction(mp.nstr(mp.re(u), 25)).limit_denominator(1000)
+    return q if near(u, mp.mpf(q.numerator) / q.denominator) else None
+
+
 def slit(u) -> bool:
     return mp.re(u) > TOL or abs(mp.im(u)) > TOL
 
@@ -250,12 +260,9 @@ def exp_integral_ei(z, D: Domain):
 
 
 def fraction_part(name: str, z):
-    """Numerator[z] or Denominator[z], which have a value only where z is rational.  The samples are
-    fractions with small denominators, so a value without one counts as irrational."""
-    if abs(mp.im(z)) > TOL:
-        raise NoValue
-    q = fractions.Fraction(mp.nstr(mp.re(z), 25)).limit_denominator(1000)
-    if not near(z, mp.mpf(q.numerator) / q.denominator):
+    """Numerator[z] or Denominator[z], which have a value only where z is rational (see `fraction`)."""
+    q = fraction(z)
+    if q is None:
         raise NoValue
     return mp.mpf(q.numerator if name == "Numerator" else q.denominator)
 
@@ -343,7 +350,7 @@ def holds(c, env, D: Domain) -> bool:
     u, v = us[0], us[-1]
     return {"ne": lambda: not near(u, v), "eq": lambda: near(u, v), "gt": lambda: D.lt(v, u),
             "ge": lambda: D.lt(v, u) or near(u, v), "int": lambda: is_int(u), "nint": lambda: not is_int(u),
-            "rat": lambda: True, "nrat": lambda: False, "defined": lambda: True}[c[0]]()
+            "rat": lambda: fraction(u) is not None, "nrat": lambda: fraction(u) is None, "defined": lambda: True}[c[0]]()
 
 
 def formula(d, env, points, holes, D: Domain) -> bool | None:
