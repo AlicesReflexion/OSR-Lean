@@ -31,6 +31,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 noncomputable section
@@ -2136,4 +2137,67 @@ theorem rule29_old_fractional_complex : rule29_old.HoldsF .complex := rule29_old
 
 end
 
+end OSR.Rubi.S1_2_1_3
+
+namespace OSR.Rubi.S1_2_1_3
+section
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule36_reduction [CharZero 𝕜] (L : Laws I P) (E : RootEdge I) :
+    AntiderivRecHoldsF I P "x" rule36.conditions rule36.body rule36.result
+      rule36.integrals := by
+  refine L.reduction_near (derivative% rule36) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule36,
+    Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, Smooth, List.map_cons,
+    List.map_nil] at hc hF hN ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "m" = m, env "n" = n at *
+  obtain ⟨hq, ⟨k, rfl⟩, -, -, hd, he, -, -, -, hc0⟩ := hc
+  obtain ⟨⟨H1, H2⟩, H3⟩ := hF
+  have hv := L.pow.ne_zero _ _ H1
+  have hf : a + b * x + c * x ^ 2 = (d + e * x) * (a * d⁻¹ + c * x * e⁻¹) := by
+    field_simp
+    linear_combination (-x) * hq
+  have hl : a * d⁻¹ + c * x * e⁻¹ ≠ 0 := by
+    intro h
+    by_cases hD : b ^ 2 - 4 * a * c = 0
+    · have h1 : (c * d ^ 2 - a * e ^ 2) ^ 2 = 0 := by
+        linear_combination d ^ 2 * e ^ 2 * hD + (c * d ^ 2 + a * e ^ 2 + b * d * e) * hq
+      have h2 : c * d ^ 2 - a * e ^ 2 = 0 := pow_eq_zero_iff two_ne_zero |>.1 h1
+      have h3 : a * e + c * x * d = 0 := by
+        field_simp at h
+        linear_combination h
+      exact mul_ne_zero (mul_ne_zero hc0 hd) hv (by linear_combination h2 + e * h3)
+    · exact E.quadratic a b c x (hN.mono fun v hv => hv.2) hD (by rw [hf, h, mul_zero])
+  have hQ : a + b * x + c * x ^ 2 ≠ 0 := hf ▸ mul_ne_zero hv hl
+  have hp1 := L.int_pow (v := d + e * x) (e := (k : 𝕜)) (r := (d + e * x) ^ k) k hv
+    (by push_cast; ring) rfl
+  have hp2 := L.int_pow (v := a * d⁻¹ + c * x * e⁻¹) (e := -1 * (k : 𝕜))
+    (r := (a * d⁻¹ + c * x * e⁻¹) ^ (-k)) (-k) hl (by push_cast; ring) rfl
+  have hp3 := L.half_pow (v := a + b * x + c * x ^ 2) (e := (k : 𝕜) + 1 * 2⁻¹)
+    (r := I.root (a + b * x + c * x ^ 2) 2 *
+      ((d + e * x) ^ k * (a * d⁻¹ + c * x * e⁻¹) ^ k)) k (L.root_pow _ _ H3 hQ)
+    (by push_cast; ring) (by rw [← mul_zpow, ← hf])
+  have hz : (a * d⁻¹ + c * x * e⁻¹) ^ (-k) * (a * d⁻¹ + c * x * e⁻¹) ^ k = 1 := by
+    rw [← zpow_add₀ hl, neg_add_cancel, zpow_zero]
+  refine ⟨by tauto, ?_⟩
+  rw [hp1.2, hp2.2, hp3.2]
+  linear_combination ((d + e * x) ^ k * P.pow (f + g * x) n * I.root (a + b * x + c * x ^ 2) 2) * hz
+
+theorem rule36_fractional_real : rule36.HoldsF .real :=
+  rule36_reduction Laws.real .real
+
+theorem rule36_fractional_complex : rule36.HoldsF .complex :=
+  rule36_reduction Laws.complex .complex
+
+end
+
+end
 end OSR.Rubi.S1_2_1_3
