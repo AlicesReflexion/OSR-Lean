@@ -2675,3 +2675,5 @@ integration.rubi_9_3_r24	pattern	NeQ[F, 1]; Defined[Log[F]]	-	-	The result divid
 integration.rubi_9_3_r24	added	Defined[Log[F]]	has no value	yes	Over R, F^v has a value for F < 0 where v is a constant integer, but ln(F) has none.
 integration.rubi_9_3_r25	pattern	Defined[Sqrt[F]]	-	-	The formula also holds for m = 0 and for F = 1.
 integration.rubi_9_3_r25	added	Defined[Sqrt[F]]	has no value	has no value	For a negative real F, F^v has a value where v is a constant integer, but F^y has values at integers y only, so the integral on the right has no value.
+integration.rubi_9_3_r8	pattern	-	-	-	The formula also holds for m = 0.
+integration.rubi_9_3_r9	pattern	-	-	-	The formula also holds for m = 0 and for n = 0.

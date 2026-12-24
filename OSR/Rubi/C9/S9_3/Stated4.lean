@@ -112,8 +112,7 @@ def rule7 : CRule where
   result := (.app2 .mul (.app2 .mul (.var "q") (.pow (.fn "y" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))
   independent := ["q", "m"]
   conditions := [.ne (.var "m") (.int (-1)),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0)]
+    .ne (.var "q") (.int 0)]
   priority := 208145
   description := "RUBI 9.3 #8"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:8" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#8"
@@ -129,9 +128,7 @@ def rule8 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.var "q") (.pow (.fn "y" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1)))) (.pow (.fn "z" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))
   independent := ["q", "n", "m"]
   conditions := [.ne (.var "m") (.int (-1)),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "q") (.int 0)]
   priority := 208146
   description := "RUBI 9.3 #9"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:9" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#9"
