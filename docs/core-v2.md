@@ -280,6 +280,15 @@ constant has a nonzero derivative at the other points near each point (`Varies.o
 `frequently_mem_Ioo` and `frequently_lt` give an interval that remains (`OSR/Toolkit/Nonconstant`). The
 condition is sufficient, not necessary: the rule also holds for a constant `u` whose value is not left out.
 
+**Rules that integrate `u(y)` for a function `y` of `x`.** RUBI's rule for `∫ (f' g + f g') u(f g) dx` gives
+`∫ u(t) dt` at `t = f g`. The integrand can have values at points where `u` has none beside `f g`: with
+`u(y) = √y` and `f g = x²` at `x = 0`, the integral on the right has no value for `y < 0`, so there is no
+antiderivative near `y = 0`. The condition is `osr1#interior[u, y]` (`OSR/Heads/Interior`): near a point near which
+`u(y(x))` has values, `u` has values near `y(x)`. If powers of `f` and `g` occur, the condition can't name `y`,
+because predicates read integer exponents only. There it is `osr1#open[u]`, `u` is defined near every point where
+it is defined, or the derivative of `y` is not 0 (`osr1#apart`), which implies the same
+(`OSR/Toolkit/SubstitutionInterior`).
+
 ### The condition "has a value"
 
 `Cond.defined a` (`osr1#defined(a)`) says that `a` is defined, and nothing about
@@ -639,6 +648,7 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 `OSR/Heads/Comparison` (`osr1#agree`, `osr1#apart`, `osr1#above`,
 `osr1#differentiable`, `osr1#piecewiseLinear`),
 `OSR/Heads/Nonconstant` (`osr1#nonconstant`, provisional name),
+`OSR/Heads/Interior` (`osr1#interior`, `osr1#open`, provisional names),
 `OSR/Heads/Gamma` (`hypergeo0#gamma`), `OSR/Heads/RePolyLog`
 (`osr1#re_polylog`, provisional name). In exported conditions:
 `osr1#off_cut_real_thin` (provisional name; `CRule.OffCutThinReal`, `<rule>_offCutThin_real`): points left

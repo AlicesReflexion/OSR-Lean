@@ -28,13 +28,13 @@ def ratioExchanged : Expr := (.app2 .mul (.app2 .mul (.bind ⟨"calculus1", "dif
 
 /-- `rule8` where `b u / (b u - a v)` is positive. -/
 def rule8_positive : CRule := {rule8 with
-  id := rule8.id ++ "_positive_ratio"
+  id := rule8.id ++ "_positive"
   conditions := rule8.conditions ++ [.pred ⟨"osr1", "above"⟩ "x" (.args [ratio, .int 0]) (.args [])]
   offCutComplex := []}
 
 /-- `rule8` where `b u / (b u - a v)` is negative: there `b u / (a v)` is positive. -/
 def rule8_negative : CRule := {rule8 with
-  id := rule8.id ++ "_negative_ratio"
+  id := rule8.id ++ "_negative"
   result := .app2 .mul (.app2 .mul (.pow (.fn "v" (.args [.var "x"])) (.var "n")) (.pow (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [.var "x"]))]) (.args [.var "x"])) (.var "n")) (.int (-1))))
     (.head ⟨"rubi1", "Hypergeometric2F1"⟩ (.args [.int 1, .app2 .mul (.int (-1)) (.var "n"),
       .app2 .add (.app2 .mul (.int (-1)) (.var "n")) (.int 1),
@@ -45,14 +45,14 @@ def rule8_negative : CRule := {rule8 with
 
 /-- `rule17` where `b u / (b u - a v)` is positive. -/
 def rule17_positive : CRule := {rule17 with
-  id := rule17.id ++ "_positive_ratio"
+  id := rule17.id ++ "_positive"
   conditions := rule17.conditions ++ [.pred ⟨"osr1", "above"⟩ "x" (.args [ratio, .int 0]) (.args [])]
   offCutComplex := []}
 
 /-- `rule17` with `u` and `v` exchanged, where `b u / (b u - a v)` is negative: there `a v / (a v - b u)` is
 positive. -/
 def rule17_negative : CRule := {rule17 with
-  id := rule17.id ++ "_negative_ratio"
+  id := rule17.id ++ "_negative"
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.fn "v" (.args [(.var "x")])) (.var "n")) (.pow (.fn "u" (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")]))) (.pow (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "u" (.args [(.var "x")])))) (.int (-1)))) (.var "n"))) (.int (-1)))) (.head ⟨"rubi1", "Hypergeometric2F1"⟩ (.args [(.app2 .mul (.int (-1)) (.var "n")), (.app2 .add (.var "m") (.int 1)), (.app2 .add (.var "m") (.int 2)), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "u" (.args [(.var "x")]))) (.pow (.app2 .add (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.fn "v" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "u" (.args [(.var "x")])))) (.int (-1))))])))
   conditions := rule17.conditions.take 2 ++ [.or (.nint (.var "m")) (.gt (.app2 .add (.var "m") (.int 1)) (.int 0)),
     .pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [.var "x"]))]) (.args [.var "x"])) (.fn "v" (.args [.var "x"]))), (.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [.var "x"]))]) (.args [.var "x"])) (.fn "u" (.args [.var "x"])))]) (.args []),
