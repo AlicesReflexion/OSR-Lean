@@ -80,17 +80,11 @@ def rule5 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "f") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))) (.var "q"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))))]
   independent := ["f", "m", "e", "n", "q", "a", "b", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .nint (.var "m"),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "f") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "f"))),
+    .ne (.var "f") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 202814
   description := "RUBI 1.2.3.4 #5"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:5" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#5"
@@ -106,16 +100,11 @@ def rule6 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "f") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))))]
   independent := ["f", "m", "e", "n", "q", "a", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .nint (.var "m"),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "f") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "f"))),
+    .ne (.var "f") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 202815
   description := "RUBI 1.2.3.4 #6"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:6" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#6"
@@ -907,17 +896,10 @@ def rule111 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "f") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "mn")))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p"))))]
   independent := ["f", "m", "d", "e", "mn", "q", "a", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "mn")),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "mn") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "f"))),
+    .ne (.var "f") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 202918
   description := "RUBI 1.2.3.4 #99"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:99" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#99"
@@ -959,18 +941,11 @@ def rule114 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "f") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.var "p"))))]
   independent := ["f", "m", "d", "e", "n", "q", "a", "b", "mn", "c", "p"]
-  conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "f"))),
+    .ne (.var "f") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 202921
   description := "RUBI 1.2.3.4 #102"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:102" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#102"

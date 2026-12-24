@@ -25,12 +25,9 @@ def rule13 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sech (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p"))))]
   independent := ["e", "m", "a", "b", "c", "d", "n", "p"]
   conditions := [.int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "e"))),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 206760
   description := "RUBI 6.5.11 #13"
   provenance := migrated "rubi:6 Hyperbolic functions/6.5 Hyperbolic secant/6.5.11 (e x)^m (a+b sech(c+d x^n))^p:13" "6 Hyperbolic functions/6.5 Hyperbolic secant/6.5.11 (e x)^m (a+b sech(c+d x^n))^p.m#13"
@@ -47,12 +44,9 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csch (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p"))))]
   independent := ["e", "m", "a", "b", "c", "d", "n", "p"]
   conditions := [.int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "e"))),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 206761
   description := "RUBI 6.5.11 #14"
   provenance := migrated "rubi:6 Hyperbolic functions/6.5 Hyperbolic secant/6.5.11 (e x)^m (a+b sech(c+d x^n))^p:14" "6 Hyperbolic functions/6.5 Hyperbolic secant/6.5.11 (e x)^m (a+b sech(c+d x^n))^p.m#14"
