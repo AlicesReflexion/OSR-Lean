@@ -25,7 +25,7 @@ theorem rule9_corrected_v2fractional_real : CRule.HoldsFX rule9_corrected.heads 
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc ⊢
   generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "c" = c, env "p" = p at *
   generalize (Interp.real.withExt E).ext.fn "k" [p] = k at *
-  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc ⊢
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc ⊢
   obtain ⟨c0, c1, c2, c3, c4⟩ := hc
   refine ⟨Real.exp (0), .of_forall fun x hF => ?_⟩
   try casesm* _ ∧ _

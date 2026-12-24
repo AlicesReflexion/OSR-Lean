@@ -25,7 +25,7 @@ theorem listRule1_corrected_v2fractional_real : CRule.HoldsFX listRule1_correcte
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
   generalize env "b" = b, env "n" = n, env "p" = p at *
   generalize (Interp.real.withExt E).ext.fn "k" [p] = k at *
-  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
   have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption

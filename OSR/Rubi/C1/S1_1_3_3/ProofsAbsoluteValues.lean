@@ -25,7 +25,7 @@ theorem rule73_corrected_v2fractional_real : CRule.HoldsFX rule73_corrected.head
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
   generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "mn" = mn, env "q" = q at *
   generalize (Interp.real.withExt E).ext.fn "k" [q] = k at *
-  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   have c0 := hc
   subst c0
   try casesm* _ ∧ _
@@ -106,7 +106,7 @@ theorem listRule57_corrected_v2fractional_real : CRule.HoldsFX listRule57_correc
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc ⊢
   generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "mn" = mn, env "q" = q at *
   generalize (Interp.real.withExt E).ext.fn "k" [q] = k at *
-  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc ⊢
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc ⊢
   obtain ⟨c0, c1, c2⟩ := hc
   subst c0
   refine ⟨Real.exp (0), .of_forall fun x hF => ?_⟩

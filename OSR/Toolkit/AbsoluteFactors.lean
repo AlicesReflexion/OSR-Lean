@@ -177,9 +177,9 @@ theorem quadratic_by_roots {a b c S X : ℝ} (hS : S ^ 2 = b ^ 2 - 4 * a * c) (h
       (-((b + S) * (b + S)⁻¹) - 2 * c * X * (b + S)⁻¹) * hv
   rw [e, h]; field_simp
 
-theorem realWith_pow (E : Ext ℝ) (u p : ℝ) : (PowerExt.realWith E).pow u p = u ^ p := rfl
+theorem realWith_pow_eq (E : Ext ℝ) (u p : ℝ) : (PowerExt.realWith E).pow u p = u ^ p := rfl
 
-theorem realWith_powDefined (E : Ext ℝ) (u p : ℝ) :
+theorem realWith_powDefined_iff (E : Ext ℝ) (u p : ℝ) :
     (PowerExt.realWith E).powDefined u p ↔ 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, p = k :=
   real_powDefined_iff u p
 

@@ -25,7 +25,7 @@ theorem rule86_corrected_v2fractional_real : CRule.HoldsFX rule86_corrected.head
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
   generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "n" = n, env "a" = a, env "c" = c, env "p" = p at *
   generalize (Interp.real.withExt E).ext.fn "k" [p] = k at *
-  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   obtain ⟨c0, c1, c2⟩ := hc
   try casesm* _ ∧ _
   obtain ⟨s0, hs0⟩ := rpow_near (q := fun x => a + c * x ^ 2) (p := p) (t := t)
