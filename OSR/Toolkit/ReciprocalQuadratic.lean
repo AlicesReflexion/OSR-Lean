@@ -29,7 +29,7 @@ theorem zpow_even {t : 𝕜} (t0 : t ≠ 0) (k : ℤ) : t ^ (2 * k + 2) = (t ^ k
   rw [h, zpow_add_one₀ t0, zpow_add_one₀ t0, zpow_add₀ t0]
   ring
 
-theorem zpow_odd {t : 𝕜} (t0 : t ≠ 0) (k : ℤ) : t ^ (2 * k + 1) = (t ^ (k - 1)) ^ 2 * t ^ 3 := by
+theorem zpow_odd_cube {t : 𝕜} (t0 : t ≠ 0) (k : ℤ) : t ^ (2 * k + 1) = (t ^ (k - 1)) ^ 2 * t ^ 3 := by
   have h : 2 * k + 1 = k - 1 + (k - 1) + 1 + 1 + 1 := by ring
   rw [h, zpow_add_one₀ t0, zpow_add_one₀ t0, zpow_add_one₀ t0, zpow_add₀ t0]
   ring

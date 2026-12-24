@@ -32,15 +32,15 @@ theorem rule19_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have hy : I.rootDefined (env "d" + env "e" * t ^ 2) 2 := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arcsin (env "c" * t)) (env "n") := by tauto
   have Y0 : (env "d" + env "e" * t ^ 2) ≠ 0 := ic.quadratic_ne he d1 (hF.mono fun v hv => by tauto)
-  have H := Weight.arcsin L ic he (hF.mono fun v hv => by tauto) (Y0) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arcsin L ic he (hF.mono fun v hv => by tauto) (Y0) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 2) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have D := (H.lower_root (m₁ := env "m" + 1) (n₀ := env "n" + -1 * 1) hx hy hw rfl (by ring)).mul_const ((env "f" * (env "m" + 2))⁻¹)
   refine ⟨fun v => P.pow (env "f" * v) (env "m" + 1) * I.root (env "d" + env "e" * v ^ 2) 2 * P.pow (env "a" + env "b" * I.fn .arcsin (env "c" * v)) (env "n") * (env "f" * (env "m" + 2))⁻¹,
     fun v => (-1 * env "b" * env "c" * env "n" * (env "f" * (env "m" + 2))⁻¹) * (I.root (env "d" + env "e" * v ^ 2) 2 * (I.root (1 + -1 * env "c" ^ 2 * v ^ 2) 2)⁻¹),
@@ -86,15 +86,15 @@ theorem rule20_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have hy : I.rootDefined (env "d" + env "e" * t ^ 2) 2 := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccos (env "c" * t)) (env "n") := by tauto
   have Y0 : (env "d" + env "e" * t ^ 2) ≠ 0 := ic.quadratic_ne he d1 (hF.mono fun v hv => (ic.arccos_iff _).1 (by tauto))
-  have H := Weight.arccos L ic he (hF.mono fun v hv => by tauto) (Y0) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arccos L ic he (hF.mono fun v hv => by tauto) (Y0) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 2) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have D := (H.lower_root (m₁ := env "m" + 1) (n₀ := env "n" + -1 * 1) hx hy hw rfl (by ring)).mul_const ((env "f" * (env "m" + 2))⁻¹)
   refine ⟨fun v => P.pow (env "f" * v) (env "m" + 1) * I.root (env "d" + env "e" * v ^ 2) 2 * P.pow (env "a" + env "b" * I.fn .arccos (env "c" * v)) (env "n") * (env "f" * (env "m" + 2))⁻¹,
     fun v => ((-(-1 * env "b" * env "c" * env "n" * (env "f" * (env "m" + 2))⁻¹))) * (I.root (env "d" + env "e" * v ^ 2) 2 * (I.root (1 + -1 * env "c" ^ 2 * v ^ 2) 2)⁻¹),
@@ -139,16 +139,16 @@ theorem rule23_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have hx : P.powDefined (env "f" * t) (env "m") := by tauto
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arcsin (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 2 * env "p" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hy (-1) (by push_cast; ring : env "p" + -1 * 1 = _)).1
-  have p3 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hy (-1) (by push_cast; ring : env "p" + -1 * 1 = _)).1
+  have p3 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have p4 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p4
   have p5 := H.pow_all (env "p" + -1 * 1 * 2⁻¹)
@@ -199,16 +199,16 @@ theorem rule23_listRule19_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc 
   have hx : P.powDefined (env "f" * t) (env "m") := by tauto
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arcsin (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 2 * env "p" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hy (-1) (by push_cast; ring : env "p" + -1 * 1 = _)).1
-  have p3 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hy (-1) (by push_cast; ring : env "p" + -1 * 1 = _)).1
+  have p3 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have p4 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p4
   have p5 := H.pow_all (env "p" + -1 * 1 * 2⁻¹)
@@ -259,16 +259,16 @@ theorem rule24_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have hx : P.powDefined (env "f" * t) (env "m") := by tauto
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccos (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 2 * env "p" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hy (-1) (by push_cast; ring : env "p" + -1 * 1 = _)).1
-  have p3 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hy (-1) (by push_cast; ring : env "p" + -1 * 1 = _)).1
+  have p3 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have p4 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p4
   have p5 := H.pow_all (env "p" + -1 * 1 * 2⁻¹)
@@ -319,17 +319,17 @@ theorem rule25_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have hx : P.powDefined (env "f" * t) (env "m") := by tauto
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arcsin (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hx 2 (by push_cast; ring : env "m" + 2 = _)).1
-  have p3 := (Weight.shift L hy 1 (by push_cast; ring : env "p" + 1 = _)).1
-  have p4 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hx 2 (by push_cast; ring : env "m" + 2 = _)).1
+  have p3 := (InverseWeight.shift L hy 1 (by push_cast; ring : env "p" + 1 = _)).1
+  have p4 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have p5 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p5
   have p6 := H.pow_all (env "p" + 1 * 2⁻¹)
@@ -381,17 +381,17 @@ theorem rule26_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have hx : P.powDefined (env "f" * t) (env "m") := by tauto
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccos (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have f0 : env "f" ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hx)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "m" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
-  have p1 := (Weight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
-  have p2 := (Weight.shift L hx 2 (by push_cast; ring : env "m" + 2 = _)).1
-  have p3 := (Weight.shift L hy 1 (by push_cast; ring : env "p" + 1 = _)).1
-  have p4 := (Weight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
+  have p1 := (InverseWeight.shift L hx 1 (by push_cast; ring : env "m" + 1 = _)).1
+  have p2 := (InverseWeight.shift L hx 2 (by push_cast; ring : env "m" + 2 = _)).1
+  have p3 := (InverseWeight.shift L hy 1 (by push_cast; ring : env "p" + 1 = _)).1
+  have p4 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "n" + -1 * 1 = _)).1
   have p5 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p5
   have p6 := H.pow_all (env "p" + 1 * 2⁻¹)

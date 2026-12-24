@@ -18,7 +18,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 /-- What the integrand gives at a point `t`. -/
-structure Weight (I : Interp 𝕜) (P : PowerExt I) (W : 𝕜 → 𝕜) (d e q w t : 𝕜) : Prop where
+structure InverseWeight (I : Interp 𝕜) (P : PowerExt I) (W : 𝕜 → 𝕜) (d e q w t : 𝕜) : Prop where
   laws : Laws I P
   scale : e = q * d
   d_ne : d ≠ 0
@@ -27,7 +27,7 @@ structure Weight (I : Interp 𝕜) (P : PowerExt I) (W : 𝕜 → 𝕜) (d e q w
   ne_W : W t ≠ 0
   deriv : HasDerivAt W (w * (I.root (1 + q * t ^ 2) 2)⁻¹) t
 
-namespace Weight
+namespace InverseWeight
 
 variable {W : 𝕜 → 𝕜} {d e q w t f m n p : 𝕜}
 
@@ -45,7 +45,7 @@ theorem slope_quadratic {a b : 𝕜} (h : a + b * t ^ 2 ≠ 0) :
   ⟨h, (((hasDerivAt_pow 2 t).const_mul b).const_add a).congr_deriv (by simp; field_simp)⟩
 
 section
-variable (H : Weight I P W d e q w t)
+variable (H : InverseWeight I P W d e q w t)
 include H
 
 theorem root_ne : I.root (1 + q * t ^ 2) 2 ≠ 0 := fun h => H.ne (by rw [← H.laws.root_sq _ H.root, h]; ring)
@@ -94,7 +94,7 @@ end
 `F = (f x)^m (d + e x²)^p W^n`, `φ = (d + e x²)^p / (1 + q x²)^p`. -/
 
 section
-variable {m₀ m₁ m₂ p₀ p₁ p' n₀ n₁ : 𝕜} (H : Weight I P W d e q w t)
+variable {m₀ m₁ m₂ p₀ p₁ p' n₀ n₁ : 𝕜} (H : InverseWeight I P W d e q w t)
 include H
 
 theorem lower_p (hx : P.powDefined (f * t) m) (hY : P.powDefined (d + e * t ^ 2) p) (hW : P.powDefined (W t) n)
@@ -405,7 +405,7 @@ theorem raise_n_root [CharZero 𝕜] (hx : P.powDefined (f * t) m) (hY : I.rootD
 
 end
 
-end Weight
+end InverseWeight
 
 /-- `d + e x²` with `e = -c² d` is not 0 where `arcsin(c x)` is defined around the point. -/
 theorem _root_.OSR.FractionalPower.InvCalc.quadratic_ne (ic : InvCalc I) {c d e t : 𝕜} (he : c ^ 2 * d + e = 0)
@@ -418,10 +418,10 @@ theorem _root_.OSR.FractionalPower.InvCalc.quadratic_ne (ic : InvCalc I) {c d e 
   exact mul_ne_zero d0 h0
 
 /-- The weight for `W = a + b arcsin(c x)`. -/
-theorem Weight.arcsin (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he : c ^ 2 * d + e = 0)
+theorem InverseWeight.arcsin (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he : c ^ 2 * d + e = 0)
     (hN : ∀ᶠ v in 𝓝 t, I.fnDefined .arcsin (c * v)) (hY : d + e * t ^ 2 ≠ 0)
     (hW : a + b * I.fn .arcsin (c * t) ≠ 0) :
-    Weight I P (fun v => a + b * I.fn .arcsin (c * v)) d e (-1 * c ^ 2) (b * c) t := by
+    InverseWeight I P (fun v => a + b * I.fn .arcsin (c * v)) d e (-1 * c ^ 2) (b * c) t := by
   have he' : e = -1 * c ^ 2 * d := by linear_combination he
   have hr : (1 : 𝕜) + -1 * c ^ 2 * t ^ 2 = 1 - (c * t) ^ 2 := by ring
   have h0 : 1 - (c * t) ^ 2 ≠ 0 := by
@@ -436,10 +436,10 @@ theorem Weight.arcsin (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he :
       |>.const_add a).congr_deriv (by ring)
 
 /-- The weight for `W = a + b arccos(c x)`. -/
-theorem Weight.arccos (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he : c ^ 2 * d + e = 0)
+theorem InverseWeight.arccos (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he : c ^ 2 * d + e = 0)
     (hN : ∀ᶠ v in 𝓝 t, I.fnDefined .arccos (c * v)) (hY : d + e * t ^ 2 ≠ 0)
     (hW : a + b * I.fn .arccos (c * t) ≠ 0) :
-    Weight I P (fun v => a + b * I.fn .arccos (c * v)) d e (-1 * c ^ 2) (-(b * c)) t := by
+    InverseWeight I P (fun v => a + b * I.fn .arccos (c * v)) d e (-1 * c ^ 2) (-(b * c)) t := by
   have he' : e = -1 * c ^ 2 * d := by linear_combination he
   have hr : (1 : 𝕜) + -1 * c ^ 2 * t ^ 2 = 1 - (c * t) ^ 2 := by ring
   replace hN := hN.mono fun v hv => (ic.arccos_iff _).1 hv
@@ -455,9 +455,9 @@ theorem Weight.arccos (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he :
       |>.const_add a).congr_deriv (by ring)
 
 /-- The weight for `W = a + b arcsinh(c x)`. -/
-theorem Weight.arcsinh (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he : e = c ^ 2 * d)
+theorem InverseWeight.arcsinh (L : Laws I P) (ic : InvCalc I) {a b c d e t : 𝕜} (he : e = c ^ 2 * d)
     (hN : I.fnDefined .arcsinh (c * t)) (hY : d + e * t ^ 2 ≠ 0) (hW : a + b * I.fn .arcsinh (c * t) ≠ 0) :
-    Weight I P (fun v => a + b * I.fn .arcsinh (c * v)) d e (c ^ 2) (b * c) t := by
+    InverseWeight I P (fun v => a + b * I.fn .arcsinh (c * v)) d e (c ^ 2) (b * c) t := by
   have hr : (1 : 𝕜) + c ^ 2 * t ^ 2 = 1 + (c * t) ^ 2 := by ring
   obtain ⟨h1, h2⟩ := ic.arcsinh_root _ hN
   refine ⟨L, he, ?_, hr ▸ h1, hr ▸ h2, hW, ?_⟩

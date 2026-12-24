@@ -269,7 +269,7 @@ theorem rule19_subst [CharZero 𝕜] (L : Laws I P) (_ : PowerReciprocal P) (hM 
   have eU2 : (env "d" + env "e" * t ^ 2) ^ (k - 1) = (env "e" + env "d" * (t ^ 2)⁻¹) ^ (k - 1) * (t ^ (k - 1)) ^ 2 := by
     rw [eU, mul_zpow, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm (k - 1)]
   rw [eU2] at pU
-  have hT := zpow_odd t0 k
+  have hT := zpow_odd_cube t0 k
   have he : 2 * (env "p" + 1) = ((2 * k + 1 : ℤ) : 𝕜) := by
     push_cast
     have h2 : (2 : 𝕜) * 2⁻¹ = 1 := by norm_num
@@ -335,7 +335,7 @@ theorem rule20_subst [CharZero 𝕜] (L : Laws I P) (_ : PowerReciprocal P) (hM 
   have eU2 : (env "d" + env "e" * t ^ 2) ^ (k - 1) = (env "e" + env "d" * (t ^ 2)⁻¹) ^ (k - 1) * (t ^ (k - 1)) ^ 2 := by
     rw [eU, mul_zpow, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm (k - 1)]
   rw [eU2] at pU
-  have hT := zpow_odd t0 k
+  have hT := zpow_odd_cube t0 k
   have he : 2 * (env "p" + 1) = ((2 * k + 1 : ℤ) : 𝕜) := by
     push_cast
     have h2 : (2 : 𝕜) * 2⁻¹ = 1 := by norm_num
@@ -401,7 +401,7 @@ theorem rule29_subst [CharZero 𝕜] (L : Laws I P) (R : PowerReciprocal P) (hM 
   have eU2 : (env "d" + env "e" * t ^ 2) ^ (k - 1) = (env "e" + env "d" * (t ^ 2)⁻¹) ^ (k - 1) * (t ^ (k - 1)) ^ 2 := by
     rw [eU, mul_zpow, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm (k - 1)]
   rw [eU2] at pU
-  have hT := zpow_odd t0 k
+  have hT := zpow_odd_cube t0 k
   have he : 2 * (env "p" + 1) = ((2 * k + 1 : ℤ) : 𝕜) := by
     push_cast
     have h2 : (2 : 𝕜) * 2⁻¹ = 1 := by norm_num
@@ -474,7 +474,7 @@ theorem rule30_subst [CharZero 𝕜] (L : Laws I P) (R : PowerReciprocal P) (hM 
   have eU2 : (env "d" + env "e" * t ^ 2) ^ (k - 1) = (env "e" + env "d" * (t ^ 2)⁻¹) ^ (k - 1) * (t ^ (k - 1)) ^ 2 := by
     rw [eU, mul_zpow, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm (k - 1)]
   rw [eU2] at pU
-  have hT := zpow_odd t0 k
+  have hT := zpow_odd_cube t0 k
   have he : 2 * (env "p" + 1) = ((2 * k + 1 : ℤ) : 𝕜) := by
     push_cast
     have h2 : (2 : 𝕜) * 2⁻¹ = 1 := by norm_num

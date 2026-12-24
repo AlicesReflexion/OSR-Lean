@@ -30,14 +30,14 @@ theorem rule21_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   obtain ⟨he, hm, b0, c0⟩ := hc
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arcsin (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arcsin L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "n" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
   have e0 : env "e" ≠ 0 := he1 ▸ mul_ne_zero (mul_ne_zero (neg_ne_zero.2 one_ne_zero) (pow_ne_zero 2 c0)) d0
-  have p1 := (Weight.shift L hw 1 (by push_cast; ring : env "n" + 1 = _)).1
+  have p1 := (InverseWeight.shift L hw 1 (by push_cast; ring : env "n" + 1 = _)).1
   have p2 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p2
   have p3 := H.pow_all (env "p" + -1 * 1 * 2⁻¹)
@@ -82,14 +82,14 @@ theorem rule22_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   obtain ⟨he, hm, b0, c0⟩ := hc
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccos (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "n" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
   have e0 : env "e" ≠ 0 := he1 ▸ mul_ne_zero (mul_ne_zero (neg_ne_zero.2 one_ne_zero) (pow_ne_zero 2 c0)) d0
-  have p1 := (Weight.shift L hw 1 (by push_cast; ring : env "n" + 1 = _)).1
+  have p1 := (InverseWeight.shift L hw 1 (by push_cast; ring : env "n" + 1 = _)).1
   have p2 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p2
   have p3 := H.pow_all (env "p" + -1 * 1 * 2⁻¹)
@@ -134,14 +134,14 @@ theorem rule22_listRule16_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc 
   obtain ⟨he, hm, b0, c0⟩ := hc
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (env "p") := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccos (env "c" * t)) (env "n") := by tauto
-  have H := Weight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
+  have H := InverseWeight.arccos L ic he (hF.mono fun v hv => by tauto) (L.pow.ne_zero _ _ hy) (L.pow.ne_zero _ _ hw)
   have d0 := H.d_ne
   have R1 := H.root
   have R0 := H.root_ne
   have K0 : (env "n" + 1) ≠ 0 := hm
   have he1 : env "e" = -1 * env "c" ^ 2 * env "d" := H.scale
   have e0 : env "e" ≠ 0 := he1 ▸ mul_ne_zero (mul_ne_zero (neg_ne_zero.2 one_ne_zero) (pow_ne_zero 2 c0)) d0
-  have p1 := (Weight.shift L hw 1 (by push_cast; ring : env "n" + 1 = _)).1
+  have p1 := (InverseWeight.shift L hw 1 (by push_cast; ring : env "n" + 1 = _)).1
   have p2 := H.pow_all (env "p")
   have E0 := L.alg.ne_zero _ _ p2
   have p3 := H.pow_all (env "p" + -1 * 1 * 2⁻¹)
