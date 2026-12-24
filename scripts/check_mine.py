@@ -19,10 +19,14 @@ rebuilds every module that imports a changed one.  This check therefore
    If the link is right (a list rule that reuses the proof of its twin, say, in a module that
    nothing else imports), say why with --accept-link;
 3. scans the added lines for `sorry`, `axiom`, `native_decide` and the like;
-4. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
+4. checks where the proofs of a rule are: the export finds a theorem of a rule only in the module that
+   its row in data/layout-v2.tsv names, or in a module of the same section that this one imports,
+   directly or not.  It stops if a rule whose row changed, or that a changed file proves, has a
+   theorem elsewhere;
+5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold;
-5. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
+6. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
    files that `just export` writes to `generated/`; without them the landing runs it.
 
 `just verify-changed` builds the dependents too and audits the export.  It runs once, when
@@ -47,6 +51,7 @@ IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
 RULE_MODULE = re.compile(r"OSR\.Rubi\.C\d+\.S\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
 # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
 RECORDS = re.compile(r"OSR\.Toolkit\.(?:Witnesses\.\w+|Retired\w+)|OSR\.Rubi\.C\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
+THEOREM_NAME = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|public)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
 NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
 NAMESPACE = re.compile(r"^namespace (\S+)", re.M)
 RULE = re.compile(r"^(?:noncomputable )?def (\w+) : CRule\b", re.M)
@@ -102,6 +107,48 @@ def rechecked(imports: dict[str, list[str]], old_theorems: dict[str, int], edite
 def last_namespace(text: str, at: int) -> str:
     names = NAMESPACE.findall(text, 0, at)
     return names[-1] if names else ""
+
+
+def theorems(text: str) -> set[str]:
+    """The full names of the theorems of a module, as data/layout-v2.tsv writes them."""
+    out = set()
+    for m in THEOREM_NAME.finditer(text):
+        space, name = last_namespace(text, m.start()), m[1].removeprefix("_root_.")
+        out.add(name if name.startswith("OSR.") or not space else f"{space}.{name}")
+    return out
+
+
+def within_section(imports: dict[str, list[str]], start: str) -> set[str]:
+    """`start` and the modules of its section that it imports, directly or through others."""
+    seen, todo = {start}, [start]
+    while todo:
+        for m in imports.get(todo.pop(), []):
+            if section(m) == section(start) and m not in seen:
+                seen.add(m)
+                todo.append(m)
+    return seen
+
+
+def out_of_reach(rows: list[str], old_rows: set[str], proved: dict[str, set[str]],
+                 imports: dict[str, list[str]], changed: set[str]) -> list[tuple[str, str, str]]:
+    """The theorems (theorem, its module, the module of the row) that the export does not find, for the
+    layout rows that are not in `old_rows` and for the theorems of the `changed` modules.  `proved` has
+    the theorems of each module."""
+    at = defaultdict(set)
+    for m, names in proved.items():
+        for t in names:
+            at[t].add(m)
+    out = []
+    for row in rows:
+        fields = row.split("\t")
+        if row.startswith(("#", "id\t")) or len(fields) < 6:
+            continue
+        found = [(t, m) for t in fields[5].split() for m in sorted(at.get(t, ()))
+                 if row not in old_rows or m in changed]
+        if found:
+            reach = within_section(imports, fields[3])
+            out += [(t, m, fields[3]) for t, m in found if m not in reach]
+    return out
 
 
 def rules(text: str) -> dict[str, str]:
@@ -201,6 +248,18 @@ def main(argv: list[str]) -> int:
                   "(docs/core-v2.md, section 8), or give the reason with --accept-link.")
             return 1
         print(f"accepted: {a.accept_link}")
+    layout = "data/layout-v2.tsv"
+    proved = {m: theorems((ROOT / f"{m.replace('.', '/')}.lean").read_text(encoding="utf-8"))
+              for m in imports if m.startswith("OSR.Rubi.")}
+    lost = out_of_reach((ROOT / layout).read_text(encoding="utf-8").splitlines(),
+                        set(git("show", f"{merge_base}:{layout}").splitlines()), proved, imports,
+                        {module(f) for f in lean})
+    if lost:
+        for t, m, row in lost:
+            print(f"  {t} is in {m}, and {row}, which the row of the rule names, does not import that")
+        print("FAILED: the export would not find these theorems. Import the module with the older proof in the one "
+              f"that the row names, or change the row ({layout}).")
+        return 1
     changed, gone = set(), set()
     for f in before:
         if re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):

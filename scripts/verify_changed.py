@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify a change against a base revision, rechecking only what changed (`just verify-changed`).
 
-    python3 scripts/verify_changed.py [BASE] [--out DIR] [--full-export] [--replay] [--replay-since REV]
+    python3 scripts/verify_changed.py [BASE] [--out DIR] [--replay] [--replay-since REV]
 
 BASE defaults to `sharom/main`; if that ref does not exist, the `main` branch of a remote that
 points at Sharom-Labs/OSR-Lean is used.  The change is everything between the merge base of
@@ -17,8 +17,7 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
    since REV); the export (4) runs beside the replays.  Compiling a module already checks it in
    the kernel; the replay is a second, independent check;
 4. export to DIR (default `generated`) with `scripts/export.py`, which audits every rule's
-   theorems; sections unchanged since the last export come from its cache
-   (`--full-export` audits everything);
+   theorems;
 5. validate the export against the interchange schema.
 """
 from __future__ import annotations
@@ -114,8 +113,6 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("base", nargs="?")
     ap.add_argument("--out", default="generated")
-    ap.add_argument("--full-export", action="store_true",
-                    help="export everything anew instead of reusing unchanged sections")
     ap.add_argument("--replay", action="store_true",
                     help="also replay the changed modules with leanchecker")
     ap.add_argument("--replay-since", metavar="REV",
@@ -159,7 +156,7 @@ def main(argv: list[str]) -> int:
     if Path(ROOT / out).exists():
         shutil.rmtree(ROOT / out)
     export = subprocess.Popen(
-        [sys.executable, "scripts/export.py", out, "--built"] + (["--full"] if a.full_export else []),
+        [sys.executable, "scripts/export.py", out, "--built"],
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
     def replay(m: str) -> tuple[str, int, str]:

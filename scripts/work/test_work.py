@@ -364,6 +364,26 @@ class CheckMine(unittest.TestCase):
                          {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.Proofs5_2"),
                           ("OSR.Toolkit.Sine", f"{a}.Stated2")})
 
+    def test_proofs_that_the_export_does_not_find(self):
+        sec = "OSR.Rubi.C8.S8_9"
+        row = f"r14\t8.9\t{sec}.Stated\t{sec}.Proofs8\tOSR.R.rule14\tOSR.R.rule14_real OSR.R.rule14_complex"
+        old = check_mine.theorems("namespace OSR.R\n\ntheorem rule14_real : x\n-- theorem rule14_complex\n")
+        new = check_mine.theorems("namespace OSR.R\n@[simp] theorem rule14_complex :\n    x\nend OSR.R\n"
+                                  "theorem OSR.R.rule15_real : x\nprivate theorem rule16_real : x\n")
+        self.assertEqual((old, new), ({"OSR.R.rule14_real"}, {"OSR.R.rule14_complex", "OSR.R.rule15_real"}))
+        proved = {f"{sec}.Proofs6": old, f"{sec}.Proofs8": new}
+        apart = {f"{sec}.Proofs8": [f"{sec}.Stated"]}
+        lost = [("OSR.R.rule14_real", f"{sec}.Proofs6", f"{sec}.Proofs8")]
+        self.assertEqual(check_mine.out_of_reach(["# x", row], set(), proved, apart, set()), lost)
+        # The row did not change: only the theorems of the changed modules count.
+        self.assertEqual(check_mine.out_of_reach([row], {row}, proved, apart, {f"{sec}.Proofs8"}), [])
+        self.assertEqual(check_mine.out_of_reach([row], {row}, proved, apart, {f"{sec}.Proofs6"}), lost)
+        through = {f"{sec}.Proofs8": [f"{sec}.Proofs7"], f"{sec}.Proofs7": [f"{sec}.Proofs6"]}
+        self.assertEqual(check_mine.out_of_reach([row], set(), proved, through, set()), [])
+        # A module of another section does not pass the proof on.
+        around = {f"{sec}.Proofs8": ["OSR.Toolkit.A"], "OSR.Toolkit.A": [f"{sec}.Proofs6"]}
+        self.assertEqual(check_mine.out_of_reach([row], set(), proved, around, set()), lost)
+
     def test_theorem_lines(self):
         text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"
         self.assertEqual(len(check_mine.THEOREM.findall(text)), 3)

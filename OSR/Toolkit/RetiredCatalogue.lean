@@ -109,6 +109,7 @@ public import OSR.Rubi.C6.S6_1_12.Proofs1
 public import OSR.Rubi.C6.S6_1_12.Proofs2
 public import OSR.Rubi.C6.S6_1_12.Proofs3
 public import OSR.Rubi.C6.S6_1_12.Proofs4
+public import OSR.Rubi.C6.S6_1_12.Stated6
 public import OSR.Rubi.C6.S6_3_12.Proofs
 public import OSR.Rubi.C6.S6_7_6.Proofs1_5
 public import OSR.Rubi.C6.S6_7_7.Proofs2

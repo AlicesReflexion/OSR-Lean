@@ -43,6 +43,7 @@ def rule20 : CRule where
   independent := ["d", "n"]
   conditions := [.ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))]
   priority := 206637
   description := "RUBI 6.1.12 #18"
   provenance := migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:18" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#18"

@@ -49,12 +49,12 @@ EARLIER = {k: (_GCD[0], _GCD[1].format(first)) for k, first in (
     ("1.1.3.2 #114", "1.1.3.2 #87"), ("1.1.3.2 #115", "1.1.3.2 #87"),
     ("1.1.3.2 #37*", "1.1.3.2 #17"), ("1.1.3.2 #38*", "1.1.3.2 #17"))}
 # Rules whose formula holds with any square or cube root r/s (or r) of the term, whatever its sign: rule ->
-# the one of r and s that the formula needs to be nonzero.
+# the one of r and s that the formula needs to be nonzero ("": none).
 ANY_ROOT = {f"{s} #{n}": c for s, c, ns in (
     ("1.1.1.2", "r", (34, 35, 36, 37)), ("1.1.3.1", "r", (53, 54, 56)), ("1.1.3.1", "s", (57, 58)),
     ("1.1.3.1", "r", ("8*", "9*", "10*", "11*", 67, 68, 69, 70)), ("1.1.3.2", "s", (89, 90, 93)),
     ("1.1.3.2", "r", (92, 94, 95)), ("1.1.3.7", "s", (21, 22)), ("1.1.3.7", "r", (39, 41)),
-    ("1.2.1.1", "r", (16,)), ("1.4.3", "r", (58, 59, 60, 61))) for n in ns}
+    ("1.2.1.1", "r", (16,)), ("1.4.3", "r", (58, 59, 60, 61)), ("6.7.9", "", (5, 6))) for n in ns}
 # Those that hold for any two constants r and s, whether r/s is the root or not.
 ANY_CONSTANTS = {"1.1.3.1 #53", "1.1.3.2 #89", "1.1.3.2 #94", "1.1.3.2 #95", "1.1.3.7 #39", "1.1.3.7 #41"}
 # Constants RUBI's With binds and tests with FreeQ: rule -> [(wildcard, its value)], the constants, the test.
@@ -316,7 +316,7 @@ class Readings(Shapes):
         found = {repr(t): t for t in walk(self.R) if isinstance(t, list) and t[0] == "Rt" and len(t) == 3
                  and (self.key in ANY_ROOT or not isinstance(t[2], int))}
         for t in found.values():
-            r = self.constant("r", t, *([lambda c: ["NeQ", c, 0]] if self.key in ANY_ROOT else []))
+            r = self.constant("r", t, *([lambda c: ["NeQ", c, 0]] if ANY_ROOT.get(self.key) else []))
             self.cs.append(["EqQ", ["Power", r, t[2]], t[1]])
             self.result(lambda z: r if z == t else z)
             self.note(f"root: RUBI's {infix(t)} is stated as a constant r (a function metavariable of its "

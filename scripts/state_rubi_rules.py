@@ -780,6 +780,17 @@ BRANCH_CUTS = {
             (21, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
             (22, ["Add[1, Multiply[-1, Exp[Multiply[-2, Add[d, Multiply[e, x]]]]]]"]),
             (27, ["Cosh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
+            (28, ["Sinh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
+        )),
+        ("rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p", _NO_POWER, (
+            (9, ["Add[1, Multiply[-1, 1, Power[Multiply[Power[E, Multiply[2, a, d]], Power[x, Multiply[2, b, d]]], -1]]]", "x"]),
+            (10, ["Add[1, Multiply[1, Power[Multiply[Power[E, Multiply[2, a, d]], Power[x, Multiply[2, b, d]]], -1]]]", "x"]),
+            (19, ["Add[1, Multiply[-1, 1, Power[Multiply[Power[E, Multiply[2, a, d]], Power[x, Multiply[2, b, d]]], -1]]]", "x"]),
+            (20, ["Add[1, Multiply[1, Power[Multiply[Power[E, Multiply[2, a, d]], Power[x, Multiply[2, b, d]]], -1]]]", "x"]),
+            (37, ["Add[1, Multiply[Power[E, Multiply[-2, a, d]], Power[x, Multiply[-2, b, d]]]]", "x"]),
+            (38, ["Add[1, Multiply[-1, Power[E, Multiply[-2, a, d]], Power[x, Multiply[-2, b, d]]]]", "x"]),
+            (43, ["Add[1, Multiply[Power[E, Multiply[-2, a, d]], Power[x, Multiply[-2, b, d]]]]", "x"]),
+            (44, ["Add[1, Multiply[-1, Power[E, Multiply[-2, a, d]], Power[x, Multiply[-2, b, d]]]]", "x"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n", _NO_POWER, (
             (9, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
@@ -1323,6 +1334,16 @@ BRANCH_CUTS = {
         (33, "ProductLog[Multiply[a, Power[x, n]]]", _W_LN),
         (37, "Multiply[-1, p, ProductLog[Multiply[a, Power[x, n]]]]", _W_EI.format("-p W", "ProductLog[a x^n]")),
         (42, "Multiply[-1, Add[m, 1], ProductLog[Multiply[a, x]]]", _W_GAMMA.format("-(m + 1) ProductLog[a x]")))},
+    **{f"rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:{n}": (
+        [], ["x"], "the result contains (e x)^m and (1/x)^m. Over C the second has no value where x is a negative real "
+        "number and m is not an integer, although the integrand can have one there.", _W_NO_VALUE) for n in (47, 48)},
+    "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:18": (
+        [], ["Multiply[d, Power[x, n]]"], "the result contains CoshIntegral[d x^n], which over C is not continuous where "
+        "d x^n is a negative real number, although the integrand has a value there.", _LN_JUMPS),
+    **{f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}": (
+        [], ["Multiply[c, Power[x, n]]", "x"], "the result and the integrals that remain contain powers of c x^n and of x, "
+        "which have no value where the base is a negative real number, unless the exponent is an integer, although the "
+        "integrand can have a value there.", _NO_POWER) for n in (25, 26)},
     "rubi:8 Special functions/8.3 Exponential integral functions:11": (
         [], ["x", "Multiply[-1, b, x]"],
         "the result contains ln(x), which is not continuous over C on the negative real axis, and ExpIntegralE[1, -b x], "
@@ -3669,6 +3690,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("or", literal(t[1]), literal(t[2]))
         if t[0] == "IntegerQ":
             return ("int", conv(t[1], ctx, False))
+        if t[0] == "RationalQ":
+            return ("rat", conv(t[1], ctx, False))
         if t[0] == "Not" and t[1][0] == "IntegerQ":
             return ("nint", conv(t[1][1], ctx, False))
         if t[0] == "Defined":
