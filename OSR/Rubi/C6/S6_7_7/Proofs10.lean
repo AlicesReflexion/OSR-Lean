@@ -62,11 +62,6 @@ theorem half_angle_complex {f g : ℂ} (h : f ^ 2 + g ^ 2 = 0) (hg : g ≠ 0) {u
     rw [mul_assoc (2 * (i * g)), this, h4, h2]
     linear_combination (g * U⁻¹ / 2 + g * U / 2) * hi
 
-theorem base_ne_zero {f g s : ℂ} (h : f ^ 2 + g ^ 2 = 0) (h0 : f + g * s ≠ 0) : g ≠ 0 := by
-  rintro rfl
-  have f0 : f = 0 := by simpa using h
-  exact h0 (by rw [f0]; ring)
-
 theorem rule25_fractional_complex : rule25.HoldsF .complex := by
   have L := Laws.complex
   refine L.linear (by decide) fun env hc x hF => ?_
@@ -75,10 +70,9 @@ theorem rule25_fractional_complex : rule25.HoldsF .complex := by
     and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
     zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "F" = F, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "n" = n at *
-  obtain ⟨⟨-, hq⟩, k, rfl⟩ := hc
+  obtain ⟨⟨-, hq⟩, g0, k, rfl⟩ := hc
   obtain ⟨hF1, -, hF2⟩ := hF
   have u0 := L.pow.ne_zero _ _ hF2
-  have g0 : g ≠ 0 := base_ne_zero hq u0
   have half := half_angle_complex hq g0 (u := d + e * x) (w := d * 2⁻¹ + -1 * f * Interp.complex.pi * (4 * g)⁻¹ + e * x * 2⁻¹)
     (by change 2 * (d * 2⁻¹ + -1 * f * Real.pi * (4 * g)⁻¹ + e * x * 2⁻¹) = _; field_simp; ring)
   change f + g * Complex.sinh (d + e * x) ≠ 0 at u0
@@ -102,12 +96,11 @@ theorem rule31_fractional_complex : rule31.HoldsF .complex := by
     and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
     zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "F" = F, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "m" = m, env "n" = n at *
-  obtain ⟨⟨-, hq⟩, ⟨k, rfl⟩, hn⟩ := hc
+  obtain ⟨⟨-, hq⟩, g0, ⟨k, rfl⟩, hn⟩ := hc
   obtain rfl : n = ((-k : ℤ) : ℂ) := by push_cast; linear_combination hn
   obtain ⟨⟨hF1, -, hF2⟩, -, hF3⟩ := hF
   have u0 := L.pow.ne_zero _ _ hF3
   have c0 : Complex.cosh (d + e * x) ≠ 0 := L.pow.ne_zero _ _ hF2
-  have g0 : g ≠ 0 := base_ne_zero hq u0
   have half := half_angle_complex hq g0 (u := d + e * x) (w := d * 2⁻¹ + e * x * 2⁻¹ + -1 * f * Interp.complex.pi * (4 * g)⁻¹)
     (by change 2 * (d * 2⁻¹ + e * x * 2⁻¹ + -1 * f * Real.pi * (4 * g)⁻¹) = _; field_simp; ring)
   change f + g * Complex.sinh (d + e * x) ≠ 0 at u0
@@ -156,12 +149,11 @@ theorem rule28_holdsF (E : Ext ℂ) {F' : Expr}
   slope_values [rule28] at hc hF hz ⊢
   generalize env "F" = F, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" =
       f, env "g" = g, env "n" = n at *
-  obtain ⟨hq, he⟩ := hc
+  obtain ⟨hq, g0, he⟩ := hc
   obtain ⟨hF1, hs, hF2⟩ := hF
   have u0 := L.pow.ne_zero _ _ hF2
   have w0 := L.pow.ne_zero _ _ hz
   have h4 := L.alg.ne_zero _ _ hz
-  have g0 : g ≠ 0 := base_ne_zero hq u0
   have half := half_angle_complex hq g0 (u := d + e * x) (w := d * 2⁻¹ + -1 * f * (Interp.complex.withExt E).pi * (4 * g)⁻¹ + e * x * 2⁻¹)
     (by change 2 * (d * 2⁻¹ + -1 * f * Real.pi * (4 * g)⁻¹ + e * x * 2⁻¹) = _; field_simp; ring)
   have g4 : ¬4 * g = 0 := mul_ne_zero (by norm_num) g0
@@ -187,15 +179,11 @@ theorem rule28_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule28] at hc'
   simp only [rule28, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  have hF' := hF
-  slope_values [rule28] at hF'
-  have g0 : env "g" ≠ 0 :=
-    base_ne_zero hc'.1 ((Laws.complexWith E).pow.ne_zero _ _ hF'.self_of_nhds.2.2)
   exact ⟨.of_forall fun v => by
       slope_values [rule28]
-      exact ⟨mul_ne_zero (by norm_num) g0, trivial⟩,
+      exact ⟨mul_ne_zero (by norm_num) hc'.2.1, trivial⟩,
     (varies_cosh t (env "d" * 2⁻¹ + -1 * env "f" * (Interp.complex.withExt E).pi * (4 * env "g")⁻¹)
-      (mul_ne_zero hc'.2 (inv_ne_zero two_ne_zero))).congr fun v => by
+      (mul_ne_zero hc'.2.2 (inv_ne_zero two_ne_zero))).congr fun v => by
         slope_values [rule28]
         exact congrArg Complex.cosh (by ring)⟩
 
