@@ -145,7 +145,7 @@ theorem rule21_subst [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (V : InvVal
   have Y0 := ic.radicand_ne hy Y1
   have H := InverseWeight.arcsinh (a := 1) (b := 0) L ic he hN0 Y0 (by simp)
   have eQ : 1 + env "c" ^ 2 * t ^ 2 = (1 + (env "c" * t) ^ 2) := by ring
-  simp only [x3, eQ, a1, a2]
+  simp only [x3, eQ, a1]
   refine ⟨hd, mul_ne_zero (inv_ne_zero r0) c0, ((H.factor_root_inv hy).const_mul _).congr_deriv (mul_zero _), ?_⟩
   repeat' apply And.intro
   all_goals first

@@ -93,7 +93,7 @@ theorem rule15_subst [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (V : InvVal
   have hd := (ic.arcsinh _ hf).comp t hu
   have a1 := V.sinh_arcsinh _ hf
   have a2 := V.cosh_arcsinh _ hf
-  simp only [a1, a2]
+  simp only [a2]
   refine ⟨hd, mul_ne_zero (inv_ne_zero r0) b0, hasDerivAt_const _ _, ?_⟩
   repeat' apply And.intro
   all_goals first

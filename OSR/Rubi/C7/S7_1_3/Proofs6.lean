@@ -13,7 +13,7 @@ noncomputable section
 
 /-! # Rubi section 7.1.3: the factors `(d + e x)^p (f + g x)^q` with `e f + d g = 0` and `c² d² + e² = 0`, over ℂ
 
-`e (d + e x) (f + g x) = -d² g (1 + c² x²)`. No real parameters meet the conditions with `e ≠ 0`. -/
+`e (d + e x) (f + g x) = -d² g (1 + c² x²)`. Real parameters meet the conditions only for `c = e = 0`. -/
 
 namespace OSR.Rubi.S7_1_3
 
@@ -137,6 +137,9 @@ theorem rule17_factor [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
      generalize P.pow (1 + env "c" ^ 2 * t ^ 2) (env "q") = y1 at *
      field_simp
      try ring)
+
+theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real :=
+  ⟨by simp [Supported, rule17.heads], fun E _ => rule17_factor (.realWith E) (InvCalc.realWith E)⟩
 
 theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex :=
   ⟨by simp [Supported, rule17.heads], fun E _ => rule17_factor (.complexWith E) (InvCalc.complexWith E)⟩

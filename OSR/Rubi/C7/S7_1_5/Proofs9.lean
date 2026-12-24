@@ -144,7 +144,7 @@ theorem rule18_subst [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (V : InvVal
     rw [eY] at hy ⊢
     rw [← L.pow_half _ Y0, ← L.pow_half _ d0, ← L.pow_half _ z0]
     exact (L.alg.mul_base _ _ _ (.inr hd0) (L.root_pow _ _ hy Y0) (L.root_pow _ _ hr z0)).2
-  simp only [eR, e1, x3, a1, a2]
+  simp only [eR, e1, x3, a1]
   refine ⟨hd, mul_ne_zero (inv_ne_zero r0) c0, hasDerivAt_const _ _, ?_⟩
   repeat' apply And.intro
   all_goals first

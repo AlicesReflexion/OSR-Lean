@@ -45,7 +45,7 @@ theorem rule9_subst [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (V : InvValu
   have d0 : env "d" ≠ 0 := fun h => w0 (by rw [eY, h, zero_mul])
   have k1 := L.fn.sech_of (I.fn .arcsinh (env "c" * t)) (by rw [a2]; exact r0)
   have k2 := L.fn.sech_eq (I.fn .arcsinh (env "c" * t))
-  simp only [k2, eY, a1, a2]
+  simp only [k2, eY, a2]
   refine ⟨hd, mul_ne_zero (inv_ne_zero r0) c0, hasDerivAt_const _ _, ?_⟩
   repeat' apply And.intro
   all_goals first
@@ -97,7 +97,7 @@ theorem rule12_subst [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (V : InvVal
   rw [eQ] at hq
   have E0 := L.alg.ne_zero _ _ hq
   obtain ⟨c1, c2⟩ := R.two_mul_add_one L hr z0 (rfl : 2 * env "p" + 1 = _)
-  simp only [e0, c2, eQ, a1, a2]
+  simp only [e0, c2, eQ, a2]
   refine ⟨hd, mul_ne_zero b0 (mul_ne_zero (inv_ne_zero r0) c0), ((H.factor hy).const_mul _).congr_deriv (mul_zero _), ?_⟩
   repeat' apply And.intro
   all_goals first

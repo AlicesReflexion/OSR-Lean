@@ -130,7 +130,7 @@ theorem rule7_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
     all_goals first
       | assumption
       | tauto
-      | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero]; tauto)
       | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real :=
@@ -253,7 +253,7 @@ theorem rule11_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
     all_goals first
       | assumption
       | tauto
-      | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero]; tauto)
       | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule11_v2fractional_real : CRule.HoldsFX rule11.heads rule11 .real :=
@@ -313,7 +313,7 @@ theorem rule11_listRule8_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
     all_goals first
       | assumption
       | tauto
-      | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero]; tauto)
       | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule11_listRule8_v2fractional_real : CRule.HoldsFX rule11_listRule8.heads rule11_listRule8 .real :=
