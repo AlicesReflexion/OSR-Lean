@@ -64,15 +64,15 @@ def rule37 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q"))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
   independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "q") (.int 0)]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 19005
   description := "RUBI 3.1.5 #27"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#27"
+
+/-- The heads `rule37` uses, with their registered meanings. -/
+noncomputable def rule37.heads : List OSR.HeadSem := []
 
 end
 

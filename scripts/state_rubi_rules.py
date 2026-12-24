@@ -583,6 +583,12 @@ _W_POWER = "Multiply[b, Power[Add[c, Multiply[d, x]], n], Log[F]]"
 _W_POWER_NEG = "Multiply[-1, b, Power[Add[c, Multiply[d, x]], n], Log[F]]"
 _W_SQUARE = "Multiply[Power[Add[b, Multiply[2, c, x]], 2], Log[F], Power[Multiply[4, c], -1]]"
 _W_NESTED_NEG = "Multiply[-1, d, Power[Multiply[c, Power[Add[a, Multiply[b, x]], n]], m], Log[F]]"
+_W_LN_PARTS = ("the result contains the logarithm of {}, which jumps by 2 pi i where that is a negative real number, "
+               "although the integrand has a value there. The logarithm of the integrand jumps on its own cut.")
+_W_LN_PARTS_X = ("the result contains the logarithm of d + e x, which jumps by 2 pi i where that is a negative real number, "
+                 "although the integrand has a value there.")
+_TWO_FACTORS = ("the result contains a power of 1 + e1 e2 x^2/(d1 d2), which is not continuous over C where that is a negative "
+                "real number (unless the exponent is an integer), although the integrand can have a value there.")
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -1281,6 +1287,26 @@ BRANCH_CUTS = {
        ([], ["Add[1, Multiply[b, Power[a, -1], Power[F, Multiply[e, Add[c, Multiply[d, x]]]]]]"],
         "the result contains a power of 1 + b F^(e (c + d x))/a, which is not continuous over C where that is a negative "
         "real number, although the integrand is."),
+    **{f"rubi:3 Logarithms/{r}": ([], [_CXN], _LN_CUT) for r in (
+        "3.1.1 (a+b log(c x^n))^p:5", "3.1.1 (a+b log(c x^n))^p:6", "3.1.2 (d x)^m (a+b log(c x^n))^p:2",
+        "3.1.2 (d x)^m (a+b log(c x^n))^p:10", "3.1.5 u (a+b log(c x^n))^p:27",
+        "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:11", "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:12")},
+    "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:3": ([], ["Add[d, Multiply[e, x]]"], _W_LN_PARTS_X),
+    **{r: ([], [cut, _CXN], _W_LN_PARTS.format(z)) for cut, z, rules in (
+        ("Add[1, Multiply[e, x, Power[d, -1]]]", "1 + e x/d", (
+            "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4",
+            f"rubi@{RELEASE}:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m:7")),
+        ("Add[1, Multiply[e, Power[x, r], Power[d, -1]]]", "1 + e x^r/d", (
+            "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:4",
+            "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:5",
+            f"rubi@{RELEASE}:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:6",
+            f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:7")),
+        ("Add[1, Multiply[d, Power[Multiply[e, Power[x, r]], -1]]]", "1 + d/(e x^r)", (
+            "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:8",
+            "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:14")))
+       for r in rules},
+    **{f"rubi:3 Logarithms/{r}": ([], ["Add[1, Multiply[e1, e2, Power[Multiply[d1, d2], -1], Power[x, 2]]]"], _TWO_FACTORS) for r in (
+        "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:14", "3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:15")},
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":

@@ -32,16 +32,18 @@ def rule7 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.var "x") (.int (-1)))))]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int (0)),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
+  conditions := [.ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))), (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
   priority := 2815
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#7", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule7` uses, with their registered meanings. -/
+noncomputable def rule7.heads : List OSR.HeadSem := []
 
 def rule10 : CRule where
   id := "integration.release4173_3_1_3_r10"
@@ -112,16 +114,16 @@ def rule18 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d1", "e1", "d2", "e2", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
     .ne (.var "d1") (.int 0),
-    .ne (.var "e1") (.int 0),
     .ne (.var "d2") (.int 0),
-    .ne (.var "e2") (.int 0)]
+    .ne (.var "e1") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2))))]
   priority := 11966
   description := "RUBI 3.1.3 #14"
   provenance := Toolkit.Statements.Helpers.integrationRec166_migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:14" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#14"
+
+/-- The heads `rule18` uses, with their registered meanings. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
 
 end
 
@@ -168,14 +170,14 @@ def rule6 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d")) (.pow (.var "e") (.int (-1))))))) (.app1 .ln (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.var "b") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")) (.pow (.var "d") (.int (-1))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e"]
-  conditions := [.gt (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d")) (.pow (.var "e") (.int (-1)))) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
+  conditions := [.gt (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d")) (.pow (.var "e") (.int (-1)))) (.int 0)]
+  offCutComplex := [(.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]
   priority := 730
   description := "Antiderivative of (a + b log(c x))/(d + e x)"
   provenance := Toolkit.Statements.Helpers.integrationRec2_migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:3" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#3"
+
+/-- The heads `rule6` uses, with their registered meanings. -/
+noncomputable def rule6.heads : List OSR.HeadSem := []
 
 end
 
@@ -194,16 +196,17 @@ def rule7_listRule4 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "n", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
+  conditions := [.ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))), (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 930
   description := "RUBI 3.1.3 #4"
   provenance := Toolkit.Statements.Helpers.integrationRec3_migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#4"
+
+/-- The heads `rule7_listRule4` uses, with their registered meanings. -/
+noncomputable def rule7_listRule4.heads : List OSR.HeadSem := []
 
 end
 
@@ -349,13 +352,17 @@ def rule15 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .arcsinh (.app2 .mul (.app2 .mul (.app2 .root (.var "e") (.int 2)) (.var "x")) (.pow (.app2 .root (.var "d") (.int 2)) (.int (-1))))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "n", "d", "e"]
   conditions := [.gt (.var "d") (.int 0),
-    .gt (.var "e") (.int 0),
-    .ne (.var "b") (.int 0),
+    .defined (.app2 .root (.var "e") (.int 2)),
+    .ne (.var "e") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203462
   description := "RUBI 3.1.3 #11"
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:11" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#11"
+
+/-- The heads `rule15` uses, with their registered meanings. -/
+noncomputable def rule15.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.3 #12 -/
 def rule16 : CRule where
@@ -366,13 +373,17 @@ def rule16 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .arcsin (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)) (.var "x")) (.pow (.app2 .root (.var "d") (.int 2)) (.int (-1))))) (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "n", "d", "e"]
   conditions := [.gt (.var "d") (.int 0),
-    .gt (.int 0) (.var "e"),
-    .ne (.var "b") (.int 0),
+    .defined (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)),
+    .ne (.var "e") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203463
   description := "RUBI 3.1.3 #12"
   provenance := migrated "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:12" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#12"
+
+/-- The heads `rule16` uses, with their registered meanings. -/
+noncomputable def rule16.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.1.3 #15 -/
 def rule21 : CRule where

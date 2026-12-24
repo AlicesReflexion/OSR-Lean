@@ -262,15 +262,15 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.var "x"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
   independent := ["a", "b", "c", "d", "m", "n", "p"]
-  conditions := [.ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 19068
   description := "RUBI 3.1.2 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:10" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#10"
+
+/-- The heads `rule10` uses, with their registered meanings. -/
+noncomputable def rule10.heads : List OSR.HeadSem := []
 
 end
 
@@ -318,11 +318,14 @@ def rule2 : CRule where
   independent := ["a", "b", "c", "n", "p"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 19644
   description := "RUBI 3.1.2 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:2" "3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p.m#2"
+
+/-- The heads `rule2` uses, with their registered meanings. -/
+noncomputable def rule2.heads : List OSR.HeadSem := []
 
 end
 

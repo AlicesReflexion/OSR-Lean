@@ -48,20 +48,16 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2)))) (.var "q"))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
   independent := ["m", "d1", "e1", "q", "d2", "e2", "a", "b", "c", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "m") (.int 0),
     .ne (.var "d1") (.int 0),
-    .ne (.var "e1") (.int 0),
-    .ne (.var "q") (.int 0),
     .ne (.var "d2") (.int 0),
-    .ne (.var "e2") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "e1") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2))))]
   priority := 203489
   description := "RUBI 3.1.4 #15"
   provenance := _root_.OSR.IntegrationNum1.Helpers.migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:15" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#15"
+
+/-- The heads `rule21` uses, with their registered meanings. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 end
 
