@@ -89,6 +89,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
 | [`FactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorReduction.lean) | A factor with derivative zero in front of an integral. |
 | [`FactorSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorSlope.lean) | Locally constant factors of unknown functions. |
+| [`FractionalRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FractionalRoots.lean) | Substitutions with cube and fourth roots. |
 | [`FreeFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FreeFactor.lean) | Rules with a free factor `ff[e, f]`, over ℝ. |
 | [`General.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/General.lean) | Lemmas used by several chapters: domains, derivatives, changes of variable, and integrand rewrites. |
 | [`GeneralRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/GeneralRoot.lean) | The substitution `y = u ^ (1/k)` for any base `u`. |
@@ -123,6 +124,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseHyperbolic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolic.lean) | Inverse hyperbolic functions over ℝ: definitions as logarithms, and derivatives. |
 | [`InverseHyperbolicCosine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicCosine.lean) | Inverse hyperbolic cosine: domains, derivatives, and corrected rules. |
 | [`InverseHyperbolicSamples.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSamples.lean) | Sample values for the rules with inverse hyperbolic sine and cosine, and what it means that a rule applies there. |
+| [`InverseHyperbolicSecant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSecant.lean) | Substitution by `arccosh(1/u(x))` and `arcsinh(1/u(x))`. |
+| [`InverseHyperbolicSecantParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSecantParts.lean) | Integration by parts with `arccosh(1/w)`. |
 | [`InverseHyperbolicSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSine.lean) | Inverse hyperbolic sine: derivatives, and corrected rules. |
 | [`InverseHyperbolicTangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicTangent.lean) | Inverse hyperbolic tangent and cotangent: exponentials, derivatives, and corrected rules. |
 | [`InverseSecantFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSecantFunctions.lean) | The inverse secant and cosecant of a function. |
@@ -166,6 +169,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LogarithmDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmDerivatives.lean) | Derivatives over ℝ of `ln \|u\|` for the rules with inverse functions. |
 | [`LogarithmFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmFactor.lean) | Factors of the argument of a logarithm. |
 | [`LogarithmLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmLinear.lean) | Integration by parts with the logarithm of a linear function. |
+| [`LogarithmOverRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmOverRoot.lean) | `1/(ψ (a + b W))` for `W' = w/φ`, where `φ/ψ` is locally constant. |
 | [`LogarithmParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmParts.lean) | Integration by parts with a logarithm. |
 | [`LogarithmProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmProducts.lean) | Products with logarithms of linear and quadratic functions, and corrected rules. |
 | [`LogarithmRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmRatios.lean) | Logarithms of products and quotients of powers of `a + b x` and `c + d x`. |
@@ -246,6 +250,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Secant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Secant.lean) | Secant and cosecant: signs under roots, where cotangent is defined, and corrected rules. |
 | [`SegmentPrimitive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SegmentPrimitive.lean) | Primitives along segments from the origin. |
 | [`SharedIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SharedIntegrals.lean) | Integration by parts with an integral in the next integrand. |
+| [`SharedTwoIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SharedTwoIntegrals.lean) | Integration by parts where the second integrand contains the first integral. |
 | [`SignCalc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SignCalc.lean) | Signs, for both domains. |
 | [`Sine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Sine.lean) | Sine and cosine: weights, reductions, half-angle coordinates, and corrected rules. |
 | [`SlitCoefficient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SlitCoefficient.lean) | Square roots of a coefficient that need not be positive. |
@@ -297,6 +302,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`C1/S1_1_1_3/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_1_3/Lemmas.lean) | Section 1.1.1.3: a rule for three powers that lowers the exponent of the middle one. |
 | [`C1/S1_1_1_3/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_1_3/RuleLemmas.lean) | Section 1.1.1.3, about the statements of its rules: the proof of list rule 30, which splits the integral in two. |
 | [`C1/S1_1_2/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_2/Lemmas.lean) | Section 1.1.2: signs of an exponent, and squares near 1. |
+| [`C1/S1_1_2_1/Lemmas/ReciprocalSquare.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_2_1/Lemmas/ReciprocalSquare.lean) | `1/(a + b x²)` and powers of `a + b x²`. |
 | [`C1/S1_1_2_4/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_2_4/RuleLemmas.lean) | Section 1.1.2.4, about the statements of its rules: where the results of rules 2 and 3 are undefined. |
 | [`C1/S1_1_2_9/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_2_9/Lemmas.lean) | Section 1.1.2.9: a power shifted by one half, as a root. |
 | [`C1/S1_1_3/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C1/S1_1_3/Lemmas.lean) | Section 1.1.3: exponents of `x` with the sign changed. |

@@ -5950,3 +5950,29 @@ integration.release4173_7_5_1_r33	*	-	sufficient	sufficient
 integration.rubi_7_5_1_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_5_1_r35	all	-	-	-	RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
 integration.rubi_7_5_1_r35	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_3_r32	all	NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_3_r32	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_1_3_r34	all	NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_3_r34	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_3_r35	all	NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_3_r35	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_3_r37	all	NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_3_r37	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_3_3_r67	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_1_3_3_r67	added	Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]	has no value	has no value	RUBI chooses the cube root by the form of b/a; the statement has the principal one, and the variant for any cube root covers the other cases.
+integration.rubi_1_1_3_3_r67	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_3_4_r83	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_1_3_4_r83	added	Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]	has no value	has no value	RUBI chooses the cube root by the form of b/a; the statement has the principal one, and the variant for any cube root covers the other cases.
+integration.rubi_1_1_3_4_r83	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.release4173_1_1_1_2_r10	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; GtQ[c, 0]; NeQ[b, 0]	-	-	RUBI's other conditions follow from these.
+integration.release4173_1_1_1_2_r10	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_1_1_3_2_r43	all	GtQ[Multiply[Multiply[-1, b], Power[a, -1]], 0]; GtQ[a, 0]	-	-	RUBI's nonzero parameters follow from these.
+integration.rubi_1_1_3_2_r43	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.release4173_1_2_1_1_r22	all	Or[Not[IntegerQ[p]], GtQ[c, 0]]; Or[Not[IntegerQ[p]], GtQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0], EqQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0]]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's test that a multiple of p is an integer only chooses between rules. RUBI's pattern has nonzero parameters; b = 0 or c = 0 alone does no harm.
+integration.release4173_1_2_1_1_r22	added	Or[Not[IntegerQ[p]], GtQ[c, 0]]	can have no value	not examined	For an integer p the root of a + b x + c x^2 has no value where that is negative; c > 0 and b^2 <= 4 a c exclude this.
+integration.release4173_1_2_1_1_r22	added	Or[Not[IntegerQ[p]], GtQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0], EqQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0]]	can have no value	not examined	For an integer p the root of a + b x + c x^2 has no value where that is negative; c > 0 and b^2 <= 4 a c exclude this.
+integration.release4173_1_2_1_1_r22	*	-	sufficient	-	For all other parameters the result has no value where a + b x + c x^2 is negative; at other points the formula also holds there.
+integration.release4173_1_2_1_1_r23	all	Or[Not[IntegerQ[p]], GtQ[c, 0]]; Or[Not[IntegerQ[p]], GtQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0], EqQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0]]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's test that a multiple of p is an integer only chooses between rules. RUBI's pattern has nonzero parameters; b = 0 or c = 0 alone does no harm.
+integration.release4173_1_2_1_1_r23	added	Or[Not[IntegerQ[p]], GtQ[c, 0]]	can have no value	not examined	For an integer p the root of a + b x + c x^2 has no value where that is negative; c > 0 and b^2 <= 4 a c exclude this.
+integration.release4173_1_2_1_1_r23	added	Or[Not[IntegerQ[p]], GtQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0], EqQ[Add[Multiply[4, a, c], Multiply[-1, Power[b, 2]]], 0]]	can have no value	not examined	For an integer p the root of a + b x + c x^2 has no value where that is negative; c > 0 and b^2 <= 4 a c exclude this.
+integration.release4173_1_2_1_1_r23	*	-	sufficient	-	For all other parameters the result has no value where a + b x + c x^2 is negative; at other points the formula also holds there.

@@ -82,7 +82,9 @@ def rule5 : CRule where
   result := .var "I1"
   integrals := [("I1",.pow (.app2 .add (.app2 .mul (.var "a") (.var "c")) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.pow (.var "x") (.int (2))))) (.var "m"))]
   independent := ["a", "b", "c", "d", "m"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int (0)), .or (.int (.var "m")) (.gt (.var "a") (.int (0))), .or (.int (.var "m")) (.gt (.var "c") (.int (0)))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int (0)),
+    .or (.int (.var "m")) (.gt (.var "a") (.int (0))),
+    .or (.int (.var "m")) (.gt (.var "c") (.int (0)))]
   priority := 39
   description := "Combine same-power polynomial factors after cancellation of the interior coefficients."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#5", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
@@ -177,7 +179,9 @@ def listRule21 : CRule where
   body := Toolkit.Statements.Helpers.integrationAcosh_mul (.int 1) (Toolkit.Statements.Helpers.integrationAcosh_inv (Toolkit.Statements.Helpers.integrationAcosh_mul (Toolkit.Statements.Helpers.integrationAcosh_sqrt (Toolkit.Statements.Helpers.integrationAcosh_add (Toolkit.Statements.Helpers.integrationAcosh_v "a") (Toolkit.Statements.Helpers.integrationAcosh_mul (Toolkit.Statements.Helpers.integrationAcosh_v "b") Toolkit.Statements.Helpers.integrationAcosh_x))) (Toolkit.Statements.Helpers.integrationAcosh_sqrt (Toolkit.Statements.Helpers.integrationAcosh_add (Toolkit.Statements.Helpers.integrationAcosh_v "c") (Toolkit.Statements.Helpers.integrationAcosh_mul (Toolkit.Statements.Helpers.integrationAcosh_v "d") Toolkit.Statements.Helpers.integrationAcosh_x)))))
   result := Toolkit.Statements.Helpers.integrationAcosh_mul (.app1 .arccosh (Toolkit.Statements.Helpers.integrationAcosh_mul (Toolkit.Statements.Helpers.integrationAcosh_mul (Toolkit.Statements.Helpers.integrationAcosh_v "b") Toolkit.Statements.Helpers.integrationAcosh_x) (Toolkit.Statements.Helpers.integrationAcosh_inv (Toolkit.Statements.Helpers.integrationAcosh_v "a")))) (Toolkit.Statements.Helpers.integrationAcosh_inv (Toolkit.Statements.Helpers.integrationAcosh_v "b"))
   independent := ["a", "b", "c", "d"]
-  conditions := [.eq (Toolkit.Statements.Helpers.integrationAcosh_add (Toolkit.Statements.Helpers.integrationAcosh_v "a") (Toolkit.Statements.Helpers.integrationAcosh_v "c")) (.int 0), .eq (Toolkit.Statements.Helpers.integrationAcosh_add (Toolkit.Statements.Helpers.integrationAcosh_v "b") (Toolkit.Statements.Helpers.integrationAcosh_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationAcosh_v "d"))) (.int 0), .gt (Toolkit.Statements.Helpers.integrationAcosh_v "a") (.int 0)]
+  conditions := [.eq (Toolkit.Statements.Helpers.integrationAcosh_add (Toolkit.Statements.Helpers.integrationAcosh_v "a") (Toolkit.Statements.Helpers.integrationAcosh_v "c")) (.int 0),
+    .eq (Toolkit.Statements.Helpers.integrationAcosh_add (Toolkit.Statements.Helpers.integrationAcosh_v "b") (Toolkit.Statements.Helpers.integrationAcosh_mul (.int (-1)) (Toolkit.Statements.Helpers.integrationAcosh_v "d"))) (.int 0),
+    .gt (Toolkit.Statements.Helpers.integrationAcosh_v "a") (.int 0)]
   priority := 73120
   description := "RUBI 1.1.1.2 #21: product of square roots"
   provenance := { method := .derived, sources := [
@@ -299,7 +303,8 @@ def listRule22_source : CRule where
     (Toolkit.Statements.Helpers.integrationRecovered_v "b")) (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_v "a") (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_z (-1)) (Toolkit.Statements.Helpers.integrationRecovered_v "c")))) (Toolkit.Statements.Helpers.integrationRecovered_v "x"))) (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_z (-1)) (Toolkit.Statements.Helpers.integrationRecovered_pow (Toolkit.Statements.Helpers.integrationRecovered_v "b") (Toolkit.Statements.Helpers.integrationRecovered_z 2))) (Toolkit.Statements.Helpers.integrationRecovered_pow (Toolkit.Statements.Helpers.integrationRecovered_v
     "x") (Toolkit.Statements.Helpers.integrationRecovered_z 2)))) (Toolkit.Statements.Helpers.integrationRecovered_z 2)) (Toolkit.Statements.Helpers.integrationRecovered_z (-1)))))]
   independent := ["a", "b", "c", "d"]
-  conditions := [(.eq (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_v "b") (Toolkit.Statements.Helpers.integrationRecovered_v "d")) (Toolkit.Statements.Helpers.integrationRecovered_z 0)), (.gt (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_v "a") (Toolkit.Statements.Helpers.integrationRecovered_v "c")) (Toolkit.Statements.Helpers.integrationRecovered_z 0))]
+  conditions := [(.eq (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_v "b") (Toolkit.Statements.Helpers.integrationRecovered_v "d")) (Toolkit.Statements.Helpers.integrationRecovered_z 0)),
+    (.gt (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_v "a") (Toolkit.Statements.Helpers.integrationRecovered_v "c")) (Toolkit.Statements.Helpers.integrationRecovered_z 0))]
   priority := 100027
   description := "RUBI 1.1.1.2, source rule 22 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationRecovered_source "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:22"
@@ -449,9 +454,7 @@ def rule10 : CRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
     .gt (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "b") (.int 0)]
   priority := 200048
   description := "Rubi 4.17.3.0 1.1.1.2 #10"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m#10"

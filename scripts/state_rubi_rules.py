@@ -2023,6 +2023,10 @@ EXCLUDED_POINTS = {
         ["Add[b, Multiply[2, c, x]]"],
         "RUBI's result has the denominator b + 2*c*x, so it has no value where b + 2*c*x = 0, "
         "although the integrand has one there if a - b^2/(4*c) > 0."),
+    **{f"rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m:{n}": (
+        ["Add[b, Multiply[2, c, x]]"],
+        "RUBI's result has the factor Sqrt[(b + 2*c*x)^2]/(b + 2*c*x), which changes sign and has no "
+        "value where b + 2*c*x = 0, although the integrand can have one there.") for n in (22, 23)},
     "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:32": (
         ["x"],
         "RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, "
