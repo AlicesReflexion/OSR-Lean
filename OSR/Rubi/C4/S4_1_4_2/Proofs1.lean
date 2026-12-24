@@ -3245,7 +3245,6 @@ theorem rule11_fractional_real : rule11.HoldsF .real :=
 theorem rule11_fractional_complex : rule11.HoldsF .complex :=
   rubi4142r11_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -3330,7 +3329,6 @@ theorem rule12_fractional_real : rule12.HoldsF .real :=
 theorem rule12_fractional_complex : rule12.HoldsF .complex :=
   rubi4142r12_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -3525,7 +3523,6 @@ theorem rule15_fractional_real : rule15.HoldsF .real :=
 theorem rule15_fractional_complex : rule15.HoldsF .complex :=
   rubi4142r15_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -3556,7 +3553,6 @@ theorem rule15_complex : rule15.Holds .complex :=
 
 end
 
-set_option maxHeartbeats 1000000 in
 /-- 4.1.4.2 #16: raising `n` by 1. -/
 theorem rubi4142r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧
@@ -3614,7 +3610,6 @@ theorem rule16_fractional_real : rule16.HoldsF .real :=
 theorem rule16_fractional_complex : rule16.HoldsF .complex :=
   rubi4142r16_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -3645,7 +3640,6 @@ theorem rule16_complex : rule16.Holds .complex :=
 
 end
 
-set_option maxHeartbeats 1000000 in
 /-- 4.1.4.2 #17: rewriting as another integral. -/
 theorem rubi4142r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧
@@ -3694,7 +3688,6 @@ theorem rule17_fractional_real : rule17.HoldsF .real :=
 theorem rule17_fractional_complex : rule17.HoldsF .complex :=
   rubi4142r17_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -3778,7 +3771,6 @@ theorem rule18_fractional_real : rule18.HoldsF .real :=
 theorem rule18_fractional_complex : rule18.HoldsF .complex :=
   rubi4142r18_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 

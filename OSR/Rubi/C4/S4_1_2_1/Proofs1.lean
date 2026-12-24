@@ -2870,7 +2870,6 @@ theorem rule18_fractional_real : rule18.HoldsF .real :=
 theorem rule18_fractional_complex : rule18.HoldsF .complex :=
   rubi4121r18_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_trig_derivatives
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 

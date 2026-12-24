@@ -1478,7 +1478,6 @@ theorem rule55_fractional_real : rule55.HoldsF .real :=
 theorem rule55_fractional_complex : rule55.HoldsF .complex :=
   rubi4512r54_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
