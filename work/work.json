@@ -1,5 +1,5 @@
 {
- "commit": "133d651c",
+ "commit": "1190052d",
  "units": {
   "C1.S1_1_1_1.Proofs4": {
    "unit": "C1.S1_1_1_1.Proofs4",
@@ -13326,8 +13326,8 @@
      "score": 5.74,
      "similar": {
       "rule": "1.2.3.1 #3",
-      "theorem": "OSR.Rubi.S1_2_3_1.listRule3_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_1.ProofsLocallyConstantFactor",
+      "theorem": "OSR.Rubi.S1_2_3_1.listRule3_corrected_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_1.ProofsAbsoluteValues",
       "similarity": 0.81
      }
     }
@@ -20498,40 +20498,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "1.2.2.2 #13",
-     "numbering": "release",
-     "id": "integration.release4173_1_2_2_2_r13",
-     "declaration": "OSR.Rubi.S1_2_2_2.rule13",
-     "theorems": [
-      "OSR.Rubi.S1_2_2_2.rule13_v2_real",
-      "OSR.Rubi.S1_2_2_2.rule13_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[d., x_], m_], Power[Add[Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{b, c, d, m, p}, x], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[Multiply[b, Power[x, 2]], Multiply[c, Power[x, 4]]], p], Power[Multiply[Power[Multiply[d, x], Multiply[2, p]], Power[Add[b, Multiply[c, Power[x, 2]]], p]], -1]], Int[Multiply[Power[Multiply[d, x], Add[m, Multiply[2, p]]], Power[Add[b, Multiply[c, Power[x, 2]]], p]], x]]",
-     "exponents": "symbolic exponent (m, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b + c x^2 is not 0 or a negative real number and d x is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 2.08,
-     "similar": {
-      "rule": "1.2.2.2 #13",
-      "theorem": "OSR.Rubi.S1_2_2_2.rule13_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_2_2.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.2.2.2 #20",
      "numbering": "4.16.1",
      "id": "integration.rubi_1_2_2_2_r20",
@@ -20606,7 +20572,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 1,
     "hard": 2
    }
   },
@@ -21769,54 +21734,6 @@
    "claimed_by": "",
    "counts": {
     "hard": 7
-   }
-  },
-  "C1.S1_2_2_3.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_2_2_3.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_2_2_3/ProofsLocallyConstantFactor.lean",
-   "section": "1.2.2.3",
-   "title": "(d+e x^2)^q (a+b x^2+c x^4)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.2.3 #107",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_2_3_r50",
-     "declaration": "OSR.Rubi.S1_2_2_3.rule107",
-     "theorems": [
-      "OSR.Rubi.S1_2_2_3.rule107_v2_real",
-      "OSR.Rubi.S1_2_2_3.rule107_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Sqrt[Add[a_, Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]]], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0], Not[And[GtQ[a, 0], GtQ[d, 0]]]}",
-     "result": "Star[Multiply[Sqrt[Add[a, Multiply[b, Power[x, 2]], Multiply[c, Power[x, 4]]]], Sqrt[Multiply[Add[d, Multiply[e, Power[x, 2]]], Power[d, -1]]], Power[Multiply[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Sqrt[Multiply[Add[a, Multiply[b, Power[x, 2]], Multiply[c, Power[x, 4]]], Power[a, -1]]]], -1]], Int[Multiply[Sqrt[Add[1, Multiply[b, Power[a, -1], Power[x, 2]], Multiply[c, Power[a, -1], Power[x, 4]]]], Power[Sqrt[Add[1, Multiply[e, Power[d, -1], Power[x, 2]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a `_v2_` proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where 1 + e d^(-1) x^2 is not 0 or a negative real number and 1 + b a^(-1) x^2 + c a^(-1) x^4 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 5.0,
-     "similar": {
-      "rule": "1.2.2.3 #107",
-      "theorem": "OSR.Rubi.S1_2_2_3.rule107_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_2_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 1
    }
   },
   "C1.S1_2_2_4.Proofs1": {
@@ -24740,76 +24657,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "1.2.3.1 #3",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_1_r3",
-     "declaration": "OSR.Rubi.S1_2_3_1.listRule3",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_1.listRule3_v2_real",
-      "OSR.Rubi.S1_2_3_1.listRule3_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]], -1], Int[Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]], x]]",
-     "exponents": "symbolic exponent (n, n2, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b + 2 c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 1.25,
-     "similar": {
-      "rule": "1.2.3.1 #3",
-      "theorem": "OSR.Rubi.S1_2_3_1.listRule3_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_1.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.1 #11",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_1_r9",
-     "declaration": "OSR.Rubi.S1_2_3_1.rule11",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_1.rule11_v2_real",
-      "OSR.Rubi.S1_2_3_1.rule11_v2fractional_real",
-      "OSR.Rubi.S1_2_3_1.rule11_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_1.rule11_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Power[Add[a_, Multiply[b., Power[x_, mn_]], Multiply[c., Power[x_, n.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, n, p}, x], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]], PosQ[n]}",
-     "result": "Star[Multiply[Power[x, Multiply[n, FracPart[p]]], Power[Add[a, Multiply[b, Power[x, Multiply[-1, n]]], Multiply[c, Power[x, n]]], FracPart[p]], Power[Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[x, Multiply[n, p]], -1]], x]]",
-     "exponents": "symbolic exponent (mn, n, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and b + a x^n + c x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.33,
-     "similar": {
-      "rule": "1.2.3.1 #11",
-      "theorem": "OSR.Rubi.S1_2_3_1.rule11_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_1.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.2.3.1 #8",
      "numbering": "release",
      "id": "integration.rubi_1_2_3_1_r6",
@@ -24848,8 +24695,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 1,
-    "medium": 1,
     "hard": 1
    }
   },
@@ -25068,78 +24913,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "1.2.3.2 #5",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_2_r5",
-     "declaration": "OSR.Rubi.S1_2_3_2.listRule5",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_2.listRule5_v2_real",
-      "OSR.Rubi.S1_2_3_2.listRule5_v2fractional_real",
-      "OSR.Rubi.S1_2_3_2.listRule5_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_2.listRule5_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[d., x_], m.], Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[Multiply[2, p]]]}",
-     "result": "Multiply[Power[a, IntPart[p]], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Power[Add[1, Multiply[2, c, Power[x, n], Power[b, -1]]], Multiply[2, FracPart[p]]], -1], Int[Multiply[Power[Multiply[d, x], m], Power[Add[1, Multiply[2, c, Power[x, n], Power[b, -1]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where 1 + 2 c x^n b^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.75,
-     "similar": {
-      "rule": "1.2.3.2 #5",
-      "theorem": "OSR.Rubi.S1_2_3_2.listRule5_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_2.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.2 #38",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_2_r27",
-     "declaration": "OSR.Rubi.S1_2_3_2.rule38",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_2.rule38_v2_real",
-      "OSR.Rubi.S1_2_3_2.rule38_v2fractional_real",
-      "OSR.Rubi.S1_2_3_2.rule38_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_2.rule38_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[a_, Multiply[b., Power[x_, mn_]], Multiply[c., Power[x_, n.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, m, n, p}, x], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]], PosQ[n]}",
-     "result": "Star[Multiply[Power[x, Multiply[n, FracPart[p]]], Power[Add[a, Multiply[b, Power[Power[x, n], -1]], Multiply[c, Power[x, n]]], FracPart[p]], Power[Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, n, p]]], Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, mn, n, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and b + a x^n + c x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.42,
-     "similar": {
-      "rule": "1.2.3.2 #38",
-      "theorem": "OSR.Rubi.S1_2_3_2.rule38_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_2.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.2.3.2 #36",
      "numbering": "release",
      "id": "integration.rubi_1_2_3_2_r25",
@@ -25178,7 +24951,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 2,
     "hard": 1
    }
   },
@@ -25338,487 +25110,6 @@
     "hard": 2
    }
   },
-  "C1.S1_2_3_3.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_2_3_3.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_2_3_3/ProofsLocallyConstantFactor.lean",
-   "section": "1.2.3.3",
-   "title": "(d+e x^n)^q (a+b x^n+c x^(2 n))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.3.3 #1",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_3_r1",
-     "declaration": "OSR.Rubi.S1_2_3_3.listRule1",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.listRule1_v2_real",
-      "OSR.Rubi.S1_2_3_3.listRule1_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[Add[d, Multiply[e, Power[x, n]]], Multiply[2, p]], -1], Int[Power[Add[d, Multiply[e, Power[x, n]]], Add[q, Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 1.25,
-     "similar": {
-      "rule": "1.2.3.3 #1",
-      "theorem": "OSR.Rubi.S1_2_3_3.listRule1_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #10",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r10",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule10",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule10_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule10_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule10_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule10_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[x, Multiply[n, FracPart[p]]], Power[Add[b, Multiply[c, Power[x, n]]], FracPart[p]]], -1]], Int[Multiply[Power[x, Multiply[n, p]], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[b, Multiply[c, Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and b + c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.75,
-     "similar": {
-      "rule": "1.2.3.3 #10",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule10_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #56",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r46",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule56",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule56_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule56_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule56_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule56_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a., Multiply[c., Power[x_, mn2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, n, p, q}, x], EqQ[mn2, Multiply[-2, n]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
-     "result": "Star[Multiply[Power[x, Multiply[2, n, FracPart[p]]], Power[Add[a, Multiply[c, Power[x, Multiply[-2, n]]]], FracPart[p]], Power[Power[Add[c, Multiply[a, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[x, Multiply[-2, n, p]], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[c, Multiply[a, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (mn2, n, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and c + a x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.83,
-     "similar": {
-      "rule": "1.2.3.3 #56",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule56_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #2",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_3_r2",
-     "declaration": "OSR.Rubi.S1_2_3_3.listRule2",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.listRule2_v2_real",
-      "OSR.Rubi.S1_2_3_3.listRule2_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.listRule2_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.listRule2_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[c, IntPart[p]], Power[Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b 2^(-1) + c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.17,
-     "similar": {
-      "rule": "1.2.3.3 #2",
-      "theorem": "OSR.Rubi.S1_2_3_3.listRule2_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #52",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r44",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule52",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule52_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule52_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule52_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule52_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, mn.]]], q_], Power[Add[a_, Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, mn, p, q}, x], EqQ[n2, Multiply[-2, mn]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n2]}",
-     "result": "Star[Multiply[Power[e, IntPart[q]], Power[x, Multiply[-1, mn, FracPart[q]]], Power[Add[d, Multiply[e, Power[x, mn]]], FracPart[q]], Power[Power[Add[1, Multiply[d, Power[x, Multiply[-1, mn]], Power[e, -1]]], FracPart[q]], -1]], Int[Multiply[Power[x, Multiply[mn, q]], Power[Add[1, Multiply[d, Power[x, Multiply[-1, mn]], Power[e, -1]]], q], Power[Add[a, Multiply[c, Power[x, n2]]], p]], x]]",
-     "exponents": "symbolic exponent (mn, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and 1 + d x^((-1) mn) e^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.42,
-     "similar": {
-      "rule": "1.2.3.3 #52",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule52_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #14",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_3_r14",
-     "declaration": "OSR.Rubi.S1_2_3_3.listRule14",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.listRule14_v2_real",
-      "OSR.Rubi.S1_2_3_3.listRule14_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.listRule14_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.listRule14_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q_], Power[Add[a_, Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0], Not[IntegerQ[p]]}",
-     "result": "Multiply[Power[Add[a, Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], FracPart[p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[x, n], Power[e, -1]]], FracPart[p]]], -1], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], Add[p, q]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[e, -1], Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number and a d^(-1) + c e^(-1) x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.58,
-     "similar": {
-      "rule": "1.2.3.3 #14",
-      "theorem": "OSR.Rubi.S1_2_3_3.listRule14_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #59",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r49",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule59",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule59_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[f_, Multiply[g., Power[x_, n_]]], r.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g, n, p, q, r}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Multiply[4, c], IntPart[p]], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[f, Multiply[g, Power[x, n]]], r], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b + 2 c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.67,
-     "similar": {
-      "rule": "1.2.3.3 #59",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule59_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #51",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r43",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule51",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule51_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, mn.]]], q_], Power[Add[a., Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
-     "result": "Star[Multiply[Power[e, IntPart[q]], Power[x, Multiply[n, FracPart[q]]], Power[Add[d, Multiply[e, Power[x, Multiply[-1, n]]]], FracPart[q]], Power[Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], FracPart[q]], -1]], Int[Multiply[Power[x, Multiply[-1, n, q]], Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (mn, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and 1 + d x^n e^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.83,
-     "similar": {
-      "rule": "1.2.3.3 #51",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule51_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #13",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_3_r13",
-     "declaration": "OSR.Rubi.S1_2_3_3.listRule13",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.listRule13_v2_real",
-      "OSR.Rubi.S1_2_3_3.listRule13_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.listRule13_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.listRule13_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q_], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0], Not[IntegerQ[p]]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], FracPart[p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[x, n], Power[e, -1]]], FracPart[p]]], -1], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], Add[p, q]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[e, -1], Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number and a d^(-1) + c e^(-1) x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.0,
-     "similar": {
-      "rule": "1.2.3.3 #13",
-      "theorem": "OSR.Rubi.S1_2_3_3.listRule13_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #58",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r48",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule58",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule58_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule58_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule58_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule58_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[a_, Multiply[b., Power[x_, mn_]], Multiply[c., Power[x_, n.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[x, Multiply[n, FracPart[p]]], Power[Add[a, Multiply[b, Power[Power[x, n], -1]], Multiply[c, Power[x, n]]], FracPart[p]], Power[Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[x, Multiply[-1, n, p]], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (mn, n, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and b + a x^n + c x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.0,
-     "similar": {
-      "rule": "1.2.3.3 #58",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule58_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #55",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r45",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule55",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule55_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule55_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule55_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule55_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a., Multiply[b., Power[x_, mn.]], Multiply[c., Power[x_, mn2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[mn, Multiply[-1, n]], EqQ[mn2, Multiply[2, mn]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
-     "result": "Star[Multiply[Power[x, Multiply[2, n, FracPart[p]]], Power[Add[a, Multiply[b, Power[x, Multiply[-1, n]]], Multiply[c, Power[x, Multiply[-2, n]]]], FracPart[p]], Power[Power[Add[c, Multiply[b, Power[x, n]], Multiply[a, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[x, Multiply[-2, n, p]], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[c, Multiply[b, Power[x, n]], Multiply[a, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (mn, mn2, n, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and c + b x^n + a x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.25,
-     "similar": {
-      "rule": "1.2.3.3 #55",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule55_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #63",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r53",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule63",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule63_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule63_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule63_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule63_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[f_, Multiply[g., Power[x_, n_]]], r.], Power[Add[a_, Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, f, g, n, p, q, r}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], FracPart[p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[x, n], Power[e, -1]]], FracPart[p]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], Add[p, q]], Power[Add[f, Multiply[g, Power[x, n]]], r], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[e, -1], Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number and a d^(-1) + c e^(-1) x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.42,
-     "similar": {
-      "rule": "1.2.3.3 #63",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule63_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.3 #62",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r52",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule62",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule62_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule62_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule62_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule62_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[f_, Multiply[g., Power[x_, n_]]], r.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g, n, p, q, r}, x], EqQ[n2, Multiply[2, n]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], FracPart[p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[x, n], Power[e, -1]]], FracPart[p]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], Add[p, q]], Power[Add[f, Multiply[g, Power[x, n]]], r], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[e, -1], Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number and a d^(-1) + c e^(-1) x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.83,
-     "similar": {
-      "rule": "1.2.3.3 #62",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule62_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1,
-    "medium": 12
-   }
-  },
   "C1.S1_2_3_4.Proofs1": {
    "unit": "C1.S1_2_3_4.Proofs1",
    "path": "OSR/Rubi/C1/S1_2_3_4/Proofs1.lean",
@@ -25864,12 +25155,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
      "difficulty": "medium",
-     "score": 4.71,
+     "score": 4.62,
      "similar": {
-      "rule": "1.2.3.4 #11",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule11_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs1",
-      "similarity": 0.84
+      "rule": "1.2.3.4 #4",
+      "theorem": "OSR.Rubi.S1_2_3_4.rule4_corrected_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsAbsoluteValues",
+      "similarity": 0.86
      }
     },
     {
@@ -25909,12 +25200,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
      "difficulty": "medium",
-     "score": 5.01,
+     "score": 4.89,
      "similar": {
-      "rule": "1.2.3.4 #11",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule11_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs1",
-      "similarity": 0.83
+      "rule": "1.2.3.4 #3",
+      "theorem": "OSR.Rubi.S1_2_3_4.rule3_corrected_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsAbsoluteValues",
+      "similarity": 0.86
      }
     },
     {
@@ -26284,21 +25575,16 @@
      "id": "integration.rubi_1_2_3_4_r4",
      "declaration": "OSR.Rubi.S1_2_3_4.rule4",
      "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule4_v2_real",
       "OSR.Rubi.S1_2_3_4.rule4_v2_complex",
-      "OSR.Rubi.S1_2_3_4.rule4_v2fractional_real",
       "OSR.Rubi.S1_2_3_4.rule4_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_4.rule4_v2_counterexample_real",
       "OSR.Rubi.S1_2_3_4.rule4_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_3_4.rule4_v2fractional_counterexample_real",
       "OSR.Rubi.S1_2_3_4.rule4_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -26311,12 +25597,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "easy",
-     "score": 1.54,
+     "score": 1.33,
      "similar": {
-      "rule": "1.2.3.4 #80",
-      "theorem": "OSR.Rubi.S1_2_3_4.listRule80_v2fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs11",
-      "similarity": 0.95
+      "rule": "1.2.3.4 #4",
+      "theorem": "OSR.Rubi.S1_2_3_4.rule4_corrected_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsAbsoluteValues",
+      "similarity": 1.0
      }
     },
     {
@@ -26325,21 +25611,16 @@
      "id": "integration.rubi_1_2_3_4_r3",
      "declaration": "OSR.Rubi.S1_2_3_4.rule3",
      "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule3_v2_real",
       "OSR.Rubi.S1_2_3_4.rule3_v2_complex",
-      "OSR.Rubi.S1_2_3_4.rule3_v2fractional_real",
       "OSR.Rubi.S1_2_3_4.rule3_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_4.rule3_v2_counterexample_real",
       "OSR.Rubi.S1_2_3_4.rule3_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_3_4.rule3_v2fractional_counterexample_real",
       "OSR.Rubi.S1_2_3_4.rule3_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -26352,12 +25633,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "easy",
-     "score": 2.0,
+     "score": 1.75,
      "similar": {
-      "rule": "1.2.3.4 #13",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule13_v2fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs11",
-      "similarity": 0.94
+      "rule": "1.2.3.4 #3",
+      "theorem": "OSR.Rubi.S1_2_3_4.rule3_corrected_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsAbsoluteValues",
+      "similarity": 1.0
      }
     },
     {
@@ -26587,21 +25868,16 @@
      "id": "integration.rubi_1_2_3_4_r96",
      "declaration": "OSR.Rubi.S1_2_3_4.rule108",
      "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule108_v2_real",
       "OSR.Rubi.S1_2_3_4.rule108_v2_complex",
-      "OSR.Rubi.S1_2_3_4.rule108_v2fractional_real",
       "OSR.Rubi.S1_2_3_4.rule108_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_4.rule108_v2_counterexample_real",
       "OSR.Rubi.S1_2_3_4.rule108_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_3_4.rule108_v2fractional_counterexample_real",
       "OSR.Rubi.S1_2_3_4.rule108_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -26613,19 +25889,19 @@
      "placeholder_result": false,
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.12,
+     "difficulty": "medium",
+     "score": 4.5,
      "similar": {
-      "rule": "1.2.3.3 #55",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule55_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-      "similarity": 0.97
+      "rule": "1.2.3.4 #108",
+      "theorem": "OSR.Rubi.S1_2_3_4.rule108_corrected_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsAbsoluteValues",
+      "similarity": 1.0
      }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "hard": 1
+    "medium": 1
    }
   },
   "C1.S1_2_3_4.Proofs9": {
@@ -26723,309 +25999,6 @@
    "counts": {
     "medium": 1,
     "hard": 1
-   }
-  },
-  "C1.S1_2_3_4.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_2_3_4.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_2_3_4/ProofsLocallyConstantFactor.lean",
-   "section": "1.2.3.4",
-   "title": "(f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.3.4 #110",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_4_r98",
-     "declaration": "OSR.Rubi.S1_2_3_4.rule110",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule110_v2_real",
-      "OSR.Rubi.S1_2_3_4.rule110_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.rule110_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.rule110_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f_, x_], m_], Power[Add[d_, Multiply[e., Power[x_, mn.]]], q.], Power[Add[a., Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[mn, Multiply[-1, n]]}",
-     "result": "Star[Multiply[Power[f, IntPart[m]], Power[Multiply[f, x], FracPart[m]], Power[Power[x, FracPart[m]], -1]], Int[Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, mn]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, mn, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 1.58,
-     "similar": {
-      "rule": "1.2.3.4 #110",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule110_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #109",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_4_r97",
-     "declaration": "OSR.Rubi.S1_2_3_4.rule109",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule109_v2_real",
-      "OSR.Rubi.S1_2_3_4.rule109_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.rule109_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.rule109_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a., Multiply[c., Power[x_, mn2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, m, n, p, q}, x], EqQ[mn2, Multiply[-2, n]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
-     "result": "Star[Multiply[Power[x, Multiply[2, n, FracPart[p]]], Power[Add[a, Multiply[c, Power[x, Multiply[-2, n]]]], FracPart[p]], Power[Power[Add[c, Multiply[a, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, 2, n, p]]], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[c, Multiply[a, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, mn2, n, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and c + a x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.08,
-     "similar": {
-      "rule": "1.2.3.4 #109",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule109_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #105",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_4_r95",
-     "declaration": "OSR.Rubi.S1_2_3_4.rule105",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule105_v2_real",
-      "OSR.Rubi.S1_2_3_4.rule105_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.rule105_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.rule105_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[d_, Multiply[e., Power[x_, mn.]]], q_], Power[Add[a_, Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, m, mn, p, q}, x], EqQ[n2, Multiply[-2, mn]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n2]}",
-     "result": "Star[Multiply[Power[e, IntPart[q]], Power[x, Multiply[-1, mn, FracPart[q]]], Power[Add[d, Multiply[e, Power[x, mn]]], FracPart[q]], Power[Power[Add[1, Multiply[d, Power[x, Multiply[-1, mn]], Power[e, -1]]], FracPart[q]], -1]], Int[Multiply[Power[x, Add[m, Multiply[mn, q]]], Power[Add[1, Multiply[d, Power[x, Multiply[-1, mn]], Power[e, -1]]], q], Power[Add[a, Multiply[c, Power[x, n2]]], p]], x]]",
-     "exponents": "symbolic exponent (m, mn, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and 1 + d x^((-1) mn) e^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.58,
-     "similar": {
-      "rule": "1.2.3.4 #105",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule105_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #12",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_4_r12",
-     "declaration": "OSR.Rubi.S1_2_3_4.listRule12",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.listRule12_v2_real",
-      "OSR.Rubi.S1_2_3_4.listRule12_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.listRule12_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.listRule12_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[c, IntPart[p]], Power[Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1], Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b 2^(-1) + c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.58,
-     "similar": {
-      "rule": "1.2.3.4 #12",
-      "theorem": "OSR.Rubi.S1_2_3_4.listRule12_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #104",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_4_r94",
-     "declaration": "OSR.Rubi.S1_2_3_4.rule104",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule104_v2_real",
-      "OSR.Rubi.S1_2_3_4.rule104_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.rule104_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.rule104_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[d_, Multiply[e., Power[x_, mn.]]], q_], Power[Add[a., Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
-     "result": "Star[Multiply[Power[e, IntPart[q]], Power[x, Multiply[n, FracPart[q]]], Power[Add[d, Multiply[e, Power[x, Multiply[-1, n]]]], FracPart[q]], Power[Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], FracPart[q]], -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, n, q]]], Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, mn, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and 1 + d x^n e^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.0,
-     "similar": {
-      "rule": "1.2.3.4 #104",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule104_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #20",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_4_r20",
-     "declaration": "OSR.Rubi.S1_2_3_4.listRule20",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.listRule20_v2_real",
-      "OSR.Rubi.S1_2_3_4.listRule20_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.listRule20_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.listRule20_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., Power[x_, n_]]], q_], Power[Add[a_, Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, f, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0], Not[IntegerQ[p]]}",
-     "result": "Multiply[Power[Add[a, Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], FracPart[p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[x, n], Power[e, -1]]], FracPart[p]]], -1], Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, n]]], Add[q, p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[e, -1], Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number and a d^(-1) + c e^(-1) x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.0,
-     "similar": {
-      "rule": "1.2.3.4 #20",
-      "theorem": "OSR.Rubi.S1_2_3_4.listRule20_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #113",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_4_r101",
-     "declaration": "OSR.Rubi.S1_2_3_4.rule113",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.rule113_v2_real",
-      "OSR.Rubi.S1_2_3_4.rule113_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.rule113_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.rule113_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[a_, Multiply[b., Power[x_, mn_]], Multiply[c., Power[x_, n.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p, q}, x], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[x, Multiply[n, FracPart[p]]], Power[Add[a, Multiply[b, Power[Power[x, n], -1]], Multiply[c, Power[x, n]]], FracPart[p]], Power[Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, n, p]]], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[b, Multiply[a, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, mn, n, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and b + a x^n + c x^(2 n) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.17,
-     "similar": {
-      "rule": "1.2.3.4 #113",
-      "theorem": "OSR.Rubi.S1_2_3_4.rule113_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #19",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_4_r19",
-     "declaration": "OSR.Rubi.S1_2_3_4.listRule19",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_4.listRule19_v2_real",
-      "OSR.Rubi.S1_2_3_4.listRule19_v2fractional_real",
-      "OSR.Rubi.S1_2_3_4.listRule19_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_4.listRule19_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., Power[x_, n_]]], q_], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0], Not[IntegerQ[p]]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], FracPart[p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[x, n], Power[e, -1]]], FracPart[p]]], -1], Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, n]]], Add[q, p]], Power[Add[Multiply[a, Power[d, -1]], Multiply[c, Power[e, -1], Power[x, n]]], p]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number and a d^(-1) + c e^(-1) x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 4.42,
-     "similar": {
-      "rule": "1.2.3.4 #19",
-      "theorem": "OSR.Rubi.S1_2_3_4.listRule19_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1,
-    "medium": 7
    }
   },
   "C1.S1_2_3_5.Proofs2": {
@@ -27396,56 +26369,6 @@
    "claimed_by": "",
    "counts": {
     "hard": 1
-   }
-  },
-  "C1.S1_2_3_5.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_2_3_5.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_2_3_5/ProofsLocallyConstantFactor.lean",
-   "section": "1.2.3.5",
-   "title": "P(x) (a+b x^n+c x^(2 n))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.3.5 #4",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_5_r4",
-     "declaration": "OSR.Rubi.S1_2_3_5.listRule4",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_5.listRule4_v2_real",
-      "OSR.Rubi.S1_2_3_5.listRule4_v2fractional_real",
-      "OSR.Rubi.S1_2_3_5.listRule4_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_5.listRule4_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Pq_, Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, n, p}, x], EqQ[n2, Multiply[2, n]], PolyQ[Pq, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[Multiply[2, p]]]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Multiply[4, c], IntPart[p]], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1], Int[Multiply[Pq, Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (n, n2, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b + 2 c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 2.17,
-     "similar": {
-      "rule": "1.2.3.5 #4",
-      "theorem": "OSR.Rubi.S1_2_3_5.listRule4_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_5.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1
    }
   },
   "C1.S1_2_3_6.Proofs3": {
@@ -27921,48 +26844,11 @@
       "module": "OSR.Rubi.C1.S1_2_3_6.ProofsLocallyConstantFactor",
       "similarity": 1.0
      }
-    },
-    {
-     "rule": "1.2.3.6 #5",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_3_6_r5",
-     "declaration": "OSR.Rubi.S1_2_3_6.listRule5",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_6.listRule5_v2_real",
-      "OSR.Rubi.S1_2_3_6.listRule5_v2fractional_real",
-      "OSR.Rubi.S1_2_3_6.listRule5_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_6.listRule5_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[d., x_], m.], Pq_, Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m, n, p}, x], EqQ[n2, Multiply[2, n]], PolyQ[Pq, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[Multiply[2, p]]]}",
-     "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Multiply[4, c], IntPart[p]], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1], Int[Multiply[Power[Multiply[d, x], m], Pq, Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b + 2 c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.58,
-     "similar": {
-      "rule": "1.2.3.6 #5",
-      "theorem": "OSR.Rubi.S1_2_3_6.listRule5_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_3_6.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 3,
-    "medium": 1
+    "easy": 3
    }
   },
   "C1.S1_2_4_1.Proofs": {
@@ -28033,40 +26919,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "1.2.4.1 #8",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_4_1_r8",
-     "declaration": "OSR.Rubi.S1_2_4_1.rule8",
-     "theorems": [
-      "OSR.Rubi.S1_2_4_1.rule8_v2_real",
-      "OSR.Rubi.S1_2_4_1.rule8_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Power[Add[Multiply[a., Power[x_, q.]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, n, p, q}, x], EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]], PosQ[Add[n, Multiply[-1, q]]], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[Multiply[a, Power[x, q]], Multiply[b, Power[x, n]], Multiply[c, Power[x, Add[Multiply[2, n], Multiply[-1, q]]]]], p], Power[Multiply[Power[x, Multiply[p, q]], Power[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]], p]], -1]], Int[Multiply[Power[x, Multiply[p, q]], Power[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]], p]], x]]",
-     "exponents": "symbolic exponent (n, p, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and a + b x^(n + (-1) q) + c x^(2 (n + (-1) q)) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 5.0,
-     "similar": {
-      "rule": "1.2.4.1 #8",
-      "theorem": "OSR.Rubi.S1_2_4_1.rule8_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_1.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.2.4.1 #3",
      "numbering": "release",
      "id": "integration.rubi_1_2_4_1_r3",
@@ -28099,45 +26951,11 @@
       "module": "OSR.Rubi.C1.S1_2_4_1.ProofsLocallyConstantFactor",
       "similarity": 1.0
      }
-    },
-    {
-     "rule": "1.2.4.1 #5",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_4_1_r5",
-     "declaration": "OSR.Rubi.S1_2_4_1.rule5",
-     "theorems": [
-      "OSR.Rubi.S1_2_4_1.rule5_v2_real",
-      "OSR.Rubi.S1_2_4_1.rule5_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Sqrt[Add[Multiply[a., Power[x_, q.]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, n, q}, x], EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]], PosQ[Add[n, Multiply[-1, q]]]}",
-     "result": "Star[Multiply[Power[x, Multiply[q, Power[2, -1]]], Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]], Power[Sqrt[Add[Multiply[a, Power[x, q]], Multiply[b, Power[x, n]], Multiply[c, Power[x, Add[Multiply[2, n], Multiply[-1, q]]]]]], -1]], Int[Multiply[1, Power[Multiply[Power[x, Multiply[q, Power[2, -1]]], Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]]], -1]], x]]",
-     "exponents": "symbolic exponent (n, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and a + b x^(n + (-1) q) + c x^(2 (n + (-1) q)) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 5.33,
-     "similar": {
-      "rule": "1.2.4.1 #5",
-      "theorem": "OSR.Rubi.S1_2_4_1.rule5_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_1.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 3
+    "medium": 1
    }
   },
   "C1.S1_2_4_2.Proofs": {
@@ -28244,88 +27062,6 @@
     "medium": 2
    }
   },
-  "C1.S1_2_4_2.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_2_4_2.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_2_4_2/ProofsLocallyConstantFactor.lean",
-   "section": "1.2.4.2",
-   "title": "(d x)^m (a x^q+b x^n+c x^(2 n-q))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.4.2 #20",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_4_2_r20",
-     "declaration": "OSR.Rubi.S1_2_4_2.rule20",
-     "theorems": [
-      "OSR.Rubi.S1_2_4_2.rule20_v2_real",
-      "OSR.Rubi.S1_2_4_2.rule20_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[Multiply[a., Power[x_, q.]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, m, n, p, q}, x], EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]], Not[IntegerQ[p]], PosQ[Add[n, Multiply[-1, q]]]}",
-     "result": "Star[Multiply[Power[Add[Multiply[a, Power[x, q]], Multiply[b, Power[x, n]], Multiply[c, Power[x, Add[Multiply[2, n], Multiply[-1, q]]]]], p], Power[Multiply[Power[x, Multiply[p, q]], Power[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]], p]], -1]], Int[Multiply[Power[x, Add[m, Multiply[p, q]]], Power[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, n, p, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and a + b x^(n + (-1) q) + c x^(2 (n + (-1) q)) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 5.17,
-     "similar": {
-      "rule": "1.2.4.2 #20",
-      "theorem": "OSR.Rubi.S1_2_4_2.rule20_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_2.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.4.2 #4",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_4_2_r4",
-     "declaration": "OSR.Rubi.S1_2_4_2.listRule4",
-     "theorems": [
-      "OSR.Rubi.S1_2_4_2.listRule4_v2_real",
-      "OSR.Rubi.S1_2_4_2.listRule4_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Sqrt[Add[Multiply[a., Power[x_, q.]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, m, n, q}, x], EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]], PosQ[Add[n, Multiply[-1, q]]], Or[And[And[EqQ[m, 1], EqQ[n, 3]], EqQ[q, 2]], And[And[Or[Or[Or[EqQ[m, Multiply[1, Power[2, -1]]], EqQ[m, Multiply[3, Power[2, -1]]]], EqQ[m, Multiply[1, Power[2, -1]]]], EqQ[m, Multiply[5, Power[2, -1]]]], EqQ[n, 3]], EqQ[q, 1]]]}",
-     "result": "Multiply[Power[x, Multiply[q, Power[2, -1]]], Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]], Power[Sqrt[Add[Multiply[a, Power[x, q]], Multiply[b, Power[x, n]], Multiply[c, Power[x, Add[Multiply[2, n], Multiply[-1, q]]]]]], -1], Int[Multiply[Power[x, Add[m, Multiply[-1, q, Power[2, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]], -1]], x]]",
-     "exponents": "symbolic exponent (m, n, q, r): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and a + b x^(n + (-1) q) + c x^(2 (n + (-1) q)) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 5.33,
-     "similar": {
-      "rule": "1.2.4.2 #4",
-      "theorem": "OSR.Rubi.S1_2_4_2.listRule4_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_2.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 2
-   }
-  },
   "C1.S1_2_4_3.Proofs": {
    "unit": "C1.S1_2_4_3.Proofs",
    "path": "OSR/Rubi/C1/S1_2_4_3/Proofs.lean",
@@ -28374,8 +27110,8 @@
      "score": 8.2,
      "similar": {
       "rule": "1.2.4.4 #17",
-      "theorem": "OSR.Rubi.S1_2_4_4.rule17_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_4.ProofsLocallyConstantFactor",
+      "theorem": "OSR.Rubi.S1_2_4_4.rule17_corrected_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_4_4.ProofsAbsoluteValues",
       "similarity": 0.87
      }
     }
@@ -28433,8 +27169,8 @@
      "score": 6.89,
      "similar": {
       "rule": "1.2.4.4 #17",
-      "theorem": "OSR.Rubi.S1_2_4_4.rule17_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_4.ProofsLocallyConstantFactor",
+      "theorem": "OSR.Rubi.S1_2_4_4.rule17_corrected_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_4_4.ProofsAbsoluteValues",
       "similarity": 0.86
      }
     }
@@ -28442,54 +27178,6 @@
    "claimed_by": "",
    "counts": {
     "hard": 1
-   }
-  },
-  "C1.S1_2_4_4.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_2_4_4.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_2_4_4/ProofsLocallyConstantFactor.lean",
-   "section": "1.2.4.4",
-   "title": "(f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.4.4 #17",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_4_4_r9",
-     "declaration": "OSR.Rubi.S1_2_4_4.rule17",
-     "theorems": [
-      "OSR.Rubi.S1_2_4_4.rule17_v2_real",
-      "OSR.Rubi.S1_2_4_4.rule17_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Add[A_, Multiply[B., Power[x_, q_]]], Power[Add[Multiply[a., Power[x_, j.]], Multiply[b., Power[x_, k.]], Multiply[c., Power[x_, n.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, A, B, j, k, m, p}, x], EqQ[q, Add[k, Multiply[-1, j]]], EqQ[n, Add[Multiply[2, k], Multiply[-1, j]]], Not[IntegerQ[p]], PosQ[Add[k, Multiply[-1, j]]]}",
-     "result": "Star[Multiply[Power[Add[Multiply[a, Power[x, j]], Multiply[b, Power[x, k]], Multiply[c, Power[x, n]]], p], Power[Multiply[Power[x, Multiply[j, p]], Power[Add[a, Multiply[b, Power[x, Add[k, Multiply[-1, j]]]], Multiply[c, Power[x, Multiply[2, Add[k, Multiply[-1, j]]]]]], p]], -1]], Int[Multiply[Power[x, Add[m, Multiply[j, p]]], Add[A, Multiply[B, Power[x, Add[k, Multiply[-1, j]]]]], Power[Add[a, Multiply[b, Power[x, Add[k, Multiply[-1, j]]]], Multiply[c, Power[x, Multiply[2, Add[k, Multiply[-1, j]]]]]], p]], x]]",
-     "exponents": "symbolic exponent (j, k, m, n, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and a + b x^(k + (-1) j) + c x^(2 (k + (-1) j)) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 5.58,
-     "similar": {
-      "rule": "1.2.4.4 #17",
-      "theorem": "OSR.Rubi.S1_2_4_4.rule17_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_4.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 1
    }
   },
   "C1.S1_3_1.Proofs": {
@@ -28993,74 +27681,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "1.3.1 #3",
-     "numbering": "release",
-     "id": "integration.rubi_1_3_1_r5",
-     "declaration": "OSR.Rubi.S1_3_1.rule3",
-     "theorems": [
-      "OSR.Rubi.S1_3_1.rule3_v2_real",
-      "OSR.Rubi.S1_3_1.rule3_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Power[Add[a., Multiply[b., x_], Multiply[d., Power[x_, 3]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, d, p}, x], EqQ[Add[Multiply[4, Power[b, 3]], Multiply[27, Power[a, 2], d]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, x], Multiply[d, Power[x, 3]]], p], Power[Multiply[Power[Add[Multiply[3, a], Multiply[-1, b, x]], p], Power[Add[Multiply[3, a], Multiply[2, b, x]], Multiply[2, p]]], -1]], Int[Multiply[Power[Add[Multiply[3, a], Multiply[-1, b, x]], p], Power[Add[Multiply[3, a], Multiply[2, b, x]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where 3 a + (-1) b x is not 0 or a negative real number and 3 a + 2 b x is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.83,
-     "similar": {
-      "rule": "1.3.1 #3",
-      "theorem": "OSR.Rubi.S1_3_1.rule3_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_3_1.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.3.1 #13",
-     "numbering": "release",
-     "id": "integration.rubi_1_3_2_r2",
-     "declaration": "OSR.Rubi.S1_3_1.rule13",
-     "theorems": [
-      "OSR.Rubi.S1_3_1.rule13_v2_real",
-      "OSR.Rubi.S1_3_1.rule13_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[e., Multiply[f., x_]], m.], Power[Add[a_, Multiply[b., x_], Multiply[d., Power[x_, 3]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, d, e, f, m, p}, x], EqQ[Add[Multiply[4, Power[b, 3]], Multiply[27, Power[a, 2], d]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, x], Multiply[d, Power[x, 3]]], p], Power[Multiply[Power[Add[Multiply[3, a], Multiply[-1, b, x]], p], Power[Add[Multiply[3, a], Multiply[2, b, x]], Multiply[2, p]]], -1]], Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[Add[Multiply[3, a], Multiply[-1, b, x]], p], Power[Add[Multiply[3, a], Multiply[2, b, x]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (m, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where 3 a + (-1) b x is not 0 or a negative real number and 3 a + 2 b x is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.42,
-     "similar": {
-      "rule": "1.3.1 #13",
-      "theorem": "OSR.Rubi.S1_3_1.rule13_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_3_1.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.3.1 #19",
      "numbering": "release",
      "id": "integration.rubi_1_3_1_r19",
@@ -29097,7 +27717,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 2,
     "hard": 1
    }
   },
@@ -29730,25 +28349,18 @@
      "id": "integration.rubi_1_3_3_r17",
      "declaration": "OSR.Rubi.S1_3_3.rule22",
      "theorems": [
-      "OSR.Rubi.S1_3_3.rule22_real",
       "OSR.Rubi.S1_3_3.rule22_complex",
-      "OSR.Rubi.S1_3_3.rule22_fractional_real",
       "OSR.Rubi.S1_3_3.rule22_fractional_complex",
-      "OSR.Rubi.S1_3_3.rule22_v2_real",
       "OSR.Rubi.S1_3_3.rule22_v2_complex",
-      "OSR.Rubi.S1_3_3.rule22_v2fractional_real",
       "OSR.Rubi.S1_3_3.rule22_v2fractional_complex",
-      "OSR.Rubi.S1_3_3.rule22_counterexample_real",
       "OSR.Rubi.S1_3_3.rule22_counterexample_complex",
-      "OSR.Rubi.S1_3_3.rule22_fractional_counterexample_real",
       "OSR.Rubi.S1_3_3.rule22_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -29760,13 +28372,13 @@
      "placeholder_result": false,
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.39,
+     "difficulty": "medium",
+     "score": 4.25,
      "similar": {
-      "rule": "1.2.4.1 #8",
-      "theorem": "OSR.Rubi.S1_2_4_1.rule8_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_1.ProofsLocallyConstantFactor",
-      "similarity": 0.84
+      "rule": "1.3.3 #22",
+      "theorem": "OSR.Rubi.S1_3_3.rule22_corrected_fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_3.ProofsAbsoluteValues",
+      "similarity": 1.0
      }
     },
     {
@@ -29775,25 +28387,18 @@
      "id": "integration.rubi_1_3_3_r18",
      "declaration": "OSR.Rubi.S1_3_3.rule23",
      "theorems": [
-      "OSR.Rubi.S1_3_3.rule23_real",
       "OSR.Rubi.S1_3_3.rule23_complex",
-      "OSR.Rubi.S1_3_3.rule23_fractional_real",
       "OSR.Rubi.S1_3_3.rule23_fractional_complex",
-      "OSR.Rubi.S1_3_3.rule23_v2_real",
       "OSR.Rubi.S1_3_3.rule23_v2_complex",
-      "OSR.Rubi.S1_3_3.rule23_v2fractional_real",
       "OSR.Rubi.S1_3_3.rule23_v2fractional_complex",
-      "OSR.Rubi.S1_3_3.rule23_counterexample_real",
       "OSR.Rubi.S1_3_3.rule23_counterexample_complex",
-      "OSR.Rubi.S1_3_3.rule23_fractional_counterexample_real",
       "OSR.Rubi.S1_3_3.rule23_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -29806,18 +28411,19 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
      "difficulty": "hard",
-     "score": 8.2,
+     "score": 6.17,
      "similar": {
-      "rule": "1.2.4.4 #17",
-      "theorem": "OSR.Rubi.S1_2_4_4.rule17_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_2_4_4.ProofsLocallyConstantFactor",
-      "similarity": 0.87
+      "rule": "1.3.3 #23",
+      "theorem": "OSR.Rubi.S1_3_3.rule23_corrected_fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_3.ProofsAbsoluteValues",
+      "similarity": 1.0
      }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "hard": 2
+    "medium": 1,
+    "hard": 1
    }
   },
   "C1.S1_3_3.Proofs3": {
@@ -30006,54 +28612,6 @@
    "counts": {
     "medium": 1,
     "hard": 2
-   }
-  },
-  "C1.S1_3_3.ProofsLocallyConstantFactor": {
-   "unit": "C1.S1_3_3.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C1/S1_3_3/ProofsLocallyConstantFactor.lean",
-   "section": "1.3.3",
-   "title": "P(x)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.3.3 #21",
-     "numbering": "release",
-     "id": "integration.rubi_1_3_3_r16",
-     "declaration": "OSR.Rubi.S1_3_3.rule21",
-     "theorems": [
-      "OSR.Rubi.S1_3_3.rule21_v2_real",
-      "OSR.Rubi.S1_3_3.rule21_v2fractional_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[Multiply[a., Power[x_, r.]], Multiply[b., Power[x_, s.]]], p_], Fx.], x_symbol]",
-     "conditions": "{FreeQ[{a, b, p, r, s}, x], Not[IntegerQ[p]], PosQ[Add[s, Multiply[-1, r]]], Not[And[EqQ[p, 1], EqQ[Fx, 1]]]}",
-     "result": "Star[Multiply[Power[Add[Multiply[a, Power[x, r]], Multiply[b, Power[x, s]]], p], Power[Multiply[Power[x, Multiply[p, r]], Power[Add[a, Multiply[b, Power[x, Add[s, Multiply[-1, r]]]]], p]], -1]], Int[Multiply[Power[x, Multiply[p, r]], Power[Add[a, Multiply[b, Power[x, Add[s, Multiply[-1, r]]]]], p], Fx], x]]",
-     "exponents": "symbolic exponent (p, r, s): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and a + b x^(s + (-1) r) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 2.33,
-     "similar": {
-      "rule": "1.3.3 #21",
-      "theorem": "OSR.Rubi.S1_3_3.rule21_v2fractional_complex",
-      "module": "OSR.Rubi.C1.S1_3_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1
    }
   },
   "C1.S1_3_4.Proofs": {
@@ -83295,76 +81853,6 @@
    }
   },
   {
-   "unit": "C1.S1_2_3_1.ProofsLocallyConstantFactor",
-   "rule": "1.2.3.1 #3",
-   "numbering": "4.16.1",
-   "id": "integration.rubi_1_2_3_1_r3",
-   "declaration": "OSR.Rubi.S1_2_3_1.listRule3",
-   "theorems": [
-    "OSR.Rubi.S1_2_3_1.listRule3_v2_real",
-    "OSR.Rubi.S1_2_3_1.listRule3_v2fractional_real"
-   ],
-   "status": {
-    "R": "unproved",
-    "C": "proved"
-   },
-   "open": [
-    "R"
-   ],
-   "task": "prove or refute",
-   "pattern": "Int[Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_], x_symbol]",
-   "conditions": "{FreeQ[{a, b, c, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}",
-   "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]], -1], Int[Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]], x]]",
-   "exponents": "symbolic exponent (n, n2, p): fully proved only with a `_v2fractional_` proof",
-   "residual_integrals": 1,
-   "placeholder_result": false,
-   "special_functions": [],
-   "finding": "branch cut over C: stated where b + 2 c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-   "difficulty": "easy",
-   "score": 1.25,
-   "similar": {
-    "rule": "1.2.3.1 #3",
-    "theorem": "OSR.Rubi.S1_2_3_1.listRule3_v2fractional_complex",
-    "module": "OSR.Rubi.C1.S1_2_3_1.ProofsLocallyConstantFactor",
-    "similarity": 1.0
-   }
-  },
-  {
-   "unit": "C1.S1_2_3_3.ProofsLocallyConstantFactor",
-   "rule": "1.2.3.3 #1",
-   "numbering": "4.16.1",
-   "id": "integration.rubi_1_2_3_3_r1",
-   "declaration": "OSR.Rubi.S1_2_3_3.listRule1",
-   "theorems": [
-    "OSR.Rubi.S1_2_3_3.listRule1_v2_real",
-    "OSR.Rubi.S1_2_3_3.listRule1_v2fractional_real"
-   ],
-   "status": {
-    "R": "unproved",
-    "C": "proved"
-   },
-   "open": [
-    "R"
-   ],
-   "task": "prove or refute",
-   "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-   "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}",
-   "result": "Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[Add[d, Multiply[e, Power[x, n]]], Multiply[2, p]], -1], Int[Power[Add[d, Multiply[e, Power[x, n]]], Add[q, Multiply[2, p]]], x]]",
-   "exponents": "symbolic exponent (n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-   "residual_integrals": 1,
-   "placeholder_result": false,
-   "special_functions": [],
-   "finding": "branch cut over C: stated where d + e x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-   "difficulty": "easy",
-   "score": 1.25,
-   "similar": {
-    "rule": "1.2.3.3 #1",
-    "theorem": "OSR.Rubi.S1_2_3_3.listRule1_v2fractional_complex",
-    "module": "OSR.Rubi.C1.S1_2_3_3.ProofsLocallyConstantFactor",
-    "similarity": 1.0
-   }
-  },
-  {
    "unit": "C1.S1_4_1.Proofs4",
    "rule": "1.4.1 #40",
    "numbering": "release",
@@ -83404,6 +81892,98 @@
     "theorem": "OSR.Rubi.S1_4_1.rule39_fractional_real",
     "module": "OSR.Rubi.C1.S1_4_1.Proofs2",
     "similarity": 0.8
+   }
+  },
+  {
+   "unit": "C4.S4_1_7.Proofs3",
+   "rule": "4.1.7 #73",
+   "numbering": "release",
+   "id": "integration.rubi_4_1_7_r31",
+   "declaration": "OSR.Rubi.S4_1_7.rule73",
+   "theorems": [
+    "OSR.Rubi.S4_1_7.rule73_real",
+    "OSR.Rubi.S4_1_7.rule73_complex",
+    "OSR.Rubi.S4_1_7.rule73_fractional_real",
+    "OSR.Rubi.S4_1_7.rule73_fractional_complex",
+    "OSR.Rubi.S4_1_7.rule73_v2_real",
+    "OSR.Rubi.S4_1_7.rule73_v2_complex",
+    "OSR.Rubi.S4_1_7.rule73_v2fractional_real",
+    "OSR.Rubi.S4_1_7.rule73_v2fractional_complex",
+    "OSR.Rubi.S4_1_7.rule73_counterexample_real",
+    "OSR.Rubi.S4_1_7.rule73_counterexample_complex",
+    "OSR.Rubi.S4_1_7.rule73_fractional_counterexample_real",
+    "OSR.Rubi.S4_1_7.rule73_fractional_counterexample_complex"
+   ],
+   "status": {
+    "R": "unproved",
+    "C": "unproved"
+   },
+   "open": [
+    "R",
+    "C"
+   ],
+   "task": "prove or refute",
+   "pattern": "Int[Multiply[Power[Multiply[d., csc[Add[e., Multiply[f., x_]]]], m_], Power[Add[a_, Multiply[b., Power[sin[Add[e., Multiply[f., x_]]], n.]]], p.]], x_symbol]",
+   "conditions": "{FreeQ[{a, b, d, e, f, m, n, p}, x], Not[IntegerQ[m]], IntegersQ[n, p]}",
+   "result": "Star[Power[d, Multiply[n, p]], Int[Multiply[Power[Multiply[d, Csc[Add[e, Multiply[f, x]]]], Add[m, Multiply[-1, n, p]]], Power[Add[b, Multiply[a, Power[Csc[Add[e, Multiply[f, x]]], n]]], p]], x]]",
+   "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
+   "residual_integrals": 1,
+   "placeholder_result": false,
+   "special_functions": [],
+   "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
+   "difficulty": "easy",
+   "score": 1.32,
+   "similar": {
+    "rule": "4.1.7 #3",
+    "theorem": "OSR.Rubi.S4_1_7.rule3_real",
+    "module": "OSR.Rubi.C4.S4_1_7.Proofs1",
+    "similarity": 0.84
+   }
+  },
+  {
+   "unit": "C4.S4_1_0_1.Proofs1",
+   "rule": "4.1.0.1 #11",
+   "numbering": "release",
+   "id": "integration.rubi_4_1_0_1_r10",
+   "declaration": "OSR.Rubi.S4_1_0_1.rule11",
+   "theorems": [
+    "OSR.Rubi.S4_1_0_1.rule11_real",
+    "OSR.Rubi.S4_1_0_1.rule11_complex",
+    "OSR.Rubi.S4_1_0_1.rule11_fractional_real",
+    "OSR.Rubi.S4_1_0_1.rule11_fractional_complex",
+    "OSR.Rubi.S4_1_0_1.rule11_v2_real",
+    "OSR.Rubi.S4_1_0_1.rule11_v2_complex",
+    "OSR.Rubi.S4_1_0_1.rule11_v2fractional_real",
+    "OSR.Rubi.S4_1_0_1.rule11_v2fractional_complex",
+    "OSR.Rubi.S4_1_0_1.rule11_counterexample_real",
+    "OSR.Rubi.S4_1_0_1.rule11_counterexample_complex",
+    "OSR.Rubi.S4_1_0_1.rule11_fractional_counterexample_real",
+    "OSR.Rubi.S4_1_0_1.rule11_fractional_counterexample_complex"
+   ],
+   "status": {
+    "R": "unproved",
+    "C": "unproved"
+   },
+   "open": [
+    "R",
+    "C"
+   ],
+   "task": "prove or refute",
+   "pattern": "Int[Multiply[Sqrt[Multiply[a., sin[Add[e., Multiply[f., x_]]]]], Sqrt[Multiply[b., cos[Add[e., Multiply[f., x_]]]]]], x_symbol]",
+   "conditions": "{FreeQ[{a, b, e, f}, x]}",
+   "result": "Star[Multiply[Sqrt[Multiply[a, Sin[Add[e, Multiply[f, x]]]]], Sqrt[Multiply[b, Cos[Add[e, Multiply[f, x]]]]], Power[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], -1]], Int[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], x]]",
+   "exponents": "no symbolic exponent: a v1 proof is complete",
+   "residual_integrals": 1,
+   "placeholder_result": false,
+   "special_functions": [],
+   "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
+   "difficulty": "easy",
+   "score": 1.42,
+   "similar": {
+    "rule": "4.1.0.1 #12",
+    "theorem": "OSR.Rubi.S4_1_0_1.rule12_source_v2fractional_complex",
+    "module": "OSR.Rubi.C4.S4_1_0_1.ProofsLocallyConstantFactor",
+    "similarity": 0.94
    }
   }
  ]
