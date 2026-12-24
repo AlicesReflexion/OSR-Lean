@@ -1099,6 +1099,7 @@ BRANCH_CUTS = {
             (29, ["x"]),
             (34, ["Multiply[a, x]"]),
             (35, ["Multiply[a, x]"]),
+            (36, ["Multiply[a, x]"]),
             (38, ["x"]),
             (39, ["x"]),
         )),
@@ -1147,7 +1148,7 @@ BRANCH_CUTS = {
             (40, ["x", "Add[1, Multiply[Multiply[-1, Power[a, 2]], Power[x, 2]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions", _NO_POWER, (
-            (105, ["x"]),
+            (105, ["x", "Add[c, Multiply[Multiply[-1, d], Power[x, n]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p", _NO_POWER, (
             (6, ["x"]),
@@ -1212,6 +1213,9 @@ BRANCH_CUTS = {
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p", _NO_POWER, (
             (15, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p", _NO_POWER, (
+            (19, ["Add[Add[Add[Power[c, 3], Multiply[Multiply[Multiply[Multiply[-1, 4], b], c], d]], Multiply[Multiply[9, a], Power[d, 2]]], Multiply[Multiply[d, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]", "Add[Add[Multiply[b, c], Multiply[Multiply[Multiply[-1, 9], a], d]], Multiply[Multiply[2, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]"]),
         )),
     ) for n, cuts in rules},
     # end of the locally constant factors

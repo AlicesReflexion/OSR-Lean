@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.C7.S7_3_6.StatedLocallyConstantFactor
 public import OSR.Toolkit.ArccothExponential
+public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
@@ -484,5 +485,60 @@ theorem rule86_v2fractional_complex : CRule.HoldsFX rule86.heads rule86 .complex
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule86.heads]) rule86_cut (.inl rfl)
     fun E => rule86_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)
       (bases_complex E _ _ _ _ _ (by simp [rule86]))
+
+theorem rule34_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : FunLaws I P) :
+    AntiderivRecHoldsF I P "x" rule34.conditions rule34.body rule34.result rule34.integrals := by
+  refine L.slope_rule _ (by rfl) (by decide) fun env hc x hN => ?_
+  have hF := hN.self_of_nhds
+  slope_values [rule34] at hc hF ⊢
+  generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
+  generalize I.ext.fn "k" [p] = K1 at *
+  obtain ⟨q1, q2, q4, q5⟩ := hc
+  obtain ⟨k0, j, hj⟩ := q1
+  subst hj
+  obtain ⟨⟨u0, hT⟩, hA⟩ := hF
+  obtain ⟨hV, hU⟩ := (L.arctanh_pow _ p hA)
+  obtain ⟨hV2, hU2, n0, ex⟩ := L.exp_arctanh_half n hA
+  have ew : 1 + -1 * a * x = 1 + -(a * x) := by ring
+  rw [ew, ex]
+  have ev : c + d * x ^ 2 = c * (1 + -(a * x)) * (1 + a * x) := by
+    linear_combination x ^ 2 * q2
+  have t0 := L.pow.ne_zero _ _ hT
+  have w0 := L.pow.ne_zero _ _ hU
+  have v0 := L.pow.ne_zero _ _ hV
+  obtain ⟨m1, g1⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hU hU (by push_cast; ring)
+  obtain ⟨m2, g2⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hV hV (by push_cast; ring)
+  obtain ⟨m3, g3⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hT hT (by push_cast; ring)
+  have m4 := L.pow.int_defined c j q5
+  obtain ⟨m5, g5⟩ := L.alg.add _ _ _ hV hV2
+  obtain ⟨m6, g6⟩ := L.alg.add _ _ _ hU (L.dom_neg hU2)
+  rw [L.pow_neg hU2, show p + -(n * 2⁻¹) = p + -1 * n * 2⁻¹ by ring] at g6
+  rw [show p + -(n * 2⁻¹) = p + -1 * n * 2⁻¹ by ring] at m6
+  have ej : (c + d * x ^ 2) ^ j = c ^ j * (1 + -(a * x)) ^ j * (1 + a * x) ^ j := by
+    rw [ev, mul_zpow, mul_zpow]
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · have s := slope_of_product (u' := d * (2 * x ^ 1)) (v' := -1 * a) (w' := a) t0 w0 v0 ev (by
+      linear_combination 2 * x * q2)
+    linear_combination (p + -1 * j) * s
+  · have n1 := L.pow_ne hU
+    have n2 := L.pow_ne hV
+    have n3 := zpow_ne_zero j w0
+    have n4 := zpow_ne_zero j v0
+    have n5 := zpow_ne_zero j q5
+    rw [g1, g2, g3, g5, g6, L.pow.pow_int]
+    simp only [zpow_neg, zpow_zero, zpow_one, mul_one]
+    rw [ej]
+    generalize P.pow (1 + -(a * x)) p = y1 at *
+    generalize P.pow (1 + a * x) p = y2 at *
+    generalize (1 + -(a * x)) ^ j = y3 at *
+    generalize (1 + a * x) ^ j = y4 at *
+    generalize c ^ j = y5 at *
+    field_simp
+
+theorem rule34_v2fractional_real : CRule.HoldsFX rule34.heads rule34 .real :=
+  ⟨by simp [Supported, rule34.heads], fun E _ => rule34_holdsF (FunLaws.realWith E)⟩
+
+theorem rule34_v2fractional_complex : CRule.HoldsFX rule34.heads rule34 .complex :=
+  ⟨by simp [Supported, rule34.heads], fun E _ => rule34_holdsF (FunLaws.complexWith E)⟩
 
 end OSR.Rubi.S7_3_6

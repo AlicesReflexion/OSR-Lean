@@ -727,4 +727,65 @@ theorem rule35_v2fractional_complex : CRule.HoldsFX rule35.heads rule35 .complex
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule35.heads]) rule35_cut (.inl rfl)
     fun E => rule35_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule35]))
 
+theorem rule36_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule36.conditions rule36.body F'
+      [((.app2 .mul (.var "a") (.var "x")), (.app2 .mul (.var "i") (.var "p")))]) :
+    AntiderivRecHoldsF I P "x" rule36.conditions F' rule36.result rule36.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule36] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "i" = i, env "m" = m, env "p" = p at *
+  generalize I.ext.fn "k" [p] = K1 at *
+  obtain ⟨q1, q4, q2, q3⟩ := hc
+  obtain ⟨k0, j, hj⟩ := q1
+  subst hj
+  have hm : P.powDefined (a * x) m := by grind
+  have hi : P.powDefined x i := by grind
+  have hb : P.powDefined (b * P.pow x i) p := by grind
+  have ax0 := L.pow.ne_zero _ _ hz
+  have x0 := right_ne_zero_of_mul ax0
+  obtain ⟨m1, g1⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hb hb (by push_cast; ring)
+  obtain ⟨m2, g2⟩ := L.alg.mul_int x i j hi
+  obtain ⟨l, hl⟩ := q4
+  subst hl
+  have ei : (l : 𝕜) * (j : 𝕜) = ((l * j : ℤ) : 𝕜) := by push_cast; rfl
+  have m3 := L.pow.int_defined a (l * j) q2
+  obtain ⟨m4, g4⟩ := L.alg.combo L.pow 1 0 (-(l * j)) (l * (p + -1 * j)) hz hz (by push_cast; ring)
+  obtain ⟨m5, g5⟩ := L.alg.add _ _ _ hm hz
+  have m6 := L.pow.int_defined b j q3
+  refine ⟨by grind, by grind, by ring, ?_⟩
+  have n1 := L.pow_ne hz
+  have n2 := zpow_ne_zero j q3
+  have n3 := zpow_ne_zero (l * j) q2
+  have n4 := zpow_ne_zero (l * j) x0
+  rw [g1, g4, g5, ei, L.pow.pow_int, L.pow.pow_int]
+  simp only [L.pow.pow_int, zpow_neg, zpow_zero, zpow_one, mul_one, mul_zpow, ← zpow_mul]
+  generalize P.pow (a * x) (l * p) = y1 at *
+  generalize a ^ (l * j) = y2 at *
+  generalize x ^ (l * j) = y3 at *
+  generalize b ^ j = y4 at *
+  field_simp
+
+theorem rule36_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule36.conditions rule36.body rule36.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule36] at hc'
+  simp only [rule36, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule36] at hv ⊢
+      try grind,
+      (((Varies.var t).const_mul (c := (env "a")) (by grind)).const_add (0)).congr fun v => by
+      slope_values [rule36]
+      try ring⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule36_v2fractional_complex : CRule.HoldsFX rule36.heads rule36 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule36.heads]) rule36_cut (.inl rfl)
+    fun E => rule36_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule36]))
+
 end OSR.Rubi.S1_1_1_1

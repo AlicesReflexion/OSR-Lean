@@ -2,8 +2,11 @@ module
 
 public import OSR.Rubi.C1.S1_4_3.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantMonomials
+public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 
@@ -53,11 +56,11 @@ theorem rule23_miscellaneous_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
   · first | ring1 | linear_combination 2⁻¹ * l
   · first
       | linear_combination (P.pow (((d + (e * x)) + (f * I.root (((a + (b * x)) + (c * (x) ^ 2)))
-        2))) (n)) * h5
+            2))) (n)) * h5
       | linear_combination (norm := (ring_nf; done)) (P.pow
-        (((d + (e * x)) + (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5
+            (((d + (e * x)) + (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5
       | (simp only [mul_inv]; linear_combination (P.pow (((d + (e * x)) +
-        (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5)
+            (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5)
 
 theorem rule23_miscellaneous_v2fractional_real : CRule.HoldsFX rule23_miscellaneous.heads
     rule23_miscellaneous .real := by
@@ -144,9 +147,9 @@ theorem rule24_miscellaneous_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
   · first
       | linear_combination (P.pow (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5
       | linear_combination (norm := (ring_nf; done)) (P.pow
-        (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5
+            (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5
       | (simp only [mul_inv]; linear_combination (P.pow (((d + (e * x)) +
-        (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5)
+            (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5)
 
 theorem rule24_miscellaneous_v2fractional_real : CRule.HoldsFX rule24_miscellaneous.heads
     rule24_miscellaneous .real := by
@@ -368,5 +371,82 @@ theorem rule26_miscellaneous_v2fractional_complex : CRule.HoldsFX rule26_miscell
       rule26_miscellaneous_cut (.inl rfl)
     fun E => rule26_miscellaneous_holdsF (Laws.complexWith E)
       (bases_complex E _ _ _ _ _ (by simp [rule26_miscellaneous]))
+
+theorem rule61_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    (J : PowerIdentities I P) {F' : Expr}
+    (hB : Bases I P rule61.conditions rule61.body F'
+      [((.var "x"), (.var "m")), ((.app2 .add (.var "c")
+        (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "x") (.var "n")))),
+        (.app2 .mul (.int (-1)) (.var "q")))]) :
+    AntiderivRecHoldsF I P "x" rule61.conditions F' rule61.result rule61.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule61] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env "n" =
+      n, env "nn" = nn, env "p" = p, env "q" = q at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  obtain ⟨hz, hV⟩ := hz
+  have hU : P.powDefined (c + d * P.pow x n) q := by grind
+  have he : P.powDefined (e * x) m := by grind
+  have dx : P.powDefined x n := by grind
+  have hX := L.pow_two_mul dx
+  have dxx := (L.alg.mul_int x n 2 dx).1
+  rw [show n * ((2 : ℤ) : 𝕜) = 2 * n by push_cast; ring] at dxx
+  have ee : c ^ 2 + -1 * d ^ 2 * P.pow x (2 * n) =
+      (c + d * P.pow x n) * (c - d * P.pow x n) := by
+    rw [hX]
+    ring
+  have ew : c + -1 * d * P.pow x n = c - d * P.pow x n := by ring
+  have hD := L.dom_neg hU
+  rw [ew, show -1 * q = -q by ring] at hV
+  obtain ⟨m1, m2⟩ : P.powDefined ((c + d * P.pow x n) * (c - d * P.pow x n)) (-q) ∧
+      P.pow ((c + d * P.pow x n) * (c - d * P.pow x n)) (-q) =
+        P.pow (c + d * P.pow x n) (-q) * P.pow (c - d * P.pow x n) (-q) := by
+    rcases q1 with ⟨j, rfl⟩ | h
+    · have h0 := mul_ne_zero (L.pow.ne_zero _ _ hU) (L.pow.ne_zero _ _ hV)
+      have e1 : -(j : 𝕜) = ((-j : ℤ) : 𝕜) := by push_cast; rfl
+      rw [e1, L.pow.pow_int, L.pow.pow_int, L.pow.pow_int, mul_zpow]
+      exact ⟨L.pow.int_defined _ _ h0, rfl⟩
+    · exact J.conj c (d * P.pow x n) (-q) h hD hV
+  have n1 := L.pow_ne hV
+  have n2 := L.pow_ne hU
+  have n3 := L.pow_ne hz
+  have n4 := L.pow_ne m1
+  have x0 := L.pow.ne_zero _ _ hz
+  rw [ee, ew, show -1 * q = -q by ring]
+  refine ⟨by grind, by grind, by ring, ?_⟩
+  rw [m2, L.pow_neg hU]
+  field_simp
+
+theorem rule61_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule61.conditions rule61.body rule61.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule61] at hc'
+  simp only [rule61, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rule61] at hv ⊢
+      try grind,
+      ((Varies.var t).const_add (0)).congr fun v => by
+      slope_values [rule61]
+      try ring⟩
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rule61] at hv ⊢
+      try grind,
+      (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
+      slope_values [rule61] at hv
+      grind)).const_mul (c := ((-1) * (env "d"))) (by grind)).const_add ((env "c"))).congr fun v =>
+        by
+      slope_values [rule61]
+      try ring⟩
+
+/-- Off the branch cuts of the new bases, over ℂ. -/
+theorem rule61_v2fractional_complex : CRule.HoldsFX rule61.heads rule61 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule61.heads]) rule61_cut (.inl rfl)
+    fun E => rule61_holdsF (Laws.complexWith E) (PowerIdentities.complexWith E)
+      (bases_complex E _ _ _ _ _ (by simp [rule61]))
 
 end OSR.Rubi.S1_4_3
