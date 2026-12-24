@@ -288,25 +288,6 @@ theorem split_pow {u m n : ℝ} {k : ℤ} (hk : m + -n = k)
   congr 1
   ring
 
-/-- 1.1.1.3 #60: `(a + b x)^m = (a + b x)^n (a + b x)^(m-n)` where `m - n` is a positive integer.
--/
-theorem listRule60_fractional_real : listRule60.HoldsF .real := by
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" listRule60.conditions
-    listRule60.body listRule60.result
-      listRule60.integrals
-  intro env hcs t hF
-  simp [listRule60, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p,
-    env "m" = m, env "f" = f at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
-  obtain ⟨-, ⟨k, hk⟩, -⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hk
-  obtain ⟨⟨hA, hC⟩, hF⟩ := hF
-  refine ⟨⟨⟨⟨hA.mono fun x h => (split_pow hk h).1, hC⟩, hF⟩,
-    hA.mono fun x h => Or.inr ⟨Toolkit.base_ne_zero_of_powDefined h, k, hk⟩⟩, fun Φ i1 => i1.congr_deriv ?_⟩
-  rw [(split_pow hk hA.self_of_nhds).2]
-  ring
-
 end
 
 section

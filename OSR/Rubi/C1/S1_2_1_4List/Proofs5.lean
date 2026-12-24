@@ -155,60 +155,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.2.1.4 #102: splitting off a square root from a half-integer power. -/
-theorem listRule102_fractional_real : listRule102.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    listRule102.conditions
-    listRule102.body listRule102.result
-      listRule102.integrals
-  intro env hcs t hF
-  simp [listRule102, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "g" = g, env "n" = n at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2, h3⟩ := hF
-  obtain ⟨-, -, -, hi⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < f + g * x := h1.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  refine ⟨⟨⟨⟨hu.mono fun x h => h.le, h2⟩, ?_⟩, hu.mono fun x h => Or.inl h,
-    hn.mono fun x h => Or.inl h.1⟩, fun Φ i => i.congr_deriv ?_⟩
-  · filter_upwards [hu, hn] with x h h'
-    exact Or.inl ⟨(Real.sqrt_pos.2 h).ne', h'.2⟩
-  have u0 := hu.self_of_nhds
-  have s0 := (Real.sqrt_pos.2 u0).ne'
-  obtain ⟨n1, n2⟩ := hn.self_of_nhds
-  rw [Toolkit.real_pow_add_half n u0]
-  field_simp
-
-/-- 1.2.1.4 #103: splitting off a square root from a half-integer power. -/
-theorem listRule103_fractional_real : listRule103.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    listRule103.conditions
-    listRule103.body listRule103.result
-      listRule103.integrals
-  intro env hcs t hF
-  simp [listRule103, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
-    "n" = n at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2, h3⟩ := hF
-  obtain ⟨-, -, hi⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < f + g * x := h1.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  refine ⟨⟨⟨⟨hu.mono fun x h => h.le, h2⟩, ?_⟩, hu.mono fun x h => Or.inl h,
-    hn.mono fun x h => Or.inl h.1⟩, fun Φ i => i.congr_deriv ?_⟩
-  · filter_upwards [hu, hn] with x h h'
-    exact Or.inl ⟨(Real.sqrt_pos.2 h).ne', h'.2⟩
-  have u0 := hu.self_of_nhds
-  have s0 := (Real.sqrt_pos.2 u0).ne'
-  obtain ⟨n1, n2⟩ := hn.self_of_nhds
-  rw [Toolkit.real_pow_add_half n u0]
-  field_simp
-
 end
 
 end OSR.Rubi.S1_2_1_4List

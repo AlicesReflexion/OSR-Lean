@@ -52,13 +52,10 @@ def rule1 : CRule where
   body := (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "j"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))
   result := (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "j"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "j")))) (.app2 .add (.var "p") (.int 1))) (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.int (-1))))
   independent := ["a", "j", "b", "n", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "n") (.var "j"),
+  conditions := [.ne (.var "n") (.var "j"),
     .eq (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.var "j") (.var "p")) (.app2 .mul (.int (-1)) (.var "n"))) (.var "j")) (.int 1)) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "j") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0)]
   priority := 201416
   description := "RUBI 1.1.4.1 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.1 (a x^j+b x^n)^p:1" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.1 (a x^j+b x^n)^p.m#1"

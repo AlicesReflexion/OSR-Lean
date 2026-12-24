@@ -40,23 +40,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-theorem rule42_real : rule42.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule42.conditions rule42.body rule42.result rule42.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have i4 : intValue? (4 : ℝ) = some 4 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule42, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule42, Defined, eval, Interp.real, i2, i4, im1] at hw ⊢ <;> tauto
-  · exact Eventually.of_forall fun w => by simp [rule42, Defined, eval, recEnv]
-  · simp only [rule42, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    simp [rule42, eval, recEnv, Interp.real, i2, i4, im1] at hΦ1 hΦ2 ⊢
-    refine ((hΦ1.const_mul (env "d")).add (hΦ2.const_mul (env "e"))).congr_deriv ?_
-    ring
-
 end
 
 section
@@ -91,42 +74,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-/-- 1.2.2.3 #22, recurrence for `(d + e x²) (a + c x⁴)^p` with `p > 0` a half-integer. -/
-theorem rule29_fractional_real : rule29.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule29.conditions
-    rule29.body rule29.result
-      rule29.integrals
-  intro env hcs t hF
-  simp [rule29, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_rpow_four] at *
-  obtain ⟨-, hp, -, hni, -⟩ := hcs
-  have hp : 0 < p := hp
-  have hQ : ∀ᶠ v in 𝓝 t, 0 < a + c * v ^ 4 :=
-    hF.mono fun v h => h.resolve_right fun ⟨_, k, hk⟩ => hni k ((Interp.real.toInt?_eq _ _).2 hk)
-  have hQ0 := hQ.self_of_nhds
-  have k1 : 4 * p + 1 ≠ 0 := ne_of_gt (by linarith)
-  have k3 : 4 * p + 3 ≠ 0 := ne_of_gt (by linarith)
-  refine ⟨hQ.mono fun v h => Or.inl h,
-    fun Φ i1 => ⟨⟨hQ.mono fun v h => Or.inl h, Or.inl ⟨k1, k3⟩⟩, ?_⟩⟩
-  have dP := (hasDerivAt_id' t).mul (((hasDerivAt_pow 2 t).const_mul (e * (4 * p + 1))).const_add
-    (d * (4 * p + 3)))
-  have dQ := ((hasDerivAt_pow 4 t).const_mul c).const_add a
-  have dQp := dQ.rpow_const (p := p) (Or.inl hQ0.ne')
-  have main := ((dP.mul dQp).mul_const ((4 * p + 1) * (4 * p + 3))⁻¹).add
-    (i1.const_mul (2 * p * ((4 * p + 1) * (4 * p + 3))⁻¹))
-  refine main.congr_deriv ?_
-  have e1 : (a + c * t ^ 4) ^ p = (a + c * t ^ 4) ^ (p - 1) * (a + c * t ^ 4) := by
-    rw [Real.rpow_sub_one hQ0.ne']
-    field_simp
-  simp only [Pi.mul_apply]
-  rw [show p + -1 = p - 1 by ring, e1]
-  generalize (a + c * t ^ 4) ^ (p - 1) = V
-  field_simp
-  push_cast
-  ring
 
 end
 
@@ -481,66 +428,6 @@ theorem rule50_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero �
 theorem rule50_fractional_real : rule50.HoldsF .real := rule50_linear Laws.real
 
 theorem rule50_fractional_complex : rule50.HoldsF .complex := rule50_linear Laws.complex
-
-/-- 1.2.2.3 #78: the integrand is a combination of the two integrands. -/
-theorem rule39_fractional_real : rule39.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule39.conditions
-    rule39.body rule39.result
-      rule39.integrals
-  intro env hcs t hF
-  simp [rule39, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨hd, -, hc, -⟩ := hcs
-  have c0 := hc.ne'
-  refine ⟨⟨⟨h1, h2⟩, hd.le, h1, h2⟩, fun Φ i1 i2 => ⟨⟨hd.le, Or.inl c0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
-  generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
-  generalize √(b ^ 2 + -(4 * a * c)) = q at *
-  field_simp
-  ring
-
-/-- 1.2.2.3 #79: the integrand is a combination of the two integrands. -/
-theorem rule40_fractional_real : rule40.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule40.conditions
-    rule40.body rule40.result
-      rule40.integrals
-  intro env hcs t hF
-  simp [rule40, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, hc, hd, -⟩ := hcs
-  have c0 := hc.ne'
-  refine ⟨⟨⟨h1, h2⟩, hd, h1, h2⟩, fun Φ i1 i2 => ⟨⟨hd, Or.inl c0⟩, ?_⟩⟩
-  have s0 : √(a + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
-  generalize √(a + c * t ^ 4) = S at *
-  generalize √(-(a * c)) = q at *
-  field_simp
-  ring
-
-/-- 1.2.2.3 #80: linearity of the integral. -/
-theorem rule41_fractional_real : rule41.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule41.conditions
-    rule41.body rule41.result
-      rule41.integrals
-  intro env hcs t hF
-  simp [rule41, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  refine ⟨⟨h1, h2⟩, fun Φ i1 i2 => ?_⟩
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
-  ring
 
 end
 

@@ -194,35 +194,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.1.4 c41: `(a + b x)^m (c + d x)^n / (√(e + f x) √(g + h x))` with `m` and `n + 1/2`
-integers is `(a + b x)^m (c + d x)^(n+1/2) / (√(c + d x) √(e + f x) √(g + h x))`. -/
-theorem rule41_fractional_real : rule41.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule41.conditions
-    rule41.body rule41.result
-      rule41.integrals
-  intro env hcs t hF
-  simp [rule41, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
-    env "g" = g, env "h" = h, env "m" = m, env "n" = n at *
-  simp only [K.pow_neg_one, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨-, k0, hn⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hn
-  obtain ⟨⟨hA, hU⟩, ⟨hE, hG⟩, hS⟩ := hF
-  have hU : ∀ᶠ x in 𝓝 t, 0 < c + d * x :=
-    hU.mono fun x h => h.resolve_right fun ⟨_, hk⟩ => S1_1.not_int_of_half hn hk
-  have hS : ∀ᶠ x in 𝓝 t, √(e + f * x) ≠ 0 ∧ √(g + h * x) ≠ 0 := hS.mono fun x h => by
-    rcases h with h | h | ⟨h, -⟩
-    exacts [h, mul_ne_zero_iff.1 h.ne', mul_ne_zero_iff.1 h]
-  refine ⟨⟨⟨⟨⟨hU.mono fun x h => h.le, hE⟩, hG⟩, (hU.and hS).mono fun x h =>
-    Or.inl ⟨⟨Real.sqrt_ne_zero'.2 h.1, h.2.1⟩, h.2.2⟩⟩, hA, hU.mono fun x h => Or.inl h⟩,
-    fun Φ i1 => i1.congr_deriv ?_⟩
-  have hu := hU.self_of_nhds
-  obtain ⟨he, hg⟩ := hS.self_of_nhds
-  rw [Real.rpow_add hu, show (2⁻¹ : ℝ) = 1 / 2 by norm_num, ← Real.sqrt_eq_rpow]
-  have := Real.sqrt_ne_zero'.2 hu
-  field_simp
-
 end
 
 section

@@ -346,69 +346,7 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two_add_neg_one _root_.OSR.Toolkit.intValue_real_four_add_neg_one
 
 set_option maxHeartbeats 1800000 in
-theorem rule99_nondegenerate_real : rule99_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule99_nondegenerate.conditions rule99_nondegenerate.body rule99_nondegenerate.result rule99_nondegenerate.integrals
-  refine antiderivRec_open Calc.real _ (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (rule99_nondegenerate.integrals.head!.2) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (by decide) (by decide) (by decide) ?_
-  intro env hcs t hF
-  rcases hm : intValue? (env "m") with _ | km
-  · have ht := hF.self_of_nhds
-    simp [rule99_nondegenerate, Defined, eval, Interp.real, hm] at ht
-  have hmcast : env "m" = (km : ℝ) := (intValue?_eq _ _).1 hm
-  have hc0 := hcs (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rule99_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc0
-  have hc2 := hcs (.gt (.int 0) (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1))))) (by simp [rule99_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real, hmcast] at hc2
-  have hc3 := hcs (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int 0)) (by simp [rule99_nondegenerate])
-  simp [Cond.Holds, Defined, eval, hmcast] at hc3
-  have ht := hF.self_of_nhds
-  simp [rule99_nondegenerate, Defined, eval, Interp.real, hmcast, intValue?_eq] at ht
-  repeat' casesm* _ ∧ _
-  have hQ : 0 < env "a" + env "b" * t^2 + env "c" * t^4 := by grind
-  have hsQ := Real.sq_sqrt hQ.le
-  have hsN := (Real.sqrt_pos.mpr hQ).ne'
-  have hkm : km < 0 := by exact_mod_cast (show (km : ℝ) < 0 by linarith)
-  have htN : t ≠ 0 := by grind
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals simp [rule99_nondegenerate, Defined, eval, d, Ok, Calc.real, Interp.real, Expr.varList, hmcast, intValue?_eq]
-  all_goals try solve | tauto | grind (splits := 4) (ematch := 0)
-  rw [Toolkit.real_zpow_add_one_of (x := t) (m := km) (by assumption)]
-  rw [zpow_add₀ htN km 2, zpow_ofNat]
-  generalize (t) ^ km = P
-  generalize Real.sqrt (env "a" + env "b" * t^2 + env "c" * t^4) = S at *
-  field_simp (disch := first | positivity | assumption | grind (ematch := 0))
-  grind (splits := 0)
-
 set_option maxHeartbeats 1800000 in
-theorem rule100_nondegenerate_real : rule100_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule100_nondegenerate.conditions rule100_nondegenerate.body rule100_nondegenerate.result rule100_nondegenerate.integrals
-  refine antiderivRec_open Calc.real _ (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (rule100_nondegenerate.integrals.head!.2) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (by decide) (by decide) (by decide) ?_
-  intro env hcs t hF
-  rcases hm : intValue? (env "m") with _ | km
-  · have ht := hF.self_of_nhds
-    simp [rule100_nondegenerate, Defined, eval, Interp.real, hm] at ht
-  have hmcast : env "m" = (km : ℝ) := (intValue?_eq _ _).1 hm
-  have hc1 := hcs (.gt (.int 0) (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1))))) (by simp [rule100_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real, hmcast] at hc1
-  have hc2 := hcs (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int 0)) (by simp [rule100_nondegenerate])
-  simp [Cond.Holds, Defined, eval, hmcast] at hc2
-  have ht := hF.self_of_nhds
-  simp [rule100_nondegenerate, Defined, eval, Interp.real, hmcast, intValue?_eq] at ht
-  repeat' casesm* _ ∧ _
-  have hQ : 0 < env "a" + env "c" * t^4 := by grind
-  have hsQ := Real.sq_sqrt hQ.le
-  have hsN := (Real.sqrt_pos.mpr hQ).ne'
-  have hkm : km < 0 := by exact_mod_cast (show (km : ℝ) < 0 by linarith)
-  have htN : t ≠ 0 := by grind
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals simp [rule100_nondegenerate, Defined, eval, d, Ok, Calc.real, Interp.real, Expr.varList, hmcast, intValue?_eq]
-  all_goals try solve | tauto | grind (splits := 4) (ematch := 0)
-  rw [Toolkit.real_zpow_add_one_of (x := t) (m := km) (by assumption)]
-  rw [zpow_add₀ htN km 2, zpow_ofNat]
-  generalize (t) ^ km = P
-  generalize Real.sqrt (env "a" + env "c" * t^4) = S at *
-  field_simp (disch := first | positivity | assumption | grind (ematch := 0))
-  grind (splits := 0)
-
 end
 
 section

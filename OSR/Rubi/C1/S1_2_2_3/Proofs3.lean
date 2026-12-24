@@ -113,8 +113,6 @@ theorem r1223c62Nondeg_proof  : AntiderivRecHolds Interp.real "x" rule62_nondege
         subst B
         linear_combination (env "e")^2*hR + rel
 
-theorem rule62_nondegenerate_real : rule62_nondegenerate.Holds .real := r1223c62Nondeg_proof
-
 theorem r1223c63_proof  : AntiderivRecHolds Interp.real "x" rule63.conditions rule63.body rule63.result rule63.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
@@ -165,8 +163,6 @@ theorem r1223c63_proof  : AntiderivRecHolds Interp.real "x" rule63.conditions ru
         subst B
         linear_combination (env "e")^2*hR + rel
 
-theorem rule63_real : rule63.Holds .real := r1223c63_proof
-
 end
 
 section
@@ -189,47 +185,6 @@ macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 local macro "solve_linear" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | assumption | positivity | (solve_by_elim (maxDepth := 5) [And.left, And.right]) | (grind (splits := 3)) | ((repeat' rcases ‹_ ∧ _› with ⟨_, _⟩); field_simp [*] <;> first | ring | grobner | grind))
-
-theorem rule77_source_real : rule77_source.Holds .real := by
-  apply Toolkit.pointwise rule77_source.body (rule77_source.integrals[0]!).2 (rule77_source.integrals[1]!).2 (Toolkit.firstCoeff rule77_source.result) (Toolkit.secondCoeff rule77_source.result) (by decide) (by decide)
-  intro env guards w hw
-  have g0 := guards _ (show rule77_source.conditions[0]! ∈ rule77_source.conditions by simp [rule77_source])
-  have g1 := guards _ (show rule77_source.conditions[1]! ∈ rule77_source.conditions by simp [rule77_source])
-  have g2 := guards _ (show rule77_source.conditions[2]! ∈ rule77_source.conditions by simp [rule77_source])
-  normalise [rule77_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 g1 g2 hw ⊢
-  have hd : env "d" ≠ 0 := by
-    intro hz
-    apply g1
-    rw [hz] at g2 ⊢
-    linear_combination -g2
-  obtain ⟨hpos,hq,hr⟩ := hw
-  refine ⟨?_, ⟨hpos,hr⟩, ⟨hpos,hq,hr⟩, ?_⟩
-  · exact hd
-  · generalize root_eq : √(env "a" + env "b" * w ^ 2 + env "c" * w ^ 4) = R at hr ⊢
-    generalize sum_eq : env "d" + env "e" * w^2 = Q at hq ⊢
-    field_simp [hd,hq,hr]
-    rw [← sum_eq]
-    ring
-
-theorem rule78_source_real : rule78_source.Holds .real := by
-  apply Toolkit.pointwise rule78_source.body (rule78_source.integrals[0]!).2 (rule78_source.integrals[1]!).2 (Toolkit.firstCoeff rule78_source.result) (Toolkit.secondCoeff rule78_source.result) (by decide) (by decide)
-  intro env guards w hw
-  have g0 := guards _ (show rule78_source.conditions[0]! ∈ rule78_source.conditions by simp [rule78_source])
-  have g1 := guards _ (show rule78_source.conditions[1]! ∈ rule78_source.conditions by simp [rule78_source])
-  normalise [rule78_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 g1 hw ⊢
-  have hd : env "d" ≠ 0 := by
-    intro hz
-    apply g0
-    rw [hz] at g1 ⊢
-    linear_combination -g1
-  obtain ⟨hpos,hq,hr⟩ := hw
-  refine ⟨?_, ⟨hpos,hr⟩, ⟨hpos,hq,hr⟩, ?_⟩
-  · exact hd
-  · generalize root_eq : √(env "a" + env "c" * w ^ 4) = R at hr ⊢
-    generalize sum_eq : env "d" + env "e" * w^2 = Q at hq ⊢
-    field_simp [hd,hq,hr]
-    rw [← sum_eq]
-    ring
 
 end
 

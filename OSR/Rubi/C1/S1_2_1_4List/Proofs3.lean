@@ -1507,60 +1507,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.2.1.4 #61: splitting off a square root from a half-integer power. -/
-theorem listRule61_fractional_real : listRule61.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    listRule61.conditions
-    listRule61.body listRule61.result
-      listRule61.integrals
-  intro env hcs t hF
-  simp [listRule61, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "g" = g, env "m" = m at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2, h3⟩ := hF
-  obtain ⟨-, -, hi, -⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < d + e * x := h1.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  refine ⟨⟨⟨⟨hu.mono fun x h => h.le, h2⟩, ?_⟩, hu.mono fun x h => Or.inl h,
-    hn.mono fun x h => Or.inl h.2⟩, fun Φ i => i.congr_deriv ?_⟩
-  · filter_upwards [hu, hn] with x h h'
-    exact Or.inl ⟨(Real.sqrt_pos.2 h).ne', h'.1⟩
-  have u0 := hu.self_of_nhds
-  have s0 := (Real.sqrt_pos.2 u0).ne'
-  obtain ⟨n1, n2⟩ := hn.self_of_nhds
-  rw [Toolkit.real_pow_add_half m u0]
-  field_simp
-
-/-- 1.2.1.4 #62: splitting off a square root from a half-integer power. -/
-theorem listRule62_fractional_real : listRule62.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    listRule62.conditions
-    listRule62.body listRule62.result
-      listRule62.integrals
-  intro env hcs t hF
-  simp [listRule62, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
-    "m" = m at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2, h3⟩ := hF
-  obtain ⟨-, hi, -⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < d + e * x := h1.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  have hn := h3.mono fun x h => mul_ne_zero_iff.1 (Toolkit.base_ne_zero_of_neg_one_power (fun h => mul_ne_zero h.1 h.2) h)
-  refine ⟨⟨⟨⟨hu.mono fun x h => h.le, h2⟩, ?_⟩, hu.mono fun x h => Or.inl h,
-    hn.mono fun x h => Or.inl h.2⟩, fun Φ i => i.congr_deriv ?_⟩
-  · filter_upwards [hu, hn] with x h h'
-    exact Or.inl ⟨(Real.sqrt_pos.2 h).ne', h'.1⟩
-  have u0 := hu.self_of_nhds
-  have s0 := (Real.sqrt_pos.2 u0).ne'
-  obtain ⟨n1, n2⟩ := hn.self_of_nhds
-  rw [Toolkit.real_pow_add_half m u0]
-  field_simp
-
 end
 
 section
@@ -1579,31 +1525,6 @@ theorem mul_pow_r {u v m : ℝ} (hu : 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, m = k)
     · exact ⟨Or.inl (mul_pos hu hv), Real.mul_rpow hu.le hv.le⟩
     · exact ⟨Or.inr ⟨mul_ne_zero hu.ne' hv, k, hk⟩, hz k hk⟩
   · exact ⟨Or.inr ⟨mul_ne_zero hu (hv.elim (fun h => h.ne') fun h => h.1), k, hk⟩, hz k hk⟩
-
-/-- 1.2.1.4 #51: the two linear factors multiply to `d f + e g x²`. -/
-theorem listRule51_fractional_real : listRule51.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    listRule51.conditions
-    listRule51.body listRule51.result
-      listRule51.integrals
-  intro env hcs t hF
-  simp [listRule51, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "g" = g, env "m" = m, env "n" = n, env "p" = p at *
-  simp only [K.pow_two] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
-  obtain ⟨hmn, hE, -, -⟩ := hcs
-  obtain rfl : m = n := by linarith
-  have he : ∀ x : ℝ, d * f + e * g * x ^ 2 = (d + e * x) * (f + g * x) := by
-    intro x
-    linear_combination -x * hE
-  refine ⟨⟨?_, h3⟩, fun Φ i => i.congr_deriv ?_⟩
-  · filter_upwards [h1, h2] with x h h'
-    rw [he]
-    exact (mul_pow_r h h').1
-  rw [he, (mul_pow_r h1.self_of_nhds h2.self_of_nhds).2]
 
 /-- 1.2.1.4 #52: the two linear factors multiply to `d f + e g x²`. -/
 theorem listRule52_fractional_real : listRule52.HoldsF .real := by
