@@ -4448,9 +4448,9 @@ integration.rubi_5_3_4_r151	pattern	-	-	-	The result has a value wherever the in
 integration.rubi_5_3_4_r151	all	-	-	-	RUBI's tests only choose between rules. They say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x)^q.
 integration.rubi_5_3_4_r151	*	-	exact	exact	
 integration.rubi_5_3_4_r3	all	NeQ[d, 0]; NeQ[e, 0]	-	-	The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.rubi_5_3_4_r3_real_form has its absolute value.
-integration.rubi_5_3_4_r3	*	-	-	exact	
+integration.rubi_5_3_4_r3	*	-	-	sufficient, no sample outside	
 integration.release4173_5_3_4_r4	all	NeQ[d, 0]; NeQ[e, 0]	-	-	The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.release4173_5_3_4_r4_real_form has its absolute value.
-integration.release4173_5_3_4_r4	*	-	-	exact	
+integration.release4173_5_3_4_r4	*	-	-	sufficient, no sample outside	
 integration.rubi_5_3_4_r19	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r19	all	EqQ[e, Multiply[Power[c, 2], d]]; GtQ[d, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number.
 integration.rubi_5_3_4_r19	*	-	-	sufficient	
