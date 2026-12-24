@@ -290,6 +290,7 @@ _3_1, _3_3, _3_4 = ("3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p",
                     "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p")
 _7_3 = "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
 _3_2 = "3 Logarithms/3.2"
+_3_2_2 = f"{_3_2}.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p"
 _3_2_1, _3_2_3 = (f"{_3_2}.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p",
                   f"{_3_2}.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s")
 _LN_RATIO = "Multiply[e, Power[Multiply[Add[a, Multiply[b, x]], Power[Add[c, Multiply[d, x]], -1]], n]]"
@@ -589,6 +590,23 @@ _W_LN_PARTS_X = ("the result contains the logarithm of d + e x, which jumps by 2
                  "although the integrand has a value there.")
 _TWO_FACTORS = ("the result contains a power of 1 + e1 e2 x^2/(d1 d2), which is not continuous over C where that is a negative "
                 "real number (unless the exponent is an integer), although the integrand can have a value there.")
+_LN_TWO_POWERS = f"Multiply[e, Power[{_ABX}, n], Power[{_CDX}, mn]]"
+_Y_ABX = f"Multiply[-1, Add[Multiply[b, c], Multiply[-1, a, d]], Power[Multiply[d, {_ABX}], -1]]"
+_Y_CDX = f"Multiply[Add[Multiply[b, c], Multiply[-1, a, d]], Power[Multiply[b, {_CDX}], -1]]"
+_FGX, _GHX = "Add[f, Multiply[g, x]]", "Add[g, Multiply[h, x]]"
+_W_RATIO_POWER = ("the new integral contains the power m of (a + b x)/(c + d x), which has no value over C where that is a "
+                  "negative real number (unless m is an integer), although the integrand can have a value there.")
+_C_RATIO_POWER = (" The integral has no value there (checked numerically at 12 random points, not proved in Lean), so the "
+                  "exclusion is necessary for general parameters.")
+_W_SPLIT_LOG = ("the result contains the logarithms of the two factors and of the whole product, each of which jumps by 2 pi i "
+                "where its argument is a negative real number, although the integrand has a value there.")
+_W_SPLIT_POWERS = ("the result contains the logarithms of (a + b x)^(p r), of (c + d x)^(q r), and of the whole product, each "
+                   "of which jumps by 2 pi i where its argument is a negative real number, although the integrand has a "
+                   "value there. For integers p and q the integrand also has a value where a + b x or c + d x is a negative "
+                   "real number, but the two powers have none there (unless p r or q r is an integer).")
+_C_SPLIT_POWERS = (" The result jumps on the cuts of the three logarithms and has no value on the cuts of the two powers "
+                   "(checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is "
+                   "necessary for general parameters.")
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -1307,6 +1325,21 @@ BRANCH_CUTS = {
        for r in rules},
     **{f"rubi:3 Logarithms/{r}": ([], ["Add[1, Multiply[e1, e2, Power[Multiply[d1, d2], -1], Power[x, 2]]]"], _TWO_FACTORS) for r in (
         "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:14", "3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:15")},
+    **{r: ([], [y, arg], _W_LN_PARTS.format(z)) for y, z, arg, rules in (
+        (_Y_ABX, "-(b c - a d)/(d (a + b x))", _LN_RATIO, (f"rubi:{_3_2_1}:7",)),
+        (_Y_ABX, "-(b c - a d)/(d (a + b x))", _LN_TWO_POWERS, (f"rubi:{_3_2_1}:8",)),
+        (_Y_CDX, "(b c - a d)/(b (c + d x))", _LN_RATIO, (f"rubi:{_3_2_1}:9",)),
+        (_Y_CDX, "(b c - a d)/(b (c + d x))", _LN_TWO_POWERS, (f"rubi:{_3_2_1}:10",)),
+        (_FGX, "f + g x", _LN_RATIO, (f"rubi:{_3_2_1}:11", f"rubi@{RELEASE}:{_3_2_1}.m:12")),
+        (_FGX, "f + g x", _LN_TWO_POWERS, (f"rubi:{_3_2_1}:12", f"rubi@{RELEASE}:{_3_2_1}.m:13")),
+        (_GHX, "g + h x", _LOG_ARGUMENT, (f"rubi:{_3_2_3}:3", f"rubi:{_3_2_3}:6", f"rubi@{RELEASE}:{_3_2_3}.m:3",
+                                          f"rubi@{RELEASE}:{_3_2_3}.m:7"))) for r in rules},
+    f"rubi:{_3_2_2}:2": ([], [_LN_TWO_POWERS], _LN_CUT),
+    **{f"rubi:{_3_2_2}:{n}": ([], [f"Multiply[{_ABX}, Power[{_CDX}, -1]]"], _W_RATIO_POWER,
+                              _C_RATIO_POWER) for n in (5, 6)},
+    **{f"rubi:{_3_2_3}:{n}": ([], [f"Power[{_ABX}, Multiply[p, r]]", f"Power[{_CDX}, Multiply[q, r]]", _ABX, _CDX, _LOG_ARGUMENT],
+                              _W_SPLIT_POWERS, _C_SPLIT_POWERS) for n in (5, 9)},
+    f"rubi:{_3_2_3}:13": ([], [_ABX, _CDX, _LOG_ARGUMENT], _W_SPLIT_LOG),
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":

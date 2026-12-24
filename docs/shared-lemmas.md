@@ -70,6 +70,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExponentialRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRoot.lean) | The substitution `y = F ^ (e (c + d x) / k)`. |
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
 | [`FactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorReduction.lean) | A factor with derivative zero in front of an integral. |
+| [`FactorSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorSlope.lean) | Locally constant factors of unknown functions. |
 | [`FreeFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FreeFactor.lean) | Rules with a free factor `ff[e, f]`, over ℝ. |
 | [`General.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/General.lean) | Lemmas used by several chapters: domains, derivatives, changes of variable, and integrand rewrites. |
 | [`GeneralRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/GeneralRoot.lean) | The substitution `y = u ^ (1/k)` for any base `u`. |
@@ -138,6 +139,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LogarithmFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmFactor.lean) | Factors of the argument of a logarithm. |
 | [`LogarithmParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmParts.lean) | Integration by parts with a logarithm. |
 | [`LogarithmProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmProducts.lean) | Products with logarithms of linear and quadratic functions, and corrected rules. |
+| [`LogarithmRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmRatios.lean) | Logarithms of products and quotients of powers of `a + b x` and `c + d x`. |
 | [`LogarithmSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmSubstitution.lean) | The substitution `y = ln(c x ^ n)`. |
 | [`LogarithmWeights.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmWeights.lean) | The substitution `y = ln(c x ^ n)` with a locally constant factor. |
 | [`Logarithmic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Logarithmic.lean) | Splitting logarithms, and constant factors of their arguments. |
@@ -162,6 +164,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`PerfectSquarePower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PerfectSquarePower.lean) | An integer power of a quadratic with discriminant `0`: if `b ^ 2 = 4 a c` and `c ≠ 0`, then `(a + b x + c x ^ 2) ^ k = c ^ (-k) (b / 2 + c x) ^ (2 k)`. |
 | [`Phase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Phase.lean) | `x cos u + y sin u` as one cosine. |
 | [`PiecewiseLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PiecewiseLinear.lean) | Rules for piecewise linear functions. |
+| [`PiecewiseLinearIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PiecewiseLinearIntegrals.lean) | Rules for piecewise linear functions with two integrals, and powers of a function. |
 | [`PiecewiseLinearRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PiecewiseLinearRoots.lean) | Roots of two piecewise linear functions. |
 | [`PolyGamma.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolyGamma.lean) | The logarithmic gamma function and the polygamma functions of integer order. |
 | [`PolyLog.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolyLog.lean) | Lemmas for the rules with `PolyLog`. |
@@ -194,6 +197,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReductionFormula.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionFormula.lean) | Results with boundary terms and integrals. |
 | [`ReductionScale.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionScale.lean) | Constant factors and endpoints in reduction formulas. |
 | [`RootLeaves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootLeaves.lean) | More subexpressions for the substitution `y = u ^ (1/k)`. |
+| [`RootOfUnitySums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootOfUnitySums.lean) | Partial fractions of `1 / (1 - y^N)` over the roots of unity. |
 | [`RootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootSubstitution.lean) | The substitution `y = u ^ (1/k)`. |
 | [`RootsOfRealSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfRealSum.lean) | The product of two square roots whose arguments have a real sum. |
 | [`ScaledRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRoot.lean) | Powers of `x` in terms of a root of `c x`, over ℝ. |
@@ -210,6 +214,9 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`SquareRadicand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRadicand.lean) | A radicand that is a constant times a square. |
 | [`SquareRootCalc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRootCalc.lean) | Square roots, for both domains. |
 | [`Statements.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Statements.lean) | Expression abbreviations and source records used in rule statements. |
+| [`SubstitutionDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionDomain.lean) | Substitution rules whose substitution may have the derivative 0. |
+| [`SubstitutionOpenMap.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionOpenMap.lean) | Substitutions with an open map. |
+| [`SubstitutionPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionPowers.lean) | Substitutions `y = y(x)` in powers of an unknown function. |
 | [`SubstitutionRange.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRange.lean) | The exact range of a rule that substitutes `y = x ^ n / (a + b x ^ n)`. |
 | [`SubstitutionRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRule.lean) | Substitution rules, proved pointwise. |
 | [`Syntax.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Syntax.lean) | Tactic abbreviations shared by hand-written proofs. |
