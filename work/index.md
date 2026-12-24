@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `fcaa90c9`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `e21bd58c`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -285,15 +285,9 @@ Generated from the status at `fcaa90c9`. One row per unit of work (a `Proofs<k>`
 | [C3.S3_1_1.Proofs](units/C3.S3_1_1.Proofs.md) | 3.1.1 (a+b log(c x^n))^p | 2 | 0 / 2 / 0 | open |
 | [C3.S3_1_2.Proofs](units/C3.S3_1_2.Proofs.md) | 3.1.2 (d x)^m (a+b log(c x^n))^p | 3 | 2 / 1 / 0 | open |
 | [C3.S3_1_3.Proofs](units/C3.S3_1_3.Proofs.md) | 3.1.3 (d+e x^r)^q (a+b log(c x^n))^p | 6 | 1 / 5 / 0 | open |
-| [C3.S3_1_3.Proofs7](units/C3.S3_1_3.Proofs7.md) | 3.1.3 (d+e x^r)^q (a+b log(c x^n))^p | 5 | 3 / 2 / 0 | open |
 | [C3.S3_1_4.Proofs1](units/C3.S3_1_4.Proofs1.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 5 | 2 / 3 / 0 | open |
 | [C3.S3_1_4.Proofs3](units/C3.S3_1_4.Proofs3.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 1 | 0 / 1 / 0 | open |
-| [C3.S3_1_4.Proofs6](units/C3.S3_1_4.Proofs6.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 8 | 7 / 1 / 0 | open |
-| [C3.S3_1_4.Proofs7](units/C3.S3_1_4.Proofs7.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 1 | 0 / 1 / 0 | open |
 | [C3.S3_1_5.Proofs1](units/C3.S3_1_5.Proofs1.md) | 3.1.5 u (a+b log(c x^n))^p | 2 | 1 / 1 / 0 | open |
-| [C3.S3_1_5.Proofs10](units/C3.S3_1_5.Proofs10.md) | 3.1.5 u (a+b log(c x^n))^p | 8 | 4 / 4 / 0 | open |
-| [C3.S3_1_5.Proofs11](units/C3.S3_1_5.Proofs11.md) | 3.1.5 u (a+b log(c x^n))^p | 5 | 4 / 1 / 0 | open |
-| [C3.S3_1_5.Proofs9](units/C3.S3_1_5.Proofs9.md) | 3.1.5 u (a+b log(c x^n))^p | 8 | 5 / 3 / 0 | open |
 | [C3.S3_2_1.Proofs](units/C3.S3_2_1.Proofs.md) | 3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p | 10 | 0 / 2 / 8 | open |
 | [C3.S3_2_2.Proofs](units/C3.S3_2_2.Proofs.md) | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 8 | 0 / 3 / 5 | open |
 | [C3.S3_2_2.Proofs2](units/C3.S3_2_2.Proofs2.md) | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 2 | 0 / 0 / 2 | open |
@@ -301,14 +295,11 @@ Generated from the status at `fcaa90c9`. One row per unit of work (a `Proofs<k>`
 | [C3.S3_2_3.Proofs3](units/C3.S3_2_3.Proofs3.md) | 3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s | 1 | 0 / 0 / 1 | open |
 | [C3.S3_3.Proofs1](units/C3.S3_3.Proofs1.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 8 | 3 / 4 / 1 | open |
 | [C3.S3_3.Proofs10](units/C3.S3_3.Proofs10.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 1 | 0 / 0 / 1 | open |
-| [C3.S3_3.Proofs12](units/C3.S3_3.Proofs12.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 1 | 1 / 0 / 0 | open |
-| [C3.S3_3.Proofs13](units/C3.S3_3.Proofs13.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 8 | 8 / 0 / 0 | open |
 | [C3.S3_3.Proofs2](units/C3.S3_3.Proofs2.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 3 | 1 / 1 / 1 | open |
 | [C3.S3_3.Proofs4](units/C3.S3_3.Proofs4.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 1 | 0 / 1 / 0 | open |
 | [C3.S3_3.Proofs7](units/C3.S3_3.Proofs7.md) | 3.3 u (a+b log(c (d+e x)^n))^p | 1 | 0 / 0 / 1 | open |
 | [C3.S3_4.Proofs1](units/C3.S3_4.Proofs1.md) | 3.4 u (a+b log(c (d+e x^m)^n))^p | 4 | 2 / 2 / 0 | open |
 | [C3.S3_4.Proofs2](units/C3.S3_4.Proofs2.md) | 3.4 u (a+b log(c (d+e x^m)^n))^p | 2 | 1 / 1 / 0 | open |
-| [C3.S3_4.Proofs27](units/C3.S3_4.Proofs27.md) | 3.4 u (a+b log(c (d+e x^m)^n))^p | 3 | 1 / 2 / 0 | open |
 | [C3.S3_5.Proofs1](units/C3.S3_5.Proofs1.md) | 3.5 Miscellaneous logarithms | 10 | 4 / 2 / 4 | open |
 | [C3.S3_5.Proofs16](units/C3.S3_5.Proofs16.md) | 3.5 Miscellaneous logarithms | 2 | 2 / 0 / 0 | open |
 | [C3.S3_5.Proofs2](units/C3.S3_5.Proofs2.md) | 3.5 Miscellaneous logarithms | 2 | 1 / 1 / 0 | open |
@@ -506,9 +497,6 @@ Generated from the status at `fcaa90c9`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_3.Proofs2](units/C5.S5_3_3.Proofs2.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 2 | 0 / 0 / 2 | open |
 | [C5.S5_3_4.Proofs1](units/C5.S5_3_4.Proofs1.md) | 5.3.4 u (a+b arctan(c x))^p | 13 | 4 / 6 / 3 | open |
 | [C5.S5_3_4.Proofs11](units/C5.S5_3_4.Proofs11.md) | 5.3.4 u (a+b arctan(c x))^p | 6 | 2 / 0 / 4 | open |
-| [C5.S5_3_4.Proofs15](units/C5.S5_3_4.Proofs15.md) | 5.3.4 u (a+b arctan(c x))^p | 6 | 6 / 0 / 0 | open |
-| [C5.S5_3_4.Proofs16](units/C5.S5_3_4.Proofs16.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 4 / 0 / 0 | open |
-| [C5.S5_3_4.Proofs17](units/C5.S5_3_4.Proofs17.md) | 5.3.4 u (a+b arctan(c x))^p | 6 | 6 / 0 / 0 | open |
 | [C5.S5_3_4.Proofs19](units/C5.S5_3_4.Proofs19.md) | 5.3.4 u (a+b arctan(c x))^p | 2 | 2 / 0 / 0 | open |
 | [C5.S5_3_4.Proofs2](units/C5.S5_3_4.Proofs2.md) | 5.3.4 u (a+b arctan(c x))^p | 10 | 5 / 4 / 1 | open |
 | [C5.S5_3_4.Proofs3](units/C5.S5_3_4.Proofs3.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 2 / 1 / 1 | open |
@@ -588,8 +576,6 @@ Generated from the status at `fcaa90c9`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_3_3List.Proofs](units/C7.S7_3_3List.Proofs.md) | 7.3.3 Exponentials of inverse hyperbolic tangent | 11 | 5 / 5 / 1 | open |
 | [C7.S7_3_4.Proofs1](units/C7.S7_3_4.Proofs1.md) | 7.3.4 u (a+b arctanh(c x))^p | 5 | 1 / 3 / 1 | csp256 |
 | [C7.S7_3_4.Proofs10](units/C7.S7_3_4.Proofs10.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 2 / 0 / 0 | open |
-| [C7.S7_3_4.Proofs13](units/C7.S7_3_4.Proofs13.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 2 / 0 / 0 | open |
-| [C7.S7_3_4.Proofs14](units/C7.S7_3_4.Proofs14.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 2 / 0 / 0 | open |
 | [C7.S7_3_4.Proofs19](units/C7.S7_3_4.Proofs19.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 1 / 1 / 0 | open |
 | [C7.S7_3_4.Proofs2](units/C7.S7_3_4.Proofs2.md) | 7.3.4 u (a+b arctanh(c x))^p | 8 | 2 / 6 / 0 | csp256 |
 | [C7.S7_3_4.Proofs3](units/C7.S7_3_4.Proofs3.md) | 7.3.4 u (a+b arctanh(c x))^p | 3 | 3 / 0 / 0 | csp256 |
