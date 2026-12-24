@@ -32,20 +32,10 @@ theorem rule16_no_real_instance : rule16.NoRealInstance [] := by
   have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 9) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 4) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem rule17_no_real_instance : rule17.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 8) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
+  have n_e : env "e" ≠ 0 := by tauto
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
   linarith
 
@@ -58,18 +48,19 @@ theorem rule30_no_real_instance : rule30.NoRealInstance [] := by
   have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 11) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 4) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
+  have n_e : env "e" ≠ 0 := by tauto
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
   linarith
 
 theorem rule31_no_real_instance : rule31.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
+  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 11) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 4) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity

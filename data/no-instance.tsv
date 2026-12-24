@@ -171,7 +171,6 @@ integration.source_6_7_9_r3	real	The conditions say a^2 + b^2 = 0, so a = b = 0,
 integration.rubi_6_7_9_r7	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_6_7_9_r15	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_7_1_3_r12	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_7_1_3_r13	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_7_1_4_r26	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_7_1_4_r27	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_7_1_6_r6	real	The conditions say c^2 = -1, and a real square is not negative.
