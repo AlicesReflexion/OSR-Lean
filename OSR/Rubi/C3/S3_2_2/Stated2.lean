@@ -30,15 +30,7 @@ def rule20 : CRule where
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P2x" (.args [(.var "x")]))]) (.args [])) (.int 2),
     .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P2x" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .int (.var "m"),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "B") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .int (.var "m")]
   priority := 203593
   description := "RUBI 3.2.2 #18"
   provenance := migratedList "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:18" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#18"
@@ -60,17 +52,8 @@ def rule21 : CRule where
     .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P2x" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
     .eq (.app2 .add (.var "n") (.var "mn")) (.int 0),
     .int (.var "n"),
-    .gt (.var "n") (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .int (.var "m"),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "B") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "mn") (.int 0)]
+    .int (.var "m")]
   priority := 203594
   description := "RUBI 3.2.2 #19"
   provenance := migratedList "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:19" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#19"

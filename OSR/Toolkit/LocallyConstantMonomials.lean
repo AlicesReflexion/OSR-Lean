@@ -77,11 +77,44 @@ theorem slope_monomial₂ {u v w u' v' w' s x : 𝕜} (u0 : u ≠ 0) (v0 : v ≠
   field_simp
   linear_combination h
 
+/-- The logarithmic derivative of `u = k v`. -/
+theorem slope_ratio {u v u' v' : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (h : u' * v = u * v') :
+    u' * u⁻¹ = v' * v⁻¹ := by
+  field_simp
+  linear_combination h
+
+/-- The logarithmic derivative of `u = k v ^ p`. -/
+theorem slope_power {u v u' v' p : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (h : u' * v = p * u * v') :
+    u' * u⁻¹ = p * (v' * v⁻¹) := by
+  field_simp
+  linear_combination h
+
+/-- The logarithmic derivative of `u = k v ^ p w ^ q`. -/
+theorem slope_powers {u v w u' v' w' p q : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (h : u' * v * w = u * (p * v' * w + q * v * w')) :
+    u' * u⁻¹ = p * (v' * v⁻¹) + q * (w' * w⁻¹) := by
+  field_simp
+  linear_combination h
+
 /-- The logarithmic derivative of `u = k v w`. -/
 theorem slope_product {u v w u' v' w' : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
     (h : u' * v * w = u * (v' * w + v * w')) : u' * u⁻¹ = v' * v⁻¹ + w' * w⁻¹ := by
   field_simp
   linear_combination h
+
+/-- The logarithmic derivative of `u = k v w`, from the derivative of the equation. -/
+theorem slope_of_product {u v w u' v' w' k : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (e : u = k * (v) * (w)) (h : u' = k * (v' * w + v * w')) :
+    u' * u⁻¹ = v' * v⁻¹ + w' * w⁻¹ := by
+  field_simp
+  rw [h, e]
+  ring
+
+/-- The inverse of a term that varies. -/
+theorem Varies.inv {t : ℂ} {f : ℂ → ℂ} (h : Varies t f) (h0 : ∀ᶠ v in 𝓝 t, f v ≠ 0) :
+    Varies t fun v => (f v)⁻¹ :=
+  h.comp (g := fun w => w⁻¹) (g' := fun w => -(w ^ 2)⁻¹) (h0.mono fun _ hv =>
+    ⟨(hasDerivAt_inv hv), neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 hv))⟩)
 
 /-- A trinomial in a power of `x` varies where the power has a value. -/
 theorem varies_power_trinomial {E : Ext ℂ} {t n : ℂ} (a : ℂ) {b c : ℂ} (hn : n ≠ 0)

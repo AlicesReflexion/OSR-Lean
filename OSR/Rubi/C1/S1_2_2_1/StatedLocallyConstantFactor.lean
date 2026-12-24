@@ -154,6 +154,30 @@ def rule27 : CRule where
 
 noncomputable def rule27.heads : List OSR.HeadSem := []
 
+def rule9 : CRule where
+  id := "integration.release4173_1_2_2_1_r9"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:9"
+  x := "x"
+  shape := .antiderivRec
+  body := .app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p"))
+  result := .app2 .mul (.pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int (2)))) (.pow (.var "c") (.int (-1)))) (.var "q")) (.var "I1")
+  integrals := [("I1",.app2 .mul (.var "u") (.pow (.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "x") (.var "n")))) (.var "p")))]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
+    .eq (.app2 .add (.var "p") (.var "q")) (.int 0),
+    .or (.int (.var "q")) (.gt (.var "d") (.int 0)),
+    .or (.int (.var "q")) (.gt (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2))) (.pow (.var "c") (.int (-1)))) (.int 0)),
+    .ne (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2))) (.pow (.var "c") (.int (-1)))) (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "n") (.int 0)]
+  independent := ["a", "c", "d", "e", "n", "n2", "p", "q", "u"]
+  offCutComplex := [(.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.pow (.var "x") (.var "n"))))]
+  priority := 1423
+  description := "Shift powers and cancel correlated affine factors in a residual integral."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m#9", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+noncomputable def rule9.heads : List OSR.HeadSem := []
+
 end
 
 end OSR.Rubi.S1_2_2_1

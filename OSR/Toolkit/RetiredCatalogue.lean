@@ -56,12 +56,15 @@ public import OSR.Rubi.C3.S3_4.Proofs2
 public import OSR.Rubi.C3.S3_5.Proofs1
 public import OSR.Rubi.C3.S3_5.Proofs2
 public import OSR.Rubi.C4.S4_1_0_1.Stated
+public import OSR.Rubi.C4.S4_1_0_1.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_0_2.Stated
+public import OSR.Rubi.C4.S4_1_0_2.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_12.Proofs3
 public import OSR.Rubi.C4.S4_1_12.Proofs4
 public import OSR.Rubi.C4.S4_1_1_1.Stated
 public import OSR.Rubi.C4.S4_1_1_1.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_1_3.Proofs1
+public import OSR.Rubi.C4.S4_1_1_3.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_2_1.Proofs1
 public import OSR.Rubi.C4.S4_1_2_1.Proofs2
 public import OSR.Rubi.C4.S4_1_2_1.Proofs4
@@ -3678,12 +3681,6 @@ def evidence0 : List integrationLp37_Evidence := [
   { id := "integration.rubi_3_1_5_r3_nondegenerate",
     counterexamples := [(.complex, ``Rubi.S3_1_4.rule4_listRule3Section3_1_5_nondegenerate_counterexample_complex)],
     findings := ["counterexample: At −1 the source is defined on a neighbourhood. The complex logarithm has limiting values πi and −πi on the two lips. The resulting primitive takes different limiting values there. Residual functions can be chosen affine with their prescribed slopes at this point."]},
-  { id := "integration.rubi_3_2_2_r4_nondegenerate",
-    counterexamples := [(.real, ``Rubi.S3_2_2.rule4_nondegenerate_counterexample_real)],
-    findings := ["counterexample: The original guards allow b = 0 while the result divides by b. Add b ≠ 0."]},
-  { id := "integration.rubi_3_2_2_r5_nondegenerate",
-    counterexamples := [(.complex, ``Rubi.S3_2_2.rule5_nondegenerate_counterexample_complex), (.real, ``Rubi.S3_2_2.rule5_nondegenerate_counterexample_real)],
-    findings := ["counterexample: The source may be defined where the numerator of the Möbius substitution vanishes. Canceling its powers inside the coefficient introduces an undefined reciprocal. Use the parameter-only coefficient (bc−ad)⁻¹(g/b)^m(i/d)^q.", "counterexample: The source may be defined where the numerator of the Möbius substitution vanishes. Canceling its powers inside the coefficient introduces an undefined reciprocal. Use the parameter-only coefficient (bc−ad)⁻¹(g/b)^m(i/d)^q."]},
   { id := "integration.rubi_3_5_r16_nondegenerate",
     counterexamples := [(.complex, ``Rubi.S3_5.rule23_nondegenerate_counterexample_complex)],
     findings := ["counterexample: At −1 the source is defined on a neighbourhood. The complex logarithm has limiting values πi and −πi on the two lips. The resulting primitive takes different limiting values there. Residual functions can be chosen affine with their prescribed slopes at this point."]},

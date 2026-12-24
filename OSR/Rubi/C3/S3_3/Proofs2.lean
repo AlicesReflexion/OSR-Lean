@@ -1050,49 +1050,6 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
-/-- 3.3 #23: rewriting as another integral. -/
-theorem rubi33r23_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (lc : LogCalc I) :
-    AntiderivRecHoldsF I P "x" rule28.conditions
-      rule28.body rule28.result
-      rule28.integrals := by
-  intro env hcs t hF
-  simp [rule28, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "g" = g, env "h" = h, env "m" = m, env "n" = n, env "p" = p, env "q" = q, env "r" = r at *
-  try simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨hba, hbb, hbc⟩, ⟨hbd, hbe⟩, hbf⟩ := hF
-  obtain ⟨hi1, hi2⟩ := hcs
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
-  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
-  have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
-  have hbe0 := lc.ln_ne _ hbe.self_of_nhds
-  have hbf0 := K.ne_zero _ _ hbf.self_of_nhds
-  refine ⟨by tauto, fun Φ h1 => ?_⟩
-  refine (h1).congr_deriv ?_
-  clear hba hbb hbc hbd hbe hbf h1
-  generalize P.pow (a + b * I.ln (c * P.pow (d + e * t) n)) p = W1 at *
-  generalize I.ln (c * P.pow (d + e * t) n) = ln1 at *
-  generalize P.pow (f + g * P.pow t r) q = W2 at *
-  generalize P.pow (d + e * t) n = W3 at *
-  generalize P.pow (h * t) m = W4 at *
-  generalize P.pow t r = W5 at *
-  have hba_h : h ≠ 0 := by
-    rintro rfl
-    simp at hba0
-  have hba_t : t ≠ 0 := by
-    rintro rfl
-    simp at hba0
-  generalize hz3 : f + g * W5 = z3 at *
-  generalize hz4 : d + e * t = z4 at *
-  generalize hz6 : a + b * ln1 = z6 at *
-  field_simp
-
-theorem rule28_fractional_real : rule28.HoldsF .real :=
-  rubi33r23_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real
-
-omit [CharZero 𝕜] in
 /-- 3.3 #28: rewriting as the same integral. -/
 theorem rubi33r28_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule36.conditions

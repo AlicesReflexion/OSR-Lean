@@ -68,6 +68,26 @@ def listRule1 : CRule where
 /-- The heads `listRule1` uses, with their registered meanings. -/
 noncomputable def listRule1.heads : List OSR.HeadSem := []
 
+/-- RUBI 1.1.3.1 #35 -/
+def rule30 : CRule where
+  id := "integration.rubi_1_1_3_1_r35"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:35"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.int 1) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 4)))) (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1))))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.int 3)) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.int 4))) (.int (-1))))) (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1)))))) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 4)))) (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1))))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "x") (.int 3)) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.int 4))) (.int (-1))))) (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1)))))) (.int (-1)))))]
+  independent := ["a", "b"]
+  conditions := [.defined (.app1 .ln (.var "b")),
+    .ne (.var "b") (.int 0),
+    .ne (.var "a") (.int 0)]
+  excluded := [(.var "x")]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.int 4))) (.int (-1)))))]
+  priority := 200992
+  description := "RUBI 1.1.3.1 #35"
+  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:35" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#35"
+
+/-- The heads `rule30` uses, with their registered meanings. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
+
 end
 
 end OSR.Rubi.S1_1_3_1

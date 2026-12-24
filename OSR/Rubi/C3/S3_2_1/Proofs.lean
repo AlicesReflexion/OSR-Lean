@@ -698,7 +698,7 @@ theorem rule14_powerLogRatioNondegenerate_real : rule14_powerLogRatioNondegenera
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2', h3⟩ := hD w hw
     simp [Defined, eval, Interp.real, hk_m, e1, hm1]
-    first | exact ⟨fun h => h1 (by omega), hBne w h3, h2'⟩ | exact ⟨fun h => h1 (by omega), mul_ne_zero (hBne w h3) h2'⟩ | (trace_state; sorry)
+    first | exact ⟨fun h => h1 (by omega), hBne w h3, h2'⟩ | exact ⟨fun h => h1 (by omega), mul_ne_zero (hBne w h3) h2'⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2', h3⟩ := hD w hw
     simp [rule14_powerLogRatioNondegenerate, Defined, eval, Interp.real, recEnv, hk_n, e1, hm1, hN0]
@@ -737,7 +737,8 @@ theorem rule14_powerLogRatioNondegenerate_real : rule14_powerLogRatioNondegenera
     rw [Toolkit.real_zpow_succ_of _ _ hFk]
     simp only [h_m, h_n] at *
     try casesm* _ ∧ _
-    first | (field_simp; ring) | (trace_state; sorry)
+    field_simp
+    ring
 
 end
 
@@ -896,7 +897,7 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
       ¬env "c" + env "d" * w = 0 ∧ 0 < env "e" * ((env "a" + env "b" * w) * (env "c" + env "d" * w)⁻¹) ^ j := by
     intro w h
     simp [rule1_nondegenerate, Defined, eval, Interp.real, hkn, hkp, hm1, hq0] at h
-    first | exact h | exact ⟨h.1, h.2⟩ | exact ⟨h.1.1, h.2⟩ | (trace_state; sorry)
+    first | exact h | exact ⟨h.1, h.2⟩ | exact ⟨h.1.1, h.2⟩
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rule1_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -904,12 +905,12 @@ theorem rule1_nondegenerate_real : rule1_nondegenerate.Holds .real := by
     have hw' := hw
     simp [rule1_nondegenerate, Defined, eval, Interp.real, hkn, hkp, hm1, hq0] at hw'
     simp [Defined, eval, Interp.real, hkn, e1, e1', hm1, hq1]
-    first | exact ⟨hw', (hD w hw).1⟩ | (trace_state; sorry)
+    exact ⟨hw', (hD w hw).1⟩
   · filter_upwards [hF] with w hw
     have hw' := hw
     simp [rule1_nondegenerate, Defined, eval, Interp.real, hkn, hkp, hm1, hq0] at hw'
     simp [rule1_nondegenerate, Defined, eval, Interp.real, recEnv, hkn, hkp, hm1, hq0, hb0]
-    first | exact hw' | exact ⟨hw', hb0⟩ | (trace_state; sorry)
+    first | exact hw' | exact ⟨hw', hb0⟩
   · simp only [rule1_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hc0, hpos⟩ := hD t hF.self_of_nhds
     have hΦ' : HasDerivAt (Φ "I1") ((env "A" + env "B" * Real.log (env "e" * ((env "a" + env "b" * t) * (env "c" + env "d" * t)⁻¹) ^ j)) ^ (q - 1) * (env "c" + env "d" * t)⁻¹) t := by
@@ -1062,7 +1063,7 @@ theorem rule2_nondegenerate_real : rule2_nondegenerate.Holds .real := by
       0 < (env "e" * (env "a" + env "b" * w) ^ i * ((env "c" + env "d" * w) ^ i)⁻¹) := by
     intro w h
     simp [rule2_nondegenerate, Defined, eval, Interp.real, hm1, hk_n, hk_mn, hk_p, hk0, -Real.log_eq_zero] at h
-    first | exact h.2 | exact h.1.2 | (trace_state; sorry)
+    first | exact h.2 | exact h.1.2
   have hAC : ∀ w, 0 < (env "e" * (env "a" + env "b" * w) ^ i * ((env "c" + env "d" * w) ^ i)⁻¹) → (env "a" + env "b" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 := by
     intro w h
     have h' : 0 < env "e" * (env "a" + env "b" * w) ^ i * (env "c" + env "d" * w) ^ (-i) := by rwa [zpow_neg]
@@ -1255,20 +1256,10 @@ theorem OSR.Rubi.S3_2_1.rule16_real : OSR.Rubi.S3_2_1.rule16.Holds .real :=
     (by simp [OSR.Rubi.S3_2_1.rule16, OSR.Rubi.S3_2_1.rule16_nondegenerate]) (by simp)
     OSR.Rubi.S3_2_1.rule16_nondegenerate_real
 
-theorem OSR.Rubi.S3_2_1.rule17_real : OSR.Rubi.S3_2_1.rule17.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule17_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_2_1.rule17, OSR.Rubi.S3_2_1.rule17_nondegenerate]) (by simp)
-    OSR.Rubi.S3_2_1.rule17_nondegenerate_real
-
 theorem OSR.Rubi.S3_2_1.rule18_real : OSR.Rubi.S3_2_1.rule18.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule18_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_2_1.rule18, OSR.Rubi.S3_2_1.rule18_nondegenerate]) (by simp)
     OSR.Rubi.S3_2_1.rule18_nondegenerate_real
-
-theorem OSR.Rubi.S3_2_1.rule19_real : OSR.Rubi.S3_2_1.rule19.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_2_1.rule19_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_2_1.rule19, OSR.Rubi.S3_2_1.rule19_nondegenerate]) (by simp)
-    OSR.Rubi.S3_2_1.rule19_nondegenerate_real
 
 /-! ### Results that are linear combinations of integrals -/
 

@@ -611,43 +611,6 @@ theorem rule19_fractional_complex : rule19.HoldsF .complex :=
   rubi34r15_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 omit [CharZero 𝕜] in
-/-- 3.4 #17: rewriting as another integral. -/
-theorem rubi34r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (lc : LogCalc I) :
-    AntiderivRecHoldsF I P "x" rule21.conditions
-      rule21.body rule21.result
-      rule21.integrals := by
-  intro env hcs t hF
-  simp [rule21, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "g" = g, env "m" = m, env "n" = n, env "p" = p, env "q" = q, env "r" = r at *
-  try simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨hba, hbb⟩, ⟨⟨hbc, hbd⟩, hbe⟩, hbf⟩ := hF
-  obtain ⟨hi1, hi2⟩ := hcs
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
-  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
-  have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
-  have hbe0 := lc.ln_ne _ hbe.self_of_nhds
-  have hbf0 := K.ne_zero _ _ hbf.self_of_nhds
-  refine ⟨by tauto, fun Φ h1 => ?_⟩
-  refine (h1).congr_deriv ?_
-  clear hba hbb hbc hbd hbe hbf h1
-  generalize P.pow (a + b * I.ln (c * P.pow (d + e * P.pow t n) p)) q = W1 at *
-  generalize I.ln (c * P.pow (d + e * P.pow t n) p) = ln1 at *
-  generalize P.pow (d + e * P.pow t n) p = W2 at *
-  generalize P.pow (f + g * t) r = W3 at *
-  generalize P.pow t m = W4 at *
-  generalize P.pow t n = W5 at *
-  generalize hz2 : f + g * t = z2 at *
-  generalize hz4 : d + e * W5 = z4 at *
-  generalize hz6 : a + b * ln1 = z6 at *
-  field_simp
-
-theorem rule21_fractional_real : rule21.HoldsF .real :=
-  rubi34r17_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real
-
-omit [CharZero 𝕜] in
 /-- 3.4 #18: rewriting as the same integral. -/
 theorem rubi34r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule23.conditions
