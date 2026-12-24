@@ -33,7 +33,9 @@ theorem deriv_log_parts (K : PowerCalc I P) (C : FunCalc I) (B : ExpBase I P)
     (ha : a ≠ 0) (hb : b ≠ 0) (hf : f ≠ 0) (hg : g ≠ 0) (hn : n ≠ 0) (h1 : F ≠ 1)
     (hX : HasExp I P F) (hm : P.powDefined (c + d * t) m)
     (hW : P.powDefined (P.pow F (g * (e + f * t))) n)
-    (hZ : LogAt I P (1 + b * P.pow (P.pow F (g * (e + f * t))) n * a⁻¹))
+    (hz : 1 + b * P.pow (P.pow F (g * (e + f * t))) n * a⁻¹ ≠ 0)
+    (hln : HasDerivAt I.ln (1 + b * P.pow (P.pow F (g * (e + f * t))) n * a⁻¹)⁻¹
+      (1 + b * P.pow (P.pow F (g * (e + f * t))) n * a⁻¹))
     (hφ : HasDerivAt φ (P.pow (c + d * t) (m + -1) *
       I.ln (1 + b * P.pow (P.pow F (g * (e + f * t))) n * a⁻¹)) t) :
     HasDerivAt (fun v => P.pow (c + d * v) m * (b * f * g * n * I.ln F)⁻¹ *
@@ -43,8 +45,7 @@ theorem deriv_log_parts (K : PowerCalc I P) (C : FunCalc I) (B : ExpBase I P)
         (a + b * P.pow (P.pow F (g * (e + f * t))) n)⁻¹) t := by
   have hL := B.ln_ne _ hX.1 h1
   have hu := K.ne_zero _ _ hm
-  have hz := hZ.ne_zero C
-  have h2 := hZ.strict.hasDerivAt.comp t
+  have h2 := hln.comp t
     ((((deriv_nested K C hX hW).const_mul b).mul_const a⁻¹).const_add 1)
   refine ((((deriv_monomial K hm).mul_const (b * f * g * n * I.ln F)⁻¹).fun_mul h2).fun_add
     (hφ.const_mul (d * m * (b * f * g * n * I.ln F)⁻¹)).fun_neg).congr_deriv ?_
@@ -155,7 +156,7 @@ theorem rule1_offCut (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I) (B :
   · filter_upwards [hF] with v h
     simp [h.1.1, h.2.1.1, hX.1, ha, hb, hf, hg, hn, hL]
   · have h0 := hF.self_of_nhds
-    exact deriv_log_parts K C B ha hb hf hg hn h1 hX h0.1.1.1 h0.1.1.2.2 h0.2 hΦ
+    exact deriv_log_parts K C B ha hb hf hg hn h1 hX h0.1.1.1 h0.1.1.2.2 (h0.2.ne_zero C) h0.2.strict.hasDerivAt hΦ
 
 /-- RUBI 2.2 #1 -/
 theorem rule1_listRule1_offCut (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I) (B : ExpBase I P)
@@ -178,7 +179,7 @@ theorem rule1_listRule1_offCut (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCa
   · filter_upwards [hF] with v h
     simp [h.1.1, h.2.1.1, hX.1, ha, hb, hf, hg, hn, hL]
   · have h0 := hF.self_of_nhds
-    exact deriv_log_parts K C B ha hb hf hg hn h1 hX h0.1.1.1 h0.1.1.2.2 h0.2 hΦ
+    exact deriv_log_parts K C B ha hb hf hg hn h1 hX h0.1.1.1 h0.1.1.2.2 (h0.2.ne_zero C) h0.2.strict.hasDerivAt hΦ
 
 theorem rule1_v2fractional_real : rule1.HoldsFX rule1.heads .real :=
   ⟨by simp [Supported, rule1.heads], fun E _ => ⟨by
