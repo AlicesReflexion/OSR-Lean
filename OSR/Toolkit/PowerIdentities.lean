@@ -245,6 +245,17 @@ theorem Laws.take_conjugates (L : Laws I P) (J : PowerIdentities I P) {U k D E a
 
 end
 
+/-- Over ℝ a power of a product has a value where the powers of both factors have one. -/
+theorem defined_mul {E : Ext ℝ} {u v p : ℝ} (hu : (PowerExt.realWith E).powDefined u p)
+    (hv : (PowerExt.realWith E).powDefined v p) : (PowerExt.realWith E).powDefined (u * v) p := by
+  have h0 := mul_ne_zero ((Laws.realWith E).pow.ne_zero _ _ hu)
+    ((Laws.realWith E).pow.ne_zero _ _ hv)
+  rcases hu with hu | ⟨-, j⟩
+  · rcases hv with hv | ⟨-, j⟩
+    · exact .inl (mul_pos hu hv)
+    · exact .inr ⟨h0, j⟩
+  · exact .inr ⟨h0, j⟩
+
 /-- Over ℝ the two factors `D` and `E` with a positive sum are positive where a power of
 `k D E` with a non-integer exponent has a value. -/
 theorem defined_conj {E : Ext ℝ} {U k D F s p : ℝ} (hs : 0 < s) (hk : (∃ j : ℤ, p = j) ∨ 0 < k)
