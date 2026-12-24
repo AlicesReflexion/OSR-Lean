@@ -11,6 +11,7 @@ public import OSR.Toolkit.ReductionExponent
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -237,7 +238,8 @@ theorem rule51_fractional_real : rule51.HoldsF .real := rule51_reduction Laws.re
 theorem rule51_fractional_complex : rule51.HoldsF .complex := rule51_reduction Laws.complex
 
 theorem rule95_reduction [CharZero 𝕜] (L : Laws I P) (E : RootEdge I) :
-    AntiderivRecHoldsF I P "x" rule95.conditions rule95.body rule95.result rule95.integrals := by
+    AntiderivRecHoldsF I P "x" rule95.conditions
+      (.app2 .add (.app2 .mul (.int 0) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int (-1)))) rule95.body) rule95.result rule95.integrals := by
   refine L.reduction_near (derivative% rule95) rfl (by decide) fun env hc x hF hN => ?_
   simp only [rule95, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
@@ -248,16 +250,13 @@ theorem rule95_reduction [CharZero 𝕜] (L : Laws I P) (E : RootEdge I) :
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF hN ⊢
   generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "a" = a, env "b" = b, env "c" = c at *
   obtain ⟨H1, H2, H3, H4⟩ := hc
-  obtain ⟨⟨H5, H6⟩, H7⟩ := hF
+  replace hN := hN.mono fun v hv => hv.2
+  obtain ⟨hn3, ⟨H5, H6⟩, H7⟩ := hF
   have hp1 := L.shift (v := d + e * x) (e := m + 1) (r := P.pow (d + e * x) m * (d + e * x)) 1 1 H5 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   have hp2 := L.shift (v := d + e * x) (e := m + 1 + -1) (r := P.pow (d + e * x) m) 1 0 H5 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   simp only [hp1.2, hp2.2, and_true]
-  have hn1 : 4 * a * c - b ^ 2 ≠ 0 := fun h => H3 (by linear_combination h)
-  have hn2 : b ^ 2 - 4 * a * c ≠ 0 := fun h => hn1 (by linear_combination -h)
-  have hn3 : a + b * x + c * x ^ 2 ≠ 0 := fun h => E.quadratic a b c x
-      (hN.mono fun v hv => Eq.mp (congrArg (I.rootDefined · 2) (by ring)) hv.2) hn2 (by linear_combination 1 * h)
   have hn4 : a + b * x + c * x ^ 2 ≠ 0 := fun h => hn3 (by linear_combination h)
   have hn5 : g ^ 2 - 4 * f * 0 ≠ 0 := by
     rw [show g ^ 2 - 4 * f * 0 = g ^ 2 by ring]
@@ -285,9 +284,27 @@ theorem rule95_reduction [CharZero 𝕜] (L : Laws I P) (E : RootEdge I) :
   subst eD1 eD2 eD3
   ring
 
-theorem rule95_fractional_real : rule95.HoldsF .real := rule95_reduction Laws.real .real
+theorem rule95_isolated [CharZero 𝕜] (L : NearLaws I P) :
+    ExcludedIsolatedF I P "x" rule95.conditions rule95.body rule95.excluded := by
+  refine L.isolated fun env hc x hN => ?_
+  simp only [rule95, Conds, CondVal, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
+    Function.update_of_ne, Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_ofNat, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c at *
+  have h0 := hc.2.2.1
+  by_cases h2 : c = 0
+  · by_cases h1 : b = 0
+    · exact .of_forall fun y => by simp_all
+    · exact (eventually_ne_zero_linear a h1 x).mono fun y h => by simpa [h2] using h
+  · exact eventually_ne_zero_quadratic a b h2 x
 
-theorem rule95_fractional_complex : rule95.HoldsF .complex := rule95_reduction Laws.complex .complex
+theorem rule95_v2fractional_real : CRule.HoldsFX rule95.heads rule95 .real :=
+  ⟨by simp [Supported, rule95.heads], fun E _ => ⟨rule95_isolated (NearLaws.realWith E),
+    (rule95_reduction (Laws.realWith E) (.realWith E)).away_one _⟩⟩
+
+theorem rule95_v2fractional_complex : CRule.HoldsFX rule95.heads rule95 .complex :=
+  ⟨by simp [Supported, rule95.heads], fun E _ => ⟨rule95_isolated (NearLaws.complexWith E),
+    (rule95_reduction (Laws.complexWith E) (.complexWith E)).away_one _⟩⟩
 
 theorem rule78_reduction [CharZero 𝕜] (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule78.conditions rule78.body rule78.result rule78.integrals := by

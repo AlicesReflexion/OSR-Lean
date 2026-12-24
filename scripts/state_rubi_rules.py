@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import json
 import pathlib
 import re
@@ -416,11 +417,11 @@ _ARCTAN_BODIES = [
                          *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104, 155)),
                          f"rubi@{RELEASE}:{_534}.m:114"]),
     (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
-                                                             for n in (55, *range(56, 62))]),
+                                                             for n in (*range(42, 45), 46, 50, 51, 53, 55, *range(56, 62), *range(65, 69))]),
     (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
                                                 for n in (*range(1, 7), *range(11, 16), *range(19, 25), 28)]),
     (["Add[1, Power[Multiply[c, Add[a, Multiply[b, x]]], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
-                                                                for n in (35, 37)]),
+                                                                for n in (35, 36, 37)]),
     (["Add[1, Power[Add[a, Multiply[b, x]], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:38"]),
     *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:{n}"])
       for f, n in (("Tanh", 47), ("Coth", 49))),
@@ -1460,6 +1461,16 @@ BRANCH_CUTS = {
         "the result and the new integral contain powers of a + b x^(s - r), which have no value where this term is a "
         "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
+    f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:71": (
+        [], ["Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]", "Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]"],
+        "the integrand contains an arctangent that jumps, or the result has a power of i c (a + b x) where this is a negative real "
+        "number. The power has no value there, unless the exponent is an integer, although the integrand has one.", _NO_POWER),
+    f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:74": (
+        [], ["Add[1, Multiply[-1, ImaginaryI, Add[a, Multiply[b, x]]]]", "Add[-1, Multiply[ImaginaryI, Add[a, Multiply[b, x]]]]",
+             "Add[1, Power[Power[Add[a, Multiply[b, x]], -1], 2]]"],
+        "the integrand contains an arctangent that jumps, or the result has powers of 1 - i (a + b x) and -1 + i (a + b x) where one of "
+        "them is a negative real number. The power has no value there, unless the exponent is an integer, although the integrand can "
+        "have one.", _NO_POWER),
     **{f"{r}:{_5_3}5.3.6 Exponentials of inverse tangent{n}": ([], [cut], _CONJUGATE_BODY.format(w),
                                                               _NO_POWER) for r, n, cut, w in (
         ("rubi", ":29", "Add[1, Power[Multiply[a, x], 2]]", "1 + (a x)^2"),
@@ -1801,6 +1812,7 @@ _A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
 _INVERSE_VARIABLE = "The new integral has a power of 1/x, so the result has no value at x = 0, although the integrand can have one."
 _NEW_DENOMINATOR = "The new integral divides by this term, so the result has no value at its zeros, although the integrand can have one."
 EXCLUDED_POINTS = {
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:95": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]; at a double root of a + b x + c x^2 it has no value, although the integrand is 0 there."),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:47": (["Add[Power[c, 2], Multiply[Multiply[-1, Power[d, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
     "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:85": (["Add[Power[d, 2], Multiply[Multiply[-1, Power[e, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:95": (["Add[Power[d, 2], Multiply[Multiply[-1, Power[e, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
@@ -4059,7 +4071,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
 
     def literal(t):
         if t[0] == "Or":
-            return ("or", literal(t[1]), literal(t[2]))
+            return functools.reduce(lambda p, q: ("or", p, q), map(literal, t[1:]))
         if t[0] == "IntegerQ":
             return ("int", conv(t[1], ctx, False))
         if t[0] == "RationalQ":
