@@ -101,7 +101,7 @@ theorem rule20_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (hc' : C
   have ht := hF.self_of_nhds
   simp only [rule20] at hc hF ht ⊢
   read_rule at hc hF ht ⊢
-  obtain ⟨-, hp0⟩ := hc
+  have hp0 := hc
   have near : ∀ v, P.powDefined v (env "p") → env "a" * P.pow v (env "p") ≠ 0 → ∃ u', u' ≠ 0 ∧
       HasDerivAt (fun v => env "a" * P.pow v (env "p")) u' v := fun v h1 h2 => by
     have v0 := L.pow.ne_zero _ _ h1
@@ -153,7 +153,7 @@ theorem rule24_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (hc' : C
   have ht := hF.self_of_nhds
   simp only [rule24] at hc hF ht ⊢
   read_rule at hc hF ht ⊢
-  obtain ⟨-, hp0⟩ := hc
+  have hp0 := hc
   have near : ∀ v, P.powDefined v (env "p") → env "a" * P.pow v (env "p") ≠ 0 → ∃ u', u' ≠ 0 ∧
       HasDerivAt (fun v => env "a" * P.pow v (env "p")) u' v := fun v h1 h2 => by
     have v0 := L.pow.ne_zero _ _ h1
@@ -208,7 +208,7 @@ theorem rule25_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (hc' : C
   have ht := hF.self_of_nhds
   simp only [rule25] at hc hF ht ⊢
   read_rule at hc hF ht ⊢
-  obtain ⟨m1, -, -, hp0⟩ := hc
+  obtain ⟨m1, hp0⟩ := hc
   replace m1 : env "m" + 1 ≠ 0 := fun h => m1 (by linear_combination h)
   have near : ∀ v, P.powDefined v (env "p") → env "a" * P.pow v (env "p") ≠ 0 → ∃ u', u' ≠ 0 ∧
       HasDerivAt (fun v => env "a" * P.pow v (env "p")) u' v := fun v h1 h2 => by
