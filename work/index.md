@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `daf0f74b`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `133d651c`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -430,9 +430,6 @@ Generated from the status at `daf0f74b`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_4.Proofs8](units/C5.S5_3_4.Proofs8.md) | 5.3.4 u (a+b arctan(c x))^p | 14 | 4 / 3 / 7 | open |
 | [C5.S5_3_4.Proofs9](units/C5.S5_3_4.Proofs9.md) | 5.3.4 u (a+b arctan(c x))^p | 2 | 0 / 2 / 0 | open |
 | [C5.S5_3_5.Proofs2](units/C5.S5_3_5.Proofs2.md) | 5.3.5 u (a+b arctan(c+d x))^p | 2 | 0 / 0 / 2 | open |
-| [C5.S5_3_6.Proofs5](units/C5.S5_3_6.Proofs5.md) | 5.3.6 Exponentials of inverse tangent | 1 | 0 / 1 / 0 | open |
-| [C5.S5_3_6.Proofs6](units/C5.S5_3_6.Proofs6.md) | 5.3.6 Exponentials of inverse tangent | 11 | 1 / 6 / 4 | open |
-| [C5.S5_3_6.Proofs7](units/C5.S5_3_6.Proofs7.md) | 5.3.6 Exponentials of inverse tangent | 9 | 1 / 4 / 4 | open |
 | [C5.S5_3_7.Proofs1](units/C5.S5_3_7.Proofs1.md) | 5.3.7 Miscellaneous inverse tangent | 7 | 6 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs2](units/C5.S5_3_7.Proofs2.md) | 5.3.7 Miscellaneous inverse tangent | 6 | 5 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs3](units/C5.S5_3_7.Proofs3.md) | 5.3.7 Miscellaneous inverse tangent | 9 | 5 / 4 / 0 | open |
