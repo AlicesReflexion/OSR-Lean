@@ -66,20 +66,12 @@ def rule123 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.fn "u" (.args [(.var "x")])))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.fn "u" (.args [(.var "x")]))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "d", "e"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
-    .pred ⟨"osr1", "agree"⟩ "x" (.args [(.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.head ⟨"nums1", "i"⟩ (.args [])) (.app2 .mul (.var "c") (.var "x"))) (.int (-1))))) (.int 2)))), (.int 0)]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
   priority := 206293
   description := "RUBI 5.3.4 #111"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:111" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#111"
 
 /-- The heads `rule123` uses, with their registered meanings. -/
-noncomputable def rule123.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit, OSR.Heads.agree]
+noncomputable def rule123.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #112 -/
 def rule124 : CRule where
@@ -90,20 +82,12 @@ def rule124 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.fn "u" (.args [(.var "x")])) (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.fn "u" (.args [(.var "x")])) (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "d", "e"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
-    .pred ⟨"osr1", "agree"⟩ "x" (.args [(.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.head ⟨"nums1", "i"⟩ (.args [])) (.app2 .mul (.var "c") (.var "x"))) (.int (-1))))) (.int 2)))), (.int 0)]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
   priority := 206294
   description := "RUBI 5.3.4 #112"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:112" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#112"
 
 /-- The heads `rule124` uses, with their registered meanings. -/
-noncomputable def rule124.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit, OSR.Heads.agree]
+noncomputable def rule124.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #113 -/
 def rule125 : CRule where
@@ -114,20 +98,12 @@ def rule125 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.fn "u" (.args [(.var "x")])))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.fn "u" (.args [(.var "x")]))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "d", "e"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
-    .pred ⟨"osr1", "agree"⟩ "x" (.args [(.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.head ⟨"nums1", "i"⟩ (.args [])) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x"))) (.int (-1))))) (.int 2)))), (.int 0)]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
   priority := 206295
   description := "RUBI 5.3.4 #113"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:113" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#113"
 
 /-- The heads `rule125` uses, with their registered meanings. -/
-noncomputable def rule125.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit, OSR.Heads.agree]
+noncomputable def rule125.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #114 -/
 def rule126 : CRule where
@@ -138,20 +114,12 @@ def rule126 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.fn "u" (.args [(.var "x")])) (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.fn "u" (.args [(.var "x")])) (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "d", "e"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
-    .pred ⟨"osr1", "agree"⟩ "x" (.args [(.app2 .add (.pow (.fn "u" (.args [(.var "x")])) (.int 2)) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .add (.head ⟨"nums1", "i"⟩ (.args [])) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x"))) (.int (-1))))) (.int 2)))), (.int 0)]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
   priority := 206296
   description := "RUBI 5.3.4 #114"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:114" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#114"
 
 /-- The heads `rule126` uses, with their registered meanings. -/
-noncomputable def rule126.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit, OSR.Heads.agree]
+noncomputable def rule126.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #117 -/
 def rule129 : CRule where

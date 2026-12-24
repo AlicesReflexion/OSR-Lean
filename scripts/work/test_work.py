@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
 import check_mine  # noqa: E402
+import parameters_kept  # noqa: E402
 import claims  # noqa: E402
 import extra_conditions  # noqa: E402
 import fullform as ff  # noqa: E402
@@ -434,6 +435,34 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(check_mine.declarations(two), {"OSR.A.y": 3, "OSR.A.z": 4, "OSR.y": 6})
         self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, {"one"}), [("OSR.A.y", "one", 10, "two", 3)])
         self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, set()), [])
+
+    def test_parameters_that_a_new_condition_excludes(self):
+        def rule(conditions, result='(.pow (.var "c") (.int (-1)))', name="rule1", key="rubi_1_r1"):
+            return (f'def {name} : CRule where\n  id := "integration.{key}"; legacyId := none\n  shape := .antideriv\n'
+                    f'  body := (.pow (.var "x") (.var "m"))\n  result := {result}\n  conditions := [{conditions}]\n')
+
+        def lost(old, new, plain=frozenset()):
+            found, few, done = parameters_kept.compare(parameters_kept.rules([old]), parameters_kept.rules([new]), plain)
+            self.assertEqual((few, done), ([], 1))
+            return [(r, refused) for r, _, refused in found]
+
+        equation = '.eq (.app2 .mul (.int 2) (.var "c")) (.app2 .mul (.var "b") (.var "e"))'
+        c, e = ('.ne (.var "c") (.int 0)', '.ne (.var "e") (.int 0)')
+        # c = 0 has no value in the result, and e = 0 implies c = 0.
+        self.assertEqual(lost(rule(equation), rule(f"{equation}, {c}")), [])
+        self.assertEqual(lost(rule(equation), rule(f"{equation},\n    {e}")), [])
+        self.assertEqual(len(lost(rule(equation, '(.var "c")'), rule(f"{equation}, {e}", '(.var "c")'))), 1)
+        b = '.ne (.var "b") (.int 0)'
+        self.assertEqual(lost(rule(c, '(.var "b")'), rule(f"{c}, {b}", '(.var "b")')),
+                         [("rubi_1_r1", [[".ne", [".var", '"b"'], [".int", "0"]]])])
+        # A variant may cover what the rule itself leaves out.
+        variant = rule(c, '(.var "b")', "rule1_zero", "rubi_1_r1_zero")
+        self.assertEqual(lost(rule(c, '(.var "b")'), rule(f"{c}, {b}", '(.var "b")') + "\n" + variant), [])
+        # 0 ^ m has a value only in a statement with integer powers.
+        power = '(.pow (.var "b") (.var "m"))'
+        integer = f'.int (.var "m"), {c}'
+        self.assertEqual(lost(rule(integer, power), rule(f"{integer}, {b}", power)), [])
+        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rule1"})), 1)
 
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))

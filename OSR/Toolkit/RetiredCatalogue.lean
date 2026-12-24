@@ -126,9 +126,12 @@ public import OSR.Rubi.C6.S6_7_9.Proofs3
 public import OSR.Rubi.C6.S6_7_9.Proofs4
 public import OSR.Rubi.C7.S7_1_4.Proofs1
 public import OSR.Rubi.C7.S7_2_3.Proofs
+public import OSR.Rubi.C7.S7_2_3.Proofs7
 public import OSR.Rubi.C7.S7_2_4.Proofs1
+public import OSR.Rubi.C7.S7_2_4.Proofs13
 public import OSR.Rubi.C7.S7_2_4.Proofs2
 public import OSR.Rubi.C7.S7_2_5.Proofs1
+public import OSR.Rubi.C7.S7_2_5.Proofs10
 public import OSR.Rubi.C7.S7_3_3List.Proofs
 public import OSR.Rubi.C7.S7_3_4.Proofs2
 public import OSR.Rubi.C7.S7_3_4.Proofs6
@@ -3957,22 +3960,28 @@ def evidence0 : List integrationLp37_Evidence := [
     proofs := [],
     findings := ["vacuous: over the reals the sum of two squares vanishes only when both parameters are zero. The source then contains a reciprocal with zero denominator at every point."]},
   { id := "integration.source_7_2_3_r14",
-    proofs := [(.real, ``Rubi.S7_2_3.rule16_source_real)],
+    proofs := [(.real, ``Rubi.S7_2_3.rule16_source_v2fractional_real),
+      (.complex, ``Rubi.S7_2_3.rule16_source_v2fractional_complex)],
     findings := ["real: The source neighbourhood forces c·t > 1 and a nonzero quadratic denominator. The substitution u = arcosh(c·t) is differentiable and its residual is defined near u."]},
   { id := "integration.source_7_2_4_r2",
-    proofs := [(.real, ``Rubi.S7_2_4.rule2_source_real)],
+    proofs := [(.real, ``Rubi.S7_2_4.rule2_source_v2fractional_real),
+      (.complex, ``Rubi.S7_2_4.rule2_source_v2fractional_complex)],
     findings := ["real: The source neighbourhood forces c·t > 1 and a nonzero quadratic denominator. The substitution u = arcosh(c·t) is differentiable and its residual is defined near u."]},
   { id := "integration.source_7_2_4_r32",
-    proofs := [(.real, ``Rubi.S7_2_4.rule39_source_real)],
+    proofs := [(.real, ``Rubi.S7_2_4.rule39_source_v2fractional_real),
+      (.complex, ``Rubi.S7_2_4.rule39_source_v2fractional_complex)],
     findings := ["real: On the real source neighbourhood the square-root ratio is locally constant and the inner derivative of arcosh is defined. The residual cosh power is defined throughout ℝ."]},
   { id := "integration.source_7_2_4_r33",
-    proofs := [(.real, ``Rubi.S7_2_4.rule40_source_real)],
+    proofs := [(.real, ``Rubi.S7_2_4.rule40_source_v2fractional_real),
+      (.complex, ``Rubi.S7_2_4.rule40_source_v2fractional_complex)],
     findings := ["real: On the real source neighbourhood the square-root ratio is locally constant and the inner derivative of arcosh is defined. The residual cosh power is defined throughout ℝ."]},
   { id := "integration.source_7_2_4_r5",
-    proofs := [(.real, ``Rubi.S7_2_4.rule5_source_real)],
+    proofs := [(.real, ``Rubi.S7_2_4.rule5_source_v2fractional_real),
+      (.complex, ``Rubi.S7_2_4.rule5_source_v2fractional_complex)],
     findings := ["real: The source neighbourhood forces c·t > 1 and a nonzero quadratic denominator. The substitution u = arcosh(c·t) is differentiable and its residual is defined near u."]},
   { id := "integration.source_7_2_5_r1",
-    proofs := [(.real, ``Rubi.S7_2_5.rule1_source_real)],
+    proofs := [(.real, ``Rubi.S7_2_5.rule1_source_v2fractional_real),
+      (.complex, ``Rubi.S7_2_5.rule1_source_v2fractional_complex)],
     findings := ["real: On the real source domain u = arcosh(ct) is differentiable and c·d + e·cosh(u) = c(d + et) is nonzero at the substitution point."]},
   { id := "integration.source_7_3_4_r128",
     proofs := [(.real, ``Rubi.S7_3_4.rule140_source_real)],
@@ -4073,15 +4082,6 @@ def evidence0 : List integrationLp37_Evidence := [
   { id := "integration.rubi_1_2_1_7_r32_nondegenerate",
     proofs := [(.complex, ``Rubi.S1_2_1_7List.listRule32_nondegenerate_complex)],
     findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r32Nondeg_complex)."]},
-  { id := "integration.rubi_1_2_1_4_r74_nondegenerate",
-    proofs := [(.complex, ``Rubi.S1_2_1_4List.listRule74_nondegenerate_complex)],
-    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1214r74Nondeg_complex)."]},
-  { id := "integration.rubi_1_2_1_4_r90_nondegenerate",
-    proofs := [(.complex, ``Rubi.S1_2_1_4List.listRule90_nondegenerate_complex)],
-    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1214r90Nondeg_complex)."]},
-  { id := "integration.rubi_1_2_1_4_r91_nondegenerate",
-    proofs := [(.complex, ``Rubi.S1_2_1_4List.listRule91_nondegenerate_complex)],
-    findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1214r91Nondeg_complex)."]},
   { id := "integration.rubi_1_2_1_7_r27_nondegenerate",
     proofs := [(.complex, ``Rubi.S1_2_1_7List.listRule27_nondegenerate_complex)],
     findings := ["complex: proved with the principal square root off its branch cut (provisional mapping) wherever the source integrand is defined on a neighbourhood; a radicand with a simple zero would take negative real values nearby, so it does not vanish where the square root is defined on a neighbourhood (Lean theorem OSR.Lp58Rx.rubi1217r27Nondeg_complex)."]},
@@ -5720,9 +5720,6 @@ def evidence3 : List integrationLp37_Evidence := [
   { id := "integration.rubi_4_7_6_r9_nondegenerate",
     proofs := [(.complex, ``Rubi.S4_7_6.rule9_nondegenerate_complex)],
     findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32c.rubi476r9Nondeg_complex)."]},
-  { id := "integration.rubi_1_2_1_4_r70_nondegenerate",
-    proofs := [(.complex, ``Rubi.S1_2_1_4List.listRule70_nondegenerate_complex)],
-    findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi1214r70Nondeg_complex)."]},
   { id := "integration.rubi_4_7_6_r18_nondegenerate",
     proofs := [(.complex, ``Rubi.S4_7_6.rule21_nondegenerate_complex)],
     findings := ["complex: proved with the order conditions read between real values (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Lp63Gp32d.rubi476r18Nondeg_complex)."]},

@@ -47,63 +47,6 @@ theorem rule145_complex : rule145.Holds .complex := Toolkit.rightWeight _ _ _ _
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
-open OSR OSR.Calculus Filter Topology
-set_option linter.unusedSimpArgs false
-
-theorem rule147_real : rule147.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule147.conditions rule147.body rule147.result rule147.integrals
-  intro env gs t source
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule147.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule147,Defined,eval,Interp.real] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have gp (z:ℝ) (hz:Defined Interp.real (Function.update env "x" z) rule147.body) : 0<env "f"+env "g"*z^2 := by
-    norm_num [rule147,Defined,eval,Interp.real] at hz;tauto
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    have lz := (gp z h).ne'
-    simp only [rule147, List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> norm_num [rule147,Defined,eval,Interp.real,hz,lz,dz] at h ⊢ <;> grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule147,Defined,eval,Interp.real,recEnv,hz,dz] at h ⊢; grind
-  · have s1 := slopes _ (show rule147.integrals[0]! ∈ rule147.integrals by simp [rule147])
-    have s2 := slopes _ (show rule147.integrals[1]! ∈ rule147.integrals by simp [rule147])
-    norm_num [rule147,Defined,eval,Interp.real,recEnv] at s1 s2 ⊢
-    have l0 := (gp t source.self_of_nhds).ne'
-    have lg := ((Real.hasDerivAt_log l0).comp t (((hasDerivAt_pow 2 t).const_mul (env "g")).const_add (env "f")))
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have lSlope := (lg.const_mul (env "e")).const_add (env "d")
-    have ans := ((((hasDerivAt_id' t).mul lSlope).mul aSlope).add (s1.const_mul (2*env "e"*env "g")).neg).add (s2.const_mul (env "b"*env "c"))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq]
-      simp only [pow_one,div_eq_mul_inv]
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      generalize Real.log (env "f"+env "g"*t^2) = B
-      field_simp [l0,den]; ring
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -173,74 +116,6 @@ theorem rule150_complex : rule150.Holds .complex := rubi534r138_holds Interp.com
 theorem rule144_real : rule144.Holds .real := rubi534r132_holds Interp.real
 
 theorem rule144_complex : rule144.Holds .complex := rubi534r132_holds Interp.complex
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-theorem rule146_real : rule146.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule146.conditions rule146.body rule146.result rule146.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule146.body →
-      0 < env "f" + env "g" * w ^ 2 ∧ True := by
-    intro w h
-    simp [rule146, Defined, eval, Interp.real, i2] at h
-    first | exact h | tauto | (trace_state; sorry)
-  obtain ⟨hP, -⟩ := hBody t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule146, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    · have hb := hBody w hw
-      have hPw : env "f" + env "g" * w ^ 2 ≠ 0 := ne_of_gt hb.1
-      have hDw' : (1 + (env "c" * w) ^ 2) ≠ 0 := (by positivity)
-      simp [Defined, eval, Interp.real, i2, im1, hb.1, hPw]
-      first | done | tauto | (intro h0; apply hDw'; linear_combination h0) | (refine ⟨?_, ?_⟩ <;> first | tauto | (intro h0; apply hDw'; linear_combination h0)) | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    have hb := hBody w hw
-    simp [rule146, Defined, eval, recEnv, Interp.real, i2, hb.1]
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule146, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") (t ^ 2 * (env "a" + env "b" * Real.arctan (env "c" * t)) * (env "f" + env "g" * t ^ 2)⁻¹) t := by
-      convert hΦ1 using 1; simp [eval, Interp.real, i2, im1]
-    have hΦ2' : HasDerivAt (Φ "I2") (t * (env "d" + env "e" * Real.log (env "f" + env "g" * t ^ 2)) * (1 + (env "c" * t) ^ 2)⁻¹) t := by
-      convert hΦ2 using 1; simp [eval, Interp.real, i2, im1]; first | ring1 | (left; ring1) | (congr 1; ring1) | (trace_state; sorry)
-    have hfun : (fun w => eval Interp.real (recEnv env (rule146.integrals.map (·.1)) Φ "x" w) rule146.result) =
-        fun w => w * (env "d" + env "e" * Real.log (env "f" + env "g" * w ^ 2)) * (env "a" + env "b" * Real.arctan (env "c" * w)) + -1 * 2 * env "e" * env "g" * Φ "I1" w + -1 * env "b" * env "c" * Φ "I2" w := by
-      funext w; simp [rule146, eval, recEnv, Interp.real, i2]
-    have hEF : eval Interp.real (Function.update env "x" t) rule146.body = (env "d" + env "e" * Real.log (env "f" + env "g" * t ^ 2)) * (env "a" + env "b" * Real.arctan (env "c" * t)) := by
-      simp [rule146, eval, Interp.real, i2]
-    rw [hfun, hEF]
-    have hPd : HasDerivAt (fun w => env "f" + env "g" * w ^ 2) (env "g" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "g")).const_add (env "f")
-    have hL := ((hPd.log (ne_of_gt hP)).const_mul (env "e")).const_add (env "d")
-    have hcx : HasDerivAt (fun w => env "c" * w) (env "c") t := by
-      simpa using (hasDerivAt_id t).const_mul (env "c")
-    have hM := (((Real.hasDerivAt_arctan' _).comp t hcx).const_mul (env "b")).const_add (env "a")
-    refine ((((hasDerivAt_id t).mul hL).mul hM).add (hΦ1'.const_mul _) |>.add (hΦ2'.const_mul _)).congr_deriv ?_
-    simp only [id, Function.comp_def, Pi.mul_apply]
-    have hPt : env "f" + env "g" * t ^ 2 ≠ 0 := ne_of_gt hP
-    have hDt' : (1 + (env "c" * t) ^ 2) ≠ 0 := (by positivity)
-    generalize Real.arctan (env "c" * t) = AT
-    generalize Real.log (env "f" + env "g" * t ^ 2) = LG
-    field_simp
-    ring
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
