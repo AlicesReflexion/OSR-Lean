@@ -51,7 +51,7 @@ theorem listRule18_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   generalize I.ext.fn "k" [p] = K at *
   have e : c * ((a + (b * x)) + (c * (x) ^ 2)) = (((b * (2)⁻¹) + (c * x))) ^ 2 := by grind
   obtain ⟨u0, w0, h1, h2, h3, h4, h5⟩ := L.square_factor (p := p) (K := K) (by grind) (by
-    obtain ⟨_, _, _, ⟨n, h⟩, hr⟩ := hc
+    obtain ⟨_, ⟨n, h⟩, hr⟩ := hc
     exact ⟨n + 1, by push_cast; grind⟩) (by grind) (by grind) e
   refine ⟨by grind, by grind, by grind, by grind⟩
 

@@ -257,9 +257,7 @@ def rule39_nondegenerate : CRule where
   independent := ["a", "b", "n", "p"]
   conditions := [.eq (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "p")) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
     .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.int (.var "p"))) (.gt (.int 0) (.var "a")),
     .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.int (.var "p"))) (.gt (.var "b") (.int 0))]
   priority := 201000

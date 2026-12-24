@@ -882,11 +882,8 @@ def rule97_nondegenerate : CRule where
   substs := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["m", "a", "b", "n", "p"]
   conditions := [.int (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.var "p")),
-    .ne (.var "m") (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
     .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.or (.nint (.var "m")) (.int (.var "p")))) (.gt (.int 0) (.var "a")),
     .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.or (.nint (.var "m")) (.int (.var "p")))) (.gt (.var "b") (.int 0))]
   priority := 201122
