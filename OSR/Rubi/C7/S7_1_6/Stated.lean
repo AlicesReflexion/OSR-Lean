@@ -177,9 +177,6 @@ def rule6 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2)))))]
   independent := ["a", "b", "c", "d", "n"]
   conditions := [.eq (.pow (.var "c") (.int 2)) (.int (-1)),
-    .gt (.var "n") (.int 1),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
   priority := 207092
   description := "RUBI 7.1.6 #6"
@@ -194,10 +191,9 @@ def rule11 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))))) (.app2 .add (.var "n") (.int 2))))]
   independent := ["a", "b", "c", "d", "n"]
   conditions := [.eq (.pow (.var "c") (.int 2)) (.int (-1)),
-    .gt (.int (-1)) (.var "n"),
-    .ne (.var "n") (.int (-2)),
+    .ne (.app2 .add (.var "n") (.int 1)) (.int 0),
+    .ne (.app2 .add (.var "n") (.int 2)) (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
   priority := 207097
   description := "RUBI 7.1.6 #11"
