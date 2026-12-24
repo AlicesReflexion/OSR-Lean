@@ -29,8 +29,8 @@ from `integration.<name>.json` in the export directory) > unproved >
 unsupported > refuted, except that a counterexample under an extension makes a
 row refuted where its best v1 status is unproved (the v1 statement says nothing
 at non-integer exponents). Rows refuted under an extension are also counted as
-such. A rule that uses the imaginary unit, or that `data/no-instance.tsv`
-lists, is "not applicable" where it would be unsupported. A complex refutation
+such. A rule that uses the imaginary unit, or that `data/no-instance.tsv` or
+`data/no-common-domain.tsv` lists, is "not applicable" where it would be unsupported. A complex refutation
 listed in `data/complex-special-points.tsv` counts as "refuted, but may hold at
 ordinary points" (ranked just above refuted). Rows without a record are
 "unsupported" if the report lists them as not migrated with a reason starting
@@ -471,6 +471,13 @@ def load_no_instance(path: pathlib.Path = ROOT / "data" / "no-instance.tsv") -> 
     return {tuple(x.split("\t")[:2]) for x in lines if x and not x.startswith("#")}
 
 
+def load_reasons(path: pathlib.Path) -> dict[tuple[str, str], str]:
+    """(rule id, domain) -> the reason, from a file with these three columns."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = [x.split("\t") for x in lines if x and not x.startswith("#")][1:]
+    return {(i, d): why for i, d, why in rows}
+
+
 def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-variants.tsv") -> dict[str, str]:
     """The variants that cover only a special case of their rule: variant id -> the case."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -617,6 +624,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
     special, no_instance = load_special_points(), load_no_instance()
+    no_common = load_reasons(ROOT / "data" / "no-common-domain.tsv")
     ranges = load_ranges()
     excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
     by_id = {rule["id"]: rule for rule in export["rules"]}
@@ -633,7 +641,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         status = {}
         for d in "RC":
             status[d] = record_status(st[d])
-            if status[d] == "x" and ((rule["id"], st[d]["domain"]) in no_instance or (d == "R" and any(
+            if status[d] == "x" and ((rule["id"], st[d]["domain"]) in no_instance | no_common.keys() or (d == "R" and any(
                     uses_symbol(rule.get(k), "nums1", "i") for k in ("pattern", "replacement", "conditions")))):
                 status[d] = "na"
             if d == "C" and status[d] == "r" and (rule["id"], "v1") in special:
@@ -652,6 +660,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
         })
+        if why := {d: x for d in "RC" if (x := no_common.get((rule["id"], st[d]["domain"])))}:
+            recs_of[node][-1]["nc"] = why
         if where := excluded_points(rule):
             recs_of[node][-1]["w"] = where
         if rule["id"] in ranges:
@@ -1014,7 +1024,8 @@ def status_md(data: dict) -> str:
         "Proved means proved for every exponent; ℂ counts include proofs whose symbol mapping is "
         "provisional. Unsupported rules use a function or a Rubi construct OSR has no semantics for "
         "(the status page names it). Rules that are not applicable use the imaginary unit, which has no real "
-        "value, or have no instance in that domain (`data/no-instance.tsv`). "
+        "value, or have no instance in that domain (`data/no-instance.tsv`), or no point where both sides have a "
+        "value there (`data/no-common-domain.tsv`). "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -1058,7 +1069,7 @@ def readme_status(data: dict) -> str:
         f"| Refuted, but may hold at ordinary points | {fmt(R.get('b', 0))} | {fmt(C.get('b', 0))} |",
         f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
         f"| Unsupported (a symbol OSR has no semantics for) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
-        f"| Not applicable (uses the imaginary unit, or has no instance) | {fmt(R.get('na', 0))} | {fmt(C.get('na', 0))} |",
+        f"| Not applicable (uses the imaginary unit, has no instance, or has no point where both sides have a value) | {fmt(R.get('na', 0))} | {fmt(C.get('na', 0))} |",
         *([f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |"]
           if R.get("nm") or C.get("nm") else []),
         *([f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |"]

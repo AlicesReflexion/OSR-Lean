@@ -1,5 +1,6 @@
 import OSRTest.Discovery.Stated
 import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.OffCutThin
 
 /-! Fixture proofs of `OSRTest/Discovery.lean` (the `proofs_module` of every fixture row). -/
@@ -80,5 +81,25 @@ theorem offCutHalfWrong_offCutThin_real (E : Ext ℝ) : CutCovers (Interp.real.w
 /-- Must fail: the rule itself is not proved. -/
 theorem offCutUnproved_offCutThin_real : offCutUnproved.OffCutThinReal offCutUnproved.heads :=
   offCutThin_offCutThin_real
+
+theorem noCommon_no_common_real_domain : noCommon.NoCommonRealDomain [] := by
+  refine CRule.noCommonRealDomain_of fun E _ env _ v hF ⟨w, hw, hG, _⟩ => ?_
+  have hx : w "x" = v := by rw [hw "x" (by simp [noCommon])]; simp [noCommon]
+  simp [noCommon, FractionalPower.DefinedF, FractionalPower.evalF, hx, Interp.withExt,
+    Interp.real] at hF hG
+  linarith
+
+/-- Not exported: the rule is not applicable over ℝ. -/
+theorem noCommon_counterexample_real : ¬ noCommon.Holds .real := by
+  intro h
+  have h1 := (h (fun _ => 1) (by simp [noCommon]) (1 : ℝ) (by
+    filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 by norm_num)] with v hv
+    simpa [noCommon, Defined, eval, Interp.real] using hv)).1.self_of_nhds
+  simp [noCommon, Defined, eval, Interp.real] at h1
+  linarith
+
+/-- Must fail: the right name with the wrong type. -/
+theorem noCommonWrong_no_common_real_domain : noCommon.NoCommonRealDomain [] :=
+  noCommon_no_common_real_domain
 
 end OSRTest.Discovery.Fix
