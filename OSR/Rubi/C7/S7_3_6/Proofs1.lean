@@ -97,23 +97,6 @@ theorem rule1_real : rule1.Holds .real := by
 end
 
 section
-open OSR OSR.Calculus Filter Topology
-
-abbrev weight := Expr.pow (Toolkit.Statements.lp39HyperRules_mul Toolkit.c Toolkit.Statements.x) Toolkit.m
-
-def rule2 : CRule := {rule1 with
-  id := "integration.release4173_7_3_6_r2"
-  legacyId := some ("rubi@" ++ Toolkit.Statements.lp39HyperRules_revision ++ ":" ++ Toolkit.Statements.path ++ ":2")
-  body := Toolkit.Statements.lp39HyperRules_mul weight Toolkit.Statements.src
-  integrals := [("I1", Toolkit.Statements.lp39HyperRules_mul (Toolkit.Statements.lp39HyperRules_mul weight Toolkit.Statements.num) (Toolkit.Statements.inv Toolkit.Statements.lp39HyperRules_den))]
-  independent := ["a","c","m","n"]
-  priority := 6765
-  description := "Reduce the same exponential under a monomial weight."
-  provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp39HyperRules_revision, locator := Toolkit.Statements.path ++ "#2", license := some "MIT"}]}}
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
