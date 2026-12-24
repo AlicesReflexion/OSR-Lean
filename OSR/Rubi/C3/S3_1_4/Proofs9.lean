@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C3.S3_1_4.Proofs1
+public import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section

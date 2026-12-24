@@ -4,6 +4,7 @@ public import OSR.Rubi.C5.S5_3_4.Proofs2
 public import OSR.Rubi.C5.S5_3_4.Proofs3
 public import OSR.Rubi.C5.S5_3_4.Proofs5
 public import OSR.Rubi.C5.S5_3_4.Proofs6
+public import OSR.Toolkit.InverseFunctionPowers
 
 @[expose] public section
 noncomputable section

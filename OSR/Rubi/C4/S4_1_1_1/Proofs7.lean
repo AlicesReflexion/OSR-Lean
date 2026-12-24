@@ -3,9 +3,10 @@ module
 public import OSR.Rubi.C4.S4_1_1_1.Stated6
 public import OSR.Toolkit.Hypergeometric2F1Calc
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.Elliptic
 public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 noncomputable section

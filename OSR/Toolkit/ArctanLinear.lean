@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.ArctanPolyLog
+public import OSR.Toolkit.PolyLog
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.C5.S5_3_5.Proofs
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section

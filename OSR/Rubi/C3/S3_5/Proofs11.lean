@@ -2,8 +2,6 @@ module
 
 public import OSR.Rubi.C3.S3_5.Stated4
 public import OSR.Heads.LogGamma
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.BranchCutBody

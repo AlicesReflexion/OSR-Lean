@@ -12,7 +12,7 @@ public import OSR.Toolkit.Statements
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the hyperbolic sine sections. -/
+/-! # Reductions for powers of hyperbolic sine and cosine, and corrected rules -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false

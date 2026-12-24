@@ -9,10 +9,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
-public import OSR.Rubi.C1.S1_1_1_1.Proofs1
 public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_3_12.Stated
-public import OSR.Rubi.C4.S4_3_9.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
@@ -26,6 +24,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Tangent
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.BranchCutOpenMap
 
 @[expose] public section
 noncomputable section

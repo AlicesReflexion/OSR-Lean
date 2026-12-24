@@ -11,7 +11,7 @@ public import OSR.Toolkit.InverseSine
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 5.1.4: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 5.1.4: a sample point -/
 
 namespace OSR.Rubi.S5_1_4
 

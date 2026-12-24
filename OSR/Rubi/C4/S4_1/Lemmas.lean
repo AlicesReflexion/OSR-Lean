@@ -13,15 +13,6 @@ public import OSR.Interp
 public import OSR.RecLin
 public import OSR.Registry
 public import OSR.Rewrite
-public import OSR.Rubi.C4.S4_1_0_1.Stated
-public import OSR.Rubi.C4.S4_1_0_2.Stated
-public import OSR.Rubi.C4.S4_1_0_3.Stated
-public import OSR.Rubi.C4.S4_1_1_1.Stated
-public import OSR.Rubi.C4.S4_1_1_2.Stated
-public import OSR.Rubi.C4.S4_1_1_3.Stated
-public import OSR.Rubi.C4.S4_1_3_1.Stated
-public import OSR.Rubi.C4.S4_1_4_1.Stated
-public import OSR.Rubi.C4.S4_1_4_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
@@ -32,7 +23,7 @@ public import OSR.Toolkit.Sine
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1: poles, and tangent and cotangent in terms of sine and cosine -/
 
 namespace OSR.Rubi.S4_1
 

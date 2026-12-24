@@ -4,8 +4,8 @@ public import OSR.HeadSemantics
 public import OSR.Rubi.C3.S3_4.Stated2
 public import OSR.Rubi.C3.S3_4.Stated4
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

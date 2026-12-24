@@ -4,6 +4,7 @@ public import OSR.Rubi.C8.S8_8.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ReadsDerivative
 
 @[expose] public section
 noncomputable section

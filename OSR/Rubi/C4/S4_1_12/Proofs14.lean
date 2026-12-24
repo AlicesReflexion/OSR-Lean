@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.C4.S4_1_12.Proofs2
+public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

@@ -14,10 +14,8 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_1_2_8.Proofs3
 public import OSR.Rubi.C1.S1_1_3_1.Stated
 public import OSR.Rubi.C1.S1_2.Lemmas
-public import OSR.Rubi.C1.S1_2_1_1.Proofs1
 public import OSR.Rubi.C1.S1_2_2_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
@@ -28,6 +26,8 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
+public import OSR.Rubi.C1.S1_2_2_1.RuleLemmas
+public import OSR.Toolkit.IntegerPowerProducts
 
 @[expose] public section
 noncomputable section

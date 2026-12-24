@@ -2,9 +2,6 @@ module
 
 public import OSR.Toolkit.HypergeometricIntegrals
 public import OSR.Toolkit.IncompleteGamma
-public import OSR.Heads.IncompleteGamma
-public import OSR.Heads.Gamma
-public import OSR.Heads.ExpIntegralE
 public import OSR.FractionalPower.Functions
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 public import Mathlib.Analysis.Complex.Convex

@@ -7,6 +7,7 @@ public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ErrorIntegrals
 
 @[expose] public section
 noncomputable section

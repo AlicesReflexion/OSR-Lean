@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.C6.S6_7_8.Stated
 public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

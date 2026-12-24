@@ -855,15 +855,23 @@ def awayFromZerosSymbol : OMSymbol := ⟨"osr1", "away_from_zeros"⟩
 undefined". -/
 def offCutRealSymbol : OMSymbol := ⟨"osr1", "off_cut_real"⟩
 
+/-- The same where the points left out are proved to contain no interval (`CRule.OffCutThinReal`).
+They need not be isolated. -/
+def offCutRealThinSymbol : OMSymbol := ⟨"osr1", "off_cut_real_thin"⟩
+
+/-- The symbol of the real exclusions; `thin` if there is a proof that they contain no interval. -/
+def offCutRealSymbolOf (thin : Bool) : OMSymbol := if thin then offCutRealThinSymbol else offCutRealSymbol
+
 /-- The same for `CRule.offCutComplex`: "over ℂ the rule claims nothing near points where `e` is `0`,
 a negative real number, or undefined". -/
 def offCutComplexSymbol : OMSymbol := ⟨"osr1", "off_cut_complex"⟩
 
 /-- The symbols of an exported rule: its own, `osr1#away_from_zeros` if it leaves out points, and
-`osr1#off_cut_real` and `osr1#off_cut_complex` if it leaves out branch cuts. -/
-def exportedSymbols (r : Calculus.CRule) : List OMSymbol :=
+`osr1#off_cut_real` (or `osr1#off_cut_real_thin`) and `osr1#off_cut_complex` if it leaves out branch
+cuts. -/
+def exportedSymbols (r : Calculus.CRule) (thin : Bool) : List OMSymbol :=
   r.symbols ++ (if r.excluded.isEmpty then [] else [awayFromZerosSymbol]) ++
-    (if r.offCutReal.isEmpty then [] else [offCutRealSymbol]) ++
+    (if r.offCutReal.isEmpty then [] else [offCutRealSymbolOf thin]) ++
     if r.offCutComplex.isEmpty then [] else [offCutComplexSymbol]
 
 /-- The entry of a symbol in the symbol table of a calculus set.  A reader rejects the whole file
@@ -876,15 +884,20 @@ def tableEntry? (s : OMSymbol) : Option SymbolEntry :=
     some { symbol := s, arity := 1, interpretations := [],
            fragment := "a condition on the use over the real numbers: near the point the function \
              argument is defined and positive" }
+  else if s == offCutRealThinSymbol then
+    some { symbol := s, arity := 1, interpretations := [],
+           fragment := "a condition on the use over the real numbers: near the point the function \
+             argument is defined and positive; the points left out contain no interval, but they can \
+             have accumulation points" }
   else if s == offCutComplexSymbol then
     some { symbol := s, arity := 1, interpretations := [],
            fragment := "a condition on the use over the complex numbers: near the point the function \
              argument is defined and neither 0 nor a negative real number" }
   else Registry.lookup s
 
-def offCutJson (r : Calculus.CRule) : List Json :=
+def offCutJson (r : Calculus.CRule) (thin : Bool) : List Json :=
   let on (s : OMSymbol) (e : OSR.Expr) := Expr.omaJson s [(Calculus.lamOM r.x e).toJson]
-  r.offCutReal.map (on offCutRealSymbol) ++ r.offCutComplex.map (on offCutComplexSymbol)
+  r.offCutReal.map (on (offCutRealSymbolOf thin)) ++ r.offCutComplex.map (on offCutComplexSymbol)
 
 def awayJson (x : String) (e : OSR.Expr) : Json :=
   Expr.omaJson awayFromZerosSymbol [(Calculus.lamOM x e).toJson]
@@ -921,19 +934,21 @@ def excludedFinding (r : Calculus.CRule) : List String :=
 
 /-- The finding of a rule with branch cuts, for each domain in which it is proved.
 `scripts/status_inventory.py` shows the part up to the semicolon next to the rule. -/
-def offCutFinding (r : Calculus.CRule) : List String :=
+def offCutFinding (r : Calculus.CRule) (thin : Bool) : List String :=
   let re := " and ".intercalate (r.offCutReal.map fun e => s!"{exprText e} > 0")
   let co := " and ".intercalate (r.offCutComplex.map fun e =>
     s!"{exprText e} is not 0 or a negative real number")
   (if r.offCutReal.isEmpty then [] else
-    [s!"branch cut over R: stated where {re}; the rule claims nothing at the other points, and a \
-        proof over ℝ also shows that an interval is left whenever the integrand is defined on one."])
+    [s!"branch cut over R: stated where {re}; the rule claims nothing at the other points, and " ++
+      if thin then "a second theorem over ℝ shows that they contain no interval (they can have \
+        accumulation points)."
+      else "a proof over ℝ also shows that an interval is left whenever the integrand is defined on one."])
   ++ if r.offCutComplex.isEmpty then [] else
     [s!"branch cut over C: stated where {co}; the rule claims nothing at the other points, and a \
         proof over ℂ also shows that they contain no open region."]
 
 def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
-    (vjson : Verification → Json := verificationJson b "OSR.Calculus") : Json :=
+    (vjson : Verification → Json := verificationJson b "OSR.Calculus") (thin := false) : Json :=
   let r := e.rule
   Json.mkObj ([
     ("id", jstr r.id),
@@ -945,12 +960,12 @@ def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
     ("pattern", r.patternOM.toJson),
     ("replacement", r.replacementOM.toJson),
     ("conditions", Json.arr (r.conditions.map condJson ++ r.excluded.map (awayJson r.x) ++
-      offCutJson r).toArray),
+      offCutJson r thin).toArray),
     ("orientation", jstr "forward"),
     ("applicability", jstr "defined_pattern"),
     ("profiles", jstrs ["default"]),
     ("priority", toJson r.priority),
-    ("symbols", jstrs ((exportedSymbols r).map OMSymbol.uri)),
+    ("symbols", jstrs ((exportedSymbols r thin).map OMSymbol.uri)),
     ("provenance", provenanceJson r.provenance),
     ("verification", Json.arr (vs.map vjson).toArray),
     ("findings", jstrs e.findings)] ++
@@ -1127,7 +1142,7 @@ unsafe def exportCalcSet (outDir : String) (build : BuildInfo) (cs : CalcSet) : 
   let mut audited : Array (Calculus.CEntry × List Verification) := #[]
   for e in cs.catalog do
     audited := audited.push (e, ← withCurrHeartbeats (auditCalcEntry e))
-  let syms := ((audited.toList.map (exportedSymbols ·.1.rule)).flatten.eraseDups).filterMap tableEntry?
+  let syms := ((audited.toList.map (exportedSymbols ·.1.rule false)).flatten.eraseDups).filterMap tableEntry?
   let doc := calcDocJson cs build ids syms (audited.map fun (e, vs) => calcRuleJson build e vs)
   IO.FS.writeFile (outDir ++ s!"/{cs.name}.osr.json") (doc.pretty ++ "\n")
   let c := calcCountsOf (audited.toList.map (·.2))
@@ -1168,7 +1183,7 @@ def entryOf (d : Discovery.Discovered) : Calculus.CEntry :=
     else none
   { rule := d.rule, ruleDecl := d.row.ruleDecl, proofs := pick false,
     counterexamples := pick true,
-    findings := (excludedFinding d.rule ++ offCutFinding d.rule ++ d.row.notes ++
+    findings := (excludedFinding d.rule ++ offCutFinding d.rule d.offCutThin ++ d.row.notes ++
       d.found.toList.filterMap fun f => f.finding.map (findingTag f.claim.kind ++ ·)).eraseDups }
 
 /-! ### Symbol table entries of the heads
@@ -1671,10 +1686,12 @@ def sectionSeeds (entries : List Calculus.CEntry) : Array (String × Calculus.CT
 def sectionRules (entries : List Calculus.CEntry) : List Calculus.CRule :=
   (entries.filter fun e => (e.proofs.lookup .real).isSome).map (·.rule)
 
-/-- Audit and render one section of the Integration set. -/
+/-- Audit and render one section of the Integration set; `thin` has the identifiers of the rules whose real
+exclusions are proved to contain no interval. -/
 unsafe def computeIntFrag (build : BuildInfo) (env : Environment)
-    (audited : Array (Calculus.CEntry × List Verification)) : MetaM IntFrag := do
+    (audited : Array (Calculus.CEntry × List Verification)) (thin : List String) : MetaM IntFrag := do
   let js := audited.map fun (e, vs) => calcRuleJson build e vs (discoveredVerificationJson build env)
+    (thin.contains e.rule.id)
   let rules ← js.mapM fun j => liftRender (renderElement j .comma)
   let lastRule ← match js.back? with
     | some j => liftRender (renderElement j .closeComma)
@@ -1682,7 +1699,8 @@ unsafe def computeIntFrag (build : BuildInfo) (env : Environment)
   let cases ← (sectionSeeds (audited.toList.map (·.1))).mapM fun (name, t) =>
     liftRender (renderElement (calcCaseJson name t none) .comma)
   return { counts := calcCountsOf (audited.toList.map (·.2)),
-           symbols := (audited.toList.map (exportedSymbols ·.1.rule)).flatten.eraseDups,
+           symbols := (audited.toList.map fun (e, _) =>
+             exportedSymbols e.rule (thin.contains e.rule.id)).flatten.eraseDups,
            rules, lastRule, rows := audited.map fun (e, vs) => calcRow e vs, cases }
 
 /-- The seeds (by index) to which one of `rules` applies, with their rendered cases. -/
@@ -1746,13 +1764,15 @@ unsafe def computeSection (build : BuildInfo) (rows : Array OSRExport.Discovery.
     MetaM SecFrag := do
   let mut ints := #[]
   let mut fracs := #[]
+  let mut thin := []
   for row in rows do
     let d ← withCurrHeartbeats (OSRExport.Discovery.discoverRow row)
     checkIntRule d.rule
     ints := ints.push (entryOf d, intVerifications d)
+    if d.offCutThin then thin := d.rule.id :: thin
     if let some f := fracOf d then fracs := fracs.push f
   let env ← getEnv
-  return { int := ← computeIntFrag build env ints, frac := ← computeFracFrag build env fracs }
+  return { int := ← computeIntFrag build env ints thin, frac := ← computeFracFrag build env fracs }
 
 /-- The functions whose results are cached: every OSR module they use must be in the engine set. -/
 def cachedCode : List Name :=

@@ -125,6 +125,8 @@ Where helpers go instead:
   `OSR/Rubi/C<n>/S<section>/Lemmas/<Concept>.lean`, or
   `OSR/Toolkit/<Concept>.lean` for something general. Import it from your
   unit. A new file rebuilds nothing else and conflicts with nobody.
+  Look in [docs/shared-lemmas.md](docs/shared-lemmas.md) first, and import no
+  `Stated` or `Proofs` module of another section (`just check-mine` stops at one).
 
 ## 5. Machine etiquette (shared machines)
 

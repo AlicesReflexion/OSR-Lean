@@ -13,7 +13,6 @@ public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_1_1_1.Proofs1
 public import OSR.Rubi.C1.S1_4_1.Stated
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports

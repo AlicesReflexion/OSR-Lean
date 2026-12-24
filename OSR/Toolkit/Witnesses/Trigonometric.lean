@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Rubi.C4.S4_1_2_1.Proofs2
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section
@@ -209,15 +209,6 @@ theorem r42_admits : ∃ env : String → ℝ, finalAlgWitness_Admits Interp.rea
     have sn := (Real.sqrt_pos.mpr hx).ne'
     have nonneg := hx.le
     rnorm [Rubi.S4_1_2_1.rule42_nondegenerate_proposal,rubi4121r42Nondeg, Defined, eval, Interp.real, env, i2, im, sn, nonneg]
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-
-def lp52ElementaryWitnesses_AdmitsNonzero {K : Type} [NontriviallyNormedField K] (I : Interp K) (r : CRule) (env : String → K) (t : K) : Prop :=
-  (∀ c ∈ r.conditions,c.Holds I env) ∧ (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) r.body) ∧
-  eval I (Function.update env "x" t) r.body ≠ 0
 
 end
 

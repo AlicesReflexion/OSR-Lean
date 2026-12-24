@@ -2,8 +2,9 @@ module
 
 public import OSR.Rubi.C7.S7_3_3.Proofs3
 public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.BranchCutPolyLog
+public import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

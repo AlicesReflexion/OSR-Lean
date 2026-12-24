@@ -8,8 +8,8 @@ public import OSR.Rubi.C9.S9_3.Stated4
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.LiteralSubstitution
 public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

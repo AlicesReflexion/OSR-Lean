@@ -8,6 +8,10 @@ public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.IncompleteGammaPowers
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Rubi.C8.S8_6.Lemmas
 
 @[expose] public section
 noncomputable section

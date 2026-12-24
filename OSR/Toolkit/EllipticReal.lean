@@ -1,8 +1,8 @@
 module
 
 public import OSR.Toolkit.EllipticArc
-public import OSR.Toolkit.EllipticPi
 public import OSR.FractionalPower.HalfPowers
+public import OSR.Heads.EllipticPi
 
 @[expose] public section
 

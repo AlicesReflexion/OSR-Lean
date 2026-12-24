@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.Elliptic
 public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 

@@ -114,19 +114,6 @@ end PolyLogCalc
 
 /-! ### The laws of logarithms and powers with heads -/
 
-theorem LogCalc.realWith (E : Ext ℝ) : LogCalc (Interp.real.withExt E) :=
-  ⟨LogCalc.real.ln, LogCalc.real.ln_ne, LogCalc.real.nhds⟩
-
-theorem PowerAlg.realWith (E : Ext ℝ) :
-    PowerAlg (Interp.real.withExt E) (PowerExt.realWith E) :=
-  ⟨PowerAlg.real.add, PowerAlg.real.mul_int, PowerAlg.real.ne_zero, PowerAlg.real.mul_base,
-    PowerAlg.real.const_base⟩
-
-theorem PowerAlg.complexWith (E : Ext ℂ) :
-    PowerAlg (Interp.complex.withExt E) (PowerExt.complexWith E) :=
-  ⟨PowerAlg.complex.add, PowerAlg.complex.mul_int, PowerAlg.complex.ne_zero,
-    PowerAlg.complex.mul_base, PowerAlg.complex.const_base⟩
-
 theorem polyLog_supported_real : Supported HeadSem.real [Heads.polyLog] := by
   simp [Supported, Heads.polyLog]
 

@@ -5,6 +5,7 @@ public import OSR.Toolkit.BranchCutResult
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.BranchCutPolyLog
 
 @[expose] public section
 noncomputable section

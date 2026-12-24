@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C1.S1_2_1_3.Proofs3
+public import OSR.Toolkit.OppositeArguments
 
 @[expose] public section
 noncomputable section

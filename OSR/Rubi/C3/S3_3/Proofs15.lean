@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C3.S3_3.Proofs1
 public import OSR.Rubi.C3.S3_3.Proofs2
 public import OSR.Rubi.C3.S3_3.Proofs3
+public import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section

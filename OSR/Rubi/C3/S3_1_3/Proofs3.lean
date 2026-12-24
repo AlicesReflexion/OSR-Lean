@@ -4,6 +4,8 @@ public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_1_3.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.BranchCutPolyLog
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

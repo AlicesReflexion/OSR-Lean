@@ -2,6 +2,12 @@ module
 
 public import OSR.Rubi.C1.S1_4_1.Proofs1
 public import OSR.Rubi.C1.S1_4_1.Proofs2
+public import OSR.Toolkit.BranchCutResult
+public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.OpenSubstitution
+public import OSR.Toolkit.OppositeArguments
+public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section
@@ -136,9 +142,11 @@ def rule57_off_cut : CRule := {rule57 with
       (.gt (.int 0) (.pow (.var "d") (.int 2))))]
   offCutComplex := [.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))]}
 
+def rule57_off_cut.heads : List OSR.HeadSem := []
+
 theorem rule57_off_cut_v2fractional_complex :
-    CRule.HoldsFX [] rule57_off_cut .complex := by
-  refine holdsFX_offCut_result_rec (by decide) (by simp [Supported])
+    CRule.HoldsFX rule57_off_cut.heads rule57_off_cut .complex := by
+  refine holdsFX_offCut_result_rec (by decide) (by simp [Supported, rule57_off_cut.heads])
     (fun _ _ => cutThin_of_moves (by decide)) fun E _ env hcs t hF hD => ?_
   have L := Laws.offLog E
   have c0 := (L.cond env _).1 (hcs _ (List.mem_of_getElem? (i := 0) rfl))

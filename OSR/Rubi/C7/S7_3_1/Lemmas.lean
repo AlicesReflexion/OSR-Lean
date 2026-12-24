@@ -11,7 +11,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 7.3.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 7.3.1: `artanh` as logarithms, and powers of `1 / x` -/
 
 namespace OSR.Rubi.S7_3_1
 

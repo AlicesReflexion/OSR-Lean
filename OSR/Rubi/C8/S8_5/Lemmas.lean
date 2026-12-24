@@ -1,6 +1,5 @@
 module
 
-public import OSR.Rubi.C8.S8_5.Stated
 public import OSR.Heads.SinhIntegral
 public import OSR.Heads.CoshIntegral
 public import OSR.Toolkit.IntegralFunctions
@@ -9,17 +8,13 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 8.5: proofs (core v2 layout, docs/core-v2.md)
-
-Each `…_holdsF` proves a rule in any interpretation with the power laws (`PowerCalc`) and the
-integral function (`IntegralCalc`, in `OSR.Toolkit.IntegralFunctions`); the statements over ℝ and
-over ℂ are its instances. -/
+/-! # Section 8.5: the hyperbolic sine and cosine integrals, for both domains -/
 
 namespace OSR.Rubi.S8_5
 
 section
 
-open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
   {G : 𝕜 → 𝕜} {D : Set 𝕜}

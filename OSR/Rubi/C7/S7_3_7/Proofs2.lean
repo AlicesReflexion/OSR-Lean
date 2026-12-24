@@ -31,6 +31,8 @@ public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Rubi.C7.S7_3_7.RuleLemmas
+public import OSR.Rubi.C5.S5_3_7.RuleLemmas
 
 @[expose] public section
 noncomputable section

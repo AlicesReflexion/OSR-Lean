@@ -7,7 +7,7 @@ public import OSR.Rubi.C3.S3_1_5.Stated4
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.AffineSubstitution
-public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

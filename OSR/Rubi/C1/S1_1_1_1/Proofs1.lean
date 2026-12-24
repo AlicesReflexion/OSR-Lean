@@ -36,8 +36,6 @@ public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1.Lemmas
 public import OSR.Rubi.C1.S1_1_1_1.Lemmas
 public import OSR.Rubi.C1.S1_1_1_1.Stated
-public import OSR.Rubi.C1.S1_2_1_2.Stated
-public import OSR.Rubi.C1.S1_4_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
@@ -50,6 +48,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.LiteralSubstitution
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.BranchCutOpenMap
 
 @[expose] public section
 noncomputable section
@@ -85,7 +84,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 attribute [local simp] _root_.OSR.FractionalPower.CondF _root_.OSR.FractionalPower.DefinedF _root_.OSR.FractionalPower.evalF _root_.OSR.FractionalPower.PowerExt.real _root_.OSR.FractionalPower.PowerExt.complex _root_.OSR.Interp.real
   _root_.OSR.Interp.complex Function.update _root_.OSR.Toolkit.Statements.trinomialWeight_coeff _root_.OSR.Toolkit.Statements.trinomialWeight_weight
-  _root_.OSR.Toolkit.Statements.trinomial _root_.OSR.Toolkit.Statements.xn _root_.OSR.Toolkit.Statements.total _root_.OSR.Rubi.S1_2_1_2.rule1
+  _root_.OSR.Toolkit.Statements.trinomial _root_.OSR.Toolkit.Statements.xn _root_.OSR.Toolkit.Statements.total
 
 /-- Release 1.1.1.1 #26: at `n = 2`, `p = 1/4`, all other constants `1` and `x = -1` the integrand
 is defined, but the integral contains `x^(1/2)`. -/
@@ -137,22 +136,6 @@ theorem rule15_counterexample_real : ¬ rule15.Holds .real := by
     norm_num [rule15,Defined,eval,Interp.real,im,hz]
   have bad := (valid (fun _ => 1) (by simp [rule15, Cond.Holds, Defined, eval, Interp.real]) (-1) src).1.self_of_nhds
   norm_num [rule15,Defined,eval,Interp.real] at bad
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_complex_two _root_.OSR.Toolkit.intValue_complex_neg_one
-open OSR OSR.Calculus Filter Topology
-
-/-- A nonzero strict derivative takes neighbourhoods onto neighbourhoods. -/
-theorem cut_of_open_argument {f : ℂ → ℂ} {f' t : ℂ} (h : HasStrictDerivAt f f' t)
-    (nz : f' ≠ 0) (neg : (f t).re < 0) (real : (f t).im = 0) :
-    ¬ ContinuousAt (fun z => Complex.log (f z)) t := by
-  intro hc
-  apply CalculusAudit.log_cut_discontinuous neg real
-  change Tendsto Complex.log (𝓝 (f t)) _
-  rw [← h.map_nhds_eq nz]
-  exact (Filter.tendsto_map'_iff).2 hc
 
 end
 
@@ -353,13 +336,6 @@ theorem rule6_real : rule6.Holds .real := single (r1111c6_weighted _)
 
 theorem rule6_complex : rule6.Holds .complex := single (r1111c6_weighted _)
 
-/-- A nonzero d is necessary for the printed source multiplier to be defined,
-even if its outer exponent is zero. -/
-theorem r141c56_necessary (I : Interp K) (env : String → K) (hd : env "d" = 0) :
-    ¬Defined I env S1_4_1.rule56.result := by
-  have im : I.toInt? (-1:K)=some (-1:ℤ) := (I.toInt?_eq _ _).2 (by simp)
-  simp [S1_4_1.rule56, Defined, eval, im, hd]
-
 /-- At p=1/2, a=0, b=c=d=e=n=1 and x=-2, both printed
 square-root arguments are negative, while the source ratio stays positive
 on an open neighbourhood. This uses the ordinary partial real square root. -/
@@ -472,16 +448,6 @@ theorem r1111c14Nondeg_weighted (I : Interp K) :
 theorem rule14_nondegenerate_real : rule14_nondegenerate.Holds .real := single (r1111c14Nondeg_weighted _)
 
 theorem rule14_nondegenerate_complex : rule14_nondegenerate.Holds .complex := single (r1111c14Nondeg_weighted _)
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 end
 

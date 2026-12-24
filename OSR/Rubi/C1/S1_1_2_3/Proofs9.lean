@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.ErrorFunctions
 public import OSR.Toolkit.Elliptic
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C1.S1_1_2_3.Stated3

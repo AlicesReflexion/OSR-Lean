@@ -19,7 +19,6 @@ public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1.Lemmas
-public import OSR.Rubi.C1.S1_1_2_5.Proofs2
 public import OSR.Rubi.C1.S1_1_2_8.Proofs2
 public import OSR.Rubi.C1.S1_1_2_8.Stated
 public import OSR.Rubi.Stated.Common

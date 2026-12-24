@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C3.S3_1_5.Proofs1
+public import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

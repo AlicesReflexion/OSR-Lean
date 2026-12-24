@@ -1,7 +1,7 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import OSR.Heads.EllipticPi
-public import OSR.Toolkit.Elliptic
 
 @[expose] public section
 

@@ -8,9 +8,6 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
-public import OSR.Rubi.C4.S4_1_2_1.Stated
-public import OSR.Rubi.C4.S4_1_2_2.Stated
-public import OSR.Rubi.C4.S4_1_2_3.Stated
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Sine
@@ -18,7 +15,7 @@ public import OSR.Toolkit.Sine
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1.2: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1.2: the product `√(a + b sin) √(c + d sin)` where the radicands are proportional to conjugates -/
 
 namespace OSR.Rubi.S4_1_2
 

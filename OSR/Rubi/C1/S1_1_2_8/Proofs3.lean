@@ -32,6 +32,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Toolkit.IntegerPowerProducts
 
 @[expose] public section
 noncomputable section
@@ -107,25 +108,6 @@ macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem extract (W Q L R : ℝ) (p q : ℤ) (fac : Q = L*R)
-    (dq : q<0 → L≠0) (dp : p<0 → Q≠0) :
-    (p+q<0 → L≠0) ∧ (p<0 → R≠0) ∧ W*L^q*Q^p=W*L^(p+q)*R^p := by
-  have parts (h : p<0) : L≠0 ∧ R≠0 := by
-    have hh := dp h
-    rw [fac] at hh
-    exact ⟨left_ne_zero_of_mul hh,right_ne_zero_of_mul hh⟩
-  obtain ⟨h,v⟩ := sumlaw L p q (fun k => (parts k).1) dq
-  refine ⟨h,fun k => (parts k).2,?_⟩
-  rw [fac,mul_zpow,v]
-  ring
-
-theorem remove (W Q L R : ℝ) (p : ℤ) (hp : 0 < p) (den : L≠0) (fac : Q = L*R) :
-    W*Q^p*L⁻¹ = W*R*Q^(p-1) := by
-  obtain ⟨_,v⟩ := sumlaw Q (p-1) 1 (by omega) (by omega)
-  rw [sub_add_cancel,zpow_one] at v
-  calc W*Q^p*L⁻¹ = W*(Q^(p-1)*(L*R))*L⁻¹ := by rw [←fac];nth_rw 1 [v]
-       _ = W*R*Q^(p-1) := by field_simp
-
 theorem r1128c72Nondeg_weighted :
     WeightedStep Interp.real rule72_nondegenerate.conditions rule72_nondegenerate.body rule72_nondegenerate.integrals[0].2 (.int 1) := by
   intro env gs z w source
@@ -186,76 +168,6 @@ theorem rule52_nondegenerate_real : rule52_nondegenerate.Holds .real := single r
 end
 
 section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-local macro "real_near" h:ident : tactic =>
-  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
-             (repeat' apply And.intro) <;> first
-              | nlinarith
-              | exact Or.inl (real_root_ne (by nlinarith))
-              | exact Or.inl (by nlinarith)
-              | positivity))
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-local macro "real_near" h:ident : tactic =>
-  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
-             (repeat' apply And.intro) <;> first
-              | nlinarith
-              | exact Or.inl (real_root_ne (by nlinarith))
-              | exact Or.inl (by nlinarith)
-              | positivity))
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-local macro "real_near" h:ident : tactic =>
-  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
-             (repeat' apply And.intro) <;> first
-              | nlinarith
-              | exact Or.inl (real_root_ne (by nlinarith))
-              | exact Or.inl (by nlinarith)
-              | positivity))
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
@@ -278,11 +190,6 @@ theorem rule70_fractional_real : rule70.HoldsF .real :=
 
 theorem rule70_fractional_complex : rule70.HoldsF .complex :=
   rubi1128r133_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-
-end
-
-section
-open OSR OSR.Calculus
 
 end
 
@@ -341,11 +248,6 @@ theorem rule57_fractional_real : rule57.HoldsF
 theorem rule57_fractional_complex : rule57.HoldsF
   .complex :=
   rubi1128r122_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-
-end
-
-section
-open OSR OSR.Calculus
 
 end
 
@@ -587,11 +489,6 @@ theorem rule76_nondegenerate_fractional_complex : rule76_nondegenerate.HoldsF
 end
 
 section
-open OSR OSR.Calculus
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
@@ -650,11 +547,6 @@ theorem rule78_fractional_real : rule78.HoldsF
 theorem rule78_fractional_complex : rule78.HoldsF
   .complex :=
   rubi1128r140_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-
-end
-
-section
-open OSR OSR.Calculus
 
 end
 
@@ -1005,18 +897,6 @@ theorem rule72_nondegenerate_fractional_real : rule72_nondegenerate.HoldsF .real
 theorem rule72_nondegenerate_fractional_complex : rule72_nondegenerate.HoldsF .complex :=
   r1128c72Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
     (by simp [Interp.complex]) Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product complex_factors
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-local macro "real_near" h:ident : tactic =>
-  `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
-             (repeat' apply And.intro) <;> first
-              | nlinarith
-              | exact Or.inl (real_root_ne (by nlinarith))
-              | exact Or.inl (by nlinarith)
-              | positivity))
 
 end
 

@@ -5,7 +5,7 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C4.S4_3_9.Stated3
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PositiveFactor
+public import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
 noncomputable section

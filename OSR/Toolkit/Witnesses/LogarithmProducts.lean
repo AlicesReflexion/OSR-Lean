@@ -6,7 +6,10 @@ public import OSR.Rubi.C3.S3_1_5.Proofs1
 public import OSR.Rubi.C3.S3_2_3.Proofs
 public import OSR.Rubi.C3.S3_3.Proofs1
 public import OSR.Rubi.C3.S3_5.Proofs2
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Rubi.C3.S3_1_2.Proofs
+public import OSR.Rubi.C3.S3_2_2.Proofs
+public import OSR.Toolkit.MiscellaneousHyperbolic
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

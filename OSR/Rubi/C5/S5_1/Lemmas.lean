@@ -21,7 +21,7 @@ public import OSR.Toolkit.IntegerLiterals
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 5.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 5.1: where arcsine is differentiable: the argument lies strictly between -1 and 1 -/
 
 namespace OSR.Rubi.S5_1
 

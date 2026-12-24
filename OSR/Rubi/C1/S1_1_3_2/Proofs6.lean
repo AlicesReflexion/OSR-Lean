@@ -5,12 +5,12 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_3_2.Stated2
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.RootSubstitution
 public import OSR.Toolkit.DenominatorOf
 public import OSR.Toolkit.ScaledRoot
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

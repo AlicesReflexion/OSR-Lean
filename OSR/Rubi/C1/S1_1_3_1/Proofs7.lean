@@ -4,6 +4,7 @@ public import OSR.Rubi.C1.S1_1_3_1.Stated3
 public import OSR.Toolkit.EllipticReal
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SlitRoots
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

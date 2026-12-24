@@ -10,7 +10,8 @@ A rule whose own statement has a condition that does not follow from RUBI's test
 (data/condition-ranges.tsv, test "added") has a finding "added: ..." for each: that is an extra
 condition too, so such a rule is not proved as RUBI writes it.
 
-Points left out (`osr1#away_from_zeros`, `osr1#off_cut_real`, `osr1#off_cut_complex`) are no
+Points left out (`osr1#away_from_zeros`, `osr1#off_cut_real`, `osr1#off_cut_real_thin`,
+`osr1#off_cut_complex`) are no
 conditions on the parameters; the page shows them on their own.
 """
 
@@ -19,7 +20,7 @@ from __future__ import annotations
 import json
 import re
 
-LEFT_OUT = {"away_from_zeros", "off_cut_real", "off_cut_complex"}
+LEFT_OUT = {"away_from_zeros", "off_cut_real", "off_cut_real_thin", "off_cut_complex"}
 RELATIONS = {"neq": "≠", "eq": "=", "gt": ">", "geq": "≥", "lt": "<", "leq": "≤",
              "in": "∈", "notin": "∉", "or": "or", "and": "and"}
 SETS = {"Z": "ℤ", "N": "ℕ", "Q": "ℚ", "R": "ℝ", "C": "ℂ"}
