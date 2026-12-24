@@ -31,8 +31,7 @@ A rule counts as proved if it, or a strengthened or corrected variant of it, is 
 
 ## How to help
 
-Thousands of rules are stated and still unproved, and many refuted rules need
-only a missing side condition. The unit of work is one proofs module of up to
+Thousands of rules are stated and still unproved. The unit of work is one proofs module of up to
 25 rules: pick one on the [work board](https://sharom-labs.github.io/OSR-Lean/work/),
 claim it with the "Claim a unit" issue form, then follow
 [CONTRIBUTING.md](CONTRIBUTING.md) (with a coding agent, [AGENTS.md](AGENTS.md)).
