@@ -25,10 +25,8 @@ def rule4 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.pow (.app1 .sinh (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.var "x") (.pow (.var "b") (.int (-1)))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app2 .add (.var "m") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app1 .sinh (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.var "x") (.pow (.var "b") (.int (-1)))))) (.int 2)))))))]
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["m", "a", "b", "c", "n"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .ge (.var "n") (.int (-2)),
-    .gt (.int (-1)) (.var "n"),
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0)),
+    .ne (.app2 .add (.var "n") (.int 1)) (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 206995

@@ -83,9 +83,7 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.app1 .coth (.var "x"))))]
   substs := [("I1", (.app1 .arcsinh (.app2 .mul (.var "a") (.pow (.var "x") (.var "p")))))]
   independent := ["a", "p", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
+  conditions := [.ne (.var "a") (.int 0),
     .ne (.var "p") (.int 0)]
   priority := 19311
   description := "RUBI 7.1.6 #12"
@@ -231,8 +229,7 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app1 .arcsinh (.var "x")) (.var "n")) (.pow (.app2 .root (.app2 .add (.int 1) (.pow (.var "x") (.int 2))) (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .root (.app2 .add (.int (-1)) (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)))]
   independent := ["b", "n"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207100
   description := "RUBI 7.1.6 #14"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:14" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine.m#14"
@@ -246,11 +243,7 @@ def rule15 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "f") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.app1 .cosh (.var "x"))))]
   substs := [("I1", (.app1 .arcsinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))]
   independent := ["f", "c", "a", "b", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 1)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207101
   description := "RUBI 7.1.6 #15"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:15" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine.m#15"
@@ -264,13 +257,7 @@ def rule16 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app1 .sinh (.var "x")) (.pow (.var "b") (.int (-1))))) (.var "m")) (.pow (.var "f") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))) (.app1 .cosh (.var "x"))))]
   substs := [("I1", (.app1 .arcsinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))]
   independent := ["m", "f", "c", "a", "b", "n"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 1)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207102
   description := "RUBI 7.1.6 #16"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:16" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine.m#16"
