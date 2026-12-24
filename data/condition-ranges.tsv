@@ -2531,3 +2531,19 @@ integration.rubi_1_3_4_norm_r4	all	NeQ[n, 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's ot
 integration.rubi_1_3_4_norm_r4	*	-	-	sufficient	
 integration.rubi_1_1_1_4_r44	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 0]; NeQ[h, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_1_1_4_r44	*	-	-	sufficient	
+integration.rubi_1_1_3_2_r42	all	Defined[Log[b]]; NeQ[b, 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r42	follows	Defined[Log[b]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r42	added	Defined[Log[b]]	has no value	-	
+integration.rubi_1_1_3_2_r42	*	-	-	sufficient	
+integration.rubi_1_1_3_2_r38	all	Defined[Log[b]]; NeQ[b, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r38	follows	Defined[Log[b]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r38	added	Defined[Log[b]]	has no value	-	
+integration.rubi_1_1_3_2_r38	*	-	-	sufficient	
+integration.rubi_1_1_3_1_r35	all	Defined[Log[b]]; NeQ[b, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_1_r35	follows	Defined[Log[b]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_1_r35	added	Defined[Log[b]]	has no value	-	
+integration.rubi_1_1_3_1_r35	*	-	-	sufficient	
+integration.rubi_7_3_3_r70	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r70	*	-	-	sufficient	
+integration.rubi_7_3_3_r54	all	EqQ[Add[Multiply[Power[a, 2], Power[c, 2]], Multiply[-1, Power[d, 2]]], 0]; NeQ[d, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r54	*	-	-	sufficient	

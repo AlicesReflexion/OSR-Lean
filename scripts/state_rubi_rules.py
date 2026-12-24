@@ -751,6 +751,8 @@ BRANCH_CUTS = {
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p", _FIXED_POWER, (
             (21, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 4]], -1]]]"]),
             (24, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 2]], -1]]]"]),
+            (38, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 4]], -1]]]"]),
+            (42, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 2]], -1]]]"]),
             (45, ["x"]),
             (82, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
@@ -824,6 +826,7 @@ BRANCH_CUTS = {
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p", _NO_POWER, (
             (1, ["x"]),
             (23, ["Add[1, Multiply[Multiply[b, Power[x, 4]], Power[a, -1]]]"]),
+            (35, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 4]], -1]]]"]),
             (49, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r", _NO_POWER, (
@@ -1114,6 +1117,8 @@ BRANCH_CUTS = {
             (12, ["x", "Add[1, Multiply[Multiply[c, x], Power[d, -1]]]"]),
             (37, ["x", "Add[1, Multiply[Multiply[-1, a], x]]", "Add[1, Multiply[a, x]]"]),
             (38, ["x", "Add[1, Multiply[Multiply[c, Power[x, 2]], Power[d, -1]]]"]),
+            (54, ["x", "Add[1, Multiply[c, Power[Multiply[d, x], -1]]]"]),
+            (70, ["x", "Add[1, Multiply[Multiply[-1, 1], Power[Multiply[Power[a, 2], Power[x, 2]], -1]]]"]),
         )),
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m", _NO_POWER, (
             (39, ["x", "Add[1, Multiply[Multiply[-1, Power[a, 2]], Power[x, 2]]]"]),

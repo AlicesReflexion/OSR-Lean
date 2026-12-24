@@ -110,6 +110,12 @@ theorem slope_of_product {u v w u' v' w' k : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0)
   rw [h, e]
   ring
 
+/-- The inverse of a term that varies. -/
+theorem Varies.inv {t : ℂ} {f : ℂ → ℂ} (h : Varies t f) (h0 : ∀ᶠ v in 𝓝 t, f v ≠ 0) :
+    Varies t fun v => (f v)⁻¹ :=
+  h.comp (g := fun w => w⁻¹) (g' := fun w => -(w ^ 2)⁻¹) (h0.mono fun _ hv =>
+    ⟨(hasDerivAt_inv hv), neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 hv))⟩)
+
 /-- A trinomial in a power of `x` varies where the power has a value. -/
 theorem varies_power_trinomial {E : Ext ℂ} {t n : ℂ} (a : ℂ) {b c : ℂ} (hn : n ≠ 0)
     (h : b ≠ 0 ∨ c ≠ 0) (hd : ∀ᶠ v in 𝓝 t, (PowerExt.complexWith E).powDefined v n) :
