@@ -24,6 +24,7 @@ ln(arctanh(c x/√(a + b x²))), which has no value over ℝ where x/c is negati
 integrand has one. -/
 def rule19_corrected : CRule := {rule19 with
   id := rule19.id ++ "_corrected"
+  offCutComplex := []
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "c") (.int (-1)))) (.app1 .ln (.app1 .abs
     (.app1 .arctanh (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add
       (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))))))}

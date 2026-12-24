@@ -31,17 +31,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem splitValue {a c d n t : ℝ} (p k : ℤ)
-    (he : n*2⁻¹=(k:ℝ)) (ee:d= -a^2*c) (lo:-1<a*t) (hi:a*t<1) :
-    (c+d*t^2)^p*Real.exp (n*Real.artanh (a*t)) =
-    c^p*((1+ -(a*t))^(p-k)*(1+a*t)^(p+k)) := by
-  have P : 0<1+a*t := by linarith
-  have M : 0<1-a*t := by linarith
-  have Q : c+d*t^2=c*((1-a*t)*(1+a*t)) := by rw [ee];ring
-  rw [Toolkit.evenExpArtanh he lo hi,Q,mul_zpow,mul_zpow]
-  rw [←sub_eq_add_neg,zpow_sub₀ M.ne',zpow_add₀ P.ne']
-  ring
-
 end
 
 section
@@ -87,12 +76,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-theorem mul_pw {c w p : ℝ} (hc : (∃ k : ℤ, p = k) ∨ 0 < c) (hw : 0 < w) :
-    (c * w) ^ p = c ^ p * w ^ p := by
-  rcases hc with ⟨k, rfl⟩ | hc
-  · simp only [Real.rpow_intCast, mul_zpow]
-  · exact Real.mul_rpow hc.le hw.le
 
 end
 

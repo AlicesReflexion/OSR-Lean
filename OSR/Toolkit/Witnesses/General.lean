@@ -118,13 +118,13 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem atanh_active (r : CRule) (hr : r=Rubi.S7_3_6.rule41_nondegenerate ∨ r=Rubi.S7_3_6.rule43_nondegenerate) :
+theorem atanh_active (r : CRule) (hr : r=Rubi.S7_3_6.rule43_nondegenerate) :
     ∃ env : String → ℝ, (∀ g ∈ r.conditions, g.Holds .real env) ∧
       (∀ᶠ x in 𝓝 (0:ℝ), Defined .real (Function.update env r.x x) r.body) ∧
       eval .real (Function.update env r.x 0) r.body ≠ 0 := by
   refine ⟨Rubi.S7_3_6.exampleEnv 2,?_,Filter.Eventually.of_forall fun x => ?_,?_⟩ <;>
-    rcases hr with h|h <;> subst r <;>
-    norm_num [Rubi.S7_3_6.rule41_nondegenerate,Rubi.S7_3_6.rule43_nondegenerate,atanhExp,weightedAtanhExp,
+    subst r <;>
+    norm_num [Rubi.S7_3_6.rule43_nondegenerate,weightedAtanhExp,
       Cond.Holds,Defined,eval,Interp.real,Rubi.S7_3_6.exampleEnv,intValue_real_one,intValue_real_neg_one]
 
 end

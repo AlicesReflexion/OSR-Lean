@@ -66,48 +66,6 @@ theorem rule4_real : rule4.Holds .real := by
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
-open OSR OSR.Calculus Filter Topology
-
-theorem rule14_real : rule14.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule14.conditions rule14.body rule14.result rule14.integrals
-  intro env guards t source
-  have hb := guards _ (show rule14.conditions[0]! ∈ rule14.conditions by simp [rule14])
-  norm_num [rule14,Cond.Holds,Defined,eval,Interp.real] at hb
-  have atPt := source.self_of_nhds
-  norm_num [rule14,Defined,eval,recEnv,Interp.real] at atPt
-  have pos : 0 < env "a"+env "b"*t^2 := by
-    by_contra! h
-    have := Real.sqrt_eq_zero_of_nonpos h
-    grind
-  have ct : env "c"*t ≠ 0 := by simp; tauto
-  have lo : -1 < Toolkit.ratio (env "a") (env "b") (env "c") t := by
-    simp [Toolkit.ratio,Toolkit.rad,div_eq_mul_inv]
-    tauto
-  have hi : Toolkit.ratio (env "a") (env "b") (env "c") t <1 := by
-    simp [Toolkit.ratio,Toolkit.rad,div_eq_mul_inv]
-    tauto
-  have angle := Toolkit.lp42HyperAngles_coth_deriv (env "a") (env "b") (env "c") t hb pos ct lo hi
-  simp only [Toolkit.ratio,Toolkit.rad,div_eq_mul_inv,mul_inv_rev] at angle
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule14,List.mem_cons,List.not_mem_nil,or_false] at hj
-    subst j
-    filter_upwards [source] with z h
-    norm_num [rule14,Defined,eval,recEnv,Interp.real] at h ⊢
-    tauto
-  · filter_upwards [source] with z h
-    norm_num [rule14,Defined,eval,recEnv,Interp.real] at h ⊢
-    tauto
-  · have s := slopes (rule14.integrals[0]!) (by simp [rule14])
-    norm_num [rule14,Defined,eval,recEnv,Interp.real] at s ⊢
-    apply (((hasDerivAt_id t).mul angle).add (s.const_mul (env "c")).neg).congr_deriv
-    simp only [id_eq,one_mul]
-    ring
-
-end
-
-section
 open OSR OSR.Calculus
 
 /-- Source erratum candidate. 7.3.7 #22 needs the positive sign, as shown by
@@ -456,15 +414,6 @@ theorem rule20_counterexample_real : ¬ rule20.Holds .real := by
 end
 
 section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K] (I : Interp K) (E : String → K)
 
@@ -475,26 +424,12 @@ theorem rule12_complex : rule12.Holds .complex := Toolkit.powerRule _ .arctanh _
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus Filter Topology
 
 /-- The real rule fails at a=3, b=1, c=1 and x=-1. -/
-theorem rule19_counterexample_real : ¬ rule19.Holds .real := by
-  show ¬ AntiderivHoldsUnder Interp.real "x" rule19.conditions rule19.body rule19.result
+theorem rule19_v2_counterexample_real : ¬ CRule.HoldsX rule19.heads rule19 .real := by
+  refine fun h => (?_ : ¬ AntiderivHoldsUnder Interp.real "x" rule19.conditions rule19.body rule19.result)
+    (h.2 Ext.none (by simp [Ext.Admits, rule19.heads]))
   let env : String → ℝ := fun s => if s = "a" then 3 else if s = "b" then 1 else if s = "c" then 1 else 0
   refine not_antiderivHoldsUnder env (-1) ?_ ?_ ?_
   · intro c hc
@@ -587,24 +522,6 @@ def rule21_nondegenerate : CRule where
   priority := 10202
   description := "RUBI 7.3.7 #21"
   provenance := _root_.OSR.IntegrationNum1.Helpers.migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:21" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent.m#21"
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -732,121 +649,6 @@ theorem rule1_real : rule1.Holds .real := by
     simp only [id, one_mul, Function.comp_def]
     generalize (1 - (env "a" + env "b" * t ^ k) ^ 2)⁻¹ = Q
     linear_combination (env "b" * Q) * tk
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-theorem rule13_miscellaneous_real : rule13_miscellaneous.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule13_miscellaneous.conditions rule13_miscellaneous.body rule13_miscellaneous.result rule13_miscellaneous.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hb : env "b" = env "c" ^ 2 := by
-    have h := hc (.eq (.var "b") (.pow (.var "c") (.int 2))) (by simp [rule13_miscellaneous])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h
-    linear_combination h
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule13_miscellaneous.body → 0 < (env "a" + env "b" * w ^ 2) ∧ (-1 < (env "c" * w * (Real.sqrt (env "a" + env "b" * w ^ 2))⁻¹) ∧ (env "c" * w * (Real.sqrt (env "a" + env "b" * w ^ 2))⁻¹) < 1) := by
-    intro w h
-    simp [rule13_miscellaneous, Defined, eval, Interp.real, i2, im1] at h
-    first | exact ⟨lt_of_le_of_ne h.1.1 (fun h0 => h.1.2 (by rw [← h0, Real.sqrt_zero])), h.2⟩ | exact ⟨lt_of_le_of_ne h.1 (fun h0 => h.2 (by rw [← h0, Real.sqrt_zero])), trivial⟩ | exact h | tauto | (trace_state; sorry)
-  obtain ⟨hQ, hd1, hd2⟩ := hBody t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule13_miscellaneous, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have hb' := (hBody w hw).1
-    simp [Defined, eval, Interp.real, i2, im1, hb'.le, hb'.ne', Real.sqrt_ne_zero'.2 hb']
-  · filter_upwards [hF] with w hw
-    have hb' := hBody w hw
-    simp [rule13_miscellaneous, Defined, eval, recEnv, Interp.real, i2, im1, hb'.1.le, Real.sqrt_ne_zero'.2 hb'.1]
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule13_miscellaneous, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") (t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) t := by
-      convert hΦ using 1; simp [eval, Interp.real, i2, im1]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule13_miscellaneous.integrals.map (·.1)) Φ "x" w) rule13_miscellaneous.result) =
-        fun w => w * Real.artanh (env "c" * w * (Real.sqrt (env "a" + env "b" * w ^ 2))⁻¹) + -1 * env "c" * Φ "I1" w := by
-      funext w; simp [rule13_miscellaneous, eval, recEnv, Interp.real, i2, im1]
-    have hEF : eval Interp.real (Function.update env "x" t) rule13_miscellaneous.body = Real.artanh (env "c" * t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) := by
-      simp [rule13_miscellaneous, eval, Interp.real, i2, im1]
-    rw [hfun, hEF]
-    have hQd : HasDerivAt (fun w => (env "a" + env "b" * w ^ 2)) (env "b" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "b")).const_add (env "a")
-    have hq := (hQd.sqrt hQ.ne').inv (Real.sqrt_ne_zero'.2 hQ)
-    have hq0 : Real.sqrt (env "a" + env "b" * t ^ 2) ≠ 0 := Real.sqrt_ne_zero'.2 hQ
-    have hu := (((hasDerivAt_id t).const_mul (env "c")).mul hq).congr_deriv
-      (show _ = env "c" * ((Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹ - env "b" * t ^ 2 * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹ ^ 3) by
-        simp only [id, mul_one, Pi.inv_apply, Pi.mul_apply]; field_simp; ring)
-    have hA := (Toolkit.hasDerivAt_artanh_of_mem hd1 hd2).comp t hu
-    refine (((hasDerivAt_id t).mul hA).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [id, one_mul, mul_one, Function.comp_def, Pi.inv_apply, Pi.mul_apply]
-    have h1u : 1 - (env "c" * t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) ^ 2 ≠ 0 := by nlinarith [hd1, hd2]
-    generalize Real.artanh (env "c" * t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) = AT
-    generalize (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹ = r at h1u ⊢
-    have key : (1 - (env "c" * t * r) ^ 2)⁻¹ * (env "c" * (r - env "b" * t ^ 2 * r ^ 3)) = env "c" * r := by
-      rw [hb]
-      rw [show env "c" * (r - (env "c" ^ 2) * t ^ 2 * r ^ 3) = env "c" * r * (1 - (env "c" * t * r) ^ 2) by ring,
-        mul_comm, mul_assoc, mul_inv_cancel₀ h1u, mul_one]
-    rw [key]
-    ring
-
-theorem rule13_real : rule13.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule13.conditions rule13.body rule13.result rule13.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hb : env "b" = env "c" ^ 2 := by
-    have h := hc (.eq (.var "b") (.pow (.var "c") (.int 2))) (by simp [rule13])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h
-    linear_combination h
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule13.body → 0 < (env "a" + env "b" * w ^ 2) ∧ (-1 < (env "c" * w * (Real.sqrt (env "a" + env "b" * w ^ 2))⁻¹) ∧ (env "c" * w * (Real.sqrt (env "a" + env "b" * w ^ 2))⁻¹) < 1) := by
-    intro w h
-    simp [rule13, Defined, eval, Interp.real, i2, im1] at h
-    first | exact ⟨lt_of_le_of_ne h.1.1 (fun h0 => h.1.2 (by rw [← h0, Real.sqrt_zero])), h.2⟩ | exact ⟨lt_of_le_of_ne h.1 (fun h0 => h.2 (by rw [← h0, Real.sqrt_zero])), trivial⟩ | exact h | tauto | (trace_state; sorry)
-  obtain ⟨hQ, hd1, hd2⟩ := hBody t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule13, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have hb' := (hBody w hw).1
-    simp [Defined, eval, Interp.real, i2, im1, hb'.le, hb'.ne', Real.sqrt_ne_zero'.2 hb']
-  · filter_upwards [hF] with w hw
-    have hb' := hBody w hw
-    simp [rule13, Defined, eval, recEnv, Interp.real, i2, im1, hb'.1.le, Real.sqrt_ne_zero'.2 hb'.1]
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule13, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") (t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) t := by
-      convert hΦ using 1; simp [eval, Interp.real, i2, im1]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule13.integrals.map (·.1)) Φ "x" w) rule13.result) =
-        fun w => w * Real.artanh (env "c" * w * (Real.sqrt (env "a" + env "b" * w ^ 2))⁻¹) + -1 * env "c" * Φ "I1" w := by
-      funext w; simp [rule13, eval, recEnv, Interp.real, i2, im1]
-    have hEF : eval Interp.real (Function.update env "x" t) rule13.body = Real.artanh (env "c" * t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) := by
-      simp [rule13, eval, Interp.real, i2, im1]
-    rw [hfun, hEF]
-    have hQd : HasDerivAt (fun w => (env "a" + env "b" * w ^ 2)) (env "b" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "b")).const_add (env "a")
-    have hq := (hQd.sqrt hQ.ne').inv (Real.sqrt_ne_zero'.2 hQ)
-    have hq0 : Real.sqrt (env "a" + env "b" * t ^ 2) ≠ 0 := Real.sqrt_ne_zero'.2 hQ
-    have hu := (((hasDerivAt_id t).const_mul (env "c")).mul hq).congr_deriv
-      (show _ = env "c" * ((Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹ - env "b" * t ^ 2 * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹ ^ 3) by
-        simp only [id, mul_one, Pi.inv_apply, Pi.mul_apply]; field_simp; ring)
-    have hA := (Toolkit.hasDerivAt_artanh_of_mem hd1 hd2).comp t hu
-    refine (((hasDerivAt_id t).mul hA).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [id, one_mul, mul_one, Function.comp_def, Pi.inv_apply, Pi.mul_apply]
-    have h1u : 1 - (env "c" * t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) ^ 2 ≠ 0 := by nlinarith [hd1, hd2]
-    generalize Real.artanh (env "c" * t * (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹) = AT
-    generalize (Real.sqrt (env "a" + env "b" * t ^ 2))⁻¹ = r at h1u ⊢
-    have key : (1 - (env "c" * t * r) ^ 2)⁻¹ * (env "c" * (r - env "b" * t ^ 2 * r ^ 3)) = env "c" * r := by
-      rw [hb]
-      rw [show env "c" * (r - (env "c" ^ 2) * t ^ 2 * r ^ 3) = env "c" * r * (1 - (env "c" * t * r) ^ 2) by ring,
-        mul_comm, mul_assoc, mul_inv_cancel₀ h1u, mul_one]
-    rw [key]
-    ring
 
 end
 
@@ -1345,60 +1147,6 @@ theorem rule17_miscellaneousNondegenerate_real : rule17_miscellaneousNondegenera
   show AntiderivRecHolds Interp.real "x" rule17_miscellaneousNondegenerate.conditions rule17_miscellaneousNondegenerate.body
     rule17_miscellaneousNondegenerate.result rule17_miscellaneousNondegenerate.integrals
   exact rule17_nondegenerate_real
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-theorem artanh_log {w : ℝ} (h : Interp.real.fnDefined .arctanh w) :
-    0 < 1 + w ∧ 0 < 1 + -w ∧
-    Interp.real.fn .arctanh w = 2⁻¹ * Real.log (1 + w) + -(2⁻¹ * Real.log (1 + -w)) := by
-  obtain ⟨h1, h2⟩ : -1 < w ∧ w < 1 := h
-  have p1 : 0 < 1 + w := by linarith
-  have p2 : 0 < 1 + -w := by linarith
-  refine ⟨p1, p2, ?_⟩
-  change Real.artanh w = _
-  rw [Real.artanh_eq_half_log ⟨h1.le, h2.le⟩, sub_eq_add_neg, Real.log_div p1.ne' p2.ne']
-  ring
-
-/-- 7.3.7 #8: `artanh` is half the difference of two logarithms. -/
-theorem rule8_fractional_real : rule8.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule8.conditions
-    rule8.body rule8.result
-      rule8.integrals
-  intro env hcs t hF
-  simp [rule8, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "f" = f at *
-  simp only [K.pow_neg_one] at *
-  simp only [Toolkit.real_powDefined_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  have hp := h2.mono fun x h => artanh_log h
-  refine ⟨⟨⟨h1, hp.mono fun x h => h.1⟩, h1, hp.mono fun x h => h.2.1⟩, fun Φ i1 i2 => ?_⟩
-  refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
-  rw [hp.self_of_nhds.2.2]
-  change _ * Real.log _ + -(_ * Real.log _) = _
-  ring
-
-/-- 7.3.7 #10: `artanh` is half the difference of two logarithms. -/
-theorem rule10_fractional_real : rule10.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule10.conditions
-    rule10.body rule10.result
-      rule10.integrals
-  intro env hcs t hF
-  simp [rule10, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "f" = f, env "m" = m at *
-  simp only [K.pow_neg_one] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨h0, h1, h2⟩ := hF
-  have hp := h2.mono fun x h => artanh_log h
-  refine ⟨⟨⟨h0, h1, hp.mono fun x h => h.1⟩, h0, h1, hp.mono fun x h => h.2.1⟩, fun Φ i1 i2 => ?_⟩
-  refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
-  rw [hp.self_of_nhds.2.2]
-  change _ * (_ * Real.log _) + -(_ * (_ * Real.log _)) = _
-  ring
 
 end
 

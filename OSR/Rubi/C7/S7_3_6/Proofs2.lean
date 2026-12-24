@@ -64,9 +64,9 @@ theorem rule43_constant_complex : rule43_constant.Holds .complex :=
 end
 
 section
-open OSR OSR.Calculus
-
-def rule29_nondegenerate : CRule := {rule29 with id := rule29.id ++ "_nondegenerate", conditions := [.eq (Toolkit.Statements.lp50HyperRules_add (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (2))) (.var "c")) (.var "d")) (.int (0)), .or (.int (.var "p")) (.gt (.var "c") (.int (0)))] ++ [.int (Toolkit.Statements.lp50HyperRules_mul (.var "n") (Toolkit.Statements.lp50HyperRules_pow (.int 2) (.int (-1))))]}
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
+open OSR OSR.Calculus Filter Topology
+set_option linter.unusedSimpArgs false
 
 end
 
@@ -74,157 +74,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
-
-theorem rule29_nondegenerate_real : rule29_nondegenerate.Holds .real := by
-  apply SymDeriv.antiderivRec_lin1_def (I:=Interp.real) rule29.body rule29.integrals[0]!.2 (Toolkit.Statements.lp50HyperRules_pow (.var "c") (.var "p")) (by decide)
-  intro env gs t source
-  have g0 := gs _ (show rule29_nondegenerate.conditions[0]! ∈ rule29_nondegenerate.conditions by simp [rule29_nondegenerate,rule29])
-  have gh := gs _ (show rule29_nondegenerate.conditions[2]! ∈ rule29_nondegenerate.conditions by simp [rule29_nondegenerate,rule29])
-  norm_num [rule29_nondegenerate,rule29,Defined,eval,Interp.real,Cond.Holds] at gh g0
-  obtain ⟨k,hk⟩ := gh
-  have ek := (intValue?_eq _ _).1 hk
-  have EE : env "d"= -(env "a")^2*(env "c") := by linarith
-  rcases hp:intValue? (env "p") with _ | p
-  · have hs:=source.self_of_nhds
-    simp [rule29_nondegenerate,rule29,Defined,eval,Interp.real,hp] at hs
-  rcases hm:intValue? (env "m") with _ | m
-  · have hs:=source.self_of_nhds
-    simp [rule29_nondegenerate,rule29,Defined,eval,Interp.real,hm] at hs
-  have ep := (intValue?_eq _ _).1 hp
-  have hp1 : intValue? (env "p"+env "n"*(1/2))=some (p+k) := (intValue?_eq _ _).2 (by push_cast;linarith)
-  have hm1 : intValue? (env "p"+ -(env "n"*(1/2)))=some (p-k) := (intValue?_eq _ _).2 (by push_cast;linarith)
-  have point (z:ℝ) (hz:Defined Interp.real (Function.update env "x" z) rule29.body) :
-      (-1<env "a"*z ∧ env "a"*z<1) ∧ (p<0 → env "c"≠0) ∧ (m<0 → z≠0) := by
-    norm_num [rule29_nondegenerate,rule29,Defined,eval,Interp.real,hp,hm] at hz
-    have hc : p<0 → env "c"≠0 := by intro h zc;rw [EE,zc] at hz;simp [h] at hz
-    exact ⟨by tauto,hc,by tauto⟩
-  have q := point t source.self_of_nhds
-  refine ⟨?_,?_,?_⟩
-  · norm_num [rule29_nondegenerate,rule29,Defined,eval,Interp.real,hp]
-    exact q.2.1
-  · filter_upwards [source] with z hz
-    have v := point z hz
-    have P : 0<1+env "a"*z := by linarith [v.1.1]
-    have M : 0<1+ -(env "a"*z) := by linarith [v.1.2]
-    norm_num [rule29_nondegenerate,rule29,Defined,eval,Interp.real,hp,hm,hp1,hm1,P.ne',M.ne']
-    exact v.2.2
-  · norm_num [rule29_nondegenerate,rule29,Defined,eval,Interp.real,hp,hm,hp1,hm1]
-    have val := splitValue p k (t:=t) (a:=env "a") (n:=env "n") (by simpa only [one_div] using ek) EE q.1.1 q.1.2
-    linear_combination t^m * val
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
-open OSR OSR.Calculus Filter Topology
-set_option linter.unusedSimpArgs false
-
-theorem reciprocalOddDerivative (a n t:ℝ) (j m:ℤ) (Φ:ℝ→ℝ) (hn:n=2*(j:ℝ)+1) (ht:t≠0)
-    (lo:-1<t⁻¹*a⁻¹) (hi:t⁻¹*a⁻¹<1)
-    (s:HasDerivAt Φ ((1+t⁻¹*a⁻¹)^(j+1) / ((t⁻¹)^(m+2)*(1-(t⁻¹*a⁻¹))^j*Real.sqrt (1-(t⁻¹)^2*(a^2)⁻¹))) t⁻¹) :
-    HasDerivAt (fun z=> -Φ z⁻¹) (t^m*Real.exp (n*Real.artanh (t⁻¹*a⁻¹))) t := by
-  have M : 0<1-t⁻¹*a⁻¹ := by linarith
-  have P : 0<1+t⁻¹*a⁻¹ := by linarith
-  have S : 0<Real.sqrt (1-(t⁻¹*a⁻¹)^2) := Real.sqrt_pos.mpr (by nlinarith [mul_pos M P])
-  apply ((s.comp t (hasDerivAt_inv ht)).neg).congr_deriv
-  rw [Toolkit.oddExpValue hn lo hi,show (t⁻¹)^2*(a^2)⁻¹=(t⁻¹*a⁻¹)^2 by simp only [mul_pow,inv_pow]]
-  rw [inv_zpow,zpow_add₀ ht]
-  norm_num
-  field_simp [ht,zpow_ne_zero j M.ne',zpow_ne_zero m ht,S.ne']
-
-theorem rule48_real : rule48.Holds .real := by
-  change AntiderivSubstHolds Interp.real "x" rule48.conditions rule48.body rule48.result rule48.integrals rule48.substs
-  intro env gs t source
-  have g0 := gs _ (show rule48.conditions[0]! ∈ rule48.conditions by simp [rule48])
-  norm_num [rule48,Defined,eval,Interp.real,Cond.Holds] at g0
-  obtain ⟨j,hj⟩ := g0
-  have hn : env "n"=2*(j:ℝ)+1 := by linarith [(intValue?_eq _ _).1 hj]
-  have hJ : intValue? ((env "n"+1)*(1/2))=some (j+1) := (intValue?_eq _ _).2 (by push_cast;linarith)
-  have hs:=source.self_of_nhds
-  norm_num [rule48,Defined,eval,Interp.real] at hs
-  have ht:t≠0 := by tauto
-  have hi:t⁻¹*(env "a")⁻¹<1 := by tauto
-  have lo:-1<t⁻¹*(env "a")⁻¹ := by tauto
-  have cont:Continuous (fun z:ℝ=>z*(env "a")⁻¹) := by fun_prop
-  have good := (cont.continuousAt.eventually (Ioo_mem_nhds lo hi)).and
-    ((continuousAt_id (x:=t⁻¹)).eventually_ne (inv_ne_zero ht))
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j0 hj0
-    simp only [rule48,List.mem_singleton] at hj0
-    subst j0
-    constructor
-    · filter_upwards [source] with z hz
-      norm_num [rule48,Defined,eval,Interp.real] at hz ⊢
-      tauto
-    · have E:substAt Interp.real env rule48.substs "x" "I1" t=t⁻¹ := by norm_num [rule48,Defined,eval,Interp.real,substAt]
-      rw [E]
-      filter_upwards [good] with z G
-      obtain ⟨⟨gl,gh⟩,gz⟩:=G
-      change z≠0 at gz
-      change -1<z*(env "a")⁻¹ at gl
-      change z*(env "a")⁻¹<1 at gh
-      have P : 0<1+z*(env "a")⁻¹ := by linarith
-      have N : 0<1+ -(z*(env "a")⁻¹) := by linarith
-      have R : 0<1+ -(z^2*((env "a")⁻¹)^2) := by nlinarith [mul_pos P N]
-      rw [inv_pow] at R
-      have hA : env "a"≠0 := by tauto
-      norm_num [rule48,Defined,eval,Interp.real,hj,hJ,gz,hA,P.ne',N.ne',R.le,R.ne',zpow_ne_zero _ gz,zpow_ne_zero _ N.ne',Real.sqrt_ne_zero'.mpr R]
-  · filter_upwards with z
-    norm_num [rule48,Defined,eval,Interp.real,substEnv]
-  · have sr := slopes _ (show rule48.integrals[0]! ∈ rule48.integrals by simp [rule48])
-    norm_num [rule48,Defined,eval,Interp.real,substAt,substEnv,hj,hJ] at sr ⊢
-    have result := reciprocalOddDerivative (env "a") (env "n") t j 0 (Φ "I1") hn ht lo hi (by
-      simpa only [sub_eq_add_neg,div_eq_mul_inv,mul_inv_rev,inv_pow,inv_zpow,inv_inv,neg_mul,zero_add,zpow_ofNat] using sr)
-    simpa only [zpow_zero,one_mul,Function.comp_apply] using result
-
-theorem rule49_real : rule49.Holds .real := by
-  change AntiderivSubstHolds Interp.real "x" rule49.conditions rule49.body rule49.result rule49.integrals rule49.substs
-  intro env gs t source
-  have g0 := gs _ (show rule49.conditions[0]! ∈ rule49.conditions by simp [rule49])
-  norm_num [rule49,Defined,eval,Interp.real,Cond.Holds] at g0
-  obtain ⟨j,hj⟩ := g0
-  have hn : env "n"=2*(j:ℝ)+1 := by linarith [(intValue?_eq _ _).1 hj]
-  have hJ : intValue? ((env "n"+1)*(1/2))=some (j+1) := (intValue?_eq _ _).2 (by push_cast;linarith)
-  obtain ⟨m,hm⟩ := (gs _ (show Cond.int (.var "m") ∈ rule49.conditions by simp [rule49])).2
-  change intValue? (env "m")=some m at hm
-  have hm2 : intValue? (env "m"+2)=some (m+2) := (intValue?_eq _ _).2 (by push_cast;linarith [(intValue?_eq _ _).1 hm])
-  have hs:=source.self_of_nhds
-  norm_num [rule49,Defined,eval,Interp.real,hm,hm2] at hs
-  have ht:t≠0 := by tauto
-  have hi:t⁻¹*(env "a")⁻¹<1 := by tauto
-  have lo:-1<t⁻¹*(env "a")⁻¹ := by tauto
-  have cont:Continuous (fun z:ℝ=>z*(env "a")⁻¹) := by fun_prop
-  have good := (cont.continuousAt.eventually (Ioo_mem_nhds lo hi)).and
-    ((continuousAt_id (x:=t⁻¹)).eventually_ne (inv_ne_zero ht))
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j0 hj0
-    simp only [rule49,List.mem_singleton] at hj0
-    subst j0
-    constructor
-    · filter_upwards [source] with z hz
-      norm_num [rule49,Defined,eval,Interp.real,hm,hm2] at hz ⊢
-      tauto
-    · have E:substAt Interp.real env rule49.substs "x" "I1" t=t⁻¹ := by norm_num [rule49,Defined,eval,Interp.real,substAt]
-      rw [E]
-      filter_upwards [good] with z G
-      obtain ⟨⟨gl,gh⟩,gz⟩:=G
-      change z≠0 at gz
-      change -1<z*(env "a")⁻¹ at gl
-      change z*(env "a")⁻¹<1 at gh
-      have P : 0<1+z*(env "a")⁻¹ := by linarith
-      have N : 0<1+ -(z*(env "a")⁻¹) := by linarith
-      have R : 0<1+ -(z^2*((env "a")⁻¹)^2) := by nlinarith [mul_pos P N]
-      rw [inv_pow] at R
-      have hA : env "a"≠0 := by tauto
-      norm_num [rule49,Defined,eval,Interp.real,hm,hm2,hj,hJ,gz,hA,P.ne',N.ne',R.le,R.ne',zpow_ne_zero _ gz,zpow_ne_zero _ N.ne',Real.sqrt_ne_zero'.mpr R]
-  · filter_upwards with z
-    norm_num [rule49,Defined,eval,Interp.real,substEnv]
-  · have sr := slopes _ (show rule49.integrals[0]! ∈ rule49.integrals by simp [rule49])
-    norm_num [rule49,Defined,eval,Interp.real,substAt,substEnv,hj,hJ,hm,hm2] at sr ⊢
-    simp only [show (-2 + -m) = -(m+2) by omega,zpow_neg,inv_inv] at sr
-    have result := reciprocalOddDerivative (env "a") (env "n") t j m (Φ "I1") hn ht lo hi (by
-      simpa only [sub_eq_add_neg,div_eq_mul_inv,mul_inv_rev,inv_pow,inv_zpow,inv_inv,neg_mul] using sr)
-    simpa only [Function.comp_apply] using result
 
 end
 
@@ -335,19 +184,6 @@ end
 section
 open OSR OSR.Calculus
 
-def rule33_nondegenerate : CRule := {Toolkit.quadraticAtanh with
-  id := Toolkit.quadraticAtanh.id ++ "_nondegenerate"
-  conditions := Toolkit.quadraticAtanh.conditions ++ [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))]}
-
-end
-
-section
-open OSR OSR.Calculus
-
-def rule41_nondegenerate : CRule := {Toolkit.atanhExp with
-  id := Toolkit.atanhExp.id ++ "_nondegenerate"
-  conditions := Toolkit.atanhExp.conditions ++ [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))]}
-
 def rule43_nondegenerate : CRule := {Toolkit.weightedAtanhExp with
   id := Toolkit.weightedAtanhExp.id ++ "_nondegenerate"
   conditions := Toolkit.weightedAtanhExp.conditions ++ [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))]}
@@ -357,30 +193,28 @@ end
 section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 
-theorem step (r : CRule) (hr : r = rule41_nondegenerate ∨ r = rule43_nondegenerate) :
+theorem step (r : CRule) (hr : r = rule43_nondegenerate) :
     WeightedStep Interp.real r.conditions r.body r.integrals[0]!.2 (.int 1) := by
   intro env guards x u src
   have hg := guards (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))
-    (by rcases hr with h|h <;> subst r <;> exact List.Mem.head _)
+    (by subst r; exact List.Mem.head _)
   simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one] at hg
   obtain ⟨j,hj⟩ := hg
   have hz : -1 < env "c"*(env "a"+env "b"*x) ∧ env "c"*(env "a"+env "b"*x) < 1 := by
-    rcases hr with h|h <;> subst r <;>
-      simp [rule41_nondegenerate,Toolkit.atanhExp,rule43_nondegenerate,Toolkit.weightedAtanhExp,
-        Defined,eval,Interp.real,weightedEnv] at src <;> tauto
+    subst r
+    simp [rule43_nondegenerate,Toolkit.weightedAtanhExp,
+      Defined,eval,Interp.real,weightedEnv] at src
+    tauto
   obtain ⟨hp,hm,he⟩ := Toolkit.atanh_core _ _ _ _ _ j ((intValue?_eq ..).1 hj) hz
   have hmj := zpow_ne_zero j hm
   simp only [neg_mul, mul_assoc] at hp hm hmj he
-  rcases hr with h|h <;> subst r <;>
-    simp [rule41_nondegenerate,Toolkit.atanhExp,rule43_nondegenerate,Toolkit.weightedAtanhExp,
+  subst r
+  simp [rule43_nondegenerate,Toolkit.weightedAtanhExp,
       Defined,eval,Interp.real,weightedEnv,Toolkit.intValue_real_neg_one,hj,hp,hm,hmj,he,mul_assoc] at src ⊢
-  all_goals tauto
-
-theorem rule41_nondegenerate_real : rule41_nondegenerate.Holds .real :=
-  single (step _ (Or.inl rfl))
+  tauto
 
 theorem rule43_nondegenerate_real : rule43_nondegenerate.Holds .real :=
-  single (step _ (Or.inr rfl))
+  single (step _ rfl)
 
 end
 
@@ -388,49 +222,11 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 
-theorem quadratic_step : WeightedStep .real rule33_nondegenerate.conditions
-    rule33_nondegenerate.body rule33_nondegenerate.integrals[0]!.2 Toolkit.lp56Quadratic_coeff := by
-  intro env gs x u src
-  have rel := gs rule33_nondegenerate.conditions[0] (List.getElem_mem ..)
-  have hg := gs rule33_nondegenerate.conditions[2] (List.getElem_mem ..)
-  simp [rule33_nondegenerate,Toolkit.quadraticAtanh,Cond.Holds,Defined,eval,Interp.real] at rel hg
-  obtain ⟨j,hj⟩ := hg
-  simp [rule33_nondegenerate,Toolkit.quadraticAtanh,weightedEnv,Defined,eval,Interp.real] at src
-  obtain ⟨⟨k,hk,hkn⟩,hz⟩ := src
-  have hP := (intValue?_eq ..).1 hk
-  have hN := (intValue?_eq ..).1 hj
-  have plus : intValue? (env "p" + env "n"*2⁻¹) = some (k+j) :=
-    (intValue?_eq ..).2 (by rw [hP,hN];push_cast;rfl)
-  have minus : intValue? (env "p" + -(env "n"*2⁻¹)) = some (k-j) :=
-    (intValue?_eq ..).2 (by rw [hP,hN];push_cast;ring)
-  have hC : k<0 → env "c" ≠ 0 := by
-    intro h hc
-    have dd : env "d" = 0 := by simpa [hc] using rel
-    exact hkn h (by simp [hc,dd])
-  have hp : 1+env "a"*x ≠ 0 := by linarith [hz.1]
-  have hm : 1+ -(env "a"*x) ≠ 0 := by linarith [hz.2]
-  have val := Toolkit.lp56Quadratic_factor _ _ _ _ _ k j rel hN hz
-  simp only [neg_mul] at val
-  simp [rule33_nondegenerate,Toolkit.quadraticAtanh,weightedEnv,Defined,eval,Interp.real,
-    hk,plus,minus,hp,hm]
-  refine ⟨hC,?_⟩
-  linear_combination u * val
-
-theorem rule33_nondegenerate_real : rule33_nondegenerate.Holds .real :=
-  scaled (by decide) quadratic_step
-
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-theorem quadratic_active :
-    ∃ env : String → ℝ, (∀ g ∈ rule33_nondegenerate.conditions, g.Holds .real env) ∧
-        (∀ᶠ x in 𝓝 (0:ℝ), Defined .real (Function.update env "x" x) Toolkit.quadraticAtanh.body) ∧
-        eval .real (Function.update env "x" 0) Toolkit.quadraticAtanh.body ≠ 0 := by
-  refine ⟨Toolkit.lp56QuadraticDomain_sample 2,?_,Filter.Eventually.of_forall fun x => ?_,?_⟩ <;>
-    norm_num [rule33_nondegenerate,Toolkit.quadraticAtanh,Toolkit.lp56QuadraticDomain_sample,Cond.Holds,Defined,eval,Interp.real]
 
 end
 
@@ -539,20 +335,6 @@ end
 section
 open Calculus
 
-def rule42_exponential : CRule := { Toolkit.rubi733er40 with
-  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 0) (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z (-1))), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 1) (Toolkit.Statements.Helpers.integrationBounds_v "n")),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)] }
-
-def rule42 : CRule := { Toolkit.rubi736r40 with
-  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 0) (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z (-1))), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 1) (Toolkit.Statements.Helpers.integrationBounds_v "n")),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)] }
-
 end
 
 section
@@ -570,96 +352,6 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
-
-/-- 7.3.6 #29: rewriting as another integral. -/
-theorem atanhWeightedExpSplitNondeg_holdsF (I : Interp 𝕜) (P : PowerExt I)
-  (K : PowerCalc I P)
-    (ae : Toolkit.ArtanhExp I P) (ic : InvCalc I) :
-    AntiderivRecHoldsF I P "x" rule29_nondegenerate.conditions
-      rule29_nondegenerate.body
-        rule29_nondegenerate.result
-      rule29_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule29_nondegenerate, rule29, CondF,
-    DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨hba, hbb⟩, hbc⟩ := hF
-  obtain ⟨he1, hio1, hi1⟩ := hcs
-  have hv1 : d = -(a ^ 2 * c) := by linear_combination he1
-  subst hv1
-  clear he1
-  have hbci : ∀ᶠ x in 𝓝 t, ¬1 + (-(a * x) ^ 2) = 0 ∨ P.powDefined (1 + (-(a * x) ^ 2)) (-1) :=
-    hbc.mono fun x h => Or.inl (by have h := ic.arctanh_ne _ h; rwa [sub_eq_add_neg] at h)
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
-  have hbci0 := K.ne_of_closed_neg_one hbci.self_of_nhds
-  have hae := fun x (hp : P.powDefined (c + (-(a ^ 2 * c)) * x ^ 2) p)
-    (ha : I.fnDefined Op1.arctanh (a * x)) =>
-    ae.split (c) (a * x) p (n * 2⁻¹) ha (by rwa [show (c) * (1 + -((a * x) ^ 2)) = c +
-      (-(a ^ 2 * c)) * x ^ 2 by ring])
-  have hm : ∀ᶠ x in 𝓝 t, P.powDefined (1 + -(a * x)) (p + -(n * 2⁻¹)) := (hbb.and hbc).mono fun x h
-    => by
-    have h := (hae x h.1 h.2).1
-    rwa [show 1 + -(a * x) = 1 + -(a * x) by ring] at h
-  have hq : ∀ᶠ x in 𝓝 t, P.powDefined (1 + a * x) (p + n * 2⁻¹) := (hbb.and hbc).mono fun x h => by
-    have h := (hae x h.1 h.2).2.1
-    rwa [show 1 + (a * x) = 1 + a * x by ring] at h
-  have hc := (hae t hbb.self_of_nhds hbc.self_of_nhds).2.2.1
-  have hr := (hae t hbb.self_of_nhds hbc.self_of_nhds).2.2.2
-  rw [show 2 * (n * 2⁻¹) = n by ring, show (c) * (1 + -((a * t) ^ 2)) = c + (-(a ^ 2 * c)) * t ^ 2
-    by ring,
-    show 1 + -(a * t) = 1 + -(a * t) by ring, show 1 + (a * t) = 1 + a * t by ring] at hr
-  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
-  refine (h1.const_mul _).congr_deriv ?_
-  linear_combination -P.pow t m * hr
-
-theorem rule29_nondegenerate_fractional_real : rule29_nondegenerate.HoldsF
-  .real :=
-  atanhWeightedExpSplitNondeg_holdsF Interp.real PowerExt.real PowerCalc.real _root_.OSR.Rubi.Section7.ArtanhExp.real
-    InvCalc.real
-
-/-- 7.3.6 #33: rewriting as another integral. -/
-theorem quadraticAtanhGuarded_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (ae : Toolkit.ArtanhExp I P) (ic : InvCalc I) :
-    AntiderivRecHoldsF I P "x" rule33_nondegenerate.conditions
-      rule33_nondegenerate.body rule33_nondegenerate.result
-      rule33_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule33_nondegenerate, Toolkit.quadraticAtanh, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p, env "u" = u at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨he1, hio1, hi1⟩ := hcs
-  have hv1 : d = -(a ^ 2 * c) := by linear_combination he1
-  subst hv1
-  clear he1
-  have hbbi : ∀ᶠ x in 𝓝 t, ¬1 + (-(a * x) ^ 2) = 0 ∨ P.powDefined (1 + (-(a * x) ^ 2)) (-1) :=
-    hbb.mono fun x h => Or.inl (by have h := ic.arctanh_ne _ h; rwa [sub_eq_add_neg] at h)
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbbi0 := K.ne_of_closed_neg_one hbbi.self_of_nhds
-  have hae := fun x (hp : P.powDefined (c + (-(a ^ 2 * c)) * x ^ 2) p)
-    (ha : I.fnDefined Op1.arctanh (a * x)) =>
-    ae.split (c) (a * x) p (n * 2⁻¹) ha (by rwa [show (c) * (1 + -((a * x) ^ 2)) = c +
-      (-(a ^ 2 * c)) * x ^ 2 by ring])
-  have hm : ∀ᶠ x in 𝓝 t, P.powDefined (1 + -(a * x)) (p + -(n * 2⁻¹)) := (hba.and hbb).mono fun x h
-    => by
-    have h := (hae x h.1 h.2).1
-    rwa [show 1 + -(a * x) = 1 + -(a * x) by ring] at h
-  have hq : ∀ᶠ x in 𝓝 t, P.powDefined (1 + a * x) (p + n * 2⁻¹) := (hba.and hbb).mono fun x h => by
-    have h := (hae x h.1 h.2).2.1
-    rwa [show 1 + (a * x) = 1 + a * x by ring] at h
-  have hc := (hae t hba.self_of_nhds hbb.self_of_nhds).2.2.1
-  have hr := (hae t hba.self_of_nhds hbb.self_of_nhds).2.2.2
-  rw [show 2 * (n * 2⁻¹) = n by ring, show (c) * (1 + -((a * t) ^ 2)) = c + (-(a ^ 2 * c)) * t ^ 2
-    by ring,
-    show 1 + -(a * t) = 1 + -(a * t) by ring, show 1 + (a * t) = 1 + a * t by ring] at hr
-  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
-  refine (h1.const_mul _).congr_deriv ?_
-  linear_combination -u * hr
-
-theorem rule33_nondegenerate_fractional_real : rule33_nondegenerate.HoldsF .real :=
-  quadraticAtanhGuarded_holdsF Interp.real PowerExt.real PowerCalc.real _root_.OSR.Rubi.Section7.ArtanhExp.real InvCalc.real
 
 /-- 7.3.6 #43: rewriting as another integral. -/
 theorem weightedAtanhExpGuarded_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -825,94 +517,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-/-- 7.3.6 #26: `(c + d x²)^p exp (n artanh (a x))` with `d = -a² c`. -/
-theorem rule27_fractional_real : rule27.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule27.conditions
-    rule27.body rule27.result
-      rule27.integrals
-  intro env hcs t hF
-  simp [rule27, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨⟨h1, h2⟩, hu⟩ := hF
-  obtain ⟨hcd, hc, -, -, -⟩ := hcs
-  have hc' : (∃ k : ℤ, p = k) ∨ 0 < c :=
-    hc.imp (fun h => h.imp fun k h => (Interp.real.toInt?_eq _ _).1 h) id
-  have hp := hu.mono fun x h => S7_3.pos_of h
-  have hd : d = -(a ^ 2 * c) := by linarith
-  have fac : ∀ x, c + d * x ^ 2 = c * ((1 + a * x) * (1 + -(a * x))) := by
-    intro x
-    rw [hd]
-    ring
-  simp only [fac] at h2
-  have c0 : c ≠ 0 := by
-    have h := K.ne_zero _ _ h2.self_of_nhds
-    exact left_ne_zero_of_mul h
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl (by rw [S7_3.sq_fac]; exact mul_pos h.1 h.2)⟩, hp.mono fun x h
-    => Or.inl h.1⟩, fun Φ h => ⟨?_, ?_⟩⟩
-  · exact hc'.elim (fun h => Or.inr ⟨c0, h⟩) Or.inl
-  obtain ⟨s, r⟩ := hp.self_of_nhds
-  refine (h.const_mul _).congr_deriv ?_
-  rw [S7_3.exp_artanh n s r, fac, mul_pw hc' (mul_pos s r), S7_3.sq_fac, Real.mul_rpow s.le r.le,
-    Real.mul_rpow s.le r.le]
-  have en : ∀ w : ℝ, 0 < w → w ^ n = w ^ (n * 2⁻¹) * w ^ (n * 2⁻¹) := fun w hw => by
-    rw [← Real.rpow_add hw]
-    congr 1
-    ring
-  rw [en _ s]
-  have s1 := (Real.rpow_pos_of_pos s (n * 2⁻¹)).ne'
-  have r1 := (Real.rpow_pos_of_pos r (n * 2⁻¹)).ne'
-  simp only [Real.rpow_add s, Real.rpow_add r, Real.rpow_neg s.le, Real.rpow_neg r.le]
-  generalize (1 + a * t) ^ (n * 2⁻¹) = A at *
-  generalize (1 + -(a * t)) ^ (n * 2⁻¹) = B at *
-  field_simp
-
-/-- 7.3.6 #27: `(c + d x²)^p exp (n artanh (a x))` with `d = -a² c`. -/
-theorem rule28_fractional_real : rule28.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule28.conditions
-    rule28.body rule28.result
-      rule28.integrals
-  intro env hcs t hF
-  simp [rule28, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_exp_eq, Toolkit.real_arctanh_eq, Toolkit.real_arctanh_defined_iff, Toolkit.real_lt_iff] at *
-  obtain ⟨⟨h1, h2⟩, hu⟩ := hF
-  obtain ⟨hcd, hc, -, -, -⟩ := hcs
-  have hc' : (∃ k : ℤ, p = k) ∨ 0 < c :=
-    hc.imp (fun h => h.imp fun k h => (Interp.real.toInt?_eq _ _).1 h) id
-  have hp := hu.mono fun x h => S7_3.pos_of h
-  have hd : d = -(a ^ 2 * c) := by linarith
-  have fac : ∀ x, c + d * x ^ 2 = c * ((1 + a * x) * (1 + -(a * x))) := by
-    intro x
-    rw [hd]
-    ring
-  simp only [fac] at h2
-  have c0 : c ≠ 0 := by
-    have h := K.ne_zero _ _ h2.self_of_nhds
-    exact left_ne_zero_of_mul h
-  refine ⟨⟨⟨h1, hp.mono fun x h => Or.inl (by rw [S7_3.sq_fac]; exact mul_pos h.1 h.2)⟩, hp.mono fun x h
-    => Or.inl h.2, hp.mono fun x h => Or.inl (Real.rpow_pos_of_pos h.2 _).ne'⟩, fun Φ h => ⟨?_, ?_⟩⟩
-  · exact hc'.elim (fun h => Or.inr ⟨c0, h⟩) Or.inl
-  obtain ⟨s, r⟩ := hp.self_of_nhds
-  refine (h.const_mul _).congr_deriv ?_
-  rw [S7_3.exp_artanh n s r, fac, mul_pw hc' (mul_pos s r), S7_3.sq_fac, Real.mul_rpow s.le r.le,
-    Real.mul_rpow s.le r.le]
-  have en : ∀ w : ℝ, 0 < w → w ^ n = w ^ (n * 2⁻¹) * w ^ (n * 2⁻¹) := fun w hw => by
-    rw [← Real.rpow_add hw]
-    congr 1
-    ring
-  rw [en _ r]
-  have s1 := (Real.rpow_pos_of_pos s (n * 2⁻¹)).ne'
-  have r1 := (Real.rpow_pos_of_pos r (n * 2⁻¹)).ne'
-  simp only [Real.rpow_add s, Real.rpow_add r]
-  generalize (1 + a * t) ^ (n * 2⁻¹) = A at *
-  generalize (1 + -(a * t)) ^ (n * 2⁻¹) = B at *
-  field_simp
 
 end
 

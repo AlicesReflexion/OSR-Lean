@@ -179,7 +179,6 @@ integration.rubi_7_3_1_r146	real	The integrand contains arctanh(c*x), which need
 integration.rubi_7_3_1_r147	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
 integration.rubi_7_3_1_r38	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
 integration.rubi_7_3_1_r104	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.rubi_7_3_3_r36	real	p is not an integer, so the integrand needs c + d/x^2 > 0. 
 integration.rubi_7_5_1_r17	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arccosh(1/(c*x)) needs 0 < c*x <= 1, and the conditions say d < 0.
 integration.rubi_7_5_1_r18	real	The conditions say e = c^2*d, e > 0 and d < 0, but then e <= 0.
 integration.rubi_7_5_1_r25	real	p is a half-integer, so the integrand needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arccosh(1/(c*x)) needs 0 < c*x <= 1, and the conditions say d < 0.

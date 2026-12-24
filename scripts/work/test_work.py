@@ -462,7 +462,7 @@ class CheckMine(unittest.TestCase):
         power = '(.pow (.var "b") (.var "m"))'
         integer = f'.int (.var "m"), {c}'
         self.assertEqual(lost(rule(integer, power), rule(f"{integer}, {b}", power)), [])
-        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rule1"})), 1)
+        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rubi_1_r1"})), 1)
 
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
@@ -511,6 +511,15 @@ class CheckMine(unittest.TestCase):
                   "C": "namespace OSR.Rubi.S1\ntheorem rule1_no_real_instance : x\n"}
         self.assertEqual(check_mine.without_instance(proofs, changed),
                          {"A": ["OSR.Rubi.S1.rule2"], "B": ["OSR.Rubi.S1.rule3"]})
+
+
+class ConditionRanges(unittest.TestCase):
+    def test_comparison_has_two_sides(self):
+        parse = state_rubi_rules.si.parse_full_form
+        self.assertEqual(state_rubi_rules.two_sides(parse("LeQ[a, n]")), ["a", "n"])
+        for t in ("LeQ[-2, n, 2]", "EqQ[a, b, c]", "GtQ[a]"):
+            with self.assertRaisesRegex(ValueError, "a comparison has two"):
+                state_rubi_rules.two_sides(parse(t))
 
 
 if __name__ == "__main__":
