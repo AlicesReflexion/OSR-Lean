@@ -36,7 +36,7 @@ theorem rule17_reduction [CharZero 𝕜] (L : Laws I P) :
   have hq1 := hc
   have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
   obtain ⟨⟨⟨H8, H9⟩, H10, H11⟩, H12⟩ := hF
-  refine ⟨⟨⟨⟨⟨H12, H9⟩, H12, H11⟩, H12⟩, ⟨⟨H12, H9⟩, H12, H11⟩, H12⟩, ?_⟩
+  refine ⟨by tauto, ?_⟩
   refine eq_of_relation (-(P.pow (a + b * I.tan (e + f * x)) m * P.pow (c + d * I.tan (e + f * x)) n * B * I.tan (e + f * x))) hq1 ?_
   ring
 
@@ -67,7 +67,7 @@ theorem rule32_reduction [CharZero 𝕜] (L : Laws I P) :
   have hq1 := hc
   have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
   obtain ⟨⟨⟨H10, H11⟩, H12, H13⟩, H14⟩ := hF
-  refine ⟨⟨⟨⟨⟨H14, H11⟩, H14, H13⟩, H14⟩, ⟨⟨H14, H11⟩, H14, H13⟩, H14⟩, ?_⟩
+  refine ⟨by tauto, ?_⟩
   refine eq_of_relation (-(P.pow (a + b * I.tan (e + f * x)) m * P.pow (c + d * I.tan (e + f * x)) n * B * I.tan (e + f * x))) hq1 ?_
   ring
 
