@@ -4083,3 +4083,162 @@ integration.rubi_5_3_6_r74	added	NeQ[Add[1, Power[a, 2]], 0]	-	has no value
 integration.rubi_5_3_6_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r36	all	IntegerQ[m]; GeQ[Multiply[ImaginaryI, n], -2]; GeQ[2, Multiply[ImaginaryI, n]]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The substitution takes a quotient of two factors out of its power i n/2. That is right for real exponents from -1 to 1 and wrong on a part of the plane for others.
 integration.rubi_5_3_6_r36	*	-	-	sufficient	
+integration.rubi_5_3_7_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r1	all	NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.rubi_5_3_7_r1	*	-	-	sufficient	
+integration.release4173_5_3_7_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_7_r2	all	NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.release4173_5_3_7_r2	*	-	-	sufficient	
+integration.rubi_5_3_7_r5	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r5	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.
+integration.rubi_5_3_7_r5	*	-	-	sufficient	
+integration.rubi_5_3_7_r6	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r6	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.
+integration.rubi_5_3_7_r6	*	-	-	sufficient	
+integration.rubi_5_3_7_r13	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r13	all	EqQ[Add[b, Power[c, 2]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_7_r13	*	-	-	sufficient	
+integration.release4173_5_3_7_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_7_r14	all	EqQ[Add[b, Power[c, 2]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_5_3_7_r14	*	-	-	sufficient	
+integration.rubi_5_3_7_r43	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r43	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.rubi_5_3_7_r43	*	-	-	sufficient	
+integration.release4173_5_3_7_r46	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_7_r46	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.release4173_5_3_7_r46	*	-	-	sufficient	
+integration.rubi_5_3_7_r45	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r45	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.rubi_5_3_7_r45	*	-	-	sufficient	
+integration.release4173_5_3_7_r48	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_7_r48	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.release4173_5_3_7_r48	*	-	-	sufficient	
+integration.release4173_5_3_7_r50	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_7_r50	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.
+integration.release4173_5_3_7_r50	*	-	-	sufficient	
+integration.release4173_5_3_7_r52	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_7_r52	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.
+integration.release4173_5_3_7_r52	*	-	-	sufficient	
+integration.rubi_5_3_7_r25	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r25	all	EqQ[Power[s, 2], 1]; EqQ[w, Add[Power[v, 2], 1]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_7_r25	*	-	-	sufficient	
+integration.rubi_5_3_7_r26	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r26	all	EqQ[Power[s, 2], 1]; EqQ[w, Add[Power[v, 2], 1]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_7_r26	*	-	-	sufficient	
+integration.rubi_5_3_7_r27	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r27	all	EqQ[Power[Add[c, Multiply[ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r27	*	-	-	sufficient	
+integration.rubi_5_3_7_r28	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r28	all	EqQ[Power[Add[c, Multiply[ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r28	*	-	-	sufficient	
+integration.rubi_5_3_7_r29	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r29	all	EqQ[Power[Add[c, Multiply[-1, ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r29	*	-	-	sufficient	
+integration.rubi_5_3_7_r30	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r30	all	EqQ[Power[Add[c, Multiply[-1, ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r30	*	-	-	sufficient	
+integration.rubi_5_3_7_r31	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r31	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r31	*	-	-	sufficient	
+integration.rubi_5_3_7_r32	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r32	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r32	*	-	-	sufficient	
+integration.rubi_5_3_7_r33	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r33	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r33	*	-	-	sufficient	
+integration.rubi_5_3_7_r34	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r34	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r34	*	-	-	sufficient	
+integration.rubi_5_3_7_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r35	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r35	*	-	-	sufficient	
+integration.rubi_5_3_7_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r36	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r36	*	-	-	sufficient	
+integration.rubi_5_3_7_r37	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r37	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[-1, ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r37	*	-	-	sufficient	
+integration.rubi_5_3_7_r38	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r38	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[-1, ImaginaryI, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r38	*	-	-	sufficient	
+integration.rubi_5_3_7_r39	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r39	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r39	*	-	-	sufficient	
+integration.rubi_5_3_7_r40	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r40	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r40	*	-	-	sufficient	
+integration.rubi_5_3_7_r41	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r41	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r41	*	-	-	sufficient	
+integration.rubi_5_3_7_r42	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r42	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r42	*	-	-	sufficient	
+integration.source_5_3_7_r51	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.source_5_3_7_r51	all	EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.source_5_3_7_r51	*	-	-	sufficient	
+integration.rubi_5_3_7_r52	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r52	all	EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r52	*	-	-	sufficient	
+integration.source_5_3_7_r53	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.source_5_3_7_r53	all	EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.source_5_3_7_r53	*	-	-	sufficient	
+integration.rubi_5_3_7_r54	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r54	all	EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r54	*	-	-	sufficient	
+integration.rubi_5_3_7_r55	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r55	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r55	*	-	-	sufficient	
+integration.rubi_5_3_7_r56	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r56	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r56	*	-	-	sufficient	
+integration.rubi_5_3_7_r57	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r57	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r57	*	-	-	sufficient	
+integration.rubi_5_3_7_r58	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r58	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r58	*	-	-	sufficient	
+integration.source_5_3_7_r59	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.source_5_3_7_r59	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.source_5_3_7_r59	*	-	-	sufficient	
+integration.rubi_5_3_7_r60	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r60	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r60	*	-	-	sufficient	
+integration.source_5_3_7_r61	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.source_5_3_7_r61	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.source_5_3_7_r61	*	-	-	sufficient	
+integration.rubi_5_3_7_r62	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r62	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; EqQ[Power[Add[c, Multiply[-1, d]], 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r62	*	-	-	sufficient	
+integration.rubi_5_3_7_r63	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r63	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r63	*	-	-	sufficient	
+integration.rubi_5_3_7_r64	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r64	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r64	*	-	-	sufficient	
+integration.rubi_5_3_7_r65	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r65	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r65	*	-	-	sufficient	
+integration.rubi_5_3_7_r66	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r66	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r66	*	-	-	sufficient	
+integration.rubi_5_3_7_r3	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r3	all	NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r3	*	-	-	sufficient	
+integration.rubi_5_3_7_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r4	all	NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r4	*	-	-	sufficient	
+integration.rubi_5_3_7_r7	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r7	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 1]	-	-	RUBI's tests only choose between rules. With b = 0, d = 0, or f = 1 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r7	*	-	-	sufficient	
+integration.rubi_5_3_7_r8	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r8	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 1]	-	-	RUBI's tests only choose between rules. With b = 0, d = 0, or f = 1 the argument of the arctangent is constant and can lie on the branch cut.
+integration.rubi_5_3_7_r8	*	-	-	sufficient	
+integration.rubi_5_3_7_r9	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r9	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 1]	-	-	RUBI's tests only choose between rules. With b = 0, d = 0, or f = 1 the argument of the arctangent is constant and can lie on the branch cut. The formula holds for every m.
+integration.rubi_5_3_7_r9	*	-	-	sufficient	
+integration.rubi_5_3_7_r10	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r10	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 1]	-	-	RUBI's tests only choose between rules. With b = 0, d = 0, or f = 1 the argument of the arctangent is constant and can lie on the branch cut. The formula holds for every m.
+integration.rubi_5_3_7_r10	*	-	-	sufficient	
+integration.rubi_5_3_7_r71	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_7_r71	all	NeQ[v1, 0]	-	-	RUBI's tests only choose between rules. With v1 = 0 the argument of the arctangent is constant and can lie on the branch cut. The formula holds for all terms v, w, and a + b x, not only for proportional ones.
+integration.rubi_5_3_7_r71	*	-	-	sufficient	

@@ -294,6 +294,10 @@ _LN_BODY = ("ln(z) has a value where z is a negative real number, but it is not 
             "contains such a logarithm.")
 _ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the "
                 "integrand contains such an arctangent.")
+_ARCTAN_AS_LOGS = ("the rule writes arctan(z) as (i/2) ln(1 - i z) - (i/2) ln(1 + i z). Where 1 - i z is a negative real number, that is "
+                   "z = -i y with y > 1, the principal arctangent used here differs from this by pi, and the integrand has a value there.")
+_ARCTAN_AS_LOGS_NOTE = (" The other half of the cut of the arctangent is not left out, since the formula holds there. With RUBI's own "
+                        "arctangent, which has the other value on this half line, the two sides are equal there too.")
 _LN_ARCTAN_BODY = ("ln(z) has a value where z is a negative real number, and arctan(z) where 1 + z^2 is one, but they are not "
                    "continuous there, and the integrand contains both.")
 _3_1, _3_3, _3_4 = ("3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p", "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p",
@@ -404,6 +408,7 @@ _5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
 _532 = f"{_5_3}5.3.2 (d x)^m (a+b arctan(c x^n))^p"
 _533, _534 = f"{_5_3}5.3.3 (d+e x)^m (a+b arctan(c x^n))^p", f"{_5_3}5.3.4 u (a+b arctan(c x))^p"
 _537 = f"{_5_3}5.3.7 Miscellaneous inverse tangent"
+_F_POWER = "Power[f, Add[c, Multiply[d, x]]]"
 _SQUARE = "Add[1, Power[Multiply[c, x], 2]]"
 _OVER_ROOT = "Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]"
 _SQUARE_INVERSE = "Add[1, Power[Power[Multiply[c, x], -1], 2]]"
@@ -445,6 +450,17 @@ _ARCTAN_BODIES = [
     ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi@{RELEASE}:{_537}.m:17", f"rubi:{_537}:21", f"rubi:{_537}:23"]),
     ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"],
      [f"rubi:{_537}:18", f"rubi@{RELEASE}:{_537}.m:22", f"rubi@{RELEASE}:{_537}.m:24"]),
+    ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi:{_537}:13"]),
+    ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"], [f"rubi@{RELEASE}:{_537}.m:14"]),
+    (["Add[1, Power[Add[a, Multiply[b, Power[x, n]]], 2]]"], [f"rubi:{_537}:1", f"rubi:{_537}:5"]),
+    (["Add[1, Power[Power[Add[a, Multiply[b, Power[x, n]]], -1], 2]]"], [f"rubi@{RELEASE}:{_537}.m:2", f"rubi:{_537}:6"]),
+    *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_537}:{n}"]) for f, n in (("Tanh", 43), ("Coth", 45))),
+    *(([f"Add[1, Power[Power[{f}[{_ABX}], -1], 2]]"], [f"rubi@{RELEASE}:{_537}.m:{n}" for n in ns])
+      for f, ns in (("Tanh", (46, 50)), ("Coth", (48, 52)))),
+    *(([f"Add[1, Power[Add[c, Multiply[d, {f}[{_ABX}]]], 2]]"], [f"rubi:{_537}:{n}" for n in ns])
+      for f, ns in (("Tan", (27, 31, 35, 39)), ("Cot", (29, 33, 37, 41)), ("Tanh", (51, 55, 59, 63)), ("Coth", (53, 57, 61, 65)))),
+    *(([f"Add[1, Power[Power[Add[c, Multiply[d, {f}[{_ABX}]]], -1], 2]]"], [f"rubi:{_537}:{n}" for n in ns])
+      for f, ns in (("Tan", (28, 32, 36, 40)), ("Cot", (30, 34, 38, 42)), ("Tanh", (52, 56, 60, 64)), ("Coth", (54, 58, 62, 66)))),
 ]
 # Both a logarithm and an arctangent.
 _CONJUGATE_BODY = ("the new integral has powers of two factors with the product {}, and one of them is a negative real number "
@@ -1461,6 +1477,10 @@ BRANCH_CUTS = {
         "the result and the new integral contain powers of a + b x^(s - r), which have no value where this term is a "
         "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
+    **{f"rubi:{_537}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for ns, z in (
+        ((3,), "Add[a, Multiply[b, Power[x, n]]]"), ((4,), "Power[Add[a, Multiply[b, Power[x, n]]], -1]"),
+        ((7, 9), f"Add[a, Multiply[b, {_F_POWER}]]"), ((8, 10), f"Power[Add[a, Multiply[b, {_F_POWER}]], -1]"),
+        ((71,), "Add[v0, Multiply[v1, x]]")) for n in ns},
     f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:71": (
         [], ["Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]", "Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]"],
         "the integrand contains an arctangent that jumps, or the result has a power of i c (a + b x) where this is a negative real "

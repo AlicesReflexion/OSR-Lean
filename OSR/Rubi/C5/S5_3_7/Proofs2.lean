@@ -38,58 +38,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-theorem rule46_real : rule46.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule46.conditions rule46.body rule46.result rule46.integrals
-  intro env guards t source
-  have hphase : HasDerivAt (fun w:ℝ => env "a"+env "b"*w) (env "b") t := by
-    simpa using ((hasDerivAt_id t).const_mul (env "b")).const_add (env "a")
-  have dbl (w:ℝ) : 2*(env "a"+env "b"*w)=2*env "a"+2*env "b"*w := by ring
-  refine ⟨?_,fun Φ hΦ => ⟨?_,?_⟩⟩
-  · intro i hi
-    simp only [rule46,List.mem_cons,List.not_mem_nil,or_false] at hi
-    subst i
-    filter_upwards [source] with w hw
-    norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at hw ⊢
-  · filter_upwards [source] with w hw
-    norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at hw ⊢
-    all_goals grind
-  · simp only [rule46,List.mem_cons,List.not_mem_nil,or_false,forall_eq] at hΦ
-    norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at hΦ ⊢
-    have ht := source.self_of_nhds
-    norm_num [rule46,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at ht
-    have hang := ((OSR.Lp41HyperAngles.cotTanh (env "a"+env "b"*t) (by tauto))).comp t hphase
-    have hex := (hasDerivAt_id t).mul hang
-    have hres := hΦ.const_mul (env "b")
-    apply (hex.add hres).congr_deriv
-    simp only [Function.comp_apply,id_eq,one_mul,dbl]
-    ring
-
-theorem rule48_real : rule48.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule48.conditions rule48.body rule48.result rule48.integrals
-  intro env guards t source
-  have hphase : HasDerivAt (fun w:ℝ => env "a"+env "b"*w) (env "b") t := by
-    simpa using ((hasDerivAt_id t).const_mul (env "b")).const_add (env "a")
-  have dbl (w:ℝ) : 2*(env "a"+env "b"*w)=2*env "a"+2*env "b"*w := by ring
-  refine ⟨?_,fun Φ hΦ => ⟨?_,?_⟩⟩
-  · intro i hi
-    simp only [rule48,List.mem_cons,List.not_mem_nil,or_false] at hi
-    subst i
-    filter_upwards [source] with w hw
-    norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at hw ⊢
-  · filter_upwards [source] with w hw
-    norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at hw ⊢
-    all_goals grind
-  · simp only [rule48,List.mem_cons,List.not_mem_nil,or_false,forall_eq] at hΦ
-    norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at hΦ ⊢
-    have ht := source.self_of_nhds
-    norm_num [rule48,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real] at ht
-    have hang := ((OSR.Lp41HyperAngles.cotCoth (env "a"+env "b"*t))).comp t hphase
-    have hex := (hasDerivAt_id t).mul hang
-    have hres := hΦ.const_mul (env "b")
-    apply (hex.add hres.neg).congr_deriv
-    simp only [Function.comp_apply,id_eq,one_mul,dbl]
-    ring
-
 /-- `S5_3_7.rule50_nondegenerate`, stated through its shared definition. -/
 def rule50_nondegenerate : CRule := Toolkit.weightedCotTanhNondeg
 
@@ -237,88 +185,11 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-theorem rule45_real : rule45.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule45.conditions rule45.body rule45.result rule45.integrals
-  intro env hc t hF
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule45, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    exact Eventually.of_forall fun w => by simp [Defined, eval, Interp.real]
-  · exact Eventually.of_forall fun w => by simp [rule45, Defined, eval, recEnv, Interp.real]
-  · simp only [rule45, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") (t * (Real.cosh (2 * (env "a" + env "b" * t)))⁻¹) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, Fn.sech]
-      left; ring_nf
-    have hfun : (fun w => eval Interp.real (recEnv env (rule45.integrals.map (·.1)) Φ "x" w) rule45.result) =
-        fun w => w * Real.arctan (Real.tanh (env "a" + env "b" * w)) + -1 * env "b" * Φ "I1" w := by
-      funext w; simp [rule45, eval, recEnv, Interp.real]
-    have hEF : eval Interp.real (Function.update env "x" t) rule45.body =
-        Real.arctan (Real.tanh (env "a" + env "b" * t)) := by
-      simp [rule45, eval, Interp.real]
-    rw [hfun, hEF]
-    have hA := (Real.hasDerivAt_arctan' _).comp t (Toolkit.hasDerivAt_tanh_lin (env "a") (env "b") t)
-    refine (((hasDerivAt_id t).mul hA).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [id, one_mul, Function.comp_def]
-    rw [Real.cosh_two_mul, Real.tanh_eq_sinh_div_cosh]
-    have hc : Real.cosh (env "a" + env "b" * t) ≠ 0 := (Real.cosh_pos _).ne'
-    have hcs : Real.cosh (env "a" + env "b" * t) ^ 2 + Real.sinh (env "a" + env "b" * t) ^ 2 ≠ 0 := by positivity
-    generalize Real.arctan (Real.tanh (env "a" + env "b" * t)) = AT
-    generalize Real.sinh (env "a" + env "b" * t) = S at hcs ⊢
-    generalize Real.cosh (env "a" + env "b" * t) = C at hc hcs ⊢
-    field_simp
-    ring
-
-theorem rule47_real : rule47.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule47.conditions rule47.body rule47.result rule47.integrals
-  intro env hc t hF
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule47.body →
-      env "a" + env "b" * w ≠ 0 := by
-    intro w h; simp [rule47, Defined, eval, Interp.real] at h; exact h
-  have hs : Real.sinh (env "a" + env "b" * t) ≠ 0 := fun h => hBody t hF.self_of_nhds (Real.sinh_eq_zero.1 h)
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule47, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    exact Eventually.of_forall fun w => by simp [Defined, eval, Interp.real]
-  · filter_upwards [hF] with w hw
-    have := hBody w hw
-    simp [rule47, Defined, eval, recEnv, Interp.real, this]
-  · simp only [rule47, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") (t * (Real.cosh (2 * (env "a" + env "b" * t)))⁻¹) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, Fn.sech]
-      left; ring_nf
-    have hfun : (fun w => eval Interp.real (recEnv env (rule47.integrals.map (·.1)) Φ "x" w) rule47.result) =
-        fun w => w * Real.arctan (Fn.coth (env "a" + env "b" * w)) + env "b" * Φ "I1" w := by
-      funext w; simp [rule47, eval, recEnv, Interp.real]
-    have hEF : eval Interp.real (Function.update env "x" t) rule47.body =
-        Real.arctan (Fn.coth (env "a" + env "b" * t)) := by
-      simp [rule47, eval, Interp.real]
-    rw [hfun, hEF]
-    have hA := (Real.hasDerivAt_arctan' _).comp t (Toolkit.hasDerivAt_coth_lin (env "a") (env "b") t hs)
-    refine (((hasDerivAt_id t).mul hA).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [id, one_mul, Function.comp_def]
-    have hct : Fn.coth (env "a" + env "b" * t) = Real.cosh (env "a" + env "b" * t) / Real.sinh (env "a" + env "b" * t) := by
-      have hc : Real.cosh (env "a" + env "b" * t) ≠ 0 := (Real.cosh_pos _).ne'
-      simp only [Fn.coth, Real.tanh_eq_sinh_div_cosh]; field_simp
-    rw [Real.cosh_two_mul, hct]
-    have hcs : Real.cosh (env "a" + env "b" * t) ^ 2 + Real.sinh (env "a" + env "b" * t) ^ 2 ≠ 0 := by positivity
-    generalize Real.arctan (Real.cosh (env "a" + env "b" * t) / Real.sinh (env "a" + env "b" * t)) = AT
-    generalize Real.sinh (env "a" + env "b" * t) = S at hs hcs ⊢
-    generalize Real.cosh (env "a" + env "b" * t) = C at hcs ⊢
-    field_simp
-    ring
-
 end
 
 end OSR.Rubi.S5_3_7
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S5_3_7.rule50_real : OSR.Rubi.S5_3_7.rule50.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule50_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S5_3_7.rule50, OSR.Rubi.S5_3_7.rule50_nondegenerate, OSR.Toolkit.weightedCotTanhNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
-    OSR.Rubi.S5_3_7.rule50_nondegenerate_real
 
 /-! ### Results that are linear combinations of integrals -/
 
