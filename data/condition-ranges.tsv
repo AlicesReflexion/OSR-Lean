@@ -3636,3 +3636,5 @@ integration.rubi_1_2_2_3_r2	all	EqQ[Add[Multiply[b, e, Add[Multiply[2, p], 1]], 
 integration.rubi_1_2_2_3_r2	*	-	sufficient	sufficient	
 integration.rubi_1_2_3_3_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[b, e, Add[Multiply[n, p], 1]], Multiply[-1, c, d, Add[Multiply[n, Add[Multiply[2, p], 1]], 1]]], 0]; NeQ[c, 0]; NeQ[Add[n, Multiply[2, n, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_3_3_r8	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_3_r95	all	NeQ[d, 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]; NeQ[Add[q, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_3_r95	*	-	sufficient	sufficient	

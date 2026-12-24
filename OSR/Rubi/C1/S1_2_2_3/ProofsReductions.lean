@@ -472,6 +472,45 @@ theorem rule35_fractional_real : rule35.HoldsF .real := rule35_reduction Laws.re
 
 theorem rule35_fractional_complex : rule35.HoldsF .complex := rule35_reduction Laws.complex
 
+theorem rule95_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule95.conditions rule95.body rule95.result rule95.integrals := by
+  refine L.reduction (derivative% rule95) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule95, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "c" = c at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5, H6⟩ := hF
+  have hn1 := L.of_root_ne H5 H6
+  have hp1 := L.shift (v := d + e * x ^ 2) (e := q + 1) (r := P.pow (d + e * x ^ 2) q * (d + e * x ^ 2)) 1 1 H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have hp2 := L.shift (v := d + e * x ^ 2) (e := q + 1 + -1) (r := P.pow (d + e * x ^ 2) q) 1 0 H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  simp only [hp1.2, hp2.2, and_true]
+  have hn2 : 2 * d * (q + 1) * (c * d ^ 2 + a * e ^ 2) ≠ 0 := by
+    rw [show 2 * d * (q + 1) * (c * d ^ 2 + a * e ^ 2) = 2 * (a * e ^ 2 + c * d ^ 2) * d * (q + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (H1)) (H3)
+  refine ⟨⟨hp1.1, H5, H6⟩, ⟨⟨⟨⟨hp1.1, H5⟩, hn2⟩, hn2⟩, fun _ => hn1⟩, ?_⟩
+  have hn3 : c * d ^ 2 + a * e ^ 2 ≠ 0 := fun h => H2 (by linear_combination h)
+  have hs1 := L.root_sq _ H5
+  generalize P.pow (d + e * x ^ 2) q = X1 at *
+  generalize I.root (a + c * x ^ 4) 2 = X2 at *
+  obtain rfl : a = -(c * x ^ 4) + X2 ^ 2 := by linear_combination -hs1
+  generalize eD1 : (-(c * x ^ 4) + X2 ^ 2) + c * x ^ 4 = D1 at *
+  generalize eD2 : q + 1 = D2 at *
+  generalize eD3 : c * d ^ 2 + (-(c * x ^ 4) + X2 ^ 2) * e ^ 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rule95_fractional_real : rule95.HoldsF .real := rule95_reduction Laws.real
+
+theorem rule95_fractional_complex : rule95.HoldsF .complex := rule95_reduction Laws.complex
+
 end
 
 end OSR.Rubi.S1_2_2_3
