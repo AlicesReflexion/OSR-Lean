@@ -1,5 +1,5 @@
 {
- "commit": "01110ed3",
+ "commit": "f01a43f1",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -4748,12 +4748,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 4.67,
+     "score": 4.56,
      "similar": {
-      "rule": "1.1.2.8 #30",
-      "theorem": "OSR.Rubi.S1_1_2_8.rule30_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_8.Proofs2",
-      "similarity": 0.75
+      "rule": "1.2.3.3 #67",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule67_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.78
      }
     },
     {
@@ -6967,12 +6967,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "hard",
-     "score": 7.05,
+     "score": 6.93,
      "similar": {
-      "rule": "1.1.2.8 #43",
-      "theorem": "OSR.Rubi.S1_1_2_8.rule43_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_8.Proofs2",
-      "similarity": 0.8
+      "rule": "1.2.1.5 #23",
+      "theorem": "OSR.Rubi.S1_2_1_5.rule23_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_1_5.Proofs4",
+      "similarity": 0.83
      }
     },
     {
@@ -12633,12 +12633,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 3.32,
+     "score": 4.55,
      "similar": {
-      "rule": "1.1.2.9 #56",
-      "theorem": "OSR.Rubi.S1_1_2_9.rule56_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_9.Proofs3",
-      "similarity": 0.73
+      "rule": "1.2.3.3 #67",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule67_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.8
      }
     },
     {
@@ -17060,51 +17060,6 @@
      }
     },
     {
-     "rule": "1.1.3.3 #17",
-     "numbering": "release",
-     "id": "integration.binomial_ratio_negative_power",
-     "declaration": "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_real",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_complex",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_fractional_real",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_fractional_complex",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_v2_real",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_v2_complex",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_v2fractional_real",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_counterexample_real",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_counterexample_complex",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_3.rule17_binomialRatioNegativePower_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[c_, Multiply[d., Power[x_, n_]]], Power[Add[a_, Multiply[b., Power[x_, n_]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, n}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], LtQ[n, 0]}",
-     "result": "Add[Multiply[c, x, Power[a, -1]], Multiply[-1, Star[Multiply[Add[Multiply[b, c], Multiply[-1, a, d]], Power[a, -1]], Int[Multiply[1, Power[Add[b, Multiply[a, Power[x, Multiply[-1, n]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "conditions: RUBI's NeQ[b c - a d, 0] becomes a relation1#neq condition, read semantically (both sides defined, values different); Mathematica's NeQ tests that the difference is not possibly zero. The reference rewriter does not apply conditional rules.",
-     "difficulty": "medium",
-     "score": 2.73,
-     "similar": {
-      "rule": "1.1.3.3 #2",
-      "theorem": "OSR.Rubi.S1_1_3_3.rule2_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_3_3.Proofs1",
-      "similarity": 0.84
-     }
-    },
-    {
      "rule": "1.1.3.3 #6",
      "numbering": "release",
      "id": "integration.rubi_1_1_3_3_r4",
@@ -17238,58 +17193,12 @@
       "module": "OSR.Rubi.C1.S1_2_2_4.Proofs2",
       "similarity": 0.78
      }
-    },
-    {
-     "rule": "1.1.3.3 #22",
-     "numbering": "release",
-     "id": "integration.partial_fractions_power",
-     "declaration": "OSR.Rubi.S1_1_3_3.rule22",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_3.rule22_real",
-      "OSR.Rubi.S1_1_3_3.rule22_complex",
-      "OSR.Rubi.S1_1_3_3.rule22_fractional_real",
-      "OSR.Rubi.S1_1_3_3.rule22_fractional_complex",
-      "OSR.Rubi.S1_1_3_3.rule22_v2_real",
-      "OSR.Rubi.S1_1_3_3.rule22_v2_complex",
-      "OSR.Rubi.S1_1_3_3.rule22_v2fractional_real",
-      "OSR.Rubi.S1_1_3_3.rule22_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_3.rule22_counterexample_real",
-      "OSR.Rubi.S1_1_3_3.rule22_counterexample_complex",
-      "OSR.Rubi.S1_1_3_3.rule22_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_3.rule22_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[1, Power[Multiply[Add[a_, Multiply[b., Power[x_, n_]]], Add[c_, Multiply[d., Power[x_, n_]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, n}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]}",
-     "result": "Add[Star[Multiply[b, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[1, Power[Add[a, Multiply[b, Power[x, n]]], -1]], x]], Multiply[-1, Star[Multiply[d, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[1, Power[Add[c, Multiply[d, Power[x, n]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "conditions: RUBI's NeQ[b c - a d, 0] becomes a relation1#neq condition, read semantically (both sides defined, values different); Mathematica's NeQ tests that the difference is not possibly zero. The reference rewriter does not apply conditional rules.",
-     "difficulty": "hard",
-     "score": 8.08,
-     "similar": {
-      "rule": "1.1.2.3 #24",
-      "theorem": "OSR.Rubi.S1_1_2_3.rule24_real",
-      "module": "OSR.Rubi.C1.S1_1_2_3.Proofs1",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
     "easy": 1,
-    "medium": 4,
-    "hard": 1
+    "medium": 3
    }
   },
   "C1.S1_1_3_3.Proofs2": {
@@ -17737,51 +17646,6 @@
      }
     },
     {
-     "rule": "1.1.3.4 #42",
-     "numbering": "release",
-     "id": "integration.partial_fractions_monomial_binomial_pair",
-     "declaration": "OSR.Rubi.S1_1_3_4.rule42",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_4.rule42_real",
-      "OSR.Rubi.S1_1_3_4.rule42_complex",
-      "OSR.Rubi.S1_1_3_4.rule42_fractional_real",
-      "OSR.Rubi.S1_1_3_4.rule42_fractional_complex",
-      "OSR.Rubi.S1_1_3_4.rule42_v2_real",
-      "OSR.Rubi.S1_1_3_4.rule42_v2_complex",
-      "OSR.Rubi.S1_1_3_4.rule42_v2fractional_real",
-      "OSR.Rubi.S1_1_3_4.rule42_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_4.rule42_counterexample_real",
-      "OSR.Rubi.S1_1_3_4.rule42_counterexample_complex",
-      "OSR.Rubi.S1_1_3_4.rule42_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_4.rule42_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Multiply[e., x_], m.], Power[Multiply[Add[a_, Multiply[b., Power[x_, n_]]], Add[c_, Multiply[d., Power[x_, n_]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], IGtQ[n, 0]}",
-     "result": "Add[Star[Multiply[b, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[Power[Multiply[e, x], m], Power[Add[a, Multiply[b, Power[x, n]]], -1]], x]], Multiply[-1, Star[Multiply[d, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[Power[Multiply[e, x], m], Power[Add[c, Multiply[d, Power[x, n]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
-     "difficulty": "hard",
-     "score": 8.83,
-     "similar": {
-      "rule": "1.1.2.4 #50",
-      "theorem": "OSR.Rubi.S1_1_2_4.rule50_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_4.Proofs2",
-      "similarity": 0.98
-     }
-    },
-    {
      "rule": "1.1.3.4 #46",
      "numbering": "release",
      "id": "integration.rubi_1_1_3_4_r78",
@@ -18010,66 +17874,7 @@
    "claimed_by": "",
    "counts": {
     "medium": 1,
-    "hard": 6
-   }
-  },
-  "C1.S1_1_3_4.Proofs3": {
-   "unit": "C1.S1_1_3_4.Proofs3",
-   "path": "OSR/Rubi/C1/S1_1_3_4/Proofs3.lean",
-   "section": "1.1.3.4",
-   "title": "(e x)^m (a+b x^n)^p (c+d x^n)^q",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.3.4 #71",
-     "numbering": "release",
-     "id": "integration.partial_fractions_power_weighted",
-     "declaration": "OSR.Rubi.S1_1_3_4.rule71",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_4.rule71_real",
-      "OSR.Rubi.S1_1_3_4.rule71_complex",
-      "OSR.Rubi.S1_1_3_4.rule71_fractional_real",
-      "OSR.Rubi.S1_1_3_4.rule71_fractional_complex",
-      "OSR.Rubi.S1_1_3_4.rule71_v2_real",
-      "OSR.Rubi.S1_1_3_4.rule71_v2_complex",
-      "OSR.Rubi.S1_1_3_4.rule71_v2fractional_real",
-      "OSR.Rubi.S1_1_3_4.rule71_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_4.rule71_counterexample_real",
-      "OSR.Rubi.S1_1_3_4.rule71_counterexample_complex",
-      "OSR.Rubi.S1_1_3_4.rule71_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_4.rule71_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Multiply[e., x_], m.], Power[Multiply[Add[a_, Multiply[b., Power[x_, n_]]], Add[c_, Multiply[d., Power[x_, n_]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, m}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]}",
-     "result": "Add[Star[Multiply[b, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[Power[Multiply[e, x], m], Power[Add[a, Multiply[b, Power[x, n]]], -1]], x]], Multiply[-1, Star[Multiply[d, Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[Power[Multiply[e, x], m], Power[Add[c, Multiply[d, Power[x, n]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "conditions: RUBI's NeQ[b c - a d, 0] becomes a relation1#neq condition, read semantically (both sides defined, values different); Mathematica's NeQ tests that the difference is not possibly zero. The reference rewriter does not apply conditional rules.",
-     "difficulty": "hard",
-     "score": 8.75,
-     "similar": {
-      "rule": "1.1.2.4 #50",
-      "theorem": "OSR.Rubi.S1_1_2_4.rule50_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_4.Proofs2",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
+    "hard": 5
    }
   },
   "C1.S1_1_3_4.Proofs5": {
@@ -18745,110 +18550,6 @@
    "claimed_by": "",
    "counts": {
     "medium": 1
-   }
-  },
-  "C1.S1_1_3_5.Proofs": {
-   "unit": "C1.S1_1_3_5.Proofs",
-   "path": "OSR/Rubi/C1/S1_1_3_5/Proofs.lean",
-   "section": "1.1.3.5",
-   "title": "(a+b x^n)^p (c+d x^n)^q (e+f x^n)^r",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.3.5 #9",
-     "numbering": "release",
-     "id": "integration.power_ratio_split",
-     "declaration": "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_real",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_complex",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_fractional_real",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_fractional_complex",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_v2_real",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_v2_complex",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_v2fractional_real",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_counterexample_real",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_counterexample_complex",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_5.rule9_powerRatioSplit_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Add[a_, Multiply[b., Power[x_, n_]]], p_], Add[e_, Multiply[f., Power[x_, n_]]], Power[Add[c_, Multiply[d., Power[x_, n_]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, p, n}, x]}",
-     "result": "Add[Star[Multiply[f, Power[d, -1]], Int[Power[Add[a, Multiply[b, Power[x, n]]], p], x]], Star[Multiply[Add[Multiply[d, e], Multiply[-1, c, f]], Power[d, -1]], Int[Multiply[Power[Add[a, Multiply[b, Power[x, n]]], p], Power[Add[c, Multiply[d, Power[x, n]]], -1]], x]]]",
-     "exponents": "symbolic exponent (n, p): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 7.83,
-     "similar": {
-      "rule": "1.1.2.5 #10",
-      "theorem": "OSR.Rubi.S1_1_2_5.rule10_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_5.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.1.3.5 #2",
-     "numbering": "release",
-     "id": "integration.partial_fractions_general",
-     "declaration": "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_real",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_complex",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_fractional_real",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_fractional_complex",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_v2_real",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_v2_complex",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_v2fractional_real",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_counterexample_real",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_counterexample_complex",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_5.rule2_partialFractionsGeneral_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[e_, Multiply[f., Power[x_, n_]]], Power[Multiply[Add[a_, Multiply[b., Power[x_, n_]]], Add[c_, Multiply[d., Power[x_, n_]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, n}, x]}",
-     "result": "Add[Star[Multiply[Add[Multiply[b, e], Multiply[-1, a, f]], Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[1, Power[Add[a, Multiply[b, Power[x, n]]], -1]], x]], Multiply[-1, Star[Multiply[Add[Multiply[d, e], Multiply[-1, c, f]], Power[Add[Multiply[b, c], Multiply[-1, a, d]], -1]], Int[Multiply[1, Power[Add[c, Multiply[d, Power[x, n]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 9.25,
-     "similar": {
-      "rule": "1.1.2.5 #2",
-      "theorem": "OSR.Rubi.S1_1_2_5.rule2_nondegenerate_real",
-      "module": "OSR.Rubi.C1.S1_1_2_5.Proofs1",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 2
    }
   },
   "C1.S1_1_3_5.Proofs2": {
@@ -19553,124 +19254,6 @@
    "claimed_by": "",
    "counts": {
     "medium": 1
-   }
-  },
-  "C1.S1_1_3_7.Proofs2": {
-   "unit": "C1.S1_1_3_7.Proofs2",
-   "path": "OSR/Rubi/C1/S1_1_3_7/Proofs2.lean",
-   "section": "1.1.3.7",
-   "title": "P(x) (a+b x^n)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.3.7 #44",
-     "numbering": "release",
-     "id": "integration.polynomial_binomial_split",
-     "declaration": "OSR.Rubi.S1_1_3_7.rule44",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_7.rule44_real",
-      "OSR.Rubi.S1_1_3_7.rule44_complex",
-      "OSR.Rubi.S1_1_3_7.rule44_fractional_real",
-      "OSR.Rubi.S1_1_3_7.rule44_fractional_complex",
-      "OSR.Rubi.S1_1_3_7.rule44_v2_real",
-      "OSR.Rubi.S1_1_3_7.rule44_v2_complex",
-      "OSR.Rubi.S1_1_3_7.rule44_v2fractional_real",
-      "OSR.Rubi.S1_1_3_7.rule44_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_7.rule44_counterexample_real",
-      "OSR.Rubi.S1_1_3_7.rule44_counterexample_complex",
-      "OSR.Rubi.S1_1_3_7.rule44_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_7.rule44_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., Power[x_, m.]]], Power[Add[a_, Multiply[b., Power[x_, n_]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, A, B, m, n, p}, x], EqQ[Add[m, Multiply[-1, n], 1], 0]}",
-     "result": "Add[Star[A, Int[Power[Add[a, Multiply[b, Power[x, n]]], p], x]], Star[B, Int[Multiply[Power[x, m], Power[Add[a, Multiply[b, Power[x, n]]], p]], x]]]",
-     "exponents": "symbolic exponent (m, n, p): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 6.88,
-     "similar": {
-      "rule": "1.2.2.3 #42",
-      "theorem": "OSR.Rubi.S1_2_2_3.rule42_real",
-      "module": "OSR.Rubi.C1.S1_2_2_3.Proofs2",
-      "similarity": 0.8
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
-   }
-  },
-  "C1.S1_1_3_7.Proofs3": {
-   "unit": "C1.S1_1_3_7.Proofs3",
-   "path": "OSR/Rubi/C1/S1_1_3_7/Proofs3.lean",
-   "section": "1.1.3.7",
-   "title": "P(x) (a+b x^n)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.3.7 #52",
-     "numbering": "release",
-     "id": "integration.polynomial_binomial_binomial_split",
-     "declaration": "OSR.Rubi.S1_1_3_7.rule52",
-     "theorems": [
-      "OSR.Rubi.S1_1_3_7.rule52_real",
-      "OSR.Rubi.S1_1_3_7.rule52_complex",
-      "OSR.Rubi.S1_1_3_7.rule52_fractional_real",
-      "OSR.Rubi.S1_1_3_7.rule52_fractional_complex",
-      "OSR.Rubi.S1_1_3_7.rule52_v2_real",
-      "OSR.Rubi.S1_1_3_7.rule52_v2_complex",
-      "OSR.Rubi.S1_1_3_7.rule52_v2fractional_real",
-      "OSR.Rubi.S1_1_3_7.rule52_v2fractional_complex",
-      "OSR.Rubi.S1_1_3_7.rule52_counterexample_real",
-      "OSR.Rubi.S1_1_3_7.rule52_counterexample_complex",
-      "OSR.Rubi.S1_1_3_7.rule52_fractional_counterexample_real",
-      "OSR.Rubi.S1_1_3_7.rule52_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., Power[x_, m.]]], Power[Add[a., Multiply[b., Power[x_, n_]]], p.], Power[Add[c_, Multiply[d., Power[x_, n_]]], q.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, A, B, m, n, p, q}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], EqQ[Add[m, Multiply[-1, n], 1], 0]}",
-     "result": "Add[Star[A, Int[Multiply[Power[Add[a, Multiply[b, Power[x, n]]], p], Power[Add[c, Multiply[d, Power[x, n]]], q]], x]], Star[B, Int[Multiply[Power[x, m], Power[Add[a, Multiply[b, Power[x, n]]], p], Power[Add[c, Multiply[d, Power[x, n]]], q]], x]]]",
-     "exponents": "symbolic exponent (m, n, p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 8.26,
-     "similar": {
-      "rule": "1.1.2.5 #11",
-      "theorem": "OSR.Rubi.S1_1_2_5.rule11_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_5.Proofs1",
-      "similarity": 0.85
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
    }
   },
   "C1.S1_1_3_7.Proofs4": {
@@ -27561,12 +27144,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 3.44,
+     "score": 4.87,
      "similar": {
-      "rule": "1.2.1.3 #42",
-      "theorem": "OSR.Rubi.S1_2_1_3.rule42_listRule6_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_1_3.Proofs2",
-      "similarity": 0.76
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.78
      }
     },
     {
@@ -27602,12 +27185,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 4.95,
+     "score": 4.87,
      "similar": {
-      "rule": "1.1.2.4 #23",
-      "theorem": "OSR.Rubi.S1_1_2_4.rule23_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_4.Proofs1",
-      "similarity": 0.76
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.78
      }
     },
     {
@@ -30110,6 +29693,47 @@
      }
     },
     {
+     "rule": "1.2.1.4 #54",
+     "numbering": "4.16.1",
+     "id": "integration.rubi_1_2_1_4_r54",
+     "declaration": "OSR.Rubi.S1_2_1_4List.listRule54",
+     "theorems": [
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2_real",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2_complex",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_real",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_complex",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2_counterexample_real",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2_counterexample_complex",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_counterexample_real",
+      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_counterexample_complex"
+     ],
+     "status": {
+      "R": "unproved",
+      "C": "unproved"
+     },
+     "open": [
+      "R",
+      "C"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[f_, Multiply[g., x_]], n_], Power[Add[a., Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
+     "conditions": "{FreeQ[{a, c, d, e, f, g, m, n, p}, x], EqQ[Add[m, Multiply[-1, n]], 0], EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]}",
+     "result": "Multiply[Power[Add[d, Multiply[e, x]], FracPart[m]], Power[Add[f, Multiply[g, x]], FracPart[m]], Power[Power[Add[Multiply[d, f], Multiply[e, g, Power[x, 2]]], FracPart[m]], -1], Int[Multiply[Power[Add[Multiply[d, f], Multiply[e, g, Power[x, 2]]], m], Power[Add[a, Multiply[c, Power[x, 2]]], p]], x]]",
+     "exponents": "symbolic exponent (m, n, p): fully proved only with a `_v2fractional_` proof",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
+     "difficulty": "medium",
+     "score": 4.42,
+     "similar": {
+      "rule": "1.2.3.3 #67",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule67_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.81
+     }
+    },
+    {
      "rule": "1.2.1.4 #45",
      "numbering": "4.16.1",
      "id": "integration.rubi_1_2_1_4_r45",
@@ -30148,47 +29772,6 @@
       "theorem": "OSR.Rubi.S1_2_1_4List.listRule22_old_fractional_real",
       "module": "OSR.Rubi.C1.S1_2_1_4List.Proofs1",
       "similarity": 0.77
-     }
-    },
-    {
-     "rule": "1.2.1.4 #54",
-     "numbering": "4.16.1",
-     "id": "integration.rubi_1_2_1_4_r54",
-     "declaration": "OSR.Rubi.S1_2_1_4List.listRule54",
-     "theorems": [
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2_real",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2_complex",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_real",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_complex",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2_counterexample_real",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_counterexample_real",
-      "OSR.Rubi.S1_2_1_4List.listRule54_v2fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[f_, Multiply[g., x_]], n_], Power[Add[a., Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, f, g, m, n, p}, x], EqQ[Add[m, Multiply[-1, n]], 0], EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]}",
-     "result": "Multiply[Power[Add[d, Multiply[e, x]], FracPart[m]], Power[Add[f, Multiply[g, x]], FracPart[m]], Power[Power[Add[Multiply[d, f], Multiply[e, g, Power[x, 2]]], FracPart[m]], -1], Int[Multiply[Power[Add[Multiply[d, f], Multiply[e, g, Power[x, 2]]], m], Power[Add[a, Multiply[c, Power[x, 2]]], p]], x]]",
-     "exponents": "symbolic exponent (m, n, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "medium",
-     "score": 4.54,
-     "similar": {
-      "rule": "1.1.2.4 #24",
-      "theorem": "OSR.Rubi.S1_1_2_4.rule24_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_4.Proofs1",
-      "similarity": 0.78
      }
     },
     {
@@ -30265,12 +29848,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 4.83,
+     "score": 4.74,
      "similar": {
-      "rule": "1.1.2.4 #23",
-      "theorem": "OSR.Rubi.S1_1_2_4.rule23_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_4.Proofs1",
-      "similarity": 0.77
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.79
      }
     },
     {
@@ -30374,51 +29957,6 @@
      }
     },
     {
-     "rule": "1.2.1.5 #23",
-     "numbering": "release",
-     "id": "integration.split_linear_factor_quadratic",
-     "declaration": "OSR.Rubi.S1_2_1_5.rule23",
-     "theorems": [
-      "OSR.Rubi.S1_2_1_5.rule23_real",
-      "OSR.Rubi.S1_2_1_5.rule23_complex",
-      "OSR.Rubi.S1_2_1_5.rule23_fractional_real",
-      "OSR.Rubi.S1_2_1_5.rule23_fractional_complex",
-      "OSR.Rubi.S1_2_1_5.rule23_v2_real",
-      "OSR.Rubi.S1_2_1_5.rule23_v2_complex",
-      "OSR.Rubi.S1_2_1_5.rule23_v2fractional_real",
-      "OSR.Rubi.S1_2_1_5.rule23_v2fractional_complex",
-      "OSR.Rubi.S1_2_1_5.rule23_counterexample_real",
-      "OSR.Rubi.S1_2_1_5.rule23_counterexample_complex",
-      "OSR.Rubi.S1_2_1_5.rule23_fractional_counterexample_real",
-      "OSR.Rubi.S1_2_1_5.rule23_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[g_, Multiply[h., x_]], Power[Add[a_, Multiply[c., Power[x_, 2]]], p_], Power[Add[d_, Multiply[f., Power[x_, 2]]], q_]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, f, g, h, p, q}, x]}",
-     "result": "Add[Star[g, Int[Multiply[Power[Add[a, Multiply[c, Power[x, 2]]], p], Power[Add[d, Multiply[f, Power[x, 2]]], q]], x]], Star[h, Int[Multiply[x, Power[Add[a, Multiply[c, Power[x, 2]]], p], Power[Add[d, Multiply[f, Power[x, 2]]], q]], x]]]",
-     "exponents": "symbolic exponent (p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "exponent: the fragment interprets arith1#power for integer exponents only, so the statement covers the integer values of p and q; for other values the integrand is undefined.",
-     "difficulty": "hard",
-     "score": 7.7,
-     "similar": {
-      "rule": "1.1.2.5 #11",
-      "theorem": "OSR.Rubi.S1_1_2_5.rule11_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_5.Proofs1",
-      "similarity": 0.95
-     }
-    },
-    {
      "rule": "1.2.1.5 #21",
      "numbering": "release",
      "id": "integration.rubi_1_2_1_6_r11",
@@ -30467,7 +30005,7 @@
    "claimed_by": "",
    "counts": {
     "medium": 1,
-    "hard": 2
+    "hard": 1
    }
   },
   "C1.S1_2_1_5.Proofs2": {
@@ -41701,102 +41239,11 @@
       "module": "OSR.Rubi.C1.S1_2_2_1.Proofs1",
       "similarity": 0.87
      }
-    },
-    {
-     "rule": "1.2.3.3 #67",
-     "numbering": "release",
-     "id": "integration.linear_split_binomial_binomial",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule67",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule67_real",
-      "OSR.Rubi.S1_2_3_3.rule67_complex",
-      "OSR.Rubi.S1_2_3_3.rule67_fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule67_fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule67_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule67_v2_complex",
-      "OSR.Rubi.S1_2_3_3.rule67_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule67_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule67_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule67_counterexample_complex",
-      "OSR.Rubi.S1_2_3_3.rule67_fractional_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule67_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., Power[x_, m.]]], Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[a_, Multiply[c., Power[x_, n2_]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, e, A, B, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[m, Multiply[-1, n], 1], 0]}",
-     "result": "Add[Star[A, Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[a, Multiply[c, Power[x, Multiply[2, n]]]], p]], x]], Star[B, Int[Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[a, Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: n2 is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
-     "difficulty": "hard",
-     "score": 8.51,
-     "similar": {
-      "rule": "1.1.2.5 #10",
-      "theorem": "OSR.Rubi.S1_1_2_5.rule10_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_5.Proofs1",
-      "similarity": 0.87
-     }
-    },
-    {
-     "rule": "1.2.3.3 #66",
-     "numbering": "release",
-     "id": "integration.linear_split_binomial_trinomial",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule66",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule66_real",
-      "OSR.Rubi.S1_2_3_3.rule66_complex",
-      "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule66_fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule66_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule66_v2_complex",
-      "OSR.Rubi.S1_2_3_3.rule66_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule66_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule66_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule66_counterexample_complex",
-      "OSR.Rubi.S1_2_3_3.rule66_fractional_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule66_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., Power[x_, m.]]], Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[m, Multiply[-1, n], 1], 0]}",
-     "result": "Add[Star[A, Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]], Star[B, Int[Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: n2 is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
-     "difficulty": "hard",
-     "score": 9.27,
-     "similar": {
-      "rule": "1.1.2.3 #33",
-      "theorem": "OSR.Rubi.S1_1_2_3.rule33_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_3.Proofs2",
-      "similarity": 0.89
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 1,
-    "hard": 2
+    "medium": 1
    }
   },
   "C1.S1_2_3_3.Proofs4": {
@@ -41931,6 +41378,47 @@
      }
     },
     {
+     "rule": "1.2.3.3 #59",
+     "numbering": "release",
+     "id": "integration.rubi_1_2_3_3_r49",
+     "declaration": "OSR.Rubi.S1_2_3_3.rule59",
+     "theorems": [
+      "OSR.Rubi.S1_2_3_3.rule59_v2_real",
+      "OSR.Rubi.S1_2_3_3.rule59_v2_complex",
+      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_real",
+      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_complex",
+      "OSR.Rubi.S1_2_3_3.rule59_v2_counterexample_real",
+      "OSR.Rubi.S1_2_3_3.rule59_v2_counterexample_complex",
+      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_counterexample_real",
+      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_counterexample_complex"
+     ],
+     "status": {
+      "R": "unproved",
+      "C": "unproved"
+     },
+     "open": [
+      "R",
+      "C"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[f_, Multiply[g., Power[x_, n_]]], r.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, f, g, n, p, q, r}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
+     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Multiply[4, c], IntPart[p]], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[f, Multiply[g, Power[x, n]]], r], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]]], x]]",
+     "exponents": "symbolic exponent (n, n2, p, q, r): fully proved only with a `_v2fractional_` proof",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
+     "difficulty": "medium",
+     "score": 4.33,
+     "similar": {
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.83
+     }
+    },
+    {
      "rule": "1.2.3.3 #52",
      "numbering": "release",
      "id": "integration.rubi_1_2_3_3_r44",
@@ -41972,19 +41460,19 @@
      }
     },
     {
-     "rule": "1.2.3.3 #59",
+     "rule": "1.2.3.3 #65",
      "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r49",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule59",
+     "id": "integration.rubi_1_2_3_3_r55",
+     "declaration": "OSR.Rubi.S1_2_3_3.rule65",
      "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule59_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2_complex",
-      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule59_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule59_v2fractional_counterexample_complex"
+      "OSR.Rubi.S1_2_3_3.rule65_v2_real",
+      "OSR.Rubi.S1_2_3_3.rule65_v2_complex",
+      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_real",
+      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_complex",
+      "OSR.Rubi.S1_2_3_3.rule65_v2_counterexample_real",
+      "OSR.Rubi.S1_2_3_3.rule65_v2_counterexample_complex",
+      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_counterexample_real",
+      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_counterexample_complex"
      ],
      "status": {
       "R": "unproved",
@@ -41995,21 +41483,21 @@
       "C"
      ],
      "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n_]]], q.], Power[Add[f_, Multiply[g., Power[x_, n_]]], r.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g, n, p, q, r}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], FracPart[p]], Power[Multiply[Power[Multiply[4, c], IntPart[p]], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, FracPart[p]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, n]]], q], Power[Add[f, Multiply[g, Power[x, n]]], r], Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (n, n2, p, q, r): fully proved only with a `_v2fractional_` proof",
+     "pattern": "Int[Multiply[Power[Add[d1_, Multiply[e1., Power[x_, non2.]]], q.], Power[Add[d2_, Multiply[e2., Power[x_, non2.]]], q.], Power[Add[a., Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p.]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d1, e1, d2, e2, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[non2, Multiply[n, Power[2, -1]]], EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]}",
+     "result": "Star[Multiply[Power[Add[d1, Multiply[e1, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[q]], Power[Add[d2, Multiply[e2, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[q]], Power[Power[Add[Multiply[d1, d2], Multiply[e1, e2, Power[x, n]]], FracPart[q]], -1]], Int[Multiply[Power[Add[Multiply[d1, d2], Multiply[e1, e2, Power[x, n]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
+     "exponents": "symbolic exponent (n, n2, non2, p, q): fully proved only with a `_v2fractional_` proof",
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 4.51,
+     "score": 4.59,
      "similar": {
-      "rule": "1.2.3.3 #7",
-      "theorem": "OSR.Rubi.S1_2_3_3.rule7_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs1",
-      "similarity": 0.79
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.81
      }
     },
     {
@@ -42051,6 +41539,47 @@
       "theorem": "OSR.Rubi.S1_2_3_3.rule30_fractional_real",
       "module": "OSR.Rubi.C1.S1_2_3_3.Proofs2",
       "similarity": 0.84
+     }
+    },
+    {
+     "rule": "1.2.3.3 #51",
+     "numbering": "release",
+     "id": "integration.rubi_1_2_3_3_r43",
+     "declaration": "OSR.Rubi.S1_2_3_3.rule51",
+     "theorems": [
+      "OSR.Rubi.S1_2_3_3.rule51_v2_real",
+      "OSR.Rubi.S1_2_3_3.rule51_v2_complex",
+      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_real",
+      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_complex",
+      "OSR.Rubi.S1_2_3_3.rule51_v2_counterexample_real",
+      "OSR.Rubi.S1_2_3_3.rule51_v2_counterexample_complex",
+      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_counterexample_real",
+      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_counterexample_complex"
+     ],
+     "status": {
+      "R": "unproved",
+      "C": "unproved"
+     },
+     "open": [
+      "R",
+      "C"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, mn.]]], q_], Power[Add[a., Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
+     "result": "Star[Multiply[Power[e, IntPart[q]], Power[x, Multiply[n, FracPart[q]]], Power[Add[d, Multiply[e, Power[x, Multiply[-1, n]]]], FracPart[q]], Power[Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], FracPart[q]], -1]], Int[Multiply[Power[x, Multiply[-1, n, q]], Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
+     "exponents": "symbolic exponent (mn, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
+     "difficulty": "medium",
+     "score": 4.89,
+     "similar": {
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.74
      }
     },
     {
@@ -42218,47 +41747,6 @@
      }
     },
     {
-     "rule": "1.2.3.3 #65",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r55",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule65",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule65_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule65_v2_complex",
-      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule65_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule65_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule65_v2fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d1_, Multiply[e1., Power[x_, non2.]]], q.], Power[Add[d2_, Multiply[e2., Power[x_, non2.]]], q.], Power[Add[a., Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d1, e1, d2, e2, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[non2, Multiply[n, Power[2, -1]]], EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]}",
-     "result": "Star[Multiply[Power[Add[d1, Multiply[e1, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[q]], Power[Add[d2, Multiply[e2, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[q]], Power[Power[Add[Multiply[d1, d2], Multiply[e1, e2, Power[x, n]]], FracPart[q]], -1]], Int[Multiply[Power[Add[Multiply[d1, d2], Multiply[e1, e2, Power[x, n]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (n, n2, non2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.3,
-     "similar": {
-      "rule": "1.1.1.2 #24",
-      "theorem": "OSR.Rubi.S1_1_1_2.rule24_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_1_2.Proofs1",
-      "similarity": 0.76
-     }
-    },
-    {
      "rule": "1.2.3.3 #58",
      "numbering": "release",
      "id": "integration.rubi_1_2_3_3_r48",
@@ -42298,53 +41786,12 @@
       "module": "OSR.Rubi.C1.S1_2_3_4.Proofs3",
       "similarity": 0.79
      }
-    },
-    {
-     "rule": "1.2.3.3 #51",
-     "numbering": "release",
-     "id": "integration.rubi_1_2_3_3_r43",
-     "declaration": "OSR.Rubi.S1_2_3_3.rule51",
-     "theorems": [
-      "OSR.Rubi.S1_2_3_3.rule51_v2_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2_complex",
-      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_complex",
-      "OSR.Rubi.S1_2_3_3.rule51_v2_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2_counterexample_complex",
-      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_counterexample_real",
-      "OSR.Rubi.S1_2_3_3.rule51_v2fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, mn.]]], q_], Power[Add[a., Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[mn, Multiply[-1, n]], Not[IntegerQ[p]], Not[IntegerQ[q]], PosQ[n]}",
-     "result": "Star[Multiply[Power[e, IntPart[q]], Power[x, Multiply[n, FracPart[q]]], Power[Add[d, Multiply[e, Power[x, Multiply[-1, n]]]], FracPart[q]], Power[Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], FracPart[q]], -1]], Int[Multiply[Power[x, Multiply[-1, n, q]], Power[Add[1, Multiply[d, Power[x, n], Power[e, -1]]], q], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (mn, n, n2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.4,
-     "similar": {
-      "rule": "1.1.2.3 #33",
-      "theorem": "OSR.Rubi.S1_1_2_3.rule33_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_3.Proofs2",
-      "similarity": 0.73
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 10,
-    "hard": 3
+    "medium": 12,
+    "hard": 1
    }
   },
   "C1.S1_2_3_4.Proofs1": {
@@ -49311,6 +48758,47 @@
      }
     },
     {
+     "rule": "1.4.1 #44",
+     "numbering": "release",
+     "id": "integration.rubi_1_1_3_4_r74",
+     "declaration": "OSR.Rubi.S1_4_1.rule44",
+     "theorems": [
+      "OSR.Rubi.S1_4_1.rule44_v2_real",
+      "OSR.Rubi.S1_4_1.rule44_v2_complex",
+      "OSR.Rubi.S1_4_1.rule44_v2fractional_real",
+      "OSR.Rubi.S1_4_1.rule44_v2fractional_complex",
+      "OSR.Rubi.S1_4_1.rule44_v2_counterexample_real",
+      "OSR.Rubi.S1_4_1.rule44_v2_counterexample_complex",
+      "OSR.Rubi.S1_4_1.rule44_v2fractional_counterexample_real",
+      "OSR.Rubi.S1_4_1.rule44_v2fractional_counterexample_complex"
+     ],
+     "status": {
+      "R": "unproved",
+      "C": "unproved"
+     },
+     "open": [
+      "R",
+      "C"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[u., Power[Add[a1_, Multiply[b1., Power[x_, non2.]]], p_], Power[Add[a2_, Multiply[b2., Power[x_, non2.]]], p_], Power[Add[c_, Multiply[d., Power[x_, n.]]], q.]], x_symbol]",
+     "conditions": "{FreeQ[{a1, b1, a2, b2, c, d, n, p, q}, x], EqQ[non2, Multiply[n, Power[2, -1]]], EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0], Not[And[EqQ[n, 2], IGtQ[q, 0]]]}",
+     "result": "Star[Multiply[Power[Add[a1, Multiply[b1, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[p]], Power[Add[a2, Multiply[b2, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[p]], Power[Power[Add[Multiply[a1, a2], Multiply[b1, b2, Power[x, n]]], FracPart[p]], -1]], Int[Multiply[u, Power[Add[Multiply[a1, a2], Multiply[b1, b2, Power[x, n]]], p], Power[Add[c, Multiply[d, Power[x, n]]], q]], x]]",
+     "exponents": "symbolic exponent (n, non2, p, q): fully proved only with a `_v2fractional_` proof",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
+     "difficulty": "medium",
+     "score": 5.76,
+     "similar": {
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
+      "similarity": 0.77
+     }
+    },
+    {
      "rule": "1.4.1 #22",
      "numbering": "release",
      "id": "integration.rubi_1_1_1_7_r2",
@@ -49352,47 +48840,6 @@
      }
     },
     {
-     "rule": "1.4.1 #44",
-     "numbering": "release",
-     "id": "integration.rubi_1_1_3_4_r74",
-     "declaration": "OSR.Rubi.S1_4_1.rule44",
-     "theorems": [
-      "OSR.Rubi.S1_4_1.rule44_v2_real",
-      "OSR.Rubi.S1_4_1.rule44_v2_complex",
-      "OSR.Rubi.S1_4_1.rule44_v2fractional_real",
-      "OSR.Rubi.S1_4_1.rule44_v2fractional_complex",
-      "OSR.Rubi.S1_4_1.rule44_v2_counterexample_real",
-      "OSR.Rubi.S1_4_1.rule44_v2_counterexample_complex",
-      "OSR.Rubi.S1_4_1.rule44_v2fractional_counterexample_real",
-      "OSR.Rubi.S1_4_1.rule44_v2fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[u., Power[Add[a1_, Multiply[b1., Power[x_, non2.]]], p_], Power[Add[a2_, Multiply[b2., Power[x_, non2.]]], p_], Power[Add[c_, Multiply[d., Power[x_, n.]]], q.]], x_symbol]",
-     "conditions": "{FreeQ[{a1, b1, a2, b2, c, d, n, p, q}, x], EqQ[non2, Multiply[n, Power[2, -1]]], EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0], Not[And[EqQ[n, 2], IGtQ[q, 0]]]}",
-     "result": "Star[Multiply[Power[Add[a1, Multiply[b1, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[p]], Power[Add[a2, Multiply[b2, Power[x, Multiply[n, Power[2, -1]]]]], FracPart[p]], Power[Power[Add[Multiply[a1, a2], Multiply[b1, b2, Power[x, n]]], FracPart[p]], -1]], Int[Multiply[u, Power[Add[Multiply[a1, a2], Multiply[b1, b2, Power[x, n]]], p], Power[Add[c, Multiply[d, Power[x, n]]], q]], x]]",
-     "exponents": "symbolic exponent (n, non2, p, q): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "medium",
-     "score": 5.88,
-     "similar": {
-      "rule": "1.1.2.3 #33",
-      "theorem": "OSR.Rubi.S1_1_2_3.rule33_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_2_3.Proofs2",
-      "similarity": 0.74
-     }
-    },
-    {
      "rule": "1.4.1 #45",
      "numbering": "release",
      "id": "integration.rubi_1_1_3_4_r75",
@@ -49425,11 +48872,11 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "hard",
-     "score": 6.39,
+     "score": 6.37,
      "similar": {
-      "rule": "1.1.1.2 #24",
-      "theorem": "OSR.Rubi.S1_1_1_2.rule24_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_1_2.Proofs1",
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
       "similarity": 0.76
      }
     },
@@ -49468,9 +48915,9 @@
      "difficulty": "hard",
      "score": 6.5,
      "similar": {
-      "rule": "1.2.3.4 #119",
-      "theorem": "OSR.Rubi.S1_2_3_4.listRule119_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs6",
+      "rule": "1.2.3.3 #66",
+      "theorem": "OSR.Rubi.S1_2_3_3.rule66_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_3.Proofs7",
       "similarity": 0.75
      }
     },
@@ -54800,58 +54247,12 @@
       "module": "OSR.Rubi.C3.S3_3.Proofs9",
       "similarity": 0.93
      }
-    },
-    {
-     "rule": "3.1.4 #22",
-     "numbering": "release",
-     "id": "integration.split_power_linear_log_over_x",
-     "declaration": "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX",
-     "theorems": [
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_real",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_complex",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_fractional_real",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_fractional_complex",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_v2_real",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_v2_complex",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_v2fractional_real",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_v2fractional_complex",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_counterexample_real",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_counterexample_complex",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_fractional_counterexample_real",
-      "OSR.Rubi.S3_1_4.rule22_splitPowerLinearLogOverX_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., x_]], q.], Power[Add[a., Multiply[b., Log[Multiply[c., Power[x_, n.]]]]], p.], Power[x_, -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n}, x], IGtQ[p, 0], GtQ[q, 0], IntegerQ[Multiply[2, q]]}",
-     "result": "Add[Star[d, Int[Multiply[Power[Add[d, Multiply[e, x]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Log[Multiply[c, Power[x, n]]]]], p], Power[x, -1]], x]], Star[e, Int[Multiply[Power[Add[d, Multiply[e, x]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Log[Multiply[c, Power[x, n]]]]], p]], x]]]",
-     "exponents": "symbolic exponent (n, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: p and q are not in the v0.1 FreeQ list, but RUBI's numeric conditions on them only hold for numbers, so the v1 rule declares them independent of x.",
-     "difficulty": "hard",
-     "score": 7.25,
-     "similar": {
-      "rule": "3.1.4 #23",
-      "theorem": "OSR.Rubi.S3_1_4.rule23_listRule17_fractional_real",
-      "module": "OSR.Rubi.C3.S3_1_4.Proofs9",
-      "similarity": 0.94
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
     "easy": 2,
-    "medium": 3,
-    "hard": 1
+    "medium": 3
    }
   },
   "C3.S3_1_4.Proofs3": {
@@ -58288,65 +57689,6 @@
    "counts": {
     "easy": 1,
     "medium": 1,
-    "hard": 1
-   }
-  },
-  "C3.S3_3.Proofs3": {
-   "unit": "C3.S3_3.Proofs3",
-   "path": "OSR/Rubi/C3/S3_3/Proofs3.lean",
-   "section": "3.3",
-   "title": "u (a+b log(c (d+e x)^n))^p",
-   "chapter": 3,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "3.3 #54",
-     "numbering": "release",
-     "id": "integration.split_log_linear_factor",
-     "declaration": "OSR.Rubi.S3_3.rule54",
-     "theorems": [
-      "OSR.Rubi.S3_3.rule54_real",
-      "OSR.Rubi.S3_3.rule54_complex",
-      "OSR.Rubi.S3_3.rule54_fractional_real",
-      "OSR.Rubi.S3_3.rule54_fractional_complex",
-      "OSR.Rubi.S3_3.rule54_v2_real",
-      "OSR.Rubi.S3_3.rule54_v2_complex",
-      "OSR.Rubi.S3_3.rule54_v2fractional_real",
-      "OSR.Rubi.S3_3.rule54_v2fractional_complex",
-      "OSR.Rubi.S3_3.rule54_counterexample_real",
-      "OSR.Rubi.S3_3.rule54_counterexample_complex",
-      "OSR.Rubi.S3_3.rule54_fractional_counterexample_real",
-      "OSR.Rubi.S3_3.rule54_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Add[a., Multiply[b., Log[Multiply[c., Power[Add[d_, Multiply[e., x_]], n.]]]]], Add[f_, Multiply[g., Log[Multiply[h., Power[Add[i., Multiply[j., x_]], m.]]]]], Power[x_, -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g, h, i, j, m, n}, x], NeQ[Add[Multiply[e, i], Multiply[-1, d, j]], 0]}",
-     "result": "Add[Star[f, Int[Multiply[Add[a, Multiply[b, Log[Multiply[c, Power[Add[d, Multiply[e, x]], n]]]]], Power[x, -1]], x]], Star[g, Int[Multiply[Log[Multiply[h, Power[Add[i, Multiply[j, x]], m]]], Add[a, Multiply[b, Log[Multiply[c, Power[Add[d, Multiply[e, x]], n]]]]], Power[x, -1]], x]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 7.31,
-     "similar": {
-      "rule": "3.3 #34",
-      "theorem": "OSR.Rubi.S3_3.rule34_logMonomialLogLinear_v2fractional_real",
-      "module": "OSR.Rubi.C3.S3_3.Proofs2",
-      "similarity": 0.82
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
     "hard": 1
    }
   },
@@ -61951,201 +61293,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "hard": 2
-   }
-  },
-  "C4.S4_1_12.Proofs2": {
-   "unit": "C4.S4_1_12.Proofs2",
-   "path": "OSR/Rubi/C4/S4_1_12/Proofs2.lean",
-   "section": "4.1.12",
-   "title": "(e x)^m (a+b sin(c+d x^n))^p",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "4.1.12 #27",
-     "numbering": "release",
-     "id": "integration.sin_add_power_over_x",
-     "declaration": "OSR.Rubi.S4_1_12.rule27",
-     "theorems": [
-      "OSR.Rubi.S4_1_12.rule27_real",
-      "OSR.Rubi.S4_1_12.rule27_complex",
-      "OSR.Rubi.S4_1_12.rule27_fractional_real",
-      "OSR.Rubi.S4_1_12.rule27_fractional_complex",
-      "OSR.Rubi.S4_1_12.rule27_v2_real",
-      "OSR.Rubi.S4_1_12.rule27_v2_complex",
-      "OSR.Rubi.S4_1_12.rule27_v2fractional_real",
-      "OSR.Rubi.S4_1_12.rule27_v2fractional_complex",
-      "OSR.Rubi.S4_1_12.rule27_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule27_counterexample_complex",
-      "OSR.Rubi.S4_1_12.rule27_fractional_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule27_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Sin[Add[c_, Multiply[d., Power[x_, n_]]]], Power[x_, -1]], x_symbol]",
-     "conditions": "{FreeQ[{c, d, n}, x]}",
-     "result": "Add[Star[Sin[c], Int[Multiply[Cos[Multiply[d, Power[x, n]]], Power[x, -1]], x]], Star[Cos[c], Int[Multiply[Sin[Multiply[d, Power[x, n]]], Power[x, -1]], x]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "medium",
-     "score": 5.18,
-     "similar": {
-      "rule": "4.1.12 #3",
-      "theorem": "OSR.Rubi.S4_1_12.rule3_real",
-      "module": "OSR.Rubi.C4.S4_1_12.Proofs1",
-      "similarity": 0.85
-     }
-    },
-    {
-     "rule": "4.1.12 #28",
-     "numbering": "release",
-     "id": "integration.cos_add_power_over_x",
-     "declaration": "OSR.Rubi.S4_1_12.rule28",
-     "theorems": [
-      "OSR.Rubi.S4_1_12.rule28_real",
-      "OSR.Rubi.S4_1_12.rule28_complex",
-      "OSR.Rubi.S4_1_12.rule28_fractional_real",
-      "OSR.Rubi.S4_1_12.rule28_fractional_complex",
-      "OSR.Rubi.S4_1_12.rule28_v2_real",
-      "OSR.Rubi.S4_1_12.rule28_v2_complex",
-      "OSR.Rubi.S4_1_12.rule28_v2fractional_real",
-      "OSR.Rubi.S4_1_12.rule28_v2fractional_complex",
-      "OSR.Rubi.S4_1_12.rule28_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule28_counterexample_complex",
-      "OSR.Rubi.S4_1_12.rule28_fractional_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule28_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Cos[Add[c_, Multiply[d., Power[x_, n_]]]], Power[x_, -1]], x_symbol]",
-     "conditions": "{FreeQ[{c, d, n}, x]}",
-     "result": "Add[Star[Cos[c], Int[Multiply[Cos[Multiply[d, Power[x, n]]], Power[x, -1]], x]], Multiply[-1, Star[Sin[c], Int[Multiply[Sin[Multiply[d, Power[x, n]]], Power[x, -1]], x]]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "medium",
-     "score": 5.32,
-     "similar": {
-      "rule": "4.1.12 #4",
-      "theorem": "OSR.Rubi.S4_1_12.rule4_real",
-      "module": "OSR.Rubi.C4.S4_1_12.Proofs1",
-      "similarity": 0.86
-     }
-    },
-    {
-     "rule": "4.1.12 #41",
-     "numbering": "release",
-     "id": "integration.power_sin_square",
-     "declaration": "OSR.Rubi.S4_1_12.rule41",
-     "theorems": [
-      "OSR.Rubi.S4_1_12.rule41_real",
-      "OSR.Rubi.S4_1_12.rule41_complex",
-      "OSR.Rubi.S4_1_12.rule41_fractional_real",
-      "OSR.Rubi.S4_1_12.rule41_fractional_complex",
-      "OSR.Rubi.S4_1_12.rule41_v2_real",
-      "OSR.Rubi.S4_1_12.rule41_v2_complex",
-      "OSR.Rubi.S4_1_12.rule41_v2fractional_real",
-      "OSR.Rubi.S4_1_12.rule41_v2fractional_complex",
-      "OSR.Rubi.S4_1_12.rule41_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule41_counterexample_complex",
-      "OSR.Rubi.S4_1_12.rule41_fractional_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule41_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Sin[Add[a., Multiply[b., Power[x_, n_], Power[2, -1]]]], 2]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, m, n}, x]}",
-     "result": "Add[Star[Multiply[1, Power[2, -1]], Int[Power[x, m], x]], Multiply[-1, Star[Multiply[1, Power[2, -1]], Int[Multiply[Power[x, m], Cos[Add[Multiply[2, a], Multiply[b, Power[x, n]]]]], x]]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 6.06,
-     "similar": {
-      "rule": "4.1.12 #15",
-      "theorem": "OSR.Rubi.S4_1_12.rule15_v2fractional_complex",
-      "module": "OSR.Rubi.C4.S4_1_12.Proofs5",
-      "similarity": 0.73
-     }
-    },
-    {
-     "rule": "4.1.12 #42",
-     "numbering": "release",
-     "id": "integration.power_cos_square",
-     "declaration": "OSR.Rubi.S4_1_12.rule42",
-     "theorems": [
-      "OSR.Rubi.S4_1_12.rule42_real",
-      "OSR.Rubi.S4_1_12.rule42_complex",
-      "OSR.Rubi.S4_1_12.rule42_fractional_real",
-      "OSR.Rubi.S4_1_12.rule42_fractional_complex",
-      "OSR.Rubi.S4_1_12.rule42_v2_real",
-      "OSR.Rubi.S4_1_12.rule42_v2_complex",
-      "OSR.Rubi.S4_1_12.rule42_v2fractional_real",
-      "OSR.Rubi.S4_1_12.rule42_v2fractional_complex",
-      "OSR.Rubi.S4_1_12.rule42_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule42_counterexample_complex",
-      "OSR.Rubi.S4_1_12.rule42_fractional_counterexample_real",
-      "OSR.Rubi.S4_1_12.rule42_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Cos[Add[a., Multiply[b., Power[x_, n_], Power[2, -1]]]], 2]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, m, n}, x]}",
-     "result": "Add[Star[Multiply[1, Power[2, -1]], Int[Power[x, m], x]], Star[Multiply[1, Power[2, -1]], Int[Multiply[Power[x, m], Cos[Add[Multiply[2, a], Multiply[b, Power[x, n]]]]], x]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 7.24,
-     "similar": {
-      "rule": "4.7.9 #48",
-      "theorem": "OSR.Rubi.S4_7_9.rule48_real",
-      "module": "OSR.Rubi.C4.S4_7_9.Proofs2",
-      "similarity": 0.77
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 2,
     "hard": 2
    }
   },
@@ -86576,103 +85723,13 @@
       "module": "OSR.Rubi.C4.S4_1_1_2.Proofs1",
       "similarity": 0.76
      }
-    },
-    {
-     "rule": "4.7.7 #36",
-     "numbering": "release",
-     "id": "integration.exp_linear_cos_over_sin",
-     "declaration": "OSR.Rubi.S4_7_7.rule36",
-     "theorems": [
-      "OSR.Rubi.S4_7_7.rule36_real",
-      "OSR.Rubi.S4_7_7.rule36_complex",
-      "OSR.Rubi.S4_7_7.rule36_fractional_real",
-      "OSR.Rubi.S4_7_7.rule36_fractional_complex",
-      "OSR.Rubi.S4_7_7.rule36_v2_real",
-      "OSR.Rubi.S4_7_7.rule36_v2_complex",
-      "OSR.Rubi.S4_7_7.rule36_v2fractional_real",
-      "OSR.Rubi.S4_7_7.rule36_v2fractional_complex",
-      "OSR.Rubi.S4_7_7.rule36_counterexample_real",
-      "OSR.Rubi.S4_7_7.rule36_counterexample_complex",
-      "OSR.Rubi.S4_7_7.rule36_fractional_counterexample_real",
-      "OSR.Rubi.S4_7_7.rule36_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[F_, Multiply[c., Add[a., Multiply[b., x_]]]], Add[h_, Multiply[i., Cos[Add[d., Multiply[e., x_]]]]], Power[Add[f_, Multiply[g., Sin[Add[d., Multiply[e., x_]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{F, a, b, c, d, e, f, g, h, i}, x], EqQ[Add[Power[f, 2], Multiply[-1, Power[g, 2]]], 0], EqQ[Add[Power[h, 2], Multiply[-1, Power[i, 2]]], 0], EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0]}",
-     "result": "Add[Star[Multiply[2, i], Int[Multiply[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], Cos[Add[d, Multiply[e, x]]], Power[Add[f, Multiply[g, Sin[Add[d, Multiply[e, x]]]]], -1]], x]], Int[Multiply[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], Add[h, Multiply[-1, i, Cos[Add[d, Multiply[e, x]]]]], Power[Add[f, Multiply[g, Sin[Add[d, Multiply[e, x]]]]], -1]], x]]",
-     "exponents": "symbolic exponent (a, b, c): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 10.2,
-     "similar": {
-      "rule": "4.1.6 #42",
-      "theorem": "OSR.Rubi.S4_1_6.rule42_real",
-      "module": "OSR.Rubi.C4.S4_1_6.Proofs2",
-      "similarity": 0.78
-     }
-    },
-    {
-     "rule": "4.7.7 #37",
-     "numbering": "release",
-     "id": "integration.exp_linear_sin_over_cos",
-     "declaration": "OSR.Rubi.S4_7_7.rule37",
-     "theorems": [
-      "OSR.Rubi.S4_7_7.rule37_real",
-      "OSR.Rubi.S4_7_7.rule37_complex",
-      "OSR.Rubi.S4_7_7.rule37_fractional_real",
-      "OSR.Rubi.S4_7_7.rule37_fractional_complex",
-      "OSR.Rubi.S4_7_7.rule37_v2_real",
-      "OSR.Rubi.S4_7_7.rule37_v2_complex",
-      "OSR.Rubi.S4_7_7.rule37_v2fractional_real",
-      "OSR.Rubi.S4_7_7.rule37_v2fractional_complex",
-      "OSR.Rubi.S4_7_7.rule37_counterexample_real",
-      "OSR.Rubi.S4_7_7.rule37_counterexample_complex",
-      "OSR.Rubi.S4_7_7.rule37_fractional_counterexample_real",
-      "OSR.Rubi.S4_7_7.rule37_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[F_, Multiply[c., Add[a., Multiply[b., x_]]]], Add[h_, Multiply[i., Sin[Add[d., Multiply[e., x_]]]]], Power[Add[f_, Multiply[g., Cos[Add[d., Multiply[e., x_]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{F, a, b, c, d, e, f, g, h, i}, x], EqQ[Add[Power[f, 2], Multiply[-1, Power[g, 2]]], 0], EqQ[Add[Power[h, 2], Multiply[-1, Power[i, 2]]], 0], EqQ[Add[Multiply[g, h], Multiply[f, i]], 0]}",
-     "result": "Add[Star[Multiply[2, i], Int[Multiply[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], Sin[Add[d, Multiply[e, x]]], Power[Add[f, Multiply[g, Cos[Add[d, Multiply[e, x]]]]], -1]], x]], Int[Multiply[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], Add[h, Multiply[-1, i, Sin[Add[d, Multiply[e, x]]]]], Power[Add[f, Multiply[g, Cos[Add[d, Multiply[e, x]]]]], -1]], x]]",
-     "exponents": "symbolic exponent (a, b, c): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "hard",
-     "score": 10.2,
-     "similar": {
-      "rule": "4.1.6 #42",
-      "theorem": "OSR.Rubi.S4_1_6.rule42_real",
-      "module": "OSR.Rubi.C4.S4_1_6.Proofs2",
-      "similarity": 0.78
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
     "easy": 3,
     "medium": 2,
-    "hard": 3
+    "hard": 1
    }
   },
   "C4.S4_7_7.Proofs3": {
@@ -88644,96 +87701,6 @@
      }
     },
     {
-     "rule": "4.7.9 #10",
-     "numbering": "release",
-     "id": "integration.sin_power_over_cos_binomial",
-     "declaration": "OSR.Rubi.S4_7_9.rule10",
-     "theorems": [
-      "OSR.Rubi.S4_7_9.rule10_real",
-      "OSR.Rubi.S4_7_9.rule10_complex",
-      "OSR.Rubi.S4_7_9.rule10_fractional_real",
-      "OSR.Rubi.S4_7_9.rule10_fractional_complex",
-      "OSR.Rubi.S4_7_9.rule10_v2_real",
-      "OSR.Rubi.S4_7_9.rule10_v2_complex",
-      "OSR.Rubi.S4_7_9.rule10_v2fractional_real",
-      "OSR.Rubi.S4_7_9.rule10_v2fractional_complex",
-      "OSR.Rubi.S4_7_9.rule10_counterexample_real",
-      "OSR.Rubi.S4_7_9.rule10_counterexample_complex",
-      "OSR.Rubi.S4_7_9.rule10_fractional_counterexample_real",
-      "OSR.Rubi.S4_7_9.rule10_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Add[e., Multiply[f., x_]], m.], Power[Sin[Add[c., Multiply[d., x_]]], n_], Power[Add[a_, Multiply[b., Cos[Add[c., Multiply[d., x_]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], IGtQ[n, 1], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}",
-     "result": "Add[Star[Multiply[1, Power[a, -1]], Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[Sin[Add[c, Multiply[d, x]]], Add[n, Multiply[-1, 2]]]], x]], Multiply[-1, Star[Multiply[1, Power[b, -1]], Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[Sin[Add[c, Multiply[d, x]]], Add[n, Multiply[-1, 2]]], Cos[Add[c, Multiply[d, x]]]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
-     "difficulty": "hard",
-     "score": 7.87,
-     "similar": {
-      "rule": "4.7.9 #17",
-      "theorem": "OSR.Rubi.S4_7_9.rule17_fractional_real",
-      "module": "OSR.Rubi.C4.S4_7_9.Proofs1",
-      "similarity": 0.89
-     }
-    },
-    {
-     "rule": "4.7.9 #9",
-     "numbering": "release",
-     "id": "integration.cos_power_over_sin_binomial",
-     "declaration": "OSR.Rubi.S4_7_9.rule9",
-     "theorems": [
-      "OSR.Rubi.S4_7_9.rule9_real",
-      "OSR.Rubi.S4_7_9.rule9_complex",
-      "OSR.Rubi.S4_7_9.rule9_fractional_real",
-      "OSR.Rubi.S4_7_9.rule9_fractional_complex",
-      "OSR.Rubi.S4_7_9.rule9_v2_real",
-      "OSR.Rubi.S4_7_9.rule9_v2_complex",
-      "OSR.Rubi.S4_7_9.rule9_v2fractional_real",
-      "OSR.Rubi.S4_7_9.rule9_v2fractional_complex",
-      "OSR.Rubi.S4_7_9.rule9_counterexample_real",
-      "OSR.Rubi.S4_7_9.rule9_counterexample_complex",
-      "OSR.Rubi.S4_7_9.rule9_fractional_counterexample_real",
-      "OSR.Rubi.S4_7_9.rule9_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Add[e., Multiply[f., x_]], m.], Power[Cos[Add[c., Multiply[d., x_]]], n_], Power[Add[a_, Multiply[b., Sin[Add[c., Multiply[d., x_]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], IGtQ[n, 1], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}",
-     "result": "Add[Star[Multiply[1, Power[a, -1]], Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[Cos[Add[c, Multiply[d, x]]], Add[n, Multiply[-1, 2]]]], x]], Multiply[-1, Star[Multiply[1, Power[b, -1]], Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[Cos[Add[c, Multiply[d, x]]], Add[n, Multiply[-1, 2]]], Sin[Add[c, Multiply[d, x]]]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: n is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
-     "difficulty": "hard",
-     "score": 7.87,
-     "similar": {
-      "rule": "4.7.9 #17",
-      "theorem": "OSR.Rubi.S4_7_9.rule17_fractional_real",
-      "module": "OSR.Rubi.C4.S4_7_9.Proofs1",
-      "similarity": 0.89
-     }
-    },
-    {
      "rule": "4.7.9 #19",
      "numbering": "release",
      "id": "integration.rubi_4_7_9_r19",
@@ -88812,7 +87779,7 @@
    ],
    "claimed_by": "",
    "counts": {
-    "hard": 5
+    "hard": 3
    }
   },
   "C4.S4_7_9.Proofs2": {
@@ -89406,42 +88373,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "4.7.9 #3",
-     "numbering": "release",
-     "id": "integration.rubi_4_7_9_r3",
-     "declaration": "OSR.Rubi.S4_7_9.rule3",
-     "theorems": [
-      "OSR.Rubi.S4_7_9.rule3_v2_complex",
-      "OSR.Rubi.S4_7_9.rule3_v2fractional_complex",
-      "OSR.Rubi.S4_7_9.rule3_v2_counterexample_complex",
-      "OSR.Rubi.S4_7_9.rule3_v2fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "na",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[e., Multiply[f., x_]], m.], Cos[Add[c., Multiply[d., x_]]], Power[Add[a_, Multiply[b., Sin[Add[c., Multiply[d., x_]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], IGtQ[m, 0], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}",
-     "result": "Add[Multiply[-1, ImaginaryI, Power[Add[e, Multiply[f, x]], Add[m, 1]], Power[Multiply[b, f, Add[m, 1]], -1]], Star[2, Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[E, Multiply[ImaginaryI, Add[c, Multiply[d, x]]]], Power[Add[a, Multiply[-1, ImaginaryI, b, Power[E, Multiply[ImaginaryI, Add[c, Multiply[d, x]]]]]], -1]], x]]]",
-     "exponents": "integer exponents only: a `_v2_` proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "medium",
-     "score": 2.79,
-     "similar": {
-      "rule": "4.7.9 #17",
-      "theorem": "OSR.Rubi.S4_7_9.rule17_fractional_real",
-      "module": "OSR.Rubi.C4.S4_7_9.Proofs1",
-      "similarity": 0.91
-     }
-    },
-    {
      "rule": "4.7.9 #4",
      "numbering": "release",
      "id": "integration.rubi_4_7_9_r4",
@@ -89469,12 +88400,48 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "medium",
-     "score": 2.99,
+     "score": 2.72,
      "similar": {
-      "rule": "4.7.9 #17",
-      "theorem": "OSR.Rubi.S4_7_9.rule17_fractional_real",
-      "module": "OSR.Rubi.C4.S4_7_9.Proofs1",
-      "similarity": 0.88
+      "rule": "4.7.9 #9",
+      "theorem": "OSR.Rubi.S4_7_9.rule9_fractional_real",
+      "module": "OSR.Rubi.C4.S4_7_9.Proofs10",
+      "similarity": 0.94
+     }
+    },
+    {
+     "rule": "4.7.9 #3",
+     "numbering": "release",
+     "id": "integration.rubi_4_7_9_r3",
+     "declaration": "OSR.Rubi.S4_7_9.rule3",
+     "theorems": [
+      "OSR.Rubi.S4_7_9.rule3_v2_complex",
+      "OSR.Rubi.S4_7_9.rule3_v2fractional_complex",
+      "OSR.Rubi.S4_7_9.rule3_v2_counterexample_complex",
+      "OSR.Rubi.S4_7_9.rule3_v2fractional_counterexample_complex"
+     ],
+     "status": {
+      "R": "na",
+      "C": "unproved"
+     },
+     "open": [
+      "C"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[Power[Add[e., Multiply[f., x_]], m.], Cos[Add[c., Multiply[d., x_]]], Power[Add[a_, Multiply[b., Sin[Add[c., Multiply[d., x_]]]]], -1]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], IGtQ[m, 0], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}",
+     "result": "Add[Multiply[-1, ImaginaryI, Power[Add[e, Multiply[f, x]], Add[m, 1]], Power[Multiply[b, f, Add[m, 1]], -1]], Star[2, Int[Multiply[Power[Add[e, Multiply[f, x]], m], Power[E, Multiply[ImaginaryI, Add[c, Multiply[d, x]]]], Power[Add[a, Multiply[-1, ImaginaryI, b, Power[E, Multiply[ImaginaryI, Add[c, Multiply[d, x]]]]]], -1]], x]]]",
+     "exponents": "integer exponents only: a `_v2_` proof is complete",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
+     "difficulty": "medium",
+     "score": 2.78,
+     "similar": {
+      "rule": "4.7.9 #9",
+      "theorem": "OSR.Rubi.S4_7_9.rule9_fractional_real",
+      "module": "OSR.Rubi.C4.S4_7_9.Proofs10",
+      "similarity": 0.91
      }
     },
     {
@@ -89762,11 +88729,11 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "hard",
-     "score": 7.17,
+     "score": 7.15,
      "similar": {
-      "rule": "4.1.2.2 #38",
-      "theorem": "OSR.Rubi.S4_1_2_2.rule38_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C4.S4_1_2_2.Proofs2",
+      "rule": "4.7.7 #36",
+      "theorem": "OSR.Rubi.S4_7_7.rule36_fractional_real",
+      "module": "OSR.Rubi.C4.S4_7_7.Proofs8",
       "similarity": 0.73
      }
     },
@@ -89803,11 +88770,11 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "hard",
-     "score": 7.17,
+     "score": 7.15,
      "similar": {
-      "rule": "4.1.2.2 #38",
-      "theorem": "OSR.Rubi.S4_1_2_2.rule38_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C4.S4_1_2_2.Proofs2",
+      "rule": "4.7.7 #36",
+      "theorem": "OSR.Rubi.S4_7_7.rule36_fractional_real",
+      "module": "OSR.Rubi.C4.S4_7_7.Proofs8",
       "similarity": 0.73
      }
     },
@@ -117270,103 +116237,13 @@
       "module": "OSR.Rubi.C7.S7_3_3.Proofs",
       "similarity": 0.94
      }
-    },
-    {
-     "rule": "7.3.4 #6",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r6",
-     "declaration": "OSR.Rubi.S7_3_4.rule6",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule6_real",
-      "OSR.Rubi.S7_3_4.rule6_complex",
-      "OSR.Rubi.S7_3_4.rule6_fractional_real",
-      "OSR.Rubi.S7_3_4.rule6_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule6_v2_real",
-      "OSR.Rubi.S7_3_4.rule6_v2_complex",
-      "OSR.Rubi.S7_3_4.rule6_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule6_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule6_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule6_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule6_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule6_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.], Power[Add[d_, Multiply[e., x_]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], IGtQ[p, 0], EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Multiply[-1, Power[e, 2]]], 0], LtQ[m, -1]}",
-     "result": "Add[Star[Multiply[1, Power[d, -1]], Int[Multiply[Power[Multiply[f, x], m], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[e, Power[Multiply[d, f], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 1]], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, x]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The equality of c²d² and e² and definedness of the input imply d and e are nonzero. The source coefficient f is also forced nonzero for the negative-exponent recurrence. Arbitrary real powers lie outside the OSR integer interpreter.",
-     "difficulty": "hard",
-     "score": 7.38,
-     "similar": {
-      "rule": "7.3.4 #5",
-      "theorem": "OSR.Rubi.S7_3_4.rule5_listRule25Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs1",
-      "similarity": 0.95
-     }
-    },
-    {
-     "rule": "7.3.4 #2",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r2",
-     "declaration": "OSR.Rubi.S7_3_4.rule2",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule2_real",
-      "OSR.Rubi.S7_3_4.rule2_complex",
-      "OSR.Rubi.S7_3_4.rule2_fractional_real",
-      "OSR.Rubi.S7_3_4.rule2_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule2_v2_real",
-      "OSR.Rubi.S7_3_4.rule2_v2_complex",
-      "OSR.Rubi.S7_3_4.rule2_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule2_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule2_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule2_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule2_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule2_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.], Power[Add[d_, Multiply[e., x_]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], IGtQ[p, 0], EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Multiply[-1, Power[e, 2]]], 0], GtQ[m, 0]}",
-     "result": "Add[Star[Multiply[f, Power[e, -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[d, f, Power[e, -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, x]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The equality of c²d² and e² and definedness of the input imply d and e are nonzero. The source coefficient f is also forced nonzero for the negative-exponent recurrence. Arbitrary real powers lie outside the OSR integer interpreter.",
-     "difficulty": "hard",
-     "score": 7.78,
-     "similar": {
-      "rule": "7.3.4 #1",
-      "theorem": "OSR.Rubi.S7_3_4.rule1_listRule21Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs1",
-      "similarity": 0.95
-     }
     }
    ],
    "claimed_by": "csp256",
    "counts": {
     "easy": 1,
     "medium": 3,
-    "hard": 3
+    "hard": 1
    }
   },
   "C7.S7_3_4.Proofs10": {
@@ -118383,58 +117260,12 @@
       "module": "OSR.Rubi.C7.S7_3_4.Proofs18",
       "similarity": 0.81
      }
-    },
-    {
-     "rule": "7.3.4 #102",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r102",
-     "declaration": "OSR.Rubi.S7_3_4.rule102",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule102_real",
-      "OSR.Rubi.S7_3_4.rule102_complex",
-      "OSR.Rubi.S7_3_4.rule102_fractional_real",
-      "OSR.Rubi.S7_3_4.rule102_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule102_v2_real",
-      "OSR.Rubi.S7_3_4.rule102_v2_complex",
-      "OSR.Rubi.S7_3_4.rule102_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule102_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule102_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule102_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule102_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule102_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[x_, m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0], IntegersQ[p, Multiply[2, q]], LtQ[q, -1], IGtQ[m, 1], NeQ[p, -1]}",
-     "result": "Add[Star[Multiply[1, Power[e, -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, 2]]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[d, Power[e, -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, 2]]], Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p]], x]]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive qu…",
-     "difficulty": "hard",
-     "score": 8.43,
-     "similar": {
-      "rule": "7.3.4 #101",
-      "theorem": "OSR.Rubi.S7_3_4.rule101_listRule113Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs4",
-      "similarity": 0.96
-     }
     }
    ],
    "claimed_by": "csp256",
    "counts": {
     "easy": 3,
-    "medium": 1,
-    "hard": 1
+    "medium": 1
    }
   },
   "C7.S7_3_4.Proofs5": {
@@ -118581,51 +117412,6 @@
      }
     },
     {
-     "rule": "7.3.4 #120",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r120",
-     "declaration": "OSR.Rubi.S7_3_4.rule120",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule120_real",
-      "OSR.Rubi.S7_3_4.rule120_complex",
-      "OSR.Rubi.S7_3_4.rule120_fractional_real",
-      "OSR.Rubi.S7_3_4.rule120_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule120_v2_real",
-      "OSR.Rubi.S7_3_4.rule120_v2_complex",
-      "OSR.Rubi.S7_3_4.rule120_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule120_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule120_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule120_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule120_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule120_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Add[a_, Multiply[b., Acoth[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, q}, x]}",
-     "result": "Add[Star[a, Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], q]], x]], Star[b, Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], q], Acoth[Multiply[c, x]]], x]]]",
-     "exponents": "symbolic exponent (m, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The real reciprocal ArcCoth representation covers real |u|>1. Each unconstrained power in a defined source term has integer exponent in the pinned interpreter.",
-     "difficulty": "medium",
-     "score": 5.8,
-     "similar": {
-      "rule": "7.3.4 #119",
-      "theorem": "OSR.Rubi.S7_3_4.rule119_listRule127Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs5",
-      "similarity": 0.94
-     }
-    },
-    {
      "rule": "7.3.4 #110",
      "numbering": "release",
      "id": "integration.rubi_7_3_1_r122",
@@ -118669,57 +117455,12 @@
       "module": "OSR.Rubi.C7.S7_3_4.Proofs2",
       "similarity": 0.94
      }
-    },
-    {
-     "rule": "7.3.4 #104",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r104",
-     "declaration": "OSR.Rubi.S7_3_4.rule104",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule104_real",
-      "OSR.Rubi.S7_3_4.rule104_complex",
-      "OSR.Rubi.S7_3_4.rule104_fractional_real",
-      "OSR.Rubi.S7_3_4.rule104_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule104_v2_real",
-      "OSR.Rubi.S7_3_4.rule104_v2_complex",
-      "OSR.Rubi.S7_3_4.rule104_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule104_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule104_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule104_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule104_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule104_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Power[x_, m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0], IntegersQ[p, Multiply[2, q]], LtQ[q, -1], ILtQ[m, 0], NeQ[p, -1]}",
-     "result": "Add[Star[Multiply[1, Power[d, -1]], Int[Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[e, Power[d, -1]], Int[Multiply[Power[x, Add[m, 2]], Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p]], x]]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive qu…",
-     "difficulty": "hard",
-     "score": 7.94,
-     "similar": {
-      "rule": "7.3.4 #103",
-      "theorem": "OSR.Rubi.S7_3_4.rule103_listRule115Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs5",
-      "similarity": 0.95
-     }
     }
    ],
    "claimed_by": "csp256",
    "counts": {
-    "medium": 4,
-    "hard": 2
+    "medium": 3,
+    "hard": 1
    }
   },
   "C7.S7_3_4.Proofs6": {
@@ -118997,51 +117738,6 @@
      }
     },
     {
-     "rule": "7.3.4 #145",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r145",
-     "declaration": "OSR.Rubi.S7_3_4.rule145",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule145_real",
-      "OSR.Rubi.S7_3_4.rule145_complex",
-      "OSR.Rubi.S7_3_4.rule145_fractional_real",
-      "OSR.Rubi.S7_3_4.rule145_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule145_v2_real",
-      "OSR.Rubi.S7_3_4.rule145_v2_complex",
-      "OSR.Rubi.S7_3_4.rule145_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule145_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule145_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule145_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule145_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule145_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "integer exponents only"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Log[Multiply[d., Power[x_, m.]]], Add[a_, Multiply[b., Acoth[Multiply[c., Power[x_, n.]]]]], Power[x_, -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m, n}, x]}",
-     "result": "Add[Star[a, Int[Multiply[Log[Multiply[d, Power[x, m]]], Power[x, -1]], x]], Star[b, Int[Multiply[Log[Multiply[d, Power[x, m]]], Acoth[Multiply[c, Power[x, n]]], Power[x, -1]], x]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The real reciprocal ArcCoth representation covers real |u|>1. Each unconstrained power in a defined source term has integer exponent in the pinned interpreter.",
-     "difficulty": "medium",
-     "score": 5.19,
-     "similar": {
-      "rule": "7.3.4 #144",
-      "theorem": "OSR.Rubi.S7_3_4.rule144_listRule152Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs18",
-      "similarity": 0.93
-     }
-    },
-    {
      "rule": "7.3.4 #141",
      "numbering": "release",
      "id": "integration.release4173_7_3_4_r141",
@@ -119077,51 +117773,6 @@
       "theorem": "OSR.Rubi.S7_3_4.rule141_real",
       "module": "OSR.Rubi.C7.S7_3_4.Proofs6",
       "similarity": 1.0
-     }
-    },
-    {
-     "rule": "7.3.4 #143",
-     "numbering": "release",
-     "id": "integration.release4173_7_3_4_r143",
-     "declaration": "OSR.Rubi.S7_3_4.rule143",
-     "theorems": [
-      "OSR.Rubi.S7_3_4.rule143_real",
-      "OSR.Rubi.S7_3_4.rule143_complex",
-      "OSR.Rubi.S7_3_4.rule143_fractional_real",
-      "OSR.Rubi.S7_3_4.rule143_fractional_complex",
-      "OSR.Rubi.S7_3_4.rule143_v2_real",
-      "OSR.Rubi.S7_3_4.rule143_v2_complex",
-      "OSR.Rubi.S7_3_4.rule143_v2fractional_real",
-      "OSR.Rubi.S7_3_4.rule143_v2fractional_complex",
-      "OSR.Rubi.S7_3_4.rule143_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule143_counterexample_complex",
-      "OSR.Rubi.S7_3_4.rule143_fractional_counterexample_real",
-      "OSR.Rubi.S7_3_4.rule143_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "integer exponents only",
-      "C": "unproved"
-     },
-     "open": [
-      "R",
-      "C"
-     ],
-     "task": "prove under fractional_powers/1 (the v1 proof covers integer exponents only)",
-     "pattern": "Int[Multiply[Log[Multiply[d., Power[x_, m.]]], Acoth[Multiply[c., Power[x_, n.]]], Power[x_, -1]], x_symbol]",
-     "conditions": "{FreeQ[{c, d, m, n}, x]}",
-     "result": "Add[Star[Multiply[1, Power[2, -1]], Int[Multiply[Log[Multiply[d, Power[x, m]]], Log[Add[1, Multiply[1, Power[Multiply[c, Power[x, n]], -1]]]], Power[x, -1]], x]], Multiply[-1, Star[Multiply[1, Power[2, -1]], Int[Multiply[Log[Multiply[d, Power[x, m]]], Log[Add[1, Multiply[-1, 1, Power[Multiply[c, Power[x, n]], -1]]]], Power[x, -1]], x]]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The real reciprocal ArcCoth representation covers real |u|>1. Each unconstrained power in a defined source term has integer exponent in the pinned interpreter.",
-     "difficulty": "hard",
-     "score": 7.67,
-     "similar": {
-      "rule": "7.3.4 #142",
-      "theorem": "OSR.Rubi.S7_3_4.rule142_listRule150Section7_3_1_fractional_real",
-      "module": "OSR.Rubi.C7.S7_3_4.Proofs6",
-      "similarity": 0.92
      }
     },
     {
@@ -119280,8 +117931,8 @@
    "claimed_by": "csp256",
    "counts": {
     "easy": 1,
-    "medium": 8,
-    "hard": 5
+    "medium": 7,
+    "hard": 4
    }
   },
   "C7.S7_3_4.Proofs7": {
