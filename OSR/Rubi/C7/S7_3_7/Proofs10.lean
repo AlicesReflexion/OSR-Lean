@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C7.S7_3_7.Stated
+public import OSR.Rubi.C7.S7_3_7.Proofs1
 public import OSR.Toolkit.ArctanhByParts
 public import OSR.Toolkit.ArctanhLogarithm
 public import OSR.Toolkit.CutResultLaws

@@ -42,6 +42,42 @@ noncomputable section
 namespace OSR.Rubi.S7_3_7
 
 section
+open OSR OSR.Calculus Filter Topology
+
+/-- After writing tanh or coth as an exponential Toolkit.quotient, the exceptional
+guard (c-d)²=1 cancels one factor in the derivative of artanh. -/
+theorem derivative {s z c d : ℝ} (hs : s^2=1)
+    (guard : (c-d)^2=1) (nonzero : Toolkit.lp37InverseHyper_E z+s ≠ 0)
+    (lo : -1 < c+d*Toolkit.quotient s z) (hi : c+d*Toolkit.quotient s z < 1) :
+    c-d + s*c*Toolkit.lp37InverseHyper_E z ≠ 0 ∧ HasDerivAt (fun v => Real.artanh (c+d*Toolkit.quotient s v))
+      (-(c-d + s*c*Toolkit.lp37InverseHyper_E z)⁻¹) z := by
+  have pe : 0 < Toolkit.lp37InverseHyper_E z := Real.exp_pos _
+  have ok : 1 - (c+d*Toolkit.quotient s z)^2 ≠ 0 := by nlinarith
+  have core : (1-(c+d*Toolkit.quotient s z)^2)*(Toolkit.lp37InverseHyper_E z+s)^2 =
+      -4*d*s*Toolkit.lp37InverseHyper_E z*(c-d+s*c*Toolkit.lp37InverseHyper_E z) := by
+    rw [Toolkit.quotient]
+    field_simp [nonzero]
+    grobner
+  have denom : c-d+s*c*Toolkit.lp37InverseHyper_E z ≠ 0 := by
+    intro hz
+    rw [hz,mul_zero] at core
+    exact (mul_ne_zero ok (pow_ne_zero _ nonzero)) core
+  have ed : HasDerivAt Toolkit.lp37InverseHyper_E (2 * Toolkit.lp37InverseHyper_E z) z := by
+    refine ((Real.hasDerivAt_exp (2*z)).comp z ((hasDerivAt_id z).const_mul 2)).congr_deriv ?_
+    dsimp [Toolkit.lp37InverseHyper_E]; ring
+  have dq := (ed.sub_const s).div (ed.add_const s) nonzero
+  have du := (dq.const_mul d).const_add c
+  change HasDerivAt (fun v => c + d*Toolkit.quotient s v) _ z at du
+  have outer := Toolkit.hasDerivAt_artanh_of_mem (x := c+d*Toolkit.quotient s z) lo hi
+  have hd := outer.comp z du
+  refine ⟨denom, ?_⟩
+  change HasDerivAt (Real.artanh ∘ fun v => c+d*Toolkit.quotient s v) _ z
+  apply hd.congr_deriv
+  exact Toolkit.cancelExceptional nonzero ok denom core
+
+end
+
+section
 attribute [local simp] _root_.OSR.Toolkit.tanh_one _root_.OSR.Toolkit.real_sinh_one_ne_zero _root_.OSR.Toolkit.sin_at _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.coth_one _root_.OSR.Toolkit.cot_at _root_.OSR.Toolkit.cos_at
 open OSR OSR.Calculus Filter Topology
 
