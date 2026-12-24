@@ -143,7 +143,8 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
         refine ⟨definedF_one_add_sq ((definedF_within _ (by decide)).1 hv), ?_⟩
         rw [((Laws.complexWith E).read _ _).1]
         read_rule
-        simp [h0])
+        rw [(Function.update_of_ne (by decide) v env).trans h0, zero_mul]
+        simp)
     fun E _ => rule19_holdsF (Laws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule20_holdsF [CharZero 𝕜] (L : Laws I P) (A : ArctanCalc I) :
@@ -192,7 +193,8 @@ theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex
         refine ⟨definedF_one_add_sq ((definedF_within _ (by decide)).1 hv), ?_⟩
         rw [((Laws.complexWith E).read _ _).1]
         read_rule
-        simp [h0])
+        rw [(Function.update_of_ne (by decide) v env).trans h0, zero_mul]
+        simp)
     fun E _ => rule20_holdsF (Laws.offLog E) (ArctanCalc.offLog E)
 
 theorem rule22_holdsF [CharZero 𝕜] (L : Laws I P) (A : ArctanCalc I) :
