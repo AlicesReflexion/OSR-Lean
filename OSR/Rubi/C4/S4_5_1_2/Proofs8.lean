@@ -1,4 +1,3 @@
--- NOT CHECKED BY LEAN YET: the whole file
 module
 
 public import OSR.Rubi.C4.S4_5_1_2.Stated
@@ -32,7 +31,7 @@ theorem rule84_off_cut_v2fractional_complex :
       refine ⟨.of_forall fun v => by simp [DefinedF], (varies_sin (env "e")
         (ne_of_condF hcs "f" (by simp [rule84_off_cut])) t).congr fun v => ?_⟩
       simp [rule84_off_cut, rule84, evalF, Interp.withExt, Interp.complex])
-    (fun _ _ e he => by
+    (fun _ _ _ e he => by
       obtain rfl := List.mem_singleton.1 he
       simp [DefinedF])
     fun E => by

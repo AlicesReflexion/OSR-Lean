@@ -1,9 +1,9 @@
--- NOT CHECKED BY LEAN YET (rule35_differentiable, rule40_differentiable, listRule43_differentiable)
 module
 
 public import OSR.HeadSemantics
 public import OSR.Rubi.C3.S3_5.Stated2
 public import OSR.Rubi.C3.S3_5.Stated5
+public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReductionDerivative
@@ -429,7 +429,7 @@ theorem rule40_differentiable_by_parts (L : Laws I P) (lc : LogCalc I) (ha : Inv
   have m3 := m1.1
   have m4 := m1.2
   refine ⟨by tauto, by tauto, by ring, _, dA.mul dB, ?_⟩
-  simp only [Function.comp_apply]
+  try simp only [Function.comp_apply]
   ring
 
 /-- The conditions of `rule40_differentiable` are exact: if `rule40` holds, so do the conditions. -/
@@ -455,7 +455,7 @@ theorem rule40_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I)
       DifferentiableAt 𝕜 (fun v => I.ext.fn "v" [v]) t ∧
         DifferentiableAt 𝕜 (fun v => I.ext.fn "w" [v]) t := by
     intro t hN
-    obtain ⟨Φ, h1⟩ := shared_defined H (by decide) (by decide) env hc t
+    obtain ⟨Φ, h1⟩ := shared_defined_three H (by decide) env hc t
       (hN.mono fun v hv => by
         simp [rule40, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
             DefinedF,
@@ -467,7 +467,7 @@ theorem rule40_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I)
     tauto
   refine ⟨⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩, trivial, hsome₂, (dd _).2 fun t hN => ?_⟩
   all_goals
-    simp [eval, evalArgs, Defined, DefinedArgs] at hN ⊢
+    simp [-eventually_and, eval, evalArgs, Defined, DefinedArgs] at hN ⊢
     obtain ⟨hv1, hw1⟩ := key t (hN.mono fun v hv => by tauto)
     have hv := hN.self_of_nhds
   · have hf : I.lnDefined (I.ext.fn "v" [t]) := by tauto
@@ -535,7 +535,7 @@ theorem listRule43_differentiable_by_parts (L : Laws I P) (lc : LogCalc I) (ha :
   have m3 := m1.1
   have m4 := m1.2
   refine ⟨by tauto, by tauto, by ring, _, dA.mul dB, ?_⟩
-  simp only [Function.comp_apply]
+  try simp only [Function.comp_apply]
   ring
 
 /-- The conditions of `listRule43_differentiable` are exact: if `listRule43` holds, so do the
@@ -563,7 +563,7 @@ theorem listRule43_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I)
       DifferentiableAt 𝕜 (fun v => I.ext.fn "v" [v]) t ∧
         DifferentiableAt 𝕜 (fun v => I.ext.fn "w" [v]) t := by
     intro t hN
-    obtain ⟨Φ, h1⟩ := shared_defined H (by decide) (by decide) env hc t
+    obtain ⟨Φ, h1⟩ := shared_defined_three H (by decide) env hc t
       (hN.mono fun v hv => by
         simp [listRule43, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
             DefinedF,
@@ -575,7 +575,7 @@ theorem listRule43_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I)
     tauto
   refine ⟨⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩, trivial, hsome₂, (dd _).2 fun t hN => ?_⟩
   all_goals
-    simp [eval, evalArgs, Defined, DefinedArgs] at hN ⊢
+    simp [-eventually_and, eval, evalArgs, Defined, DefinedArgs] at hN ⊢
     obtain ⟨hv1, hw1⟩ := key t (hN.mono fun v hv => by tauto)
     have hv := hN.self_of_nhds
   · have hf : I.lnDefined (I.ext.fn "v" [t]) := by tauto

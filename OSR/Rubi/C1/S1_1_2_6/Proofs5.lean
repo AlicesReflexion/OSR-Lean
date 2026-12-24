@@ -1,4 +1,3 @@
--- NOT CHECKED BY LEAN YET: the whole file
 module
 
 public import OSR.Rubi.C1.S1_1_2_6.Stated
@@ -27,7 +26,7 @@ def rule19_off_cut.heads : List OSR.HeadSem := []
 theorem rule19_off_cut_v2fractional_complex :
     CRule.HoldsFX rule19_off_cut.heads rule19_off_cut .complex :=
   holdsFX_offCut_cutAway (by decide) (by simp [Supported, rule19_off_cut.heads])
-    (fun _ _ => cutThin_of_moves (by decide)) (fun _ _ e he => by
+    (fun _ _ => cutThin_of_moves (by decide)) (fun _ _ _ e he => by
       obtain rfl := List.mem_singleton.1 he
       trivial)
     fun E => by

@@ -1,4 +1,3 @@
--- NOT CHECKED BY LEAN YET: the whole file
 module
 
 public import OSR.Toolkit.BranchCutResult
@@ -40,14 +39,14 @@ theorem holdsFX_offCut_cutAway {hs : List HeadSem} {r : CRule}
     (hsup : Supported HeadSem.complex hs)
     (hthin : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → CutThin (Interp.complex.withExt E)
       (PowerExt.complexWith E) r.x r.conditions r.body r.offCutComplex)
-    (hdef : ∀ E : Ext ℂ, ∀ env : String → ℂ, ∀ e ∈ r.offCutComplex,
-      DefinedF (offLog E) (offLogPower E) env e)
+    (hdef : ∀ E : Ext ℂ, ∀ env : String → ℂ, DefinedF (offLog E) (offLogPower E) env r.body →
+      ∀ e ∈ r.offCutComplex, DefinedF (offLog E) (offLogPower E) env e)
     (h : ∀ E : Ext ℂ, AntiderivRecHoldsF (offLog E) (offLogPower E) r.x r.conditions
       (cutAway r.body r.offCutComplex) r.result r.integrals) : r.HoldsFX hs .complex :=
   holdsFX_offCut_result_rec hr hsup hthin fun E _ env hcs t hF hD => by
     obtain ⟨h1, h2⟩ := h E env hcs t (by
       filter_upwards [hF, hD] with v hv hv'
-      exact (definedF_cutAway_offLog _ _).2 ⟨hv, fun e he => ⟨hdef E _ e he, hv' e he⟩⟩)
+      exact (definedF_cutAway_offLog _ _).2 ⟨hv, fun e he => ⟨hdef E _ hv e he, hv' e he⟩⟩)
     exact ⟨h1, fun Φ hΦ => by simpa only [evalF_cutAway] using h2 Φ hΦ⟩
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}

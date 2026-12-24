@@ -1,4 +1,3 @@
--- NOT CHECKED BY LEAN YET: the whole file
 module
 
 public import OSR.Rubi.C6.S6_7_8.Stated
@@ -57,7 +56,8 @@ theorem rule3_off_cut_v2fractional_complex :
   holdsFX_offCut (by decide) (by simp [Supported, rule3_off_cut.heads])
     (fun _ _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule3_off_cut])
       (by simp [rule3_off_cut]) (by decide) (by decide))
-    fun E _ => (rule3_reduction (Laws.offLog E) (LogCalc.offLog E)).plain fun _ h =>
+    fun E _ => AntiderivRecHoldsF.plain (rule3_reduction (Laws.offLog E) (LogCalc.offLog E))
+      fun _ h =>
       List.mem_append_left _ h
 
 theorem rule4_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I) :
@@ -101,7 +101,8 @@ theorem rule4_off_cut_v2fractional_complex :
   holdsFX_offCut (by decide) (by simp [Supported, rule4_off_cut.heads])
     (fun _ _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule4_off_cut])
       (by simp [rule4_off_cut]) (by decide) (by decide))
-    fun E _ => (rule4_reduction (Laws.offLog E) (LogCalc.offLog E)).plain fun _ h =>
+    fun E _ => AntiderivRecHoldsF.plain (rule4_reduction (Laws.offLog E) (LogCalc.offLog E))
+      fun _ h =>
       List.mem_append_left _ h
 
 end OSR.Rubi.S6_7_8

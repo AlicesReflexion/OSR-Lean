@@ -77,7 +77,7 @@ theorem rule24_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (hc' : Cos
     | ring1
 
 /-- The condition of `rule24_differentiable` is exact: if `rule24` holds, so does the condition. -/
-theorem rule24_differentiable_necessary (K : PowerCalc I P) (hc : CoshCalc I) (he : ∀ u,
+theorem rule24_differentiable_necessary (K : PowerCalc I P) (hc' : CoshCalc I) (he : ∀ u,
     I.fnDefined .arccosh u → -1 + u ≠ 0)
     (rd : ReadsDerivative I) (dd : ReadsDifferentiable I)
     (H : AntiderivSharedHoldsF I P "x" rule24.conditions rule24.body rule24.result rule24.integrals)
@@ -170,7 +170,7 @@ theorem listRule26_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (hc' :
 
 /-- The condition of `listRule26_differentiable` is exact: if `listRule26` holds, so does the
     condition. -/
-theorem listRule26_differentiable_necessary (K : PowerCalc I P) (hc : CoshCalc I) (he : ∀ u,
+theorem listRule26_differentiable_necessary (K : PowerCalc I P) (hc' : CoshCalc I) (he : ∀ u,
     I.fnDefined .arccosh u → -1 + u ≠ 0)
     (rd : ReadsDerivative I) (dd : ReadsDifferentiable I)
     (H : AntiderivSharedHoldsF I P "x" listRule26.conditions listRule26.body listRule26.result
