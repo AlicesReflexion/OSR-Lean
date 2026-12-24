@@ -2,6 +2,7 @@ module
 
 public import OSR.Toolkit.ExponentialInverseHyperbolic
 public import OSR.Toolkit.InverseSecantFunctions
+public import OSR.Toolkit.InverseSineFunctions
 
 @[expose] public section
 noncomputable section
@@ -15,9 +16,6 @@ where `√(-u²)` in RUBI's results has no value. Neither set contains an open s
 open Filter Topology
 namespace OSR.Toolkit
 open OSR.FractionalPower OSR.Calculus
-
-/-- `1 - u²`. -/
-abbrev oneSubSquare : Expr := .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow innerU (.int 2)))
 
 /-- `-u²`. -/
 abbrev negSquareU : Expr := .app2 .mul (.int (-1)) (.pow innerU (.int 2))
