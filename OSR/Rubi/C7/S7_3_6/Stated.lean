@@ -144,7 +144,7 @@ def rule48 : CRule where
   integrals := [("I1",(Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (.var "x") (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (-1))))) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (.int (1))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1))))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (2))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.var "x")) (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (-1))))) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.int (1)))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1)))))) (root (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (2)))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (2))) (.int (-1))))) (.int (2)))) (.int (-1)))))]
   substs := [("I1",(Toolkit.Statements.lp50HyperRules_mul (.int (1)) (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (-1)))))]
   independent := ["a", "n"]
-  conditions := [.int (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.int (1)))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1))))]
+  conditions := []
   priority := 6809
   description := "Rubi 7.3.6 cell 48 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#48", license := some "MIT"}]}
@@ -160,7 +160,7 @@ def rule49 : CRule where
   integrals := [("I1",(Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (.var "x") (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (-1))))) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (.int (1))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1))))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "x") (Toolkit.Statements.lp50HyperRules_add (.var "m") (.int (2)))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.var "x")) (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (-1))))) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.int (1)))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1)))))) (root (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (2)))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (2))) (.int (-1))))) (.int (2)))) (.int (-1)))))]
   substs := [("I1",(Toolkit.Statements.lp50HyperRules_mul (.int (1)) (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (-1)))))]
   independent := ["a", "m", "n"]
-  conditions := [.int (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.int (1)))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1)))), .int (.var "m")]
+  conditions := []
   priority := 6810
   description := "Rubi 7.3.6 cell 49 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#49", license := some "MIT"}]}
@@ -236,12 +236,8 @@ def rule61 : CRule where
   integrals := [("I1",(Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_add (.var "c") (Toolkit.Statements.lp50HyperRules_mul (.var "d") (.var "x"))) (Toolkit.Statements.lp50HyperRules_add (.var "p") (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.var "n")))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_add (.int (1)) (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (2)))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (2))) (.int (-1))))) (Toolkit.Statements.lp50HyperRules_mul (.var "n") (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1)))))) (Toolkit.Statements.lp50HyperRules_pow (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (2))) (.int (-1)))))]
   substs := [("I1",(Toolkit.Statements.lp50HyperRules_mul (.int (1)) (Toolkit.Statements.lp50HyperRules_pow (.var "x") (.int (-1)))))]
   independent := ["a", "c", "d", "n", "p"]
-  conditions := [.eq (Toolkit.Statements.lp50HyperRules_add (.var "c") (Toolkit.Statements.lp50HyperRules_mul (.var "a") (.var "d"))) (.int (0)), .int (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_add (.var "n") (Toolkit.Statements.lp50HyperRules_mul (.int (-1)) (.int (1)))) (Toolkit.Statements.lp50HyperRules_pow (.int (2)) (.int (-1)))), .int (Toolkit.Statements.lp50HyperRules_mul (.int (2)) (.var "p")),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.var "a") (.var "d"))) (.int 0),
+    .or (.int (.var "n")) (.gt (.var "c") (.int 0))]
   priority := 6822
   description := "Rubi 7.3.6 cell 61 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#61", license := some "MIT"}]}
@@ -837,8 +833,7 @@ def rule50 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.pow (.app2 .mul (.pow (.var "x") (.int 2)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["n", "a"]
-  conditions := [.nint (.var "n"),
-    .ne (.var "a") (.int 0)]
+  conditions := []
   priority := 207586
   description := "RUBI 7.3.3 #48"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:48" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#48"
@@ -852,10 +847,7 @@ def rule51 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.pow (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "n", "a"]
-  conditions := [.nint (.var "n"),
-    .int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := []
   priority := 207587
   description := "RUBI 7.3.3 #49"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:49" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#49"
@@ -906,12 +898,7 @@ def rule54 : CRule where
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "a") (.var "c")) (.var "d")) (.int 0),
     .int (.var "p"),
-    .int (.var "n"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "n")) (.gt (.var "d") (.int 0))]
   priority := 207590
   description := "Rubi 4.17.3.0 7.3.6 #54"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#54"
@@ -925,13 +912,8 @@ def rule55 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.var "d") (.int (-1))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.var "x") (.app2 .add (.var "p") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "c") (.int 2))) (.app2 .mul (.int (-1)) (.pow (.var "d") (.int 2)))) (.int 0),
-    .int (.var "p"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.int (.var "p"),
+    .ne (.var "d") (.int 0)]
   priority := 207591
   description := "Rubi 4.17.3.0 7.3.6 #55"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#55"
@@ -980,14 +962,7 @@ def rule58 : CRule where
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "a") (.var "c")) (.var "d")) (.int 0),
     .int (.var "p"),
-    .int (.var "n"),
-    .int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "n")) (.gt (.var "d") (.int 0))]
   priority := 207594
   description := "Rubi 4.17.3.0 7.3.6 #58"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#58"
@@ -1044,14 +1019,8 @@ def rule62 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.var "x")) (.pow (.var "c") (.int (-1))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .mul (.pow (.var "x") (.int 2)) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.or (.int (.var "p")) (.gt (.var "c") (.int 0)),
+    .ne (.var "c") (.int 0)]
   priority := 207598
   description := "RUBI 7.3.3 #57"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:57" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#57"
@@ -1066,15 +1035,7 @@ def rule63 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.var "a") (.var "d"))) (.int 0),
-    .int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .int (.var "m"),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "n")) (.gt (.var "c") (.int 0))]
   priority := 207599
   description := "Rubi 4.17.3.0 7.3.6 #63"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#63"
@@ -1088,16 +1049,8 @@ def rule64 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.var "x")) (.pow (.var "c") (.int (-1))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.or (.int (.var "p")) (.gt (.var "c") (.int 0)),
+    .ne (.var "c") (.int 0)]
   priority := 207600
   description := "RUBI 7.3.3 #58"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:58" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#58"
@@ -1111,15 +1064,8 @@ def rule65 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.var "x")) (.pow (.var "c") (.int (-1))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 2)))) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.or (.int (.var "p")) (.gt (.var "c") (.int 0)),
+    .ne (.var "c") (.int 0)]
   priority := 207601
   description := "RUBI 7.3.3 #59"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:59" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#59"
@@ -1302,14 +1248,7 @@ def rule78 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .or (.nint (.app2 .mul (.int 2) (.var "p"))) (.nint (.app2 .add (.var "p") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "p")) (.gt (.var "c") (.int 0))]
   priority := 207614
   description := "RUBI 7.3.3 #72"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:72" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#72"
@@ -1324,16 +1263,7 @@ def rule79 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .or (.nint (.app2 .mul (.int 2) (.var "p"))) (.nint (.app2 .add (.var "p") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))),
-    .int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "p")) (.gt (.var "c") (.int 0))]
   priority := 207615
   description := "RUBI 7.3.3 #73"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:73" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#73"
@@ -1348,15 +1278,7 @@ def rule80 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .or (.nint (.app2 .mul (.int 2) (.var "p"))) (.nint (.app2 .add (.var "p") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))),
-    .nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "p")) (.gt (.var "c") (.int 0))]
   priority := 207616
   description := "RUBI 7.3.3 #74"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:74" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#74"
