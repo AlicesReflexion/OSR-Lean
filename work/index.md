@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `c75d681e`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `9ce1fc3e`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -445,15 +445,7 @@ Generated from the status at `c75d681e`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_7.Proofs5](units/C5.S5_3_7.Proofs5.md) | 5.3.7 Miscellaneous inverse tangent | 12 | 3 / 4 / 5 | open |
 | [C5.S5_3_7.Proofs7](units/C5.S5_3_7.Proofs7.md) | 5.3.7 Miscellaneous inverse tangent | 1 | 0 / 0 / 1 | open |
 | [C5.S5_5_1.Proofs3](units/C5.S5_5_1.Proofs3.md) | 5.5.1 u (a+b arcsec(c x))^n | 2 | 0 / 0 / 2 | open |
-| [C7.S7_1_2.Proofs](units/C7.S7_1_2.Proofs.md) | 7.1.2 (d x)^m (a+b arcsinh(c x))^n | 1 | 0 / 1 / 0 | open |
-| [C7.S7_1_2.Proofs2](units/C7.S7_1_2.Proofs2.md) | 7.1.2 (d x)^m (a+b arcsinh(c x))^n | 1 | 0 / 0 / 1 | open |
-| [C7.S7_1_3.Proofs](units/C7.S7_1_3.Proofs.md) | 7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n | 9 | 2 / 4 / 3 | open |
-| [C7.S7_1_4.Proofs1](units/C7.S7_1_4.Proofs1.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 16 | 2 / 1 / 13 | open |
-| [C7.S7_1_4.Proofs2](units/C7.S7_1_4.Proofs2.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 0 / 1 / 0 | open |
-| [C7.S7_1_4.Proofs3](units/C7.S7_1_4.Proofs3.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 0 / 1 / 0 | open |
-| [C7.S7_1_4.Proofs7](units/C7.S7_1_4.Proofs7.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 0 / 0 / 1 | open |
-| [C7.S7_1_5.Proofs1](units/C7.S7_1_5.Proofs1.md) | 7.1.5 u (a+b arcsinh(c x))^n | 7 | 2 / 5 / 0 | open |
-| [C7.S7_1_6.Proofs](units/C7.S7_1_6.Proofs.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 6 | 0 / 4 / 2 | open |
+| [C7.S7_1_3.Proofs](units/C7.S7_1_3.Proofs.md) | 7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 1 / 0 / 0 | open |
 | [C7.S7_1_6.Proofs5](units/C7.S7_1_6.Proofs5.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 2 | 0 / 0 / 2 | open |
 | [C7.S7_2_2.Proofs2](units/C7.S7_2_2.Proofs2.md) | 7.2.2 (d x)^m (a+b arccosh(c x))^n | 1 | 0 / 0 / 1 | open |
 | [C7.S7_2_3.Proofs](units/C7.S7_2_3.Proofs.md) | 7.2.3 (d+e x^2)^p (a+b arccosh(c x))^n | 14 | 3 / 3 / 8 | open |
