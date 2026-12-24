@@ -204,12 +204,18 @@ theorem Laws.take_constant (L : Laws I P) {U k D p : 𝕜} (hk : (∃ j : ℤ, p
 
 /-- A power of `k (a + z) (a - z)` for `a > 0`. -/
 theorem Laws.take_conjugates (L : Laws I P) (J : PowerIdentities I P) {U k D E a z p : 𝕜}
-    (ha : I.lt 0 a) (h1 : D = a + z) (h2 : E = a - z) (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
+    (ha : (∃ j : ℤ, p = j) ∨ I.lt 0 a) (h1 : D = a + z) (h2 : E = a - z) (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
     (e : U = k * (D * E)) (hU : P.powDefined U p) (hD : P.powDefined D p)
     (hE : P.powDefined E p) :
     P.powDefined k p ∧ P.pow U p = P.pow k p * (P.pow D p * P.pow E p) := by
   subst h1 h2
-  obtain ⟨m1, m2⟩ := J.conj a z p ha hD hE
+  obtain ⟨m1, m2⟩ : P.powDefined ((a + z) * (a - z)) p ∧
+      P.pow ((a + z) * (a - z)) p = P.pow (a + z) p * P.pow (a - z) p := by
+    rcases ha with ⟨j, rfl⟩ | ha
+    · have h0 := mul_ne_zero (L.pow.ne_zero _ _ hD) (L.pow.ne_zero _ _ hE)
+      have h1 := L.pow.int_defined _ j h0
+      exact ⟨h1, (L.alg.mul_base _ _ _ (.inl ⟨j, rfl⟩) h1 hE).2⟩
+    · exact J.conj a z p ha hD hE
   rw [← m2]
   exact L.take_constant hk e hU m1
 
