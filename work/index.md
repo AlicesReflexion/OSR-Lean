@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `bd783ee9`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `543613ca`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -533,14 +533,6 @@ Generated from the status at `bd783ee9`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_5_2.Proofs2](units/C5.S5_5_2.Proofs2.md) | 5.5.2 Miscellaneous inverse secant | 4 | 0 / 4 / 0 | open |
 | [C5.S5_5_2.Proofs3](units/C5.S5_5_2.Proofs3.md) | 5.5.2 Miscellaneous inverse secant | 4 | 0 / 4 / 0 | open |
 | [C5.S5_5_2.Proofs4](units/C5.S5_5_2.Proofs4.md) | 5.5.2 Miscellaneous inverse secant | 2 | 0 / 2 / 0 | open |
-| [C6.S6_7_7.Proofs1](units/C6.S6_7_7.Proofs1.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 1 | 1 / 0 / 0 | open |
-| [C6.S6_7_7.Proofs2](units/C6.S6_7_7.Proofs2.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 2 | 1 / 1 / 0 | open |
-| [C6.S6_7_7.Proofs5](units/C6.S6_7_7.Proofs5.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 1 | 0 / 1 / 0 | open |
-| [C6.S6_7_8.Proofs1](units/C6.S6_7_8.Proofs1.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C6.S6_7_9.Proofs1](units/C6.S6_7_9.Proofs1.md) | 6.7.9 Active hyperbolic functions | 8 | 1 / 0 / 7 | open |
-| [C6.S6_7_9.Proofs2](units/C6.S6_7_9.Proofs2.md) | 6.7.9 Active hyperbolic functions | 10 | 0 / 2 / 8 | open |
-| [C6.S6_7_9.Proofs3](units/C6.S6_7_9.Proofs3.md) | 6.7.9 Active hyperbolic functions | 4 | 2 / 2 / 0 | open |
-| [C6.S6_7_9.Proofs4](units/C6.S6_7_9.Proofs4.md) | 6.7.9 Active hyperbolic functions | 10 | 8 / 2 / 0 | open |
 | [C7.S7_1_2.Proofs](units/C7.S7_1_2.Proofs.md) | 7.1.2 (d x)^m (a+b arcsinh(c x))^n | 1 | 0 / 1 / 0 | open |
 | [C7.S7_1_2.Proofs2](units/C7.S7_1_2.Proofs2.md) | 7.1.2 (d x)^m (a+b arcsinh(c x))^n | 1 | 0 / 0 / 1 | open |
 | [C7.S7_1_3.Proofs](units/C7.S7_1_3.Proofs.md) | 7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n | 9 | 2 / 4 / 3 | open |
