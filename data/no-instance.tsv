@@ -140,19 +140,8 @@ integration.release4173_4_7_9_r100	real	The conditions say a^2 + b^2 = 0 and a i
 integration.release4173_4_7_9_r100_nondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_5_3_3_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_5_3_3_r2	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_4_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_4_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_4_r2	real	The conditions say c^2*d^2 + e^2 = 0, so e = 0 and c = 0 or d = 0. The integrand divides by c*x or by c, and by d + e*x, so one of its denominators is 0.
 integration.rubi_5_3_4_r3	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_4_r4	real	The conditions say c^2*d^2 + e^2 = 0, so e = 0 and c = 0 or d = 0. The integrand divides by c*x or by c, and by d + e*x, so one of its denominators is 0.
-integration.release4173_5_3_4_r6	real	The conditions say c^2*d^2 + e^2 = 0, so e = 0 and c = 0 or d = 0. The integrand divides by c*x or by c, and by d + e*x, so one of its denominators is 0.
-integration.release4173_5_3_4_r127	real	The conditions say c^2*f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_4_r115	real	The conditions say c^2*f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_4_r116	real	The conditions say c^2*f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_4_r9	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_4_r10	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_4_r150	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_4_r151	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.release4173_5_3_4_r4	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.release4173_5_3_6_r7	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.release4173_5_3_6_r7_nondegenerate	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.source_5_3_7_r51	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.

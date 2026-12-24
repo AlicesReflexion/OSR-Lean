@@ -2772,19 +2772,17 @@ def rule128 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.int 1))) (.app1 .ln (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "g")) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "f", "g", "d", "e"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "f") (.int 2))) (.pow (.var "g") (.int 2))) (.int 0),
+  conditions := [.eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
+    .or (.ne (.var "g") (.int 0)) (.gt (.var "f") (.int 0))]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))), (.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206298
   description := "RUBI 5.3.4 #116"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:116" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#116"
+
+/-- The heads `rule128` uses, with their registered meanings. -/
+noncomputable def rule128.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.4 #126 -/
 def rule138 : CRule where

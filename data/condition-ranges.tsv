@@ -4520,6 +4520,8 @@ integration.release4173_5_3_4_r127	*	-	-	sufficient
 integration.rubi_5_3_4_r115	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r115	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; NeQ[c, 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1. The relation between c, f, and g is not needed. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.rubi_5_3_4_r115	*	-	-	sufficient	
+integration.rubi_5_3_4_r116	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	The rule as RUBI prints it is false for general parameters, since its two terms have the wrong sign. The conditions are those that the variant integration.rubi_5_3_4_r116_corrected needs: RUBI's tests only choose between rules, and the relation between c, f, and g is not needed, so the variant has real cases.
+integration.rubi_5_3_4_r116	*	-	-	-	
 integration.rubi_5_3_4_r134	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r134	all	Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.rubi_5_3_4_r134	*	-	-	sufficient	

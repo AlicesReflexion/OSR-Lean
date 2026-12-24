@@ -481,8 +481,8 @@ _LN_ARCTAN_BODIES = [
     ]),
     ([_LN_SQUARE, _SQUARE], [f"rubi:{_534}:{n}" for n in (134, 136, 142)]),
     ([_LN_SQUARE, _SQUARE_INVERSE], [f"rubi@{RELEASE}:{_534}.m:{n}" for n in (147, 155, 161)]),
-    ([_LN_SQUARE, "Multiply[Power[c, 2], Power[x, 2]]", _SQUARE_INVERSE], [f"rubi:{_534}:137"]),
     (["Add[f, Multiply[g, x]]", _SQUARE], [f"rubi@{RELEASE}:{_534}.m:127", f"rubi:{_534}:115"]),
+    (["Add[f, Multiply[g, x]]", _SQUARE_INVERSE], [f"rubi:{_534}:116"]),
 ]
 _SHIFTED = ("Multiply[2, c, Add[d, Multiply[e, x]], "
             "Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]")
@@ -1514,6 +1514,14 @@ BRANCH_CUTS = {
         "can have one there.", _NO_POWER) for r, n in (("rubi", ":33"), (f"rubi@{RELEASE}", ".m:35"))},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_ARCTAN_BODIES for rule in rules},
+    f"rubi:{_534}:137": (
+        [], [_LN_SQUARE, "Multiply[Power[c, 2], Power[x, 2]]", _SQUARE_INVERSE],
+        "ln(z) has a value where z is a negative real number, and arctan(z) where 1 + z^2 is one, but they are not continuous "
+        "there. The integrand contains ln(f + g x^2) and arctan(1/(c x)), and the second new integral ln(c^2 x^2).",
+        " On the first and the last cut the integrand itself jumps, and on the second one the second new integrand does "
+        "(checked numerically at 12 random points of each cut, not proved in Lean). Over ℂ, a function that is not continuous "
+        "at a point has no antiderivative near it (proved in Lean: no_antiderivative_of_not_continuousAt in "
+        "OSR/Toolkit/JumpNoAntiderivative.lean), so the exclusion is necessary for general parameters."),
     **{f"{r}:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p{m}:1":
        (*[["Add[1, Multiply[Multiply[b, Power[Power[F, Multiply[g, Add[e, Multiply[f, x]]]], n]], Power[a, -1]]]"]] * 2,
         "the result contains the logarithm of 1 + b (F^(g (e + f x)))^n/a, which has no value over R and is not continuous "

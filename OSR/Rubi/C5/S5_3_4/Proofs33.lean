@@ -52,14 +52,7 @@ theorem hasDerivAt_ln_quadratic (lc : LogCalc I) {f g t : 𝕜} (h : I.lnDefined
 /-- `RUBI`'s rule with the other sign: the derivative of `arccot(c x)` is `-c/(1 + c² x²)`. -/
 def rule128_corrected : CRule := {rule128 with
   id := rule128.id ++ "_corrected"
-  legacyId := none
-  result := (.app2 .add (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.int 1))) (.app1 .ln (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "g") (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
-  conditions := [.eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")),
-    .ne (.app2 .add (.var "p") (.int 1)) (.int 0),
-    .ne (.var "b") (.int 0),
-    .or (.ne (.var "g") (.int 0)) (.gt (.var "f") (.int 0))]
-  offCutComplex := [.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x")),
-    .app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2))]}
+  result := (.app2 .add (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.int 1))) (.app1 .ln (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "g") (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))}
 
 /-- The heads that rule128_corrected may use. -/
 def rule128_corrected.heads : List HeadSem := []

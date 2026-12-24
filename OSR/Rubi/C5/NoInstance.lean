@@ -47,44 +47,12 @@ end OSR.Rubi.S5_3_3
 
 namespace OSR.Rubi.S5_3_4
 
-theorem rule1_no_real_instance : rule1.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 8) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem rule1_listRule1_no_real_instance : rule1_listRule1.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 8) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem rule2_no_real_instance : rule2.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  simp only [rule2, CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hv
-  have e0 : env "e" = 0 := by nlinarith [sq_nonneg (env "c"*env "d"), sq_nonneg (env "e")]
-  have cd : env "c"*env "d" = 0 := by nlinarith [sq_nonneg (env "c"*env "d"), sq_nonneg (env "e")]
-  rcases mul_eq_zero.1 cd with h | h <;> simp [intValue?_eq, Interp.real, Interp.withExt, h, e0] at hv
-
 theorem rule3_no_real_instance : rule3.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 6) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 1) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
@@ -92,96 +60,10 @@ theorem rule3_no_real_instance : rule3.NoRealInstance [] := by
 
 theorem rule4_no_real_instance : rule4.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  simp only [rule4, CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hv
-  have e0 : env "e" = 0 := by nlinarith [sq_nonneg (env "c"*env "d"), sq_nonneg (env "e")]
-  have cd : env "c"*env "d" = 0 := by nlinarith [sq_nonneg (env "c"*env "d"), sq_nonneg (env "e")]
-  rcases mul_eq_zero.1 cd with h | h <;> simp [intValue?_eq, Interp.real, Interp.withExt, h, e0] at hv
-
-theorem rule6_no_real_instance : rule6.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  simp only [rule6, CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hv
-  have e0 : env "e" = 0 := by nlinarith [sq_nonneg (env "c"*env "d"), sq_nonneg (env "e")]
-  have cd : env "c"*env "d" = 0 := by nlinarith [sq_nonneg (env "c"*env "d"), sq_nonneg (env "e")]
-  rcases mul_eq_zero.1 cd with h | h <;> simp [intValue?_eq, Interp.real, Interp.withExt, h, e0] at hv
-
-theorem rule127_no_real_instance : rule127.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 3) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_g := hc _ (List.mem_of_getElem? (i := 7) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_g
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_g
-  have k : 0 < env "c"^2*env "f"^2+env "g"^2 := by positivity
-  linarith
-
-theorem rule127_listRule115_no_real_instance : rule127_listRule115.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 3) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_g := hc _ (List.mem_of_getElem? (i := 7) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_g
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_g
-  have k : 0 < env "c"^2*env "f"^2+env "g"^2 := by positivity
-  linarith
-
-theorem rule128_no_real_instance : rule128.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 3) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_g := hc _ (List.mem_of_getElem? (i := 7) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_g
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_g
-  have k : 0 < env "c"^2*env "f"^2+env "g"^2 := by positivity
-  linarith
-
-theorem rule9_no_real_instance : rule9.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 12) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem rule10_no_real_instance : rule10.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 12) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem listRule150_no_real_instance : listRule150.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 12) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem listRule151_no_real_instance : listRule151.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 12) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 1) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
