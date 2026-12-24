@@ -26,15 +26,14 @@ def rule5 : CRule where
   integrals := [("I1", (.fn "Px" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))))]
   priority := 207202
   description := "Rubi 4.17.3.0 7.2.5 #5"
   provenance := release "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#5"
 
 /-- The heads `rule5` uses, with their registered meanings. -/
-noncomputable def rule5.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
+noncomputable def rule5.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.2.5 #5 -/
 def rule7 : CRule where
@@ -61,17 +60,14 @@ def rule8 : CRule where
   integrals := [("I1", (.app2 .mul (.fn "Px" (.args [(.var "x")])) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["d", "e", "m", "a", "b", "c"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))))]
   priority := 207204
   description := "Rubi 4.17.3.0 7.2.5 #8"
   provenance := release "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#8"
 
 /-- The heads `rule8` uses, with their registered meanings. -/
-noncomputable def rule8.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
+noncomputable def rule8.heads : List OSR.HeadSem := []
 
 /-- Rubi 4.17.3.0 7.2.5 #9 -/
 def rule9 : CRule where
@@ -283,8 +279,8 @@ def rule27 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))))]
   priority := 207223
   description := "Rubi 4.17.3.0 7.2.5 #27"
   provenance := release "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#27"
@@ -342,15 +338,14 @@ def listRule23 : CRule where
   integrals := [("I1", (.fn "Px" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))))]
   priority := 207231
   description := "RUBI 7.2.5 #23"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:23" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#23"
 
 /-- The heads `listRule23` uses, with their registered meanings. -/
-noncomputable def listRule23.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
+noncomputable def listRule23.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.2.5 #24 -/
 def listRule24 : CRule where
@@ -361,17 +356,14 @@ def listRule24 : CRule where
   integrals := [("I1", (.app2 .mul (.fn "Px" (.args [(.var "x")])) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["d", "e", "m", "a", "b", "c"]
-  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Px" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))))]
   priority := 207232
   description := "RUBI 7.2.5 #24"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:24" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#24"
 
 /-- The heads `listRule24` uses, with their registered meanings. -/
-noncomputable def listRule24.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
+noncomputable def listRule24.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.2.5 #25 -/
 def listRule25 : CRule where
@@ -494,8 +486,8 @@ def listRule29 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))))]
   priority := 207237
   description := "RUBI 7.2.5 #29"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:29" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#29"

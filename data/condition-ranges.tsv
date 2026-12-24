@@ -4264,3 +4264,21 @@ integration.rubi_7_2_5_r18	*	-	sufficient	sufficient
 integration.rubi_7_2_5_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_2_5_r11	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The formula holds for every p that is not an integer. For an integer p the integrand can have a value where the square roots have none.
 integration.rubi_7_2_5_r11	*	-	sufficient	sufficient	
+integration.release4173_7_2_5_r5	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_2_5_r5	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for polynomials. Where arccosh(c x) has a value near x, c is not 0.
+integration.release4173_7_2_5_r5	*	-	-	sufficient	
+integration.release4173_7_2_5_r8	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_2_5_r8	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for polynomials. Where arccosh(c x) has a value near x, c is not 0.
+integration.release4173_7_2_5_r8	*	-	-	sufficient	
+integration.rubi_7_2_5_r23	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_5_r23	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for polynomials. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_5_r23	*	-	-	sufficient	
+integration.rubi_7_2_5_r24	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_5_r24	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for polynomials. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_5_r24	*	-	-	sufficient	
+integration.release4173_7_2_5_r27	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_2_5_r27	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for those without inverse functions. Where arccosh(c x) has a value near x, c is not 0.
+integration.release4173_7_2_5_r27	*	-	-	sufficient	
+integration.rubi_7_2_5_r29	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_5_r29	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for those without inverse functions. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_5_r29	*	-	-	sufficient	

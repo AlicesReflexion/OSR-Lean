@@ -1585,6 +1585,12 @@ BRANCH_CUTS = {
            [], ["Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]"],
            "Sqrt[1 - c^2 x^2], Hypergeometric2F1, and HypergeometricPFQ in the result have branch cuts where "
            "c^2 x^2 is a real number of at least 1, and the integrand has a value there.") for n in (34, 35)},
+    **{f"{source}/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n{n}": (
+           [], ["Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]"],
+           "Sqrt[1 - c^2 x^2] in the result has a branch cut where c^2 x^2 is a real number of at least 1, and "
+           "the integrand has a value there.")
+       for source, numbers in ((f"rubi@{RELEASE}:7 Inverse hyperbolic functions", (".m:5", ".m:8", ".m:27")),
+                               ("rubi:7 Inverse hyperbolic functions", (":23", ":24", ":29"))) for n in numbers},
     "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
         ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
