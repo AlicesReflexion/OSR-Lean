@@ -22,8 +22,11 @@ def rule84_off_cut : CRule := {rule84 with
   conditions := [.int (.var "m"), .ne (.var "f") (.int 0)]
   offCutComplex := [.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))]}
 
-theorem rule84_off_cut_v2fractional_complex : CRule.HoldsFX [] rule84_off_cut .complex :=
-  holdsFX_offCut_cutAway (by decide) (by simp [Supported])
+def rule84_off_cut.heads : List OSR.HeadSem := []
+
+theorem rule84_off_cut_v2fractional_complex :
+    CRule.HoldsFX rule84_off_cut.heads rule84_off_cut .complex :=
+  holdsFX_offCut_cutAway (by decide) (by simp [Supported, rule84_off_cut.heads])
     (fun E _ => cutThin_of_varies fun env hcs t _ e he => by
       obtain rfl := List.mem_singleton.1 he
       refine ⟨.of_forall fun v => by simp [DefinedF], (varies_sin (env "e")

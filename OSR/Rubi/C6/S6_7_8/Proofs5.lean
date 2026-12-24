@@ -50,8 +50,11 @@ def rule3_off_cut : CRule := {rule3 with
   conditions := rule3.conditions ++ [.ne (.var "c") (.int 0), .ne (.var "n") (.int 0)]
   offCutComplex := [.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))]}
 
-theorem rule3_off_cut_v2fractional_complex : CRule.HoldsFX [] rule3_off_cut .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported])
+def rule3_off_cut.heads : List OSR.HeadSem := []
+
+theorem rule3_off_cut_v2fractional_complex :
+    CRule.HoldsFX rule3_off_cut.heads rule3_off_cut .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule3_off_cut.heads])
     (fun _ _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule3_off_cut])
       (by simp [rule3_off_cut]) (by decide) (by decide))
     fun E _ => (rule3_reduction (Laws.offLog E) (LogCalc.offLog E)).plain fun _ h =>
@@ -91,8 +94,11 @@ def rule4_off_cut : CRule := {rule4 with
   conditions := rule4.conditions ++ [.ne (.var "c") (.int 0), .ne (.var "n") (.int 0)]
   offCutComplex := [.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))]}
 
-theorem rule4_off_cut_v2fractional_complex : CRule.HoldsFX [] rule4_off_cut .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported])
+def rule4_off_cut.heads : List OSR.HeadSem := []
+
+theorem rule4_off_cut_v2fractional_complex :
+    CRule.HoldsFX rule4_off_cut.heads rule4_off_cut .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule4_off_cut.heads])
     (fun _ _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule4_off_cut])
       (by simp [rule4_off_cut]) (by decide) (by decide))
     fun E _ => (rule4_reduction (Laws.offLog E) (LogCalc.offLog E)).plain fun _ h =>

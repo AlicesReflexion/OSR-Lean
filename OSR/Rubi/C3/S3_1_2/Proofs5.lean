@@ -22,8 +22,11 @@ def rule11_off_cut : CRule := {rule11 with
   conditions := []
   offCutComplex := [.var "x"]}
 
-theorem rule11_off_cut_v2fractional_complex : CRule.HoldsFX [] rule11_off_cut .complex :=
-  holdsFX_offCut_cutAway (by decide) (by simp [Supported])
+def rule11_off_cut.heads : List OSR.HeadSem := []
+
+theorem rule11_off_cut_v2fractional_complex :
+    CRule.HoldsFX rule11_off_cut.heads rule11_off_cut .complex :=
+  holdsFX_offCut_cutAway (by decide) (by simp [Supported, rule11_off_cut.heads])
     (fun _ _ => cutThin_of_moves (by decide)) (fun _ _ e he => by
       obtain rfl := List.mem_singleton.1 he
       trivial)
