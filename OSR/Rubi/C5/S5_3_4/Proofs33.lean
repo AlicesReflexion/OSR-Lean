@@ -318,7 +318,7 @@ theorem rule128_corrected_v2fractional_complex : CRule.HoldsFX rule128_corrected
     (fun E _ => cutThin_cons (fun env _ => cutThin_arccot (by decide) env (by simp)) fun env hc t hF =>
       thin_linear (by decide) (by
         have hc := (Laws.complexWith E).conds hc
-        simp only [rule128_corrected] at hc
+        simp only [rule128_corrected, rule128] at hc
         read_rule at hc
         exact hc.2.2.2) hF)
     fun E _ => rule128_corrected_by_parts (Laws.offLog E) (ArctanCalc.offLog E) (LogCalc.offLog E)
