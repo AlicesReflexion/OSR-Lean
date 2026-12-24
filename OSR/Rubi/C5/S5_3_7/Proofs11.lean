@@ -24,6 +24,7 @@ Without it: the printed result contains ln(x), which has no value over ℝ where
 although the integrand has one. -/
 def rule16_corrected : CRule := {rule16 with
   id := rule16.id ++ "_corrected"
+  offCutComplex := []
   result := (.app2 .add (.app2 .mul (.app1 .arctan (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1)))) (.app1 .ln (.app1 .abs (.var "x")))) (.app2 .mul (.var "c") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app1 .abs (.var "x"))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]}
 
@@ -80,6 +81,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 x/√(a + b x²))), which has no value over ℝ where x/c is negative, although the integrand has one. -/
 def rule19_corrected : CRule := {rule19 with
   id := rule19.id ++ "_corrected"
+  offCutComplex := []
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "c") (.int (-1)))) (.app1 .ln (.app1 .abs
     (.app1 .arctan (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add
       (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))))))}
