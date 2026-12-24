@@ -74,7 +74,7 @@ def rule10 : CRule where
 /-- The heads `rule10` uses, with their registered meanings. -/
 noncomputable def rule10.heads : List OSR.HeadSem := [OSR.Heads.fresnelS, OSR.Heads.fresnelC]
 
-/-- RUBI 5.1.6 #10 for `b > 0`. -/
+/-- RUBI 5.1.6 #10 where the square root of `b` has a value and is not 0. -/
 def rule10_nondegenerate : CRule where
   id := "integration.rubi_5_1_6_r10_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:10"
   shape := .antideriv; x := "x"
@@ -83,7 +83,7 @@ def rule10_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 206081
   description := "RUBI 5.1.6 #10"
@@ -109,7 +109,7 @@ def rule11 : CRule where
 /-- The heads `rule11` uses, with their registered meanings. -/
 noncomputable def rule11.heads : List OSR.HeadSem := [OSR.Heads.fresnelS, OSR.Heads.fresnelC]
 
-/-- RUBI 5.1.6 #11 for `b > 0`. -/
+/-- RUBI 5.1.6 #11 where the square root of `b` has a value and is not 0. -/
 def rule11_nondegenerate : CRule where
   id := "integration.rubi_5_1_6_r11_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:11"
   shape := .antideriv; x := "x"
@@ -118,7 +118,7 @@ def rule11_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 206082
   description := "RUBI 5.1.6 #11"
@@ -183,7 +183,7 @@ def rule18 : CRule where
 /-- The heads `rule18` uses, with their registered meanings. -/
 noncomputable def rule18.heads : List OSR.HeadSem := [OSR.Heads.fresnelS, OSR.Heads.fresnelC]
 
-/-- RUBI 5.1.6 #18 for `b > 0`. -/
+/-- RUBI 5.1.6 #18 where the square root of `b` has a value and is not 0. -/
 def rule18_nondegenerate : CRule where
   id := "integration.rubi_5_1_6_r18_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:18"
   shape := .antideriv; x := "x"
@@ -192,7 +192,7 @@ def rule18_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 206089
   description := "RUBI 5.1.6 #18"
@@ -218,7 +218,7 @@ def rule19 : CRule where
 /-- The heads `rule19` uses, with their registered meanings. -/
 noncomputable def rule19.heads : List OSR.HeadSem := [OSR.Heads.fresnelS, OSR.Heads.fresnelC]
 
-/-- RUBI 5.1.6 #19 for `b > 0`. -/
+/-- RUBI 5.1.6 #19 where the square root of `b` has a value and is not 0. -/
 def rule19_nondegenerate : CRule where
   id := "integration.rubi_5_1_6_r19_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:19"
   shape := .antideriv; x := "x"
@@ -227,7 +227,7 @@ def rule19_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 206090
   description := "RUBI 5.1.6 #19"
@@ -292,7 +292,7 @@ def rule21 : CRule where
 /-- The heads `rule21` uses, with their registered meanings. -/
 noncomputable def rule21.heads : List OSR.HeadSem := [OSR.Heads.fresnelS, OSR.Heads.fresnelC]
 
-/-- RUBI 5.1.6 #21 for `b > 0`. -/
+/-- RUBI 5.1.6 #21 where the square root of `b` has a value and is not 0. -/
 def rule21_nondegenerate : CRule where
   id := "integration.rubi_5_1_6_r21_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:21"
   shape := .antideriv; x := "x"
@@ -301,7 +301,7 @@ def rule21_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 206092
   description := "RUBI 5.1.6 #21"
@@ -327,7 +327,7 @@ def rule22 : CRule where
 /-- The heads `rule22` uses, with their registered meanings. -/
 noncomputable def rule22.heads : List OSR.HeadSem := [OSR.Heads.fresnelS, OSR.Heads.fresnelC]
 
-/-- RUBI 5.1.6 #22 for `b > 0`. -/
+/-- RUBI 5.1.6 #22 where the square root of `b` has a value and is not 0. -/
 def rule22_nondegenerate : CRule where
   id := "integration.rubi_5_1_6_r22_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:22"
   shape := .antideriv; x := "x"
@@ -336,7 +336,7 @@ def rule22_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 206093
   description := "RUBI 5.1.6 #22"

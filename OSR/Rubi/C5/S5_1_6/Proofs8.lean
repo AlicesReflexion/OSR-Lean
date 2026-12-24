@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C5.S5_1_6.Stated3
 public import OSR.Toolkit.HalfAngles
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitCoefficient
 
 @[expose] public section
 noncomputable section
@@ -20,7 +21,8 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
   {GS GC : 𝕜 → 𝕜}
 
 /-- RUBI 5.1.6 #10 with the added condition, in any interpretation with these laws. -/
-theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hS : IsFresnelS I
+theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hS : IsFresnelS I
     GS) (hC : IsFresnelC I GC) :
     rule10_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -29,17 +31,18 @@ theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     hS.dom, hC.head, hC.dom, C.sign.pi_ne, h02, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨ha, hr⟩, hv⟩ := hF
   have H := C.arccos_one hv.self_of_nhds hd ha
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccos (1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
   simp only [← hθ] at *
   have hu := H.u_ne C hb0 (neg_ne_zero.2 one_ne_zero) hr
-  have hbi := C.pos.inv _ hb
-  have c1 := C.root_pos _ hbi
-  have c2 := C.root_pos _ (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))
-  have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos hbi)
+  have hbi := S.inv _ hb
+  have c1 := S.root hbi
+  have c2 := S.root (S.mul_right (C.pos.inv _ C.pi_pos) hbi)
+  have c3 := S.root (S.mul C.pi_pos hbi).1
   have k1 : I.root I.pi 2 * I.root (b⁻¹ * I.pi⁻¹) 2 = I.root b⁻¹ 2 := by
-    rw [← C.root_mul _ _ C.pi_pos (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))]
+    rw [← (S.mul C.pi_pos (S.mul_right (C.pos.inv _ C.pi_pos) hbi)).2]
     congr 1
     have := C.sign.pi_ne
     field_simp
@@ -74,7 +77,7 @@ theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule10_nondegenerate_v2fractional_real : CRule.HoldsFX rule10_nondegenerate.heads
     rule10_nondegenerate .real :=
   ⟨by simp [Supported, rule10_nondegenerate.heads, rule10.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsFresnelS.real (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)
       (IsFresnelC.real (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)⟩
 
@@ -82,12 +85,13 @@ theorem rule10_nondegenerate_v2fractional_real : CRule.HoldsFX rule10_nondegener
 theorem rule10_nondegenerate_v2fractional_complex : CRule.HoldsFX rule10_nondegenerate.heads
     rule10_nondegenerate .complex :=
   ⟨by simp [Supported, rule10_nondegenerate.heads, rule10.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsFresnelS.complex (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)
       (IsFresnelC.complex (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)⟩
 
 /-- RUBI 5.1.6 #11 with the added condition, in any interpretation with these laws. -/
-theorem rule11_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hS : IsFresnelS I
+theorem rule11_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hS : IsFresnelS I
     GS) (hC : IsFresnelC I GC) :
     rule11_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -97,17 +101,18 @@ theorem rule11_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
   generalize env "a" = a, env "b" = b, env "d" = d at *
   simp only [mul_comm (2 : 𝕜)⁻¹ (I.fn _ _)]
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨ha, hr⟩, hv⟩ := hF
   have H := C.arccos_neg_one hv.self_of_nhds hd ha
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccos (-1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
   simp only [← hθ] at *
   have hu := H.u_ne C hb0 (neg_ne_zero.2 one_ne_zero) hr
-  have hbi := C.pos.inv _ hb
-  have c1 := C.root_pos _ hbi
-  have c2 := C.root_pos _ (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))
-  have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos hbi)
+  have hbi := S.inv _ hb
+  have c1 := S.root hbi
+  have c2 := S.root (S.mul_right (C.pos.inv _ C.pi_pos) hbi)
+  have c3 := S.root (S.mul C.pi_pos hbi).1
   have k1 : I.root I.pi 2 * I.root (b⁻¹ * I.pi⁻¹) 2 = I.root b⁻¹ 2 := by
-    rw [← C.root_mul _ _ C.pi_pos (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))]
+    rw [← (S.mul C.pi_pos (S.mul_right (C.pos.inv _ C.pi_pos) hbi)).2]
     congr 1
     have := C.sign.pi_ne
     field_simp
@@ -142,7 +147,7 @@ theorem rule11_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule11_nondegenerate_v2fractional_real : CRule.HoldsFX rule11_nondegenerate.heads
     rule11_nondegenerate .real :=
   ⟨by simp [Supported, rule11_nondegenerate.heads, rule11.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule11_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule11_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsFresnelS.real (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)
       (IsFresnelC.real (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)⟩
 
@@ -150,12 +155,13 @@ theorem rule11_nondegenerate_v2fractional_real : CRule.HoldsFX rule11_nondegener
 theorem rule11_nondegenerate_v2fractional_complex : CRule.HoldsFX rule11_nondegenerate.heads
     rule11_nondegenerate .complex :=
   ⟨by simp [Supported, rule11_nondegenerate.heads, rule11.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule11_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule11_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsFresnelS.complex (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)
       (IsFresnelC.complex (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)⟩
 
 /-- RUBI 5.1.6 #18 with the added condition, in any interpretation with these laws. -/
-theorem rule18_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hS : IsFresnelS I
+theorem rule18_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hS : IsFresnelS I
     GS) (hC : IsFresnelC I GC) :
     rule18_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -164,6 +170,7 @@ theorem rule18_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     hS.dom, hC.head, hC.dom, C.sign.pi_ne, h02, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨⟨ha, hr⟩, hi⟩, hv⟩ := hF
   have H := C.arccos_one hv.self_of_nhds hd ha
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccos (1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
@@ -174,18 +181,18 @@ theorem rule18_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     have := C.inv.root_sq _ h1
     rw [h0] at this
     exact h2 (h0 ▸ (pow_eq_zero_iff two_ne_zero).1 this)
-  have hbi := C.pos.inv _ hb
-  have c1 := C.root_pos _ hbi
-  have c2 := C.root_pos _ (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))
-  have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos hbi)
+  have hbi := S.inv _ hb
+  have c1 := S.root hbi
+  have c2 := S.root (S.mul_right (C.pos.inv _ C.pi_pos) hbi)
+  have c3 := S.root (S.mul C.pi_pos hbi).1
   have k1 : I.root I.pi 2 * I.root (b⁻¹ * I.pi⁻¹) 2 = I.root b⁻¹ 2 := by
-    rw [← C.root_mul _ _ C.pi_pos (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))]
+    rw [← (S.mul C.pi_pos (S.mul_right (C.pos.inv _ C.pi_pos) hbi)).2]
     congr 1
     have := C.sign.pi_ne
     field_simp
   have k2 := C.inv.root_sq _ c1.1
   have k3 := C.inv.root_sq _ c2.1
-  have k4 := C.root_mul _ _ C.pi_pos hbi
+  have k4 := (S.mul C.pi_pos hbi).2
   have hpi := C.sign.rootPi
   have hpi1 := C.sign.rootPi_ne
   refine ⟨?_, ?_⟩
@@ -212,7 +219,7 @@ theorem rule18_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule18_nondegenerate_v2fractional_real : CRule.HoldsFX rule18_nondegenerate.heads
     rule18_nondegenerate .real :=
   ⟨by simp [Supported, rule18_nondegenerate.heads, rule18.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule18_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule18_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsFresnelS.real (by simp [rule18_nondegenerate.heads, rule18.heads]) hE)
       (IsFresnelC.real (by simp [rule18_nondegenerate.heads, rule18.heads]) hE)⟩
 
@@ -220,12 +227,13 @@ theorem rule18_nondegenerate_v2fractional_real : CRule.HoldsFX rule18_nondegener
 theorem rule18_nondegenerate_v2fractional_complex : CRule.HoldsFX rule18_nondegenerate.heads
     rule18_nondegenerate .complex :=
   ⟨by simp [Supported, rule18_nondegenerate.heads, rule18.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule18_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule18_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsFresnelS.complex (by simp [rule18_nondegenerate.heads, rule18.heads]) hE)
       (IsFresnelC.complex (by simp [rule18_nondegenerate.heads, rule18.heads]) hE)⟩
 
 /-- RUBI 5.1.6 #19 with the added condition, in any interpretation with these laws. -/
-theorem rule19_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hS : IsFresnelS I
+theorem rule19_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hS : IsFresnelS I
     GS) (hC : IsFresnelC I GC) :
     rule19_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -234,6 +242,7 @@ theorem rule19_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     hS.dom, hC.head, hC.dom, C.sign.pi_ne, h02, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨⟨ha, hr⟩, hi⟩, hv⟩ := hF
   have H := C.arccos_neg_one hv.self_of_nhds hd ha
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccos (-1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
@@ -244,18 +253,18 @@ theorem rule19_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     have := C.inv.root_sq _ h1
     rw [h0] at this
     exact h2 (h0 ▸ (pow_eq_zero_iff two_ne_zero).1 this)
-  have hbi := C.pos.inv _ hb
-  have c1 := C.root_pos _ hbi
-  have c2 := C.root_pos _ (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))
-  have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos hbi)
+  have hbi := S.inv _ hb
+  have c1 := S.root hbi
+  have c2 := S.root (S.mul_right (C.pos.inv _ C.pi_pos) hbi)
+  have c3 := S.root (S.mul C.pi_pos hbi).1
   have k1 : I.root I.pi 2 * I.root (b⁻¹ * I.pi⁻¹) 2 = I.root b⁻¹ 2 := by
-    rw [← C.root_mul _ _ C.pi_pos (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))]
+    rw [← (S.mul C.pi_pos (S.mul_right (C.pos.inv _ C.pi_pos) hbi)).2]
     congr 1
     have := C.sign.pi_ne
     field_simp
   have k2 := C.inv.root_sq _ c1.1
   have k3 := C.inv.root_sq _ c2.1
-  have k4 := C.root_mul _ _ C.pi_pos hbi
+  have k4 := (S.mul C.pi_pos hbi).2
   have hpi := C.sign.rootPi
   have hpi1 := C.sign.rootPi_ne
   refine ⟨?_, ?_⟩
@@ -282,7 +291,7 @@ theorem rule19_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule19_nondegenerate_v2fractional_real : CRule.HoldsFX rule19_nondegenerate.heads
     rule19_nondegenerate .real :=
   ⟨by simp [Supported, rule19_nondegenerate.heads, rule19.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule19_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule19_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsFresnelS.real (by simp [rule19_nondegenerate.heads, rule19.heads]) hE)
       (IsFresnelC.real (by simp [rule19_nondegenerate.heads, rule19.heads]) hE)⟩
 
@@ -290,12 +299,13 @@ theorem rule19_nondegenerate_v2fractional_real : CRule.HoldsFX rule19_nondegener
 theorem rule19_nondegenerate_v2fractional_complex : CRule.HoldsFX rule19_nondegenerate.heads
     rule19_nondegenerate .complex :=
   ⟨by simp [Supported, rule19_nondegenerate.heads, rule19.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule19_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule19_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsFresnelS.complex (by simp [rule19_nondegenerate.heads, rule19.heads]) hE)
       (IsFresnelC.complex (by simp [rule19_nondegenerate.heads, rule19.heads]) hE)⟩
 
 /-- RUBI 5.1.6 #21 with the added condition, in any interpretation with these laws. -/
-theorem rule21_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hS : IsFresnelS I
+theorem rule21_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hS : IsFresnelS I
     GS) (hC : IsFresnelC I GC) :
     rule21_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -305,6 +315,7 @@ theorem rule21_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     pow_four_eq K] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨⟨ha, hp⟩, hi⟩, hv⟩ := hF
   have H := C.arccos_one hv.self_of_nhds hd ha
   have hq : ∀ᶠ v in 𝓝 t, _ := ha.mono fun v h =>
@@ -320,13 +331,13 @@ theorem rule21_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
   have hr := hr3.mono fun _ h => h.1
   have hr1 : ∀ᶠ v in 𝓝 t, I.root (a + b * θ v) 2 ≠ 0 := by
     filter_upwards [hr, hu] with v h1 h2 using C.inv.root_ne h1 h2
-  have c4 := C.three_half_pos _ (C.pos.inv _ hb)
-  have hbi := C.pos.inv _ hb
-  have c1 := C.root_pos _ hbi
-  have c2 := C.root_pos _ (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))
-  have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos hbi)
+  have c4 := S.power (S.inv _ hb) (3 * 2⁻¹)
+  have hbi := S.inv _ hb
+  have c1 := S.root hbi
+  have c2 := S.root (S.mul_right (C.pos.inv _ C.pi_pos) hbi)
+  have c3 := S.root (S.mul C.pi_pos hbi).1
   have k1 : I.root I.pi 2 * I.root (b⁻¹ * I.pi⁻¹) 2 = I.root b⁻¹ 2 := by
-    rw [← C.root_mul _ _ C.pi_pos (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))]
+    rw [← (S.mul C.pi_pos (S.mul_right (C.pos.inv _ C.pi_pos) hbi)).2]
     congr 1
     have := C.sign.pi_ne
     field_simp
@@ -360,7 +371,7 @@ theorem rule21_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule21_nondegenerate_v2fractional_real : CRule.HoldsFX rule21_nondegenerate.heads
     rule21_nondegenerate .real :=
   ⟨by simp [Supported, rule21_nondegenerate.heads, rule21.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule21_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule21_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsFresnelS.real (by simp [rule21_nondegenerate.heads, rule21.heads]) hE)
       (IsFresnelC.real (by simp [rule21_nondegenerate.heads, rule21.heads]) hE)⟩
 
@@ -368,12 +379,13 @@ theorem rule21_nondegenerate_v2fractional_real : CRule.HoldsFX rule21_nondegener
 theorem rule21_nondegenerate_v2fractional_complex : CRule.HoldsFX rule21_nondegenerate.heads
     rule21_nondegenerate .complex :=
   ⟨by simp [Supported, rule21_nondegenerate.heads, rule21.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule21_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule21_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsFresnelS.complex (by simp [rule21_nondegenerate.heads, rule21.heads]) hE)
       (IsFresnelC.complex (by simp [rule21_nondegenerate.heads, rule21.heads]) hE)⟩
 
 /-- RUBI 5.1.6 #22 with the added condition, in any interpretation with these laws. -/
-theorem rule22_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hS : IsFresnelS I
+theorem rule22_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hS : IsFresnelS I
     GS) (hC : IsFresnelC I GC) :
     rule22_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -383,6 +395,7 @@ theorem rule22_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     pow_four_eq K] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨⟨ha, hp⟩, hi⟩, hv⟩ := hF
   have H := C.arccos_neg_one hv.self_of_nhds hd ha
   have hq : ∀ᶠ v in 𝓝 t, _ := ha.mono fun v h =>
@@ -398,13 +411,13 @@ theorem rule22_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
   have hr := hr3.mono fun _ h => h.1
   have hr1 : ∀ᶠ v in 𝓝 t, I.root (a + b * θ v) 2 ≠ 0 := by
     filter_upwards [hr, hu] with v h1 h2 using C.inv.root_ne h1 h2
-  have c4 := C.three_half_pos _ (C.pos.inv _ hb)
-  have hbi := C.pos.inv _ hb
-  have c1 := C.root_pos _ hbi
-  have c2 := C.root_pos _ (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))
-  have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos hbi)
+  have c4 := S.power (S.inv _ hb) (3 * 2⁻¹)
+  have hbi := S.inv _ hb
+  have c1 := S.root hbi
+  have c2 := S.root (S.mul_right (C.pos.inv _ C.pi_pos) hbi)
+  have c3 := S.root (S.mul C.pi_pos hbi).1
   have k1 : I.root I.pi 2 * I.root (b⁻¹ * I.pi⁻¹) 2 = I.root b⁻¹ 2 := by
-    rw [← C.root_mul _ _ C.pi_pos (C.pos.mul _ _ hbi (C.pos.inv _ C.pi_pos))]
+    rw [← (S.mul C.pi_pos (S.mul_right (C.pos.inv _ C.pi_pos) hbi)).2]
     congr 1
     have := C.sign.pi_ne
     field_simp
@@ -438,7 +451,7 @@ theorem rule22_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule22_nondegenerate_v2fractional_real : CRule.HoldsFX rule22_nondegenerate.heads
     rule22_nondegenerate .real :=
   ⟨by simp [Supported, rule22_nondegenerate.heads, rule22.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule22_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule22_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsFresnelS.real (by simp [rule22_nondegenerate.heads, rule22.heads]) hE)
       (IsFresnelC.real (by simp [rule22_nondegenerate.heads, rule22.heads]) hE)⟩
 
@@ -446,7 +459,7 @@ theorem rule22_nondegenerate_v2fractional_real : CRule.HoldsFX rule22_nondegener
 theorem rule22_nondegenerate_v2fractional_complex : CRule.HoldsFX rule22_nondegenerate.heads
     rule22_nondegenerate .complex :=
   ⟨by simp [Supported, rule22_nondegenerate.heads, rule22.heads, Heads.fresnelS, Heads.fresnelC],
-    fun E hE => rule22_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule22_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsFresnelS.complex (by simp [rule22_nondegenerate.heads, rule22.heads]) hE)
       (IsFresnelC.complex (by simp [rule22_nondegenerate.heads, rule22.heads]) hE)⟩
 
