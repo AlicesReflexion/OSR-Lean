@@ -79,6 +79,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`IncompleteGamma.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IncompleteGamma.lean) | The upper incomplete gamma function. |
 | [`IncompleteGammaPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IncompleteGammaPowers.lean) | The incomplete gamma function `Γ(s, w)` times a power of `w`: where it is defined, and `gammaPow_deriv`, the derivative of `N(x) w(x)^(-s) Γ(s, w(x))` for `N` proportional to `w^s`. |
 | [`IncompleteGammaSeries.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IncompleteGammaSeries.lean) | The upper incomplete gamma function as a series. |
+| [`IntegerExponents.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerExponents.lean) | From fractional powers to integer exponents. |
 | [`IntegerLiterals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerLiterals.lean) | Integer literals read as integers. |
 | [`IntegerPowerProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerPowerProducts.lean) | Integer powers of a product: moving a factor out of the power, and canceling it. |
 | [`IntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerPowers.lean) | Integer powers at a base that may be zero: shifts of the exponent on the domain of both sides. |

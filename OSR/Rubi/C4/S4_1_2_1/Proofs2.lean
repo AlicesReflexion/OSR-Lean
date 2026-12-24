@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.IntegerExponents
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Export
@@ -3225,109 +3226,62 @@ def rule30_nondegenerate : CRule where
   description := "RUBI 4.1.2.1 #30"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:30" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#30"
 
-theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real := by
-  refine antiderivRec_open Calc.real rule30_nondegenerate.body (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m") (.var "n"))) (.int (-1)))) (rule30_nondegenerate.integrals[0]!).2 (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.var "n"))) (.int (-1)))) (by decide) (by decide) (by decide) ?_
-  intro env hcs t hF
-  rcases hm : intValue? (env "m") with _ | m
-  · have h := hF.self_of_nhds
-    simp [rule30_nondegenerate, Interp.real, Defined, eval, hm] at h
-  have em := (intValue?_eq _ _).mp hm
-  rcases hn : intValue? (env "n") with _ | n
-  · have h := hF.self_of_nhds
-    simp [rule30_nondegenerate, Interp.real, Defined, eval, hn] at h
-  have en := (intValue?_eq _ _).mp hn
-  have idx0 : intValue? ((((m:ℝ) + (-1*2)) + -1) : ℝ) = some (m - 3) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx1 : intValue? ((((n:ℝ) + 1) + -1) : ℝ) = some (n) :=
-    (intValue?_eq _ _).mpr (by ring)
-  have idx2 : intValue? (((m:ℝ) + (-1*2)) : ℝ) = some (m - 2) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx3 : intValue? (((n:ℝ) + 1) : ℝ) = some (n + 1) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx4 : intValue? ((-1 + -1) : ℝ) = some (-2) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx5 : intValue? ((2 + -1) : ℝ) = some (1) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx6 : intValue? ((m:ℝ) : ℝ) = some (m) :=
-    (intValue?_eq _ _).mpr (by ring)
-  have idx7 : intValue? ((n:ℝ) : ℝ) = some (n) :=
-    (intValue?_eq _ _).mpr (by ring)
-  have idx8 : intValue? (-1 : ℝ) = some (-1) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx9 : intValue? (-2 : ℝ) = some (-2) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx10 : intValue? (0 : ℝ) = some (0) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx11 : intValue? (1 : ℝ) = some (1) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx12 : intValue? (2 : ℝ) = some (2) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  have idx13 : intValue? (3 : ℝ) = some (3) :=
-    (intValue?_eq _ _).mpr (by push_cast; ring)
-  norm_num at idx0 idx1 idx2 idx3 idx4 idx5 idx6 idx7 idx8 idx9 idx10 idx11 idx12 idx13
-  try simp only [sub_eq_add_neg] at idx0 idx1 idx2 idx3 idx4 idx5 idx6 idx7 idx8 idx9 idx10 idx11 idx12 idx13
-  have guard0 := hcs (rule30_nondegenerate.conditions[0]!) (by simp [rule30_nondegenerate])
-  norm_num [rule30_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard0
-  have guard1 := hcs (rule30_nondegenerate.conditions[1]!) (by simp [rule30_nondegenerate])
-  norm_num [rule30_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard1
-  have guard2 := hcs (rule30_nondegenerate.conditions[2]!) (by simp [rule30_nondegenerate])
-  norm_num [rule30_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard2
-  have guard3 := hcs (rule30_nondegenerate.conditions[3]!) (by simp [rule30_nondegenerate])
-  norm_num [rule30_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard3
-  have guard4 := hcs (rule30_nondegenerate.conditions[4]!) (by simp [rule30_nondegenerate])
-  norm_num [rule30_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard4
-  have guard5 := hcs (rule30_nondegenerate.conditions[5]!) (by simp [rule30_nondegenerate])
-  norm_num [rule30_nondegenerate, Cond.Holds, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard5
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
+
+/-- 4.1.2.1 #30 for integer exponents, from the theorem for all exponents. -/
+theorem rubi4121r30_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (R : IntegerReading I P) (T : FunCalc I)
+    (h : AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals) :
+    AntiderivRecHolds I "x" (rule30.conditions ++ [.ne (.var "m") (.int 0), .ne (.var "m") (.int 1)]) rule30.body rule30.result
+      rule30.integrals := by
+  refine h.integer_or R rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
+    fun env hc t hF => ?_
   have h0 := hF.self_of_nhds
-  norm_num [rule30_nondegenerate, Defined, eval, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at h0
-  repeat' casesm* _ ∧ _
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals norm_num [rule30_nondegenerate, Defined, eval, Ok, d, Expr.varList, Calc.real, Interp.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13]
-  all_goals try solve | grind -ring (splits := 5)
-  have dom1 : (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ n := by grind -ring
-  have power1_1 : (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^(n + (1)) = (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^n * (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^1 := by
-    exact (congrArg (fun exponent : ℤ => (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^exponent)
-      (show (n + (1)) = n+(1:ℕ) by omega)).trans (TrigPower.shift (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t))))) n 1 dom1)
-  try simp only [power1_1]
-  generalize (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^n = W1
-  have circle := Real.sin_sq_add_cos_sq (env "e" + (env "f" * t))
-  generalize Real.sin (env "e" + (env "f" * t)) = S at *
-  generalize Real.cos (env "e" + (env "f" * t)) = C at *
-  have hC : C^2 = 1-S^2 := by linarith only [circle]
-  by_cases hm2 : m=2
-  · subst m
-    have hden : (2:ℝ)+(n:ℝ) ≠ 0 := by simpa using guard2
-    norm_num
-    field_simp [hden, *]
-    ring_nf
-    rw [hC]
-    ring
-  · have hm2' : (m:ℝ) + -2 ≠ 0 := by
-      intro h
-      exact hm2 (by exact_mod_cast (show (m:ℝ) = 2 by linarith only [h]))
-    have hz : env "b" * (env "a" ^ 2 - env "b" ^ 2) = 0 := by
-      refine (mul_eq_zero.mp ?_).resolve_left hm2'
-      have h : env "b" * ((m:ℝ) + -2) * (env "a" ^ 2 + -env "b" ^ 2) = 0 := by
-        simpa [mul_eq_zero, or_assoc] using guard3
-      linear_combination h
-    have dom0 : (env "a"+env "b"*S) ≠ 0 ∨ 0 ≤ m + -3 := by
-      by_cases hm : m < 0
-      · left; grind -ring
-      · right; omega
-    have h1 := TrigPower.shift (env "a"+env "b"*S) (m + -3) 1 dom0
-    have h3 := TrigPower.shift (env "a"+env "b"*S) (m + -3) 3 dom0
-    rw [show m + -3 + (1:ℕ) = m + -2 by omega] at h1
-    rw [show m + -3 + (3:ℕ) = m by omega] at h3
-    rw [h1,h3]
-    generalize (env "a"+env "b"*S)^(m + -3)=W0
-    have haCases : env "b" = 0 ∨ env "a" = env "b" ∨ env "a" = -env "b" := by
-      rcases mul_eq_zero.mp hz with h | h
-      · exact Or.inl h
-      · exact Or.inr (sq_eq_sq_iff_eq_or_eq_neg.mp (sub_eq_zero.mp h))
-    field_simp [*]
-    rcases haCases with ha | ha | ha
-    all_goals rw [ha]
-    all_goals (ring_nf; rw [hC]; ring)
+  have i0 : I.toInt? (0 : 𝕜) = some 0 := by simpa using I.toInt?_cast 0
+  refine (fun q r => ⟨q.1, q.2.1, q.2.2, r⟩ : (_ ∧ _ ∧ _) → _ → _) ?_ ?_
+  · integer_reading [rule30] at hc h0
+    clear hF h i0
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+      env "f" = f, env "m" = m, env "n" = n at *
+    casesm* _ ∧ _
+    casesm* Exists _, And _ _
+    subst_vars
+    try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+    integer_obligations []
+  by_cases hab : env "a" = 0 ∧ env "b" = 0
+  · -- the first base is 0 everywhere, and both sides are 0
+    obtain ⟨ha, hb⟩ := hab
+    integer_reading [rule30] at hc h0
+    obtain ⟨k, hk, hk0⟩ : ∃ k : ℤ, env "m" = k ∧ 0 < k := by
+      clear hF h
+      casesm* _ ∧ _
+      casesm* Exists _, And _ _
+      refine ⟨_, by assumption, ?_⟩
+      simp_all
+      omega
+    have h1 : (0 : 𝕜) ^ k = 0 := zero_zpow k hk0.ne'
+    exact .inr (by simp [rule30, eval, d, ha, hb, hk, I.toInt?_cast, h1])
+  left
+  integer_reading [rule30] at hc h0
+  clear hF h i0
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+    env "f" = f, env "m" = m, env "n" = n at *
+  casesm* _ ∧ _
+  casesm* Exists _, And _ _
+  subst_vars
+  try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+  have z0 := T.sine_sum_isolated_or e hab (f := f) (by assumption) t
+  have z1 := T.sine_sum_isolated c e (b := d) (by assumption) (f := f) (by assumption) t
+  integer_obligations [z0, z1]
+
+theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real :=
+  rubi4121r30_integer IntegerReading.real FunCalc.real rule30_fractional_real
+
+theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex :=
+  rubi4121r30_integer IntegerReading.complex FunCalc.complex rule30_fractional_complex
+
+end
 
 theorem rule30_nondegenerate_fractional_real : rule30_nondegenerate.HoldsF .real :=
   OSR.Calculus.CRule.HoldsF.real_of (r := rule30) rfl [] (by simp [rule30, rule30_nondegenerate]) (by simp) rule30_fractional_real

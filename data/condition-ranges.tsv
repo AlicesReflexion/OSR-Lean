@@ -1048,7 +1048,7 @@ integration.rubi_4_1_4_1_r14	*	-	exact	exact
 integration.rubi_4_1_4_1_r15	all	NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_1_4_1_r15	*	-	exact	exact	
 integration.rubi_4_1_4_1_r5	all	NeQ[f, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_1_4_1_r5	*	-	exact	exact	
+integration.rubi_4_1_4_1_r5	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs b ≠ 0 as well; integration.rubi_4_1_4_1_r5_nondegenerate states that.
 integration.rubi_4_3_2_1_r21	all	NeQ[f, 0]; NeQ[Add[m, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_3_2_1_r21	*	-	exact	exact	
 integration.rubi_4_3_3_1_r5	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
@@ -1068,10 +1068,10 @@ integration.rubi_4_5_1_2_r79	all	NeQ[Add[Add[m, n], Multiply[-1, 1]], 0]; NeQ[b,
 integration.rubi_4_5_1_2_r79	added	NeQ[Add[Add[m, n], Multiply[-1, 1]], 0]	has no value	has no value	
 integration.rubi_4_5_1_2_r79	*	-	exact	exact	
 integration.rubi_4_5_3_1_r18	all	EqQ[Multiply[Multiply[m, A], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Multiply[A, Add[Add[m, n], 1]], 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_3_1_r18	*	-	exact	exact	
+integration.rubi_4_5_3_1_r18	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_3_1_r18_nondegenerate states that.
 integration.rubi_4_5_3_1_r23	all	NeQ[f, 0]; NeQ[Add[m, n], 0]; EqQ[Multiply[Multiply[B, Add[m, -1]], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_3_1_r23	added	NeQ[Add[m, n], 0]	has no value	has no value	
-integration.rubi_4_5_3_1_r23	*	-	sufficient	sufficient	If a power with an integer exponent also has its usual value at base 0, the rule needs m ≠ 0 as well; integration.rubi_4_5_3_1_r23_nondegenerate states that.
+integration.rubi_4_5_3_1_r23	*	-	sufficient	sufficient	If a power with an integer exponent also has its usual value at base 0, the rule needs m ≠ 0 and d ≠ 0 as well; integration.rubi_4_5_3_1_r23_nondegenerate states that.
 integration.rubi_4_5_3_1_r31	all	NeQ[f, 0]; NeQ[Add[m, n], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_3_1_r31	added	NeQ[Add[m, n], 0]	has no value	has no value	
 integration.rubi_4_5_3_1_r31	*	-	exact	exact	
@@ -1108,10 +1108,10 @@ integration.rubi_4_1_4_2_r6	*	-	exact	exact
 integration.rubi_4_3_2_1_r1	all	EqQ[Multiply[m, Add[Multiply[b, c], Multiply[a, d]]], 0]; EqQ[Multiply[m, Add[Power[a, 2], Power[b, 2]]], 0]; IntegerQ[m]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_3_2_1_r1	*	-	exact	exact	
 integration.rubi_4_5_1_2_r26	all	EqQ[Multiply[m, Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Add[Add[m, n], 1], 0]; NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_1_2_r26	*	-	exact	exact	
+integration.rubi_4_5_1_2_r26	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_1_2_r26_nondegenerate states that.
 integration.rubi_4_5_1_2_r54	all	NeQ[b, 0]; NeQ[f, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_1_2_r54	*	-	exact	exact	
-integration.rubi_4_5_2_1_r2	all	EqQ[Multiply[m, Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Multiply[m, Add[Multiply[b, c], Multiply[a, d]]], 0]; NeQ[c, 0]; NeQ[a, 0]; IntegerQ[m]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_2_1_r2	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[m]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_2_1_r2	*	-	sufficient	exact	
 integration.rubi_4_5_3_1_r15	all	NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_3_1_r15	*	-	exact	exact	
@@ -1130,9 +1130,9 @@ integration.rubi_4_5_4_2_r11	*	-	exact	exact
 integration.rubi_4_5_4_2_r12	all	NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_4_2_r12	*	-	exact	exact	
 integration.rubi_4_5_4_2_r15	all	EqQ[Multiply[Multiply[m, A], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[n, 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_4_2_r15	*	-	exact	exact	
+integration.rubi_4_5_4_2_r15	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_4_2_r15_nondegenerate states that.
 integration.rubi_4_5_4_2_r16	all	EqQ[Multiply[Multiply[m, A], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[n, 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_4_2_r16	*	-	exact	exact	
+integration.rubi_4_5_4_2_r16	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_4_2_r16_nondegenerate states that.
 integration.rubi_4_5_4_2_r17	all	EqQ[Multiply[Multiply[m, C], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[f, 0]; NeQ[Add[Add[m, n], 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_4_2_r17	*	-	exact	exact	
 integration.rubi_4_5_4_2_r18	all	EqQ[Multiply[Multiply[m, C], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[Add[Add[m, n], 1], 0]	-	-	RUBI's tests only choose between rules.
