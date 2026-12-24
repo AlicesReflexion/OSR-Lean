@@ -395,7 +395,7 @@ theorem rule73_reduction [CharZero 𝕜] (L : Laws I P) (H : EulerLaws I) :
   have hq1 := hc
   have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
   obtain ⟨H5, H6⟩ := hF
-  refine ⟨⟨⟨H5, H6⟩, H5, H6⟩, ?_⟩
+  refine ⟨by tauto, ?_⟩
   refine eq_of_relation ((P.pow (e * x) m * ι) / 2) (H.exp_neg hq1 (v := -1 * c * ι + -1 * d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
   refine eq_of_relation ((-(P.pow (e * x) m * ι)) / 2) (H.exp hq1 (v := c * ι + d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
   refine eq_of_relation (-(P.pow (e * x) m * I.sin (c + d * P.pow x n))) hq1 ?_
@@ -428,7 +428,7 @@ theorem rule74_reduction [CharZero 𝕜] (L : Laws I P) (H : EulerLaws I) :
   have hq1 := hc
   have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
   obtain ⟨H5, H6⟩ := hF
-  refine ⟨⟨⟨H5, H6⟩, H5, H6⟩, ?_⟩
+  refine ⟨by tauto, ?_⟩
   refine eq_of_relation ((P.pow (e * x) m) / 2) (H.exp_neg hq1 (v := -1 * c * ι + -1 * d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
   refine eq_of_relation ((P.pow (e * x) m) / 2) (H.exp hq1 (v := c * ι + d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
   ring

@@ -304,7 +304,7 @@ theorem rule20_reduction [CharZero 𝕜] (L : Laws I P) :
   have hq1 := hc
   have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
   obtain ⟨⟨H7, H8⟩, H9⟩ := hF
-  refine ⟨⟨⟨⟨H9, H8⟩, H9⟩, ⟨H9, H8⟩, H9⟩, ?_⟩
+  refine ⟨by tauto, ?_⟩
   refine eq_of_relation (-(P.pow (a + b * I.tan (e + f * x)) m * d * I.tan (e + f * x))) hq1 ?_
   ring
 
