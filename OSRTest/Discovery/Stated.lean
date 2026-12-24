@@ -74,6 +74,21 @@ def offCutHalfWrong.heads : List HeadSem := []
 def offCutUnproved : CRule := { offCutThin with id := "test.off_cut_unproved" }
 def offCutUnproved.heads : List HeadSem := []
 
+/-- `∫ ln x = ln (-x)` (wrong, of course): no `x` has a real value of both sides, which
+`noCommon_no_common_real_domain` proves. -/
+def noCommon : CRule where
+  id := "test.no_common"
+  x := "x"
+  shape := .antideriv
+  body := .app1 .ln (.var "x")
+  result := .app1 .ln (.app2 .mul (.int (-1)) (.var "x"))
+  description := "Two sides that never both have a real value."
+  priority := 0
+  provenance := OSRTest.CoreV2.r91n12.provenance
+
+/-- `noCommonWrong_no_common_real_domain` has the wrong type. -/
+def noCommonWrong : CRule := { noCommon with id := "test.no_common_wrong" }
+
 end OSRTest.Discovery.Fix
 
 -- The fixture rules pass the exporter's checks of a rule's value.

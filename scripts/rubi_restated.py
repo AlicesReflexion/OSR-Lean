@@ -140,27 +140,28 @@ _LINEAR_RULE = ("f[(a + b*x)^(1/n)]", _LINEAR_CS,
 _Q = "a + b*x + c*x^2"
 _EULER = ("square root of a quadratic: RUBI's FunctionOfSquareRootOfQuadratic[u, x] writes u as a function of x "
           "and √(a + b x + c x^2) and applies an Euler substitution. u is stated as "
-          "f(x, √(a + b x + c x^2)), f being a function metavariable, for all a, b, and c with {0}. More "
+          "f(x, √(a + b x + c x^2)), f being a function metavariable, for all a, b, and c for which {0}. RUBI "
+          "chooses the substitution by the signs of a and c; the formula needs only these conditions. More "
           "general than RUBI's rule, which applies it to the integrands EulerIntegrandQ accepts and to one of "
           "the three cases.")
 
 
-def _euler(sign: list, words: str, at: str, root: str, weight: str, point: str) -> tuple:
-    return (f"f[x, Sqrt[{_Q}]]", ["FreeQ[{a, b, c}, x]", "NeQ[b^2 - 4*a*c, 0]", *sign],
+def _euler(needs: list, words: str, at: str, root: str, weight: str, point: str) -> tuple:
+    return (f"f[x, Sqrt[{_Q}]]", ["FreeQ[{a, b, c}, x]", *needs],
             f"2*Subst[Int[f[{at}, {root}]*{weight}, x], x, {point}]", _EULER.format(words))
 
 
 _INVERSE = ("inverse function of a linear term: RUBI's InverseFunctionOfLinear[u, x] finds {0}[a + b x] in u, and "
             "SubstForInverseFunction writes u in terms of it. u is stated as f({0}[a + b x]), f being a "
-            "function metavariable, for all a and b ≠ 0 with the relation to v that RUBI tests. More general "
-            "than RUBI's rule: any function f.")
+            "function metavariable, for all a and b ≠ 0 with the relation to v that RUBI tests and all integers "
+            "n. RUBI also asks for the sign of the discriminant of v, which over ℝ follows from the relation, and "
+            "for n < 0, which the formula does not need. More general than RUBI's rule: any function f.")
 
 
 def _inverse(name: str, square: int, minus: str, weight: str) -> tuple:
     disc = "(v1^2 - 4*v0*v2)"
-    sign = "NegQ" if square == 1 else "PosQ"
     return (f"f[{name}[a + b*x]]*(v0 + v1*x + v2*x^2)^n",
-            ["FreeQ[{a, b, v0, v1, v2, n}, x]", "ILtQ[n, 0]", "NeQ[b, 0]", "NeQ[v2, 0]", f"{sign}[{disc}]",
+            ["FreeQ[{a, b, v0, v1, v2, n}, x]", "IntegerQ[n]", "NeQ[b, 0]", "NeQ[v2, 0]",
              # Disc (a + b x)^2 ± v'^2 = 0, coefficient by coefficient
              *(f"EqQ[{disc}*{p} {'+' if square == 1 else '-'} {q}, 0]" for p, q in
                (("a^2", "v1^2"), ("2*a*b", "4*v1*v2"), ("b^2", "4*v2^2")))],
@@ -230,13 +231,14 @@ RESTATED = {
         "writes u as a function f of ((a + b x)/(c + d x))^(1/n). u is stated so, f being a function "
         "metavariable, for all a, b, c, and d with d ≠ 0 and b c - a d ≠ 0 (else the quotient is free of x or "
         "linear) and integers n > 1. More general than RUBI's rule: any function f."),
-    "9.3 #52": _euler(["PosQ[a]"], "a > 0", "(-b + 2*Sqrt[a]*x)/(c - x^2)",
+    "9.3 #52": _euler(["NeQ[b^2 - 4*a*c, 0]", "Defined[Sqrt[a]]"], "b^2 ≠ 4 a c and √a has a value", "(-b + 2*Sqrt[a]*x)/(c - x^2)",
                       "(c*Sqrt[a] - b*x + Sqrt[a]*x^2)/(c - x^2)",
                       "(c*Sqrt[a] - b*x + Sqrt[a]*x^2)/(c - x^2)^2", f"(-Sqrt[a] + Sqrt[{_Q}])/x"),
-    "9.3 #53": _euler(["PosQ[c]"], "c > 0", "(-a + x^2)/(b + 2*Sqrt[c]*x)",
+    "9.3 #53": _euler(["NeQ[b^2 - 4*a*c, 0]", "Defined[Sqrt[c]]"], "b^2 ≠ 4 a c and √c has a value", "(-a + x^2)/(b + 2*Sqrt[c]*x)",
                       "(a*Sqrt[c] + b*x + Sqrt[c]*x^2)/(b + 2*Sqrt[c]*x)",
                       "(a*Sqrt[c] + b*x + Sqrt[c]*x^2)/(b + 2*Sqrt[c]*x)^2", f"Sqrt[c]*x + Sqrt[{_Q}]"),
-    "9.3 #54": _euler(["NegQ[a]", "NegQ[c]"], "a < 0 and c < 0",
+    "9.3 #54": _euler(["NeQ[Sqrt[b^2 - 4*a*c], 0]", "NeQ[c, 0]"],
+                      "√(b^2 - 4 a c) has a value and is not 0, and c ≠ 0",
                       "-(b*c + c*Sqrt[b^2 - 4*a*c] + (-b + Sqrt[b^2 - 4*a*c])*x^2)/(2*c*(c - x^2))",
                       "-Sqrt[b^2 - 4*a*c]*x/(c - x^2)", "(-Sqrt[b^2 - 4*a*c]*x/(c - x^2)^2)",
                       f"2*c*Sqrt[{_Q}]/(b - Sqrt[b^2 - 4*a*c] + 2*c*x)"),

@@ -1,5 +1,6 @@
 import OSR.Export
 import OSR.HeadSemantics
+import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.OffCutThin
 import OSR.Registry
 
@@ -33,7 +34,12 @@ listed there must be one of them).  For each candidate that exists:
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
    counterexample: those statements are vacuous (or meaningless) under the v1 interpretation;
 6. the head list `<decl>.heads` names exactly the rule's head symbols;
-7. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`).
+7. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`);
+8. a rule is listed in `data/no-common-domain.tsv` exactly if `<decl>_no_common_real_domain` exists,
+   with the type `OSR.Calculus.CRule.NoCommonRealDomain <heads> <decl>` (`<heads>` is `<decl>.heads`, or
+   `[]` for a v1 rule).  No point has a real value of its integrand and of its other side, so the
+   rule is not applicable over ℝ: a proof there is an error, and a counterexample there is not
+   exported.
 
 `<decl>_offCutThin_real` is not a proof of the rule and goes with one: checks 1 to 3 hold for it too, and
 the rule needs a `HoldsFX` proof over ℝ and branch cuts there.
@@ -72,6 +78,9 @@ structure Row where
   /-- The domains where the rule has no instance (`data/no-instance.tsv`), not a column of the
   layout. -/
   noInstance : List Domain := []
+  /-- The domains where the integrand and the other side never both have a value
+  (`data/no-common-domain.tsv`), not a column of the layout. -/
+  noCommonDomain : List Domain := []
   deriving Inhabited, Repr, BEq
 
 /-- Parse the layout file: `#` lines are comments, the first other line is the header. -/
@@ -130,7 +139,7 @@ def attachNotes (rows : Array Row) (notes : Std.HashMap String (List String)) :
   return rows.map fun r => { r with notes := notes.getD r.id [] }
 
 /-- Parse `data/no-instance.tsv` (id, domain, reason): the domains where a rule has no instance, so
-that a proof there would be vacuous. -/
+that a proof there would be vacuous.  `data/no-common-domain.tsv` has the same format. -/
 def parseNoInstance (text : String) : Except String (Std.HashMap String (List Domain)) := do
   let lines := (text.splitOn "\n").filter fun (l : String) => !l.isEmpty && !l.startsWith "#"
   let mut out : Std.HashMap String (List Domain) := {}
@@ -150,6 +159,16 @@ def attachNoInstance (rows : Array Row) (none : Std.HashMap String (List Domain)
   for (id, _) in none do
     unless ids.contains id do throw s!"no-instance: rule {id} is not in the layout"
   return rows.map fun r => { r with noInstance := none.getD r.id [] }
+
+/-- The layout's rows with the domains where their two sides never both have a value (see
+`attachNoInstance`).  The criterion is stated over ℝ only. -/
+def attachNoCommonDomain (rows : Array Row) (none : Std.HashMap String (List Domain)) :
+    Except String (Array Row) := do
+  let ids := rows.foldl (fun (s : Std.HashSet String) r => s.insert r.id) {}
+  for (id, doms) in none do
+    unless ids.contains id do throw s!"no-common-domain: rule {id} is not in the layout"
+    unless doms == [.real] do throw s!"no-common-domain: {id} is listed for another domain than real"
+  return rows.map fun r => { r with noCommonDomain := none.getD r.id [] }
 
 /-! ## Candidate names -/
 
@@ -367,6 +386,16 @@ def offCutThinName (decl : Name) : Name := .str decl.getPrefix s!"{decl.getStrin
 def offCutThinType (decl : Name) : Lean.Expr :=
   mkApp2 (mkConst ``OSR.Calculus.CRule.OffCutThinReal) (mkConst (decl ++ `heads)) (mkConst decl)
 
+/-- The name of the theorem that no point has a real value of both sides of a rule. -/
+def noCommonDomainName (decl : Name) : Name :=
+  .str decl.getPrefix s!"{decl.getString!}_no_common_real_domain"
+
+/-- Its type.  A v1 rule has no list of heads. -/
+def noCommonDomainType (decl : Name) (isV1 : Bool) : Lean.Expr :=
+  let heads := if isV1 then mkApp (mkConst ``List.nil [Level.zero]) (mkConst ``HeadSem)
+    else mkConst (decl ++ `heads)
+  mkApp2 (mkConst ``OSR.Calculus.CRule.NoCommonRealDomain) heads (mkConst decl)
+
 /-- The domains where one of the rule's heads (`<decl>.heads`) has no meaning.  The list must name
 exactly the rule's head symbols. -/
 def headlessDomains (row : Row) (rule : Calculus.CRule) : MetaM (List Domain) := do
@@ -424,12 +453,24 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
         throwError "{row.id}: both {p.thm} and its negation {f.thm}"
     if row.noInstance.contains f.claim.domain then
       throwError "{row.id}: {f.thm} is vacuous: the rule has no instance over that domain (data/no-instance.tsv)"
+    if row.noCommonDomain.contains f.claim.domain && !f.claim.refuted then
+      throwError "{row.id}: {f.thm} is proved where the two sides never both have a value \
+        (data/no-common-domain.tsv)"
+  let common := noCommonDomainName row.ruleDecl
+  if env.contains common then
+    checkPlace row common
+    if row.noCommonDomain.isEmpty then
+      throwError "{row.id}: {common} exists, but data/no-common-domain.tsv does not list the rule"
+  else unless row.noCommonDomain.isEmpty do
+    throwError "{row.id}: data/no-common-domain.tsv lists the rule, but {common} does not exist"
   let thin := offCutThinName row.ruleDecl
   let offCutThin := env.contains thin
   if offCutThin then
     checkPlace row thin
     unless !rule.offCutReal.isEmpty && found.any (·.claim == ⟨.holdsFX, false, .real⟩) do
       throwError "{row.id}: {thin} needs a HoldsFX proof over ℝ and branch cuts there"
+  -- Not applicable, not refuted.
+  found := found.filter fun f => !row.noCommonDomain.contains f.claim.domain
   return { row, rule, found, headless := ← headlessDomains row rule, offCutThin }
 
 /-- Discover and audit the proofs of one row (see the module docstring). -/
@@ -437,6 +478,9 @@ unsafe def discoverRow (row : Row) : MetaM Discovered := do
   let d ← locateRow row
   if d.offCutThin then
     let _ ← checkTheorem row (offCutThinName row.ruleDecl) (offCutThinType row.ruleDecl)
+  unless row.noCommonDomain.isEmpty do
+    let _ ← checkTheorem row (noCommonDomainName row.ruleDecl)
+      (noCommonDomainType row.ruleDecl d.rule.isV1)
   return { d with found := ← d.found.mapM (checkFound row) }
 
 end OSRExport.Discovery

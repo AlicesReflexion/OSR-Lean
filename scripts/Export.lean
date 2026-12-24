@@ -1294,7 +1294,8 @@ def foundVerification (d : Discovery.Discovered) (f : Discovery.Found) (assuranc
 
 open OSRExport in
 /-- The Integration records of a discovered rule, per domain: the `Holds` and `HoldsX` proofs,
-else their counterexamples, else an open status (`unsupported` where the rule has no instance). -/
+else their counterexamples, else an open status (`unsupported` where the rule has no
+instance, or no point with a value of both sides). -/
 def intVerifications (d : Discovery.Discovered) : List Verification :=
   [Domain.real, .complex].flatMap fun dom =>
     let assurance := d.assurance d.rule.symbols dom
@@ -1304,7 +1305,8 @@ def intVerifications (d : Discovery.Discovered) : List Verification :=
     let chosen := if proofs.isEmpty then mine else proofs
     if chosen.isEmpty then
       [{ domain := dom, theoremName := none,
-         status := if d.row.noInstance.contains dom then .unsupported else openStatus false assurance,
+         status := if (d.row.noInstance ++ d.row.noCommonDomain).contains dom then .unsupported
+            else openStatus false assurance,
          statement := none, axioms := [], mappingAssurance := assurance, certified := false }]
     else chosen.map fun f => foundVerification d f assurance
 
@@ -1565,6 +1567,7 @@ def sectionKey (req : CacheRequest) (stated : Name) (rows : Array OSRExport.Disc
     lines := lines.push s!"row {r.id} {r.sec} {r.statedModule} {r.proofsModule} {r.ruleDecl} {r.theorems}"
     lines := lines ++ (r.notes.map ("note " ++ ·)).toArray
     lines := lines ++ (r.noInstance.map ("no instance " ++ ·.key)).toArray
+    lines := lines ++ (r.noCommonDomain.map ("no common domain " ++ ·.key)).toArray
   let mods := ((rows.toList.map (·.proofsModule)).eraseDups.toArray.qsort
     (·.toString < ·.toString))
   for m in #[stated] ++ mods do
@@ -1870,10 +1873,13 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
     (← IO.FS.readFile "data/rule-notes.tsv")).mapError IO.userError
   let noInstance ← IO.ofExcept <| (OSRExport.Discovery.parseNoInstance
     (← IO.FS.readFile "data/no-instance.tsv")).mapError IO.userError
+  let noCommonDomain ← IO.ofExcept <| (OSRExport.Discovery.parseNoInstance
+    (← IO.FS.readFile "data/no-common-domain.tsv")).mapError IO.userError
   let rows ← IO.ofExcept <| (OSRExport.Discovery.attachNotes
     (← OSRExport.Discovery.readLayout path) notes).mapError IO.userError
   let secs := layoutSections (← IO.ofExcept <|
-    (OSRExport.Discovery.attachNoInstance rows noInstance).mapError IO.userError)
+    ((OSRExport.Discovery.attachNoInstance rows noInstance).bind
+      (OSRExport.Discovery.attachNoCommonDomain · noCommonDomain)).mapError IO.userError)
   -- The cheap checks, on every row (see above); they give the entries.
   let mut located : Array (Array Calculus.CEntry) := #[]
   for (_, rows) in secs do

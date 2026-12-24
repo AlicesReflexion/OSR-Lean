@@ -18,7 +18,7 @@ HEADS = {
     for s in ("agree", "apart", "above", "differentiable", "piecewiseLinear")}
 HEADS["combinat1#binomial"] = ("OSR.Heads.binomial", "OSR.Heads.Binomial", ("real", "complex"))
 # The conditions on functions of x that become predicate heads.
-PREDICATES = {"AgreeQ": "osr1#agree", "ApartQ": "osr1#apart", "AboveQ": "osr1#above",
+PREDICATES = {"AgreeQ": "osr1#agree", "ApartQ": "osr1#apart", "AboveQ": "osr1#above", "StatedAboveQ": "osr1#above",
               "DifferentiableQ": "osr1#differentiable", "PiecewiseLinearQ": "osr1#piecewiseLinear"}
 
 # Tests that the identity of a rule does not need.
@@ -48,6 +48,15 @@ _GCD = ("EqQ[GCD[m + 1, n], 1]", "earlier rule: RUBI tries {0} first, and it tak
 EARLIER = {k: (_GCD[0], _GCD[1].format(first)) for k, first in (
     ("1.1.3.2 #114", "1.1.3.2 #87"), ("1.1.3.2 #115", "1.1.3.2 #87"),
     ("1.1.3.2 #37*", "1.1.3.2 #17"), ("1.1.3.2 #38*", "1.1.3.2 #17"))}
+# Rules whose formula holds with any square or cube root r/s (or r) of the term, whatever its sign: rule ->
+# the one of r and s that the formula needs to be nonzero.
+ANY_ROOT = {f"{s} #{n}": c for s, c, ns in (
+    ("1.1.1.2", "r", (34, 35, 36, 37)), ("1.1.3.1", "r", (53, 54, 56)), ("1.1.3.1", "s", (57, 58)),
+    ("1.1.3.1", "r", ("8*", "9*", "10*", "11*", 67, 68, 69, 70)), ("1.1.3.2", "s", (89, 90, 93)),
+    ("1.1.3.2", "r", (92, 94, 95)), ("1.1.3.7", "s", (21, 22)), ("1.1.3.7", "r", (39, 41)),
+    ("1.2.1.1", "r", (16,)), ("1.4.3", "r", (58, 59, 60, 61))) for n in ns}
+# Those that hold for any two constants r and s, whether r/s is the root or not.
+ANY_CONSTANTS = {"1.1.3.1 #53", "1.1.3.2 #89", "1.1.3.2 #94", "1.1.3.2 #95", "1.1.3.7 #39", "1.1.3.7 #41"}
 # Constants RUBI's With binds and tests with FreeQ: rule -> [(wildcard, its value)], the constants, the test.
 _LINES = "(a + b*x)*(c + d*x)"
 CONSTANTS = {
@@ -272,33 +281,44 @@ class Readings(Shapes):
         self.R = rewrite(self.R, f)
 
     def root_of_quotient(self):
-        """r = Numerator[Rt[t, n]] and s = Denominator[Rt[t, n]] inside a sum: b r^n = a s^n."""
-        if "Sum" not in heads(self.R):
+        """r = Numerator[Rt[t, n]] and s = Denominator[Rt[t, n]] inside a sum or for ANY_ROOT, where t is
+        a/b or -a/b: b r^n = a s^n or b r^n = -a s^n."""
+        if "Sum" not in heads(self.R) and self.key not in ANY_ROOT:
             return
         roots = {repr(t[1]): t[1] for t in walk(self.R) if isinstance(t, list)
                  and t[0] in ("Numerator", "Denominator") and isinstance(t[1], list) and t[1][0] == "Rt"}
         for t in roots.values():
-            u, n = t[1], t[2]
-            s = self.constant("s", t, lambda c: ["NeQ", c, 0])
-            r = self.constant("r", t)
-            self.cs.append(["EqQ", ["Multiply", "b", ["Power", r, n]],
-                            times(*([-1] if self.negative(u) else []), "a", ["Power", s, n])])
+            u, n = t[1], t[2] if len(t) > 2 else 2
+            *_, above, (_, below, _) = u
+            nonzero, free = ANY_ROOT.get(self.key, "s"), self.key in ANY_CONSTANTS
+            # Without the relation, the other one of r and s needs a condition that it has a value.
+            other = [lambda c: ["Defined", c]] if free else []
+            s, r = (self.constant(v, t, *([lambda c: ["NeQ", c, 0]] if v == nonzero else other)) for v in "sr")
+            if not free:
+                self.cs.append(["EqQ", ["Multiply", below, ["Power", r, n]],
+                                times(*([-1] if self.negative(u) else []), above, ["Power", s, n])])
             self.result(lambda z: r if z == ["Numerator", t] else s if z == ["Denominator", t] else z)
-            self.note(f"root: RUBI's r and s are the numerator and the denominator of {infix(t)}, as it is "
-                      f"written. They are stated as constants r and s (function metavariables of a, b, and n) "
-                      f"with s ≠ 0 and (r/s)^n = {infix(u)}. More general than RUBI's rule: any {infix(n)}-th "
-                      "root, written as any quotient.")
+            begin = f"root: RUBI's r and s are the numerator and the denominator of {infix(t)}, as it is written. "
+            if free:
+                self.note(f"{begin}The formula holds for any two constants r and s (function metavariables of a and b) "
+                          f"with {nonzero} ≠ 0. More general than RUBI's rule.")
+                continue
+            own, which = ("a, b, and n", f"{infix(n)}-th") if n == "n" else ("a and b", ("square", "cube")[n - 2])
+            relation = f"{infix(below)} r^{infix(n)} = {infix(times(*([-1] if self.negative(u) else []), above))} s^{infix(n)}"
+            self.note(f"{begin}They are stated as constants r and s (function metavariables of {own}) with "
+                      f"{nonzero} ≠ 0 and {relation}. More general than RUBI's rule: any {which} root, written as "
+                      "any quotient.")
 
     @staticmethod
     def negative(t) -> bool:
         return isinstance(t, list) and t[0] == "Multiply" and t[1] == -1
 
     def symbolic_roots(self):
-        """Rt[u, n] with an n that is not a number: any r with r^n = u."""
+        """Rt[u, n] with an n that is not a number, or for ANY_ROOT: any r with r^n = u."""
         found = {repr(t): t for t in walk(self.R) if isinstance(t, list) and t[0] == "Rt" and len(t) == 3
-                 and not isinstance(t[2], int)}
+                 and (self.key in ANY_ROOT or not isinstance(t[2], int))}
         for t in found.values():
-            r = self.constant("r", t)
+            r = self.constant("r", t, *([lambda c: ["NeQ", c, 0]] if self.key in ANY_ROOT else []))
             self.cs.append(["EqQ", ["Power", r, t[2]], t[1]])
             self.result(lambda z: r if z == t else z)
             self.note(f"root: RUBI's {infix(t)} is stated as a constant r (a function metavariable of its "
@@ -689,6 +709,10 @@ class Readings(Shapes):
                 out.append(["AboveQ", *((c[1], 0) if c[0] == "PosQ" else (0, c[1]))])
                 self.note(f"sign: RUBI's {infix(c)} on a term that is piecewise constant is stated as the sign of "
                           "its value wherever it is defined (osr1#above).")
+            elif c[0] == "GtQ" and any(self.moving(t) for t in c[1:]):  # from data/condition-ranges.tsv
+                out.append(["StatedAboveQ", *c[1:]])  # the condition is chosen: no undecided test
+                self.note(f"sign: {infix(c)} for a term that is piecewise constant is stated as the sign of its value "
+                          "wherever it is defined (osr1#above).")
             else:
                 out.append(c)
         self.cs = out
@@ -894,7 +918,8 @@ class Readings(Shapes):
             return c
         out = []
         for c in self.cs:
-            if c[0] in ("FreeQ", "PolyQ", "DifferentiableQ", "AgreeQ", "ApartQ", "AboveQ", "PiecewiseLinearQ"):
+            if c[0] in ("FreeQ", "PolyQ", "DifferentiableQ", "AgreeQ", "ApartQ", "AboveQ", "StatedAboveQ",
+                        "PiecewiseLinearQ"):
                 out.append(c)
                 continue
             r = relax(c)
@@ -938,7 +963,7 @@ class Readings(Shapes):
                       "terms that can occur.")
 
     def earlier(self):
-        if self.key in EARLIER:
+        if self.key in EARLIER and self.tests_kept:
             c, why = EARLIER[self.key]
             self.cs.append(term(c))
             self.note(why)
@@ -987,5 +1012,8 @@ def key(legacy: str) -> str:
     return f"{number} #{n}" + "*" * release
 
 
-def apply(P, constraints, R, x, unsupported, legacy) -> Readings:
-    return Readings(P, constraints, R, x, unsupported, key(legacy)).run()
+def apply(P, constraints, R, x, unsupported, legacy, tests: bool = True) -> Readings:
+    """With `tests` false, the condition that an earlier rule leaves to this one is left out."""
+    readings = Readings(P, constraints, R, x, unsupported, key(legacy))
+    readings.tests_kept = tests
+    return readings.run()

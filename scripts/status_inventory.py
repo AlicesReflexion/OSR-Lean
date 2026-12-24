@@ -29,8 +29,8 @@ from `integration.<name>.json` in the export directory) > unproved >
 unsupported > refuted, except that a counterexample under an extension makes a
 row refuted where its best v1 status is unproved (the v1 statement says nothing
 at non-integer exponents). Rows refuted under an extension are also counted as
-such. A rule that uses the imaginary unit, or that `data/no-instance.tsv`
-lists, is "not applicable" where it would be unsupported. A complex refutation
+such. A rule that uses the imaginary unit, or that `data/no-instance.tsv` or
+`data/no-common-domain.tsv` lists, is "not applicable" where it would be unsupported. A complex refutation
 listed in `data/complex-special-points.tsv` counts as "refuted, but may hold at
 ordinary points" (ranked just above refuted). Rows without a record are
 "unsupported" if the report lists them as not migrated with a reason starting
@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import gc
 import collections
+from collections.abc import Callable
 from fractions import Fraction
 import hashlib
 import json
@@ -471,6 +472,13 @@ def load_no_instance(path: pathlib.Path = ROOT / "data" / "no-instance.tsv") -> 
     return {tuple(x.split("\t")[:2]) for x in lines if x and not x.startswith("#")}
 
 
+def load_reasons(path: pathlib.Path) -> dict[tuple[str, str], str]:
+    """(rule id, domain) -> the reason, from a file with these three columns."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = [x.split("\t") for x in lines if x and not x.startswith("#")][1:]
+    return {(i, d): why for i, d, why in rows}
+
+
 def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-variants.tsv") -> dict[str, str]:
     """The variants that cover only a special case of their rule: variant id -> the case."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -617,6 +625,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     unknown = []
     exponent_classes = {"R": collections.Counter(), "C": collections.Counter()}
     special, no_instance = load_special_points(), load_no_instance()
+    no_common = load_reasons(ROOT / "data" / "no-common-domain.tsv")
     ranges = load_ranges()
     excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
     by_id = {rule["id"]: rule for rule in export["rules"]}
@@ -633,7 +642,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         status = {}
         for d in "RC":
             status[d] = record_status(st[d])
-            if status[d] == "x" and ((rule["id"], st[d]["domain"]) in no_instance or (d == "R" and any(
+            if status[d] == "x" and ((rule["id"], st[d]["domain"]) in no_instance | no_common.keys() or (d == "R" and any(
                     uses_symbol(rule.get(k), "nums1", "i") for k in ("pattern", "replacement", "conditions")))):
                 status[d] = "na"
             if d == "C" and status[d] == "r" and (rule["id"], "v1") in special:
@@ -652,6 +661,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             "tC": st["C"].get("theorem", ""),
             "f": first_finding(rule),
         })
+        if why := {d: x for d in "RC" if (x := no_common.get((rule["id"], st[d]["domain"])))}:
+            recs_of[node][-1]["nc"] = why
         if where := excluded_points(rule):
             recs_of[node][-1]["w"] = where
         if rule["id"] in ranges:
@@ -941,23 +952,32 @@ def extra_note(m: dict) -> str:
             "condition next to each of these rules.")
 
 
+def table_columns(m: dict) -> list[tuple[str, str, Callable[[dict], int]]]:
+    """(domain, heading, count) for each column; a status that no rule has gets no column."""
+    def plain(key: str) -> Callable[[dict], int]:
+        return lambda c: c.get(key, 0)
+
+    labels = {k: m["labels"][k][0].upper() + m["labels"][k][1:] for k in unstated(m)}
+    columns = [("R", "ℝ proved", proved), ("R", "ℝ integer exponents only", integer_only),
+               ("R", "ℝ proved on part of the domain", plain("pd")), ("R", "ℝ refuted", plain("r")),
+               ("R", "ℝ unproved", plain("u")), ("R", "ℝ unsupported", plain("x")),
+               ("R", "ℝ not applicable", plain("na")), *(("R", v, plain(k)) for k, v in labels.items()),
+               ("C", "ℂ proved", proved), ("C", "ℂ integer exponents only", integer_only),
+               ("C", "ℂ refuted", plain("r")), ("C", "ℂ refuted, may hold at ordinary points", plain("b")),
+               ("C", "ℂ unproved", plain("u")), ("C", "ℂ unsupported", plain("x")),
+               ("C", "ℂ not applicable", plain("na"))]
+    return [c for c in columns if c[2](m["rubi"][c[0]])]
+
+
 def table_head(m: dict, first: str) -> list[str]:
-    extra = "".join(f" | {m['labels'][k][0].upper()}{m['labels'][k][1:]}" for k in unstated(m))
-    part = " | ℝ proved on part of the domain" if m["rubi"]["R"].get("pd") else ""
-    return [f"| {first} | Rules | ℝ proved | ℝ integer exponents only{part} | ℝ refuted | ℝ unproved "
-            f"| ℝ unsupported | ℝ not applicable{extra} | ℂ proved "
-            "| ℂ integer exponents only | ℂ refuted | ℂ refuted, may hold at ordinary points | ℂ unproved | ℂ unsupported | ℂ not applicable |",
-            "|---|" + "--:|" * (15 + len(unstated(m)) + bool(part))]
+    columns = table_columns(m)
+    return ["| " + " | ".join([first, "Rules", *(name for _, name, _ in columns)]) + " |",
+            "|---|" + "--:|" * (1 + len(columns))]
 
 
 def table_row(m: dict, name: str, k: dict) -> str:
-    R, C = k["R"], k["C"]
-    extra = "".join(f" | {fmt(R.get(s, 0))}" for s in unstated(m))
-    part = f" | {fmt(R.get('pd', 0))}" if m["rubi"]["R"].get("pd") else ""
-    return (f"| {name} | {fmt(k['total'])} | {fmt(proved(R))} | {fmt(integer_only(R))}{part} | {fmt(R.get('r', 0))} "
-            f"| {fmt(R.get('u', 0))} | {fmt(R.get('x', 0))} | {fmt(R.get('na', 0))}{extra} "
-            f"| {fmt(proved(C))} | {fmt(integer_only(C))} "
-            f"| {fmt(C.get('r', 0))} | {fmt(C.get('b', 0))} | {fmt(C.get('u', 0))} | {fmt(C.get('x', 0))} | {fmt(C.get('na', 0))} |")
+    counts = [fmt(count(k[domain])) for domain, _, count in table_columns(m)]
+    return "| " + " | ".join([name, fmt(k["total"]), *counts]) + " |"
 
 
 def sec_name(s: dict) -> str:
@@ -1014,7 +1034,8 @@ def status_md(data: dict) -> str:
         "Proved means proved for every exponent; ℂ counts include proofs whose symbol mapping is "
         "provisional. Unsupported rules use a function or a Rubi construct OSR has no semantics for "
         "(the status page names it). Rules that are not applicable use the imaginary unit, which has no real "
-        "value, or have no instance in that domain (`data/no-instance.tsv`). "
+        "value, or have no instance in that domain (`data/no-instance.tsv`), or no point where both sides have a "
+        "value there (`data/no-common-domain.tsv`). "
         "Sections follow the Rubi 4.17.3.0 release. A section marked Rubi 4.16.1 numbering holds rules "
         "that the release lacks, under their 4.16.1 section.",
     ]
@@ -1051,14 +1072,17 @@ def readme_status(data: dict) -> str:
         "|---|--:|--:|",
         f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
         f"| ... of these, only with an extra condition | {fmt(m['extra']['R'])} | {fmt(m['extra']['C'])} |",
-        f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |",
+        *([f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |"]
+          if integer_only(R) or integer_only(C) else []),
         *([f"| Proved on part of the domain | {fmt(R.get('pd', 0))} | {fmt(C.get('pd', 0))} |"]
           if R.get("pd") or C.get("pd") else []),
-        f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |",
-        f"| Refuted, but may hold at ordinary points | {fmt(R.get('b', 0))} | {fmt(C.get('b', 0))} |",
+        *([f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |"]
+          if R.get("r") or C.get("r") else []),
+        *([f"| Refuted, but may hold at ordinary points | {fmt(R.get('b', 0))} | {fmt(C.get('b', 0))} |"]
+          if R.get("b") or C.get("b") else []),
         f"| Unproved | {fmt(R.get('u', 0))} | {fmt(C.get('u', 0))} |",
         f"| Unsupported (a symbol OSR has no semantics for) | {fmt(R.get('x', 0))} | {fmt(C.get('x', 0))} |",
-        f"| Not applicable (uses the imaginary unit, or has no instance) | {fmt(R.get('na', 0))} | {fmt(C.get('na', 0))} |",
+        f"| Not applicable (uses the imaginary unit, has no instance, or has no point where both sides have a value) | {fmt(R.get('na', 0))} | {fmt(C.get('na', 0))} |",
         *([f"| Non-integer powers, not yet stated | {fmt(R.get('nm', 0))} | {fmt(C.get('nm', 0))} |"]
           if R.get("nm") or C.get("nm") else []),
         *([f"| Not started | {fmt(R.get('ns', 0))} | {fmt(C.get('ns', 0))} |"]
@@ -1097,8 +1121,11 @@ def issue_title(c: dict) -> str:
 def section_line(s: dict) -> str:
     k = s["rubi"]
     r, c = k["R"], k["C"]
-    real = [f"proved {fmt(proved(r))}", f"integer exponents only {fmt(integer_only(r))}",
-            f"refuted {fmt(r.get('r', 0))}"]
+    real = [f"proved {fmt(proved(r))}"]
+    if integer_only(r):
+        real.append(f"integer exponents only {fmt(integer_only(r))}")
+    if r.get("r"):
+        real.append(f"refuted {fmt(r['r'])}")
     if r.get("nm"):
         real.append(f"non-integer powers not yet stated {fmt(r['nm'])}")
     if r.get("u"):
@@ -1109,10 +1136,14 @@ def section_line(s: dict) -> str:
         real.append(f"not applicable {fmt(r['na'])}")
     if r.get("ns"):
         real.append(f"not started {fmt(r['ns'])}")
-    cx = [f"proved {fmt(proved(c))}", f"integer exponents only {fmt(integer_only(c))}"]
+    cx = [f"proved {fmt(proved(c))}"]
+    if integer_only(c):
+        cx.append(f"integer exponents only {fmt(integer_only(c))}")
     if provisional(c):
         cx.append(f"{fmt(provisional(c))} of these provisional")
-    cx += [f"refuted {fmt(c.get('r', 0))}", f"unproved {fmt(c.get('u', 0))}"]
+    if c.get("r"):
+        cx.append(f"refuted {fmt(c['r'])}")
+    cx.append(f"unproved {fmt(c.get('u', 0))}")
     if c.get("b"):
         cx.append(f"refuted but may hold at ordinary points {fmt(c['b'])}")
     if c.get("x"):

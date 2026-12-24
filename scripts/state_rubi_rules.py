@@ -347,15 +347,18 @@ _SQUARE_INVERSE = "Add[1, Power[Power[Multiply[c, x], -1], 2]]"
 _ARCTAN_BODIES = [
     ([_SQUARE], [*(f"rubi:{_533}:{n}" for n in (9, 11)),
                  *(f"rubi:{_534}:{n}" for n in (9, 11, 15, 23, 27, 29, 31, 33, 47, 51, 55, 59, 61, 63, 65, 67, 69, 71,
-                                                73, 75, 97, 103)),
-                 *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (39, 63, 79, 83, 105))]),
+                                                73, 75, 97, 103, 154)),
+                 *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (39, 63, 79, 83, 105, 113))]),
     ([_SQUARE_INVERSE], [*(f"rubi:{_533}:{n}" for n in (10, 12)),
-                         *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104))]),
+                         *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104, 155)),
+                         f"rubi@{RELEASE}:{_534}.m:114"]),
     (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
                                                              for n in (55, 60)]),
     (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:13"]),
     *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:{n}"])
       for f, n in (("Tanh", 47), ("Coth", 49))),
+    ([f"Add[1, Power[{_ABX}, 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:74"]),
+    ([f"Add[1, Power[Power[{_ABX}, -1], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:75"]),
     (["Add[1, Power[Add[c, Multiply[d, x]], 2]]"], [f"rubi:{_5_3}5.3.5 u (a+b arctan(c+d x))^p:7"]),
     (["Add[1, Power[Power[Add[c, Multiply[d, x]], -1], 2]]"], [f"rubi:{_5_3}5.3.5 u (a+b arctan(c+d x))^p:8"]),
     ([_SQUARE_INVERSE, _SQUARE], [f"rubi:{_534}:126"]),
@@ -394,7 +397,44 @@ _SEVEN_LOGS_WHY = (" The result jumps on six of the seven cuts (checked numerica
                    "cancel (checked numerically in the same way); it is left out because in our definition PolyLog[k, z] has "
                    "no value where z is a real number of at least 1. With the principal value there, this cut "
                    "would not be needed.")
+_551, _751 = ("5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n",
+              "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n")
+_NO_ROOT = (" The integrand has a value there. The result has none, so for the formula as RUBI writes it the range "
+            "is exact.")
+# Rules with a factor that RUBI takes as it is: core v2 states it as an unknown function of x.
+UNKNOWN_FACTORS = {*(f"rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:{n}"
+                     for n in (87, 88, 89)), "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7"}
+_1112 = "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
 BRANCH_CUTS = {
+    **{f"rubi:{_1112}:{n}": ([], [f"Multiply[k[a, b], {_ABX}]"],
+                             "the result contains ln(k (a + b x)), which is not continuous where its "
+                             "argument is a negative real number.", " The integrand is continuous there.")
+       for n in (34, 35, 36, 37)},
+    **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [
+        "Multiply[D[v, x], u, Power[Add[Multiply[D[v, x], u], Multiply[-1, D[u, x], v]], -1]]"],
+        f"{f}(z) with {w} = b u/(b u - a v) in the result, for a = u' and b = v', is not continuous where this is "
+        "a negative real number.", " There v is a negative real number, so √v and the integrand jump too.")
+       for n, f, w in ((5, "arctan", "1 + z^2"), (6, "arctanh", "1 - z^2"))},
+    **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [
+        "Add[1, Multiply[-1, D[v, x], u, Power[Multiply[D[u, x], v], -1]]]"],
+        f"{f}(z) with {w} = 1 - b u/(a v) in the result, for a = u' and b = v', is not continuous where this is "
+        "a negative real number.", " The integrand can be continuous there.")
+       for n, f, w in ((9, "arctanh", "1 - z^2"), (10, "arctan", "1 + z^2"))},
+    **{rule: ([], ["Multiply[Power[c, 2], Power[x, 2]]"],
+              "the result contains √(c^2 x^2), which has no value where c^2 x^2 is a negative real number.", _NO_ROOT)
+       for rule in (f"rubi:{_551}:33", f"rubi:{_551}:34", f"rubi@{RELEASE}:{_551}.m:25", f"rubi@{RELEASE}:{_551}.m:26")},
+    **{rule: ([], ["Multiply[-1, Power[c, 2], Power[x, 2]]"],
+              "the result contains √(-c^2 x^2), which has no value where c x is a real number other than 0.",
+              _NO_ROOT + " For real c and x this is everywhere, so over ℝ the formula as RUBI writes it has no value.")
+       for rule in (f"rubi:{_751}:34", f"rubi@{RELEASE}:{_751}.m:26")},
+    f"rubi@{RELEASE}:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p.m:4":
+        ([], ["Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]"],
+         "the result contains the root of a + b x^(n - q) + c x^(2 (n - q)), which has no value where this term is a "
+         "negative real number.", _NO_ROOT),
+    "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:42": (
+        [], ["Add[a, Multiply[b, Power[x, Add[s, Multiply[-1, r]]]]]"],
+        "the result and the new integral contain powers of a + b x^(s - r), which have no value where this term is a "
+        "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
@@ -587,6 +627,8 @@ _A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
 
 
 EXCLUDED_POINTS = {
+    "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52": (
+        ["x"], "RUBI's substitution divides by x, so the result has no value at x = 0, although the integrand can have one."),
     "rubi:8 Special functions/8.6 Gamma functions:20": (
         [_LOG_OF_POWER],
         "for p = 1, 2, ... the new integral has u^(p - 1), a power with a variable exponent, which has no value where "
@@ -1279,7 +1321,7 @@ NEGATE = {"EqQ": "NeQ", "NeQ": "EqQ", "LtQ": "GeQ", "GtQ": "LeQ", "GeQ": "LtQ", 
 ALIASES = {"Greater": "GtQ", "Less": "LtQ", "GreaterEqual": "GeQ", "LessEqual": "LeQ",
            "Equal": "EqQ", "Unequal": "NeQ"}
 LITERALS = {"EqQ", "NeQ", "GtQ", "LtQ", "GeQ", "LeQ", "IntegerQ", "NotIntegerQ", "RationalQ",
-            "PosQ", "NegQ", "NotPosQ", "NotNegQ"}
+            "PosQ", "NegQ", "NotPosQ", "NotNegQ", "Defined"}
 
 
 def contains_head(t, heads) -> bool:
@@ -1621,6 +1663,8 @@ def literal(lit, ctx: Ctx) -> tuple:
         return ("nrat", c(a[0]))
     if h in rubi_readings.PREDICATES:
         fs = a[:-1] if h == "PiecewiseLinearQ" else a
+        if h == "PiecewiseLinearQ" and len(fs) > 1:  # the head is for one function
+            raise Unsupported("PiecewiseLinearQ", "the readings write one condition per function")
         return ("pred", rubi_readings.PREDICATES[h], ctx.x, [c(f) for f in fs], [])
     if h == "ConstQ":
         return ("pred", "osr1#constant", ctx.x, [c(a[0])], [])
@@ -1657,6 +1701,7 @@ def literal(lit, ctx: Ctx) -> tuple:
     if h == "IntegerQ": return ("int", c(a[0]))
     if h == "NotIntegerQ": return ("nint", c(a[0]))
     if h == "RationalQ": return ("rat", c(a[0]))
+    if h == "Defined": return ("defined", c(a[0]))
     if h == "PosQ": return ("gt", c(a[0]), zero)
     if h == "NegQ": return ("gt", zero, c(a[0]))
     if h == "NotPosQ": return ("ge", zero, c(a[0]))
@@ -1924,7 +1969,7 @@ def tied_variables(P, constraints: list, R, ctx: Ctx):
 
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
               shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False,
-              readings: str = "") -> dict:
+              readings: str = "", tests: bool = True) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
     tests (scripts/rubi_shapes.py), and with `readings`, the rule's legacy id, those of
@@ -1944,7 +1989,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     st.v2 = v2
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
     rubi_constraints = constraints
-    shaped = (rubi_readings.apply(P, constraints, R, x, Unsupported, readings) if readings
+    shaped = (rubi_readings.apply(P, constraints, R, x, Unsupported, readings, tests) if readings
               else rubi_shapes.apply(P, constraints, R, x, Unsupported) if shapes else None)
     ctx.agree = bool(readings)
     if shaped:
@@ -2087,7 +2132,8 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     head_order = list(HEADS)
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
-        return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings)
+        return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings,
+                         tests=tests)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
         raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))
@@ -2707,38 +2753,43 @@ def translate_shapes(src, reason: Unsupported, earlier: tuple | None = None) -> 
         raise (u if reason.what in rubi_shapes.READ else reason) from None
 
 
-def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | None = None) -> dict:
+def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | None = None,
+                       tests: bool = True) -> dict:
     """The rule with the readings of scripts/rubi_readings.py, or the reason why it has none."""
     if reason.what in PROGRAMS or reason.what in SPECIAL_FUNCTIONS - {"Binomial", "Factorial"}:
         raise reason
-    d = translate(*src, v2=True, shapes=True, earlier=earlier, readings=legacy)
+    d = translate(*src, v2=True, shapes=True, earlier=earlier, readings=legacy, tests=tests)
     d["conditions"] = without_repeats(d["conditions"])
     return d
 
 
-def translate_rule(src, legacy: str, rule: str | None = None) -> dict:
+def translate_rule(src, legacy: str, rule: str | None = None, tests: bool = True) -> dict:
     """The rule (pattern, conditions, result) as rule data, with the first readings that state it.
-    With `rule`, its id, the tests that data/condition-ranges.tsv names are left out or replaced."""
+    With `rule`, its id, the tests that data/condition-ranges.tsv names are left out or replaced.
+    Without `tests`, the condition that an earlier rule leaves to this one is left out too."""
     if rule in RANGES:
         return ranged_rule(src, legacy, rule)
+    earlier = case_condition(legacy) if tests else None
     try:
-        d = translate(*src, earlier=case_condition(legacy))
-        if legacy not in EXCLUDED_POINTS and legacy not in BRANCH_CUTS:
-            return d
-        d = translate(*src, v2=True)  # only the core v2 statements leave points out
+        if rubi_readings.key(legacy) in rubi_readings.ANY_ROOT:
+            d = translate_readings(src, legacy, Unsupported("Rt"), earlier, tests)
+        else:
+            d = translate(*src, earlier=earlier)
+            if not {legacy} & (EXCLUDED_POINTS.keys() | BRANCH_CUTS.keys() | UNKNOWN_FACTORS):
+                return d
+            d = translate(*src, v2=True)  # only the core v2 statements leave points out
     except Unsupported:
-        earlier = case_condition(legacy)
         try:
             d = translate(*src, v2=True, earlier=earlier)
         except Unsupported as v2:
             try:
                 d = translate_shapes(src, v2, earlier)
             except Unsupported as left:
-                d = translate_readings(src, legacy, left, earlier)
+                d = translate_readings(src, legacy, left, earlier, tests)
     rat = [c[1] for c in d["conditions"] if c[0] == "rat"]
     if any(c[0] == "nrat" and c[1] in rat for c in d["conditions"]):
         # 9.1 #7: Not[RationalQ[p]] and RationalQ[Simplify[p]]
-        d = translate_readings(src, legacy, Unsupported("RationalQ"), case_condition(legacy))
+        d = translate_readings(src, legacy, Unsupported("RationalQ"), earlier, tests)
     if any(c[0] == "nrat" and ("rat", c[1]) in d["conditions"] for c in d["conditions"]):
         raise Unsupported("RationalQ", "the conditions tell a term from its simplified "
                           "form; read on values they contradict each other")
@@ -2776,7 +2827,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 free = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "FreeQ"]
                 # A parameter that RUBI only tests as a number is free of x too.
                 bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
-                tested = {n for c in si.parse_full_form(conditions)[1:] if c[0] != "FreeQ"
+                tested = {n for c in si.parse_full_form(conditions)[1:]
+                          if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 known = {n for c in free for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 if numbers := sorted(bound & tested - known):
@@ -2788,9 +2840,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             conditions, result = (t.replace(test, new) for t in (conditions, result))
         else:
             raise ValueError(f"{RANGES_PATH.name}: {rule} has no test {test}")
-    d = translate_rule((pattern, conditions, result), legacy)
+    d = translate_rule((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in RANGES[rule]))
     ctx = Ctx("x")
-    ctx.v2 = True
+    ctx.v2, ctx.funcs = True, function_names(d["body"])
 
     def literal(t):
         if t[0] == "Or":
@@ -2802,6 +2854,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         if t[0] == "Defined":
             return ("defined", conv(t[1], ctx, False))
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
+        if t[0] == "AboveQ":  # a > b for terms that contain x
+            return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
                 "LtQ": ("gt", b, a), "LeQ": ("ge", b, a)}[t[0]]
     if whole_pattern:
@@ -2849,7 +2903,9 @@ def open_math(t) -> dict:
         return om("in", args[0], integers)
     if h == "Defined":
         return om("defined", args[0])
-    return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
+    if h == "D":
+        return {"kind": "OMV", "name": f"{t[1]}'"}
+    return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
                "Log": "ln"}[h], *args)
 
@@ -2964,6 +3020,10 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
                      r" :=\s*\{ ?[\w.]+ with(?:(?!\n\n).)*? conditions := (.*?) ?\}(?=\n\n)"):
             if m := re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule{form}", text, re.M | re.S):
                 return path, m[0], m[1]
+        # A rule without conditions has no line for them.
+        if (m := re.search(rf"^def {re.escape(name)} : CRule where\n(?:(?!\n\n).)*(?=\n\n)", text, re.M | re.S)) \
+                and "\n  conditions := " not in m[0]:
+            return path, m[0], "[]"
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
 
 
@@ -3007,6 +3067,8 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             check_added(i, rs, keep, rubi["conditions"], d["marked"])
         new = "[" + ",\n    ".join(lean_cond(c) for c in keep) + "]"
         if flat(old) != flat(new):
+            if old not in text:
+                raise ValueError(f"{i} has no line for its conditions; state it again")
             whole = files.get(path) or path.read_text(encoding="utf-8")
             files[path] = whole.replace(text, text.replace(old, new))
         if "'defined'" in str(keep):
@@ -3057,7 +3119,8 @@ def domain_terms(d: dict, terms: list, table: str) -> list:
     """The `terms` (FullForm) of `table`, which name points left out of the rule."""
     ctx = Ctx(d["x"])
     ctx.v2 = True
-    ctx.funcs = function_names(d["body"])
+    ctx.funcs = function_names(d["body"]) | {  # with the constants that a condition gives a value
+        f for c in d["conditions"] if c[0] == "ne" for f in function_names(c[1])}
     if not d["v2"]:  # points left out are themselves a core v2 construct
         d["v2"], d["heads"] = True, []
     out = [conv(si.parse_full_form(t), ctx, False) for t in terms]
@@ -3103,11 +3166,12 @@ def generate(export_dir: pathlib.Path):
 
 
 def undecided_reason(tests: list) -> str:
-    """Why a rule with these tests waits: RUBI also accepts them when it cannot decide them."""
+    """Why a rule with these tests waits: RUBI also accepts them when it cannot decide them, and uses
+    them to choose between forms of a result. A row in data/condition-ranges.tsv leaves them out."""
     names = sorted({f"Not[{c[1][0]}]" if c[0] == "Not" else c[0] for c in tests})
     return (f"the conditions contain {and_list(names)}, which RUBI also accepts for a symbol whose sign it "
-            "does not know; a condition on values would be narrower than the rule, and how to state it is "
-            "not decided yet")
+            "does not know; the rule needs a row in data/condition-ranges.tsv with the condition that its "
+            "formula needs")
 
 
 def rewriting_program(P, R) -> str | None:
