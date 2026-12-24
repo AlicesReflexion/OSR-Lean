@@ -74,6 +74,9 @@ def rule15_real_form : CRule := {rule15 with
     (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "I1"))
   integrals := [("I1", .app2 .mul (.app1 .ln (.app1 .abs (.var "x"))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))]}
 
+/-- The heads `rule15_real_form` uses. -/
+def rule15_real_form.heads : List OSR.HeadSem := []
+
 /-- `ln|u|` for `ln(u)`. -/
 def rule20_real_form : CRule := {rule20 with
   id := rule20.id ++ "_real_form"
@@ -81,8 +84,11 @@ def rule20_real_form : CRule := {rule20 with
     (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x"))
     (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1))))))}
 
-theorem rule15_real_form_v2fractional_real : CRule.HoldsFX rule15.heads rule15_real_form .real := by
-  refine ⟨by simp [Supported, rule15.heads], fun E _ => ?_⟩
+/-- The heads `rule20_real_form` uses. -/
+def rule20_real_form.heads : List OSR.HeadSem := []
+
+theorem rule15_real_form_v2fractional_real : CRule.HoldsFX rule15_real_form.heads rule15_real_form .real := by
+  refine ⟨by simp [Supported, rule15_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).rec_one fun env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rule15_real_form, rule15] at hc ht ⊢
@@ -154,8 +160,8 @@ theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex
   · exact ⟨DL, hr, r0⟩
   · exact ⟨⟨⟨⟨hr, r0⟩, w0⟩, hA⟩, DL⟩
 
-theorem rule20_real_form_v2fractional_real : CRule.HoldsFX rule20.heads rule20_real_form .real := by
-  refine ⟨by simp [Supported, rule20.heads], fun E _ => ?_⟩
+theorem rule20_real_form_v2fractional_real : CRule.HoldsFX rule20_real_form.heads rule20_real_form .real := by
+  refine ⟨by simp [Supported, rule20_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
   simp only [rule20_real_form, rule20] at hc hF ⊢
   read_rule at hc hF ⊢

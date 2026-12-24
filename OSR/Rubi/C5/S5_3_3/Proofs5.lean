@@ -69,8 +69,11 @@ def rule13_real_form : CRule := {rule13 with
     (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.app2 .mul
     (.int 2) (.var "n"))))) (.int (-1)))))]}
 
-theorem rule13_real_form_v2fractional_real : CRule.HoldsFX rule13.heads rule13_real_form .real := by
-  refine ⟨by simp [Supported, rule13.heads], fun E _ => ?_⟩
+/-- The heads `rule13_real_form` uses. -/
+def rule13_real_form.heads : List OSR.HeadSem := []
+
+theorem rule13_real_form_v2fractional_real : CRule.HoldsFX rule13_real_form.heads rule13_real_form .real := by
+  refine ⟨by simp [Supported, rule13_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).rec_one fun env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rule13_real_form, rule13] at hc ht ⊢
@@ -145,8 +148,11 @@ def rule13_listRule13_real_form : CRule := {rule13_listRule13 with
     (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.app2 .mul
     (.int 2) (.var "n"))))) (.int (-1)))))]}
 
-theorem rule13_listRule13_real_form_v2fractional_real : CRule.HoldsFX rule13_listRule13.heads rule13_listRule13_real_form .real := by
-  refine ⟨by simp [Supported, rule13_listRule13.heads], fun E _ => ?_⟩
+/-- The heads `rule13_listRule13_real_form` uses. -/
+def rule13_listRule13_real_form.heads : List OSR.HeadSem := []
+
+theorem rule13_listRule13_real_form_v2fractional_real : CRule.HoldsFX rule13_listRule13_real_form.heads rule13_listRule13_real_form .real := by
+  refine ⟨by simp [Supported, rule13_listRule13_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).rec_one fun env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rule13_listRule13_real_form, rule13_listRule13] at hc ht ⊢
@@ -221,8 +227,11 @@ def rule14_real_form : CRule := {rule14 with
     (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.app2 .mul
     (.int 2) (.var "n"))))) (.int (-1)))))]}
 
-theorem rule14_real_form_v2fractional_real : CRule.HoldsFX rule14.heads rule14_real_form .real := by
-  refine ⟨by simp [Supported, rule14.heads], fun E _ => ?_⟩
+/-- The heads `rule14_real_form` uses. -/
+def rule14_real_form.heads : List OSR.HeadSem := []
+
+theorem rule14_real_form_v2fractional_real : CRule.HoldsFX rule14_real_form.heads rule14_real_form .real := by
+  refine ⟨by simp [Supported, rule14_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).rec_one fun env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rule14_real_form, rule14] at hc ht ⊢

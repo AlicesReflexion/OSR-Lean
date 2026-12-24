@@ -73,8 +73,11 @@ def rule137_real_form : CRule := {rule137 with
         (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))))
         (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x")))))) (.int (-1)))}
 
-theorem rule137_real_form_v2fractional_real : CRule.HoldsFX rule137.heads rule137_real_form .real := by
-  refine ⟨by simp [Supported, rule137.heads], fun E _ => ?_⟩
+/-- The heads `rule137_real_form` uses. -/
+def rule137_real_form.heads : List OSR.HeadSem := []
+
+theorem rule137_real_form_v2fractional_real : CRule.HoldsFX rule137_real_form.heads rule137_real_form .real := by
+  refine ⟨by simp [Supported, rule137_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
   simp only [rule137_real_form, rule137] at hc hF ⊢
   read_rule at hc hF ⊢

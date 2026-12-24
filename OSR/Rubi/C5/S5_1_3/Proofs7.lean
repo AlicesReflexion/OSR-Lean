@@ -87,6 +87,9 @@ def rule3_real_form : CRule := {rule3 with
       (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))
     (.app1 .ln (.app1 .abs (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x")))))))}
 
+/-- The heads `rule3_real_form` uses. -/
+def rule3_real_form.heads : List OSR.HeadSem := []
+
 /-- The factor `1/(b c √d)` of the printed result is left out. -/
 def rule4_corrected : CRule := {rule4 with
   id := rule4.id ++ "_corrected"
@@ -98,6 +101,9 @@ def rule4_corrected : CRule := {rule4 with
       (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))
     (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))))}
 
+/-- The heads `rule4_corrected` uses. -/
+def rule4_corrected.heads : List OSR.HeadSem := []
+
 /-- `rule4_corrected` with `ln|u|` for `ln(u)`. -/
 def rule4_real_form : CRule := {rule4_corrected with
   id := rule4.id ++ "_real_form"
@@ -107,8 +113,11 @@ def rule4_real_form : CRule := {rule4_corrected with
       (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))
     (.app1 .ln (.app1 .abs (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x")))))))}
 
-theorem rule3_real_form_v2fractional_real : CRule.HoldsFX rule3.heads rule3_real_form .real := by
-  refine ⟨by simp [Supported, rule3.heads], fun E _ => ?_⟩
+/-- The heads `rule4_real_form` uses. -/
+def rule4_real_form.heads : List OSR.HeadSem := []
+
+theorem rule3_real_form_v2fractional_real : CRule.HoldsFX rule3_real_form.heads rule3_real_form .real := by
+  refine ⟨by simp [Supported, rule3_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
   simp only [rule3_real_form, rule3] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -158,8 +167,8 @@ theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
   rw [show 1 - (env "c" * v) ^ 2 = 1 + -1 * env "c" ^ 2 * v ^ 2 by ring] at h4
   exact ⟨⟨mul_ne_zero b0 c0, h4, h1, left_ne_zero_of_mul h3⟩, h2, hS⟩
 
-theorem rule4_real_form_v2fractional_real : CRule.HoldsFX rule3.heads rule4_real_form .real := by
-  refine ⟨by simp [Supported, rule3.heads], fun E _ => ?_⟩
+theorem rule4_real_form_v2fractional_real : CRule.HoldsFX rule4_real_form.heads rule4_real_form .real := by
+  refine ⟨by simp [Supported, rule4_real_form.heads], fun E _ => ?_⟩
   refine (Laws.realWith E).antideriv_near fun env hc t hF => ?_
   simp only [rule4_real_form, rule4_corrected, rule4, rule3] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -192,8 +201,8 @@ theorem rule4_corrected_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) 
       (inv_ne_zero (L.root_ne (ic.arcsin_root _ ((ic.arccos_iff _).1 h2)) k.2.1)))⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rule4_corrected_v2fractional_complex : CRule.HoldsFX rule3.heads rule4_corrected .complex := by
-  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule3.heads]) (fun E _ => rule4_corrected_thin E)
+theorem rule4_corrected_v2fractional_complex : CRule.HoldsFX rule4_corrected.heads rule4_corrected .complex := by
+  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule4_corrected.heads]) (fun E _ => rule4_corrected_thin E)
     fun E _ env hc t hF => ?_
   simp only [rule4_corrected, rule4, rule3, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
