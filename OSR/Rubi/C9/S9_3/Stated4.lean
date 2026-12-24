@@ -396,7 +396,8 @@ def rule27 : CRule where
   result := (.app2 .mul (.app2 .mul (.var "q") (.pow (.var "F") (.fn "v" (.args [(.var "x")])))) (.pow (.app1 .ln (.var "F")) (.int (-1))))
   independent := ["q", "F"]
   conditions := [.ne (.var "q") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "F") (.int 1),
+    .defined (.app1 .ln (.var "F"))]
   priority := 208165
   description := "RUBI 9.3 #24"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:24" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#24"
@@ -414,8 +415,7 @@ def rule28 : CRule where
   substs := [("I1", (.fn "v" (.args [(.var "x")])))]
   independent := ["q", "m", "F"]
   conditions := [.ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .defined (.app2 .root (.var "F") (.int 2))]
   priority := 208166
   description := "RUBI 9.3 #25"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:25" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#25"

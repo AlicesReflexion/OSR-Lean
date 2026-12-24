@@ -71,6 +71,63 @@ macro "open_powers " L:term : tactic => `(tactic| (
     | exact continuousAt_id
     | (refine Laws.pow_continuousAt $L ?_ (by tauto))))
 
+/-- A rule `∫ F dx = a ∫ H₁ dx + c (∫ H₂ dy)[y = g(x)]`, where only the second integral has a substitution. -/
+theorem Laws.subst_second (L : Laws I P) {x n₁ n₂ : String} {cs : List Cond} {F G H₁ H₂ g : Expr} (hn : n₁ ≠ n₂)
+    (h : ∀ env : String → 𝕜, Conds I P env cs → ∀ t : 𝕜,
+      (∀ᶠ v in 𝓝 t, Dom I P (Function.update env x v) F) → ∃ (y : 𝕜 → 𝕜) (y' a c : 𝕜),
+        HasDerivAt y y' t ∧
+        (∀ᶠ v in 𝓝 t, Dom I P (Function.update env x v) g) ∧
+        (∀ v, val I P (Function.update env x v) g = y v) ∧
+        (∀ᶠ v in 𝓝 t, Dom I P (Function.update env x v) H₁) ∧
+        (∀ᶠ w in 𝓝 (y t), Dom I P (Function.update env x w) H₂) ∧
+        val I P (Function.update env x t) F =
+          a * val I P (Function.update env x t) H₁ + c * (val I P (Function.update env x (y t)) H₂ * y') ∧
+        ∀ᶠ v in 𝓝 t, ∀ z₁ z₂ : 𝕜,
+          Dom I P (Function.update (fun k => if k = n₁ then z₁ else if k = n₂ then z₂ else env k) x v) G ∧
+          val I P (Function.update (fun k => if k = n₁ then z₁ else if k = n₂ then z₂ else env k) x v) G =
+            a * z₁ + c * z₂) :
+    AntiderivSubstHoldsF I P x cs F G [(n₁, H₁), (n₂, H₂)] [(n₂, g)] := by
+  intro env hc t hF
+  obtain ⟨y, y', a, c, hy, hg, e, h1, h2, hv, hG⟩ :=
+    h env (L.conds hc) t (hF.mono fun v hv => (L.read _ _).2.1 hv)
+  have hl : List.lookup n₁ [(n₂, g)] = none := by simp [List.lookup, beq_eq_false_iff_ne.2 hn]
+  have a1 : ∀ v, substAtF I P env [(n₂, g)] x n₁ v = v := fun v => by simp [substAtF, hl]
+  have a2 : ∀ v, substAtF I P env [(n₂, g)] x n₂ v = y v :=
+    fun v => by simpa [substAtF] using (L.read _ g).1.trans (e v)
+  have hen : ∀ (Φ : String → 𝕜 → 𝕜) v, substEnvF I P env [n₁, n₂] [(n₂, g)] Φ x v =
+      Function.update (fun k => if k = n₁ then Φ n₁ v else if k = n₂ then Φ n₂ (y v) else env k) x v := by
+    intro Φ v
+    unfold substEnvF
+    congr 1
+    funext k
+    by_cases k1 : k = n₁
+    · simp [k1, a1]
+    · by_cases k2 : k = n₂
+      · simp [k2, a2, hn.symm]
+      · simp [k1, k2]
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨hG.mono fun v hv => ?_, ?_⟩⟩
+  · rcases List.mem_cons.1 hi with rfl | hi
+    · refine ⟨.of_forall fun v g₁ h₁ => by simp [hl] at h₁, ?_⟩
+      simp only [a1]
+      exact h1.mono fun w hw => (L.read _ _).2.2 hw
+    · obtain rfl := List.mem_singleton.1 hi
+      refine ⟨hg.mono fun v hv g₁ h₁ => ?_, ?_⟩
+      · obtain rfl : g = g₁ := by simpa using h₁
+        exact (L.read _ _).2.2 hv
+      · simp only [a2]
+        exact h2.mono fun w hw => (L.read _ _).2.2 hw
+  · simp only [List.map_cons, List.map_nil, hen]
+    exact (L.read _ _).2.2 (hv _ _).1
+  · have k1 := hΦ (n₁, H₁) (by simp)
+    have k2 := hΦ (n₂, H₂) (by simp)
+    simp only [a1] at k1
+    simp only [a2] at k2
+    have h3 := (k1.const_mul a).fun_add ((k2.comp t hy).const_mul c)
+    rw [(L.read _ H₁).1, (L.read _ H₂).1, ← hv, ← (L.read _ F).1] at h3
+    refine h3.congr_of_eventuallyEq (hG.mono fun v hv => ?_)
+    simp only [List.map_cons, List.map_nil, hen]
+    exact (L.read _ _).1.trans (hv _ _).2
+
 /-- `read_rule` for powers whose exponent is a product or a sum. -/
 macro "read_powers" loc:(Lean.Parser.Tactic.location)? : tactic => `(tactic| (
   read_rule $[$loc]?
