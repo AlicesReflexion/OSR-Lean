@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `4221cc65`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `4e5082cd`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -351,21 +351,6 @@ Generated from the status at `4221cc65`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_7_9.Proofs2](units/C4.S4_7_9.Proofs2.md) | 4.7.9 Active trig functions | 2 | 0 / 2 / 0 | open |
 | [C4.S4_7_9.Proofs4](units/C4.S4_7_9.Proofs4.md) | 4.7.9 Active trig functions | 5 | 5 / 0 / 0 | open |
 | [C4.S4_7_9.Proofs5](units/C4.S4_7_9.Proofs5.md) | 4.7.9 Active trig functions | 14 | 0 / 6 / 8 | open |
-| [C5.S5_1_2.Proofs](units/C5.S5_1_2.Proofs.md) | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 1 | 1 / 0 / 0 | open |
-| [C5.S5_1_3.Proofs1](units/C5.S5_1_3.Proofs1.md) | 5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n | 8 | 2 / 2 / 4 | open |
-| [C5.S5_1_4.Proofs1](units/C5.S5_1_4.Proofs1.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 11 | 3 / 0 / 8 | open |
-| [C5.S5_1_4.Proofs2](units/C5.S5_1_4.Proofs2.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 4 | 0 / 2 / 2 | open |
-| [C5.S5_1_4.Proofs8](units/C5.S5_1_4.Proofs8.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 2 | 0 / 0 / 2 | open |
-| [C5.S5_1_5.Proofs2](units/C5.S5_1_5.Proofs2.md) | 5.1.5 u (a+b arcsin(c x))^n | 6 | 4 / 2 / 0 | open |
-| [C5.S5_1_6.Proofs2](units/C5.S5_1_6.Proofs2.md) | 5.1.6 Miscellaneous inverse sine | 4 | 0 / 2 / 2 | open |
-| [C5.S5_3_1.Proofs](units/C5.S5_3_1.Proofs.md) | 5.3.1 (a+b arctan(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C5.S5_3_1.Proofs2](units/C5.S5_3_1.Proofs2.md) | 5.3.1 (a+b arctan(c x^n))^p | 2 | 1 / 1 / 0 | open |
-| [C5.S5_3_2.Proofs](units/C5.S5_3_2.Proofs.md) | 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 3 | 1 / 2 / 0 | open |
-| [C5.S5_3_2.Proofs2](units/C5.S5_3_2.Proofs2.md) | 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 6 | 1 / 1 / 4 | open |
-| [C5.S5_3_3.Proofs](units/C5.S5_3_3.Proofs.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 4 | 2 / 2 / 0 | open |
-| [C5.S5_3_3.Proofs2](units/C5.S5_3_3.Proofs2.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 2 | 0 / 0 / 2 | open |
-| [C5.S5_3_5.Proofs2](units/C5.S5_3_5.Proofs2.md) | 5.3.5 u (a+b arctan(c+d x))^p | 2 | 0 / 0 / 2 | open |
-| [C5.S5_5_1.Proofs3](units/C5.S5_5_1.Proofs3.md) | 5.5.1 u (a+b arcsec(c x))^n | 2 | 0 / 0 / 2 | open |
 | [C7.S7_1_3.Proofs](units/C7.S7_1_3.Proofs.md) | 7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 1 / 0 / 0 | open |
 | [C7.S7_1_6.Proofs5](units/C7.S7_1_6.Proofs5.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 2 | 0 / 0 / 2 | open |
 | [C7.S7_2_3.Proofs](units/C7.S7_2_3.Proofs.md) | 7.2.3 (d+e x^2)^p (a+b arccosh(c x))^n | 2 | 2 / 0 / 0 | open |
