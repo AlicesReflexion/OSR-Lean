@@ -31,6 +31,9 @@ def rule1 : CRule where
   description := "RUBI 7.5.2 #1"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:1" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#1"
 
+/-- The heads `rule1` uses. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #2 -/
 def rule2 : CRule where
   id := "integration.rubi_7_5_2_r2"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:2"

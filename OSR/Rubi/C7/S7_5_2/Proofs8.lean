@@ -5,6 +5,7 @@ public import OSR.Rubi.C7.S7_5_2.Stated
 public import OSR.Toolkit.BranchCutPoints
 public import OSR.Toolkit.LocallyConstantPowers
 public import OSR.Toolkit.ExponentialInverseHyperbolic
+public import OSR.Toolkit.InverseHyperbolicSecantFunctions
 public import OSR.Toolkit.LogarithmOverRoot
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionTwoIntegrals
@@ -55,7 +56,7 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
   have sx := hF.self_of_nhds.2
   have L := Laws.complexWith E
   obtain ⟨⟨k1, k2, k3, k4, k5⟩, hA⟩ := exp_sech_linear L (InvCalc.complexWith E) (CoshCalc.complexWith E) (.complex E) (.complex E)
-    (ExpInverse.complexWith E) ((logOn_complex E).deriv t sx) (hF.mono fun v hv => hv.1)
+    (ExpInverse.complexWith E) (Complex.hasDerivAt_log sx) (hF.mono fun v hv => hv.1)
   have ht := hF.self_of_nhds.1
   have x0 := Complex.slitPlane_ne_zero sx
   have e1 : 1 + -1 * env "a" * t = 1 + -(env "a" * t) := by ring
@@ -277,5 +278,54 @@ theorem rule25_v2fractional_real : CRule.HoldsFX rule25.heads rule25 .real :=
 
 theorem rule25_v2fractional_complex : CRule.HoldsFX rule25.heads rule25 .complex :=
   ⟨by simp [Supported, rule25.heads], fun E _ => rule25_by_parts (.complexWith E) (InvCalc.complexWith E) (CoshCalc.complexWith E) (.complex E) (.complex E) (ExpInverse.complexWith E)⟩
+
+/-- `arccosh(1/(c + d x))` by parts; `c ≠ 0` is not needed. -/
+theorem rule1_by_parts [CharZero 𝕜] (L : Laws I P) (hc' : CoshCalc I) (R : ReciprocalRoots I) (S : RootConjugate I)
+    (X : ExpInverse I) (hz : ∀ (c d t : 𝕜), d ≠ 0 → (∀ᶠ v in 𝓝 t, c + d * v ≠ 0 ∧ I.fnDefined .arccosh (c + d * v)⁻¹) →
+      -1 + (c + d * t)⁻¹ ≠ 0) :
+    AntiderivRecHoldsF I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
+  refine L.rec_one fun env hc t hF => ?_
+  simp only [rule1] at hc hF ⊢
+  read_rule at hc hF ⊢
+  have d0 : env "d" ≠ 0 := by tauto
+  obtain ⟨u0, hf⟩ := hF.self_of_nhds
+  have hu : HasDerivAt (fun v => env "c" + env "d" * v) (env "d") t := by simpa using ((hasDerivAt_id' t).const_mul (env "d")).const_add (env "c")
+  obtain ⟨h, hW⟩ := hc'.arcsech_at R S hu u0 hf (hz _ _ _ d0 hF)
+  obtain ⟨r1, r2⟩ := X.ratio _ h.minus h.plus
+  have e1 : 1 + -1 * env "c" + -1 * env "d" * t = 1 + -(env "c" + env "d" * t) := by ring
+  have e2 : 1 + env "c" + env "d" * t = 1 + (env "c" + env "d" * t) := by ring
+  have m0 := h.minus.2
+  have p0 := h.plus.2
+  have r3 := r1.1
+  have q0 := R.ne _ h.plus
+  have q1 := R.ne _ h.minus
+  have q2 := R.sq _ h.minus
+  simp only [e1, e2]
+  refine ⟨fun v => (env "c" + env "d" * v) * I.fn .arccosh (env "c" + env "d" * v)⁻¹ * (env "d")⁻¹, fun _ => 1, _, fun v z => by ring,
+    (hu.fun_mul hW).mul_const (env "d")⁻¹, hasDerivAt_const _ _, ?_, ?_, ?_⟩
+  rotate_right
+  · beta_reduce
+    rw [r2]
+    rw [← q2] at m0
+    rw [show (1 + -(env "c" + env "d" * t))⁻¹ = (I.root (1 + -(env "c" + env "d" * t)) 2 ^ 2)⁻¹ by rw [q2]]
+    generalize I.root (1 + -(env "c" + env "d" * t)) 2 = p at *
+    generalize I.root (1 + (env "c" + env "d" * t)) 2 = q at *
+    generalize I.fn .arccosh (env "c" + env "d" * t)⁻¹ = Y
+    generalize env "c" + env "d" * t = w at *
+    field_simp
+    try ring
+  all_goals tauto
+
+theorem rule1_z (hc' : CoshCalc I) (c d t : 𝕜) (d0 : d ≠ 0)
+    (hN : ∀ᶠ v in 𝓝 t, c + d * v ≠ 0 ∧ I.fnDefined .arccosh (c + d * v)⁻¹) : -1 + (c + d * t)⁻¹ ≠ 0 := by
+  have hu : HasDerivAt (fun v => c + d * v) d t := by simpa using ((hasDerivAt_id' t).const_mul d).const_add c
+  have u0 := hN.self_of_nhds.1
+  exact hc'.ne _ _ t (hN.mono fun v hv => hv.2) (hu.fun_inv u0) (div_ne_zero (neg_ne_zero.2 d0) (pow_ne_zero 2 u0))
+
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => rule1_by_parts (.realWith E) (CoshCalc.realWith E) (.real E) (.real E) (ExpInverse.realWith E) (rule1_z (CoshCalc.realWith E))⟩
+
+theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => rule1_by_parts (.complexWith E) (CoshCalc.complexWith E) (.complex E) (.complex E) (ExpInverse.complexWith E) (rule1_z (CoshCalc.complexWith E))⟩
 
 end OSR.Rubi.S7_5_2

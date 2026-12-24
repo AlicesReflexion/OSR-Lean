@@ -5,6 +5,7 @@ public import OSR.Rubi.C7.S7_5_2.Proofs1
 public import OSR.Rubi.C7.S7_5_2.Proofs2
 public import OSR.Rubi.C7.S7_5_2.Stated
 public import OSR.Toolkit.ExponentialInverseHyperbolic
+public import OSR.Toolkit.InverseHyperbolicSecantFunctions
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionTwoIntegrals
 
@@ -378,11 +379,6 @@ theorem rule31_rewrite [CharZero 𝕜] (L : Laws I P) (hc' : CoshCalc I) (R : Re
   all_goals
     try simp only [one_mul, mul_one, e1]
     tauto
-
-theorem neg_one_add_ne_complex (E : Ext ℂ) (u : ℂ) (h : (Interp.complex.withExt E).fnDefined .arccosh u) : -1 + u ≠ 0 := by
-  have h' : u - 1 ∈ Complex.slitPlane := h
-  rw [neg_add_eq_sub]
-  exact Complex.slitPlane_ne_zero h'
 
 theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real :=
   ⟨by simp [Supported, rule21.heads], fun E _ => rule21_rewrite (.realWith E) (InvCalc.realWith E) (ExpInverse.realWith E)⟩
