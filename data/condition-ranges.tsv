@@ -3592,8 +3592,7 @@ integration.rubi_1_2_1_3_r119	all	NeQ[m, -1]; NeQ[e, 0]; NeQ[Add[m, Multiply[2, 
 integration.rubi_1_2_1_3_r119	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_3_r120	all	NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_3_r120	*	-	sufficient	sufficient	
-integration.release4173_1_2_1_3_r95	all	NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
-integration.release4173_1_2_1_3_r95	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	can have no value	can have no value	If b² = 4 a c, the new integrand has no value at the double root of a + b x + c x², where the old one is 0.
+integration.release4173_1_2_1_3_r95	all	NeQ[e, 0]; NeQ[g, 0]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0, and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
 integration.release4173_1_2_1_3_r95	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_4_old_r11	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_old_r11	*	-	sufficient	sufficient	

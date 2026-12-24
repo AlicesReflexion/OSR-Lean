@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import json
 import pathlib
 import re
@@ -1811,6 +1812,7 @@ _A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
 _INVERSE_VARIABLE = "The new integral has a power of 1/x, so the result has no value at x = 0, although the integrand can have one."
 _NEW_DENOMINATOR = "The new integral divides by this term, so the result has no value at its zeros, although the integrand can have one."
 EXCLUDED_POINTS = {
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:95": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]; at a double root of a + b x + c x^2 it has no value, although the integrand is 0 there."),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:47": (["Add[Power[c, 2], Multiply[Multiply[-1, Power[d, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
     "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:85": (["Add[Power[d, 2], Multiply[Multiply[-1, Power[e, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:95": (["Add[Power[d, 2], Multiply[Multiply[-1, Power[e, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
@@ -4069,7 +4071,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
 
     def literal(t):
         if t[0] == "Or":
-            return ("or", literal(t[1]), literal(t[2]))
+            return functools.reduce(lambda p, q: ("or", p, q), map(literal, t[1:]))
         if t[0] == "IntegerQ":
             return ("int", conv(t[1], ctx, False))
         if t[0] == "RationalQ":
