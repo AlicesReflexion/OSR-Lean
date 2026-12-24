@@ -195,7 +195,8 @@ def no_longer_proved(rows: list[str], old_rows: set[str], now: set[str], before:
 
 def still_named(removed: set[str], texts: dict[str, str]) -> list[tuple[str, int, str]]:
     """The places (file, line, name) in `texts` (path -> text) that name a theorem or rule of `removed` (full
-    names): with its namespace, or without it in a file that opens or continues that namespace."""
+    names): with its namespace, or without it in a file that opens or continues that namespace.  A name without
+    its namespace is another one if the namespace at that place declares it."""
     by_name, out = defaultdict(list), []
     for full in removed:
         by_name[full.rpartition(".")[2]].append(full)
@@ -203,10 +204,13 @@ def still_named(removed: set[str], texts: dict[str, str]) -> list[tuple[str, int
         found = by_name.keys() & set(WORD.findall(text))
         if not found:
             continue
+        own = declared(text)
         spaces = set(NAMESPACE.findall(text)) | {s for l in OPEN.findall(text) for s in l.split()}
         for name in found:
             for m in re.finditer(rf"(?<![\w'?!]){re.escape(name)}(?![\w'?!])", text):
                 before = re.search(r"[\w.'?!]*$", text[max(0, m.start() - 200):m.start()])[0].rstrip(".")
+                if not before and f"{last_namespace(text, m.start())}.{name}" in own:
+                    continue
                 for full in by_name[name]:
                     space = full.rpartition(".")[0]
                     if before.rpartition(".")[2] == space.rpartition(".")[2] or not before and any(
