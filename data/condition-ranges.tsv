@@ -4084,16 +4084,16 @@ integration.rubi_5_3_6_r36	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_6_r36	all	IntegerQ[m]; GeQ[Multiply[ImaginaryI, n], -2]; GeQ[2, Multiply[ImaginaryI, n]]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The substitution takes a quotient of two factors out of its power i n/2. That is right for real exponents from -1 to 1 and wrong on a part of the plane for others.
 integration.rubi_5_3_6_r36	*	-	-	sufficient	
 integration.rubi_5_3_7_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_7_r1	all	NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.rubi_5_3_7_r1	all	Or[NeQ[b, 0], GtQ[Add[1, Power[a, 2]], 0]]; Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], 2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.
 integration.rubi_5_3_7_r1	*	-	-	sufficient	
 integration.release4173_5_3_7_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.release4173_5_3_7_r2	all	NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.release4173_5_3_7_r2	all	Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]]; Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], -2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arccotangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.
 integration.release4173_5_3_7_r2	*	-	-	sufficient	
 integration.rubi_5_3_7_r5	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_7_r5	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.
+integration.rubi_5_3_7_r5	all	NeQ[Add[m, 1], 0]; Or[NeQ[b, 0], GtQ[Add[1, Power[a, 2]], 0]]; Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], 2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.
 integration.rubi_5_3_7_r5	*	-	-	sufficient	
 integration.rubi_5_3_7_r6	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_7_r6	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.
+integration.rubi_5_3_7_r6	all	NeQ[Add[m, 1], 0]; Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]]; Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], -2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arccotangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.
 integration.rubi_5_3_7_r6	*	-	-	sufficient	
 integration.rubi_5_3_7_r13	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_7_r13	all	EqQ[Add[b, Power[c, 2]], 0]	-	-	RUBI's tests only choose between rules.
@@ -4102,16 +4102,16 @@ integration.release4173_5_3_7_r14	pattern	-	-	-	The result has a value wherever 
 integration.release4173_5_3_7_r14	all	EqQ[Add[b, Power[c, 2]], 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_5_3_7_r14	*	-	-	sufficient	
 integration.rubi_5_3_7_r43	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_7_r43	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.rubi_5_3_7_r43	all	Or[NeQ[b, 0], GtQ[Add[1, Power[Tanh[a], 2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.rubi_5_3_7_r43	*	-	-	sufficient	
 integration.release4173_5_3_7_r46	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.release4173_5_3_7_r46	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.release4173_5_3_7_r46	all	Or[NeQ[b, 0], GtQ[Add[1, Power[Coth[a], 2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.release4173_5_3_7_r46	*	-	-	sufficient	
 integration.rubi_5_3_7_r45	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_7_r45	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.rubi_5_3_7_r45	all	Or[NeQ[b, 0], GtQ[Add[1, Power[Coth[a], 2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.rubi_5_3_7_r45	*	-	-	sufficient	
 integration.release4173_5_3_7_r48	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.release4173_5_3_7_r48	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and it can lie on the branch cut of the arctangent.
+integration.release4173_5_3_7_r48	all	Or[NeQ[b, 0], GtQ[Add[1, Power[Tanh[a], 2]], 0]]	-	-	RUBI's tests only choose between rules. With b = 0 the integrand is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.release4173_5_3_7_r48	*	-	-	sufficient	
 integration.release4173_5_3_7_r50	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.release4173_5_3_7_r50	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 the arctangent in the integrand is constant, and it can lie on the branch cut.

@@ -23,14 +23,32 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
+/-- `a + b x^n` varies, or it is a constant `c` with `g c > 0`, for `g c = 1 + c²` or `g c = 1 + 1/c²`. -/
+theorem monomial_cases {E : Ext ℂ} (g : ℂ → ℂ) {a b n : ℂ}
+    (hb : b ≠ 0 ∨ (Interp.complex.withExt E).lt 0 (g a)) (hn : n ≠ 0 ∨ (Interp.complex.withExt E).lt 0 (g (a + b))) :
+    (b ≠ 0 ∧ n ≠ 0) ∨ ∀ t, g (a + b * (PowerExt.complexWith E).pow t n) ∈ Complex.slitPlane := by
+  by_cases b0 : b = 0
+  · exact .inr fun t => by simpa [b0] using slitPlane_of_gt (hb.resolve_left (not_not.2 b0))
+  by_cases n0 : n = 0
+  · refine .inr fun t => ?_
+    have := (Laws.complexWith E).pow.pow_int t 0
+    simp only [Int.cast_zero, zpow_zero] at this
+    simpa [n0, this] using slitPlane_of_gt (hn.resolve_left (not_not.2 n0))
+  · exact .inl ⟨b0, n0⟩
+
 theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
   ⟨by simp [Supported, rule1.heads], fun E _ =>
     rubi537r1_holdsF _ _ (PowerCalc.realWith E) (ArctanCalc.realWith E) (PowerAlg.realWith E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule1.heads]) (fun _ _ => cutThin_of_moves (by decide)) fun E _ =>
-    rubi537r1_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
+  holdsFX_offCut (by decide) (by simp [Supported, rule1.heads]) (fun E _ => cutThin_or fun env hc => by
+      simp only [rule1] at hc ⊢
+      read_rule at hc ⊢
+      obtain ⟨h1, h2⟩ | h := monomial_cases (E := E) (fun u => 1 + u ^ 2) hc.1 hc.2
+      · exact .inl ⟨[.ne (.var "b") (.int 0), .ne (.var "n") (.int 0)], by simp [CondF, DefinedF, evalF, h1, h2], cutThin_of_moves (by decide)⟩
+      · exact .inr fun t ht => ⟨ht.1, h t⟩)
+    fun E _ => rubi537r1_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
 
 theorem rule2_v2fractional_real : CRule.HoldsFX rule2.heads rule2 .real :=
   ⟨by simp [Supported, rule2.heads], fun E _ =>
@@ -38,8 +56,13 @@ theorem rule2_v2fractional_real : CRule.HoldsFX rule2.heads rule2 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule2_v2fractional_complex : CRule.HoldsFX rule2.heads rule2 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule2.heads]) (fun _ _ => cutThin_of_moves (by decide)) fun E _ =>
-    cotMonomialParts_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
+  holdsFX_offCut (by decide) (by simp [Supported, rule2.heads]) (fun E _ => cutThin_or fun env hc => by
+      simp only [rule2] at hc ⊢
+      read_rule at hc ⊢
+      obtain ⟨h1, h2⟩ | h := monomial_cases (E := E) (fun u => 1 + (u ^ 2)⁻¹) (hc.1.imp_right And.right) (hc.2.imp_right And.right)
+      · exact .inl ⟨[.ne (.var "b") (.int 0), .ne (.var "n") (.int 0)], by simp [CondF, DefinedF, evalF, h1, h2], cutThin_of_moves (by decide)⟩
+      · exact .inr fun t ht => ⟨ht.1, by simpa using h t⟩)
+    fun E _ => cotMonomialParts_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
 
 theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
   ⟨by simp [Supported, rule5.heads], fun E _ =>
@@ -47,8 +70,14 @@ theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule5.heads]) (fun _ _ => cutThin_of_moves (by decide)) fun E _ =>
-    rubi537r5_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
+  holdsFX_offCut (by decide) (by simp [Supported, rule5.heads]) (fun E _ => cutThin_or fun env hc => by
+      simp only [rule5] at hc ⊢
+      read_rule at hc ⊢
+      obtain ⟨-, hc⟩ := hc
+      obtain ⟨h1, h2⟩ | h := monomial_cases (E := E) (fun u => 1 + u ^ 2) hc.1 hc.2
+      · exact .inl ⟨[.ne (.var "b") (.int 0), .ne (.var "n") (.int 0)], by simp [CondF, DefinedF, evalF, h1, h2], cutThin_of_moves (by decide)⟩
+      · exact .inr fun t ht => ⟨ht.2.1, h t⟩)
+    fun E _ => rubi537r5_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
 
 theorem rule6_v2fractional_real : CRule.HoldsFX rule6.heads rule6 .real :=
   ⟨by simp [Supported, rule6.heads], fun E _ =>
@@ -56,8 +85,14 @@ theorem rule6_v2fractional_real : CRule.HoldsFX rule6.heads rule6 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule6_v2fractional_complex : CRule.HoldsFX rule6.heads rule6 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule6.heads]) (fun _ _ => cutThin_of_moves (by decide)) fun E _ =>
-    rubi537r6_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
+  holdsFX_offCut (by decide) (by simp [Supported, rule6.heads]) (fun E _ => cutThin_or fun env hc => by
+      simp only [rule6] at hc ⊢
+      read_rule at hc ⊢
+      obtain ⟨-, hc⟩ := hc
+      obtain ⟨h1, h2⟩ | h := monomial_cases (E := E) (fun u => 1 + (u ^ 2)⁻¹) (hc.1.imp_right And.right) (hc.2.imp_right And.right)
+      · exact .inl ⟨[.ne (.var "b") (.int 0), .ne (.var "n") (.int 0)], by simp [CondF, DefinedF, evalF, h1, h2], cutThin_of_moves (by decide)⟩
+      · exact .inr fun t ht => ⟨ht.2.1, by simpa using h t⟩)
+    fun E _ => rubi537r6_holdsF _ _ (Laws.offLog E).pow (ArctanCalc.offLog E) (PowerAlg.offLog E)
 
 /-- `arctan w` and `arctan (1/w)` where they are defined, from the derivative of `w`. -/
 theorem hasDerivAt_arctan_of (A : ArctanCalc I) {w : 𝕜 → 𝕜} {w' t : 𝕜} (hw : HasDerivAt w w' t) :
@@ -195,7 +230,14 @@ theorem rule45_v2fractional_real : CRule.HoldsFX rule45.heads rule45 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule45_v2fractional_complex : CRule.HoldsFX rule45.heads rule45 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule45.heads]) (fun E _ => cutThin_arctan_of_deriv fun env hc t ht => by
+  holdsFX_offCut (by decide) (by simp [Supported, rule45.heads]) (fun E _ => cutThin_or fun env hc => by
+      by_cases b0 : env "b" = 0
+      · refine .inr fun t ht => ?_
+        simp only [rule45] at hc ht ⊢
+        read_rule at hc ht ⊢
+        have h := slitPlane_of_gt (hc.resolve_left (not_not.2 b0)).2
+        exact ⟨ht.1, by simpa [b0] using h⟩
+      refine .inl ⟨[.ne (.var "b") (.int 0)], by simp [CondF, DefinedF, evalF, b0], cutThin_arctan_of_deriv fun env hc t ht => ?_⟩
       simp only [rule45] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨hT, hA⟩ := ht
@@ -232,7 +274,15 @@ theorem rule46_v2fractional_real : CRule.HoldsFX rule46.heads rule46 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule46.heads]) (fun E _ => cutThin_arctan_of_deriv fun env hc t ht => by
+  holdsFX_offCut (by decide) (by simp [Supported, rule46.heads]) (fun E _ => cutThin_or fun env hc => by
+      by_cases b0 : env "b" = 0
+      · refine .inr fun t ht => ?_
+        simp only [rule46] at hc ht ⊢
+        read_rule at hc ht ⊢
+        have h := slitPlane_of_gt (hc.resolve_left (not_not.2 b0)).2
+        have F := FunCalc.complexWith E
+        exact ⟨ht.1, by simpa [b0, F.tanh_eq, F.coth_eq, mul_comm] using h⟩
+      refine .inl ⟨[.ne (.var "b") (.int 0)], by simp [CondF, DefinedF, evalF, b0], cutThin_arctan_of_deriv fun env hc t ht => ?_⟩
       simp only [rule46] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨⟨hT, w0⟩, hA⟩ := ht
@@ -269,7 +319,14 @@ theorem rule47_v2fractional_real : CRule.HoldsFX rule47.heads rule47 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule47_v2fractional_complex : CRule.HoldsFX rule47.heads rule47 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule47.heads]) (fun E _ => cutThin_arctan_of_deriv fun env hc t ht => by
+  holdsFX_offCut (by decide) (by simp [Supported, rule47.heads]) (fun E _ => cutThin_or fun env hc => by
+      by_cases b0 : env "b" = 0
+      · refine .inr fun t ht => ?_
+        simp only [rule47] at hc ht ⊢
+        read_rule at hc ht ⊢
+        have h := slitPlane_of_gt (hc.resolve_left (not_not.2 b0)).2
+        exact ⟨ht.1, by simpa [b0] using h⟩
+      refine .inl ⟨[.ne (.var "b") (.int 0)], by simp [CondF, DefinedF, evalF, b0], cutThin_arctan_of_deriv fun env hc t ht => ?_⟩
       simp only [rule47] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨hT, hA⟩ := ht
@@ -306,7 +363,15 @@ theorem rule48_v2fractional_real : CRule.HoldsFX rule48.heads rule48 .real :=
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
 theorem rule48_v2fractional_complex : CRule.HoldsFX rule48.heads rule48 .complex :=
-  holdsFX_offCut (by decide) (by simp [Supported, rule48.heads]) (fun E _ => cutThin_arctan_of_deriv fun env hc t ht => by
+  holdsFX_offCut (by decide) (by simp [Supported, rule48.heads]) (fun E _ => cutThin_or fun env hc => by
+      by_cases b0 : env "b" = 0
+      · refine .inr fun t ht => ?_
+        simp only [rule48] at hc ht ⊢
+        read_rule at hc ht ⊢
+        have h := slitPlane_of_gt (hc.resolve_left (not_not.2 b0)).2
+        have F := FunCalc.complexWith E
+        exact ⟨ht.1, by simpa [b0, F.tanh_eq, F.coth_eq, mul_comm] using h⟩
+      refine .inl ⟨[.ne (.var "b") (.int 0)], by simp [CondF, DefinedF, evalF, b0], cutThin_arctan_of_deriv fun env hc t ht => ?_⟩
       simp only [rule48] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨⟨hT, w0⟩, hA⟩ := ht

@@ -5315,6 +5315,8 @@
 =5314	range: the statement has NeQ[Add[m, 1], 0], NeQ[f, 0], NeQ[d, 0], and NeQ[b, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Power[Add[c, Multiply[-1, d]], 2], -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers. With b = 0 or d = 0 the argument of the arctangent is constant and can lie on the branch cut.
 =5315	branch cut left out: over ℂ, arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there. So the integrand jumps where the argument crosses the cut, unless the factor in front is 0 at that point (an argument by hand, not proved in Lean).
 =5316	branch cut left out: over ℂ, arctan(z) has a value where 1 + z^2 is a negative real number, and ln(z) where z is one, but they are not continuous there. So the integrand jumps where the argument crosses the cut, unless the factor in front is 0 at that point (an argument by hand, not proved in Lean).
+=5317	range: the statement has Or[NeQ[b, 0], GtQ[Add[1, Power[Tanh[a], 2]], 0]] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 the integrand is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+=5318	range: the statement has Or[NeQ[b, 0], GtQ[Add[1, Power[Coth[a], 2]], 0]] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 the integrand is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -6191,15 +6193,15 @@ integration.rubi_4_7_9_r87	=117	=13	=597	=598	=3438
 integration.rubi_7_3_4_misc_r1	=560	=13	=128
 integration.rubi_7_3_7_r1	=13	=128
 integration.rubi_7_3_1_r168	=13	=2
-integration.rubi_5_3_7_r1	=2397	=2398	=4594	=13	=128	=5183	=5294	=4495
+integration.rubi_5_3_7_r1	=2397	=2398	=4594	=13	=128	=5183	range: the statement has Or[NeQ[b, 0], GtQ[Add[1, Power[a, 2]], 0]] and Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], 2]], 0]] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.	=4495
 integration.rubi_7_3_4_r134	=560	=13	=140
 integration.rubi_7_3_1_r154	=560	=13	=140
 integration.rubi_5_3_4_r134	=599	=13	=140
 integration.rubi_7_3_4_r142	=560	=85	=13	=600	=601
 integration.rubi_7_3_1_r162	=560	=85	=13	=600	=601
 integration.rubi_5_3_4_r142	=599	=85	=13	=600	=601
-integration.rubi_5_3_7_r43	=2397	=2398	=4594	=13	=6	=5183	=5295	=4495
-integration.rubi_5_3_7_r45	=2397	=2398	=4594	=13	=6	=5183	=5295	=4495
+integration.rubi_5_3_7_r43	=2397	=2398	=4594	=13	=6	=5183	=5317	=4495
+integration.rubi_5_3_7_r45	=2397	=2398	=4594	=13	=6	=5183	=5318	=4495
 integration.rubi_7_3_4_misc_r13	=560	=13	=590	=528
 integration.rubi_7_3_7_r13	=560	=13	=590	=528
 integration.rubi_5_3_7_r13	=2397	=2398	=4594	=13	=528	=5183	=5244	=4495
@@ -8992,14 +8994,14 @@ integration.release4173_5_3_6_r7_nondegenerate	=1601	=1313	=1602	=1603	complex: 
 integration.release4173_5_3_6_r32	=1601	=1313	=1602	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_6.rule32_complex).
 integration.release4173_5_3_6_r42	=1290	=3707
 integration.release4173_5_3_6_r78	=1604	=1605	=1580	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_6.rule78_complex).
-integration.release4173_5_3_7_r2	=2397	=2398	=4594	=13	=128	=5183	=5294	=4495
+integration.release4173_5_3_7_r2	=2397	=2398	=4594	=13	=128	=5183	range: the statement has Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]] and Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], -2]], 0]] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arccotangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.	=4495
 integration.release4173_5_3_7_r11	=1290	=3708
 integration.release4173_5_3_7_r12	=1604	=1605	=1580	complex: proved with the principal arctangent off ±i (provisional mapping) wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_7.rule12_complex).
 integration.release4173_5_3_7_r14	=2397	=2398	=4594	=13	=528	=5183	=5244	=4495
 integration.release4173_5_3_7_r22	scope: The pinned reciprocal ArcCot representation covers nonzero arguments; the native zero argument has value π/2. The source requires m ≠ -1. The proof covers every integer m ≠ -1 on the represented real domain. At a=2, b=-1, c=1 and x=0, native ArcCot can cross its discontinuity. With m=2 the cube of the angle in the returned primitive has opposite nonzero one-sided limits.	=1287	=4594
 integration.release4173_5_3_7_r24	scope: Both roots are positive on the source domain. The relation b*d=a*e makes the derivative of their ratio zero; m must evaluate to an integer. The projected ArcCot(u)=arctan(1/u) excludes u=0.	=1323	=4594
-integration.release4173_5_3_7_r46	=2397	=2398	=4594	=13	=6	=5183	=5295	=4495
-integration.release4173_5_3_7_r48	=2397	=2398	=4594	=13	=6	=5183	=5295	=4495
+integration.release4173_5_3_7_r46	=2397	=2398	=4594	=13	=6	=5183	=5318	=4495
+integration.release4173_5_3_7_r48	=2397	=2398	=4594	=13	=6	=5183	=5317	=4495
 integration.release4173_5_3_7_r49	=1348	=3431
 integration.release4173_5_3_7_r50	=2397	=2398	=4594	=13	=532	=5183	=5298	=4495
 integration.release4173_5_3_7_r50_nondegenerate	=1609	=1606	=1607	=1611	=1608	=1453
@@ -11808,8 +11810,8 @@ integration.rubi_5_3_5_r12	=1650	=13	=1765	=1654	=2191	=4560	=4619	=4620
 integration.rubi_5_3_6_r10	=2397	=2398	=2399	=4844	=13	=2192	=5183	range: the statement has NeQ[d, 0] in place of RUBI's tests (EqQ[Add[Power[c, 2], Multiply[Power[a, 2], Power[d, 2]]], 0]; Not[IntegerQ[p]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition.	=4495
 integration.rubi_5_3_6_r39	=1650	=13	conditions: RUBI's EqQ[Multiply[b, d], Multiply[2, a, e]]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[-1, e, Add[1, Power[a, 2]]]], 0]; Not[Or[IntegerQ[p], GtQ[Multiply[c, Power[Add[1, Power[a, 2]], -1]], 0]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1651	=1654	=2193	=3711	=4038
 integration.rubi_5_3_6_r62	=2397	=2398	=5191	=13	=2194	=5183	range: the statement has EqQ[d, Multiply[Power[a, 2], c]], IntegerQ[m], IntegerQ[p], and NeQ[a, 0] in place of RUBI's tests (EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[m]; LeQ[3, m, Multiply[-2, Add[p, 1]]]; IntegerQ[p]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all integers m and p.	=4545	=4495
-integration.rubi_5_3_7_r5	=2397	=2398	=4594	=13	=204	=5183	=5299	=4495
-integration.rubi_5_3_7_r6	=2397	=2398	=4594	=13	=204	=5183	=5299	=4495
+integration.rubi_5_3_7_r5	=2397	=2398	=4594	=13	=204	=5183	range: the statement has NeQ[Add[m, 1], 0], Or[NeQ[b, 0], GtQ[Add[1, Power[a, 2]], 0]], and Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], 2]], 0]] in place of RUBI's tests (RationalQ[m, n]; Unequal[Add[m, 1], 0]; Unequal[Add[m, 1], n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.	=4495
+integration.rubi_5_3_7_r6	=2397	=2398	=4594	=13	=204	=5183	range: the statement has NeQ[Add[m, 1], 0], Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]], and Or[NeQ[n, 0], GtQ[Add[1, Power[Add[a, b], -2]], 0]] in place of RUBI's tests (RationalQ[m, n]; Unequal[Add[m, 1], 0]; Unequal[Add[m, 1], n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arccotangent is constant, and the conditions on b and n say that this constant is off the branch cut of the arctangent. Over ℝ they hold wherever the integrand has a value; over ℂ they are sufficient, since > holds only between real numbers.	=4495
 integration.rubi_5_3_7_r20	=2397	=2398	=5242	=37	=5183	=5245	=4495
 integration.rubi_5_3_7_r25	=1650	=13	=5300	=2198	=5183	=5301	=4495
 integration.rubi_5_3_7_r26	=1650	=13	=5300	=2198	=5183	=5301	=4495

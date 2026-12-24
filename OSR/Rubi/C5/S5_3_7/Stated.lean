@@ -36,7 +36,7 @@ def rule46 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.pow (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1))))) (.app2 .mul (.var "b") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.var "x") (.app1 .sech (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x"))))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := [.or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app1 .coth (.var "a")) (.int 2))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1))) (.int 2)))]
   priority := 5794
   description := "Rubi 5.3.7 cell 46 from the 4.17.3.0 release."
@@ -53,7 +53,7 @@ def rule48 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.pow (.app1 .coth (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.var "x") (.app1 .sech (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x"))))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := [.or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app1 .tanh (.var "a")) (.int 2))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app1 .coth (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1))) (.int 2)))]
   priority := 5796
   description := "Rubi 5.3.7 cell 48 from the 4.17.3.0 release."
@@ -156,8 +156,8 @@ def rule2 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.app2 .add (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.pow (.var "x") (.var "n")))) (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.int (-1)))))]
   independent := ["a", "b", "n"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.var "a") (.int (-2)))) (.int 0)),
+    .or (.ne (.var "n") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.var "b")) (.int (-2)))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))) (.int 2)))]
   priority := 5750
   description := "Rubi 5.3.7 cell 2 from the 4.17.3.0 release."
@@ -461,8 +461,8 @@ def rule1 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.app2 .add (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.pow (.var "x") (.var "n")))) (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.int (-1)))))]
   independent := ["a", "b", "n"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.int 0)),
+    .or (.ne (.var "n") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.var "b")) (.int 2))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int 2)))]
   priority := 10704
   description := "RUBI 5.3.7 #1"
@@ -494,7 +494,7 @@ def rule45 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.var "x") (.app1 .sech (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x"))))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := [.or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app1 .tanh (.var "a")) (.int 2))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.app1 .tanh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)))]
   priority := 11001
   description := "RUBI 5.3.7 #43"
@@ -511,7 +511,7 @@ def rule47 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arctan (.app1 .coth (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.app2 .mul (.var "b") (.var "I1")))
   integrals := [("I1", (.app2 .mul (.var "x") (.app1 .sech (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "x"))))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := [.or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app1 .coth (.var "a")) (.int 2))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.app1 .coth (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)))]
   priority := 11002
   description := "RUBI 5.3.7 #45"
@@ -678,8 +678,8 @@ def rule5 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.app2 .add (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.pow (.var "x") (.var "n")))) (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.int (-1)))))]
   independent := ["m", "a", "b", "n"]
   conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.int 0)),
+    .or (.ne (.var "n") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.var "b")) (.int 2))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int 2)))]
   priority := 206447
   description := "RUBI 5.3.7 #5"
@@ -697,8 +697,8 @@ def rule6 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.var "n"))) (.pow (.app2 .add (.app2 .add (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.pow (.var "x") (.var "n")))) (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.int (-1)))))]
   independent := ["m", "a", "b", "n"]
   conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .or (.ne (.var "b") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.var "a") (.int (-2)))) (.int 0)),
+    .or (.ne (.var "n") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.var "b")) (.int (-2)))) (.int 0))]
   offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.int (-1))) (.int 2)))]
   priority := 206448
   description := "RUBI 5.3.7 #6"

@@ -301,4 +301,25 @@ theorem cutThin_arctan_of_deriv {E : Ext ℂ} {x : String} {cs : List Cond} {F z
     obtain ⟨z', _, h2, h3⟩ := h1.self_of_nhds
     exact h3 (h2.unique ((hasDerivAt_const t _).congr_of_eventuallyEq hn))
 
+/-- For each choice of the parameters the cut is nowhere dense by other conditions `ds`, or `e` is never on it. -/
+theorem cutThin_or {E : Ext ℂ} {x : String} {cs : List Cond} {F e : Expr}
+    (h : ∀ env : String → ℂ, Conds (Interp.complex.withExt E) (PowerExt.complexWith E) env cs →
+      (∃ ds : List Cond, (∀ c ∈ ds, CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env c) ∧
+        CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) x ds F [e]) ∨
+      ∀ t : ℂ, Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x t) F →
+        Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x t) e ∧
+          val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x t) e ∈ Complex.slitPlane) :
+    CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) x cs F [e] := fun env hc t hF => by
+  have L := Laws.complexWith E
+  obtain ⟨ds, hd, hT⟩ | h := h env (L.conds hc)
+  · exact hT env hd t hF
+  · refine (hF.mono fun v hv => (definedF_cutAway_complex F [e]).2 ⟨hv, fun d hd => ?_⟩).eventually_nhds.frequently
+    obtain rfl := List.mem_singleton.1 hd
+    obtain ⟨h1, h2⟩ := h v ((L.read _ _).2.1 hv)
+    exact ⟨(L.read _ _).2.2 h1, by rw [(L.read _ _).1]; exact h2⟩
+
+/-- A number that is greater than 0 over ℂ is off the branch cut. -/
+theorem slitPlane_of_gt {E : Ext ℂ} {u : ℂ} (h : (Interp.complex.withExt E).lt 0 u) : u ∈ Complex.slitPlane :=
+  .inl (by simpa using h.2.2)
+
 end OSR.Toolkit
