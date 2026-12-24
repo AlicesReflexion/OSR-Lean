@@ -46,6 +46,7 @@ def rule7 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206179
   description := "Rubi 4.17.3.0 5.3.4 #7"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#7"
@@ -82,6 +83,7 @@ def rule8 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206180
   description := "Rubi 4.17.3.0 5.3.4 #8"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#8"
@@ -204,6 +206,7 @@ def rule49 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206219
   description := "Rubi 4.17.3.0 5.3.4 #49"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#49"
@@ -226,6 +229,7 @@ def rule50 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206220
   description := "Rubi 4.17.3.0 5.3.4 #50"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#50"
@@ -514,6 +518,7 @@ def rule156 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206326
   description := "Rubi 4.17.3.0 5.3.4 #156"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#156"
@@ -537,6 +542,7 @@ def rule157 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206327
   description := "Rubi 4.17.3.0 5.3.4 #157"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#157"
@@ -560,6 +566,7 @@ def rule158 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206328
   description := "Rubi 4.17.3.0 5.3.4 #158"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#158"
@@ -583,6 +590,7 @@ def rule159 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206329
   description := "Rubi 4.17.3.0 5.3.4 #159"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#159"
@@ -649,6 +657,7 @@ def listRule148 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206334
   description := "RUBI 5.3.4 #148"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:148" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#148"
@@ -685,6 +694,7 @@ def listRule149 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206335
   description := "RUBI 5.3.4 #149"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:149" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#149"
@@ -771,6 +781,7 @@ def listRule152 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206338
   description := "RUBI 5.3.4 #152"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:152" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#152"
@@ -793,6 +804,7 @@ def listRule153 : CRule where
     .ne (.var "q") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206339
   description := "RUBI 5.3.4 #153"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:153" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#153"
@@ -816,6 +828,7 @@ def listRule158 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206342
   description := "RUBI 5.3.4 #158"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:158" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#158"
@@ -839,6 +852,7 @@ def listRule159 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206343
   description := "RUBI 5.3.4 #159"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:159" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#159"
@@ -862,6 +876,7 @@ def listRule160 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
   priority := 206344
   description := "RUBI 5.3.4 #160"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:160" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#160"
@@ -885,6 +900,7 @@ def listRule161 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))), (.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206345
   description := "RUBI 5.3.4 #161"
   provenance := migratedList "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p:161" "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#161"

@@ -310,6 +310,7 @@ def rule158 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2))))]
   priority := 207501
   description := "Rubi 4.17.3.0 7.3.4 #158"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#158"
@@ -333,6 +334,7 @@ def rule159 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2))))]
   priority := 207502
   description := "Rubi 4.17.3.0 7.3.4 #159"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#159"
@@ -612,6 +614,7 @@ def listRule160 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2))))]
   priority := 207517
   description := "RUBI 7.3.4 #160"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:160" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#160"
@@ -635,6 +638,7 @@ def listRule161 : CRule where
     .ne (.var "g") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2))))]
   priority := 207518
   description := "RUBI 7.3.4 #161"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:161" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m#161"

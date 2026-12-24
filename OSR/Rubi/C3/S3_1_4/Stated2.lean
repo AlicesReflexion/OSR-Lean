@@ -35,6 +35,7 @@ def rule2 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203473
   description := "RUBI 3.1.4 #23"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:23" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#23"
@@ -62,6 +63,7 @@ def rule3 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203474
   description := "Rubi 4.17.3.0 3.1.4 #3"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#3"
@@ -88,6 +90,7 @@ def rule16 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203484
   description := "Rubi 4.17.3.0 3.1.4 #16"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#16"
@@ -139,6 +142,7 @@ def rule24 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203492
   description := "Rubi 4.17.3.0 3.1.4 #24"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#24"
@@ -169,6 +173,7 @@ def rule26 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203494
   description := "Rubi 4.17.3.0 3.1.4 #26"
   provenance := release "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#26"
@@ -253,6 +258,7 @@ def listRule24 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203501
   description := "RUBI 3.1.4 #24"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:24" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#24"
@@ -279,6 +285,7 @@ def listRule25 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203502
   description := "RUBI 3.1.4 #25"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:25" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#25"
@@ -303,6 +310,7 @@ def listRule26 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203503
   description := "RUBI 3.1.4 #26"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:26" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#26"
@@ -333,6 +341,7 @@ def listRule27 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203504
   description := "RUBI 3.1.4 #27"
   provenance := migratedList "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:27" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#27"

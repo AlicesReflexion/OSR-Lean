@@ -84,6 +84,7 @@ def rule25 : CRule where
     .ne (.var "p") (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "g") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 203703
   description := "RUBI 3.4 #34"
   provenance := migratedList "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:34" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#34"

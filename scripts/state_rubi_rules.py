@@ -282,6 +282,8 @@ _LN_BODY = ("ln(z) has a value where z is a negative real number, but it is not 
             "contains such a logarithm.")
 _ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the "
                 "integrand contains such an arctangent.")
+_LN_ARCTAN_BODY = ("ln(z) has a value where z is a negative real number, and arctan(z) where 1 + z^2 is one, but they are not "
+                   "continuous there, and the integrand contains both.")
 _3_1, _3_3, _3_4 = ("3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p", "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p",
                     "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p")
 _7_3 = "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
@@ -295,6 +297,7 @@ _LN_LINEAR = "Multiply[c, Power[Add[d, Multiply[e, x]], n]]"
 _LN_LINEAR_2 = "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"
 _LN_LINEAR_3 = "Multiply[h, Power[Add[f, Multiply[g, x]], m]]"
 _LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
+_LN_SQUARE = "Add[f, Multiply[g, Power[x, 2]]]"
 # Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
 _LN_BODIES = [
     ([_CXN], ["rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:3",
@@ -337,6 +340,42 @@ _LN_BODIES = [
     (["Add[f, Multiply[g, x]]"], [f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:135",
                                   f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:115",
                                   f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:127"]),
+    ([_CXN], [
+        *(f"rubi@{RELEASE}:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m:{n}" for n in (19,)),
+        *(f"rubi@{RELEASE}:{_3_1}.m:{n}" for n in (3, 16, 24, 26)),
+        *(f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:{n}" for n in (3, 59, 60)),
+        *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (17, 18, 19, 20)),
+        *(f"rubi:{_3_1}:{n}" for n in (23, 24, 25, 26, 27)),
+        *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (42, 43, 58, 59)),
+    ]),
+    ([_CXN, "Multiply[f, Power[x, r]]"], [
+        *(f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:{n}" for n in (33, 38)),
+        *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (50, 51)),
+    ]),
+    (["Multiply[d, Power[Add[e, Multiply[f, Power[x, m]]], r]]", _CXN], [
+        *(f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:{n}" for n in (42, 43, 48, 50)),
+        *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (53, 54, 55, 57)),
+    ]),
+    (["Multiply[d, Add[e, Multiply[f, Power[x, m]]]]", _CXN], [
+        *(f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:{n}" for n in (49,)),
+        *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (56,)),
+    ]),
+    ([_LN_LINEAR], [
+        *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (26, 59)),
+        *(f"rubi:{_3_3}:{n}" for n in (52, 55, 61)),
+    ]),
+    (["Multiply[f, Power[x, m]]", _LN_LINEAR], [
+        *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (35, 40)),
+        *(f"rubi:{_3_3}:{n}" for n in (59, 60)),
+    ]),
+    ([_LN_BINOMIAL], [
+        *(f"rubi@{RELEASE}:{_3_4}.m:{n}" for n in (38,)),
+        *(f"rubi:{_3_4}:{n}" for n in (34, 39)),
+    ]),
+    ([_LN_SQUARE], [
+        *(f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:{n}" for n in (158, 159)),
+        *(f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:{n}" for n in (160, 161)),
+    ]),
 ]
 _5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
 _532 = f"{_5_3}5.3.2 (d x)^m (a+b arctan(c x^n))^p"
@@ -366,6 +405,26 @@ _ARCTAN_BODIES = [
     (["Add[1, Power[Multiply[c, Power[x, n]], 2]]"], [f"rubi:{_532}:5", f"rubi:{_532}:15", f"rubi:{_533}:15",
                                                          f"rubi@{RELEASE}:{_533}.m:17"]),
     (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_532}:6", f"rubi:{_532}:16", f"rubi:{_533}:16"]),
+    ([_SQUARE], [
+        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (7, 49)),
+        *(f"rubi:{_534}:{n}" for n in (148, 152)),
+    ]),
+    ([_SQUARE_INVERSE], [
+        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (8, 50)),
+        *(f"rubi:{_534}:{n}" for n in (149, 153)),
+    ]),
+]
+# Both a logarithm and an arctangent.
+_LN_ARCTAN_BODIES = [
+    ([_LN_SQUARE, _SQUARE], [f"rubi:{_534}:144"]),
+    ([_LN_SQUARE, _SQUARE], [
+        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (156, 158)),
+        *(f"rubi:{_534}:{n}" for n in (158, 160)),
+    ]),
+    ([_LN_SQUARE, _SQUARE_INVERSE], [
+        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (157, 159)),
+        *(f"rubi:{_534}:{n}" for n in (159, 161)),
+    ]),
 ]
 _SHIFTED = ("Multiply[2, c, Add[d, Multiply[e, x]], "
             "Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]")
@@ -568,6 +627,7 @@ BRANCH_CUTS = {
         "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
+    **{rule: ([], cuts, _LN_ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_ARCTAN_BODIES for rule in rules},
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
@@ -634,9 +694,6 @@ BRANCH_CUTS = {
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
-    f"rubi:{_534}:144": (
-        [], ["Add[f, Multiply[g, Power[x, 2]]]", _SQUARE], "ln(z) has a value where z is a negative real number, and arctan(z) "
-        "where 1 + z^2 is one, but they are not continuous there, and the integrand contains both.", _INTEGRAND_JUMPS),
     **{f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:{n}": (
         [_SHIFTED], [_SHIFTED], _SHIFTED_WHY, _SHIFTED_JUMP.format(p=p)) for n, p in ((13, 2), (15, 3))},
     **{f"rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:{n}": (

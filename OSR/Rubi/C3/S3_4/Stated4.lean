@@ -121,6 +121,7 @@ def rule38 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 203715
   description := "Rubi 4.17.3.0 3.4 #38"
   provenance := release "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#38"
@@ -147,6 +148,7 @@ def listRule39 : CRule where
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "p") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "p")))]
   priority := 203718
   description := "RUBI 3.4 #39"
   provenance := migratedList "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:39" "3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p.m#39"
