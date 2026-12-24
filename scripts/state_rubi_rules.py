@@ -820,6 +820,7 @@ BRANCH_CUTS = {
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q", _NO_POWER, (
             (19, ["x"]),
             (22, ["Add[c, Multiply[d, Power[x, n]]]"]),
+            (26, ["Add[Multiply[-1, c], Multiply[Multiply[-1, d], Power[x, 2]]]", "Add[Multiply[Multiply[-1, a], c], Multiply[Multiply[Multiply[-1, b], d], Power[x, 4]]]"]),
             (27, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 4]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q", _NO_POWER, (

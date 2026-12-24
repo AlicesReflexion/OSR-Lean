@@ -2595,5 +2595,5 @@ integration.rubi_1_2_3_6_r14	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a va
 integration.rubi_1_2_3_6_r14	added	Defined[Log[d]]	has no value	-	
 integration.rubi_1_2_3_6_r14	*	-	-	sufficient	
 integration.rubi_1_1_2_3_r26	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Or[IntegerQ[p], GtQ[a, 0]]; Or[IntegerQ[p], GtQ[Multiply[Multiply[-1, c], Power[a, -1]], 0]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_1_2_3_r26	added	Or[IntegerQ[p], GtQ[Multiply[Multiply[-1, c], Power[a, -1]], 0]]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_1_2_3_r26	follows	Or[IntegerQ[p], GtQ[Multiply[Multiply[-1, c], Power[a, -1]], 0]]	yes	yes	RUBI's a > 0 and c < 0 make -c/a positive.
 integration.rubi_1_1_2_3_r26	*	-	-	sufficient	
