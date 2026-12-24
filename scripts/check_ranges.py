@@ -160,7 +160,8 @@ INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arctan": (lambda u: True, lambda u: not near(u, 1j) and not near(u, -1j))}
 HEADS = {"Erf": mp.erf, "Erfi": mp.erfi, "ProductLog": mp.lambertw,
          "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1,
-         "Hypergeometric2F1": mp.hyp2f1, "EllipticPi": lambda *a: mp.ellippi(*a)}
+         "Hypergeometric2F1": mp.hyp2f1, "EllipticPi": lambda *a: mp.ellippi(*a),
+         "PolyLog": lambda s, z: mp.polylog(s, z) if abs(mp.im(z)) > TOL else mp.re(mp.polylog(s, z))}
 
 
 @contextlib.contextmanager
@@ -229,7 +230,8 @@ def complex_pi(n, phi, m):
 DOMAINS = {"Hypergeometric2F1": lambda a, b, c, z: any(
                near(c, v + 1) and not nonpos_int(v) and binomial_factor(z, u) for u, v in ((a, b), (b, a))),
            "AppellF1": lambda a, b1, b2, c, x, y:
-               near(c, a + 1) and not nonpos_int(a) and binomial_factor(x, b1) and binomial_factor(y, b2)}
+               near(c, a + 1) and not nonpos_int(a) and binomial_factor(x, b1) and binomial_factor(y, b2),
+           "PolyLog": lambda s, z: slit(1 - z)}
 
 
 def real_pi_domain(n, phi, m) -> bool:
@@ -477,8 +479,8 @@ def rule_data(rule: str, layout: dict, lists: tuple, rubi: bool = False) -> dict
     """The rule as it is stated; with `rubi`, with RUBI's tests as its conditions."""
     text = st.stated_rule(layout[rule])[1]
     if "legacyId" not in text:
-        text = st.stated_rule(layout[rule.removesuffix("_nondegenerate")])[1]
-    legacy = re.search(r'legacyId := some "([^"]*)"', text)[1]
+        text = st.stated_rule(layout[max((o for o in layout if rule.startswith(o + "_")), key=len)])[1]
+    legacy = st.legacy_id(layout[rule], text)
     where, n = legacy.split(":", 1)[1].rsplit(":", 1)
     src = lists[1][(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@") else lists[0][(where, int(n))]
     if rubi or not (bases := [other for other in layout if rule.startswith(other + "_")]):
@@ -503,9 +505,17 @@ def lean_fields(text: str, of_base: list = ()) -> dict:
             u, j = lean_term(tokens, i + 2)
             if t == "conditions" and isinstance(u, str) and u.endswith(".conditions"):
                 u = list(of_base)
-            while t == "conditions" and isinstance(u, list) and tokens[j:j + 2] == ["++", "["]:
-                more, j = lean_term(tokens, j + 1)
-                u = [*u, *more]
+            while t == "conditions" and isinstance(u, list) and tokens[j] == "++":
+                first, k = [], j + 1
+                if tokens[k] == "(":  # ++ (c :: more)
+                    c, k = lean_term(tokens, k + 1)
+                    first, k = [c], k + 1
+                more, k = lean_term(tokens, k)
+                u, j = [*u, *first, *more], k + bool(first)
+            if t == "conditions" and isinstance(u, tuple) and tokens[j] == "::" and tokens[j + 1].endswith(".conditions.tail"):
+                u = [u, *of_base[1:]]
+            if t == "conditions" and not (isinstance(u, list) and all(isinstance(c, tuple) for c in u)):
+                raise ValueError("the statement of a variant has conditions that this script cannot read")
             if isinstance(u, str) and t != "x":
                 raise ValueError(f"the statement of a variant has {t} := {u}, which this script cannot read")
             d[LEAN_FIELDS[t]] = u
@@ -515,13 +525,17 @@ def lean_fields(text: str, of_base: list = ()) -> dict:
 def lean_term(tokens: list, i: int) -> tuple:
     """The term that starts at token i, in the form of `translate_rule`, and the token after it."""
     closing = {"(": ")", "[": "]", "⟨": "⟩"}
+    if tokens[i] == "onFunctions":  # onFunctions [⟨"cd", "name"⟩, ...] [(u, g), ...]
+        _, i = lean_term(tokens, i + 1)
+        pairs, i = lean_term(tokens, i)
+        return [("pred", "onFunctions", "x", list(p), []) for p in pairs], i
     if tokens[i] not in closing:
         if tokens[i].startswith(".") and tokens[i] != ".pi":  # a condition: its arguments follow it
             parts, j = [tokens[i]], i + 1
-            if parts[0] in (".app1", ".app2", ".const"):
+            if parts[0] in (".app1", ".app2", ".const") or parts[0] == ".int" and tokens[j] != "(":
                 parts.append(tokens[j])
                 j += 1
-            while tokens[j] == "(" or tokens[j].startswith('"'):
+            while tokens[j] in ("(", "⟨") or tokens[j].startswith('"'):
                 u, j = lean_term(tokens, j)
                 parts.append(u)
             return lean_node(parts), j
@@ -548,6 +562,8 @@ def lean_node(parts: list) -> tuple:
         return (rest[0].lstrip("."),)
     if kind == "args":
         return rest[0]
+    if kind in ("head", "bind", "pred"):  # the symbol is ⟨"cd", "name"⟩
+        return (kind, "#".join(rest[0]), *rest[1:])
     if kind == "int" and not isinstance(rest[0], tuple):
         return ("int", int(rest[0]))
     if kind not in ("var", "int", "app1", "app2", "pow", "fn", "or", "nint", "rat", "nrat", "defined", "eq", "ne",

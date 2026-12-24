@@ -340,11 +340,11 @@ theorem rule5_powerLogLogNondegenerate_real : rule5_powerLogLogNondegenerate.Hol
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3⟩ := hBody w hw
     simp [Defined, eval, Interp.real, hk_m, hk_n, hk_p, em1, hm1, hi2, -Real.log_eq_zero, h2, hLne w h3]
-    first | done | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 hk), right_ne_zero_of_mul (h1 hk)⟩, fun hi => by intro h0; rw [h0, zero_zpow i (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩ | (trace_state; sorry)
+    first | done | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 hk), right_ne_zero_of_mul (h1 hk)⟩, fun hi => by intro h0; rw [h0, zero_zpow i (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3⟩ := hBody w hw
     simp [rule5_powerLogLogNondegenerate, Defined, eval, Interp.real, recEnv, hk_m, hk_n, hk_p, em1, hm1, hi2, -Real.log_eq_zero, h2, h3, hA0, hA1]
-    first | done | exact ⟨fun hk => right_ne_zero_of_mul (h1 (by omega)), fun hi => by intro h0; rw [h0, zero_zpow i (by omega), mul_zero] at h2; exact lt_irrefl 0 h2, fun _ => hLne w h3⟩ | (trace_state; sorry)
+    first | done | exact ⟨fun hk => right_ne_zero_of_mul (h1 (by omega)), fun hi => by intro h0; rw [h0, zero_zpow i (by omega), mul_zero] at h2; exact lt_irrefl 0 h2, fun _ => hLne w h3⟩
   · simp only [rule5_powerLogLogNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hE', hp1', hp2'⟩ := hBody t hF.self_of_nhds
     have hLn0 := hLne t hp2'
@@ -508,7 +508,7 @@ theorem rule23_nondegenerate_real : rule23_nondegenerate.Holds .real := by
       w ≠ 0 ∧ 0 < env "c" * w ^ j ∧ (l < 1 → Real.log (env "c" * w ^ j) ≠ 0) ∧ (i < 0 → (env "a" * w ^ k + env "b" * Real.log (env "c" * w ^ j) ^ l) ≠ 0) := by
     intro w h
     simp [rule23_nondegenerate, Defined, eval, Interp.real, hkm, hkp, hkq, hkn, hkr, hm1, -Real.log_eq_zero] at h
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> first | tauto | (trace_state; sorry)
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> tauto
   have hW1' := hW1
   have hW2' := hW2
   simp only [ne_eq, mul_eq_zero, not_or] at hW1' hW2'
@@ -569,58 +569,6 @@ theorem rule23_nondegenerate_real : rule23_nondegenerate.Holds .real := by
     simp only [h_m, h_p, h_q, h_n] at hU1 hU2 ⊢
     push_cast
     linear_combination Sp * ((1 * (env "a" * (k : ℝ) * R + env "b" * (l : ℝ) * Lq1 * X) * u2) * hU1 + (-(1 * (env "a" * (k : ℝ) * R + env "b" * (l : ℝ) * Lq1 * X) * ((i : ℝ) + 1) * u1) + 1 * Lq1 * ti + 0 * R) * hU2 + (-(0 * R) - 1 * u2 * env "b" * (l : ℝ) * Lq1 * X) * hti + (1 * u2 * env "b" * (l : ℝ) * Lq1 * ti) * htX)
-
-end
-
-section
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-variable [CharZero 𝕜]
-
-omit [CharZero 𝕜] in
-/-- 3.5 #15: rewriting as another integral. -/
-theorem rubi35r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (lc : LogCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule22.conditions
-      rule22.body rule22.result
-      rule22.integrals := by
-  intro env hcs t hF
-  simp [rule22, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n, env "p" = p, env
-    "q" = q, env "r" = r at *
-  simp only [K.pow_neg_one] at *
-  obtain ⟨⟨⟨⟨hba, hbb⟩, hbc⟩, ⟨hbd, ⟨hbe, hbf⟩, hbg⟩, hbh⟩, hbj⟩ := hF
-  obtain ⟨he1, hi1, ho1⟩ := hcs
-  subst he1
-  have ho1n := oc.ne _ _ ho1
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbb0 := lc.ln_ne _ hbb.self_of_nhds
-  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
-  have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
-  have hbe0 := K.ne_zero _ _ hbe.self_of_nhds
-  have hbf0 := lc.ln_ne _ hbf.self_of_nhds
-  have hbg0 := K.ne_zero _ _ hbg.self_of_nhds
-  have hbh0 := K.ne_zero _ _ hbh.self_of_nhds
-  have hbj0 := K.ne_of_closed_neg_one hbj.self_of_nhds
-  refine ⟨by tauto, fun Φ h1 => ?_⟩
-  refine (h1).congr_deriv ?_
-  have hp1 : P.pow (I.ln (c * P.pow t n)) (q + (-1)) = P.pow (I.ln (c * P.pow t n)) q /
-    (I.ln (c * P.pow t n)) ^ 1 := by
-    rw [K.pow_shift hbg0 q (q + (-1)) 1 (by push_cast; ring)]
-    exact (mul_div_cancel_right₀ _ (pow_ne_zero _ hbg0)).symm
-  simp only [hp1]
-  clear hba hbb hbc hbd hbe hbf hbg hbh hbj h1 hp1
-  generalize P.pow (a * P.pow t m + b * P.pow (I.ln (c * P.pow t n)) q) p = W1 at *
-  generalize P.pow (I.ln (c * P.pow t n)) (q + (-1)) = W2 at *
-  generalize P.pow (I.ln (c * P.pow t n)) q = W3 at *
-  generalize I.ln (c * P.pow t n) = ln1 at *
-  generalize P.pow t n = W4 at *
-  generalize P.pow t m = W5 at *
-  generalize hz8 : a * W5 + b * W3 = z8 at *
-  field_simp
-
-theorem rule22_fractional_real : rule22.HoldsF .real :=
-  rubi35r15_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real OrdCalc.real
 
 end
 

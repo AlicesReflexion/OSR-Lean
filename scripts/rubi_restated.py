@@ -224,10 +224,10 @@ RESTATED = {
     "9.3 #34": _LINEAR_RULE, "9.3 #62": _LINEAR_RULE,
     "3.5 #39": (
         "f[(d + e*x)^(1/n)]*(a + b*Log[g[(d + e*x)^(1/n)]])",
-        ["FreeQ[{a, b, d, e, n}, x]", "IGtQ[n, 1]", "NeQ[e, 0]", "NeQ[b, 0]"],
+        ["FreeQ[{a, b, d, e, n}, x]", "IntegerQ[n]", "NeQ[n, 0]", "NeQ[e, 0]"],
         "n/e*Subst[Int[x^(n - 1)*f[x]*(a + b*Log[g[x]]), x], x, (d + e*x)^(1/n)]",
         _LINEAR.format("SubstForFractionalPowerOfLinear").replace("a + b x", "d + e x").replace(
-            "all a, b ≠ 0", "all d, e ≠ 0").replace("writes u as f((d + e x)^(1/n)). The integrand is stated so, f "
+            "all a, b ≠ 0, and integers n > 1", "all d, e ≠ 0, and all integers n ≠ 0, not only n > 1").replace("writes u as f((d + e x)^(1/n)). The integrand is stated so, f "
             "being a function metavariable,", "writes u as a function of (d + e x)^(1/n). RFx and the argument of "
             "the logarithm are stated as f and g of it, function metavariables,").replace("any function f", "any f and g")),
     "9.3 #35": (
