@@ -275,4 +275,9 @@ theorem defined_conj {E : Ext ℝ} {U k D F s p : ℝ} (hs : 0 < s) (hk : (∃ j
       · linarith
   · exact hz j hj hU
 
+/-- A condition that a term has a value. -/
+theorem Laws.dom_of_defined {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    {env : String → 𝕜} {e : Expr} (h : CondF I P env (.defined e)) : Dom I P env e :=
+  (L.read _ _).2.1 ((L.cond env (.defined e)).2 h)
+
 end OSR.Toolkit
