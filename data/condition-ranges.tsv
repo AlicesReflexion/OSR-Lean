@@ -4033,3 +4033,53 @@ integration.rubi_7_1_6_r6	*	-	-	sufficient
 integration.rubi_7_1_6_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_1_6_r11	all	EqQ[Power[c, 2], -1]; NeQ[Add[n, 1], 0]; NeQ[Add[n, 2], 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value.
 integration.rubi_7_1_6_r11	*	-	-	sufficient	
+integration.rubi_5_3_6_r41	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r41	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r41	*	-	-	sufficient	
+integration.rubi_5_3_6_r70	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r70	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r70	*	-	-	sufficient	
+integration.rubi_5_3_6_r42	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r42	all	-	-	-	RUBI's tests only choose between rules. RUBI's test that i n is odd only chooses the form of the result.
+integration.rubi_5_3_6_r42	*	-	-	exact	
+integration.rubi_5_3_6_r43	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r43	all	-	-	-	RUBI's tests only choose between rules. The power of 1/x in the new integral is that of x where x^m has a value: off the negative real axis, or for an integer m.
+integration.rubi_5_3_6_r43	*	-	-	exact	
+integration.rubi_5_3_6_r44	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r44	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r44	*	-	-	exact	
+integration.rubi_5_3_6_r46	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r46	all	-	-	-	RUBI's tests only choose between rules. The power of 1/x in the new integral is that of x where x^m has a value: off the negative real axis, or for an integer m.
+integration.rubi_5_3_6_r46	*	-	-	exact	
+integration.rubi_5_3_6_r50	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r50	all	Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d.
+integration.rubi_5_3_6_r50	*	-	-	sufficient	
+integration.rubi_5_3_6_r51	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r51	all	Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d. The power of 1/x in the new integral is that of x where x^m has a value: off the negative real axis, or for an integer m.
+integration.rubi_5_3_6_r51	*	-	-	sufficient	
+integration.rubi_5_3_6_r53	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r53	all	Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d. The power of 1/x in the new integral is that of x where x^m has a value: off the negative real axis, or for an integer m.
+integration.rubi_5_3_6_r53	*	-	-	sufficient	
+integration.rubi_5_3_6_r66	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r66	all	EqQ[c, Multiply[Power[a, 2], d]]; Or[IntegerQ[p], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r66	*	-	-	sufficient	
+integration.rubi_5_3_6_r67	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r67	all	EqQ[c, Multiply[Power[a, 2], d]]; Or[IntegerQ[p], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The power of 1/x in the new integral is that of x where x^m has a value: off the negative real axis, or for an integer m.
+integration.rubi_5_3_6_r67	*	-	-	sufficient	
+integration.rubi_5_3_6_r68	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r68	all	EqQ[c, Multiply[Power[a, 2], d]]; Or[IntegerQ[p], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The power of 1/x in the new integral is that of x where x^m has a value: off the negative real axis, or for an integer m.
+integration.rubi_5_3_6_r68	*	-	-	sufficient	
+integration.rubi_5_3_6_r65	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r65	all	EqQ[c, Multiply[Power[a, 2], d]]; Or[IntegerQ[p], GtQ[c, 0]]; IntegerQ[Multiply[2, p]]; IntegerQ[Add[p, Multiply[ImaginaryI, n, Power[2, -1]]]]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The formula takes powers of i a x with the exponents p + i n/2 and p - i n/2 apart, so these are integers.
+integration.rubi_5_3_6_r65	*	-	-	sufficient	
+integration.rubi_5_3_6_r71	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r71	all	NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r71	*	-	-	sufficient	
+integration.rubi_5_3_6_r74	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r74	all	EqQ[Multiply[b, d], Multiply[2, a, e]]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[-1, e, Add[1, Power[a, 2]]]], 0]; Or[IntegerQ[p], GtQ[Multiply[c, Power[Add[1, Power[a, 2]], -1]], 0]]; NeQ[b, 0]; NeQ[Add[1, Power[a, 2]], 0]	-	-	RUBI's tests only choose between rules. The formula takes the power (c/(1 + a^2))^p out of the integral; that is wrong on a part of the plane when p is not an integer and c/(1 + a^2) is not positive.
+integration.rubi_5_3_6_r74	*	-	-	sufficient	
+integration.rubi_5_3_6_r74	follows	NeQ[Add[1, Power[a, 2]], 0]	yes	-	1 + a² is positive for every real a.
+integration.rubi_5_3_6_r74	added	NeQ[Add[1, Power[a, 2]], 0]	-	has no value	
+integration.rubi_5_3_6_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r36	all	IntegerQ[m]; GeQ[Multiply[ImaginaryI, n], -2]; GeQ[2, Multiply[ImaginaryI, n]]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The substitution takes a quotient of two factors out of its power i n/2. That is right for real exponents from -1 to 1 and wrong on a part of the plane for others.
+integration.rubi_5_3_6_r36	*	-	-	sufficient	
