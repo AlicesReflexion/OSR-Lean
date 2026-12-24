@@ -1,6 +1,7 @@
 module
 
 public import OSR.IntegrationNum1.Provenance
+public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1_3_3.Stated
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.General
