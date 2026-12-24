@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.C9.S9_1.Stated
-public import OSR.Toolkit.SubstitutionInterior
+public import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
@@ -15,25 +15,25 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 theorem rule9_v2fractional_real : CRule.HoldsFX rule9.heads rule9 .real :=
-  ⟨by simp [Supported, rule9.heads, Heads.derivative, Heads.interior], fun E hE =>
+  ⟨by simp [Supported, rule9.heads, Heads.derivative, Heads.definedNear], fun E hE =>
     Laws.subst_product (.realWith E)
-      (readsDerivative_real (by simp [rule9.heads]) hE) (readsInterior_real (by simp [rule9.heads]) hE)⟩
+      (readsDerivative_real (by simp [rule9.heads]) hE) (readsDefinedNear_real (by simp [rule9.heads]) hE)⟩
 
 theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
-  ⟨by simp [Supported, rule9.heads, Heads.derivative, Heads.interior], fun E hE =>
+  ⟨by simp [Supported, rule9.heads, Heads.derivative, Heads.definedNear], fun E hE =>
     Laws.subst_product (.complexWith E)
-      (readsDerivative_complex (by simp [rule9.heads]) hE) (readsInterior_complex (by simp [rule9.heads]) hE)⟩
+      (readsDerivative_complex (by simp [rule9.heads]) hE) (readsDefinedNear_complex (by simp [rule9.heads]) hE)⟩
 
 theorem rule12_v2fractional_real : CRule.HoldsFX rule12.heads rule12 .real :=
   ⟨by simp [Supported, rule12.heads, Heads.derivative, Heads.apart, Heads.openDomain], fun E hE =>
     Laws.subst_power_product (.realWith E)
-      (readsDerivative_real (by simp [rule12.heads]) hE) (readsOpen_real (by simp [rule12.heads]) hE)
+      (readsDerivative_real (by simp [rule12.heads]) hE) (readsOpenDomain_real (by simp [rule12.heads]) hE)
       (readsApart_real (by simp [rule12.heads]) hE) openMaps_real⟩
 
 theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
   ⟨by simp [Supported, rule12.heads, Heads.derivative, Heads.apart, Heads.openDomain], fun E hE =>
     Laws.subst_power_product (.complexWith E)
-      (readsDerivative_complex (by simp [rule12.heads]) hE) (readsOpen_complex (by simp [rule12.heads]) hE)
+      (readsDerivative_complex (by simp [rule12.heads]) hE) (readsOpenDomain_complex (by simp [rule12.heads]) hE)
       (readsApart_complex (by simp [rule12.heads]) hE) openMaps_complex⟩
 
 theorem rule19_near (L : Laws I P) (rd : ReadsDerivative I) :

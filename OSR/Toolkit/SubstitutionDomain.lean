@@ -1,6 +1,6 @@
 module
 
-public import OSR.Heads.Interior
+public import OSR.Heads.DomainConditions
 public import OSR.Toolkit.ReadsDerivative
 public import OSR.Toolkit.PiecewiseLinear
 public import OSR.Toolkit.ReductionDerivative
@@ -13,8 +13,8 @@ public import OSR.Toolkit.SubstitutionRule
 
 `Laws.subst_near` proves a rule `∫ F dx = c · (∫ H dy)[y = g(x)]` from the chain rule at one point. The
 statement asks that `H` is defined around `g(t)`. If `g'(t) ≠ 0` this follows
-(`antiderivSubstHoldsF_of_local`); here it is a hypothesis, which the condition `osr1#interior[u, g]`
-gives for an arbitrary function `H = u` (`ReadsInterior`).
+(`antiderivSubstHoldsF_of_local`); here it is a hypothesis, which the condition `osr1#defined_near[u, g]`
+gives for an arbitrary function `H = u` (`ReadsDefinedNear`).
 -/
 
 namespace OSR.Toolkit
@@ -91,31 +91,31 @@ theorem Laws.antideriv_near (L : Laws I P) {x : String} {cs : List Cond} {F G : 
   obtain ⟨A, A', hA, e, hG⟩ := h env (L.conds hc) t (hF.mono fun v hv => (L.read _ _).2.1 hv)
   exact L.antideriv_at hA e hG
 
-/-- `I` reads `osr1#interior[u, g]`: near every point near which `u(g)` is defined, `u` is defined around
+/-- `I` reads `osr1#defined_near[u, g]`: near every point near which `u(g)` is defined, `u` is defined around
 the value of `g`. -/
-def ReadsInterior (I : Interp 𝕜) : Prop :=
-  ∀ u g, I.ext.pred ⟨"osr1", "interior"⟩ [u, g] [] →
+def ReadsDefinedNear (I : Interp 𝕜) : Prop :=
+  ∀ u g, I.ext.pred ⟨"osr1", "defined_near"⟩ [u, g] [] →
     ∀ t, (∀ᶠ v in 𝓝 t, g.dom v ∧ u.dom (g.val v)) → ∀ᶠ y in 𝓝 (g.val t), u.dom y
 
-theorem readsInterior_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.interior ∈ l)
-    (hE : E.Admits HeadSem.real l) : ReadsInterior (Interp.real.withExt E) :=
+theorem readsDefinedNear_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.definedNear ∈ l)
+    (hE : E.Admits HeadSem.real l) : ReadsDefinedNear (Interp.real.withExt E) :=
   fun u g => (hE _ hl _ rfl [u, g] []).1
 
-theorem readsInterior_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.interior ∈ l)
-    (hE : E.Admits HeadSem.complex l) : ReadsInterior (Interp.complex.withExt E) :=
+theorem readsDefinedNear_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.definedNear ∈ l)
+    (hE : E.Admits HeadSem.complex l) : ReadsDefinedNear (Interp.complex.withExt E) :=
   fun u g => (hE _ hl _ rfl [u, g] []).1
 
 
-/-- `I` reads `osr1#open[u]`: `u` is defined near every point where it is defined. -/
-def ReadsOpen (I : Interp 𝕜) : Prop :=
-  ∀ u, I.ext.pred ⟨"osr1", "open"⟩ [u] [] → ∀ t, u.dom t → ∀ᶠ y in 𝓝 t, u.dom y
+/-- `I` reads `osr1#open_domain[u]`: `u` is defined near every point where it is defined. -/
+def ReadsOpenDomain (I : Interp 𝕜) : Prop :=
+  ∀ u, I.ext.pred ⟨"osr1", "open_domain"⟩ [u] [] → ∀ t, u.dom t → ∀ᶠ y in 𝓝 t, u.dom y
 
-theorem readsOpen_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.openDomain ∈ l)
-    (hE : E.Admits HeadSem.real l) : ReadsOpen (Interp.real.withExt E) :=
+theorem readsOpenDomain_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.openDomain ∈ l)
+    (hE : E.Admits HeadSem.real l) : ReadsOpenDomain (Interp.real.withExt E) :=
   fun u => (hE _ hl _ rfl [u] []).1
 
-theorem readsOpen_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.openDomain ∈ l)
-    (hE : E.Admits HeadSem.complex l) : ReadsOpen (Interp.complex.withExt E) :=
+theorem readsOpenDomain_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.openDomain ∈ l)
+    (hE : E.Admits HeadSem.complex l) : ReadsOpenDomain (Interp.complex.withExt E) :=
   fun u => (hE _ hl _ rfl [u] []).1
 
 /-- `I` reads `osr1#apart[f, g]` as: `f ≠ g` wherever both are defined. -/
@@ -206,9 +206,9 @@ theorem ReadsDerivative.near (rd : ReadsDerivative I) {f : String} {t : 𝕜}
     (rd.at (hv.mono fun _ h => h.1) ((rd.dom _ _).1 hv.self_of_nhds.2).2).2
 
 /-- `u` is defined near `y(t)` if its domain is open, or if `y'(t) ≠ 0`. -/
-theorem defined_near_value (ho : ReadsOpen I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) {u : PFun 𝕜}
+theorem defined_near_value (ho : ReadsOpenDomain I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) {u : PFun 𝕜}
     {d z : PFun 𝕜} {y : 𝕜 → 𝕜} {y' t : 𝕜}
-    (h : I.ext.pred ⟨"osr1", "open"⟩ [u] [] ∨ I.ext.pred ⟨"osr1", "apart"⟩ [d, z] [])
+    (h : I.ext.pred ⟨"osr1", "open_domain"⟩ [u] [] ∨ I.ext.pred ⟨"osr1", "apart"⟩ [d, z] [])
     (hu : ∀ᶠ v in 𝓝 t, u.dom (y v)) (hy : ∀ᶠ v in 𝓝 t, DifferentiableAt 𝕜 y v)
     (hd : HasDerivAt y y' t) (dd : d.dom t) (dz : z.dom t) (h0 : d.val t ≠ z.val t → y' ≠ 0) :
     ∀ᶠ w in 𝓝 (y t), u.dom w := by
@@ -225,8 +225,8 @@ variable (L : Laws I P) (rd : ReadsDerivative I)
 include L rd
 
 /-- `y = g(x)` -/
-theorem Laws.subst_function (hi : ReadsInterior I) : AntiderivSubstHoldsF I P "x"
-    [.pred ⟨"osr1", "interior"⟩ "x" (.args [(.fn "u" (.args [(.var "x")])), (.fn "g" (.args [(.var "x")]))]) (.args [])]
+theorem Laws.subst_function (hi : ReadsDefinedNear I) : AntiderivSubstHoldsF I P "x"
+    [.pred ⟨"osr1", "defined_near"⟩ "x" (.args [(.fn "u" (.args [(.var "x")])), (.fn "g" (.args [(.var "x")]))]) (.args [])]
     (.app2 .mul (.fn "u" (.args [(.fn "g" (.args [(.var "x")]))])) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))
     (.var "I1")
     [("I1", (.fn "u" (.args [(.var "x")])))]
@@ -241,8 +241,8 @@ theorem Laws.subst_function (hi : ReadsInterior I) : AntiderivSubstHoldsF I P "x
   simp
 
 /-- `y = f(x) g(x)` -/
-theorem Laws.subst_product (hi : ReadsInterior I) : AntiderivSubstHoldsF I P "x"
-    [.pred ⟨"osr1", "interior"⟩ "x" (.args [(.fn "u" (.args [(.var "x")])), (.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")])))]) (.args [])]
+theorem Laws.subst_product (hi : ReadsDefinedNear I) : AntiderivSubstHoldsF I P "x"
+    [.pred ⟨"osr1", "defined_near"⟩ "x" (.args [(.fn "u" (.args [(.var "x")])), (.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")])))]) (.args [])]
     (.app2 .mul (.fn "u" (.args [(.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")])))])) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "a") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))))
     (.app2 .mul (.var "a") (.var "I1"))
     [("I1", (.fn "u" (.args [(.var "x")])))]
@@ -257,9 +257,9 @@ theorem Laws.subst_product (hi : ReadsInterior I) : AntiderivSubstHoldsF I P "x"
   read_rule
 
 /-- `y = f(x)^(p + 1) g(x)` -/
-theorem Laws.subst_power_product (ho : ReadsOpen I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x"
+theorem Laws.subst_power_product (ho : ReadsOpenDomain I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x"
     [.eq (.var "a") (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))),
-    .or (.pred ⟨"osr1", "open"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
+    .or (.pred ⟨"osr1", "open_domain"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
     (.app2 .mul (.app2 .mul (.fn "u" (.args [(.app2 .mul (.pow (.fn "f" (.args [(.var "x")])) (.app2 .add (.var "p") (.int 1))) (.fn "g" (.args [(.var "x")])))])) (.pow (.fn "f" (.args [(.var "x")])) (.var "p"))) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))))
     (.app2 .mul (.var "b") (.var "I1"))
     [("I1", (.fn "u" (.args [(.var "x")])))]
@@ -292,9 +292,9 @@ theorem Laws.subst_power_product (ho : ReadsOpen I) (ha : ReadsApart I) (hM : Op
   read_rule
 
 /-- `y = f(x) g(x)^(q + 1)` -/
-theorem Laws.subst_product_power (ho : ReadsOpen I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x"
+theorem Laws.subst_product_power (ho : ReadsOpenDomain I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x"
     [.eq (.app2 .mul (.var "a") (.app2 .add (.var "q") (.int 1))) (.var "b"),
-    .or (.pred ⟨"osr1", "open"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
+    .or (.pred ⟨"osr1", "open_domain"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
     (.app2 .mul (.app2 .mul (.fn "u" (.args [(.app2 .mul (.fn "f" (.args [(.var "x")])) (.pow (.fn "g" (.args [(.var "x")])) (.app2 .add (.var "q") (.int 1))))])) (.pow (.fn "g" (.args [(.var "x")])) (.var "q"))) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))))
     (.app2 .mul (.var "a") (.var "I1"))
     [("I1", (.fn "u" (.args [(.var "x")])))]
@@ -327,10 +327,10 @@ theorem Laws.subst_product_power (ho : ReadsOpen I) (ha : ReadsApart I) (hM : Op
   read_rule
 
 /-- `y = f(x)^(p + 1) g(x)^(q + 1)` -/
-theorem Laws.subst_power_power (ho : ReadsOpen I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x"
+theorem Laws.subst_power_power (ho : ReadsOpenDomain I) (ha : ReadsApart I) (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x"
     [.eq (.app2 .mul (.var "a") (.app2 .add (.var "q") (.int 1))) (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))),
     .ne (.var "p") (.int (-1)),
-    .or (.pred ⟨"osr1", "open"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
+    .or (.pred ⟨"osr1", "open_domain"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
     (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.app2 .mul (.pow (.fn "f" (.args [(.var "x")])) (.app2 .add (.var "p") (.int 1))) (.pow (.fn "g" (.args [(.var "x")])) (.app2 .add (.var "q") (.int 1))))])) (.pow (.fn "f" (.args [(.var "x")])) (.var "p"))) (.pow (.fn "g" (.args [(.var "x")])) (.var "q"))) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))))
     (.app2 .mul (.app2 .mul (.var "a") (.pow (.app2 .add (.var "p") (.int 1)) (.int (-1)))) (.var "I1"))
     [("I1", (.fn "u" (.args [(.var "x")])))]

@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.PiecewiseLinear
-public import OSR.Toolkit.SubstitutionInterior
+public import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

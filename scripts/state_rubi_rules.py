@@ -3778,7 +3778,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("nint", conv(t[1][1], ctx, False))
         if t[0] == "Defined":
             return ("defined", conv(t[1], ctx, False))
-        if t[0] in ("InteriorQ", "OpenQ", "NonconstantQ", "ApartQ"):
+        if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
         if t[0] == "AboveQ":  # a > b for terms that contain x
@@ -3836,7 +3836,7 @@ def open_math(t) -> dict:
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
-    if h in ("InteriorQ", "OpenQ", "NonconstantQ"):
+    if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",

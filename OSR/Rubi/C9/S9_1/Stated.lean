@@ -1,7 +1,7 @@
 module
 
 public import OSR.Heads.Comparison
-public import OSR.Heads.Interior
+public import OSR.Heads.DomainConditions
 public import OSR.HeadSemantics
 public import OSR.Heads.Derivative
 public import OSR.Rubi.Stated.Common
@@ -28,13 +28,13 @@ def rule9 : CRule where
   integrals := [("I1", (.fn "u" (.args [(.var "x")])))]
   substs := [("I1", (.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")]))))]
   independent := ["a"]
-  conditions := [.pred ⟨"osr1", "interior"⟩ "x" (.args [(.fn "u" (.args [(.var "x")])), (.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")])))]) (.args [])]
+  conditions := [.pred ⟨"osr1", "defined_near"⟩ "x" (.args [(.fn "u" (.args [(.var "x")])), (.app2 .mul (.fn "f" (.args [(.var "x")])) (.fn "g" (.args [(.var "x")])))]) (.args [])]
   priority := 208092
   description := "RUBI 9.1 #7"
   provenance := migratedList "rubi:9 Miscellaneous/9.1 Derivative integration rules:7" "9 Miscellaneous/9.1 Derivative integration rules.m#7"
 
 /-- The heads `rule9` uses, with their registered meanings. -/
-noncomputable def rule9.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.interior]
+noncomputable def rule9.heads : List OSR.HeadSem := [OSR.Heads.derivative, OSR.Heads.definedNear]
 
 /-- RUBI 9.1 #8 -/
 def rule12 : CRule where
@@ -46,7 +46,7 @@ def rule12 : CRule where
   substs := [("I1", (.app2 .mul (.pow (.fn "f" (.args [(.var "x")])) (.app2 .add (.var "p") (.int 1))) (.fn "g" (.args [(.var "x")]))))]
   independent := ["p", "a", "b"]
   conditions := [.eq (.var "a") (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))),
-    .or (.pred ⟨"osr1", "open"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
+    .or (.pred ⟨"osr1", "open_domain"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [])) (.pred ⟨"osr1", "apart"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "f" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.fn "g" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.var "b") (.fn "f" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "g" (.args [(.var "x")]))]) (.args [(.var "x")])))), (.int 0)]) (.args []))]
   priority := 208093
   description := "RUBI 9.1 #8"
   provenance := migratedList "rubi:9 Miscellaneous/9.1 Derivative integration rules:8" "9 Miscellaneous/9.1 Derivative integration rules.m#8"

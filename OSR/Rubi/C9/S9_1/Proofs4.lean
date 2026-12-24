@@ -4,7 +4,7 @@ public import OSR.Rubi.C9.S9_1.Stated
 public import OSR.Toolkit.EllipticPiComplex
 public import OSR.Toolkit.LogAbs
 public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.SubstitutionInterior
+public import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

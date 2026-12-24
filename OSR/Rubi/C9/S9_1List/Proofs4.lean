@@ -13,8 +13,8 @@ namespace OSR.Rubi.S9_1List
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-/-- `listRule25` with other conditions, and with a function `u` of `x`. RUBI requires `a > 0` and `d < 0`.
-Over ℂ that is not enough: for `a = 1`, `b = i`, `c = -1`, `d = -1`, `m = 1/2`, `n = 1`, and `u = 1` the
+/-- `listRule25` with other conditions, and with a function `u` of `x`. RUBI requires `a > 0` and `d < 0`. The
+rule is wrong over ℂ as printed; RUBI's `Int` didn't reach this rule in our tests. The conditions are not enough: for `a = 1`, `b = i`, `c = -1`, `d = -1`, `m = 1/2`, `n = 1`, and `u = 1` the
 integrand at `x = 1 - i/2` is `0.4972… - 0.8045… i`, and the derivative of RUBI's result has the opposite sign.
 The rule needs `c > 0` there; `d < 0` is then not necessary. For an integer `m` it needs neither. Over ℝ the
 conditions `a > 0` and `c > 0` imply `d < 0`. -/
