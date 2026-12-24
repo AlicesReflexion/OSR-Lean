@@ -46,5 +46,5 @@ globs = ["OSRExport.+"]
 # compiled to machine code (one C file each); scripts/export.py loads the result.
 [[lean_lib]]
 name = "OSRText"
-globs = ["OSRText.+"]
+globs = ["OSRText.*"]
 precompileModules = true

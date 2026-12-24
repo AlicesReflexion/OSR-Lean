@@ -15,7 +15,9 @@ layout rows did not change since an earlier export is taken from the cache in
 every rule every time, so a proof in the wrong module is refused even when no key changed.
 
 The exporter's discovery code is the `OSRExport` library; this script builds it first, unless
-`--built` says that the caller just did (starting Lake to find nothing to do takes 5 s).
+`--built` says that the caller just did (starting Lake to find nothing to do takes 5 s).  What it does with
+every node of the JSON is in `OSRText`, which imports core Lean only and is compiled to machine code; the
+rest runs in Lean's interpreter, since compiling it would mean compiling Mathlib's C code.
 
 This script hands the exporter the parts of the cache keys that need no Lean: a SHA-256 over
 `scripts/Export.lean`, `OSRExport/Discovery.lean`, this script, the toolchain, the Lake manifest
@@ -185,6 +187,16 @@ def lean_path() -> str | None:
     return os.pathsep.join(str(d) for d in dirs if d.is_dir())
 
 
+def text_library() -> list[str]:
+    """The option that loads the machine code of `OSRText`, which Lake builds with `OSRExport`.
+    Without it Lean interprets those modules: slower, with the same result."""
+    found = [p for p in (ROOT / ".lake" / "build" / "lib").glob("libOSR_OSRText.*")
+             if p.suffix in (".dylib", ".so", ".dll")]
+    if not found:
+        print("export: OSRText is not compiled; Lean interprets it", flush=True)
+    return [f"--load-dynlib={p}" for p in found[:1]]
+
+
 def request(digest: str) -> dict:
     """The cache request for the exporter: the common part of every key, and the hashes and
     import-closure keys of every OSR module (the exporter picks the modules of each section)."""
@@ -218,7 +230,8 @@ def request(digest: str) -> dict:
     common = hashlib.sha256()
     common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
     for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "OSRExport/SettledHeads.lean",
-              "OSRExport/RuleIndex.lean", "OSRExport/StandardForm.lean",              "scripts/export.py",
+              "OSRExport/RuleIndex.lean", "OSRExport/StandardForm.lean",
+              "OSRText/Json.lean", "OSRText/StandardForm.lean",              "scripts/export.py",
               "lean-toolchain", "lake-manifest.json", "lakefile.toml"):
         common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
     for m in ENGINE:
@@ -268,7 +281,7 @@ def main(argv: list[str]) -> int:
         return 1
     env = {**os.environ, "OSR_OUT_DIR": out, "OSR_SOURCE_DIGEST": digest}
     env.pop("OSR_EXPORT_CACHE", None)
-    command = ["lake", "env", "lean", "scripts/Export.lean"]
+    command = ["lake", "env", "lean", *text_library(), "scripts/Export.lean"]
     if not full:
         start = time.monotonic()
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -278,7 +291,7 @@ def main(argv: list[str]) -> int:
         print(f"export: cache keys in {time.monotonic() - start:.1f} s", flush=True)
         if path := lean_path():
             env["LEAN_PATH"] = path
-            command = ["lean", "scripts/Export.lean"]
+            command = ["lean", *text_library(), "scripts/Export.lean"]
     threading.Thread(target=prefetch, args=([d for d in package_dirs() if d.is_dir()],),
                      daemon=True).start()
     rc = subprocess.run(command, cwd=ROOT, env=env).returncode

@@ -90,14 +90,4 @@ partial def renderAt (acc : String) (column trail : Nat) (j : Json) : String :=
 /-- `Json.pretty`. -/
 def pretty (j : Json) : String := renderAt "" 0 0 j
 
-/-- The parts of `s` between the bytes `sep` (an ASCII character). -/
-partial def splitByte (s : String) (sep : UInt8) : Array String :=
-  let bytes := s.toUTF8
-  let rec go (start i : Nat) (out : Array String) : Array String :=
-    if i ≥ bytes.size then out.push (String.fromUTF8! (bytes.extract start i))
-    else if bytes[i]! == sep then
-      go (i + 1) (i + 1) (out.push (String.fromUTF8! (bytes.extract start i)))
-    else go start (i + 1) out
-  go 0 0 #[]
-
 end OSRText

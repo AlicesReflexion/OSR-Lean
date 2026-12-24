@@ -1,6 +1,7 @@
 import OSR.Generated.All
 import OSRExport.Discovery
 import OSRExport.RuleIndex
+import OSRText.Json
 import OSRExport.StandardForm
 
 /-!
@@ -1200,27 +1201,6 @@ def entryOf (d : Discovery.Discovered) : Calculus.CEntry :=
 A reader rejects a rule set if a rule uses a symbol its table lacks, so the table lists the heads
 (`OSR/Heads/`) next to the registry's symbols. -/
 
-/-- The most arguments each symbol has in an OpenMath JSON object, added to `m`. -/
-partial def addArities (m : Std.HashMap OMSymbol Nat) (j : Json) : Std.HashMap OMSymbol Nat :=
-  let sym? (j : Json) : Option OMSymbol :=
-    match j.getObjValAs? String "kind", j.getObjValAs? String "cd", j.getObjValAs? String "name" with
-    | .ok "OMS", .ok cd, .ok name => some ⟨cd, name⟩
-    | _, _, _ => none
-  let add (m : Std.HashMap OMSymbol Nat) (s : OMSymbol) (n : Nat) := m.insert s (max n (m.getD s 0))
-  match j with
-  | .arr js => js.foldl addArities m
-  | .obj fields =>
-    match sym? j with
-    | some s => add m s 0
-    | none =>
-      let m := match j.getObjVal? "applicant", j.getObjValAs? (Array Json) "arguments" with
-        | .ok a, .ok args => match sym? a with
-          | some s => add m s args.size
-          | none => m
-        | _, _ => m
-      fields.foldl (fun m _ v => addArities m v) m
-  | _ => m
-
 /-- The declared heads (constants of type `HeadSem` in `OSR.Heads`) with their symbols. -/
 def headDecls : MetaM (List (OMSymbol × Name)) := do
   let env ← getEnv
@@ -1284,7 +1264,7 @@ def headEntry (s : OMSymbol) (decl : Name) (arity : Nat) : MetaM SymbolEntry := 
 registry nor a head explains is an error. -/
 def symbolTable (rules : List Calculus.CRule) (syms : List OMSymbol) : MetaM (List SymbolEntry) := do
   let heads ← headDecls
-  let mut arities : Std.HashMap OMSymbol Nat := {}
+  let mut arities : Std.HashMap (String × String) Nat := {}
   for r in rules do
     unless r.headSymbols.isEmpty do
       let j := Json.arr (#[r.patternOM.toJson, r.replacementOM.toJson] ++
@@ -1292,11 +1272,11 @@ def symbolTable (rules : List Calculus.CRule) (syms : List OMSymbol) : MetaM (Li
       let std := OSRExport.standardForm j
       unless OSRExport.ruleForm std == j do
         throwError "{r.id}: the exported form of a sum or a derivative does not give the rule back"
-      arities := addArities arities std
+      arities := OSRText.addArities arities std
   syms.mapM fun s => do
     if let some e := tableEntry? s then return e
     match heads.filter (·.1 == s) with
-    | [(_, decl)] => headEntry s decl (arities.getD s 0)
+    | [(_, decl)] => headEntry s decl (arities.getD (s.cd, s.name) 0)
     | [] => throwError "{s.uri} is used by a rule but is neither in the registry nor a head of OSR/Heads"
     | ds => throwError "{s.uri} is the symbol of several heads: {ds.map (·.2)}"
 
@@ -1615,49 +1595,16 @@ def sectionKey (req : CacheRequest) (stated : Name) (rows : Array OSRExport.Disc
     | none => lines := lines.push s!"absent {m}"
   return "\n".intercalate lines.toList
 
-/-! ### Rendering one element exactly as `Json.pretty` does in the full file -/
-
-/-- What follows an element up to the next line break: `,` (any element but the last), `],`
-(the last element of a key's array followed by another key), `]}` (the last element of the
-last key's array). -/
-inductive Trail where
-  | comma | closeComma | closeEnd
+/-! ### Rendering one element exactly as `Json.pretty` does in the full file (`OSRText/Json.lean`) -/
 
 /-- Padding long enough that an array holding it never fits on one line. -/
 def padA : String := "".pushn 'A' 96
 def padB : String := "".pushn 'B' 96
 
-/-- A head without arguments (`nums1#i`) in the standard encoding of a constant: the symbol itself,
-not an application to no arguments. -/
-partial def constantHeads : Json → Json
-  | .arr a => .arr (a.map constantHeads)
-  | j@(.obj o) =>
-    let applicant := j.getObjValD "applicant"
-    if j.getObjValD "kind" == Json.str "OMA" && applicant.getObjValD "kind" == Json.str "OMS" &&
-        (j.getObjValD "arguments").getArr?.toOption == some #[] then applicant
-    else Json.mkObj (o.toList.map fun (k, v) => (k, constantHeads v))
-  | j => j
-
-/-- `j` as `Json.pretty` lays it out as an element of the array of a top-level key, followed by
-`t`.  (Elements of such an array start at column 2.) -/
-def renderElement (j : Json) (t : Trail) : Except String String :=
-  let j := constantHeads j
-  let (w, pre, suf) := match t with
-    | .comma => (Json.mkObj [("k", Json.arr #[j, Json.str padA])],
-        "{\"k\":\n [", ",\n  \"" ++ padA ++ "\"]}")
-    | .closeComma => (Json.mkObj [("k", Json.arr #[Json.str padA, j]), ("a", Json.null)],
-        "{\"k\":\n [\"" ++ padA ++ "\",\n  ", "],\n \"a\": null}")
-    | .closeEnd => (Json.mkObj [("k", Json.arr #[Json.str padA, j])],
-        "{\"k\":\n [\"" ++ padA ++ "\",\n  ", "]}")
-  let s := w.pretty
-  if s.startsWith pre && s.endsWith suf then
-    .ok ((s.toRawSubstring.drop pre.length).dropRight suf.length).toString
-  else .error s!"renderElement: unexpected layout:\n{s}"
-
-def liftRender (r : Except String String) : MetaM String :=
-  match r with
-  | .ok s => pure s
-  | .error m => throwError m
+/-- `j` as `Json.pretty` lays it out as an element of the array of a top-level key: at column 2, and before a
+`,`, or, for the `last` element, a `]` and a `,` or `}`. -/
+def renderElement (j : Json) (last := false) : String :=
+  OSRText.renderAt "" 2 (if last then 2 else 1) (OSRText.constantHeads j)
 
 /-- The array of the top-level key whose value is `[padA, padB]` in `docText`, replaced by
 `elements` (rendered by `renderElement`). -/
@@ -1732,12 +1679,12 @@ unsafe def computeIntFrag (build : BuildInfo) (env : Environment)
     (audited : Array (Calculus.CEntry × List Verification)) (thin : List String) : MetaM IntFrag := do
   let js := audited.map fun (e, vs) => calcRuleJson build e vs (discoveredVerificationJson build env)
     (thin.contains e.rule.id)
-  let rules ← js.mapM fun j => liftRender (renderElement j .comma)
-  let lastRule ← match js.back? with
-    | some j => liftRender (renderElement j .closeComma)
-    | none => pure ""
-  let cases ← (sectionSeeds (audited.toList.map (·.1))).mapM fun (name, t) =>
-    liftRender (renderElement (calcCaseJson name t none) .comma)
+  let rules := js.map (renderElement ·)
+  let lastRule := match js.back? with
+    | some j => renderElement j true
+    | none => ""
+  let cases := (sectionSeeds (audited.toList.map (·.1))).map fun (name, t) =>
+    renderElement (calcCaseJson name t none)
   return { counts := calcCountsOf (audited.toList.map (·.2)),
            symbols := (audited.toList.map fun (e, _) =>
              exportedSymbols e.rule (thin.contains e.rule.id)).flatten.eraseDups,
@@ -1766,10 +1713,10 @@ def FracFrag.ofFields (fs : Array String) : Option FracFrag := do
 unsafe def computeFracFrag (build : BuildInfo) (env : Environment)
     (audited : Array (FractionalPower.Entry × List Verification)) : MetaM FracFrag := do
   let js := audited.map fun (e, vs) => fractionalRecordJson build env e vs
-  let records ← js.mapM fun j => liftRender (renderElement j .comma)
-  let lastRecord ← match js.back? with
-    | some j => liftRender (renderElement j .closeComma)
-    | none => pure ""
+  let records := js.map (renderElement ·)
+  let lastRecord := match js.back? with
+    | some j => renderElement j true
+    | none => ""
   return { counts := fracCountsOf (audited.toList.map (·.2)), records, lastRecord,
            rows := audited.map fun (e, vs) => fractionalRow e vs }
 
@@ -1909,13 +1856,13 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
       let mine := seeds[ti]!
       for i in [phase * n:phase * n + n] do
         let (name, t) := mine[i]!
-        cases := cases.push (← match index.rewrite t with
-          | some res => liftRender (renderElement (calcCaseJson name t (some res)) .comma)
-          | none => pure frags[ti]!.int.cases[i]!)
+        cases := cases.push (match index.rewrite t with
+          | some res => renderElement (calcCaseJson name t (some res))
+          | none => frags[ti]!.int.cases[i]!)
   for h : j in [0:intExtraSeeds.length] do
     let (name, t) := intExtraSeeds[j]
-    let trail := if j + 1 == intExtraSeeds.length then Trail.closeEnd else .comma
-    cases := cases.push (← liftRender (renderElement (calcCaseJson name t (index.rewrite t)) trail))
+    let last := j + 1 == intExtraSeeds.length
+    cases := cases.push (renderElement (calcCaseJson name t (index.rewrite t)) last)
   -- Assemble the Integration files.
   let token (d : String) := s!"\"sha256:{d}\""
   let ints := frags.map (·.int)
