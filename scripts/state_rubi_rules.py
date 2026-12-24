@@ -916,6 +916,7 @@ BRANCH_CUTS = {
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m", _NO_POWER, (
             (6, ["Add[d, Multiply[e, Power[x, n]]]"]),
             (8, ["Add[1, Multiply[Multiply[Multiply[2, c], Power[x, n]], Power[b, -1]]]"]),
+            (9, ["Add[d, Multiply[Multiply[-1, e], Power[x, n]]]"]),
             (13, ["Add[1, Multiply[Multiply[c, Power[x, 4]], Power[a, -1]]]"]),
             (19, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
             (20, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
@@ -1185,6 +1186,9 @@ BRANCH_CUTS = {
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q", _NO_POWER, (
             (44, ["Add[a, Multiply[b, x]]", "Add[c, Multiply[d, x]]", "Add[e, Multiply[f, x]]", "Add[g, Multiply[h, x]]"]),
+        )),
+        ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m", _NO_POWER, (
+            (18, ["Add[a, Multiply[Multiply[-1, b], Power[x, n]]]"]),
         )),
     ) for n, cuts in rules},
     # end of the locally constant factors

@@ -197,6 +197,30 @@ def rule51_normalized : CRule where
 
 noncomputable def rule51_normalized.heads : List OSR.HeadSem := []
 
+def rule18 : CRule where
+  id := "integration.release4173_1_4_1_r18"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m:18"
+  x := "x"
+  shape := .antiderivRec
+  body := .app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "j")))) (.var "p"))
+  result := .app2 .mul (.pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int (2)))) (.pow (.var "d") (.int (-1)))) (.var "m")) (.var "I1")
+  integrals := [("I1",.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.var "n")))) (.app2 .mul (.int (-1)) (.var "m"))))]
+  conditions := [.eq (.var "j") (.app2 .mul (.int 2) (.var "n")),
+    .eq (.var "p") (.app2 .mul (.int (-1)) (.var "m")),
+    .eq (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0),
+    .or (.int (.var "m")) (.gt (.var "a") (.int 0)),
+    .or (.int (.var "m")) (.gt (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "d") (.int (-1)))) (.int 0)),
+    .ne (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "d") (.int (-1)))) (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0)]
+  independent := ["a", "b", "c", "d", "j", "m", "n", "p", "u"]
+  offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.var "n"))))]
+  priority := 2053
+  description := "Shift powers and cancel correlated affine factors in a residual integral."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#18", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+noncomputable def rule18.heads : List OSR.HeadSem := []
+
 end
 
 end OSR.Rubi.S1_4_1

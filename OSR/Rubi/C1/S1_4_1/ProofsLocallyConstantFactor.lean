@@ -7,6 +7,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 
@@ -733,5 +734,111 @@ theorem rule51_normalized_v2fractional_complex : CRule.HoldsFX rule51_normalized
       rule51_normalized_cut (.inl rfl)
     fun E => rule51_normalized_holdsF (Laws.complexWith E)
       (bases_complex E _ _ _ _ _ (by simp [rule51_normalized]))
+
+theorem rule18_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    (J : PowerIdentities I P) {F' : Expr}
+    (hB : Bases I P rule18.conditions rule18.body F'
+      [((.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b"))
+        (.pow (.var "x") (.var "n")))), (.var "p"))]) :
+    AntiderivRecHoldsF I P "x" rule18.conditions F' rule18.result rule18.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule18] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "j" = j, env "m" = m, env "n" =
+      n, env "p" = p, env "u" = u at *
+  obtain ⟨q1, q2, q3, q4, q5, q6, q7, q8⟩ := hc
+  obtain rfl := q1
+  obtain ⟨hD, hx, hQ⟩ := hF
+  obtain ⟨dx, hD⟩ := hD
+  obtain rfl : p = -m := by linear_combination q2
+  obtain ⟨c0, k0⟩ := q6
+  have hX := (L.alg.mul_int x n 2 dx).2
+  rw [show n * ((2 : ℤ) : 𝕜) = 2 * n by push_cast; ring] at hX
+  have sc : c + d * P.pow x (2 * n) =
+      (-1 * b ^ 2 * d⁻¹)⁻¹ * ((a + b * P.pow x n) * (a + -1 * b * P.pow x n)) := by
+    rw [hX]
+    field_simp
+    first
+      | linear_combination q3
+      | linear_combination -q3
+  have hk : (∃ j : ℤ, m = j) ∨ I.lt 0 (-1 * b ^ 2 * d⁻¹) := q5.imp id And.right
+  have hK : P.powDefined (-1 * b ^ 2 * d⁻¹) m := by
+    rcases hk with ⟨j, rfl⟩ | h
+    · exact L.pow.int_defined _ j k0
+    · exact J.pos _ _ h
+  have hD2 := L.dom_neg hD
+  obtain ⟨-, sg⟩ := L.take_conjugates J (z := b * P.pow x n)
+    (q4.imp (fun ⟨j, hj⟩ => ⟨-j, by rw [hj]; push_cast; rfl⟩) id) rfl (by ring) (by
+      rcases hk with ⟨j, hj⟩ | h
+      · exact .inl ⟨-j, by rw [hj]; push_cast; rfl⟩
+      · exact .inr (J.pos_inv _ h)) sc hQ hD2 hz
+  try rw [show (-1 : 𝕜) * m = -m by ring]
+  refine ⟨⟨dx, hz⟩, by grind, ?_⟩
+  rw [sg, (J.inv _ _ hK).2, L.pow_neg hD]
+  have n1 := L.pow_ne hD
+  field_simp
+
+theorem rule18_v2fractional_real : CRule.HoldsFX rule18.heads rule18 .real := by
+  refine ⟨by simp [Supported, rule18.heads], fun E _ => rule18_holdsF (Laws.realWith E)
+      (PowerIdentities.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule18] at hc hx ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "j" = j, env "m" = m, env "n" =
+      n, env "p" = p, env "u" = u at *
+  obtain ⟨q1, q3, q2, q4, q5, q6, q7, q8⟩ := hc
+  obtain rfl := q1
+  obtain ⟨⟨dx, hD⟩, -, hQ⟩ := hx
+  obtain rfl : p = -m := by linear_combination q3
+  obtain ⟨c0, k0⟩ := q6
+  have hX := ((Laws.realWith E).alg.mul_int x n 2 dx).2
+  rw [show n * ((2 : ℤ) : ℝ) = 2 * n by push_cast; ring] at hX
+  have sc : (-1 * b ^ 2 * d⁻¹) * (c + d * (PowerExt.realWith E).pow x (2 * n)) =
+      (a + b * (PowerExt.realWith E).pow x n) * (a + -1 * b * (PowerExt.realWith E).pow x n) := by
+    rw [hX]
+    field_simp
+    first
+      | linear_combination q2
+      | linear_combination -q2
+  have hz : ∀ j : ℤ, m = j → (PowerExt.realWith E).powDefined
+      (a + -1 * b * (PowerExt.realWith E).pow x n) (-m) := fun j hj =>
+    .inr ⟨right_ne_zero_of_mul (sc ▸ mul_ne_zero k0 ((Laws.realWith E).pow.ne_zero _ _ hQ)), -j, by
+      rw [hj]; push_cast; rfl⟩
+  rcases hD with h1 | ⟨-, j, hj⟩
+  · rcases hQ with h2 | ⟨-, j, hj⟩
+    · rcases q5 with ⟨j, hj⟩ | h3
+      · exact hz j hj
+      · have h4 := mul_pos (show 0 < -1 * b ^ 2 * d⁻¹ from h3.2) h2
+        rw [sc] at h4
+        exact .inl ((mul_pos_iff_of_pos_left h1).1 h4)
+    · exact hz (-j) (by push_cast; linear_combination -hj)
+  · exact hz j hj
+
+theorem rule18_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule18.conditions rule18.body rule18.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule18] at hc'
+  simp only [rule18, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule18] at hv ⊢
+      try grind,
+      (((varies_power (E := E) (n := (env "n")) (by simp_all) (hF.mono fun v hv => by
+      slope_values [rule18] at hv
+      grind)).const_mul (c := ((-1) * (env "b"))) (by grind)).const_add ((env "a"))).congr fun v =>
+        by
+      slope_values [rule18]
+      try ring⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule18.heads]) rule18_cut (.inl rfl)
+    fun E => rule18_holdsF (Laws.complexWith E) (PowerIdentities.complexWith E)
+      (bases_complex E _ _ _ _ _ (by simp [rule18]))
 
 end OSR.Rubi.S1_4_1

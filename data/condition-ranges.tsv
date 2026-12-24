@@ -2580,3 +2580,9 @@ integration.rubi_1_2_1_2_r51	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value
 integration.rubi_1_2_1_2_r51	*	-	-	sufficient	
 integration.rubi_1_1_2_4_r31	all	Or[IntegerQ[m], GtQ[e, 0]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_1_2_4_r31	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r9	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[p, q], 0]; Or[IntegerQ[q], GtQ[d, 0]]; Or[IntegerQ[q], GtQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]]; NeQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r9	added	Or[IntegerQ[q], GtQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]]	-	has no value	Otherwise the result divides by 0.
+integration.release4173_1_2_2_1_r9	*	-	-	sufficient	
+integration.release4173_1_4_1_r18	all	EqQ[j, Multiply[2, n]]; EqQ[p, Multiply[-1, m]]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[Power[a, 2], d]], 0]; Or[IntegerQ[m], GtQ[a, 0]]; Or[IntegerQ[m], GtQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]]; NeQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_4_1_r18	added	Or[IntegerQ[m], GtQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]]	-	has no value	Otherwise the result divides by 0.
+integration.release4173_1_4_1_r18	*	-	-	sufficient	
