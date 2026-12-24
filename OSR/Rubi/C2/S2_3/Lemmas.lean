@@ -8,7 +8,6 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
-public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Provenance
@@ -16,7 +15,7 @@ public import OSR.Toolkit.Provenance
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 2.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 2.3: exponentials with a real or complex base: where the exponent varies, and the laws of their powers -/
 
 namespace OSR.Rubi.S2_3
 
@@ -37,11 +36,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S2_3.rule36 _root_.OSR.Rubi.S2_3.rule37
-  _root_.OSR.Rubi.S2_3.rule12_listRule11
-  _root_.OSR.Rubi.S2_3.rule27_listRule23 _root_.OSR.Rubi.S2_3.rule28_listRule24 _root_.OSR.Rubi.S2_3.rule30
-  _root_.OSR.Rubi.S2_3.rule39 _root_.OSR.Rubi.S2_3.rule41 _root_.OSR.Rubi.S2_3.rule65
-  _root_.OSR.Rubi.S2_3.rule83
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem real_expo (F : ℝ) (h : Interp.real.lt 0 F) : Interp.real.lnDefined F ∧

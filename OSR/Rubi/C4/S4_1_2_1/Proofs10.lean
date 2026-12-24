@@ -4,6 +4,7 @@ public import OSR.Rubi.C4.S4_1_2_1.Stated3
 public import OSR.Rubi.C4.S4_1_2_1.Stated4
 public import OSR.Toolkit.EllipticRatio
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.EllipticPi
 
 @[expose] public section
 noncomputable section

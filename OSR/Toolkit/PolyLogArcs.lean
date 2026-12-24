@@ -2,10 +2,11 @@ module
 
 public import OSR.Heads.Comparison
 public import OSR.Heads.Derivative
-public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.ElementaryDerivatives
 
 /-! # Polylogarithms of a function of `x` -/
 
@@ -125,61 +126,5 @@ theorem PolyLogCalc.arctanh_power (pl : PolyLogCalc I L D) (K : PowerCalc I P) (
   generalize (c ^ 2 * t ^ 2 - 1 ^ 2)⁻¹ = W
   field_simp
   linear_combination -(p * b * P.pow (a + b * f t) (p + -1) * L (s + 1) (w t) * W) * hγ
-
-theorem invCalc_realWith (E : Ext ℝ) : InvCalc (Interp.real.withExt E) :=
-  ⟨InvCalc.real.root_sq, InvCalc.real.root, InvCalc.real.root_nhds, InvCalc.real.arctanh_ne,
-    InvCalc.real.arctanh, InvCalc.real.arctanh_nhds, InvCalc.real.arcsinh_root,
-    InvCalc.real.arcsinh, InvCalc.real.arcsinh_nhds, InvCalc.real.arccos_iff,
-    InvCalc.real.arcsin_root, InvCalc.real.arcsin, InvCalc.real.arccos, InvCalc.real.arcsin_nhds,
-    InvCalc.real.arcsin_ne⟩
-
-theorem invCalc_complexWith (E : Ext ℂ) : InvCalc (Interp.complex.withExt E) :=
-  ⟨InvCalc.complex.root_sq, InvCalc.complex.root, InvCalc.complex.root_nhds,
-    InvCalc.complex.arctanh_ne, InvCalc.complex.arctanh, InvCalc.complex.arctanh_nhds,
-    InvCalc.complex.arcsinh_root, InvCalc.complex.arcsinh, InvCalc.complex.arcsinh_nhds,
-    InvCalc.complex.arccos_iff, InvCalc.complex.arcsin_root, InvCalc.complex.arcsin,
-    InvCalc.complex.arccos, InvCalc.complex.arcsin_nhds, InvCalc.complex.arcsin_ne⟩
-
-/-! ### Predicates and the derivative of a function of `x` -/
-
-/-- `I` reads `osr1#agree[f, g]` as: `f = g` wherever both are defined. -/
-def ReadsAgree (I : Interp 𝕜) : Prop :=
-  ∀ f g, I.ext.pred ⟨"osr1", "agree"⟩ [f, g] [] ↔ ∀ v, f.dom v → g.dom v → f.val v = g.val v
-
-/-- `I` reads `osr1#differentiable[u]`: `u` is differentiable where it is defined nearby. -/
-def ReadsDifferentiable (I : Interp 𝕜) : Prop :=
-  ∀ u, I.ext.pred ⟨"osr1", "differentiable"⟩ [u] [] ↔
-    ∀ v, (∀ᶠ w in 𝓝 v, u.dom w) → DifferentiableAt 𝕜 u.val v
-
-/-- `I` reads `calculus1#diff[u, t]` as the derivative of `u` at `t`. -/
-structure ReadsDerivative (I : Interp 𝕜) : Prop where
-  val : ∀ f t, I.ext.bind ⟨"calculus1", "diff"⟩ [f] [t] = deriv f t
-  dom : ∀ f t, I.ext.bindDefined ⟨"calculus1", "diff"⟩ [f] [t] ↔
-    (∀ᶠ v in 𝓝 t, f.dom v) ∧ DifferentiableAt 𝕜 f.val t
-
-theorem readsAgree_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.agree ∈ l)
-    (hE : E.Admits HeadSem.real l) : ReadsAgree (Interp.real.withExt E) :=
-  fun f g => hE _ hl _ rfl [f, g] []
-
-theorem readsAgree_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.agree ∈ l)
-    (hE : E.Admits HeadSem.complex l) : ReadsAgree (Interp.complex.withExt E) :=
-  fun f g => hE _ hl _ rfl [f, g] []
-
-theorem readsDifferentiable_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.differentiable ∈ l)
-    (hE : E.Admits HeadSem.real l) : ReadsDifferentiable (Interp.real.withExt E) :=
-  fun u => hE _ hl _ rfl [u] []
-
-theorem readsDifferentiable_complex {E : Ext ℂ} {l : List HeadSem}
-    (hl : Heads.differentiable ∈ l) (hE : E.Admits HeadSem.complex l) :
-    ReadsDifferentiable (Interp.complex.withExt E) :=
-  fun u => hE _ hl _ rfl [u] []
-
-theorem readsDerivative_real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.derivative ∈ l)
-    (hE : E.Admits HeadSem.real l) : ReadsDerivative (Interp.real.withExt E) :=
-  ⟨fun f t => (hE _ hl _ rfl).1 [f] [t], fun f t => (hE _ hl _ rfl).2 [f] [t]⟩
-
-theorem readsDerivative_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.derivative ∈ l)
-    (hE : E.Admits HeadSem.complex l) : ReadsDerivative (Interp.complex.withExt E) :=
-  ⟨fun f t => (hE _ hl _ rfl).1 [f] [t], fun f t => (hE _ hl _ rfl).2 [f] [t]⟩
 
 end OSR.Toolkit

@@ -19,9 +19,6 @@ public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_1.Lemmas
 public import OSR.Rubi.C4.S4_1_2.Lemmas
 public import OSR.Rubi.C4.S4_1_2_1.Stated
-public import OSR.Rubi.C4.S4_1_2_2.Stated
-public import OSR.Rubi.C4.S4_1_2_3.Stated
-public import OSR.Rubi.C4.S4_1_6.Proofs2
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
@@ -780,15 +777,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 attribute [local simp] _root_.OSR.Rubi.S4_1_2_1.rule15
   _root_.OSR.Rubi.S4_1_2_1.rule50
-  _root_.OSR.Rubi.S4_1_2_2.rule47
-  _root_.OSR.Rubi.S4_1_2_2.rule86
   _root_.OSR.Rubi.S4_1_2_1.rule27
-  _root_.OSR.Rubi.S4_1_2_2.rule28
-  _root_.OSR.Rubi.S4_1_2_2.rule35
-  _root_.OSR.Rubi.S4_1_2_2.rule38
-  _root_.OSR.Rubi.S4_1_2_2.rule46
-  _root_.OSR.Rubi.S4_1_2_2.rule48
-  _root_.OSR.Rubi.S4_1_2_2.rule6
   _root_.OSR.Rubi.S4_1_2_1.rule16
   _root_.OSR.Rubi.S4_1_2_1.rule17
   _root_.OSR.Rubi.S4_1_2_1.rule23
@@ -798,29 +787,13 @@ attribute [local simp] _root_.OSR.Rubi.S4_1_2_1.rule15
   _root_.OSR.Rubi.S4_1_2_1.rule92_listRule89
   _root_.OSR.Rubi.S4_1_2_1.rule9
   _root_.OSR.Rubi.S4_1_2_1.rule93_listRule90
-  _root_.OSR.Rubi.S4_1_2_2.rule25
-  _root_.OSR.Rubi.S4_1_2_2.rule33
-  _root_.OSR.Rubi.S4_1_2_2.rule34
-  _root_.OSR.Rubi.S4_1_2_2.rule39_listRule39
-  _root_.OSR.Rubi.S4_1_2_2.rule81
-  _root_.OSR.Rubi.S4_1_2_2.rule16
-  _root_.OSR.Rubi.S4_1_2_2.rule23
   _root_.OSR.Rubi.S4_1_2_1.rule28
   _root_.OSR.Rubi.S4_1_2_1.rule58
-  _root_.OSR.Rubi.S4_1_2_2.rule26_listRule26
-  _root_.OSR.Rubi.S4_1_2_2.rule45_listRule45
   _root_.OSR.Rubi.S4_1_2_1.rule18
   _root_.OSR.Rubi.S4_1_2_1.rule26
   _root_.OSR.Rubi.S4_1_2_1.rule29
   _root_.OSR.Rubi.S4_1_2_1.rule30
   _root_.OSR.Rubi.S4_1_2_1.rule60
-  _root_.OSR.Rubi.S4_1_2_2.rule1
-  _root_.OSR.Rubi.S4_1_2_2.rule69
-  _root_.OSR.Rubi.S4_1_2_2.rule70
-  _root_.OSR.Rubi.S4_1_2_2.rule79
-  _root_.OSR.Rubi.S4_1_2_2.rule80
-  _root_.OSR.Rubi.S4_1_2_2.rule68
-  _root_.OSR.Rubi.S4_1_2_3.rule29
   _root_.OSR.Rubi.S4_1_2_1.rule45
   _root_.OSR.Rubi.S4_1_2_1.rule46
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]

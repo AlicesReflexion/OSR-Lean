@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.C4.S4_1_12.Stated5
 public import OSR.Rubi.C8.S8_4.Lemmas
-public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section

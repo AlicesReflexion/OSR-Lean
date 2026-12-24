@@ -39,6 +39,13 @@ public import OSRTest.Calculus
 public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerSplit
+public import OSR.Rubi.C7.S7_1_4.RuleLemmas
+public import OSR.Toolkit.InverseHyperbolicSamples
+public import OSR.FractionalPower.ComplexArccosh
+public import OSR.Toolkit.ExcludedPoints
+public import OSR.Toolkit.ReductionExponent
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section
@@ -272,69 +279,6 @@ theorem rule9_real : rule9.Holds .real := by
 end
 
 section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus
 
 /-- Not the exported rule: an adjusted form of `rule17_nondegenerate` used for other variants. -/
@@ -480,13 +424,6 @@ local syntax "envNorm" simpArgs (location)? : tactic
 macro_rules
 | `(tactic| envNorm [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 local macro "sampleBounds" : tactic => `(tactic| (repeat' apply And.intro) <;> first | positivity | linarith | nlinarith)
-
-def sample (m n e : ℤ) : String → ℝ
-  | "m" => m | "n" => n | "p" => 0 | "e" => e | "e2" => -1 | _ => 1
-
-def Admits (r : CRule) (ρ : String → ℝ) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds Interp.real ρ) ∧
-  ∀ᶠ w in 𝓝 (2:ℝ), Defined Interp.real (Function.update ρ "x" w) r.body
 
 theorem rubi714r15Nondeg_admissible : Admits Toolkit.rubi714r15Nondeg (sample (-1) (-2) (1)) := by
   constructor
@@ -675,69 +612,6 @@ def rule26_nondegenerate : CRule where
   priority := 9925
   description := "RUBI 7.1.4 #23"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n:23" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n.m#23"
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -1709,3 +1583,66 @@ theorem OSR.Rubi.S7_1_4.rule26_real : OSR.Rubi.S7_1_4.rule26.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_4.rule26_nondegenerate_real
+
+namespace OSR.Rubi.S7_1_4
+section
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+theorem rule5_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
+    AntiderivRecHoldsF I P "x" rule5.conditions rule5.body rule5.result rule5.integrals := by
+  refine L.reduction (derivative% rule5) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule5, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "p" = p, env "a" = a, env "b" = b, env "c" = c at *
+  obtain ⟨rfl, ⟨k1, rfl⟩, Hg1, H1, H2, H3, H4⟩ := hc
+  obtain ⟨⟨H5, H6⟩, H7⟩ := hF
+  simp only [show (1 + (c * x) ^ 2 : 𝕜) = 1 + c ^ 2 * x ^ 2 from by ring]
+  have hn1 : c ^ 2 * x ^ 2 + 1 ≠ 0 := fun h => (L.pow.ne_zero _ _ H5) (by linear_combination d * h)
+  have hp1 := L.int_pow (v := d + c ^ 2 * d * x ^ 2) (e := (k1 : 𝕜)) (r := d ^ k1 * (c ^ 2 * x ^ 2 + 1) ^ k1) k1 (L.pow.ne_zero _ _ H5)
+      (by push_cast; ring) (by
+      rw [show d + c ^ 2 * d * x ^ 2 = d * (c ^ 2 * x ^ 2 + 1) by ring, mul_zpow])
+  have hp2 := L.int_pow (v := d) (e := (k1 : 𝕜)) (r := d ^ k1) k1 (H1)
+      (by push_cast; ring) (rfl)
+  have hz1 : d ^ (k1 - 1) = d ^ k1 * d⁻¹ := zpow_shift (n := k1) H1 1 (-1) (by ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hz2 : (c ^ 2 * x ^ 2 + 1) ^ (k1 - 1) = (c ^ 2 * x ^ 2 + 1) ^ k1 * (c ^ 2 * x ^ 2 + 1)⁻¹ := zpow_shift (n := k1) hn1 1 (-1) (by ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.int_pow (v := d + c ^ 2 * d * x ^ 2) (e := (k1 : 𝕜) + -1) (r := d ^ k1 * d⁻¹ * ((c ^ 2 * x ^ 2 + 1) ^ k1 * (c ^ 2 * x ^ 2 + 1)⁻¹)) (k1 - 1) ((L.pow.ne_zero _ _ H5))
+      (by push_cast; ring) (by
+      rw [show d + c ^ 2 * d * x ^ 2 = d * (c ^ 2 * x ^ 2 + 1) by ring, mul_zpow, hz1, hz2])
+  have hn2 : 1 + c ^ 2 * x ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hb1 : (1 + c ^ 2 * x ^ 2) ^ (k1 - 1) = (c ^ 2 * x ^ 2 + 1) ^ k1 * (c ^ 2 * x ^ 2 + 1)⁻¹ := by
+    rw [show 1 + c ^ 2 * x ^ 2 = (c ^ 2 * x ^ 2 + 1) by ring, hz2]
+  have hp4 := L.half_pow (v := 1 + c ^ 2 * x ^ 2) (e := (k1 : 𝕜) + -1 * 1 * 2⁻¹) (r := I.root (1 + c ^ 2 * x ^ 2) 2 * ((c ^ 2 * x ^ 2 + 1) ^ k1 * (c ^ 2 * x ^ 2 + 1)⁻¹)) (k1 - 1) (L.root_pow _ _ ((Eq.mp (congrArg (I.rootDefined · 2) (by ring)) (ic.arcsinh_root _ H6).1)) hn2)
+      (by push_cast; ring) (by rw [hb1] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have hp5 := L.int_pow (v := d + c ^ 2 * d * x ^ 2) (e := (k1 : 𝕜) + -1 * 1) (r := d ^ k1 * d⁻¹ * ((c ^ 2 * x ^ 2 + 1) ^ k1 * (c ^ 2 * x ^ 2 + 1)⁻¹)) (k1 - 1) ((L.pow.ne_zero _ _ H5))
+      (by push_cast; ring) (by
+      rw [show d + c ^ 2 * d * x ^ 2 = d * (c ^ 2 * x ^ 2 + 1) by ring, mul_zpow, hz1, hz2])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
+  refine ⟨⟨hp4.1, ⟨hp5.1, H6⟩, H7⟩, ⟨⟨⟨⟨hp1.1, H6⟩, mul_ne_zero (by norm_num) ((L.root_of_pos _ Hg1).2)⟩, hp2.1, mul_ne_zero (by norm_num) ((L.root_of_pos _ Hg1).2)⟩, fun _ => FnDeriv.arcsinh ic H6 rfl⟩, ?_⟩
+  have hs1 := L.root_sq (1 + c ^ 2 * x ^ 2) ((Eq.mp (congrArg (I.rootDefined · 2) (by ring)) (ic.arcsinh_root _ H6).1))
+  refine eq_of_relation ((-((c ^ 2 * x ^ 2 + 1) ^ k1 * d ^ k1 * b * c)) / (2 * (k1 : 𝕜) * I.root (1 + c ^ 2 * x ^ 2) 2 * (c ^ 2 * x ^ 2 + 1))) hs1 ?_
+  have hx1 : (k1 : 𝕜) ≠ 0 := (L.root_of_pos _ Hg1).2
+  have hx2 : I.root (1 + c ^ 2 * x ^ 2) 2 ≠ 0 := (L.root_ne (Eq.mp (congrArg (I.rootDefined · 2) (by ring)) (ic.arcsinh_root _ H6).1) hn2)
+  have hn3 : c ^ 2 * x ^ 2 + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize d ^ k1 = X1 at *
+  generalize (c ^ 2 * x ^ 2 + 1) ^ k1 = X2 at *
+  generalize I.root (1 + c ^ 2 * x ^ 2) 2 = X3 at *
+  generalize I.fn .arcsinh (c * x) = X4 at *
+  generalize eD1 : c ^ 2 * x ^ 2 + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule5_fractional_real : rule5.HoldsF .real := rule5_reduction Laws.real .real
+
+theorem rule5_fractional_complex : rule5.HoldsF .complex := rule5_reduction Laws.complex .complex
+
+end
+
+end
+end OSR.Rubi.S7_1_4

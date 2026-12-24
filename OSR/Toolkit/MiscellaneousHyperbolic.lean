@@ -2,15 +2,13 @@ module
 
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Rubi.C5.S5_3_7.Stated
-public import OSR.Rubi.C7.S7_3_7.Stated
 public import OSR.Toolkit.General
 public import OSR.Toolkit.Syntax
 
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the miscellaneous hyperbolic sections. -/
+/-! # Weights with powers and logarithms of hyperbolic functions, and corrected rules -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false
@@ -512,14 +510,6 @@ theorem scaleR (a b d y : ℝ) (k : ℤ) (e : b*d=(k:ℝ)) (nz : 0<y) :
     _ = _ := by rw [Real.exp_add,real_exp_intCast_mul,Real.exp_log nz]
 
 def lp41HyperRules_corrected (r:CRule) : CRule := {r with id:=r.id++"_nondegenerate",conditions:=r.conditions++[slopeGuard]}
-
-def weightedCotTanhNondeg := lp41HyperRules_corrected Rubi.S5_3_7.rule50
-
-def weightedCotCothNondeg := lp41HyperRules_corrected Rubi.S5_3_7.rule52
-
-def weightedCothTanNondeg := lp41HyperRules_corrected Rubi.S7_3_7.rule48
-
-def weightedCothCotNondeg := lp41HyperRules_corrected Rubi.S7_3_7.rule50
 
 abbrev lp50HyperProducts_v := Expr.var
 

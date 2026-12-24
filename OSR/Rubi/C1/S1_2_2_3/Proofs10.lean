@@ -3,7 +3,9 @@ module
 public import OSR.Rubi.C1.S1_2_2_3.Stated4
 public import OSR.Toolkit.EllipticPi
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.EllipticRoot
+public import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section

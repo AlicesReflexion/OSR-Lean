@@ -7,7 +7,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the logarithmic sections. -/
+/-! # Splitting logarithms, and constant factors of their arguments -/
 
 namespace OSR.Toolkit
 

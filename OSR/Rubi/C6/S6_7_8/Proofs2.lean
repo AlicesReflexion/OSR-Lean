@@ -21,7 +21,6 @@ public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
-public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals

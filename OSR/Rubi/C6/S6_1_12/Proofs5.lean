@@ -6,9 +6,9 @@ public import OSR.Registry
 public import OSR.Rubi.C6.S6_1_12.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
 public import OSR.Toolkit.HeadFree
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

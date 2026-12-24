@@ -42,7 +42,8 @@ def missing_symbols(doc: dict) -> dict[str, str]:
 
 def bad_pfq(doc: dict) -> list[str]:
     """The rules with a `rubi1#HypergeometricPFQ` whose first argument is not a literal `p` with
-    `2 p + 1` or more arguments behind it: `p` upper parameters, at least as many lower, and `z`."""
+    `2 p + 1` or more arguments behind it: `p` upper parameters, at least as many lower, and `z`.  The
+    one other form with a meaning is ₃F₂: `p = 3` and 6 arguments."""
     bad = []
     for rule in doc.get("rules", []):
         stack = [rule["pattern"], rule["replacement"], rule["conditions"]]
@@ -55,7 +56,7 @@ def bad_pfq(doc: dict) -> list[str]:
                 if isinstance(f, dict) and (f.get("cd"), f.get("name")) == ("rubi1", "HypergeometricPFQ"):
                     p, *rest = x.get("arguments") or [{}]
                     n = p.get("integer") if p.get("kind") == "OMI" else None
-                    if type(n) is not int or n < 0 or 2 * n + 1 > len(rest):
+                    if type(n) is not int or n < 0 or (2 * n + 1 > len(rest) and (n, len(rest)) != (3, 6)):
                         bad.append(rule["id"])
                 stack.extend(x.values())
     return sorted(set(bad))

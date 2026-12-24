@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C8.S8_4.Lemmas
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C8.S8_4.Stated
 
 @[expose] public section
 noncomputable section

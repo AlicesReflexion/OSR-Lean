@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.C5.S5_1_6.Stated4
-public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.ReductionDerivative
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.ReadsDerivative
 
 @[expose] public section
 

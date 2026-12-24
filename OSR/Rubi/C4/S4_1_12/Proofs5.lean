@@ -8,7 +8,6 @@ public import OSR.Toolkit.FactorReduction
 public import OSR.Toolkit.HeadFree
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.RootLeaves
 public import OSR.Toolkit.RootSubstitution
@@ -17,6 +16,7 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.C8.S8_5.Stated2
 public import OSR.FractionalPower.WithExt
-public import OSR.Toolkit.ErrorFunctions
 public import OSR.Toolkit.HypergeometricIntegrals
 public import OSR.Toolkit.MathlibImports
 

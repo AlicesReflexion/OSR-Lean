@@ -18,7 +18,6 @@ public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_1.Lemmas
-public import OSR.Rubi.C1.S1_2_1_2.Proofs1
 public import OSR.Rubi.C1.S1_2_1_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule

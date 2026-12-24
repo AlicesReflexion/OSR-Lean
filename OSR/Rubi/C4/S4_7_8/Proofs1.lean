@@ -33,7 +33,6 @@ public import OSR.IntegrationRec172
 public import OSR.Interp
 public import OSR.RecLin
 public import OSR.Registry
-public import OSR.Rubi.C1.S1_1_1_1.Proofs1
 public import OSR.Rubi.C4.S4_7_8.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
@@ -400,6 +399,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationRec172 OSR.IntegrationFindings Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
+theorem ax : ("a" : String) ≠ "x" := by decide
+
 theorem bx : ("b" : String) ≠ "x" := by decide
 
 theorem dx : ("d" : String) ≠ "x" := by decide
@@ -436,10 +437,10 @@ theorem rule1_real : rule1.Holds .real := by
           Real.cos (env "d" * (env "a" + env "b" * Real.log (env "c" * w ^ k))) *
           (env "b" ^ 2 * env "d" ^ 2 * env "n" ^ 2 + 1)⁻¹ := by
     intro w
-    simp [rule1, eval, Interp.real, S1_1_1_1.ax, bx, Toolkit.cx, dx, Toolkit.nx, hk, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one]
+    simp [rule1, eval, Interp.real, ax, bx, Toolkit.cx, dx, Toolkit.nx, hk, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one]
   have hEF : eval Interp.real (Function.update env "x" t) rule1.body =
       Real.sin (env "d" * (env "a" + env "b" * Real.log (env "c" * t ^ k))) := by
-    simp [rule1, eval, Interp.real, S1_1_1_1.ax, bx, Toolkit.cx, dx, Toolkit.nx, hk]
+    simp [rule1, eval, Interp.real, ax, bx, Toolkit.cx, dx, Toolkit.nx, hk]
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     exact hDG w hw
@@ -502,10 +503,10 @@ theorem rule2_real : rule2.Holds .real := by
           Real.sin (env "d" * (env "a" + env "b" * Real.log (env "c" * w ^ k))) *
           (env "b" ^ 2 * env "d" ^ 2 * env "n" ^ 2 + 1)⁻¹ := by
     intro w
-    simp [rule2, eval, Interp.real, S1_1_1_1.ax, bx, Toolkit.cx, dx, Toolkit.nx, hk, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one]
+    simp [rule2, eval, Interp.real, ax, bx, Toolkit.cx, dx, Toolkit.nx, hk, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one]
   have hEF : eval Interp.real (Function.update env "x" t) rule2.body =
       Real.cos (env "d" * (env "a" + env "b" * Real.log (env "c" * t ^ k))) := by
-    simp [rule2, eval, Interp.real, S1_1_1_1.ax, bx, Toolkit.cx, dx, Toolkit.nx, hk]
+    simp [rule2, eval, Interp.real, ax, bx, Toolkit.cx, dx, Toolkit.nx, hk]
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     exact hDG w hw

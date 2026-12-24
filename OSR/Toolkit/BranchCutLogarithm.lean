@@ -3,7 +3,6 @@ module
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.PolyLog
 
 @[expose] public section
 
@@ -489,19 +488,6 @@ theorem ExpBase.offLog (E : Ext ℂ) : ExpBase (offLog E) (offLogPower E) where
         ⟨.inl hF, Complex.cpow_def_of_ne_zero (Complex.slitPlane_ne_zero hF) p⟩⟩
     · exact .inl (eventually_const_of_int hq (h.mono fun v hv => (hv.resolve_left hF).2))
   ln_ne F hF h1 := (ExpBase.complex E).ln_ne F (Complex.slitPlane_ne_zero hF) h1
-
-theorem PolyLogCalc.offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex [Heads.polyLog]) :
-    PolyLogCalc (offLog E) Heads.complexPolyLog Heads.polyLogPlane :=
-  let L := PolyLogCalc.complex hE
-  ⟨L.head, L.dom, L.deriv, L.zero, L.one⟩
-
-/-- `PolyLog[s, 1 - z]` is off its cut where `ln(z)` is. -/
-theorem one_sub_mem_polyLogPlane {E : Ext ℂ} (z : ℂ) (h : (offLog E).lnDefined z) :
-    1 - z ∈ Heads.polyLogPlane := by
-  have h : z ∈ Complex.slitPlane := h
-  rcases Complex.mem_slitPlane_iff.1 h with h | h
-  · exact .inr (by simpa using h)
-  · exact .inl (by simpa using h)
 
 /-! ### Which arguments of logarithms vary
 

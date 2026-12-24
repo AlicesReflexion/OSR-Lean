@@ -7,7 +7,7 @@ public import OSR.Toolkit.General
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the trigonometric sections. -/
+/-! # Derivatives of the trigonometric functions, sample values, and rules with constant residual integrals -/
 
 set_option linter.unusedSimpArgs false
 

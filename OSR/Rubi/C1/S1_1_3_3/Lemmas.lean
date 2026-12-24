@@ -7,7 +7,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.1.3.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.1.3.3: where a product of two powers is defined -/
 
 namespace OSR.Rubi.S1_1_3_3
 

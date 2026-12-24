@@ -80,8 +80,9 @@ def imports_for(p) -> list[str]:
         return [m for m in IMPORT.findall(unit_file.read_text()) if m != own]
     section = p.proofs_module.rsplit(".", 1)[0]
     mods = [p.stated_module]
-    if (ROOT / (section.replace(".", "/") + "/Lemmas.lean")).exists():
-        mods.append(section + ".Lemmas")
+    for name in ("Lemmas", "RuleLemmas"):
+        if (ROOT / (section.replace(".", "/") + f"/{name}.lean")).exists():
+            mods.append(f"{section}.{name}")
     return mods
 
 

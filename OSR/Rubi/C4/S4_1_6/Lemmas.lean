@@ -14,7 +14,7 @@ public import OSR.Toolkit.Sine
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1.6: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1.6: sample values, and slopes that are not zero -/
 
 namespace OSR.Rubi.S4_1_6
 

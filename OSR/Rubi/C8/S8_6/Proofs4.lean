@@ -6,6 +6,7 @@ public import OSR.Heads.LogGamma
 public import OSR.Heads.PolyGamma
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C8.S8_6.Stated
 
 @[expose] public section
 noncomputable section

@@ -3,10 +3,10 @@ module
 public import OSR.Rubi.C8.S8_8.Stated
 public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerBase
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.BranchCutPolyLog
 
 @[expose] public section
 noncomputable section

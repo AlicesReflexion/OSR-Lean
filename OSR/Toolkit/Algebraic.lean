@@ -15,7 +15,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the algebraic sections. -/
+/-! # Powers of sums, products, and conjugates -/
 
 namespace OSR.WeightedTrinomial
 

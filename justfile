@@ -54,7 +54,15 @@ work out="generated/work":
 scope handle base="sharom/main":
 	git diff --name-status {{base}}...HEAD | python3 scripts/work/claims.py scope {{handle}} - --base {{base}}
 
-# Verify a change against `base`: build and test (only what changed is
+# Check your change while you work and before you hand it in: builds only the modules that you
+# added or edited, and stops if the change would make many old proofs be checked again.
+# `just check-mine --plan` only counts them (scripts/check_mine.py).  It also stops at a new
+# import of another section's rules.
+[positional-arguments]
+check-mine *options:
+	python3 scripts/check_mine.py "$@"
+
+# Verify a change against `base` when it is merged: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay
 # (leanchecker replay of the modules changed since `base`, OSR_CHECK_JOBS in
 # parallel), --replay-since REV (see the script).
@@ -79,11 +87,16 @@ determinism:
 validate out="generated":
 	uv run -q --script scripts/validate.py schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json
 
+# Write docs/shared-lemmas.md, the list of shared lemma files, from the comments at their tops.
+lemma-index *options:
+	python3 scripts/lemma_index.py {{options}}
+
 # Regenerate STATUS.md and site/data.json from an export directory written by
 # `just export` (scripts/status_inventory.py; `--issues DIR` adds the chapter
 # tracking-issue bodies).
 status export="generated" commit=`git rev-parse --short HEAD`:
 	python3 scripts/status_inventory.py {{export}} --commit {{commit}}
+	python3 scripts/lemma_index.py
 
 # Everything CI runs.
 ci: build test check export determinism validate

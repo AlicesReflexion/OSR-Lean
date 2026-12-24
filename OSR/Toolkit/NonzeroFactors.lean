@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.General
+public import OSR.Toolkit.BranchCutLogarithm
 
 @[expose] public section
 

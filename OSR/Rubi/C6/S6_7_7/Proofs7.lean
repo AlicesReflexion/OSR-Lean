@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C6.S6_7_7.Stated4
 public import OSR.Toolkit.Hypergeometric2F1Exp
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

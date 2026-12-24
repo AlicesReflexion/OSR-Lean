@@ -6,6 +6,11 @@ public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.IncompleteGammaPowers
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Rubi.C8.S8_6.Lemmas
+public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section

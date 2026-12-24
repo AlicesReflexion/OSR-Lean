@@ -2,10 +2,10 @@ module
 
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C8.S8_4.Lemmas
-public import OSR.Heads.SinIntegral
-public import OSR.Heads.CosIntegral
 public import OSR.Toolkit.IntegralFunctions
 public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C8.S8_4.Stated
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

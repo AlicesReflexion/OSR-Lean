@@ -16,7 +16,6 @@ public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_1.Lemmas
 public import OSR.Rubi.C4.S4_1_2.Lemmas
 public import OSR.Rubi.C4.S4_1_2_3.Stated
-public import OSR.Rubi.C4.S4_3_9.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv

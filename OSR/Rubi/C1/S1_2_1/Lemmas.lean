@@ -18,7 +18,7 @@ public import OSR.Toolkit.Provenance
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.2.1: the derivative of a quadratic, and the quotient that substitutes for it -/
 
 namespace OSR.Rubi.S1_2_1
 

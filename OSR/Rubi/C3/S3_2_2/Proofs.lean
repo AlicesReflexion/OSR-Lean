@@ -15,7 +15,6 @@ public import OSR.RecLin
 public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C3.S3_2_2.Stated
-public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv

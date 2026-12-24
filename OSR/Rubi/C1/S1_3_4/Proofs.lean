@@ -6,7 +6,6 @@ public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_3_4.Stated
-public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
