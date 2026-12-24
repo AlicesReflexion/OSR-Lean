@@ -2,7 +2,7 @@
 """Check the modules that a change adds or edits, and nothing else (`just check-mine`).
 
     python3 scripts/check_mine.py [BASE] [--accept-recheck REASON] [--accept-link REASON]
-                                  [--accept-unproved REASON] [--plan]
+                                  [--accept-unproved REASON] [--accept-lost-parameters REASON] [--plan]
 
 A new proof takes about a second to check.  What takes long is to check old proofs again: Lake
 rebuilds every module that imports a changed one.  This check therefore
@@ -26,7 +26,10 @@ rebuilds every module that imports a changed one.  This check therefore
    theorem elsewhere.  It also stops if a rule that BASE proves (or refutes) still has its row, but no
    theorem in that domain is left.  If that is right, say why with --accept-unproved.  And it stops if
    a file of OSR, OSRExport, or OSRTest still names a theorem or a rule that the change removes or renames, or
-   if two files of OSR declare the same full name, one of them in this change;
+   if two files of OSR declare the same full name, one of them in this change.  And it stops if a
+   changed condition excludes parameters that the old one allowed, unless the integrand or the result
+   divides by zero there (scripts/parameters_kept.py, which tries small parameters).  If the old
+   statement was wrong there, say why with --accept-lost-parameters;
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
@@ -56,6 +59,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import parameters_kept
 from verify_changed import (FORBIDDEN, ROOT, added_lines, changed_files, git, resolve_base, run, step,
                             strip_comments)
 
@@ -399,6 +403,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--accept-recheck", metavar="REASON", help="why old theorems have to be checked again")
     ap.add_argument("--accept-link", metavar="REASON", help="why a module needs the rules of another section")
     ap.add_argument("--accept-unproved", metavar="REASON", help="why a rule loses its last theorem in a domain")
+    ap.add_argument("--accept-lost-parameters", metavar="REASON", help="why a condition excludes more than before")
     ap.add_argument("--plan", action="store_true", help="only count what would be checked again")
     a = ap.parse_args(argv)
     base = resolve_base(a.base or "sharom/main", explicit=a.base is not None)
@@ -489,6 +494,13 @@ def main(argv: list[str]) -> int:
             print(f"  {rule} is proved over {domain}, but its added condition {condition} is \"not examined\" there")
         print("FAILED: say in data/condition-ranges.tsv what RUBI's rule does there without the condition.")
         return 1
+    if not parameters_kept.report(merge_base):
+        if not a.accept_lost_parameters:
+            print("FAILED: the new conditions exclude these parameters, but nothing divides by zero there. Drop the "
+                  "condition, or weaken it, or keep a variant that covers them. If the old statement was wrong there, "
+                  "give the reason with --accept-lost-parameters.")
+            return 1
+        print(f"accepted: {a.accept_lost_parameters}")
     changed, gone = set(), set()
     for f in before:
         if re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):

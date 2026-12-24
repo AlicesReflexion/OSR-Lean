@@ -35,22 +35,17 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) :
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
   generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
-  obtain ⟨hq1, H1, H2, H3⟩ := hc
-  have hn1 : -e ≠ 0 := fun h => H1 (by linear_combination -h)
-  obtain rfl : b = (-1) * 2 * c * d / -e := (eq_div_iff (hn1)).2 (by linear_combination hq1)
-  have hp1 := L.shift (v := a + (-1) * 2 * c * d / -e * x + c * x ^ 2) (e := p + 1) (r := P.pow (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) p * (a + (-1) * 2 * c * d / -e * x + c * x ^ 2)) 1 1 hF rfl
+  obtain ⟨hq1, H2, H3⟩ := hc
+  have hp1 := L.shift (v := a + b * x + c * x ^ 2) (e := p + 1) (r := P.pow (a + b * x + c * x ^ 2) p * (a + b * x + c * x ^ 2)) 1 1 hF rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
-  have hp2 := L.shift (v := a + (-1) * 2 * c * d / -e * x + c * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) p) 1 0 hF rfl
+  have hp2 := L.shift (v := a + b * x + c * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b * x + c * x ^ 2) p) 1 0 hF rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   simp only [hp1.2, hp2.2, and_true]
   refine ⟨⟨hp1.1, mul_ne_zero (H2) (H3)⟩, ?_⟩
-  have hn2 : c ≠ 0 := fun h => H2 (by
-    rw [show (-1) * 2 * c * d / -e = c * (2 * d / e) by (field_simp <;> ring), h, zero_mul])
-  have hn3 : d ≠ 0 := fun h => H2 (by
-    rw [show (-1) * 2 * c * d / -e = d * (2 * c / e) by (field_simp <;> ring), h, zero_mul])
-  generalize P.pow (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) p = X1 at *
+  generalize P.pow (a + b * x + c * x ^ 2) p = X1 at *
   generalize eD1 : p + 1 = D1 at *
   field_simp
+  linear_combination (X1 * x) * hq1
 
 theorem rule8_fractional_real : rule8.HoldsF .real := (rule8_reduction Laws.real).noIntegrals
 

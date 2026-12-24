@@ -184,37 +184,34 @@ theorem rule48_reduction [CharZero 𝕜] (L : Laws I P) :
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
   generalize env "a1" = a1, env "b1" = b1, env "n" = n, env "p" = p, env "a2" = a2, env "b2" = b2 at *
-  obtain ⟨hq1, H1, H2⟩ := hc
-  obtain rfl : a1 = -(a2 * b1) / b2 := (eq_div_iff (H1)).2 (by linear_combination hq1)
+  obtain ⟨hq1, H2⟩ := hc
   obtain ⟨⟨H3, H4⟩, H5, H6⟩ := hF
   have hp1 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H3 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   simp only [hp1.2, and_true]
-  have hp2 := L.shift (v := -(a2 * b1) / b2 + b1 * P.pow x n) (e := p + -1) (r := P.pow (-(a2 * b1) / b2 + b1 * P.pow x n) p * (-(a2 * b1) / b2 + b1 * P.pow x n)⁻¹) 1 (-1) H4 rfl
+  have hp2 := L.shift (v := a1 + b1 * P.pow x n) (e := p + -1) (r := P.pow (a1 + b1 * P.pow x n) p * (a1 + b1 * P.pow x n)⁻¹) 1 (-1) H4 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   have hp3 := L.shift (v := a2 + b2 * P.pow x n) (e := p + -1) (r := P.pow (a2 + b2 * P.pow x n) p * (a2 + b2 * P.pow x n)⁻¹) 1 (-1) H6 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
-  have hp4 := L.shift (v := -(a2 * b1) / b2 + b1 * P.pow x n) (e := p + -1 * 1) (r := P.pow (-(a2 * b1) / b2 + b1 * P.pow x n) p * (-(a2 * b1) / b2 + b1 * P.pow x n)⁻¹) 1 (-1) H4 rfl
+  have hp4 := L.shift (v := a1 + b1 * P.pow x n) (e := p + -1 * 1) (r := P.pow (a1 + b1 * P.pow x n) p * (a1 + b1 * P.pow x n)⁻¹) 1 (-1) H4 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   have hp5 := L.shift (v := a2 + b2 * P.pow x n) (e := p + -1 * 1) (r := P.pow (a2 + b2 * P.pow x n) p * (a2 + b2 * P.pow x n)⁻¹) 1 (-1) H6 rfl
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   simp only [hp2.2, hp3.2, hp4.2, hp5.2, and_true]
   refine ⟨⟨⟨H3, hp4.1⟩, H3, hp5.1⟩, ⟨⟨⟨⟨H3, H4⟩, H3, H6⟩, H2⟩, H2⟩, ?_⟩
-  have hn1 : b1 ≠ 0 := fun h => (L.pow.ne_zero _ _ H4) (by
-    rw [show -(a2 * b1) / b2 + b1 * P.pow x n = b1 * ((P.pow x n * b2 - a2) / b2) by (generalize P.pow x n = X1 at *; field_simp <;> ring), h, zero_mul])
   have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H3)
-  have hx2 : -(a2 * b1) / b2 + b1 * P.pow x n ≠ 0 := (L.pow.ne_zero _ _ H4)
+  have hx2 : a1 + b1 * P.pow x n ≠ 0 := (L.pow.ne_zero _ _ H4)
   have hx3 : a2 + b2 * P.pow x n ≠ 0 := (L.pow.ne_zero _ _ H6)
   generalize P.pow x n = X1 at *
-  generalize P.pow (-(a2 * b1) / b2 + b1 * X1) p = X2 at *
+  generalize P.pow (a1 + b1 * X1) p = X2 at *
   generalize P.pow (a2 + b2 * X1) p = X3 at *
-  generalize eD1 : -(a2 * b1) / b2 + b1 * X1 = D1 at *
+  generalize eD1 : a1 + b1 * X1 = D1 at *
   generalize eD2 : a2 + b2 * X1 = D2 at *
   generalize eD3 : 2 * n * p + 1 = D3 at *
   field_simp
   subst eD1 eD2 eD3
   field_simp
-  ring
+  linear_combination (-(X2 * X3 * X1 * p * n)) * hq1
 
 theorem rule48_v2fractional_real : CRule.HoldsFX rule48.heads rule48 .real :=
   ⟨by simp [Supported, rule48.heads, Heads.denominator], fun E _ => rule48_reduction (Laws.realWith E)⟩
