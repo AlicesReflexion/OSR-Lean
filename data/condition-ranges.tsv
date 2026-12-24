@@ -2583,9 +2583,45 @@ integration.rubi_2_3_r57	follows	Defined[Log[H]]	yes	yes	RUBI's pattern has a no
 integration.rubi_2_3_r57	*	-	-	sufficient	
 integration.rubi_2_3_r92	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. Over ℂ the formula needs more: see the variant.
 integration.rubi_2_3_r92	*	-	sufficient	-	
-integration.rubi_2_3_r95	all	NeQ[d, 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[h, 0]; NeQ[F, 1]	-	-	RUBI's test on the quotient of the logarithms only chooses between rules. Over ℂ the formula needs more: see the variant.
+integration.rubi_2_3_r95	all	NeQ[d, 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[h, 0]; NeQ[F, 1]	-	-	RUBI's test on the quotient of the logarithms only chooses between rules. Over ℂ the formula needs more: where the quotient of the logarithms is irrational the result is wrong there (confirmed with RUBI's own Int); see the variant.
 integration.rubi_2_3_r95	*	-	sufficient	-	
-integration.rubi_2_3_r96	all	NeQ[d, 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[h, 0]; NeQ[G, 1]	-	-	RUBI's test on the quotient of the logarithms only chooses between rules. Over ℂ the formula needs more: see the variant.
+integration.rubi_2_3_r96	all	NeQ[d, 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[h, 0]; NeQ[G, 1]	-	-	RUBI's test on the quotient of the logarithms only chooses between rules. Over ℂ the formula needs more: where the quotient of the logarithms is irrational the result is wrong there (confirmed with RUBI's own Int); see the variant.
 integration.rubi_2_3_r96	*	-	sufficient	-	
 integration.rubi_2_3_r105	pattern	-	-	-	Where the integrand has a value, Log[F] D[u, x] is not 0.
 integration.rubi_2_3_r106	pattern	-	-	-	The formula also holds for n = 0 and for F = 1.
+integration.rubi_3_1_1_r5	all	IntegerQ[Power[n, -1]]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds for b = 0 and for p = 0.
+integration.rubi_3_1_1_r5	*	-	sufficient	sufficient	
+integration.rubi_3_1_1_r6	all	NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds for b = 0 and for p = 0.
+integration.rubi_3_1_1_r6	*	-	sufficient	sufficient	
+integration.rubi_3_1_2_r2	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds for p = 0.
+integration.rubi_3_1_2_r2	*	-	sufficient	sufficient	
+integration.rubi_3_1_2_r10	all	NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds for b = 0, for m = 0, and for p = 0.
+integration.rubi_3_1_2_r10	*	-	sufficient	sufficient	
+integration.rubi_3_1_5_r27	all	NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds if b, e, p, or q is 0.
+integration.rubi_3_1_5_r27	*	-	sufficient	sufficient	
+integration.log_over_linear	all	GtQ[Multiply[-1, c, d, Power[e, -1]], 0]	-	-	The formula also holds for b = 0. The condition implies that c, d, and e are not 0.
+integration.log_over_linear	*	-	-	sufficient	
+integration.rubi_3_1_3_r4	all	NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula also holds for b = 0 and for every p, not only for positive integers.
+integration.rubi_3_1_3_r4	*	-	-	sufficient	
+integration.release4173_3_1_3_r7	all	NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula also holds for b = 0 and for every p, not only for positive integers.
+integration.release4173_3_1_3_r7	*	-	-	sufficient	
+integration.release4173_3_1_4_r6	all	EqQ[m, Add[r, Multiply[-1, 1]]]; Or[IntegerQ[m], GtQ[f, 0]]; NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[r, 0]	-	-	The formula also holds for b = 0, for m = 0, for r = n, and for every p, not only for positive integers.
+integration.release4173_3_1_4_r6	*	-	-	sufficient	
+integration.release4173_3_1_5_r7	all	EqQ[m, Add[r, Multiply[-1, 1]]]; Or[IntegerQ[m], GtQ[f, 0]]; NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[r, 0]	-	-	The formula also holds for b = 0, for m = 0, for r = n, and for every p, not only for positive integers.
+integration.release4173_3_1_5_r7	*	-	-	sufficient	
+integration.rubi_3_1_4_r4	all	EqQ[m, Add[r, Multiply[-1, 1]]]; Or[IntegerQ[m], GtQ[f, 0]]; NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[r, 0]	-	-	The formula also holds for b = 0, for m = 0, for r = n, and for every p, not only for positive integers.
+integration.rubi_3_1_4_r4	*	-	-	sufficient	
+integration.rubi_3_1_5_r5	all	EqQ[m, Add[r, Multiply[-1, 1]]]; Or[IntegerQ[m], GtQ[f, 0]]; NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[r, 0]	-	-	The formula also holds for b = 0, for m = 0, for r = n, and for every p, not only for positive integers.
+integration.rubi_3_1_5_r5	*	-	-	sufficient	
+integration.rubi_3_1_4_r8	all	NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[r, 0]	-	-	The formula also holds for b = 0 and for every p, not only for positive integers.
+integration.rubi_3_1_4_r8	*	-	-	sufficient	
+integration.rubi_3_1_5_r14	all	NeQ[c, 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[r, 0]	-	-	The formula also holds for b = 0 and for every p, not only for positive integers.
+integration.rubi_3_1_5_r14	*	-	-	sufficient	
+integration.rubi_3_1_3_r11	all	GtQ[d, 0]; Defined[Rt[e, 2]]; NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds for b = 0. Over ℝ, Rt[e, 2] has a value for e > 0 and e = 0; over ℂ the formula holds for every e for which Rt[e, 2] has a value and is not 0.
+integration.rubi_3_1_3_r11	*	-	sufficient	sufficient	
+integration.rubi_3_1_3_r12	all	GtQ[d, 0]; Defined[Rt[Multiply[-1, e], 2]]; NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula also holds for b = 0. Over ℝ, Rt[-e, 2] has a value for e < 0 and e = 0; over ℂ the formula holds for every e for which Rt[-e, 2] has a value and is not 0.
+integration.rubi_3_1_3_r12	*	-	sufficient	sufficient	
+integration.rubi_3_1_3_r14	all	EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]; NeQ[d1, 0]; NeQ[d2, 0]; NeQ[e1, 0]	-	-	The formula also holds for b = 0. The factor in front of the new integral is locally constant.
+integration.rubi_3_1_3_r14	*	-	-	sufficient	
+integration.rubi_3_1_4_r15	all	EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]; NeQ[d1, 0]; NeQ[d2, 0]; NeQ[e1, 0]	-	-	The formula also holds for b = 0, for every m, and for every q: the factor in front of the new integral is locally constant.
+integration.rubi_3_1_4_r15	*	-	-	sufficient	

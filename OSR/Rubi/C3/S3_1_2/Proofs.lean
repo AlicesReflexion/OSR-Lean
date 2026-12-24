@@ -1819,61 +1819,9 @@ theorem rule11_weight_fractional_counterexample_complex : ¬rule11_weight.HoldsF
 
 end
 
-/-! Substitutions `y = c x ^ n` and `y = ln (c x ^ n)` with a factor -/
-
-section
-
-open OSR OSR.Calculus OSR.FractionalPower
-
-theorem rule10_fractional_real : CRule.HoldsF rule10 .real :=
-  Weight.log PowerCalc.real LogCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ :=
-  "c") (n₀ := "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_,
-  _, _, .pow (e₀ := "d") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
-  (value_ne_zero (e := .var "d") (hc _ (List.mem_of_getElem? (i := 0) rfl))) (value_ne_zero (e :=
-  .var "c") (hc _ (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _
-  (List.mem_of_getElem? (i := 4) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
-  (by decide), fun y => ⟨⟨⟨⟨trivial, trivial⟩, (inv_term PowerCalc.real (A := Function.update env
-  "x" y) (e := .var "n") trivial (by simpa [evalF] using (value_ne_zero (e := .var "n") (hc _
-  (List.mem_of_getElem? (i := 4) rfl))))).1⟩, trivial⟩, by simp [evalF,
-  PowerCalc.real.pow_neg_one]⟩⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app2 _ (.var
-  (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)) (.var (hv _ (by decide))) (by
-  decide))
-
-end
-
 end OSR.Rubi.S3_1_2
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S3_1_2.rule2_fractional_real : OSR.Rubi.S3_1_2.rule2.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_2.rule2_nondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_2.rule2, OSR.Rubi.S3_1_2.rule2_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule2])
-      have h1 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule2])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_2.rule2_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_1_2.rule2_real : OSR.Rubi.S3_1_2.rule2.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_2.rule2_nondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_2.rule2, OSR.Rubi.S3_1_2.rule2_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule2])
-      have h1 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S3_1_2.rule2])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_2.rule2_nondegenerate_real
 
 theorem OSR.Rubi.S3_1_2.rule7_complex : OSR.Rubi.S3_1_2.rule7.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_1_2.rule7_nondegenerate) rfl []
