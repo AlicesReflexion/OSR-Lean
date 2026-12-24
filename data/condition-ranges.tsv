@@ -63,6 +63,7 @@ integration.rubi_8_9_r15	*	-	exact	exact	For all other parameters the result has
 integration.rubi_8_9_r16	all	NeQ[b, 0]; NeQ[Rt[Multiply[-1, c], 2], 0]	-	-	The last condition says that the root of the result has a value and is not 0; over ℝ this is RUBI's test on the sign of c.
 integration.rubi_8_9_r16	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_1_3_1_r29	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_1_1_3_1_r29	PosQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_3_1_r30	NegQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[-1, b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_3_1_r30	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_4_1_0_1_r22	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
@@ -383,6 +384,7 @@ integration.rubi_7_5_2_r6	*	-	exact	exact
 integration.rubi_8_9_r2	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_8_9_r2	*	-	exact	exact	
 integration.rubi_1_1_3_1_r8	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_1_1_3_1_r8	PosQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_3_1_r26	NegQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[-1, b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_3_1_r26	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_1_1_3_3_r42	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0]; NeQ[a, 0]	-	-	The formula also holds for b = 0.
@@ -942,8 +944,10 @@ integration.rubi_1_1_3_2_r93	all	Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[
 integration.rubi_1_1_3_2_r93	*	-	exact	exact	
 integration.rubi_1_1_3_1_r57	all	Defined[Log[a]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln a has a value for exactly these a.
 integration.rubi_1_1_3_1_r57	*	-	exact	exact	For a = 0 and b ≠ 0, no r and s ≠ 0 with a r^3 = b s^3 exist.
+integration.rubi_1_1_3_1_r57	follows	Defined[Log[a]]	yes	yes	RUBI's test PosQ[a] means a > 0 over ℝ, and RUBI's pattern excludes a = 0.
 integration.rubi_1_1_3_1_r58	all	Defined[Log[Multiply[-1, a]]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln(-a) has a value for exactly these a.
 integration.rubi_1_1_3_1_r58	*	-	exact	exact	For a = 0 and b ≠ 0, no r and s ≠ 0 with a r^3 = b s^3 exist.
+integration.rubi_1_1_3_1_r58	follows	Defined[Log[Multiply[-1, a]]]	yes	yes	RUBI's test NegQ[a] means a < 0 over ℝ, and RUBI's pattern excludes a = 0.
 integration.rubi_1_1_3_2_r94	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
 integration.rubi_1_1_3_2_r94	*	-	exact	exact	
 integration.rubi_1_1_3_2_r95	all	-	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
@@ -958,8 +962,10 @@ integration.rubi_1_1_3_7_r22	all	NeQ[a, 0]	-	-	RUBI's tests only choose between 
 integration.rubi_1_1_3_7_r22	*	-	exact	exact	
 integration.rubi_1_1_3_7_r38	all	Defined[Log[a]]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[-3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln a has a value for exactly these a.
 integration.rubi_1_1_3_7_r38	*	-	exact	exact	For a = 0, the last condition gives b = 0, and the integrand has no value.
+integration.rubi_1_1_3_7_r38	follows	Defined[Log[a]]	yes	yes	RUBI's test PosQ[a] means a > 0 over ℝ, and RUBI's pattern excludes a = 0.
 integration.rubi_1_1_3_7_r40	all	Defined[Log[Multiply[-1, a]]]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln(-a) has a value for exactly these a.
 integration.rubi_1_1_3_7_r40	*	-	exact	exact	For a = 0, the last condition gives b = 0, and the integrand has no value.
+integration.rubi_1_1_3_7_r40	follows	Defined[Log[Multiply[-1, a]]]	yes	yes	RUBI's test NegQ[a] means a < 0 over ℝ, and RUBI's pattern excludes a = 0.
 integration.rubi_1_2_1_1_r16	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[b^2 - 4 a c] and PerfectSquareQ[b^2 - 4 a c] to choose this form of the result. The statement needs no sign: r is any constant with r^2 = b^2 - 4 a c, and over ℝ this is the sign.
 integration.rubi_1_2_1_1_r16	*	-	exact	exact	
 integration.rubi_1_2_1_4_r11	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[p, -1]	-	-	RUBI's tests only choose between rules. RUBI also accepts this rule only for p < -1 and q > 0, where the new integral is simpler.
@@ -1228,9 +1234,15 @@ integration.rubi_1_2_2_7_r32	*	-	-	sufficient	The samples found no failure insid
 integration.release4173_1_2_2_7_r13	+	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	-	-	It says that m is not 1; with RUBI's conditions b^2 = 4 a c is this case or b A = 2 a B, where m = 0 and the formula holds. For m = 1 and |Re phi| > pi/2 the integral that defines EllipticPi diverges.
 integration.release4173_1_2_2_7_r13	added	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	can have no value	can have no value	
 integration.release4173_1_2_2_7_r13	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.release4173_1_2_2_7_r13	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
+integration.release4173_1_2_2_7_r13	PosQ[Multiply[B, Power[A, -1]]]	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.release4173_1_2_2_7_r13	PosQ[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]]]	NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_2_2_7_r15	+	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	-	-	It says that m is not 1; with RUBI's conditions b^2 = 4 a c is this case or b A = 2 a B, where m = 0 and the formula holds. For m = 1 and |Re phi| > pi/2 the integral that defines EllipticPi diverges.
 integration.release4173_1_2_2_7_r15	added	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	can have no value	can have no value	
 integration.release4173_1_2_2_7_r15	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.release4173_1_2_2_7_r15	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
+integration.release4173_1_2_2_7_r15	PosQ[Multiply[B, Power[A, -1]]]	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.release4173_1_2_2_7_r15	NegQ[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]]]	NeQ[Rt[Add[b, Multiply[-1, c, d, Power[e, -1]], Multiply[-1, a, e, Power[d, -1]]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_2_1_3_r161	+	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]; NeQ[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], 0]; NeQ[Rt[Add[Multiply[2, c, f], Multiply[-1, g, Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]], 2], 0]; NeQ[Rt[Add[Multiply[2, c, d], Multiply[-1, e, Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]], 2], 0]; NeQ[Add[Multiply[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], f], Multiply[-1, 2, a, g]], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The result contains these roots and divides by the other terms.
 integration.rubi_1_2_1_3_r161	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	has no value	
 integration.rubi_1_2_1_3_r161	added	NeQ[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], 0]	has no value	has no value	
@@ -1454,206 +1466,202 @@ integration.rubi_4_1_2_1_r75	+	GtQ[Power[d, 2], 0]	-	-	With RUBI's conditions th
 integration.rubi_4_1_2_1_r75	added	GtQ[Power[d, 2], 0]	-	can fail	
 integration.rubi_4_1_2_1_r75	*	-	-	sufficient	Over ℂ the formula also holds for imaginary d in the other parts of the plane.
 integration.rubi_1_1_1_2_r28	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_1_2_r29	all	Or[IntegerQ[m], Defined[Log[Multiply[Multiply[Multiply[-1, b], c], Power[d, -1]]]]]; NeQ[Multiply[Multiply[Multiply[-1, b], c], Power[d, -1]], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant -b c/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_1_2_r50	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_1_2_r32	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_1_3_r75	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_1_3_r77	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_1_3_r79	all	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b e - a f)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_1_3_r80	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_1_3_r63	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_1_3_r65	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_1_3_r67	all	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b e - a f)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_1_3_r68	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_1_r33	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_2_r32	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_2_r35	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_2_r39	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_2_r41	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_3_r70	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_4_r32	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_4_r85	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_2_7_r33	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_1_r43	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_2_r70	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_2_r71	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_3_2_r98	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_3_2_r99	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_2_r79	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_2_r81	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_2_r74	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_2_r75	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_3_r52	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_4_r3	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_4_r66	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_1_3_4_r81	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_4_r71	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_6_r3	all	Or[IntegerQ[m], Defined[Log[g]]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_6_r23	all	Or[IntegerQ[m], Defined[Log[g]]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_3_6_r32	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[g]]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_4_2_r5	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_4_2_r15	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_4_2_r19	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_1_4_3_r8	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.release4173_1_2_1_2_r43	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_1_2_r52	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_1_2_r53	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_3_2_r28	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_3_4_r5	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_3_4_r6	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_3_4_r99	all	Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_3_4_r102	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_3_1_4_r14	all	Or[IntegerQ[q], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent q is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_5_3_6_r18	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_5_3_6_r27	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_6_3_11_r15	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_6_3_11_r16	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_6_5_11_r13	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_6_5_11_r14	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_2_old_r17	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_2_old_r18	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_3_expo_r21	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_3_r31	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_3_r34	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_3_r75	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_2_r28	added	Or[IntegerQ[n], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_1_2_r28	follows	Or[IntegerQ[n], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_1_2_r29	all	Or[IntegerQ[m], Defined[Log[Multiply[Multiply[Multiply[-1, b], c], Power[d, -1]]]]]; NeQ[Multiply[Multiply[Multiply[-1, b], c], Power[d, -1]], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant -b c/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_2_r29	added	Or[IntegerQ[m], Defined[Log[Multiply[Multiply[Multiply[-1, b], c], Power[d, -1]]]]]	has no value	-	
 integration.rubi_1_1_1_2_r29	follows	Or[IntegerQ[m], Defined[Log[Multiply[Multiply[Multiply[-1, b], c], Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_2_r50	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_1_2_r50	added	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	has no value	-	
 integration.release4173_1_1_1_2_r50	follows	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.release4173_1_1_1_2_r50	added	NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]	has no value	has no value	
+integration.rubi_1_1_1_2_r32	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_2_r32	added	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	has no value	-	
 integration.rubi_1_1_1_2_r32	follows	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_3_r75	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_1_3_r75	added	Or[IntegerQ[n], Defined[Log[c]]]	has no value	-	
 integration.release4173_1_1_1_3_r75	follows	Or[IntegerQ[n], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_3_r77	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_1_3_r77	added	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	has no value	-	
 integration.release4173_1_1_1_3_r77	follows	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.release4173_1_1_1_3_r77	added	NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]	has no value	has no value	
+integration.release4173_1_1_1_3_r79	all	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b e - a f)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_1_3_r79	added	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]	has no value	-	
 integration.release4173_1_1_1_3_r79	follows	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.release4173_1_1_1_3_r79	added	NeQ[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]], 0]	has no value	has no value	
+integration.release4173_1_1_1_3_r80	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_1_3_r80	added	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	has no value	-	
 integration.release4173_1_1_1_3_r80	follows	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.release4173_1_1_1_3_r80	added	NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]	has no value	has no value	
+integration.rubi_1_1_1_3_r63	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_3_r63	added	Or[IntegerQ[n], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_1_3_r63	follows	Or[IntegerQ[n], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_1_3_r65	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_3_r65	added	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	has no value	-	
 integration.rubi_1_1_1_3_r65	follows	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_1_1_3_r65	added	NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]	has no value	has no value	
+integration.rubi_1_1_1_3_r67	all	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b e - a f)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_3_r67	added	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]	has no value	-	
 integration.rubi_1_1_1_3_r67	follows	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_1_1_3_r67	added	NeQ[Multiply[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], Power[b, -1]], 0]	has no value	has no value	
+integration.rubi_1_1_1_3_r68	all	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]; NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_1_3_r68	added	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	has no value	-	
 integration.rubi_1_1_1_3_r68	follows	Or[IntegerQ[n], Defined[Log[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_1_1_3_r68	added	NeQ[Multiply[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], Power[b, -1]], 0]	has no value	has no value	
+integration.rubi_1_1_2_1_r33	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_1_r33	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_2_1_r33	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_2_r32	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_2_r32	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_2_2_r32	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_2_r35	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_2_r35	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_2_2_r35	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_2_r39	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_2_r39	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_2_2_r39	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_2_r41	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_2_r41	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_2_2_r41	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_3_r70	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_3_r70	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_2_3_r70	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_4_r32	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_4_r32	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_1_1_2_4_r32	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_4_r85	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_4_r85	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_2_4_r85	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_7_r33	all	Or[IntegerQ[n], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent n is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_7_r33	added	Or[IntegerQ[n], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_2_7_r33	follows	Or[IntegerQ[n], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_1_r43	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_1_r43	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_3_1_r43	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r70	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_2_r70	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_3_2_r70	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r71	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_2_r71	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_3_2_r71	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_3_2_r98	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_3_2_r98	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.release4173_1_1_3_2_r98	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_3_2_r99	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_3_2_r99	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.release4173_1_1_3_2_r99	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r79	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_2_r79	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_3_2_r79	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r81	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_2_r81	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_3_2_r81	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r74	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_2_r74	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_3_2_r74	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r75	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_2_r75	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_3_2_r75	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_3_r52	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_3_r52	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_3_3_r52	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_4_r3	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_4_r3	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_1_1_3_4_r3	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_4_r66	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_4_r66	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_1_1_3_4_r66	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_3_4_r81	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_1_3_4_r81	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.release4173_1_1_3_4_r81	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_4_r71	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_4_r71	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_1_1_3_4_r71	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_6_r3	all	Or[IntegerQ[m], Defined[Log[g]]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_6_r3	added	Or[IntegerQ[m], Defined[Log[g]]]	has no value	-	
 integration.rubi_1_1_3_6_r3	follows	Or[IntegerQ[m], Defined[Log[g]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_6_r23	all	Or[IntegerQ[m], Defined[Log[g]]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_6_r23	added	Or[IntegerQ[m], Defined[Log[g]]]	has no value	-	
 integration.rubi_1_1_3_6_r23	follows	Or[IntegerQ[m], Defined[Log[g]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_6_r32	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[g]]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_3_6_r32	added	Or[IntegerQ[m], Defined[Log[g]]]	has no value	-	
 integration.rubi_1_1_3_6_r32	follows	Or[IntegerQ[m], Defined[Log[g]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_4_2_r5	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_4_2_r5	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_4_2_r5	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_4_2_r15	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_4_2_r15	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_4_2_r15	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_4_2_r19	all	Or[IntegerQ[m], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_4_2_r19	added	Or[IntegerQ[m], Defined[Log[c]]]	has no value	-	
 integration.rubi_1_1_4_2_r19	follows	Or[IntegerQ[m], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_4_3_r8	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_4_3_r8	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_1_1_4_3_r8	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_2_1_2_r43	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.release4173_1_2_1_2_r43	added	Or[IntegerQ[m], Defined[Log[d]]]	has no value	-	
 integration.release4173_1_2_1_2_r43	follows	Or[IntegerQ[m], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r52	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_1_2_r52	added	Or[IntegerQ[m], Defined[Log[d]]]	has no value	-	
 integration.rubi_1_2_1_2_r52	follows	Or[IntegerQ[m], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r53	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_1_2_r53	added	Or[IntegerQ[m], Defined[Log[d]]]	has no value	-	
 integration.rubi_1_2_1_2_r53	follows	Or[IntegerQ[m], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_3_2_r28	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_3_2_r28	added	Or[IntegerQ[m], Defined[Log[d]]]	has no value	-	
 integration.rubi_1_2_3_2_r28	follows	Or[IntegerQ[m], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_3_4_r5	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_3_4_r5	added	Or[IntegerQ[m], Defined[Log[f]]]	has no value	-	
 integration.rubi_1_2_3_4_r5	follows	Or[IntegerQ[m], Defined[Log[f]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_3_4_r6	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_3_4_r6	added	Or[IntegerQ[m], Defined[Log[f]]]	has no value	-	
 integration.rubi_1_2_3_4_r6	follows	Or[IntegerQ[m], Defined[Log[f]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_3_4_r99	all	Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_3_4_r99	added	Or[IntegerQ[m], Defined[Log[f]]]	has no value	-	
 integration.rubi_1_2_3_4_r99	follows	Or[IntegerQ[m], Defined[Log[f]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_3_4_r102	all	EqQ[mn, Multiply[-1, n]]; Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_3_4_r102	added	Or[IntegerQ[m], Defined[Log[f]]]	has no value	-	
 integration.rubi_1_2_3_4_r102	follows	Or[IntegerQ[m], Defined[Log[f]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_3_1_4_r14	all	Or[IntegerQ[q], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent q is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_3_1_4_r14	added	Or[IntegerQ[q], Defined[Log[d]]]	has no value	-	
 integration.rubi_3_1_4_r14	follows	Or[IntegerQ[q], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_3_6_r18	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_3_6_r18	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_5_3_6_r18	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_3_6_r27	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_3_6_r27	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_5_3_6_r27	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_6_3_11_r15	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_6_3_11_r15	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_6_3_11_r15	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_6_3_11_r16	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_6_3_11_r16	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_6_3_11_r16	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_6_5_11_r13	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_6_5_11_r13	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_6_5_11_r13	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_6_5_11_r14	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_6_5_11_r14	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_6_5_11_r14	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_2_old_r17	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_2_old_r17	added	Or[IntegerQ[m], Defined[Log[d]]]	has no value	-	
 integration.rubi_7_3_2_old_r17	follows	Or[IntegerQ[m], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_2_old_r18	all	Or[IntegerQ[m], Defined[Log[d]]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_2_old_r18	added	Or[IntegerQ[m], Defined[Log[d]]]	has no value	-	
 integration.rubi_7_3_2_old_r18	follows	Or[IntegerQ[m], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_3_expo_r21	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_3_expo_r21	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_7_3_3_expo_r21	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_3_r31	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_3_r31	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_7_3_3_r31	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_3_r34	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_3_r34	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_7_3_3_r34	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_3_r75	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_3_r75	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_7_3_3_r75	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_1_2_3_r25	GtQ[d, 0]	NeQ[Rt[d, 2], 0]	-	-	The result contains the square root of 2 d, and over ℂ it has a value for every d that is not a negative real number.
-integration.rubi_1_1_3_1_r57	follows	Defined[Log[a]]	yes	yes	RUBI's test PosQ[a] means a > 0 over ℝ, and RUBI's pattern excludes a = 0.
-integration.rubi_1_1_3_1_r58	follows	Defined[Log[Multiply[-1, a]]]	yes	yes	RUBI's test NegQ[a] means a < 0 over ℝ, and RUBI's pattern excludes a = 0.
-integration.rubi_1_1_3_7_r38	follows	Defined[Log[a]]	yes	yes	RUBI's test PosQ[a] means a > 0 over ℝ, and RUBI's pattern excludes a = 0.
-integration.rubi_1_1_3_7_r40	follows	Defined[Log[Multiply[-1, a]]]	yes	yes	RUBI's test NegQ[a] means a < 0 over ℝ, and RUBI's pattern excludes a = 0.
 integration.rubi_1_1_2_1_r32	*	-	-	sufficient	Over ℂ, the condition a > 0 can't be wider: for every other a ≠ 0, (a w)^p = a^p w^p with w = 1 + b x^2/a is false in an open set of x, where the arguments of a and w add up to a number outside (-π, π].
 integration.rubi_1_2_1_4_r44	*	-	-	sufficient	Over ℂ, the formula also holds for a > 0 and d < 0, but only off a branch cut. For other a, or other d with a > 0, (u v)^p = u^p v^p is false in an open set of x.
 integration.rubi_4_1_1_1_r18	*	-	-	sufficient	Over ℂ, the condition a > 0 can't be wider: for every other a ≠ 0, (a w)^n = a^n w^n with w = 1 + b sin(c + d x)/a is false in an open set of x, where the arguments of a and w add up to a number outside (-π, π].
@@ -1690,39 +1698,39 @@ integration.rubi_8_8_r10	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that loweri
 integration.rubi_8_8_r12	NeQ[Add[Multiply[c, Add[Multiply[b, d], Multiply[-1, a, e]]], e], 0]	-	-	-	RUBI's test only chooses between rules: where it fails, 1 - a c - b c x is a multiple of d + e x, and RUBI uses rule #12 of the section. The derivative of this result is the same.
 integration.rubi_8_8_r14	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
 integration.rubi_1_1_2_8_r173	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_1_2_1_2_r90	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_2_3_r20	all	EqQ[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], 0]; Or[IntegerQ[m], Defined[Log[Multiply[f, Power[d, -1]]]]]; NeQ[Multiply[f, Power[d, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_2_3_r52	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[d, 0]; NeQ[F, 1]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value. For F = 1 the power of F is constant, and the cut would then be everywhere or nowhere.
-integration.rubi_3_1_4_r6	all	Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_5_1_5_r27	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_5_1_5_r28	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_5_1_5_r31	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_5_1_5_r32	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_1_5_r14	all	EqQ[e, Multiply[Power[c, 2], d]]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_1_5_r16	all	EqQ[e, Multiply[Power[c, 2], d]]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_7_3_3_r60	all	Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_1_2_8_r173	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_1_1_2_8_r173	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r90	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_1_2_r90	added	Or[IntegerQ[m], Defined[Log[e]]]	has no value	-	
 integration.rubi_1_2_1_2_r90	follows	Or[IntegerQ[m], Defined[Log[e]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_2_3_r20	all	EqQ[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], 0]; Or[IntegerQ[m], Defined[Log[Multiply[f, Power[d, -1]]]]]; NeQ[Multiply[f, Power[d, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_2_3_r20	added	Or[IntegerQ[m], Defined[Log[Multiply[f, Power[d, -1]]]]]	has no value	-	
 integration.rubi_2_3_r20	follows	Or[IntegerQ[m], Defined[Log[Multiply[f, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_2_3_r52	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[d, 0]; NeQ[F, 1]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value. For F = 1 the power of F is constant, and the cut would then be everywhere or nowhere.
 integration.rubi_2_3_r52	added	Or[IntegerQ[p], Defined[Log[a]]]	has no value	-	
 integration.rubi_2_3_r52	follows	Or[IntegerQ[p], Defined[Log[a]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_3_1_4_r6	all	Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_3_1_4_r6	added	Or[IntegerQ[m], Defined[Log[f]]]	has no value	-	
 integration.rubi_3_1_4_r6	follows	Or[IntegerQ[m], Defined[Log[f]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_1_5_r27	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_1_5_r27	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
 integration.rubi_5_1_5_r27	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_1_5_r28	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_1_5_r28	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
 integration.rubi_5_1_5_r28	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_1_5_r31	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_1_5_r31	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
 integration.rubi_5_1_5_r31	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_1_5_r32	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_1_5_r32	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
 integration.rubi_5_1_5_r32	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_1_5_r14	all	EqQ[e, Multiply[Power[c, 2], d]]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_1_5_r14	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
 integration.rubi_7_1_5_r14	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_1_5_r16	all	EqQ[e, Multiply[Power[c, 2], d]]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_1_5_r16	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
 integration.rubi_7_1_5_r16	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_3_r60	all	Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_7_3_3_r60	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_7_3_3_r60	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_2_3_r84	+	Or[NeQ[Add[w1, Multiply[-1, v1]], 0], Defined[Power[Add[a, Multiply[b, Power[F, Add[w0, Multiply[-1, v0]]]]], n]]]	-	-	If a + b F^(w - v) is a constant, it must not be a negative real number. Over ℝ this follows wherever the integrand has a value.
@@ -1744,26 +1752,22 @@ integration.rubi_1_1_3_2_r91	*	-	sufficient	sufficient	The samples found no fail
 integration.release4173_1_1_3_1_r24	NegQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[-1, b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_1_3_1_r24	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_5_1_3_r23	*	-	-	sufficient	The conditions on d and g/e can't be weaker over ℂ. The formula compares √(d + e x) √(f + g x) with √(-d^2 g/e) √(1 - c^2 x^2). Both sides change their sign where the argument of a root crosses the negative real axis. If g/e is not negative or d is not real, the sign of one side changes at some x where the other one stays, so the formula fails on an open set of x.
+integration.rubi_5_1_3_r23	GtQ[d, 0]	GtQ[Power[d, 2], 0]	-	-	(d + e x) + (d - e x) = 2 d has to be real and d not 0; the sign doesn't matter. Over ℝ d > 0 follows where the integrand has a value. Reason: if the sum of two numbers is real, their imaginary parts are opposite, and the product of their roots is the root of their product.
+integration.rubi_5_1_3_r23	follows	GtQ[Power[d, 2], 0]	-	yes	The square of a positive number is positive.
 integration.rubi_5_1_3_r24	*	-	-	sufficient	The conditions on d and g/e can't be weaker over ℂ. The formula compares √(d + e x) √(f + g x) with √(-d^2 g/e) √(1 - c^2 x^2). Both sides change their sign where the argument of a root crosses the negative real axis. If g/e is not negative or d is not real, the sign of one side changes at some x where the other one stays, so the formula fails on an open set of x.
+integration.rubi_5_1_3_r24	GtQ[d, 0]	GtQ[Power[d, 2], 0]	-	-	(d + e x) + (d - e x) = 2 d has to be real and d not 0; the sign doesn't matter. Over ℝ d > 0 follows where the integrand has a value. Reason: if the sum of two numbers is real, their imaginary parts are opposite, and the product of their roots is the root of their product.
+integration.rubi_5_1_3_r24	follows	GtQ[Power[d, 2], 0]	-	yes	The square of a positive number is positive.
 integration.rubi_5_1_4_r51	*	-	-	sufficient	The conditions d > 0 and g/e < 0 are needed in general: in samples over ℂ with another d or another g/e, the product of the powers and the power of the product differ on an open set of x.
 integration.rubi_5_1_4_r52	*	-	-	sufficient	The conditions d > 0 and g/e < 0 are needed in general: in samples over ℂ with another d or another g/e, the product of the powers and the power of the product differ on an open set of x.
 integration.rubi_9_1_r21	*	-	-	sufficient	The condition b/d > 0 is needed in general: (a + b v)^m is ((b/d) (c + d v))^m, and the result needs (b/d)^m (c + d v)^m in its place. Over ℂ, for another b/d, the two differ by the factor exp(±2 π i m) where the arguments of b/d and c + d v add up to more than π or less than -π, and c + d v takes every value.
-integration.rubi_1_1_3_1_r8	PosQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
-integration.rubi_1_1_3_1_r29	PosQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_1_1_3_r39	Not[LtQ[Multiply[-1, b, Power[d, -1]], 0]]	NeQ[Rt[Multiply[-1, b, Power[d, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test, because b and d are not 0. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_1_1_3_r39	*	-	-	sufficient	The conditions c > 0 and e > 0 are needed in general: in samples over ℂ with another c or e, the formula fails on an open set of x.
 integration.rubi_1_1_1_3_r36	Not[LtQ[Multiply[-1, b, Power[d, -1]], 0]]	NeQ[Rt[Multiply[-1, b, Power[d, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test, because b and d are not 0. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_1_3_r36	*	-	-	sufficient	The conditions c > 0 and e > 0 are needed in general: in samples over ℂ with another c or e, the formula fails on an open set of x.
-integration.release4173_1_2_2_7_r13	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
-integration.release4173_1_2_2_7_r13	PosQ[Multiply[B, Power[A, -1]]]	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
-integration.release4173_1_2_2_7_r13	PosQ[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]]]	NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_2_2_7_r14	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
 integration.release4173_1_2_2_7_r14	PosQ[Multiply[B, Power[A, -1]]]	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_2_2_7_r14	PosQ[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]]]	NeQ[Rt[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_2_2_7_r14	*	-	-	sufficient	The samples found no failure inside the conditions.
-integration.release4173_1_2_2_7_r15	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
-integration.release4173_1_2_2_7_r15	PosQ[Multiply[B, Power[A, -1]]]	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
-integration.release4173_1_2_2_7_r15	NegQ[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]]]	NeQ[Rt[Add[b, Multiply[-1, c, d, Power[e, -1]], Multiply[-1, a, e, Power[d, -1]]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_2_2_7_r16	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
 integration.release4173_1_2_2_7_r16	PosQ[Multiply[B, Power[A, -1]]]	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.release4173_1_2_2_7_r16	NegQ[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]]]	NeQ[Rt[Add[Multiply[-1, c, d, Power[e, -1]], Multiply[-1, a, e, Power[d, -1]]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
@@ -1773,10 +1777,6 @@ integration.rubi_4_1_2_1_r78	PosQ[Multiply[Add[a, b], Power[Add[c, d], -1]]]	NeQ
 integration.release4173_1_1_1_2_r30	GtQ[Add[a, c], 0]	GeQ[Power[Add[a, c], 2], 0]	-	-	The rule needs only that a + c is real, that is, (a + c)^2 ≥ 0; over ℝ this always holds. Reason: (a + b x) + (c + d x) = a + c. If the sum is real, the imaginary parts of the two numbers are opposite, and the product of their roots is the root of their product.
 integration.release4173_1_1_1_2_r30	*	-	sufficient	sufficient	The conditions b ≠ 0, c ≠ 0, and d ≠ 0 come from RUBI's pattern only. The condition on a + c can't be weaker: over ℝ it always holds. Over ℂ, for a + c not real, choose x so that a + b x and c + d x have arguments of the same sign whose sum is above π or below -π; this is an open set of x, and there the product of the roots is the negative of the root of the product.
 integration.release4173_1_1_1_2_r30	follows	GeQ[Power[Add[a, c], 2], 0]	yes	yes	The square of a positive number is positive.
-integration.rubi_5_1_3_r23	GtQ[d, 0]	GtQ[Power[d, 2], 0]	-	-	(d + e x) + (d - e x) = 2 d has to be real and d not 0; the sign doesn't matter. Over ℝ d > 0 follows where the integrand has a value. Reason: if the sum of two numbers is real, their imaginary parts are opposite, and the product of their roots is the root of their product.
-integration.rubi_5_1_3_r24	GtQ[d, 0]	GtQ[Power[d, 2], 0]	-	-	(d + e x) + (d - e x) = 2 d has to be real and d not 0; the sign doesn't matter. Over ℝ d > 0 follows where the integrand has a value. Reason: if the sum of two numbers is real, their imaginary parts are opposite, and the product of their roots is the root of their product.
-integration.rubi_5_1_3_r23	follows	GtQ[Power[d, 2], 0]	-	yes	The square of a positive number is positive.
-integration.rubi_5_1_3_r24	follows	GtQ[Power[d, 2], 0]	-	yes	The square of a positive number is positive.
 integration.rubi_4_1_1_1_r20	*	-	-	sufficient	The condition a + b > 0 is kept: with the first argument φ and m = 2 b/(a + b) of the elliptic integral, the root of the integrand is √(a + b) √(1 - m sin(φ)^2). Without a + b > 0 this product and √(a + b sin(c + d x)) can have opposite signs: that happens where the arguments of a + b and of 1 - m sin(φ)^2 add up to more than π or less than -π.
 integration.rubi_4_1_1_1_r24	*	-	-	sufficient	The condition a + b > 0 is kept: with the first argument φ and m = 2 b/(a + b) of the elliptic integral, the root of the integrand is √(a + b) √(1 - m sin(φ)^2). Without a + b > 0 this product and √(a + b sin(c + d x)) can have opposite signs: that happens where the arguments of a + b and of 1 - m sin(φ)^2 add up to more than π or less than -π.
 integration.rubi_4_1_1_1_r21	*	-	-	sufficient	The condition a - b > 0 is kept: with the first argument φ and m = -2 b/(a - b) of the elliptic integral, the root of the integrand is √(a - b) √(1 - m sin(φ)^2). Without a - b > 0 this product and √(a + b sin(c + d x)) can have opposite signs: that happens where the arguments of a - b and of 1 - m sin(φ)^2 add up to more than π or less than -π.
@@ -1807,10 +1807,10 @@ integration.rubi_6_1_12_r48	all	-	-	-	RUBI's tests only choose between rules. Ov
 integration.rubi_6_1_12_r71	FractionQ[m]	RationalQ[m]	-	-	Denominator[m] has a value for every rational m, and the formula holds for an integer m too, with the substitution 1/(e x).
 integration.rubi_6_1_12_r71	ILtQ[n, 0]	Or[IntegerQ[n], GtQ[e, 0]]	-	-	The identity needs (e x)^n = e^n x^n, which holds for an integer n or a positive e.
 integration.rubi_6_1_12_r71	pattern	-	-	-	The formula does not need the parameters that the pattern makes nonzero; for e = 0 the integrand has no value.
+integration.rubi_6_1_12_r71	IntegerQ[p]	FreeQ[p, x]	-	-	The test only chooses between rules.
 integration.rubi_6_1_12_r72	FractionQ[m]	RationalQ[m]	-	-	Denominator[m] has a value for every rational m, and the formula holds for an integer m too, with the substitution 1/(e x).
 integration.rubi_6_1_12_r72	ILtQ[n, 0]	Or[IntegerQ[n], GtQ[e, 0]]	-	-	The identity needs (e x)^n = e^n x^n, which holds for an integer n or a positive e.
 integration.rubi_6_1_12_r72	pattern	-	-	-	The formula does not need the parameters that the pattern makes nonzero; for e = 0 the integrand has no value.
-integration.rubi_6_1_12_r71	IntegerQ[p]	FreeQ[p, x]	-	-	The test only chooses between rules.
 integration.rubi_6_1_12_r72	IntegerQ[p]	FreeQ[p, x]	-	-	The test only chooses between rules.
 integration.rubi_6_7_8_r9	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
 integration.rubi_6_7_8_r10	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
@@ -1842,7 +1842,9 @@ integration.rubi_6_7_8_r14	all	NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[
 integration.rubi_6_7_8_r15	all	NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The result divides by b^2 d^2 n^2 p^2 - (m + 1)^2. RUBI's other tests only choose between rules. The integrand has no value where the hyperbolic function is 0, so the formula holds for every p. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
 integration.rubi_6_7_8_r16	all	NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The result divides by b^2 d^2 n^2 p^2 - (m + 1)^2. RUBI's other tests only choose between rules. The integrand has no value where the hyperbolic function is 0, so the formula holds for every p. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
 integration.rubi_6_7_8_r17	all	IntegerQ[p]; EqQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]; NeQ[m, -1]	-	-	The formula holds for negative integers too. It takes a constant out of a power, which needs an integer p, and it divides by m + 1.
+integration.rubi_6_7_8_r17	follows	NeQ[m, -1]	yes	yes	If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
 integration.rubi_6_7_8_r18	all	IntegerQ[p]; EqQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]; NeQ[m, -1]	-	-	The formula holds for negative integers too. It takes a constant out of a power, which needs an integer p, and it divides by m + 1.
+integration.rubi_6_7_8_r18	follows	NeQ[m, -1]	yes	yes	If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
 integration.rubi_6_7_8_r21	all	NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula is a substitution and holds for every p; for c = 1 and n = 1 it is trivial. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
 integration.rubi_6_7_8_r22	all	NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula is a substitution and holds for every p; for c = 1 and n = 1 it is trivial. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
 integration.rubi_6_7_8_r33	all	NeQ[e, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	The formula is a substitution and holds for every p; for c = 1 and n = 1 it is trivial. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
@@ -1859,8 +1861,594 @@ integration.rubi_6_7_8_r27	all	NeQ[d, 0]; NeQ[b, 0]	-	-	The formula holds for ev
 integration.rubi_6_7_8_r28	all	NeQ[d, 0]; NeQ[b, 0]	-	-	The formula holds for every p. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut. Over R the new bases are negative where the hyperbolic cotangent is positive, so there p has to be an integer (the variant _nondegenerate).
 integration.rubi_6_7_8_r31	all	NeQ[d, 0]; NeQ[b, 0]	-	-	The formula holds for every p. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut; over R the formula holds with b d = 0 too.
 integration.rubi_6_7_8_r32	all	NeQ[d, 0]; NeQ[b, 0]	-	-	The formula holds for every p. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut. Over R the new bases are negative where the hyperbolic cotangent is positive, so there p has to be an integer (the variant _nondegenerate).
-integration.rubi_6_7_8_r17	follows	NeQ[m, -1]	yes	yes	If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
-integration.rubi_6_7_8_r18	follows	NeQ[m, -1]	yes	yes	If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
+integration.rubi_1_1_1_2_r9	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_1_2_r9	*	-	sufficient	sufficient	
+integration.rubi_9_1_r22	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; Not[IntegerQ[n]]	-	-	RUBI's other tests only choose between rules. Where a power of c + d v with an exponent that is not an integer has a value, every power of c + d v has one, so the sign of b/d does not matter.
+integration.rubi_9_1_r22	*	-	sufficient	sufficient	
+integration.release4173_1_1_1_3_r59	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[n, m]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.release4173_1_1_1_3_r59	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_3_r51	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[n, m]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_1_3_r51	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_3_r27	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_2_3_r27	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_4_r29	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_2_4_r29	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_1_r49	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_1_r49	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_2_r82	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_2_r82	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_6_r36	all	EqQ[n2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[e2, f1], Multiply[e1, f2]], 0]; NeQ[Multiply[f1, f2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_6_r36	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r53	all	EqQ[Add[m, Multiply[-1, n]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[Multiply[e, g], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_1_4_r53	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r54	all	EqQ[Add[m, Multiply[-1, n]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[Multiply[e, g], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_1_4_r54	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r67	all	EqQ[Add[m, Multiply[-1, p]], 0]; EqQ[Add[Multiply[b, d], Multiply[a, e]], 0]; EqQ[Add[Multiply[c, d], Multiply[b, e]], 0]; NeQ[Multiply[c, e], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_1_4_r67	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_3_r55	all	EqQ[n2, Multiply[2, n]]; EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]; NeQ[Multiply[e1, e2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_3_3_r55	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_4_r104	all	EqQ[n2, Multiply[2, n]]; EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]; NeQ[Multiply[e1, e2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_3_4_r104	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_4_r74	all	EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_4_r74	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_4_r75	all	EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_4_r75	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_5_r45	all	EqQ[n2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[e2, f1], Multiply[e1, f2]], 0]; NeQ[Multiply[f1, f2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_5_r45	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r5	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r5	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r19	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r19	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r8	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r8	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r84	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r84	*	-	-	sufficient	
+integration.rubi_1_2_1_5_r3	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_5_r3	*	-	-	sufficient	
+integration.rubi_1_2_1_5_r4	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_5_r4	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r2	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r2	*	-	-	sufficient	
+integration.rubi_1_2_1_5_r26	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_5_r26	*	-	-	sufficient	
+integration.rubi_1_2_1_5_r27	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_5_r27	*	-	-	sufficient	
+integration.rubi_1_2_1_6_r3	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_6_r3	*	-	-	sufficient	
+integration.rubi_1_2_1_6_r4	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_6_r4	*	-	-	sufficient	
+integration.rubi_1_2_1_7_r6	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_r6	*	-	-	sufficient	
+integration.rubi_1_2_1_7_r7	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_r7	*	-	-	sufficient	
+integration.rubi_1_2_1_7_r8	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_r8	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r8	*	-	-	sufficient	
+integration.rubi_1_2_2_2_r7	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_2_r7	*	-	-	sufficient	
+integration.rubi_1_2_2_4_r8	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r8	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r49	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r49	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r2	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r2	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r12	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r12	*	-	-	sufficient	
+integration.release4173_1_2_1_1_r3	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_1_r3	*	-	-	sufficient	
+integration.rubi_1_2_1_7_r5	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_r5	*	-	-	sufficient	
+integration.rubi_1_2_2_1_r2	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_1_r2	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r6	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r6	*	-	-	sufficient	
+integration.rubi_1_2_3_2_r5	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r5	*	-	-	sufficient	
+integration.rubi_1_2_1_8_r3	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_8_r3	*	-	-	sufficient	
+integration.rubi_1_2_1_9_r5	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r5	*	-	-	sufficient	
+integration.rubi_1_2_2_5_r4	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_5_r4	*	-	-	sufficient	
+integration.rubi_1_2_2_6_r4	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_6_r4	*	-	-	sufficient	
+integration.rubi_1_2_3_5_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_5_r4	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r5	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r5	*	-	-	sufficient	
+integration.rubi_1_1_2_9_r154	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r154	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r45	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r45	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r46	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r46	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r20	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r20	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r9	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r9	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r10	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r10	*	-	-	sufficient	
+integration.rubi_1_2_2_4_r13	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r13	*	-	-	sufficient	
+integration.rubi_1_2_2_4_r14	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r14	*	-	-	sufficient	
+integration.rubi_1_2_2_7_r5	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r5	*	-	-	sufficient	
+integration.rubi_1_2_2_7_r6	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r6	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r52	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r52	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r53	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r53	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r13	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r13	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r14	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r14	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r19	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r19	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r20	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r20	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r153	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r153	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r19	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r19	*	-	-	sufficient	
+integration.rubi_1_2_1_9_r14	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r14	*	-	-	sufficient	
+integration.rubi_1_2_1_9_r13	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r13	added	NeQ[d, 0]	has no value	has no value	For d = 0 the result divides by 0: it has a/d.
+integration.rubi_1_2_1_9_r13	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r5	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r5	*	-	-	sufficient	
+integration.rubi_1_2_3_1_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_1_r3	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r1	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[c, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r1	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r6	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[c, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r6	*	-	-	sufficient	
+integration.rubi_9_4_r16	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_9_4_r16	*	-	-	sufficient	
+integration.rubi_1_1_2_3_r22	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; Or[IntegerQ[p], Defined[Log[Multiply[b, Power[d, -1]]]]]; NeQ[Multiply[b, Power[d, -1]], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant b/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_2_3_r22	follows	Or[IntegerQ[p], Defined[Log[Multiply[b, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_3_r22	added	Or[IntegerQ[p], Defined[Log[Multiply[b, Power[d, -1]]]]]	has no value	-	
+integration.rubi_1_1_2_3_r22	*	-	-	sufficient	
+integration.rubi_1_1_3_3_r48	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_3_3_r48	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_3_r48	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_1_3_3_r48	*	-	-	sufficient	
+integration.release4173_1_1_2_9_r4	all	EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; Or[IntegerQ[m], Defined[Log[Multiply[e, Power[g, -1]]]]]; NeQ[Multiply[e, Power[g, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant e/g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_1_2_9_r4	follows	Or[IntegerQ[m], Defined[Log[Multiply[e, Power[g, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_2_9_r4	added	Or[IntegerQ[m], Defined[Log[Multiply[e, Power[g, -1]]]]]	has no value	-	
+integration.release4173_1_1_2_9_r4	*	-	-	sufficient	
+integration.release4173_1_2_1_3_r3	all	EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; Or[IntegerQ[m], Defined[Log[Multiply[e, Power[g, -1]]]]]; NeQ[Multiply[e, Power[g, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant e/g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_2_1_3_r3	follows	Or[IntegerQ[m], Defined[Log[Multiply[e, Power[g, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_2_1_3_r3	added	Or[IntegerQ[m], Defined[Log[Multiply[e, Power[g, -1]]]]]	has no value	-	
+integration.release4173_1_2_1_3_r3	*	-	-	sufficient	
+integration.rubi_3_3_r16	all	Defined[Log[f]]; NeQ[f, 0]; NeQ[g, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_3_3_r16	follows	Defined[Log[f]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_3_3_r16	added	Defined[Log[f]]	has no value	-	
+integration.rubi_3_3_r16	*	-	-	sufficient	
+integration.rubi_4_1_1_1_r22	all	Defined[Log[Add[a, b]]]; NeQ[Add[a, b], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a + b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_4_1_1_1_r22	follows	Defined[Log[Add[a, b]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_4_1_1_1_r22	added	Defined[Log[Add[a, b]]]	has no value	-	
+integration.rubi_4_1_1_1_r22	*	-	-	sufficient	
+integration.rubi_4_1_2_1_r79	all	NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_2_1_r79	*	-	-	sufficient	
+integration.rubi_4_1_2_1_r86	all	NeQ[b, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_2_1_r86	*	-	-	sufficient	
+integration.rubi_4_1_3_1_r32	all	EqQ[A, B]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_3_1_r32	*	-	-	sufficient	
+integration.rubi_4_1_7_r9	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[Add[a, b], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_4_1_7_r9	added	NeQ[Add[a, b], 0]	has no value	has no value	For b = -a the base is a cos(e + f x)^2, and the result has no value at its zeros.
+integration.rubi_4_1_7_r9	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_4_1_7_r9	added	Defined[Log[a]]	has no value	-	
+integration.rubi_4_1_7_r9	*	-	-	sufficient	
+integration.rubi_1_2_1_5_r2	all	EqQ[Add[Multiply[c, d], Multiply[-1, a, f]], 0]; EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]; NeQ[Multiply[a, Power[d, -1]], 0]; Or[NeQ[c, 0], NeQ[b, 0]]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_5_r2	follows	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_5_r2	added	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_5_r2	*	-	-	sufficient	
+integration.rubi_1_2_1_6_r2	all	EqQ[Add[Multiply[c, d], Multiply[-1, a, f]], 0]; EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]; NeQ[Multiply[a, Power[d, -1]], 0]; Or[NeQ[c, 0], NeQ[b, 0]]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_6_r2	follows	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_6_r2	added	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_6_r2	*	-	-	sufficient	
+integration.rubi_1_2_1_7_r3	all	EqQ[Add[Multiply[c, d], Multiply[-1, a, f]], 0]; EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]; NeQ[Multiply[a, Power[d, -1]], 0]; Or[NeQ[c, 0], NeQ[b, 0]]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_7_r3	follows	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_7_r3	added	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_7_r3	*	-	-	sufficient	
+integration.rubi_1_2_1_7_r4	all	EqQ[Add[Multiply[c, d], Multiply[-1, a, f]], 0]; EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]; NeQ[Multiply[a, Power[d, -1]], 0]; Or[NeQ[c, 0], NeQ[b, 0]]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_7_r4	follows	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_7_r4	added	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_7_r4	*	-	-	sufficient	
+integration.rubi_1_3_3_misc_r16	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; EqQ[Add[Multiply[c, h], Multiply[-1, b, i]], 0]; IntegerQ[Add[m, Multiply[Multiply[-1, 1], Power[2, -1]]]]; Defined[Log[Multiply[i, Power[c, -1]]]]; NeQ[Multiply[i, Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant i/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_3_3_misc_r16	follows	Defined[Log[Multiply[i, Power[c, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_3_3_misc_r16	added	Defined[Log[Multiply[i, Power[c, -1]]]]	has no value	-	
+integration.rubi_1_3_3_misc_r16	*	-	-	sufficient	
+integration.rubi_1_3_3_misc_r17	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; IntegerQ[Add[m, Multiply[Multiply[-1, 1], Power[2, -1]]]]; Defined[Log[Multiply[i, Power[c, -1]]]]; NeQ[Multiply[i, Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant i/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_3_3_misc_r17	follows	Defined[Log[Multiply[i, Power[c, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_3_3_misc_r17	added	Defined[Log[Multiply[i, Power[c, -1]]]]	has no value	-	
+integration.rubi_1_3_3_misc_r17	*	-	-	sufficient	
+integration.rubi_1_3_3_misc_r18	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; EqQ[Add[Multiply[c, h], Multiply[-1, b, i]], 0]; IntegerQ[Add[m, Multiply[1, Power[2, -1]]]]; Defined[Log[Multiply[i, Power[c, -1]]]]; NeQ[Multiply[i, Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant i/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_3_3_misc_r18	follows	Defined[Log[Multiply[i, Power[c, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_3_3_misc_r18	added	Defined[Log[Multiply[i, Power[c, -1]]]]	has no value	-	
+integration.rubi_1_3_3_misc_r18	*	-	-	sufficient	
+integration.rubi_1_3_3_misc_r19	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; IntegerQ[Add[m, Multiply[1, Power[2, -1]]]]; Defined[Log[Multiply[i, Power[c, -1]]]]; NeQ[Multiply[i, Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant i/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_3_3_misc_r19	follows	Defined[Log[Multiply[i, Power[c, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_3_3_misc_r19	added	Defined[Log[Multiply[i, Power[c, -1]]]]	has no value	-	
+integration.rubi_1_3_3_misc_r19	*	-	-	sufficient	
+integration.rubi_5_3_4_r22	all	EqQ[e, Multiply[Power[c, 2], d]]; Defined[Log[d]]; NeQ[d, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_4_r22	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_3_4_r22	added	Defined[Log[d]]	has no value	-	
+integration.rubi_5_3_4_r22	*	-	-	sufficient	
+integration.rubi_5_3_4_r88	all	EqQ[e, Multiply[Power[c, 2], d]]; Defined[Log[d]]; NeQ[d, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_4_r88	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_3_4_r88	added	Defined[Log[d]]	has no value	-	
+integration.rubi_5_3_4_r88	*	-	-	sufficient	
+integration.release4173_1_1_1_2_r3	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; Or[IntegerQ[m], Defined[Log[Multiply[b, Power[d, -1]]]]]; NeQ[Multiply[b, Power[d, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant b/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_1_1_2_r3	follows	Or[IntegerQ[m], Defined[Log[Multiply[b, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_2_r3	added	Or[IntegerQ[m], Defined[Log[Multiply[b, Power[d, -1]]]]]	has no value	-	
+integration.release4173_1_1_1_2_r3	*	-	-	sufficient	
+integration.release4173_1_1_1_3_r36	all	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]; NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (c f - d e)/f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_1_1_3_r36	added	NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.release4173_1_1_1_3_r36	follows	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_3_r36	added	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	has no value	-	
+integration.release4173_1_1_1_3_r36	*	-	-	sufficient	
+integration.release4173_1_1_1_3_r38	all	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]; NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (c f - d e)/f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_1_1_3_r38	added	NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.release4173_1_1_1_3_r38	follows	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_3_r38	added	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	has no value	-	
+integration.release4173_1_1_1_3_r38	*	-	-	sufficient	
+integration.release4173_1_1_1_3_r40	all	NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_3_r40	*	-	-	sufficient	
+integration.release4173_1_1_1_3_r53	all	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]]]]; NeQ[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_1_1_3_r53	added	NeQ[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.release4173_1_1_1_3_r53	follows	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_3_r53	added	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]]]]	has no value	-	
+integration.release4173_1_1_1_3_r53	*	-	-	sufficient	
+integration.release4173_1_1_1_3_r54	all	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]]]]; NeQ[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]], 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (b e - a f)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_1_1_3_r54	added	NeQ[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.release4173_1_1_1_3_r54	follows	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_1_1_3_r54	added	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]]]]	has no value	-	
+integration.release4173_1_1_1_3_r54	*	-	-	sufficient	
+integration.rubi_1_1_1_3_r33	all	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]; NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (c f - d e)/f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_1_3_r33	added	NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_1_1_3_r33	follows	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_1_3_r33	added	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	has no value	-	
+integration.rubi_1_1_1_3_r33	*	-	-	sufficient	
+integration.rubi_1_1_1_3_r35	all	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]; NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (c f - d e)/f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_1_3_r35	added	NeQ[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_1_1_3_r35	follows	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_1_3_r35	added	Defined[Log[Multiply[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], Power[f, -1]]]]	has no value	-	
+integration.rubi_1_1_1_3_r35	*	-	-	sufficient	
+integration.rubi_1_1_1_3_r37	all	NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_3_r37	*	-	-	sufficient	
+integration.rubi_1_1_1_3_r47	all	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]]]]; NeQ[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]], 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (b c - a d)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_1_3_r47	added	NeQ[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_1_1_3_r47	follows	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_1_3_r47	added	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], d], Multiply[b, c]], Power[b, -1]]]]	has no value	-	
+integration.rubi_1_1_1_3_r47	*	-	-	sufficient	
+integration.rubi_1_1_1_3_r48	all	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]]]]; NeQ[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]], 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (b e - a f)/b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_1_3_r48	added	NeQ[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_1_1_3_r48	follows	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_1_3_r48	added	Defined[Log[Multiply[Add[Multiply[Multiply[-1, a], f], Multiply[b, e]], Power[b, -1]]]]	has no value	-	
+integration.rubi_1_1_1_3_r48	*	-	-	sufficient	
+integration.rubi_1_1_3_2_r45	all	Defined[Log[c]]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_3_2_r45	follows	Defined[Log[c]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_2_r45	added	Defined[Log[c]]	has no value	-	
+integration.rubi_1_1_3_2_r45	*	-	-	sufficient	
+integration.rubi_1_1_3_3_r43	all	Defined[Log[c]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_3_3_r43	follows	Defined[Log[c]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_3_r43	added	Defined[Log[c]]	has no value	-	
+integration.rubi_1_1_3_3_r43	*	-	-	sufficient	
+integration.rubi_1_1_3_5_r18	all	Defined[Log[c]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_3_5_r18	follows	Defined[Log[c]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_5_r18	added	Defined[Log[c]]	has no value	-	
+integration.rubi_1_1_3_5_r18	*	-	-	sufficient	
+integration.rubi_1_1_2_7_r59	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[2, a, Power[d, 2]]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_7_r59	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r124	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[9, a, Power[e, 2]]], 0]; Defined[Log[a]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_2_r124	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r124	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_2_1_2_r124	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r80	all	Defined[Log[e]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_3_r80	follows	Defined[Log[e]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_3_r80	added	Defined[Log[e]]	has no value	-	
+integration.rubi_1_2_1_3_r80	*	-	-	sufficient	
+integration.rubi_1_1_2_8_r148	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[2, a, Power[d, 2]]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r148	*	-	-	sufficient	
+integration.rubi_1_1_2_8_r170	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_2_8_r170	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_8_r170	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_1_2_8_r170	*	-	-	sufficient	
+integration.rubi_1_1_3_1_r23	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_1_3_1_r23	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_3_1_r23	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_1_3_1_r23	*	-	-	sufficient	
+integration.release4173_1_2_1_1_r21	all	Or[IntegerQ[p], Defined[Log[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]]]]; NeQ[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant -b^2/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_2_1_1_r21	follows	Or[IntegerQ[p], Defined[Log[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_2_1_1_r21	added	Or[IntegerQ[p], Defined[Log[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]]]]	has no value	-	
+integration.release4173_1_2_1_1_r21	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r122	all	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[Multiply[4, a], c], Multiply[-1, Power[b, 2]]], Power[c, -1]]]]]; NeQ[Multiply[Add[Multiply[Multiply[4, a], c], Multiply[-1, Power[b, 2]]], Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant (4 a c - b^2)/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_2_r122	added	NeQ[Multiply[Add[Multiply[Multiply[4, a], c], Multiply[-1, Power[b, 2]]], Power[c, -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_2_1_2_r122	follows	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[Multiply[4, a], c], Multiply[-1, Power[b, 2]]], Power[c, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r122	added	Or[IntegerQ[p], Defined[Log[Multiply[Add[Multiply[Multiply[4, a], c], Multiply[-1, Power[b, 2]]], Power[c, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_2_r122	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r79	all	Defined[Log[e]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_3_r79	follows	Defined[Log[e]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_3_r79	added	Defined[Log[e]]	has no value	-	
+integration.rubi_1_2_1_3_r79	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r130	all	Defined[Log[e]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_3_r130	follows	Defined[Log[e]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_3_r130	added	Defined[Log[e]]	has no value	-	
+integration.rubi_1_2_1_3_r130	*	-	-	sufficient	
+integration.rubi_1_2_1_6_r12	all	EqQ[Add[Multiply[c, d], Multiply[3, a, f]], 0]; EqQ[Add[Multiply[c, Power[g, 2]], Multiply[9, a, Power[h, 2]]], 0]; Defined[Log[a]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_6_r12	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_6_r12	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_2_1_6_r12	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r36	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_2_3_r36	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_2_3_r36	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_2_2_3_r36	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r27	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Defined[Log[a]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_2_3_r27	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_2_3_r27	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_2_2_3_r27	*	-	-	sufficient	
+integration.rubi_3_1_3_r13	all	Defined[Log[d]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_3_1_3_r13	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_3_1_3_r13	added	Defined[Log[d]]	has no value	-	
+integration.rubi_3_1_3_r13	*	-	-	sufficient	
+integration.rubi_4_1_2_1_r77	all	NeQ[b, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_2_1_r77	*	-	-	sufficient	
+integration.rubi_4_1_2_1_r84	all	NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_2_1_r84	*	-	-	sufficient	
+integration.rubi_4_1_3_1_r30	all	EqQ[A, B]; NeQ[b, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_3_1_r30	*	-	-	sufficient	
+integration.rubi_7_3_1_r42	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Defined[Log[d]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_7_3_1_r42	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_1_r42	added	Defined[Log[d]]	has no value	-	
+integration.rubi_7_3_1_r42	*	-	-	sufficient	
+integration.rubi_7_3_1_r108	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Defined[Log[d]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_7_3_1_r108	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_1_r108	added	Defined[Log[d]]	has no value	-	
+integration.rubi_7_3_1_r108	*	-	-	sufficient	
+integration.rubi_5_3_4_r36	all	EqQ[e, Multiply[Power[c, 2], d]]; IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]; Defined[Log[d]]; NeQ[d, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_4_r36	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_3_4_r36	added	Defined[Log[d]]	has no value	-	
+integration.rubi_5_3_4_r36	follows	IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]	yes	yes	2 (q + 1) is an integer, and q is not.
+integration.rubi_5_3_4_r36	*	-	-	sufficient	
+integration.rubi_7_3_1_r56	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]; Defined[Log[d]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_7_3_1_r56	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_1_r56	added	Defined[Log[d]]	has no value	-	
+integration.rubi_7_3_1_r56	follows	IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]	yes	yes	2 (q + 1) is an integer, and q is not.
+integration.rubi_7_3_1_r56	*	-	-	sufficient	
+integration.rubi_7_3_1_r120	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]; Defined[Log[d]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_7_3_1_r120	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_7_3_1_r120	added	Defined[Log[d]]	has no value	-	
+integration.rubi_7_3_1_r120	follows	IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]	yes	yes	m and m + 2 q + 1 are integers, and q is not.
+integration.rubi_7_3_1_r120	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r13	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Defined[Log[a]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.release4173_1_2_2_1_r13	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_2_2_1_r13	added	Defined[Log[a]]	has no value	-	
+integration.release4173_1_2_2_1_r13	*	-	-	sufficient	
+integration.rubi_5_3_4_r100	all	EqQ[e, Multiply[Power[c, 2], d]]; IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]; Defined[Log[d]]; NeQ[d, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_4_r100	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_5_3_4_r100	added	Defined[Log[d]]	has no value	-	
+integration.rubi_5_3_4_r100	follows	IntegerQ[Add[q, Multiply[1, Power[2, -1]]]]	yes	yes	m and m + 2 q + 1 are integers, and q is not.
+integration.rubi_5_3_4_r100	*	-	-	sufficient	
+integration.rubi_1_2_1_1_r13	all	Or[IntegerQ[p], Defined[Log[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]]]]; NeQ[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant -b^2/c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_1_r13	follows	Or[IntegerQ[p], Defined[Log[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_1_r13	added	Or[IntegerQ[p], Defined[Log[Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_1_r13	*	-	-	sufficient	
+integration.rubi_1_2_1_9_p_r2	all	EqQ[Add[Multiply[c, d], Multiply[-1, a, f]], 0]; EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]; NeQ[Multiply[a, Power[d, -1]], 0]; Or[NeQ[c, 0], NeQ[b, 0]]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_1_2_1_9_p_r2	follows	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_9_p_r2	added	Or[IntegerQ[p], Defined[Log[Multiply[a, Power[d, -1]]]]]	has no value	-	
+integration.rubi_1_2_1_9_p_r2	*	-	-	sufficient	
+integration.source_4_1_1_1_r26	all	Defined[Log[Add[a, b]]]; NeQ[Add[a, b], 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a + b out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.source_4_1_1_1_r26	follows	Defined[Log[Add[a, b]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.source_4_1_1_1_r26	added	Defined[Log[Add[a, b]]]	has no value	-	
+integration.source_4_1_1_1_r26	*	-	-	sufficient	
+integration.source_4_1_2_1_r74	all	Defined[Log[Add[c, d]]]; NeQ[Add[c, d], 0]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant c + d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.source_4_1_2_1_r74	follows	Defined[Log[Add[c, d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.source_4_1_2_1_r74	added	Defined[Log[Add[c, d]]]	has no value	-	
+integration.source_4_1_2_1_r74	*	-	-	sufficient	
+integration.source_4_1_2_2_r74	all	Defined[Log[d]]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.source_4_1_2_2_r74	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.source_4_1_2_2_r74	added	Defined[Log[d]]	has no value	-	
+integration.source_4_1_2_2_r74	*	-	-	sufficient	
+integration.source_4_1_2_2_r75	all	Defined[Log[g]]; NeQ[g, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant g out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.source_4_1_2_2_r75	follows	Defined[Log[g]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.source_4_1_2_2_r75	added	Defined[Log[g]]	has no value	-	
+integration.source_4_1_2_2_r75	*	-	-	sufficient	
+integration.source_4_1_7_r13	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.source_4_1_7_r13	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.source_4_1_7_r13	added	Defined[Log[a]]	has no value	-	
+integration.source_4_1_7_r13	*	-	-	sufficient	
+integration.rubi_4_1_9_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r3	*	-	-	sufficient	
+integration.rubi_4_1_9_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r4	*	-	-	sufficient	
+integration.rubi_4_1_9_r7	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r7	*	-	-	sufficient	
+integration.rubi_4_1_9_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r8	*	-	-	sufficient	
+integration.rubi_4_1_9_r13	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r13	*	-	-	sufficient	
+integration.rubi_4_1_9_r14	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r14	*	-	-	sufficient	
+integration.rubi_4_1_9_r19	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r19	*	-	-	sufficient	
+integration.rubi_4_1_9_r20	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r20	*	-	-	sufficient	
+integration.rubi_4_1_9_r25	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r25	*	-	-	sufficient	
+integration.rubi_4_1_9_r26	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r26	*	-	-	sufficient	
+integration.rubi_4_1_9_r31	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r31	*	-	-	sufficient	
+integration.rubi_4_1_9_r32	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r32	*	-	-	sufficient	
+integration.rubi_4_3_9_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r3	*	-	-	sufficient	
+integration.rubi_4_3_9_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r4	*	-	-	sufficient	
+integration.rubi_4_3_9_r11	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r11	*	-	-	sufficient	
+integration.rubi_4_3_9_r12	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r12	*	-	-	sufficient	
+integration.rubi_4_3_9_r17	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r17	*	-	-	sufficient	
+integration.rubi_4_3_9_r18	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r18	*	-	-	sufficient	
+integration.rubi_4_3_9_r21	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r21	*	-	-	sufficient	
+integration.rubi_4_3_9_r22	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r22	*	-	-	sufficient	
+integration.rubi_4_5_9_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r3	*	-	-	sufficient	
+integration.rubi_4_5_9_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r4	*	-	-	sufficient	
+integration.rubi_4_5_9_r7	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r7	*	-	-	sufficient	
+integration.rubi_4_5_9_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r8	*	-	-	sufficient	
+integration.rubi_4_5_9_r13	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r13	*	-	-	sufficient	
+integration.rubi_4_5_9_r14	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r14	*	-	-	sufficient	
+integration.release4173_1_1_1_1_r29	all	-	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_1_r29	*	-	-	sufficient	
+integration.release4173_1_1_1_1_r38	all	-	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_1_r38	*	-	-	sufficient	
+integration.rubi_1_1_3_1_r1	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_1_r1	*	-	-	sufficient	
+integration.release4173_1_1_3_4_r80	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_3_4_r80	*	-	-	sufficient	
+integration.rubi_1_1_3_4_r70	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r70	*	-	-	sufficient	
+integration.rubi_1_1_3_6_r2	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r2	*	-	-	sufficient	
+integration.rubi_1_1_4_1_r12	all	NeQ[Add[n, Multiply[-1, j]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_1_r12	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r97	all	EqQ[mn2, Multiply[-2, n]]; NeQ[Multiply[2, n], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r97	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_2_3_4_r97	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r98	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r98	*	-	-	sufficient	
+integration.rubi_1_3_3_r16	all	NeQ[Add[s, Multiply[-1, r]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_3_r16	*	-	-	sufficient	
+integration.rubi_3_1_2_r12	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_3_1_2_r12	*	-	-	sufficient	
+integration.release4173_1_1_1_1_r39	all	-	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_1_r39	*	-	-	sufficient	
+integration.rubi_9_1_r14	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_9_1_r14	*	-	-	sufficient	
+integration.rubi_1_1_2_3_r19	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_3_r19	*	-	-	sufficient	
+integration.rubi_1_1_2_6_r2	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_6_r2	*	-	-	sufficient	
+integration.release4173_1_1_3_3_r73	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_3_3_r73	*	-	-	sufficient	
+integration.rubi_1_1_3_3_r57	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_3_r57	*	-	-	sufficient	
+integration.rubi_1_1_3_5_r43	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_5_r43	*	-	-	sufficient	
+integration.rubi_1_1_3_6_r31	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r31	*	-	-	sufficient	
+integration.rubi_1_1_4_2_r20	all	NeQ[Add[n, Multiply[-1, j]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_2_r20	*	-	-	sufficient	
+integration.rubi_1_1_4_3_r9	all	EqQ[jn, Add[j, n]]; NeQ[n, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_3_r9	*	-	-	sufficient	
+integration.release4173_1_2_1_2_r41	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r41	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r47	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r47	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r146	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r146	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r43	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r43	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r107	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r107	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r27	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r27	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r4	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r4	*	-	-	sufficient	
+integration.rubi_1_2_2_4_r75	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r75	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r10	all	EqQ[n2, Multiply[2, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r10	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r43	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r43	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r44	all	EqQ[n2, Multiply[-2, mn]]; NeQ[Multiply[-1, mn], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r44	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r46	all	EqQ[mn2, Multiply[-2, n]]; NeQ[Multiply[2, n], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r46	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_2_3_3_r46	*	-	-	sufficient	
+integration.release4173_1_2_3_4_r95	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_3_4_r95	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r94	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r94	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r95	all	EqQ[n2, Multiply[-2, mn]]; NeQ[Multiply[-1, mn], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r95	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r85	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r85	*	-	-	sufficient	
+integration.rubi_7_3_3_r38	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r38	*	-	-	sufficient	
+integration.rubi_7_3_3_r12	all	EqQ[Add[Power[c, 2], Multiply[-1, Power[a, 2], Power[d, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r12	*	-	-	sufficient	
+integration.release4173_7_3_6_r39	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_7_3_6_r39	*	-	-	sufficient	
+integration.release4173_7_3_6_r40	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_7_3_6_r40	*	-	-	sufficient	
+integration.rubi_9_4_r12	all	NeQ[Multiply[-1, n], 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_9_4_r12	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_9_4_r12	*	-	-	sufficient	
+integration.rubi_1_3_3_r47	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_3_r47	*	-	-	sufficient	
+integration.rubi_1_4_3_r105	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_4_3_r105	*	-	-	sufficient	
+integration.rubi_7_3_3_r37	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r37	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r6	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r6	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r11	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r11	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r13	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r13	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r2	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r2	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r3	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r3	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r5	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r5	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r6	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r6	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r7	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r7	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r15	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r15	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r17	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r17	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r101	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r101	*	-	-	sufficient	
+integration.rubi_1_2_4_1_r3	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r3	*	-	-	sufficient	
+integration.rubi_1_2_4_1_r5	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r5	*	-	-	sufficient	
+integration.rubi_1_2_4_1_r8	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r8	*	-	-	sufficient	
+integration.rubi_1_2_4_2_r20	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_2_r20	*	-	-	sufficient	
+integration.rubi_1_2_3_1_r9	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_1_r9	*	-	-	sufficient	
+integration.rubi_1_2_3_2_r27	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r27	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r45	all	EqQ[mn, Multiply[-1, n]]; EqQ[mn2, Multiply[2, mn]]; NeQ[n, 0]; Or[NeQ[b, 0], NeQ[a, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r45	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r48	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r48	*	-	-	sufficient	
+integration.rubi_1_2_4_4_r9	all	EqQ[q, Add[k, Multiply[-1, j]]]; EqQ[n, Add[Multiply[2, k], Multiply[-1, j]]]; NeQ[Add[k, Multiply[-1, j]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_4_r9	*	-	-	sufficient	
+integration.rubi_1_2_4_2_r4	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_2_r4	*	-	-	sufficient	
 integration.rubi_2_3_r13	all	EqQ[m, Add[n, Multiply[-1, 1]]]; EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	The formula also holds for m = 0.
 integration.rubi_2_3_r13	*	-	exact	exact	
 integration.rubi_2_3_r15	all	EqQ[n, Multiply[2, Add[m, 1]]]; NeQ[d, 0]; NeQ[m, -1]	-	-	The formula also holds for b = 0 and for F = 1.

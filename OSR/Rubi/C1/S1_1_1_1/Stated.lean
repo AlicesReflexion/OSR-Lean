@@ -216,23 +216,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-def rule29 : CRule where
-  id := "integration.release4173_1_1_1_1_r29"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:29"
-  x := "x"
-  shape := .antiderivRec
-  body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.var "p")) (.pow (.pow (.var "x") (.app2 .mul (.var "n") (.var "p"))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "p")))))]
-  conditions := [.ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
-  independent := ["a", "m", "n", "p"]
-  priority := 200022
-  description := "Rubi 4.17.3.0 1.1.1.1 #29"
-  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#29", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
-
 def rule34 : CRule where
   id := "integration.release4173_1_1_1_1_r34"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:34"
@@ -279,29 +262,6 @@ def rule35 : CRule where
   priority := 200028
   description := "Rubi 4.17.3.0 1.1.1.1 #35"
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#35", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
-
-def rule38 : CRule where
-  id := "integration.release4173_1_1_1_1_r38"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:38"
-  x := "x"
-  shape := .antiderivRec
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.var "p"))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "q"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "k"))) (.var "r")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.var "p")) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "q"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "k"))) (.var "r"))) (.pow (.pow (.var "x") (.app2 .add (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.app2 .mul (.var "n") (.var "q"))) (.app2 .mul (.var "k") (.var "r")))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.var "u") (.pow (.var "x") (.app2 .add (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.app2 .mul (.var "n") (.var "q"))) (.app2 .mul (.var "k") (.var "r"))))))]
-  conditions := [.ne (.var "u") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "k") (.int 0),
-    .ne (.var "r") (.int 0)]
-  independent := ["a", "b", "c", "k", "m", "n", "p", "q", "r", "u"]
-  priority := 200031
-  description := "Rubi 4.17.3.0 1.1.1.1 #38"
-  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#38", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
 end
 

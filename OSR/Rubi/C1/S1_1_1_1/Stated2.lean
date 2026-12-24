@@ -54,48 +54,6 @@ def rule36 : CRule where
 /-- The heads `rule36` uses, with their registered meanings. -/
 noncomputable def rule36.heads : List OSR.HeadSem := []
 
-/-- Rubi 4.17.3.0 1.1.1.1 #39 -/
-def rule39 : CRule where
-  id := "integration.release4173_1_1_1_1_r39"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:39"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.var "p"))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "q")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.fn "k" (.args [(.var "p")]))) (.pow (.var "b") (.fn "k1" (.args [(.var "q")])))) (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "m"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "q")])))))) (.pow (.pow (.var "x") (.app2 .add (.app2 .mul (.var "m") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.app2 .mul (.var "n") (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "q")]))))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.app2 .mul (.var "n") (.var "q"))))))]
-  independent := ["a", "m", "p", "b", "n", "q"]
-  conditions := [.int (.fn "k" (.args [(.var "p")])),
-    .int (.fn "k1" (.args [(.var "q")])),
-    .ne (.var "a") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0)]
-  priority := 200032
-  description := "Rubi 4.17.3.0 1.1.1.1 #39"
-  provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m#39"
-
-/-- The heads `rule39` uses, with their registered meanings. -/
-noncomputable def rule39.heads : List OSR.HeadSem := []
-
-/-- RUBI 9.1 #14 -/
-def rule40 : CRule where
-  id := "integration.rubi_9_1_r14"; legacyId := some "rubi:9 Miscellaneous/9.1 Integrand simplification rules:14"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.var "m")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .mul (.var "n") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.var "m") (.var "n")))))]
-  independent := ["a", "n", "m"]
-  conditions := [.nint (.var "m"),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "a") (.int 0),
-    .ne (.var "n") (.int 0)]
-  priority := 200033
-  description := "RUBI 9.1 #14"
-  provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:14" "9 Miscellaneous/9.1 Integrand simplification rules.m#14"
-
-/-- The heads `rule40` uses, with their registered meanings. -/
-noncomputable def rule40.heads : List OSR.HeadSem := []
-
 end
 
 end OSR.Rubi.S1_1_1_1

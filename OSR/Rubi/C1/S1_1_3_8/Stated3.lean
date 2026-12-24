@@ -92,30 +92,6 @@ def rule6 : CRule where
 /-- The heads `rule6` uses, with their registered meanings. -/
 noncomputable def rule6.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
 
-/-- RUBI 1.1.3.8 #6 -/
-def rule7 : CRule where
-  id := "integration.rubi_1_1_3_8_r6"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:6"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m")) (.fn "Pq" (.args [(.pow (.var "x") (.var "n"))]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "c") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.fn "Pq" (.args [(.pow (.var "x") (.var "n"))]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))))]
-  independent := ["c", "m", "n", "a", "b", "p"]
-  conditions := [.int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "c") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .int (.fn "k" (.args [(.var "m")]))]
-  priority := 201389
-  description := "RUBI 1.1.3.8 #6"
-  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:6" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#6"
-
-/-- The heads `rule7` uses, with their registered meanings. -/
-noncomputable def rule7.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
-
 /-- RUBI 1.1.3.8 #31 -/
 def rule10 : CRule where
   id := "integration.rubi_1_1_3_8_r31"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:31"
@@ -337,30 +313,6 @@ def rule26 : CRule where
 
 /-- The heads `rule26` uses, with their registered meanings. -/
 noncomputable def rule26.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
-
-/-- RUBI 1.1.3.8 #13 -/
-def rule27 : CRule where
-  id := "integration.rubi_1_1_3_8_r13"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:13"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m")) (.fn "Pq" (.args [(.pow (.var "x") (.var "n"))]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "c") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.fn "Pq" (.args [(.pow (.var "x") (.var "n"))]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p"))))]
-  independent := ["c", "m", "n", "a", "b", "p"]
-  conditions := [.int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))),
-    .nint (.var "n"),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "c") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .int (.fn "k" (.args [(.var "m")]))]
-  priority := 201408
-  description := "RUBI 1.1.3.8 #13"
-  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:13" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#13"
-
-/-- The heads `rule27` uses, with their registered meanings. -/
-noncomputable def rule27.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
 
 /-- RUBI 1.1.3.8 #14 -/
 def rule28 : CRule where

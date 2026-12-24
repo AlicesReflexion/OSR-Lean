@@ -124,10 +124,14 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocalFactor.lean) | Substitutions with a factor that is constant only near each point. |
 | [`LocallyConstantBases.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantBases.lean) | Locally constant factors with several new bases. |
 | [`LocallyConstantFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantFactor.lean) | Locally constant factors: rules `∫ F = C(x) ∫ H`. |
+| [`LocallyConstantMonomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantMonomials.lean) | Powers of `x` with sums of exponents. |
 | [`LocallyConstantOffCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantOffCut.lean) | Locally constant factors off a branch cut. |
+| [`LocallyConstantQuotients.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantQuotients.lean) | A power of a square or a product, divided by the powers of its factors. |
+| [`LocallyConstantRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantRatios.lean) | A power divided by the power of a constant multiple of its base. |
 | [`LocallyConstantScale.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantScale.lean) | Locally constant factors: a constant taken out of a base. |
 | [`LocallyConstantSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantSlope.lean) | The logarithmic derivative of a product of powers, as an expression. |
 | [`LocallyConstantSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantSquares.lean) | Factors of perfect squares and of products. |
+| [`LocallyConstantTrigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantTrigonometric.lean) | Trigonometric bases vary. |
 | [`LogAbs.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogAbs.lean) | `ln\|v\|` over ℝ. |
 | [`LogIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogIntegral.lean) | Lemmas for the rules with `LogIntegral`. |
 | [`LogarithmDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmDerivatives.lean) | Derivatives over ℝ of `ln \|u\|` for the rules with inverse functions. |
