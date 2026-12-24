@@ -157,14 +157,8 @@ def rule9 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.app1 .sec (.var "x"))) (.app1 .tan (.var "x"))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.app2 .mul (.var "f") (.app1 .sec (.var "x")))) (.var "m"))))]
   substs := [("I1", (.app1 .arccos (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0),
+    .or (.int (.var "m")) (.gt (.var "d") (.int 0))]
   priority := 206576
   description := "RUBI 5.5.2 #9"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:9" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#9"
@@ -178,14 +172,8 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.app1 .csc (.var "x"))) (.app1 .cot (.var "x"))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.app2 .mul (.var "f") (.app1 .csc (.var "x")))) (.var "m"))))]
   substs := [("I1", (.app1 .arcsin (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0),
+    .or (.int (.var "m")) (.gt (.var "d") (.int 0))]
   priority := 206577
   description := "RUBI 5.5.2 #10"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant:10" "5 Inverse trig functions/5.5 Inverse secant/5.5.2 Miscellaneous inverse secant.m#10"

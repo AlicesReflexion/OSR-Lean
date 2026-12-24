@@ -49,10 +49,6 @@ def rule3 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .sec (.var "x"))) (.app1 .tan (.var "x"))))]
   substs := [("I1", (.app1 .arccos (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
   priority := 206528
   description := "RUBI 5.5.1 #3"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:3" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#3"
@@ -66,10 +62,6 @@ def rule4 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .csc (.var "x"))) (.app1 .cot (.var "x"))))]
   substs := [("I1", (.app1 .arcsin (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
   priority := 206529
   description := "RUBI 5.5.1 #4"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:4" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#4"
@@ -139,13 +131,7 @@ def rule9 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app1 .sec (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.app1 .tan (.var "x"))))]
   substs := [("I1", (.app1 .arccos (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["m", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .int (.var "m"),
-    .or (.gt (.var "n") (.int 0)) (.gt (.int (-1)) (.var "m")),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 206534
   description := "RUBI 5.5.1 #9"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:9" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#9"
@@ -159,13 +145,7 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app1 .csc (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.app1 .cot (.var "x"))))]
   substs := [("I1", (.app1 .arcsin (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["m", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .int (.var "m"),
-    .or (.gt (.var "n") (.int 0)) (.gt (.int (-1)) (.var "m")),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 206535
   description := "RUBI 5.5.1 #10"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:10" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#10"
@@ -213,13 +193,7 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 206542
   description := "RUBI 5.5.1 #15"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:15" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#15"
@@ -233,13 +207,7 @@ def rule18 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 206543
   description := "RUBI 5.5.1 #16"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:16" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#16"
@@ -297,15 +265,8 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
   priority := 206546
   description := "RUBI 5.5.1 #19"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:19" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#19"
@@ -319,15 +280,8 @@ def rule22 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
   priority := 206547
   description := "RUBI 5.5.1 #20"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:20" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#20"
@@ -340,11 +294,8 @@ def rule23 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.var "x")) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.app2 .root (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2))) (.int 2))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .mul (.var "x") (.app2 .root (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2))) (.app2 .mul (.int (-1)) (.int 1))) (.int 2))) (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c"]
-  conditions := [.ne (.var "p") (.int (-1)),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "p") (.int 1)) (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 206548
   description := "RUBI 5.5.1 #21"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:21" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#21"
@@ -357,11 +308,8 @@ def rule24 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "x")) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.app2 .root (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2))) (.int 2))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .mul (.var "x") (.app2 .root (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2))) (.app2 .mul (.int (-1)) (.int 1))) (.int 2))) (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c"]
-  conditions := [.ne (.var "p") (.int (-1)),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "p") (.int 1)) (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 206549
   description := "RUBI 5.5.1 #22"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:22" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#22"
@@ -375,15 +323,7 @@ def rule27 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "m"),
-    .int (.var "p"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 206552
   description := "RUBI 5.5.1 #23"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:23" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#23"
@@ -397,15 +337,7 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "m"),
-    .int (.var "p"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 206553
   description := "RUBI 5.5.1 #24"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:24" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#24"
@@ -419,17 +351,8 @@ def rule29 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .gt (.var "e") (.int 0),
-    .gt (.int 0) (.var "d"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
   priority := 206554
   description := "RUBI 5.5.1 #25"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:25" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#25"
@@ -443,17 +366,8 @@ def rule30 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .gt (.var "e") (.int 0),
-    .gt (.int 0) (.var "d"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
   priority := 206555
   description := "RUBI 5.5.1 #26"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:26" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#26"
@@ -467,17 +381,8 @@ def rule31 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
   priority := 206556
   description := "RUBI 5.5.1 #27"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:27" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#27"
@@ -491,17 +396,8 @@ def rule32 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
   priority := 206557
   description := "RUBI 5.5.1 #28"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:28" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#28"
