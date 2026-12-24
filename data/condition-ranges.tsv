@@ -5950,3 +5950,36 @@ integration.release4173_7_5_1_r33	*	-	sufficient	sufficient
 integration.rubi_7_5_1_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_5_1_r35	all	-	-	-	RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
 integration.rubi_7_5_1_r35	*	-	sufficient	sufficient	
+integration.rubi_7_5_2_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r1	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The result divides by d; c can be 0.
+integration.rubi_7_5_2_r1	*	-	exact	exact	
+integration.rubi_7_5_2_r17	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r17	all	-	-	-	RUBI's tests only choose between rules. The integrand has no value for a = 0. Over ℝ the variant _real_form has ln|x|.
+integration.rubi_7_5_2_r17	*	-	-	exact	
+integration.rubi_7_5_2_r18	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r18	all	NeQ[p, 0]	-	-	RUBI's tests only choose between rules. The integrand has no value for a = 0. For p = 0 the integrand is constant, and the formula can hold.
+integration.rubi_7_5_2_r18	*	-	sufficient	sufficient	
+integration.rubi_7_5_2_r22	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r22	all	NeQ[p, 0]	-	-	RUBI's tests only choose between rules. The integrand has no value for a = 0, and the result divides by p.
+integration.rubi_7_5_2_r22	*	-	exact	exact	
+integration.rubi_7_5_2_r23	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r23	all	NeQ[Add[m, 1], 0]; NeQ[p, 0]	-	-	RUBI's tests only choose between rules. The integrand has no value for a = 0, and the result divides by m + 1. For p = 0 the formula can hold.
+integration.rubi_7_5_2_r23	*	-	sufficient	sufficient	
+integration.rubi_7_5_2_r33	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r33	all	NeQ[Add[m, 1], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The result divides by d and m + 1.
+integration.rubi_7_5_2_r33	*	-	sufficient	sufficient	
+integration.rubi_7_5_2_r34	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r34	all	NeQ[Add[m, 1], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The result divides by d and m + 1.
+integration.rubi_7_5_2_r34	*	-	sufficient	sufficient	
+integration.release4173_7_5_2_r37	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_5_2_r37	all	-	-	-	RUBI's tests only choose between rules. The rule is integration by parts and holds with any antiderivative of v.
+integration.release4173_7_5_2_r37	*	-	sufficient	sufficient	
+integration.release4173_7_5_2_r38	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_5_2_r38	all	-	-	-	RUBI's tests only choose between rules. The rule is integration by parts and holds with any antiderivative of v.
+integration.release4173_7_5_2_r38	*	-	sufficient	sufficient	
+integration.rubi_7_5_2_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r35	all	-	-	-	RUBI's tests only choose between rules. The rule is integration by parts and holds with any antiderivative of v.
+integration.rubi_7_5_2_r35	*	-	sufficient	sufficient	
+integration.rubi_7_5_2_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_2_r36	all	-	-	-	RUBI's tests only choose between rules. The rule is integration by parts and holds with any antiderivative of v.
+integration.rubi_7_5_2_r36	*	-	sufficient	sufficient	

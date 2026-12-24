@@ -26,7 +26,7 @@ def rule37 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := []
   priority := 207775
   description := "Rubi 4.17.3.0 7.5.2 #37"
   provenance := release "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#37"
@@ -43,7 +43,7 @@ def rule38 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.int (-1)) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := []
   priority := 207776
   description := "Rubi 4.17.3.0 7.5.2 #38"
   provenance := release "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#38"
@@ -60,7 +60,7 @@ def listRule35 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := []
   priority := 207777
   description := "RUBI 7.5.2 #35"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:35" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#35"
@@ -77,7 +77,7 @@ def listRule36 : CRule where
   integrals := [("I1", (.fn "v" (.args [(.var "x")]))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app2 .root (.app2 .add (.int (-1)) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [(.var "x")])) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b"]
-  conditions := [.ne (.var "b") (.int 0)]
+  conditions := []
   priority := 207778
   description := "RUBI 7.5.2 #36"
   provenance := migratedList "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:36" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#36"

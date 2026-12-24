@@ -1471,6 +1471,8 @@ BRANCH_CUTS = {
         (_534, 99, "Multiply[c, x]"), (_534, 101, "Power[Multiply[c, x], -1]"),
         (_534, 102, "Power[Multiply[c, x], -1]"),
         (f"{_5_3}5.3.6 Exponentials of inverse tangent", 62, "Power[Multiply[a, x], -1]"))},
+    "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:17":
+        ([], ["x"], _LN_X),
     **{rule: ([], ["Multiply[-1, Power[c, 2], Power[x, 2]]"],
               "the result contains √(-c^2 x^2), which has no value where c x is a real number other than 0.",
               _NO_ROOT + " For real c and x this is everywhere, so over ℝ the formula as RUBI writes it has no value.")
