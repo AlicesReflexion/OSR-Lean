@@ -431,6 +431,15 @@ BRANCH_CUTS = {
         ([], ["Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]"],
          "the result contains the root of a + b x^(n - q) + c x^(2 (n - q)), which has no value where this term is a "
          "negative real number.", _NO_ROOT),
+    "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:15": (
+        [], ["Multiply[Add[u0, Multiply[u1, x]], Power[Add[v0, Multiply[v1, x]], -1]]"],
+        "the new integral contains (u/v)^n, which has no value where u/v is a negative real number, unless n is an "
+        "integer.", " The integrand has a value there."),
+    "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:50": (
+        [], ["Add[e, Multiply[f, x]]"],
+        "the new integral contains (e + f x)^(m n), which has no value where e + f x is a negative real number, unless "
+        "m n is an integer.", " The integrand can have a value there. Over ℝ these points are an interval, and the variant "
+        "for ℝ has a condition on m and n instead."),
     "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:42": (
         [], ["Add[a, Multiply[b, Power[x, Add[s, Multiply[-1, r]]]]]"],
         "the result and the new integral contain powers of a + b x^(s - r), which have no value where this term is a "
