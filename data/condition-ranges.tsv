@@ -5252,3 +5252,66 @@ integration.rubi_5_1_3_r17	*	-	sufficient	sufficient
 integration.rubi_5_1_3_r18	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_5_1_3_r18	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. The exponents can be any numbers.
 integration.rubi_5_1_3_r18	*	-	sufficient	sufficient	
+integration.rubi_5_3_2_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_2_r1	all	-	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and holds for every a, b, and c for which the integrand has a value.
+integration.rubi_5_3_2_r1	*	-	-	exact	
+integration.rubi_5_3_2_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_2_r2	all	-	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and holds for every a, b, and c for which the integrand has a value.
+integration.rubi_5_3_2_r2	*	-	-	exact	
+integration.rubi_5_3_2_r3	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_2_r3	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number. For c = 0 the argument of arctanh is -1, where it has no value.
+integration.rubi_5_3_2_r3	*	-	-	sufficient	
+integration.rubi_5_3_2_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_2_r4	all	-	-	-	RUBI's tests only choose between rules. The exponent p can be any number.
+integration.rubi_5_3_2_r4	*	-	-	exact	
+integration.release4173_5_3_2_r7	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_2_r7	all	NeQ[Add[m, 1], 0]; Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]]	-	-	RUBI's tests only choose between rules. The formula holds for all m ≠ -1, n, and p. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_2_r7	*	-	sufficient	sufficient	
+integration.release4173_5_3_2_r8	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_2_r8	all	NeQ[Add[m, 1], 0]; Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]]	-	-	RUBI's tests only choose between rules. The formula holds for all m ≠ -1, n, and p. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_2_r8	*	-	sufficient	sufficient	
+integration.release4173_5_3_1_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_1_r1	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]]	-	-	RUBI's tests only choose between rules. The formula holds for all n and p. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_1_r1	*	-	sufficient	sufficient	
+integration.release4173_5_3_1_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_1_r2	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]]	-	-	RUBI's tests only choose between rules. The formula holds for all n and p. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_1_r2	*	-	sufficient	sufficient	
+integration.rubi_5_3_2_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_2_r11	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_2_r11	*	-	-	sufficient	
+integration.rubi_5_3_1_r3	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_1_r3	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_1_r3	*	-	-	sufficient	
+integration.rubi_5_3_2_r12	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_2_r12	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_2_r12	*	-	-	sufficient	
+integration.rubi_5_3_1_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_1_r4	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_1_r4	*	-	-	sufficient	
+integration.release4173_5_3_2_r16	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_2_r16	all	-	-	-	RUBI's tests only choose between rules. The rule only writes 1/(c x^n) as x^(-n)/c.
+integration.release4173_5_3_2_r16	*	-	exact	exact	
+integration.rubi_5_3_3_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_3_r1	all	EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number.
+integration.rubi_5_3_3_r1	*	-	-	sufficient	
+integration.rubi_5_3_3_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_3_r2	all	EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number.
+integration.rubi_5_3_3_r2	*	-	-	sufficient	
+integration.rubi_5_3_3_r3	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_3_r3	all	NeQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. For c^2 d^2 + e^2 = 0 the two logarithms in the result have the factor 1/(c d + i e) or the argument is constant.
+integration.rubi_5_3_3_r3	*	-	-	sufficient	
+integration.rubi_5_3_3_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_3_r4	all	NeQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. For c^2 d^2 + e^2 = 0 the two logarithms in the result have the factor 1/(c d + i e) or the argument is constant.
+integration.rubi_5_3_3_r4	*	-	-	sufficient	
+integration.rubi_5_3_3_r17	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_3_r17	all	-	-	-	RUBI's tests only choose between rules. The rule only leaves the integral as it is, for a later rule or as an unknown integral.
+integration.rubi_5_3_3_r17	*	-	exact	exact	
+integration.rubi_5_3_3_r18	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_3_r18	all	-	-	-	RUBI's tests only choose between rules. The rule only leaves the integral as it is, for a later rule or as an unknown integral.
+integration.rubi_5_3_3_r18	*	-	exact	exact	
+integration.rubi_5_3_5_r13	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_5_r13	all	Or[NeQ[b, 0], GtQ[Add[1, Power[a, 2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and n can be any number. With b = 0 the argument of the arctangent is constant, and the condition says that this constant is off its branch cut. It is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_5_r13	*	-	-	sufficient	
+integration.rubi_5_3_5_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_5_r14	all	Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and n can be any number. With b = 0 the argument of the arctangent is constant, and the condition says that this constant is off its branch cut. It is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_5_r14	*	-	-	sufficient	

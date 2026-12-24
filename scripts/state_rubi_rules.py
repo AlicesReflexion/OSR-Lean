@@ -664,6 +664,8 @@ _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
          "ProductLog[a x^n] is a negative real number, although the integrand has a value there.")
+_TWO_LINEAR = ("Multiply[2, c, Add[d, Multiply[e, x]], "
+               "Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
 BRANCH_CUTS = {
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
@@ -1492,6 +1494,30 @@ BRANCH_CUTS = {
     **{f"rubi:{_534}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for n, z in (
         (39, _CX), (40, _CX_INVERSE), (128, "Multiply[a, x]"), (129, "Power[Multiply[a, x], -1]"), (130, _CXN),
         (131, f"Power[{_CXN}, -1]"))},
+    **{f"rubi:{path}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for path, n, z in (
+        (_532, 11, _CXN), (_532, 12, f"Power[{_CXN}, -1]"), (f"{_5_3}5.3.1 (a+b arctan(c x^n))^p", 3, _CXN),
+        (f"{_5_3}5.3.1 (a+b arctan(c x^n))^p", 4, f"Power[{_CXN}, -1]"),
+        (f"{_5_3}5.3.5 u (a+b arctan(c+d x))^p", 13, _ABX), (f"{_5_3}5.3.5 u (a+b arctan(c+d x))^p", 14, f"Power[{_ABX}, -1]"))},
+    **{f"rubi:{_532}:{n}": ([], ["x", f"Add[1, Multiply[-1, ImaginaryI, {z}]]"],
+                            "the result contains a ln(x), which jumps by 2 pi i a where x is a negative real number; and " + _ARCTAN_AS_LOGS,
+                            _ARCTAN_AS_LOGS_NOTE + " The first exclusion is needed only for a ≠ 0.") for n, z in ((1, _CX), (2, _CX_INVERSE))},
+    **{f"rubi:{_532}:{n}": ([], [square, cut],
+                            f"arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there; and the result "
+                            f"contains arctanh({y}), which has no value where {z} is a negative real number, although the integrand has a "
+                            "value there.", _JUMPS_BY_PI) for n, square, cut, y, z in (
+        (3, _SQUARE, "Multiply[ImaginaryI, c, x]", "1 - 2/(1 + i c x)", "i c x"),
+        (4, _SQUARE_INVERSE, "Multiply[-1, ImaginaryI, c, x]", "1/(1 - 2/(1 + i c x))", "-i c x"))},
+    **{rule: ([], [f"Add[1, Power[{w}, 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI) for rule, w in (
+        (f"rubi@{RELEASE}:{_532}.m:7", _CXN), (f"rubi@{RELEASE}:{_532}.m:8", f"Power[{_CXN}, -1]"),
+        (f"rubi@{RELEASE}:{_5_3}5.3.1 (a+b arctan(c x^n))^p.m:1", _CXN),
+        (f"rubi@{RELEASE}:{_5_3}5.3.1 (a+b arctan(c x^n))^p.m:2", f"Power[{_CXN}, -1]"))},
+    f"rubi:{_533}:1": ([], [_SQUARE], _ARCTAN_CUT, _JUMPS_BY_PI + " The logarithm in the result has no other jump: where its argument "
+                       "is a negative real number, c x is on the cut of the arctangent."),
+    f"rubi:{_533}:2": ([], ["Multiply[2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]", _SQUARE_INVERSE], _ARCTAN_LN_CUT,
+                       _LN_JUMP + _JUMPS_BY_PI),
+    f"rubi:{_533}:3": ([], [_SQUARE, _TWO_LINEAR], _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI),
+    f"rubi:{_533}:4": ([], [_SQUARE_INVERSE, "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]", _TWO_LINEAR],
+                       _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI),
     **{rule: ([], ["Add[2, Multiply[-2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]]", square], _ARCTAN_LN_CUT,
               _LN_JUMP + _JUMPS_BY_PI)
        for rule, square in ((f"rubi:{_534}:3", _SQUARE), (f"rubi@{RELEASE}:{_534}.m:4", _SQUARE_INVERSE))},
