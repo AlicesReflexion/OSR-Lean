@@ -138,7 +138,7 @@ Where helpers go instead:
 - The resident checker counts as one resident process. Stop it
   (`just check-file --stop`) when you are done.
 - Never run `just check` (a kernel replay of every module), a full
-  `lake build`, or `just export --full` unless the person asks.
+  `lake build`, or `just export` unless the person asks.
 
 ## 6. The order of work for one rule
 

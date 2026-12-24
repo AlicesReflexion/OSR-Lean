@@ -69,17 +69,17 @@ check-mine *options:
 verify-changed base="sharom/main" *options:
 	python3 scripts/verify_changed.py {{base}} {{options}}
 
-# Audit proofs and export the interchange JSON: `just export [OUT] [--full]`, OUT
-# defaulting to `generated`.  Sections unchanged since the last export come from
-# the cache in .lake/export-cache; `--full` audits and exports everything anew.
+# Audit every proof and export the interchange JSON: `just export [OUT]`, OUT
+# defaulting to `generated`.
 export *args:
 	python3 scripts/export.py {{args}}
 
-# Export in full and incrementally, and require byte-identical output.
+# Export with the compiled and with the interpreted text code (OSRText), and
+# require byte-identical output.
 determinism:
 	rm -rf /tmp/osr-a /tmp/osr-b
-	just export /tmp/osr-a --full
-	just export /tmp/osr-b
+	just export /tmp/osr-a
+	just export /tmp/osr-b --interpreted
 	diff -r /tmp/osr-a /tmp/osr-b
 
 # Validate the generated JSON against the interchange schema (jsonschema-rs,
