@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `dce9342d`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `bd783ee9`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -285,22 +285,13 @@ Generated from the status at `dce9342d`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_4_3.Proofs4](units/C1.S1_4_3.Proofs4.md) | 1.4.3 Miscellaneous algebraic functions | 3 | 2 / 0 / 1 | open |
 | [C1.S1_4_3.Proofs5](units/C1.S1_4_3.Proofs5.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [C1.S1_4_3.Proofs6](units/C1.S1_4_3.Proofs6.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 1 / 0 | open |
-| [C2.S2_1.Proofs](units/C2.S2_1.Proofs.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
 | [C2.S2_1.Proofs3](units/C2.S2_1.Proofs3.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
-| [C2.S2_1.Proofs4](units/C2.S2_1.Proofs4.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
 | [C2.S2_1.Proofs5](units/C2.S2_1.Proofs5.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 1 / 0 / 0 | open |
-| [C2.S2_2.Proofs](units/C2.S2_2.Proofs.md) | 2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
-| [C2.S2_3.Proofs1](units/C2.S2_3.Proofs1.md) | 2.3 Miscellaneous exponentials | 9 | 6 / 3 / 0 | open |
 | [C2.S2_3.Proofs10](units/C2.S2_3.Proofs10.md) | 2.3 Miscellaneous exponentials | 2 | 0 / 0 / 2 | open |
-| [C2.S2_3.Proofs11](units/C2.S2_3.Proofs11.md) | 2.3 Miscellaneous exponentials | 6 | 1 / 3 / 2 | open |
+| [C2.S2_3.Proofs11](units/C2.S2_3.Proofs11.md) | 2.3 Miscellaneous exponentials | 4 | 1 / 1 / 2 | open |
 | [C2.S2_3.Proofs13](units/C2.S2_3.Proofs13.md) | 2.3 Miscellaneous exponentials | 2 | 2 / 0 / 0 | open |
-| [C2.S2_3.Proofs2](units/C2.S2_3.Proofs2.md) | 2.3 Miscellaneous exponentials | 3 | 1 / 1 / 1 | open |
-| [C2.S2_3.Proofs3](units/C2.S2_3.Proofs3.md) | 2.3 Miscellaneous exponentials | 1 | 0 / 1 / 0 | open |
-| [C2.S2_3.Proofs4](units/C2.S2_3.Proofs4.md) | 2.3 Miscellaneous exponentials | 8 | 2 / 5 / 1 | open |
-| [C2.S2_3.Proofs5](units/C2.S2_3.Proofs5.md) | 2.3 Miscellaneous exponentials | 6 | 3 / 3 / 0 | open |
-| [C2.S2_3.Proofs6](units/C2.S2_3.Proofs6.md) | 2.3 Miscellaneous exponentials | 3 | 0 / 3 / 0 | open |
+| [C2.S2_3.Proofs6](units/C2.S2_3.Proofs6.md) | 2.3 Miscellaneous exponentials | 1 | 0 / 1 / 0 | open |
 | [C2.S2_3.Proofs9](units/C2.S2_3.Proofs9.md) | 2.3 Miscellaneous exponentials | 3 | 0 / 3 / 0 | open |
-| [C2.S2_3.ProofsConstantFactor](units/C2.S2_3.ProofsConstantFactor.md) | 2.3 Miscellaneous exponentials | 1 | 0 / 1 / 0 | open |
 | [C3.S3_1_1.Proofs](units/C3.S3_1_1.Proofs.md) | 3.1.1 (a+b log(c x^n))^p | 2 | 0 / 2 / 0 | open |
 | [C3.S3_1_2.Proofs](units/C3.S3_1_2.Proofs.md) | 3.1.2 (d x)^m (a+b log(c x^n))^p | 2 | 1 / 1 / 0 | open |
 | [C3.S3_1_2.ProofsLocallyConstantFactor](units/C3.S3_1_2.ProofsLocallyConstantFactor.md) | 3.1.2 (d x)^m (a+b log(c x^n))^p | 1 | 1 / 0 / 0 | open |
