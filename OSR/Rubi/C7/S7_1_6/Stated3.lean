@@ -75,7 +75,7 @@ def rule8 : CRule where
 /-- The heads `rule8` uses, with their registered meanings. -/
 noncomputable def rule8.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.1.6 #8 for `b > 0`. -/
+/-- RUBI 7.1.6 #8 where the square root of `b` has a value and is not 0. -/
 def rule8_nondegenerate : CRule where
   id := "integration.rubi_7_1_6_r8_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:8"
   shape := .antideriv; x := "x"
@@ -86,7 +86,7 @@ def rule8_nondegenerate : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   priority := 207094
   description := "RUBI 7.1.6 #8"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:8" "7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine.m#8"
