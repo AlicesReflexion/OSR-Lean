@@ -5171,6 +5171,14 @@
 =5170	nonzero: RUBI's pattern cannot match with m = 0 or b = 0 or c = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions m ≠ 0, b ≠ 0, c ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
 =5171	conditions: RUBI's True; FractionQ[n] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
 =5172	branch cut left out: the result contains √(1 + c^2 x^2), which has no value where 1 + c^2 x^2 is a negative real number. The integrand has a value there. The result has none, so for the formula as RUBI writes it the range is exact.
+=5173	conditions: the variant has only the condition that m is an integer or d > 0. For d < 0 and m not an integer, x^m has no real value where (d x)^m has one. RUBI's tests on n and p only choose between rules.
+=5174	function metavariables: RUBI's u may depend on x; the variant states it as a function of x, so it covers every function, with every domain.
+=5175	conditions: the variant has b d = 2 a e, b^2 c = e (1 + a^2), and b ≠ 0 (which RUBI's pattern implies). RUBI's other tests only choose between rules.
+=5176	branch cut left out: over ℂ, the points where 1 + (a + b x)^2 is a negative real number. The result contains a power of it, which has no value there. They contain no open set (proved in Lean). For an integer p nothing need be left out.
+=5177	range: the statement has EqQ[e, Multiply[Power[c, 2], d]] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[p, 0]; Not[GtQ[d, 0]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The sign of d does not matter, and the exponent p can be any number.
+=5178	range: RUBI's test IGtQ[p, 1] is left out. The formula holds for every exponent p.
+=5179	range over ℝ: sufficient; not known to be necessary. For an integer n the denominator is 1, and the rule would return the same integral.
+=5180	range over ℂ: sufficient; not known to be necessary. For an integer n the denominator is 1, and the rule would return the same integral.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -8125,8 +8133,8 @@ integration.source_4_7_9_r69	=1248	=1261	=1249	=1226	real: proved under the sour
 integration.source_4_7_9_r70	=1248	=1261	=1249	=1226	real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S4_7_9.rule72_source_real).
 integration.source_5_1_2_r2	=1248	=1227	=474	=1226	=3184
 integration.source_5_1_4_r6	=1248	=1227	=474	=1226	=3182
-integration.source_5_3_4_r21	=2397	=2398	=3424	=5172	=13	=491
-integration.source_5_3_4_r87	=2397	=2398	=3424	=5172	=13	=491
+integration.source_5_3_4_r21	=2397	=2398	=5172	=13	=491	=5143	=5177	=4545	=4495
+integration.source_5_3_4_r87	=2397	=2398	=5172	=13	=491	=5143	=5177	=4545	=4495
 integration.source_5_3_7_r59	=1248	=1230	=1249	=1226	=1257
 integration.source_5_3_7_r61	=1248	=1230	=533	=1226	=1257
 integration.source_6_1_12_r5	=1248	=1268	=1249	=1226	=1264
@@ -11633,7 +11641,7 @@ integration.rubi_5_3_4_r7	=1650	=13	=2175	=93	=1664	=521	=4594
 integration.rubi_5_3_4_r8	=1650	=13	=2175	=93	=1664	=521	=4594
 integration.rubi_5_3_4_r20	=1650	=13	=1205	=71	=491	=3183
 integration.rubi_5_3_4_r22	=1650	=13	=71	=491	=4843	=4997	=4966	=4967	=4495
-integration.rubi_5_3_4_r25	=2397	=2398	=3182	=5162	=1663	=70
+integration.rubi_5_3_4_r25	=2397	=2398	=5162	=1663	=70	=5143	range: the statement has EqQ[e, Multiply[Power[c, 2], d]] and NeQ[c, 0] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For c = 0 the result has no value.	=4531	=4532
 integration.rubi_5_3_4_r26	=1650	=749	=1663	=70	=4594
 integration.rubi_5_3_4_r29	=1650	=13	=2177	=71	=1663	=70	=3182	=4594
 integration.rubi_5_3_4_r30	=1650	=13	=2177	=71	=1663	=70	=4594
@@ -15316,8 +15324,8 @@ integration.rubi_5_1_5_r37	=2397	=2417	=4192	=4193	=4313	=13	=4311	=127	=1664	=4
 integration.rubi_5_1_5_r38	=2397	=2417	=4192	=4193	=4313	=13	=4311	=127	=1664	=4314
 integration.rubi_5_1_6_r34	=2397	=2398	=2399	=4315	=13	=4071	=5143	=5160	=4531	=4532
 integration.rubi_5_1_6_r35	=2397	=2398	=2399	=4315	=13	=4071	=5143	=5160	=4531	=4532
-integration.rubi_5_3_2_r23	=2397	=2404	=4316	=5170	=13	=5171	=77	=1670	=1666	=476
-integration.rubi_5_3_2_r24	=2397	=2404	=4316	=5170	=13	=5171	=77	=1670	=1666	=476
+integration.rubi_5_3_2_r23	=2397	=2404	=4316	=13	=5171	=77	=1670	=1666	=476	=5143	=5178	=5179	=5180
+integration.rubi_5_3_2_r24	=2397	=2404	=4316	=13	=5171	=77	=1670	=1666	=476	=5143	=5178	=5179	=5180
 integration.rubi_5_3_4_r13	=2397	=2398	constant factor: RUBI's RemoveContent[a + b Atan[c x], x] is the term divided by a constant factor, which depends on how it is written. It is stated as k times the term, k being any constant other than 0 (a function metavariable of the parameters). More general than RUBI's rule; the factor does not change the derivative of the logarithm. A counterexample refutes the rule as RUBI applies it only if its constant is RUBI's.	=3360	=749	=319
 integration.rubi_5_3_4_r14	=2397	=2398	constant factor: RUBI's RemoveContent[a + b Acot[c x], x] is the term divided by a constant factor, which depends on how it is written. It is stated as k times the term, k being any constant other than 0 (a function metavariable of the parameters). More general than RUBI's rule; the factor does not change the derivative of the logarithm. A counterexample refutes the rule as RUBI applies it only if its constant is RUBI's.	=3360	=749	=319
 integration.rubi_5_3_4_r111	=2397	=4317	=2399	=3182	=4181	=13	=4318	=71	=491
@@ -16220,3 +16228,7 @@ integration.rubi_5_5_2_r23_nonconstant	=4502	=4503	=5163	=5164
 integration.rubi_5_5_2_r24_nonconstant	=4502	=4503	=5163	=5164
 integration.release4173_5_5_2_r23_nonconstant	=4502	=4503	=5163	=5164
 integration.release4173_5_5_2_r24_nonconstant	=4502	=4503	=5163	=5164
+integration.rubi_5_3_2_r17_corrected	corrected: arctan(c x^n) for arctan(c x) in the remaining integral. integration.rubi_5_3_2_r17 itself is as RUBI prints it, and it is false for n ≠ 1: for a = 0, b = c = p = 1, d = 2, m = 1/2, n = 2, and x = 2 the integrand √(2 x) arctan(x^2) is about 2.652, and the derivative of the result, √(2 x) arctan(x), about 2.214 (computed from the rule list, not checked with RUBI's own Int).	=5173
+integration.rubi_5_3_2_r18_corrected	corrected: arccot(c x^n) for arccot(c x) in the remaining integral. integration.rubi_5_3_2_r18 itself is as RUBI prints it, and it is false for n ≠ 1: for a = 0, b = c = p = 1, d = 2, m = 1/2, n = 2, and x = 2 the integrand √(2 x) arccot(x^2) is about 0.490, and the derivative of the result, √(2 x) arccot(x), about 0.927 (computed from the rule list, not checked with RUBI's own Int).	=5173
+integration.rubi_5_3_6_r39_corrected	corrected: arctan(a + b x) for arctan(a x) in the remaining integral. integration.rubi_5_3_6_r39 itself is as RUBI prints it, and it is false in general; an example is E^ArcTan[1 + x]/(-2 - 2 x - x^2)^(3/2), which RUBI answers with an integral of E^ArcTan[x]/(2 + 2 x + x^2)^(3/2). This is confirmed with RUBI's own Int (its rule 5620).	=5174	=5175	=5176
+integration.rubi_5_3_6_r75_corrected	corrected: arccot(a + b x) for arccot(a x) in the remaining integral. integration.rubi_5_3_6_r75 itself is as RUBI prints it, and it is false in general; an example is the same integrand with ArcCot. This is confirmed with RUBI's own Int (its rule 5656).	=5174	=5175	=5176

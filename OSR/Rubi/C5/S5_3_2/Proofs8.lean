@@ -58,6 +58,7 @@ theorem rule21_corrected_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
   · field_simp
     try ring
   · rw [sh _ U0, sh _ t0, show P.pow d (I.ext.fn "k" [m]) = d ^ j by rw [hj, L.pow.pow_int], mul_zpow]
+    generalize m + -1 * I.ext.fn "k" [m] = q at *
     field_simp
 
 theorem rule21_corrected_v2fractional_real : rule21_corrected.HoldsFX rule21_corrected.heads .real :=
@@ -112,6 +113,7 @@ theorem rule22_corrected_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
   · field_simp
     try ring
   · rw [sh _ U0, sh _ t0, show P.pow d (I.ext.fn "k" [m]) = d ^ j by rw [hj, L.pow.pow_int], mul_zpow]
+    generalize m + -1 * I.ext.fn "k" [m] = q at *
     field_simp
 
 theorem rule22_corrected_v2fractional_real : rule22_corrected.HoldsFX rule22_corrected.heads .real :=

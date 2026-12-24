@@ -82,6 +82,7 @@ theorem rule95_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
   have w0 := L.pow.ne_zero _ _ hz
   have hw := L.root_of_half _ _ 1 hz (by norm_num)
   have hw0 := L.root_ne hw w0
+  have wx : ¬x * I.root (1 + c ^ 2 * x ^ 2) 2 = 0 := mul_ne_zero t0 hw0
   refine ⟨by tauto, by tauto, ?_, ?_⟩
   · have e1 : d + c ^ 2 * d * x ^ 2 = d * (1 + c ^ 2 * x ^ 2) := by ring
     have d0 : d ≠ 0 := fun h => u0 (by rw [h]; ring)

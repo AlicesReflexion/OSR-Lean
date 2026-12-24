@@ -74,6 +74,7 @@ theorem rule27_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule27_v2fractional_real : CRule.HoldsFX rule27.heads rule27 .real :=
   ⟨by simp [Supported, rule27.heads], fun E _ => rule27_by_parts (.realWith E) (InvCalc.realWith E)⟩
@@ -136,6 +137,7 @@ theorem rule27_listRule23_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc 
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule27_listRule23_v2fractional_real : CRule.HoldsFX rule27_listRule23.heads rule27_listRule23 .real :=
   ⟨by simp [Supported, rule27_listRule23.heads], fun E _ => rule27_listRule23_by_parts (.realWith E) (InvCalc.realWith E)⟩
@@ -198,6 +200,7 @@ theorem rule28_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule28_v2fractional_real : CRule.HoldsFX rule28.heads rule28 .real :=
   ⟨by simp [Supported, rule28.heads], fun E _ => rule28_by_parts (.realWith E) (InvCalc.realWith E)⟩
@@ -260,6 +263,7 @@ theorem rule28_listRule24_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc 
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule28_listRule24_v2fractional_real : CRule.HoldsFX rule28_listRule24.heads rule28_listRule24 .real :=
   ⟨by simp [Supported, rule28_listRule24.heads], fun E _ => rule28_listRule24_by_parts (.realWith E) (InvCalc.realWith E)⟩
@@ -319,6 +323,7 @@ theorem rule29_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule29_v2fractional_real : CRule.HoldsFX rule29.heads rule29 .real :=
   ⟨by simp [Supported, rule29.heads], fun E _ => rule29_by_parts (.realWith E) (InvCalc.realWith E)⟩
@@ -378,6 +383,7 @@ theorem rule30_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule30_v2fractional_real : CRule.HoldsFX rule30.heads rule30 .real :=
   ⟨by simp [Supported, rule30.heads], fun E _ => rule30_by_parts (.realWith E) (InvCalc.realWith E)⟩
@@ -437,6 +443,7 @@ theorem rule30_listRule26_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc 
       | assumption
       | tauto
       | (simp only [mul_eq_zero, OfNat.ofNat_ne_zero]; tauto)
+      | (simp only [mul_eq_zero, pow_eq_zero_iff (two_ne_zero : (2 : ℕ) ≠ 0)]; tauto)
 
 theorem rule30_listRule26_v2fractional_real : CRule.HoldsFX rule30_listRule26.heads rule30_listRule26 .real :=
   ⟨by simp [Supported, rule30_listRule26.heads], fun E _ => rule30_listRule26_by_parts (.realWith E) (InvCalc.realWith E)⟩
