@@ -99,8 +99,15 @@ theorem rule8_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
     rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
     ring
   have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) = (a) *
       ((1 + (((2 * c) * P.pow (x) (n)) * (b)⁻¹))) ^ 2 := by grind
@@ -155,8 +162,15 @@ theorem listRule2_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
   have h1 : P.powDefined ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) = (a) * ((1 + (((2 * c) * (x) ^ 2) * (b)⁻¹))) ^ 2
       := by grind
@@ -218,8 +232,15 @@ theorem rule20_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       ((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)) := by ring
   simp only [o0] at hz0 hz1 ⊢
   have h1 : P.powDefined (a + (c * P.pow (x) ((2 * n)))) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (a + (c * P.pow (x) ((2 * n)))) = (1) * (((d + (e * P.pow (x) (n)))) *
       (((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)))) := by grind
@@ -298,8 +319,15 @@ theorem rule19_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       ((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)) := by ring
   simp only [o0] at hz0 hz1 ⊢
   have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) = (1) *
       (((d + (e * P.pow (x) (n)))) * (((a * (d)⁻¹) + ((c * P.pow (x) (n)) * (e)⁻¹)))) := by grind
@@ -372,8 +400,15 @@ theorem rule6_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
     rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
     ring
   have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (e ^ 2 * c⁻¹) * ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) =
       ((d + (e * P.pow (x) (n)))) ^ 2 := by grind
@@ -435,8 +470,15 @@ theorem rule13_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (c * (x) ^ 4)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((a + (c * (x) ^ 4))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0

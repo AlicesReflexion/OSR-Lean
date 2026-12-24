@@ -103,8 +103,15 @@ theorem rule4_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (b * P.pow (x) (n))) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined (a + (b * P.pow (x) (n))) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have a0 := L.alg.ne_zero _ _ h1
   have b0 := L.alg.ne_zero _ _ hz0
@@ -194,8 +201,15 @@ theorem rule54_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (b * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((a + (b * (x) ^ 2))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -279,8 +293,15 @@ theorem rule47_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (c + (d * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((c + (d * (x) ^ 2))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0

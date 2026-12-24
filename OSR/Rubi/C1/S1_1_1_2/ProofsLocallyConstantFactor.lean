@@ -94,8 +94,15 @@ theorem rule3_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (b * x)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined (a + (b * x)) m := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have a0 := L.alg.ne_zero _ _ h1
   have b0 := L.alg.ne_zero _ _ hz0
@@ -247,10 +254,7 @@ theorem listRule25_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have v0 := L.pow.ne_zero _ _ hV
   have n1 := L.pow_ne hV
   refine ⟨by grind, by grind, ?_, ?_⟩
-  · have s := slope_of_product (u' := b * c + a * d + b * d * (2 * x ^ 1)) (v' := b) (w' := d) v0 u0
-      w0 ev (by
-      linear_combination 0)
-    linear_combination -m * s
+  · ring
   · rw [← one_mul (a + b * x), ← ev]
     simp only [one_mul]
     generalize P.pow (a * c + (b * c + a * d) * x + b * d * x ^ 2) m = y1 at *

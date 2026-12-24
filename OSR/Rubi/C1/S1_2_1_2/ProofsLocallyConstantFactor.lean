@@ -138,8 +138,15 @@ theorem rule5_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (c) * ((a + (b * x)) + (c * (x) ^ 2)) = (((b * (2)⁻¹) + (c * x))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -184,8 +191,15 @@ theorem listRule19_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (c) * ((a + (b * x)) + (c * (x) ^ 2)) = (((b * (2)⁻¹) + (c * x))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -255,8 +269,15 @@ theorem rule82_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : ((a + (b * x)) + (c * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have a0 := L.alg.ne_zero _ _ h1
   have b0 := L.alg.ne_zero _ _ hz0
@@ -766,7 +787,7 @@ theorem listRule49_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
       | linear_combination (1) * q8
       | linear_combination (-1) * q8
       | grind
-  obtain ⟨sk1, sg1⟩ := L.take_conjugates J (a := 1) (z := ((e * x) * (d)⁻¹)) (p := p) J.one
+  obtain ⟨sk1, sg1⟩ := L.take_conjugates J (a := 1) (z := ((e * x) * (d)⁻¹)) (p := p) (.inr J.one)
       (by ring1) (by
       first | ring1 | (field_simp; done) | (field_simp; ring1) | grind) (by
       first
@@ -811,8 +832,9 @@ theorem listRule49_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have g_e : e ≠ 0 := by first | grind | (rintro rfl; simp_all)
   have e0 : ((d + (((-1) * e) * x)) * (d)⁻¹) = (d * (a)⁻¹) * (((a * (d)⁻¹) + ((c * x) * (e)⁻¹))) :=
       by
-    first | done | linear_combination (norm := (field_simp; ring1)) (((-1) * x) * ((a * d * e))⁻¹) *
-      q1
+    first
+      | done
+      | linear_combination (norm := (field_simp; ring1)) (((-1) * x) * ((a * d * e))⁻¹) * q1
     all_goals first
       | ring1
       | (field_simp; done)
@@ -848,8 +870,11 @@ theorem listRule49_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     try simp only [w1, w4, L.pow.pow_int, zpow_neg_one]
     try generalize P.pow v0b (p) = yv0 at *
     try generalize P.pow u0b (p) = yv1 at *
-    first | (field_simp; done) | (field_simp; ring1) | (simp only [f0]; field_simp; done) |
-      (simp only [f0]; field_simp; ring1)
+    first
+      | (field_simp; done)
+      | (field_simp; ring1)
+      | (simp only [f0]; field_simp; done)
+      | (simp only [f0]; field_simp; ring1)
 
 theorem listRule49_v2fractional_real : CRule.HoldsFX listRule49.heads listRule49 .real := by
   refine ⟨by simp [Supported, listRule49.heads], fun E _ => listRule49_holdsF (Laws.realWith E)
@@ -1030,8 +1055,11 @@ theorem listRule51_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     try generalize P.pow v0b (m) = yv1 at *
     try generalize P.pow v1b (p) = yv2 at *
     try generalize P.pow u0b (p) = yv3 at *
-    first | (field_simp; done) | (field_simp; ring1) | (simp only [f0]; field_simp; done) |
-      (simp only [f0]; field_simp; ring1)
+    first
+      | (field_simp; done)
+      | (field_simp; ring1)
+      | (simp only [f0]; field_simp; done)
+      | (simp only [f0]; field_simp; ring1)
 
 theorem listRule51_v2fractional_real : CRule.HoldsFX listRule51.heads listRule51 .real := by
   refine ⟨by simp [Supported, listRule51.heads], fun E _ => listRule51_holdsF (Laws.realWith E)

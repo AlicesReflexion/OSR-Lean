@@ -39,8 +39,15 @@ theorem rule42_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (e * x) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((e * x)) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -54,9 +61,9 @@ theorem rule42_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   · first
       | linear_combination ((f + (g * x))) * (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5
       | linear_combination (norm := (ring_nf; done)) ((f + (g * x))) *
-        (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5
+            (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5
       | (simp only [mul_inv]; linear_combination ((f + (g * x))) *
-        (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5)
+            (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5)
 
 theorem rule42_v2fractional_real : CRule.HoldsFX rule42.heads rule42 .real := by
   refine ⟨by simp [Supported, rule42.heads], fun E _ => rule42_holdsF (Laws.realWith E)
@@ -120,8 +127,15 @@ theorem rule86_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (b * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined (a + (b * (x) ^ 2)) (3 * (4)⁻¹) := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind |
       (have nq := not_integer (x := ((3 * (4)⁻¹) : 𝕜)) 3 4 (by decide) (by norm_num); have pd :=
         @Laws.defined_of_or 𝕜 _ I P; grind)
@@ -184,8 +198,15 @@ theorem rule108_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (b * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((a + (b * (x) ^ 2))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -201,9 +222,9 @@ theorem rule108_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
   · first
       | linear_combination (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹ * h5
       | linear_combination (norm := (ring_nf; done)) (1) * (I.root ((e * x)) 2)⁻¹ *
-        ((c + (d * x)))⁻¹ * h5
+            ((c + (d * x)))⁻¹ * h5
       | (simp only [mul_inv]; linear_combination (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹ *
-        h5)
+            h5)
 
 theorem rule108_v2fractional_real : CRule.HoldsFX rule108.heads rule108 .real := by
   refine ⟨by simp [Supported, rule108.heads], fun E _ => rule108_holdsF (Laws.realWith E)
@@ -348,8 +369,11 @@ theorem rule73_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     try generalize P.pow v0b (n) = yv0 at *
     try generalize P.pow v0b (p) = yv1 at *
     try generalize P.pow u0b (n) = yv2 at *
-    first | (field_simp; done) | (field_simp; ring1) | (simp only [f0]; field_simp; done) |
-      (simp only [f0]; field_simp; ring1)
+    first
+      | (field_simp; done)
+      | (field_simp; ring1)
+      | (simp only [f0]; field_simp; done)
+      | (simp only [f0]; field_simp; ring1)
 
 theorem rule73_v2fractional_real : CRule.HoldsFX rule73.heads rule73 .real := by
   refine ⟨by simp [Supported, rule73.heads], fun E _ => rule73_holdsF (Laws.realWith E)

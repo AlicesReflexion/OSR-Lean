@@ -59,7 +59,7 @@ theorem rule12_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     exact u0n (by rw [e0]; simp)
   have l0 : ((d * ((-1) * (x) ^ (-2 : ℤ) * 1))) * ((c + (d * (x)⁻¹)))⁻¹ = ((-1)) * x⁻¹ +
       (((c * 1) * (d)⁻¹)) * ((1 + ((c * x) * (d)⁻¹)))⁻¹ := slope_monomial u0n v00n x0 (by
-    try generalize P.pow x (p) = y0 at *
+    generalize P.pow x (p) = y0 at *
     first | ring1 | (field_simp; done) | (field_simp; ring1) | (field_simp; grind) | grind)
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (p) * l0
@@ -68,9 +68,9 @@ theorem rule12_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     simp only [← hu0] at nu00 u0n ⊢
     generalize (1 + ((c * x) * (d)⁻¹)) = v0b at *
     try simp only [L.pow.pow_int, zpow_neg_one]
-    try generalize P.pow x (p) = y0 at *
-    try generalize P.pow v0b (p) = yv0 at *
-    try generalize P.pow u0b (p) = yv1 at *
+    generalize P.pow x (p) = y0 at *
+    generalize P.pow v0b (p) = yv0 at *
+    generalize P.pow u0b (p) = yv1 at *
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rule12_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -81,18 +81,16 @@ theorem rule12_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule12, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl
   · exact ⟨hF.mono fun v hv => by
-      slope_values [rule12] at hv ⊢
-      try grind,
+      slope_values [rule12] at hv ⊢,
       ((Varies.var t).const_add (0)).congr fun v => by
-      slope_values [rule12]
-      try ring⟩
+      slope_values [rule12]⟩
   · exact ⟨hF.mono fun v hv => by
       slope_values [rule12] at hv ⊢
-      try grind,
+      grind,
       (((Varies.var t).const_mul (c := (env "c") * ((env "d"))⁻¹) (by grind)).const_add (1)).congr
         fun v => by
       slope_values [rule12]
-      try ring⟩
+      ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex :=
@@ -141,7 +139,7 @@ theorem rule40_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have l0 : ((d * ((-1) * ((x) ^ 2) ^ (-2 : ℤ) * (2 * x ^ 1 * 1)))) * ((c + (d * ((x) ^ 2)⁻¹)))⁻¹ =
       ((-2)) * x⁻¹ + ((((-1) * (a) ^ 2) * (2 * x ^ 1 * 1))) * ((1 + (((-1) * (a) ^ 2) * (x) ^ 2)))⁻¹
       := slope_monomial u0n v00n x0 (by
-    try generalize P.pow x ((2 * p)) = y0 at *
+    generalize P.pow x ((2 * p)) = y0 at *
     first | ring1 | (field_simp; done) | (field_simp; ring1) | (field_simp; grind) | grind)
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (p) * l0
@@ -150,9 +148,9 @@ theorem rule40_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     simp only [← hu0] at nu00 u0n ⊢
     generalize (1 + (((-1) * (a) ^ 2) * (x) ^ 2)) = v0b at *
     try simp only [L.pow.pow_int, zpow_neg_one]
-    try generalize P.pow x ((2 * p)) = y0 at *
-    try generalize P.pow v0b (p) = yv0 at *
-    try generalize P.pow u0b (p) = yv1 at *
+    generalize P.pow x ((2 * p)) = y0 at *
+    generalize P.pow v0b (p) = yv0 at *
+    generalize P.pow u0b (p) = yv1 at *
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rule40_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -163,18 +161,14 @@ theorem rule40_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule40, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl
   · exact ⟨hF.mono fun v hv => by
-      slope_values [rule40] at hv ⊢
-      try grind,
+      slope_values [rule40] at hv ⊢,
       ((Varies.var t).const_add (0)).congr fun v => by
-      slope_values [rule40]
-      try ring⟩
+      slope_values [rule40]⟩
   · exact ⟨hF.mono fun v hv => by
-      slope_values [rule40] at hv ⊢
-      try grind,
+      slope_values [rule40] at hv ⊢,
       (((Varies.sq t).const_mul (c := ((-1) * ((env "a")) ^ 2)) (by grind)).const_add (1)).congr fun
         v => by
-      slope_values [rule40]
-      try ring⟩
+      slope_values [rule40]⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem rule40_v2fractional_complex : CRule.HoldsFX rule40.heads rule40 .complex :=
@@ -226,7 +220,7 @@ theorem rule76_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have l0 : ((d * (2 * x ^ 1 * 1))) * ((c + (d * (x) ^ 2)))⁻¹ = (2) * x⁻¹ +
       ((((-1) * 1) * ((-1) * (((a) ^ 2 * (x) ^ 2)) ^ (-2 : ℤ) * ((a) ^ 2 * (2 * x ^ 1 * 1))))) *
       ((1 + ((-1) * (((a) ^ 2 * (x) ^ 2))⁻¹)))⁻¹ := slope_monomial u0n v00n x0 (by
-    try generalize P.pow x ((2 * p)) = y0 at *
+    generalize P.pow x ((2 * p)) = y0 at *
     first | ring1 | (field_simp; done) | (field_simp; ring1) | (field_simp; grind) | grind)
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (p) * l0
@@ -235,9 +229,9 @@ theorem rule76_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     simp only [← hu0] at nu00 u0n ⊢
     generalize (1 + ((-1) * (((a) ^ 2 * (x) ^ 2))⁻¹)) = v0b at *
     try simp only [L.pow.pow_int, zpow_neg_one]
-    try generalize P.pow x ((2 * p)) = y0 at *
-    try generalize P.pow v0b (p) = yv0 at *
-    try generalize P.pow u0b (p) = yv1 at *
+    generalize P.pow x ((2 * p)) = y0 at *
+    generalize P.pow v0b (p) = yv0 at *
+    generalize P.pow u0b (p) = yv1 at *
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rule76_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -260,9 +254,11 @@ theorem rule76_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
       (((((Varies.sq t).const_mul (c := ((env "a")) ^ 2) (by grind)).inv
         ((eventually_ne_nhds t0).mono fun v hv => by
       have v0 : v ≠ 0 := hv
-      first | exact mul_ne_zero (by grind) (by first | exact v0 | exact pow_ne_zero _ v0) | exact
-        pow_ne_zero _ v0 | exact v0)).const_mul (c := ((-1) * 1)) (by grind)).const_add (1)).congr
-        fun v => by
+      first
+        | exact mul_ne_zero (by grind) v0
+        | exact mul_ne_zero (by grind) (pow_ne_zero _ v0)
+        | exact pow_ne_zero _ v0
+        | exact v0)).const_mul (c := ((-1) * 1)) (by grind)).const_add (1)).congr fun v => by
       slope_values [rule76]
       try ring⟩
 
@@ -322,12 +318,10 @@ theorem rule83_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule83, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule83] at hv ⊢
-      try grind,
+      slope_values [rule83] at hv ⊢,
       (((Varies.var t).const_mul (c := ((env "b") * (env "c"))) (by grind)).const_add
         (((-1) + ((env "a") * (env "c"))))).congr fun v => by
-      slope_values [rule83]
-      try ring⟩
+      slope_values [rule83]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule83_v2fractional_complex : CRule.HoldsFX rule83.heads rule83 .complex :=
@@ -387,12 +381,10 @@ theorem rule85_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule85, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule85] at hv ⊢
-      try grind,
+      slope_values [rule85] at hv ⊢,
       (((Varies.var t).const_mul (c := ((env "b") * (env "c"))) (by grind)).const_add
         (((-1) + ((env "a") * (env "c"))))).congr fun v => by
-      slope_values [rule85]
-      try ring⟩
+      slope_values [rule85]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule85_v2fractional_complex : CRule.HoldsFX rule85.heads rule85 .complex :=
@@ -477,19 +469,15 @@ theorem rule86_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule86, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl
   · exact ⟨hF.mono fun v hv => by
-      slope_values [rule86] at hv ⊢
-      try grind,
+      slope_values [rule86] at hv ⊢,
       (((Varies.var t).const_mul (c := (env "b")) (by grind)).const_add (((-1) + (env "a")))).congr
         fun v => by
-      slope_values [rule86]
-      try ring⟩
+      slope_values [rule86]⟩
   · exact ⟨hF.mono fun v hv => by
-      slope_values [rule86] at hv ⊢
-      try grind,
+      slope_values [rule86] at hv ⊢,
       (((Varies.var t).const_mul (c := ((-1) * (env "b"))) (by grind)).const_add
         ((1 + ((-1) * (env "a"))))).congr fun v => by
-      slope_values [rule86]
-      try ring⟩
+      slope_values [rule86]⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem rule86_v2fractional_complex : CRule.HoldsFX rule86.heads rule86 .complex :=

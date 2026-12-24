@@ -221,8 +221,8 @@ theorem rule56_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     simp only [← hu0] at nu00 u0n ⊢
     generalize (1 + (a * ((b * (x) ^ 4))⁻¹)) = v0b at *
     try simp only [L.pow.pow_int, zpow_neg_one]
-    try generalize P.pow v0b ((1 * (4)⁻¹)) = yv0 at *
-    try generalize P.pow u0b ((1 * (4)⁻¹)) = yv1 at *
+    generalize P.pow v0b ((1 * (4)⁻¹)) = yv0 at *
+    generalize P.pow u0b ((1 * (4)⁻¹)) = yv1 at *
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rule56_v2fractional_real : CRule.HoldsFX rule56.heads rule56 .real := by
@@ -265,9 +265,11 @@ theorem rule56_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
       (((((varies_fourth t).const_mul (c := (env "b")) (by grind)).inv
         ((eventually_ne_nhds t0).mono fun v hv => by
       have v0 : v ≠ 0 := hv
-      first | exact mul_ne_zero (by grind) (by first | exact v0 | exact pow_ne_zero _ v0) | exact
-        pow_ne_zero _ v0 | exact v0)).const_mul (c := (env "a")) (by grind)).const_add (1)).congr
-        fun v => by
+      first
+        | exact mul_ne_zero (by grind) v0
+        | exact mul_ne_zero (by grind) (pow_ne_zero _ v0)
+        | exact pow_ne_zero _ v0
+        | exact v0)).const_mul (c := (env "a")) (by grind)).const_add (1)).congr fun v => by
       slope_values [rule56]
       try ring⟩
 

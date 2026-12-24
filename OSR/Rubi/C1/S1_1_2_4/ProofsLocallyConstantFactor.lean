@@ -139,8 +139,11 @@ theorem rule12_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     try generalize P.pow x ((2 * p)) = y0 at *
     try generalize P.pow x (m) = y1 at *
     try generalize P.pow u0b (p) = yv0 at *
-    first | (field_simp; done) | (field_simp; ring1) | (simp only [f0]; field_simp; done) |
-      (simp only [f0]; field_simp; ring1)
+    first
+      | (field_simp; done)
+      | (field_simp; ring1)
+      | (simp only [f0]; field_simp; done)
+      | (simp only [f0]; field_simp; ring1)
 
 theorem rule12_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     rule12.conditions rule12.body rule12.offCutComplex := by

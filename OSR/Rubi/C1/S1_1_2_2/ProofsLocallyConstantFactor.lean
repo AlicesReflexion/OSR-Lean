@@ -121,8 +121,15 @@ theorem rule22_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (c * x) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((c * x)) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -169,8 +176,7 @@ theorem rule22_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule22, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule22] at hv ⊢
-      try grind,
+      slope_values [rule22] at hv ⊢,
       ((Varies.var t).const_add (0)).congr fun v => by
       slope_values [rule22] <;>
       first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) |
@@ -258,10 +264,10 @@ theorem rule19_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     have f1 := hu1.trans e1
     simp only [← hu1] at nu10 u1n ⊢
     generalize (1 + (a * ((b * (x) ^ 2))⁻¹)) = v0b at *
-    try simp only [w2, L.pow.pow_int, zpow_neg_one]
-    try generalize P.pow v0b ((1 * (4)⁻¹)) = yv0 at *
-    try generalize I.root u0b 2 = yv1 at *
-    try generalize P.pow u1b ((1 * (4)⁻¹)) = yv2 at *
+    simp only [w2, L.pow.pow_int, zpow_neg_one]
+    generalize P.pow v0b ((1 * (4)⁻¹)) = yv0 at *
+    generalize I.root u0b 2 = yv1 at *
+    generalize P.pow u1b ((1 * (4)⁻¹)) = yv2 at *
     first | (field_simp; done) | (field_simp; ring1) | (field_simp; simp only [squ0, f0]; ring1)
 
 theorem rule19_v2fractional_real : CRule.HoldsFX rule19.heads rule19 .real := by
@@ -308,9 +314,11 @@ theorem rule19_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
       (((((Varies.sq t).const_mul (c := (env "b")) (by grind)).inv
         ((eventually_ne_nhds t0).mono fun v hv => by
       have v0 : v ≠ 0 := hv
-      first | exact mul_ne_zero (by grind) (by first | exact v0 | exact pow_ne_zero _ v0) | exact
-        pow_ne_zero _ v0 | exact v0)).const_mul (c := (env "a")) (by grind)).const_add (1)).congr
-        fun v => by
+      first
+        | exact mul_ne_zero (by grind) v0
+        | exact mul_ne_zero (by grind) (pow_ne_zero _ v0)
+        | exact pow_ne_zero _ v0
+        | exact v0)).const_mul (c := (env "a")) (by grind)).const_add (1)).congr fun v => by
       slope_values [rule19]
       try ring⟩
 

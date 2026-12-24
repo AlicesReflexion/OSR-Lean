@@ -42,8 +42,15 @@ theorem listRule5_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
       ring
   simp only [o0] at hz0 hz1 ⊢
   have h1 : P.powDefined ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) = (1) *
       (((d + (e * (x) ^ 2))) * (((a * (d)⁻¹) + ((c * (x) ^ 2) * (e)⁻¹)))) := by grind
@@ -103,8 +110,15 @@ theorem listRule6_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
       ring
   simp only [o0] at hz0 hz1 ⊢
   have h1 : P.powDefined (a + (c * (x) ^ 4)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (a + (c * (x) ^ 4)) = (1) * (((d + (e * (x) ^ 2))) *
       (((a * (d)⁻¹) + ((c * (x) ^ 2) * (e)⁻¹)))) := by grind
@@ -176,8 +190,9 @@ theorem rule9_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   have g_B : B ≠ 0 := by first | grind | (rintro rfl; simp_all)
   have e0 : ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) = ((A + (B * (x) ^ 2))) *
       (((a * (A)⁻¹) + ((c * (x) ^ 2) * (B)⁻¹))) := by
-    first | done | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) *
-      q1
+    first
+      | done
+      | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) * q1
     all_goals first
       | ring1
       | (field_simp; done)
@@ -272,8 +287,9 @@ theorem rule10_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have g_B : B ≠ 0 := by first | grind | (rintro rfl; simp_all)
   have e0 : (a + (c * (x) ^ 4)) = ((A + (B * (x) ^ 2))) * (((a * (A)⁻¹) + ((c * (x) ^ 2) * (B)⁻¹)))
       := by
-    first | done | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) *
-      q1
+    first
+      | done
+      | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) * q1
     all_goals first
       | ring1
       | (field_simp; done)
@@ -368,8 +384,9 @@ theorem listRule13_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have g_B : B ≠ 0 := by first | grind | (rintro rfl; simp_all)
   have e0 : ((a + (b * (x) ^ 2)) + (c * (x) ^ 4)) = ((A + (B * (x) ^ 2))) *
       (((a * (A)⁻¹) + ((c * (x) ^ 2) * (B)⁻¹))) := by
-    first | done | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) *
-      q1
+    first
+      | done
+      | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) * q1
     all_goals first
       | ring1
       | (field_simp; done)
@@ -466,8 +483,9 @@ theorem listRule14_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
   have g_B : B ≠ 0 := by first | grind | (rintro rfl; simp_all)
   have e0 : (a + (c * (x) ^ 4)) = ((A + (B * (x) ^ 2))) * (((a * (A)⁻¹) + ((c * (x) ^ 2) * (B)⁻¹)))
       := by
-    first | done | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) *
-      q1
+    first
+      | done
+      | linear_combination (norm := (field_simp; ring1)) (((-1) * x ^ 2) * ((A * B))⁻¹) * q1
     all_goals first
       | ring1
       | (field_simp; done)

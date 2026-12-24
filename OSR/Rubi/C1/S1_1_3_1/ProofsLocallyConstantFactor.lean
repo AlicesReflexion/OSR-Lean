@@ -115,8 +115,15 @@ theorem rule27_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (a + (b * (x) ^ 4)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((a + (b * (x) ^ 4))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -160,7 +167,7 @@ theorem rule27_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [rule27] at hv ⊢
-      try grind,
+      grind,
       (((varies_fourth t).const_mul (c := (env "b") * ((env "a"))⁻¹) (by
       slope_values [rule27] at hc
       grind)).const_add (1)).congr fun v => by
@@ -200,7 +207,7 @@ theorem listRule1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
   obtain ⟨d4, w4⟩ := ((PowerValue.int L x0 (-1)).add L a0).congr (b := (n + (-1)))
       (by push_cast; ring)
   have e0 : (b * P.pow (x) (n)) = (b) * P.pow x (n) := by
-    try simp only [w2, w4]
+    simp only [w2, w4]
     all_goals try generalize P.pow x (n) = y0 at *
     all_goals try generalize P.pow x ((n * p)) = y1 at *
     all_goals first
@@ -226,12 +233,12 @@ theorem listRule1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
     have z01 := congrArg (· ^ j1) f0
     simp only [mul_zpow] at z01
     simp only [← hu0] at nu00 u0n w6 ⊢
-    try simp only [w2, w4, w6, L.pow.pow_int, zpow_neg_one]
+    simp only [w2, w4, w6, L.pow.pow_int, zpow_neg_one]
     simp only [z01, w2, w4, one_zpow, zpow_neg_one, inv_zpow, zpow_neg, zpow_ofNat, natPow_zpow,
       inv_pow]
-    try generalize P.pow x (n) = y0 at *
-    try generalize P.pow x ((n * p)) = y1 at *
-    try generalize P.pow u0b (p) = yv0 at *
+    generalize P.pow x (n) = y0 at *
+    generalize P.pow x ((n * p)) = y1 at *
+    generalize P.pow u0b (p) = yv0 at *
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem listRule1_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -242,11 +249,9 @@ theorem listRule1_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerE
   simp only [listRule1, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [listRule1] at hv ⊢
-      try grind,
+      slope_values [listRule1] at hv ⊢,
       ((Varies.var t).const_add (0)).congr fun v => by
-      slope_values [listRule1]
-      try ring⟩
+      slope_values [listRule1]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem listRule1_v2fractional_complex : CRule.HoldsFX listRule1.heads listRule1 .complex :=
@@ -303,8 +308,8 @@ theorem rule30_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     simp only [← hu0] at nu00 u0n ⊢
     generalize (1 + (a * ((b * (x) ^ 4))⁻¹)) = v0b at *
     try simp only [L.pow.pow_int, zpow_neg_one]
-    try generalize P.pow v0b ((3 * (4)⁻¹)) = yv0 at *
-    try generalize P.pow u0b ((3 * (4)⁻¹)) = yv1 at *
+    generalize P.pow v0b ((3 * (4)⁻¹)) = yv0 at *
+    generalize P.pow u0b ((3 * (4)⁻¹)) = yv1 at *
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rule30_v2fractional_real : CRule.HoldsFX rule30.heads rule30 .real := by
@@ -347,9 +352,11 @@ theorem rule30_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
       (((((varies_fourth t).const_mul (c := (env "b")) (by grind)).inv
         ((eventually_ne_nhds t0).mono fun v hv => by
       have v0 : v ≠ 0 := hv
-      first | exact mul_ne_zero (by grind) (by first | exact v0 | exact pow_ne_zero _ v0) | exact
-        pow_ne_zero _ v0 | exact v0)).const_mul (c := (env "a")) (by grind)).const_add (1)).congr
-        fun v => by
+      first
+        | exact mul_ne_zero (by grind) v0
+        | exact mul_ne_zero (by grind) (pow_ne_zero _ v0)
+        | exact pow_ne_zero _ v0
+        | exact v0)).const_mul (c := (env "a")) (by grind)).const_add (1)).congr fun v => by
       slope_values [rule30]
       try ring⟩
 
