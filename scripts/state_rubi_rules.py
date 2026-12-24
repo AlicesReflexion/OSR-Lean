@@ -543,6 +543,7 @@ _CSC_CX = "Csc[Add[c, Multiply[d, x]]]"
 _TAKEN_OUT = ("the new integral has a power of the listed expression, which has no value where the expression is a "
               "negative real number, unless the exponent is an integer, although the integrand can have one there.")
 _NO_POWER = " So the exclusion is necessary when the exponent is not an integer; for an integer exponent it is not."
+_FIXED_POWER = " The exponent is not an integer, so the exclusion is necessary."
 BRANCH_CUTS = {
     # A constant taken out of a power: (path, ((rule, base of the power in the new integral), ...))
     **{f"{path}:{n}": ([], [cut], _TAKEN_OUT, _NO_POWER) for path, cuts in (
@@ -630,6 +631,7 @@ BRANCH_CUTS = {
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", (
             (52, "Add[1, Multiply[Multiply[e, x], Power[d, -1]]]"),
             (53, "Add[1, Multiply[Multiply[e, x], Power[d, -1]]]"),
+            (90, "x"),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p", (
             (28, "x"),
@@ -641,6 +643,7 @@ BRANCH_CUTS = {
             (102, "x"),
         )),
         ("rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p", (
+            (6, "x"),
             (14, "Add[1, Multiply[Multiply[e, Power[d, -1]], Power[x, 2]]]"),
         )),
         ("rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent", (
@@ -663,10 +666,69 @@ BRANCH_CUTS = {
             (21, "Add[1, Multiply[Multiply[-1, Power[a, 2]], Power[x, 2]]]"),
             (31, "Add[1, Multiply[Multiply[-1, Power[a, 2]], Power[x, 2]]]"),
             (34, "Add[1, Multiply[Multiply[-1, Power[a, 2]], Power[x, 2]]]"),
+            (60, "Add[1, Multiply[d, Power[Multiply[c, x], -1]]]"),
             (75, "Add[1, Multiply[Multiply[-1, 1], Power[Multiply[Power[a, 2], Power[x, 2]], -1]]]"),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p", (
+            (173, "x"),
+        )),
+        ("rubi:2 Exponentials/2.3 Miscellaneous exponentials", (
+            (20, "Add[c, Multiply[d, x]]"),
+        )),
+        ("rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n", (
+            (27, "Add[1, Multiply[Multiply[-1, Power[c, 2]], Power[x, 2]]]"),
+            (28, "Add[1, Multiply[Multiply[-1, Power[c, 2]], Power[x, 2]]]"),
+            (31, "Add[1, Multiply[Multiply[-1, Power[c, 2]], Power[x, 2]]]"),
+            (32, "Add[1, Multiply[Multiply[-1, Power[c, 2]], Power[x, 2]]]"),
+        )),
+        ("rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n", (
+            (14, "Add[1, Multiply[Power[c, 2], Power[x, 2]]]"),
+            (16, "Add[1, Multiply[Power[c, 2], Power[x, 2]]]"),
         )),
     ) for n, cut in cuts},
     # end of the constants taken out
+    # Bases of a factor that is constant between its cuts: (path, extent, ((rule, bases), ...))
+    **{f"{path}:{n}": ([], cuts, _TAKEN_OUT, extent) for path, extent, rules in (
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p", _NO_POWER, (
+            (92, ["Add[Multiply[c, e], Multiply[Multiply[d, f], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", _NO_POWER, (
+            (86, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p", _NO_POWER, (
+            (47, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p", _NO_POWER, (
+            (87, ["Add[Multiply[d, f], Multiply[Multiply[e, g], Power[x, 2]]]"]),
+            (104, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p", _FIXED_POWER, (
+            (21, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 4]], -1]]]"]),
+            (24, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 2]], -1]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p", _FIXED_POWER, (
+            (47, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]"]),
+            (48, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[c, Multiply[a, Power[Power[x, 4], -1]]]"]),
+            (51, ["Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]", "Add[e, Multiply[d, Power[Power[x, 2], -1]]]"]),
+            (52, ["Add[c, Multiply[a, Power[Power[x, 4], -1]]]", "Add[e, Multiply[d, Power[Power[x, 2], -1]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p", _FIXED_POWER, (
+            (71, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]"]),
+            (72, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[c, Multiply[a, Power[Power[x, 4], -1]]]"]),
+        )),
+        ("rubi:2 Exponentials/2.3 Miscellaneous exponentials", _NO_POWER, (
+            (84, ["Add[a, Multiply[b, Power[F, Add[Add[w0, Multiply[w1, x]], Multiply[-1, Add[v0, Multiply[v1, x]]]]]]]"]),
+            (85, ["Add[a, Multiply[b, Exp[Add[Multiply[Log[G], Add[w0, Multiply[w1, x]]], Multiply[Multiply[-1, Log[F]], Add[v0, Multiply[v1, x]]]]]]]"]),
+        )),
+        ("rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n", _NO_POWER, (
+            (9, ["Add[-1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
+            (10, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
+            (21, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
+            (22, ["Add[1, Multiply[-1, Exp[Multiply[-2, Add[d, Multiply[e, x]]]]]]"]),
+            (27, ["Cosh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
+        )),
+    ) for n, cuts in rules},
+    # end of the locally constant factors
     **{f"rubi:{path}:{i}": ([], _pi_two(k, n), _PI + _PI_ROOTS + "The result also contains the roots of the first two.", _PI_KEPT)
        for path, i, k, n in ((_4522, 33, _CSC, "d"), (_4123, 18, _SINE, "c"), (_4521, 34, _CSC, "c"), (_4121, 78, _SINE, "d"))},
     **{f"rubi:{path}:{i}": ([], [f"Multiply[-1, Power[{_COT}, 2]]", _over(_lin(p, q, _CSC), "Add[a, b]"),
@@ -947,7 +1009,15 @@ _D_MINUS_E_X = ("d - e x", "Add[d, Multiply[-1, e, x]]")
 _A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
 
 
+_INVERSE_VARIABLE = "The new integral has a power of 1/x, so the result has no value at x = 0, although the integrand can have one."
 EXCLUDED_POINTS = {
+    **{rule: (["x"], _INVERSE_VARIABLE) for rule in (
+        "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p:21",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:47",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:48",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:51",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:52",
+    )},
     "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52": (
         ["x"], "RUBI's substitution divides by x, so the result has no value at x = 0, although the integrand can have one."),
     "rubi:8 Special functions/8.6 Gamma functions:20": (
@@ -1052,7 +1122,7 @@ EXCLUDED_POINTS = {
     **_double_zeros("4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n", "Sin",
                     "Add[c, Multiply[d, x]]", (13,)),
     **_double_zeros("4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n", "Sin",
-                    "Add[e, Multiply[f, x]]", (5, 37, 38, 39)),
+                    "Add[e, Multiply[f, x]]", (4, 5, 37, 38, 39)),
     **_double_zeros("4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin)", "Sin",
                     "Add[e, Multiply[f, x]]", (15,)),
     **_double_zeros("4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m", "Csc",
