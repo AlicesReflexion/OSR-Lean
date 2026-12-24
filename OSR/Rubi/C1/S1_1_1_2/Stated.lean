@@ -139,11 +139,9 @@ def rule16 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "n") (.int (1))))) (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.app2 .add (.var "m") (.int (1)))) (.int (-1))))
   integrals := []
-  conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int (2))) (.int (0)), .ne (.var "m") (.int (-1)),
-    .ne (.var "b") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0),
+    .ne (.var "m") (.int (-1)),
+    .ne (.app2 .add (.app2 .mul (.var "a") (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c"))) (.int 0)]
   independent := ["a", "b", "c", "d", "m", "n"]
   priority := 48
   description := "Integrate the release rule as printed under its source conditions."
@@ -157,12 +155,10 @@ def rule18 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "a") (.var "c")) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.pow (.var "x") (.int (2))))) (.var "m")) (.pow (.app2 .mul (.app2 .mul (.int (2)) (.var "d")) (.var "m")) (.int (-1)))) (.app2 .mul (.var "a") (.var "I1")))
   integrals := [("I1", (.pow (.app2 .add (.app2 .mul (.var "a") (.var "c")) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.pow (.var "x") (.int (2))))) (.var "n")))]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int (0)), .eq (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int (1)), .gt (.var "m") (.int (0)), .or (.int (.var "m")) (.gt (.var "a") (.int (0))), .or (.int (.var "m")) (.gt (.var "c") (.int (0))),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
+    .eq (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1),
     .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.app2 .add (.var "n") (.int 1)) (.int 0)]
   independent := ["a", "b", "c", "d", "m", "n"]
   priority := 50
   description := "Integrate the release rule as printed under its source conditions."
@@ -399,8 +395,6 @@ def rule7 : CRule where
   result := (.app2 .mul (.var "x") (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2))) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2))) (.int (-1))))
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]
   priority := 200045

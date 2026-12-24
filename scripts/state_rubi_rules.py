@@ -1335,6 +1335,14 @@ BRANCH_CUTS = {
             (43, ["Add[1, Multiply[Power[E, Multiply[-2, a, d]], Power[x, Multiply[-2, b, d]]]]", "x"]),
             (44, ["Add[1, Multiply[-1, Power[E, Multiply[-2, a, d]], Power[x, Multiply[-2, b, d]]]]", "x"]),
         )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p", _FIXED_POWER, (
+            (9, ["Add[1, Multiply[Multiply[b, Power[x, 2]], Power[a, -1]]]"]),
+            (27, ["Add[1, Multiply[Multiply[b, Power[x, 2]], Power[a, -1]]]"]),
+            (31, ["Add[1, Multiply[Multiply[b, Power[x, 2]], Power[a, -1]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n", _NO_POWER, (
+            (46, ["Multiply[d, Sec[Add[e, Multiply[f, x]]]]"]),
+        )),
     ) for n, cuts in rules},
     # end of the locally constant factors
     **{f"rubi:{path}:{i}": ([], _pi_two(k, n), _PI + _PI_ROOTS + "The result also contains the roots of the first two.", _PI_KEPT)

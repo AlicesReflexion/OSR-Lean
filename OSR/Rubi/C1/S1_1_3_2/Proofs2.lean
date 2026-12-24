@@ -231,30 +231,6 @@ theorem rule47_fractional_real : rule47.HoldsF .real := rule47_linear Laws.real
 
 theorem rule47_fractional_complex : rule47.HoldsF .complex := rule47_linear Laws.complex
 
-/-- 1.1.3.2 #97: the integrand is a linear combination of the two integrands. -/
-theorem rule48_fractional_real : rule48.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule48.conditions
-    rule48.body rule48.result
-      rule48.integrals
-  intro env hcs t hF
-  simp [rule48, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨hm, hb⟩ := hcs
-  have ha : ¬a = 0 ∨ (0 < a ∨ a ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k) := Or.inl hm.ne
-  have hl : 0 < -(b * a⁻¹) := neg_pos.2 (mul_neg_of_pos_of_neg hb (inv_lt_zero.2 hm))
-  have q0 := (Real.sqrt_pos.2 hl).ne'
-  have s0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ⟨⟨⟨h1, h2⟩, ⟨ha, hl.le⟩, h1, h2⟩, fun Φ i1 i2 => ⟨⟨⟨ha, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  refine ((i1.const_mul _).fun_add (i2.const_mul _).fun_neg).congr_deriv ?_
-  generalize √(-(b * a⁻¹)) = q at *
-  generalize √(a + b * t ^ 4) = S at *
-  field_simp
-  ring
-
 theorem rule49_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
     {P : PowerExt I} (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule49.conditions rule49.body rule49.result rule49.integrals := by

@@ -345,52 +345,6 @@ theorem rule34_fractional_real : rule34.HoldsF .real := by
   rw [he]
   field_simp
 
-/-- 1.2.2.2 #30: the integrand is a combination of the two integrands. -/
-theorem rule36_fractional_real : rule36.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule36.conditions
-    rule36.body rule36.result
-      rule36.integrals
-  intro env hcs t hF
-  simp [rule36, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨hd, -, hc⟩ := hcs
-  have c0 := hc.ne'
-  refine ⟨⟨⟨h1, h2⟩, hd.le, h1, h2⟩, fun Φ i1 i2 => ⟨⟨hd.le, Or.inl c0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _))).congr_deriv ?_
-  generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
-  generalize √(b ^ 2 + -(4 * a * c)) = q at *
-  field_simp
-  ring
-
-/-- 1.2.2.2 #29: the integrand is a combination of the two integrands. -/
-theorem rule35_fractional_real : rule35.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule35.conditions
-    rule35.body rule35.result
-      rule35.integrals
-  intro env hcs t hF
-  simp [rule35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, ⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
-  have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
-  refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
-    ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
-  generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
-  generalize √(c * a⁻¹) = q at *
-  field_simp
-  ring
-
 theorem rule41_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
     {P : PowerExt I} (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule41.conditions rule41.body rule41.result rule41.integrals := by

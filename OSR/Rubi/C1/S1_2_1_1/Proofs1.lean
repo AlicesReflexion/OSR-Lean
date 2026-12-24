@@ -488,29 +488,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.2.1.1 c4: `(b x + c x²)^p = x^p (b + c x)^p` for an integer `p`. -/
-theorem rule4_fractional_real : rule4.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule4.conditions
-    rule4.body rule4.result
-      rule4.integrals
-  intro env hcs t hF
-  simp [rule4, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "b" = b, env "c" = c, env "p" = p at *
-  simp only [K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
-  obtain ⟨k, hk⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hk
-  subst hk
-  have hU : ∀ᶠ x in 𝓝 t, x ≠ 0 ∧ b + c * x ≠ 0 := hF.mono fun x h => by
-    have h : b * x + c * x ^ 2 ≠ 0 := by rcases h with h | h; exacts [h.ne', h.1]
-    rw [show b * x + c * x ^ 2 = x * (b + c * x) by ring] at h
-    exact mul_ne_zero_iff.1 h
-  refine ⟨⟨hU.mono fun x h => Or.inr ⟨h.1, k, rfl⟩, hU.mono fun x h => Or.inr ⟨h.2, k, rfl⟩⟩,
-    fun Φ i1 => i1.congr_deriv ?_⟩
-  simp only [Real.rpow_intCast]
-  rw [← mul_zpow]
-  ring_nf
-
 end
 
 section

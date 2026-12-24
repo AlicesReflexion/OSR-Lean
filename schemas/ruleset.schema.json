@@ -194,6 +194,8 @@
         "module": { "type": "string" },
         "theorem": { "type": "string" },
         "statement": { "type": "string" },
+        "semantics": { "const": "core_v2",
+          "description": "Present if the statement uses the semantics of core v2 (HoldsX, HoldsFX); absent for a v1 statement." },
         "axioms": { "type": "array", "items": { "enum": ["propext", "Classical.choice", "Quot.sound"] } }
       },
       "allOf": [

@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.C1.S1_1_2_1.Stated
 public import OSR.Rubi.C1.S1_1_2_1.StatedLocallyConstantFactor
+public import OSR.Toolkit.AddedTerm
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
@@ -21,20 +22,23 @@ namespace OSR.Rubi.S1_1_2_1
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rule7_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    (Z : PositiveFactor I P) :
-    AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
-  refine L.slope_rule _ (by rfl) (by decide) fun env hc x hN => ?_
+theorem rule7_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule7.conditions rule7.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
+        (.pow (.var "a") (.int (-1))))), (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1)))))]) :
+    AntiderivRecHoldsF I P "x" rule7.conditions F' rule7.result rule7.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
   have hF := hN.self_of_nhds
-  slope_values [rule7] at hc hF ⊢
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule7] at hc hF hz ⊢
   generalize env "a" = a, env "b" = b at *
-  obtain ⟨ha, hb⟩ := hc
-  obtain ⟨h1, h2⟩ := hF
-  have a0 : a ≠ 0 := L.pow.ne_zero _ _ (Z.defined a 0 ha)
+  have a0 : a ≠ 0 := by grind
+  have d2 := hz
   have e : a + b * x ^ 2 = a * (1 + b * x ^ 2 * a⁻¹) := by field_simp
   have d1 : P.powDefined (a + b * x ^ 2) (5 * 4⁻¹) :=
-    h1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 5 (by decide) ⟨k, by exact_mod_cast hk⟩
-  have d2 : P.powDefined (1 + b * x ^ 2 * a⁻¹) (5 * 4⁻¹) := Z.cancel a _ _ ha (e ▸ d1)
+    hF.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 5 (by decide) ⟨k, by exact_mod_cast hk⟩
   have u0 := L.pow.ne_zero _ _ d1
   have v0 := L.pow.ne_zero _ _ d2
   have h3 := L.alg.ne_zero _ _ d2
@@ -55,61 +59,163 @@ theorem rule7_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   rw [e]
   field_simp
 
-theorem rule7_fractional_real : rule7.HoldsF .real :=
-  rule7_holdsF (Laws.real) (PositiveFactor.realWith .none)
-
-theorem rule7_fractional_complex : rule7.HoldsF .complex :=
-  rule7_holdsF (Laws.complex) (PositiveFactor.complexWith .none)
-
-theorem rule21_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    (Z : PositiveFactor I P) :
-    AntiderivRecHoldsF I P "x" rule21.conditions rule21.body rule21.result rule21.integrals := by
-  refine L.slope_rule _ (by rfl) (by decide) fun env hc x hN => ?_
-  have hF := hN.self_of_nhds
-  slope_values [rule21] at hc hF ⊢
+theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real := by
+  refine ⟨by simp [Supported, rule7.heads], fun E _ => rule7_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule7] at hc hx ⊢
+  have a0 : 0 < env "a" := by
+    have h := positive_of_defined hc.1
+    slope_values [rule7] at h
+    exact h
   generalize env "a" = a, env "b" = b at *
-  obtain ⟨ha, hb⟩ := hc
-  obtain ⟨h1, h2⟩ := hF
-  have a0 : a ≠ 0 := L.pow.ne_zero _ _ (Z.defined a 0 ha)
+  have hT : (PowerExt.realWith E).powDefined (a + b * x ^ 2) (5 * 4⁻¹) :=
+    hx.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 5 (by decide) ⟨k, by exact_mod_cast hk⟩
+  have u0 : 0 < a + b * x ^ 2 := hT.resolve_right fun ⟨_, k, hk⟩ =>
+    not_quarter 5 (by decide) ⟨k, by exact_mod_cast hk⟩
+  have h3 : 0 < 1 + b * x ^ 2 * a⁻¹ := by
+    rw [show 1 + b * x ^ 2 * a⁻¹ = (a + b * x ^ 2) * a⁻¹ by field_simp]
+    positivity
+  exact .inl h3
+
+theorem rule7_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule7.conditions rule7.body rule7.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  simp only [rule7, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  have hc' := hc
+  slope_values [rule7] at hc'
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule7] at hv ⊢
+      grind,
+      (varies_one_add_mul_sq_mul_inv hc'.2.1 hc'.2.2).congr fun v => by
+      slope_values [rule7]⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule7.heads]) rule7_cut (.inl rfl)
+    fun E => rule7_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule7]))
+
+theorem rule21_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule21.conditions rule21.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
+        (.pow (.var "a") (.int (-1))))), (.app2 .mul (.int 1) (.pow (.int 4) (.int (-1)))))]) :
+    AntiderivRecHoldsF I P "x" rule21.conditions F' rule21.result rule21.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule21] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b at *
+  have a0 : a ≠ 0 := by grind
+  have d2 := hz
   have e : a + b * x ^ 2 = a * (1 + b * x ^ 2 * a⁻¹) := by field_simp
   have d1 : P.powDefined (a + b * x ^ 2) (1 * 4⁻¹) :=
-    h1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 1 (by decide) ⟨k, by exact_mod_cast hk⟩
-  have d2 : P.powDefined (1 + b * x ^ 2 * a⁻¹) (1 * 4⁻¹) := Z.cancel a _ _ ha (e ▸ d1)
+    hF.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 1 (by decide) ⟨k, by exact_mod_cast hk⟩
   have u0 := L.pow.ne_zero _ _ d1
   have v0 := L.pow.ne_zero _ _ d2
   have h3 := L.alg.ne_zero _ _ d2
   refine ⟨by grind, by grind, by grind, by grind⟩
 
-theorem rule21_fractional_real : rule21.HoldsF .real :=
-  rule21_holdsF (Laws.real) (PositiveFactor.realWith .none)
-
-theorem rule21_fractional_complex : rule21.HoldsF .complex :=
-  rule21_holdsF (Laws.complex) (PositiveFactor.complexWith .none)
-
-theorem rule25_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    (Z : PositiveFactor I P) :
-    AntiderivRecHoldsF I P "x" rule25.conditions rule25.body rule25.result rule25.integrals := by
-  refine L.slope_rule _ (by rfl) (by decide) fun env hc x hN => ?_
-  have hF := hN.self_of_nhds
-  slope_values [rule25] at hc hF ⊢
+theorem rule21_v2fractional_real : CRule.HoldsFX rule21.heads rule21 .real := by
+  refine ⟨by simp [Supported, rule21.heads], fun E _ => rule21_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule21] at hc hx ⊢
+  have a0 : 0 < env "a" := by
+    have h := positive_of_defined hc.1
+    slope_values [rule21] at h
+    exact h
   generalize env "a" = a, env "b" = b at *
-  obtain ⟨ha, hb⟩ := hc
-  obtain ⟨h1, h2⟩ := hF
-  have a0 : a ≠ 0 := L.pow.ne_zero _ _ (Z.defined a 0 ha)
+  have hT : (PowerExt.realWith E).powDefined (a + b * x ^ 2) (1 * 4⁻¹) :=
+    hx.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 1 (by decide) ⟨k, by exact_mod_cast hk⟩
+  have u0 : 0 < a + b * x ^ 2 := hT.resolve_right fun ⟨_, k, hk⟩ =>
+    not_quarter 1 (by decide) ⟨k, by exact_mod_cast hk⟩
+  have h3 : 0 < 1 + b * x ^ 2 * a⁻¹ := by
+    rw [show 1 + b * x ^ 2 * a⁻¹ = (a + b * x ^ 2) * a⁻¹ by field_simp]
+    positivity
+  exact .inl h3
+
+theorem rule21_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule21.conditions rule21.body rule21.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  simp only [rule21, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  have hc' := hc
+  slope_values [rule21] at hc'
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule21] at hv ⊢
+      grind,
+      (varies_one_add_mul_sq_mul_inv hc'.2.1 hc'.2.2).congr fun v => by
+      slope_values [rule21]⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule21.heads]) rule21_cut (.inl rfl)
+    fun E => rule21_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule21]))
+
+theorem rule25_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule25.conditions rule25.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
+        (.pow (.var "a") (.int (-1))))), (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1)))))]) :
+    AntiderivRecHoldsF I P "x" rule25.conditions F' rule25.result rule25.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule25] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b at *
+  have a0 : a ≠ 0 := by grind
+  have d2 := hz
   have e : a + b * x ^ 2 = a * (1 + b * x ^ 2 * a⁻¹) := by field_simp
   have d1 : P.powDefined (a + b * x ^ 2) (3 * 4⁻¹) :=
-    h1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 3 (by decide) ⟨k, by exact_mod_cast hk⟩
-  have d2 : P.powDefined (1 + b * x ^ 2 * a⁻¹) (3 * 4⁻¹) := Z.cancel a _ _ ha (e ▸ d1)
+    hF.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 3 (by decide) ⟨k, by exact_mod_cast hk⟩
   have u0 := L.pow.ne_zero _ _ d1
   have v0 := L.pow.ne_zero _ _ d2
   have h3 := L.alg.ne_zero _ _ d2
   refine ⟨by grind, by grind, by grind, by grind⟩
 
-theorem rule25_fractional_real : rule25.HoldsF .real :=
-  rule25_holdsF (Laws.real) (PositiveFactor.realWith .none)
+theorem rule25_v2fractional_real : CRule.HoldsFX rule25.heads rule25 .real := by
+  refine ⟨by simp [Supported, rule25.heads], fun E _ => rule25_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule25] at hc hx ⊢
+  have a0 : 0 < env "a" := by
+    have h := positive_of_defined hc.1
+    slope_values [rule25] at h
+    exact h
+  generalize env "a" = a, env "b" = b at *
+  have hT : (PowerExt.realWith E).powDefined (a + b * x ^ 2) (3 * 4⁻¹) :=
+    hx.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 3 (by decide) ⟨k, by exact_mod_cast hk⟩
+  have u0 : 0 < a + b * x ^ 2 := hT.resolve_right fun ⟨_, k, hk⟩ =>
+    not_quarter 3 (by decide) ⟨k, by exact_mod_cast hk⟩
+  have h3 : 0 < 1 + b * x ^ 2 * a⁻¹ := by
+    rw [show 1 + b * x ^ 2 * a⁻¹ = (a + b * x ^ 2) * a⁻¹ by field_simp]
+    positivity
+  exact .inl h3
 
-theorem rule25_fractional_complex : rule25.HoldsF .complex :=
-  rule25_holdsF (Laws.complex) (PositiveFactor.complexWith .none)
+theorem rule25_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule25.conditions rule25.body rule25.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  simp only [rule25, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  have hc' := hc
+  slope_values [rule25] at hc'
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule25] at hv ⊢
+      grind,
+      (varies_one_add_mul_sq_mul_inv hc'.2.1 hc'.2.2).congr fun v => by
+      slope_values [rule25]⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule25_v2fractional_complex : CRule.HoldsFX rule25.heads rule25 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule25.heads]) rule25_cut (.inl rfl)
+    fun E => rule25_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule25]))
 
 theorem rule1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}

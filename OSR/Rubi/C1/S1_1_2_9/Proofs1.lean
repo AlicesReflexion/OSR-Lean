@@ -348,31 +348,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.2.9 #105: `(d + e x)^m / (√(f + g x) (a + c x²))` with `m + 1/2` a positive integer
-is `(d + e x)^(m+1/2) / (√(d + e x) √(f + g x) (a + c x²))`. -/
-theorem rule23_fractional_real : rule23.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    rule23.conditions rule23.body
-      rule23.result rule23.integrals
-  intro env hcs t hF
-  simp [rule23, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g,
-    env "m" = m at *
-  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨⟨n, hn⟩, -⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hn
-  obtain ⟨hD, hR, hS⟩ := hF
-  have hD : ∀ᶠ x in 𝓝 t, 0 < d + e * x :=
-    hD.mono fun x h => h.resolve_right fun ⟨_, hk⟩ => S1_1.not_int_of_half hn hk
-  have hS : ∀ᶠ x in 𝓝 t, √(f + g * x) ≠ 0 ∧ a + c * x ^ 2 ≠ 0 := hS.mono fun x h => by
-    rcases h with h | h | ⟨h, -⟩
-    exacts [h, mul_ne_zero_iff.1 h.ne', mul_ne_zero_iff.1 h]
-  refine ⟨⟨⟨⟨hD.mono fun x h => h.le, hR⟩, (hD.and hS).mono fun x h =>
-    Or.inl ⟨Real.sqrt_ne_zero'.2 h.1, h.2.1⟩⟩, hD.mono fun x h => Or.inl h,
-    hS.mono fun x h => Or.inl h.2⟩, fun Φ i1 => i1.congr_deriv ?_⟩
-  exact half_shift hD.self_of_nhds hS.self_of_nhds.1 hS.self_of_nhds.2
-
 end
 
 section

@@ -80,32 +80,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.2.9 #176: `(f + g x)^n / ((d + e x) √(a + c x²))` with `n + 1/2` an integer is
-`(f + g x)^(n+1/2) / (√(f + g x) √(a + c x²) (d + e x))`. -/
-theorem rule110_fractional_real : rule110.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
-    rule110.conditions rule110.body
-      rule110.result rule110.integrals
-  intro env hcs t hF
-  simp [rule110, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g,
-    env "n" = n at *
-  simp only [K.pow_neg_one, K.pow_two, Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨k0, hn⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hn
-  obtain ⟨hU, hR, hS⟩ := hF
-  have hU : ∀ᶠ x in 𝓝 t, 0 < f + g * x :=
-    hU.mono fun x h => h.resolve_right fun ⟨_, hk⟩ => S1_1.not_int_of_half hn hk
-  have hS : ∀ᶠ x in 𝓝 t, d + e * x ≠ 0 ∧ √(a + c * x ^ 2) ≠ 0 := hS.mono fun x h => by
-    rcases h with h | h | ⟨h, -⟩
-    exacts [h, mul_ne_zero_iff.1 h.ne', mul_ne_zero_iff.1 h]
-  refine ⟨⟨⟨⟨hU.mono fun x h => h.le, hR⟩, (hU.and hS).mono fun x h =>
-    Or.inl ⟨Real.sqrt_ne_zero'.2 h.1, h.2.2⟩⟩, hU.mono fun x h => Or.inl h,
-    hS.mono fun x h => Or.inl h.1⟩, fun Φ i1 => i1.congr_deriv ?_⟩
-  rw [mul_comm (d + e * t)]
-  exact half_shift hU.self_of_nhds hS.self_of_nhds.2 hS.self_of_nhds.1
-
 end
 
 /-! Rules that only undo a linear substitution. -/

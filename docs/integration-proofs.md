@@ -92,7 +92,7 @@ where `b c - a d ≠ 0` and the `EqQ` condition exclude `n = 0`:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.2.1.2 #4 `∫ (d + e x) (a + b x + c x²)^p`, `2 c d = b e` | `b (p + 1) ≠ 0` | `integration.rubi_1_2_1_2_r4_nondegenerate` |
+| 1.2.1.2 #4 `∫ (d + e x) (a + b x + c x²)^p`, `2 c d = b e` | `b (p + 1) ≠ 0` (a condition of the rule itself) | `integration.rubi_1_2_1_2_r4` |
 | 1.2.1.3 #1 `∫ (e x)^m (f + g x) (b x + c x²)^p` | `c (m + 2 p + 2) ≠ 0` | `integration.rubi_1_2_1_3_r1_nondegenerate` |
 | 1.2.1.4 #1 `∫ x^m (f + g x)^n (b x + c x²)` | `g (m + n + 3) ≠ 0` | `integration.rubi_1_2_1_4_r1_nondegenerate` |
 
