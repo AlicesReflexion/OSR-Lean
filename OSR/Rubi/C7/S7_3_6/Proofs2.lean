@@ -335,20 +335,6 @@ end
 section
 open Calculus
 
-def rule42_exponential : CRule := { Toolkit.rubi733er40 with
-  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 0) (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z (-1))), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 1) (Toolkit.Statements.Helpers.integrationBounds_v "n")),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)] }
-
-def rule42 : CRule := { Toolkit.rubi736r40 with
-  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 0) (Toolkit.Statements.Helpers.integrationBounds_v "m")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z (-1))), (.gt (Toolkit.Statements.Helpers.integrationBounds_z 1) (Toolkit.Statements.Helpers.integrationBounds_v "n")),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)] }
-
 end
 
 section

@@ -4581,3 +4581,18 @@ integration.rubi_7_3_3_r69	*	-	sufficient	sufficient
 integration.rubi_7_3_3_r71	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_3_r71	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; Or[IntegerQ[p], GtQ[c, 0]]; IntegerQ[Multiply[2, p]]; IntegerQ[Add[p, Multiply[n, Power[2, -1]]]]	-	-	RUBI's tests only choose between rules. The exponents of the new integral are integers. Where the integrand has a value, c is not 0.
 integration.rubi_7_3_3_r71	*	-	sufficient	sufficient	
+integration.rubi_7_3_6_r40	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_3_6_r40	all	IntegerQ[m]; GeQ[n, -2]; GeQ[2, n]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	The substitution needs y^(2/n) = (1 + w)/(1 - w) for y = ((1 + w)/(1 - w))^(n/2). Over ℂ that is true for every real n from -2 to 2, also at the end points; RUBI has -1 < n < 1. Over ℝ it is true for every n except 0: that is the variant _every_exponent. m can also be 0 or positive.
+integration.rubi_7_3_6_r40	*	-	sufficient	sufficient	
+integration.rubi_7_3_6_r78	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_3_6_r78	all	IntegerQ[m]; GeQ[n, -2]; GeQ[2, n]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	The substitution needs y^(2/n) = (1 + w)/(1 - w) for y = ((1 + w)/(1 - w))^(n/2). Over ℂ that is true for every real n from -2 to 2, also at the end points; RUBI has -1 < n < 1. Over ℝ it is true for every n except 0: that is the variant _every_exponent. m can also be 0 or positive.
+integration.rubi_7_3_6_r78	*	-	sufficient	sufficient	
+integration.rubi_7_3_3_exp_r40	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_3_3_exp_r40	all	IntegerQ[m]; GeQ[n, -2]; GeQ[2, n]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	The substitution needs y^(2/n) = (1 + w)/(1 - w) for y = ((1 + w)/(1 - w))^(n/2). Over ℂ that is true for every real n from -2 to 2, also at the end points; RUBI has -1 < n < 1. Over ℝ it is true for every n except 0: that is the variant _every_exponent. m can also be 0 or positive.
+integration.rubi_7_3_3_exp_r40	*	-	sufficient	sufficient	
+integration.rubi_7_3_3_exp_r78	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_3_3_exp_r78	all	IntegerQ[m]; GeQ[n, -2]; GeQ[2, n]; NeQ[n, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	The substitution needs y^(2/n) = (1 + w)/(1 - w) for y = ((1 + w)/(1 - w))^(n/2). Over ℂ that is true for every real n from -2 to 2, also at the end points; RUBI has -1 < n < 1. Over ℝ it is true for every n except 0: that is the variant _every_exponent. m can also be 0 or positive.
+integration.rubi_7_3_3_exp_r78	*	-	sufficient	sufficient	
+integration.rubi_7_3_3_r68	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_3_3_r68	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; IntegerQ[m]; IntegerQ[p]	-	-	RUBI's tests only choose between rules. The formula holds for every n and all integers m and p. Where the integrand has a value, a and c are not 0.
+integration.rubi_7_3_3_r68	*	-	sufficient	sufficient	

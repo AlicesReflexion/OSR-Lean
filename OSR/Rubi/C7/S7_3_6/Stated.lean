@@ -1277,20 +1277,14 @@ def rule74 : CRule where
   substs := [("I1", (.app1 .arctanh (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")) (.var "d")) (.int 0),
-    .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .int (.var "m"),
-    .ge (.var "m") (.int 3),
-    .ge (.app2 .mul (.int (-2)) (.app2 .add (.var "p") (.int 1))) (.var "m"),
-    .int (.var "p"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .int (.var "p")]
   priority := 207610
   description := "RUBI 7.3.3 #68"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:68" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#68"
+
+/-- The heads `rule74` uses. -/
+noncomputable def rule74.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #69 -/
 def rule75 : CRule where

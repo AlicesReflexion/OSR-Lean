@@ -136,6 +136,7 @@ public import OSR.Rubi.C7.S7_3_3List.Proofs
 public import OSR.Rubi.C7.S7_3_4.Proofs2
 public import OSR.Rubi.C7.S7_3_4.Proofs6
 public import OSR.Rubi.C7.S7_3_6.Proofs2
+public import OSR.Rubi.C7.S7_3_6.Stated4
 public import OSR.Rubi.C7.S7_3_6.Proofs4
 public import OSR.Rubi.C7.S7_3_7.Proofs2
 public import OSR.Toolkit.Witnesses.Exponential
