@@ -32,14 +32,8 @@ def rule1 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "g", "n", "A", "B", "C"]
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "e")) (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "C")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "B") (.int 0),
-    .ne (.var "C") (.int 0)]
+    .ne (.var "C") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)]
   priority := 208139
   description := "RUBI 9.4 #1"
   provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:1" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#1"
@@ -58,13 +52,8 @@ def rule2 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "g", "n", "A", "C"]
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "C") (.int 0)]
+    .ne (.var "C") (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)]
   priority := 208140
   description := "RUBI 9.4 #2"
   provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:2" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#2"

@@ -829,7 +829,7 @@ def main() -> int:
                     print(f"  {text} ({len(found)}): {found[0]}")
             bad += bool(wrong and claim != "-") + (claim in ("exact", "must fail") and bool(wider))
             bad += (must_fail and not count["ok"]) + untested
-            if rule in st.RANGES and not must_fail and d["marked"]:
+            if rule in st.RANGES and not must_fail and d.get("marked"):
                 rows = {r[1]: r[2 if D.real else 3] for r in st.RANGES[rule] if r[0] == "added"}
                 bad += check_added(rule, d, rule_data(rule, layout, lists, True), D, rows, points, vs, holes)
     return 1 if bad else 0

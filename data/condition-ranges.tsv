@@ -2714,3 +2714,9 @@ integration.rubi_9_3_r25	pattern	Defined[Rt[F, 2]]	-	-	The formula also holds fo
 integration.rubi_9_3_r25	added	Defined[Rt[F, 2]]	has no value	has no value	For a negative real F, F^v has a value where v is a constant integer, but F^y has values at integers y only, so the integral on the right has no value.
 integration.rubi_9_3_r8	pattern	-	-	-	The formula also holds for m = 0.
 integration.rubi_9_3_r9	pattern	-	-	-	The formula also holds for m = 0 and for n = 0.
+integration.rubi_9_4_r1	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]; NeQ[C, 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The exponent n can be any number.
+integration.rubi_9_4_r2	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[C, 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The exponent n can be any number.
+integration.rubi_9_4_r1	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	Then the quotient of the square roots is constant, and the result divides by 0.
+integration.rubi_9_4_r1	*	-	sufficient	sufficient	
+integration.rubi_9_4_r2	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	Then the quotient of the square roots is constant, and the result divides by 0.
+integration.rubi_9_4_r2	*	-	sufficient	sufficient	
