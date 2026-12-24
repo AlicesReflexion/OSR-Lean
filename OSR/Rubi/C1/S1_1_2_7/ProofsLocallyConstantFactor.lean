@@ -54,9 +54,10 @@ theorem rule51_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-(1 * (4)⁻¹)) * l
-  · first | linear_combination (1) * ((c + (d * x)))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((c + (d * x)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((c + (d * x)))⁻¹ * h5)
+  · first
+      | linear_combination (1) * ((c + (d * x)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((c + (d * x)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((c + (d * x)))⁻¹ * h5)
 
 theorem rule51_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     rule51.conditions rule51.body rule51.offCutComplex := by
@@ -117,9 +118,10 @@ theorem rule54_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-(1 * (3)⁻¹)) * l
-  · first | linear_combination (1) * ((d + (e * x)))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((d + (e * x)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((d + (e * x)))⁻¹ * h5)
+  · first
+      | linear_combination (1) * ((d + (e * x)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((d + (e * x)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((d + (e * x)))⁻¹ * h5)
 
 theorem rule54_v2fractional_real : CRule.HoldsFX rule54.heads rule54 .real := by
   refine ⟨by simp [Supported, rule54.heads], fun E _ => rule54_holdsF (Laws.realWith E)

@@ -148,11 +148,11 @@ theorem listRule79_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination ((f + (g * x))) * (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5
-      |
-      linear_combination (norm := (ring_nf; done)) ((f + (g * x))) *
-        (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination ((f + (g * x))) *
+  · first
+      | linear_combination ((f + (g * x))) * (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) ((f + (g * x))) *
+        (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination ((f + (g * x))) *
         (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5)
 
 theorem listRule79_v2fractional_real : CRule.HoldsFX listRule79.heads listRule79 .real := by

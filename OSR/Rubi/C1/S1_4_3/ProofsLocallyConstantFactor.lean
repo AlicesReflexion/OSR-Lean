@@ -51,11 +51,12 @@ theorem rule23_miscellaneous_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination 2⁻¹ * l
-  · first | linear_combination (P.pow (((d + (e * x)) + (f * I.root
-      (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5 |
-      linear_combination (norm := (ring_nf; done)) (P.pow
-        (((d + (e * x)) + (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5 |
-      (simp only [mul_inv]; linear_combination (P.pow (((d + (e * x)) +
+  · first
+      | linear_combination (P.pow (((d + (e * x)) + (f * I.root (((a + (b * x)) + (c * (x) ^ 2)))
+        2))) (n)) * h5
+      | linear_combination (norm := (ring_nf; done)) (P.pow
+        (((d + (e * x)) + (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5
+      | (simp only [mul_inv]; linear_combination (P.pow (((d + (e * x)) +
         (f * I.root (((a + (b * x)) + (c * (x) ^ 2))) 2))) (n)) * h5)
 
 theorem rule23_miscellaneous_v2fractional_real : CRule.HoldsFX rule23_miscellaneous.heads
@@ -140,11 +141,11 @@ theorem rule24_miscellaneous_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination 2⁻¹ * l
-  · first | linear_combination (P.pow (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n))
-      * h5 |
-      linear_combination (norm := (ring_nf; done)) (P.pow
-        (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5 |
-      (simp only [mul_inv]; linear_combination (P.pow (((d + (e * x)) +
+  · first
+      | linear_combination (P.pow (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5
+      | linear_combination (norm := (ring_nf; done)) (P.pow
+        (((d + (e * x)) + (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5
+      | (simp only [mul_inv]; linear_combination (P.pow (((d + (e * x)) +
         (f * I.root ((a + (c * (x) ^ 2))) 2))) (n)) * h5)
 
 theorem rule24_miscellaneous_v2fractional_real : CRule.HoldsFX rule24_miscellaneous.heads

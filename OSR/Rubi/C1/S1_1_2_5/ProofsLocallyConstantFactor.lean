@@ -51,11 +51,11 @@ theorem rule18_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * ((a + (b * (x) ^ 2)))⁻¹ * (I.root ((e + (f * (x) ^ 2))) 2)⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * (x) ^ 2)))⁻¹ *
-        (I.root ((e + (f * (x) ^ 2))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((a + (b * (x) ^ 2)))⁻¹ *
+  · first
+      | linear_combination (1) * ((a + (b * (x) ^ 2)))⁻¹ * (I.root ((e + (f * (x) ^ 2))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * (x) ^ 2)))⁻¹ *
+        (I.root ((e + (f * (x) ^ 2))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((a + (b * (x) ^ 2)))⁻¹ *
         (I.root ((e + (f * (x) ^ 2))) 2)⁻¹ * h5)
 
 theorem rule18_v2fractional_real : CRule.HoldsFX rule18.heads rule18 .real := by

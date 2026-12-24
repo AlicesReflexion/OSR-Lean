@@ -52,11 +52,12 @@ theorem rule28_listRule42Section7_3_1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : In
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * h5 |
-      linear_combination (norm := (ring_nf; done)) (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹))))
-        (p)) * h5 |
-      (simp only [mul_inv]; linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p))
-        * h5)
+  · first
+      | linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * h5
+      | linear_combination (norm := (ring_nf; done)) (P.pow
+        ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * h5
+      | (simp only [mul_inv]; linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹))))
+        (p)) * h5)
 
 theorem rule28_listRule42Section7_3_1_v2fractional_real : CRule.HoldsFX
     rule28_listRule42Section7_3_1.heads rule28_listRule42Section7_3_1 .real := by
@@ -143,11 +144,12 @@ theorem rule96_listRule108Section7_3_1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : I
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * (x)⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹))))
-        (p)) * (x)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p))
-        * (x)⁻¹ * h5)
+  · first
+      | linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * (x)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (P.pow
+        ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * (x)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹))))
+        (p)) * (x)⁻¹ * h5)
 
 theorem rule96_listRule108Section7_3_1_v2fractional_real : CRule.HoldsFX
     rule96_listRule108Section7_3_1.heads rule96_listRule108Section7_3_1 .real := by

@@ -2,6 +2,8 @@ module
 
 public import OSR.Rubi.C1.S1_1_3_1.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantMonomials
+public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
 
@@ -170,5 +172,84 @@ theorem rule27_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 theorem rule27_v2fractional_complex : CRule.HoldsFX rule27.heads rule27 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule27.heads]) rule27_cut (.inl rfl)
     fun E => rule27_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule27]))
+
+theorem listRule1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P listRule1.conditions listRule1.body F'
+      [((.var "x"), (.var "n")), ((.var "x"), (.app2 .mul (.var "n") (.var "p")))]) :
+    AntiderivRecHoldsF I P "x" listRule1.conditions F' listRule1.result listRule1.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [listRule1] at hc hF hz ⊢
+  generalize env "b" = b, env "n" = n, env "p" = p at *
+  generalize I.ext.fn "k" [p] = K1 at *
+  obtain ⟨_, j1, hj1⟩ := hc
+  subst hj1
+  have a0 : PowerValue P x (n) (P.pow x (n)) := ⟨by grind, rfl⟩
+  have a1 : PowerValue P x ((n * p)) (P.pow x ((n * p))) := ⟨by grind, rfl⟩
+  have x0 := L.pow.ne_zero _ _ a0.1
+  have na0 := a0.ne_zero L
+  have na1 := a1.ne_zero L
+  have d1 := a0.1
+  obtain ⟨d2, w2⟩ := (a1.add L ((a0.zpow L j1).zpow L (-1))).congr
+      (b := (n * (p + ((-1) * ((j1 : ℤ) : 𝕜))))) (by push_cast; ring)
+  have d3 := a1.1
+  obtain ⟨d4, w4⟩ := ((PowerValue.int L x0 (-1)).add L a0).congr (b := (n + (-1)))
+      (by push_cast; ring)
+  have e0 : (b * P.pow (x) (n)) = (b) * P.pow x (n) := by
+    try simp only [w2, w4]
+    all_goals try generalize P.pow x (n) = y0 at *
+    all_goals try generalize P.pow x ((n * p)) = y1 at *
+    all_goals first
+      | ring1
+      | (field_simp; done)
+      | (field_simp; ring1)
+      | grind
+  have u00 : PowerValue P ((b * P.pow (x) (n))) (p) (P.pow ((b * P.pow (x) (n))) (p)) :=
+      ⟨by grind, rfl⟩
+  have u0n := L.pow.ne_zero _ _ u00.1
+  have nu00 := u00.ne_zero L
+  have d5 := u00.1
+  obtain ⟨d6, w6⟩ := (u00.add L ((PowerValue.int L u0n j1).zpow L (-1))).congr
+      (b := (p + ((-1) * ((j1 : ℤ) : 𝕜)))) (by push_cast; ring)
+  have k_b : b ≠ 0 := by
+    rintro rfl
+    exact u0n (by rw [e0]; simp)
+  have c61 := L.pow.int_defined (b) j1 (by simp_all)
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · ring1
+  · obtain ⟨u0b, hu0⟩ : ∃ u, u = (b * P.pow (x) (n)) := ⟨_, rfl⟩
+    have f0 := hu0.trans e0
+    have z01 := congrArg (· ^ j1) f0
+    simp only [mul_zpow] at z01
+    simp only [← hu0] at nu00 u0n w6 ⊢
+    try simp only [w2, w4, w6, L.pow.pow_int, zpow_neg_one]
+    simp only [z01, w2, w4, one_zpow, zpow_neg_one, inv_zpow, zpow_neg, zpow_ofNat, natPow_zpow,
+      inv_pow]
+    try generalize P.pow x (n) = y0 at *
+    try generalize P.pow x ((n * p)) = y1 at *
+    try generalize P.pow u0b (p) = yv0 at *
+    first | (field_simp; done) | (field_simp; ring1)
+
+theorem listRule1_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    listRule1.conditions listRule1.body listRule1.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [listRule1] at hc'
+  simp only [listRule1, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [listRule1] at hv ⊢
+      try grind,
+      ((Varies.var t).const_add (0)).congr fun v => by
+      slope_values [listRule1]
+      try ring⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem listRule1_v2fractional_complex : CRule.HoldsFX listRule1.heads listRule1 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, listRule1.heads]) listRule1_cut (.inl rfl)
+    fun E => listRule1_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [listRule1]))
 
 end OSR.Rubi.S1_1_3_1

@@ -17,28 +17,6 @@ section
 
 open OSR OSR.Calculus OSR.Rubi.Stated.Common
 
-/-- RUBI 1.1.2.3 #19 -/
-def rule1 : CRule where
-  id := "integration.rubi_1_1_2_3_r19"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:19"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "p"))) (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))) (.var "q")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.fn "k" (.args [(.var "p")]))) (.pow (.var "d") (.fn "k1" (.args [(.var "q")])))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "q")])))))) (.pow (.pow (.var "x") (.app2 .mul (.var "n") (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "q")]))))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.var "q"))))))]
-  independent := ["b", "n", "p", "d", "q"]
-  conditions := [.int (.fn "k" (.args [(.var "p")])),
-    .int (.fn "k1" (.args [(.var "q")])),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "q") (.int 0)]
-  priority := 200461
-  description := "RUBI 1.1.2.3 #19"
-  provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:19" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q.m#19"
-
-/-- The heads `rule1` uses, with their registered meanings. -/
-noncomputable def rule1.heads : List OSR.HeadSem := []
-
 /-- RUBI 1.1.2.3 #26 -/
 def rule9 : CRule where
   id := "integration.rubi_1_1_2_3_r26"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:26"

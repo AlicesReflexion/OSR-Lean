@@ -112,8 +112,7 @@ theorem rule82_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule82, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule82] at hv ⊢
-      try grind,
+      slope_values [rule82] at hv ⊢,
       (((varies_sin ((env "e")) (b := (env "f")) (by simp_all) t).const_mul
         (c := ((-1) * (env "d"))) (by
       slope_values [rule82] at hc
@@ -166,10 +165,11 @@ theorem rule89_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((c + (d * I.sin ((e + (f * x)))))) 2)⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (1) *
-        (I.root ((c + (d * I.sin ((e + (f * x)))))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((c + (d * I.sin ((e + (f * x))))))
+  · first
+      | linear_combination (1) * (I.root ((c + (d * I.sin ((e + (f * x)))))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) *
+        (I.root ((c + (d * I.sin ((e + (f * x)))))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((c + (d * I.sin ((e + (f * x))))))
         2)⁻¹ * h5)
 
 theorem rule89_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -180,8 +180,7 @@ theorem rule89_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule89, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule89] at hv ⊢
-      try grind,
+      slope_values [rule89] at hv ⊢,
       (((varies_sin ((env "e")) (b := (env "f")) (by simp_all) t).const_mul
         (c := ((-1) * (env "b"))) (by
       slope_values [rule89] at hc
@@ -242,8 +241,7 @@ theorem rule78_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule78, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule78] at hv ⊢
-      try grind,
+      slope_values [rule78] at hv ⊢,
       (((varies_sin ((env "e")) (b := (env "f")) (by simp_all) t).const_mul
         (c := ((-1) * (env "b"))) (by
       slope_values [rule78] at hc
@@ -294,10 +292,11 @@ theorem rule87_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((a + (b * I.sin ((e + (f * x)))))) 2)⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (1) *
-        (I.root ((a + (b * I.sin ((e + (f * x)))))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * I.sin ((e + (f * x))))))
+  · first
+      | linear_combination (1) * (I.root ((a + (b * I.sin ((e + (f * x)))))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) *
+        (I.root ((a + (b * I.sin ((e + (f * x)))))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * I.sin ((e + (f * x))))))
         2)⁻¹ * h5)
 
 theorem rule87_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -308,8 +307,7 @@ theorem rule87_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule87, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule87] at hv ⊢
-      try grind,
+      slope_values [rule87] at hv ⊢,
       (((varies_sin ((env "e")) (b := (env "f")) (by simp_all) t).const_mul
         (c := ((-1) * (env "d"))) (by
       slope_values [rule87] at hc
@@ -367,15 +365,18 @@ theorem rule75_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
       (v' := ((d * (I.cos (e + (f * x)) * (f * 1))) * ((c + d))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : (c + d) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
-        |
-      (simp only [mul_inv]; linear_combination (1) * ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
+  · first
+      | linear_combination (1) * ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * I.sin ((e + (f * x))))))⁻¹ *
+        h5
+      | (simp only [mul_inv]; linear_combination (1) * ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
 
 theorem rule75_source_v2fractional_real : CRule.HoldsFX rule75_source.heads rule75_source .real :=
     by
@@ -413,7 +414,7 @@ theorem rule75_source_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Po
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [rule75_source] at hv ⊢
-      try grind,
+      grind,
       (((varies_sin ((env "e")) (b := (env "f")) (by simp_all) t).const_mul
         (c := ((env "d") * (((env "c") + (env "d")))⁻¹)) (by
       slope_values [rule75_source] at hc

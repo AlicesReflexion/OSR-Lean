@@ -32,6 +32,26 @@ def rule49 : CRule where
 /-- The heads `rule49` uses, with their registered meanings. -/
 noncomputable def rule49.heads : List OSR.HeadSem := []
 
+/-- RUBI 9.4 #12 -/
+def rule43 : CRule where
+  id := "integration.rubi_9_4_r12"; legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:12"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.fn "k" (.args [(.var "p")]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "b") (.int (-1))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.var "n") (.var "p")))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "b") (.int (-1))))) (.var "p"))))]
+  independent := ["a", "b", "n", "p"]
+  conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .ne (.app2 .mul (.int (-1)) (.var "n")) (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0)]
+  offCutComplex := [(.var "x"), (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "b") (.int (-1)))))]
+  priority := 208180
+  description := "RUBI 9.4 #12"
+  provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:12" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#12"
+
+/-- The heads `rule43` uses, with their registered meanings. -/
+noncomputable def rule43.heads : List OSR.HeadSem := []
+
 end
 
 end OSR.Rubi.S9_3

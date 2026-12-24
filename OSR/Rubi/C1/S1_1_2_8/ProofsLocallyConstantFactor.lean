@@ -48,11 +48,12 @@ theorem rule42_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination ((f + (g * x))) * (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) ((f + (g * x))) *
-        (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination ((f + (g * x))) * (I.root ((a + (c * (x) ^ 2))) 2)⁻¹
-        * h5)
+  · first
+      | linear_combination ((f + (g * x))) * (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) ((f + (g * x))) *
+        (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination ((f + (g * x))) *
+        (I.root ((a + (c * (x) ^ 2))) 2)⁻¹ * h5)
 
 theorem rule42_v2fractional_real : CRule.HoldsFX rule42.heads rule42 .real := by
   refine ⟨by simp [Supported, rule42.heads], fun E _ => rule42_holdsF (Laws.realWith E)
@@ -132,9 +133,10 @@ theorem rule86_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-(3 * (4)⁻¹)) * l
-  · first | linear_combination (x) * ((c + (d * x)))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (x) * ((c + (d * x)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (x) * ((c + (d * x)))⁻¹ * h5)
+  · first
+      | linear_combination (x) * ((c + (d * x)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (x) * ((c + (d * x)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (x) * ((c + (d * x)))⁻¹ * h5)
 
 theorem rule86_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
     rule86.conditions rule86.body rule86.offCutComplex := by
@@ -193,10 +195,11 @@ theorem rule108_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹
-        * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹ *
+  · first
+      | linear_combination (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * (I.root ((e * x)) 2)⁻¹ *
+        ((c + (d * x)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((e * x)) 2)⁻¹ * ((c + (d * x)))⁻¹ *
         h5)
 
 theorem rule108_v2fractional_real : CRule.HoldsFX rule108.heads rule108 .real := by

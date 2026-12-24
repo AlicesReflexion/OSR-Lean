@@ -51,6 +51,23 @@ def rule27 : CRule where
 
 noncomputable def rule27.heads : List OSR.HeadSem := []
 
+/-- RUBI 1.1.3.1 #1 -/
+def listRule1 : CRule where
+  id := "integration.rubi_1_1_3_1_r1"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:1"
+  shape := .antiderivRec; x := "x"
+  body := (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.var "p"))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.fn "k" (.args [(.var "p")]))) (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.pow (.var "x") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.pow (.var "x") (.app2 .mul (.var "n") (.var "p"))))]
+  independent := ["b", "n", "p"]
+  conditions := [.int (.fn "k" (.args [(.var "p")]))]
+  offCutComplex := [(.var "x")]
+  priority := 201015
+  description := "RUBI 1.1.3.1 #1"
+  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:1" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#1"
+
+/-- The heads `listRule1` uses, with their registered meanings. -/
+noncomputable def listRule1.heads : List OSR.HeadSem := []
+
 end
 
 end OSR.Rubi.S1_1_3_1

@@ -58,8 +58,10 @@ theorem rule25_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       (v' := ((b * (I.cos (c + (d * x)) * (d * 1))) * ((a + b))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : (a + b) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination 2⁻¹ * l
@@ -102,7 +104,7 @@ theorem rule25_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [rule25] at hv ⊢
-      try grind,
+      grind,
       (((varies_sin ((env "c")) (b := (env "d")) (by simp_all) t).const_mul
         (c := ((env "b") * (((env "a") + (env "b")))⁻¹)) (by
       slope_values [rule25] at hc
@@ -160,8 +162,10 @@ theorem rule33_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
       (v' := ((b * (I.cos (c + (d * x)) * (d * 1))) * ((a + b))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : (a + b) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
@@ -203,7 +207,7 @@ theorem rule33_source_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Po
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [rule33_source] at hv ⊢
-      try grind,
+      grind,
       (((varies_sin ((env "c")) (b := (env "d")) (by simp_all) t).const_mul
         (c := ((env "b") * (((env "a") + (env "b")))⁻¹)) (by
       slope_values [rule33_source] at hc

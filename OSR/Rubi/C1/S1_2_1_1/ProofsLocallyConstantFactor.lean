@@ -72,12 +72,10 @@ theorem rule3_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.c
   simp only [rule3, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule3] at hv ⊢
-      try grind,
+      slope_values [rule3] at hv ⊢,
       (((Varies.var t).const_mul (c := (env "c")) (by grind)).const_add (((env "b") * (2)⁻¹))).congr
         fun v => by
-      slope_values [rule3]
-      try ring⟩
+      slope_values [rule3]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
@@ -126,8 +124,10 @@ theorem rule21_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       (v' := ((((-1) * c) * ((b * 1) + (c * (2 * x ^ 1 * 1)))) * ((b) ^ 2)⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : (b) ^ 2 ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination p * l
@@ -162,7 +162,7 @@ theorem rule21_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [rule21] at hv ⊢
-      try grind,
+      grind,
       (varies_trinomial (0) (b := ((-1) * (env "c")) * ((env "b"))⁻¹)
         (c := ((-1) * (env "c") ^ 2) * ((env "b") ^ 2)⁻¹) (by
       slope_values [rule21] at hc
@@ -219,8 +219,10 @@ theorem listRule13_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
       (v' := ((((-1) * c) * ((b * 1) + (c * (2 * x ^ 1 * 1)))) * ((b) ^ 2)⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : (b) ^ 2 ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination p * l
@@ -255,7 +257,7 @@ theorem listRule13_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Power
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
       slope_values [listRule13] at hv ⊢
-      try grind,
+      grind,
       (varies_trinomial (0) (b := ((-1) * (env "c")) * ((env "b"))⁻¹)
         (c := ((-1) * (env "c") ^ 2) * ((env "b") ^ 2)⁻¹) (by
       slope_values [listRule13] at hc

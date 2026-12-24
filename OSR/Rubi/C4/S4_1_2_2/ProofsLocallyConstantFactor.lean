@@ -227,11 +227,12 @@ theorem rule76_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (I.root ((g * I.cos ((e + (f * x))))) 2) *
-      ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (I.root ((g * I.cos ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (I.root ((g * I.cos ((e + (f * x))))) 2) *
+  · first
+      | linear_combination (I.root ((g * I.cos ((e + (f * x))))) 2) *
+        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (I.root ((g * I.cos ((e + (f * x))))) 2) *
+        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (I.root ((g * I.cos ((e + (f * x))))) 2) *
         ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
 
 theorem rule76_source_v2fractional_real : CRule.HoldsFX rule76_source.heads rule76_source .real :=
@@ -320,11 +321,12 @@ theorem rule78_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (I.root ((d * I.sin ((e + (f * x))))) 2) *
-      ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (I.root ((d * I.sin ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (I.root ((d * I.sin ((e + (f * x))))) 2) *
+  · first
+      | linear_combination (I.root ((d * I.sin ((e + (f * x))))) 2) *
+        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (I.root ((d * I.sin ((e + (f * x))))) 2) *
+        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (I.root ((d * I.sin ((e + (f * x))))) 2) *
         ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
 
 theorem rule78_source_v2fractional_real : CRule.HoldsFX rule78_source.heads rule78_source .real :=

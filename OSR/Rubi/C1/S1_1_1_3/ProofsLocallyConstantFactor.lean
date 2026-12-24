@@ -180,16 +180,18 @@ theorem rule36_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       (((d * e) + (((-1) * c) * f)))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((d * e) + (((-1) * c) * f)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
-        (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
+  · first
+      | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
+        (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
         (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5)
 
 theorem rule36_v2fractional_real : CRule.HoldsFX rule36.heads rule36 .real := by
@@ -289,16 +291,18 @@ theorem rule38_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       (((d * e) + (((-1) * c) * f)))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((d * e) + (((-1) * c) * f)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
-        (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
+  · first
+      | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
+        (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
         (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5)
 
 theorem rule38_v2fractional_real : CRule.HoldsFX rule38.heads rule38 .real := by
@@ -382,10 +386,11 @@ theorem rule40_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (I.root ((e + (f * x))) 2) * (I.root ((c + (d * x))) 2)⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (I.root ((e + (f * x))) 2) *
-        (I.root ((c + (d * x))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (I.root ((e + (f * x))) 2) *
+  · first
+      | linear_combination (I.root ((e + (f * x))) 2) * (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (I.root ((e + (f * x))) 2) *
+        (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (I.root ((e + (f * x))) 2) *
         (I.root ((c + (d * x))) 2)⁻¹ * h5)
 
 theorem rule40_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -459,16 +464,18 @@ theorem rule53_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((b * c) + (((-1) * a) * d)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((e + (f * x))) 2)⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
-        (I.root ((e + (f * x))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+  · first
+      | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((e + (f * x))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+        (I.root ((e + (f * x))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
         (I.root ((e + (f * x))) 2)⁻¹ * h5)
 
 theorem rule53_v2fractional_real : CRule.HoldsFX rule53.heads rule53 .real := by
@@ -567,16 +574,18 @@ theorem rule54_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((b * e) + (((-1) * a) * f)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((c + (d * x))) 2)⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
-        (I.root ((c + (d * x))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+  · first
+      | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+        (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
         (I.root ((c + (d * x))) 2)⁻¹ * h5)
 
 theorem rule54_v2fractional_real : CRule.HoldsFX rule54.heads rule54 .real := by
@@ -676,16 +685,18 @@ theorem listRule33_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
       (((d * e) + (((-1) * c) * f)))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((d * e) + (((-1) * c) * f)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
-        (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
+  · first
+      | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
+        (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
         (P.pow ((e + (f * x))) ((1 * (4)⁻¹)))⁻¹ * h5)
 
 theorem listRule33_v2fractional_real : CRule.HoldsFX listRule33.heads listRule33 .real := by
@@ -787,16 +798,18 @@ theorem listRule35_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
       (((d * e) + (((-1) * c) * f)))⁻¹)) u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((d * e) + (((-1) * c) * f)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
-        (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
+  · first
+      | linear_combination (1) * ((a + (b * x)))⁻¹ * (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * ((a + (b * x)))⁻¹ *
+        (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * ((a + (b * x)))⁻¹ *
         (P.pow ((e + (f * x))) ((3 * (4)⁻¹)))⁻¹ * h5)
 
 theorem listRule35_v2fractional_real : CRule.HoldsFX listRule35.heads listRule35 .real := by
@@ -882,10 +895,11 @@ theorem listRule37_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (I.root ((e + (f * x))) 2) * (I.root ((c + (d * x))) 2)⁻¹ * h5 |
-      linear_combination (norm := (ring_nf; done)) (I.root ((e + (f * x))) 2) *
-        (I.root ((c + (d * x))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (I.root ((e + (f * x))) 2) *
+  · first
+      | linear_combination (I.root ((e + (f * x))) 2) * (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (I.root ((e + (f * x))) 2) *
+        (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (I.root ((e + (f * x))) 2) *
         (I.root ((c + (d * x))) 2)⁻¹ * h5)
 
 theorem listRule37_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -961,16 +975,18 @@ theorem listRule47_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
       u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((b * c) + (((-1) * a) * d)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((e + (f * x))) 2)⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
-        (I.root ((e + (f * x))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+  · first
+      | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((e + (f * x))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+        (I.root ((e + (f * x))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
         (I.root ((e + (f * x))) 2)⁻¹ * h5)
 
 theorem listRule47_v2fractional_real : CRule.HoldsFX listRule47.heads listRule47 .real := by
@@ -1071,16 +1087,18 @@ theorem listRule48_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Pow
       u0 v0 e0 (by
     first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done))
   have n0 : ((b * e) + (((-1) * a) * f)) ≠ 0 := by
-    first | (simp_all; done) | exact fun h => kn (by linear_combination h) | exact fun h => kn
-      (by linear_combination -h)
+    first
+      | (simp_all; done)
+      | exact fun h => kn (by linear_combination h)
+      | exact fun h => kn (by linear_combination -h)
   simp only [o0] at *
   refine ⟨by grind, by grind, ?_, ?_⟩
   · first | ring1 | linear_combination (-2⁻¹) * l
-  · first | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((c + (d * x))) 2)⁻¹ *
-      h5 |
-      linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
-        (I.root ((c + (d * x))) 2)⁻¹ * h5 |
-      (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+  · first
+      | linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ * (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | linear_combination (norm := (ring_nf; done)) (1) * (I.root ((a + (b * x))) 2)⁻¹ *
+        (I.root ((c + (d * x))) 2)⁻¹ * h5
+      | (simp only [mul_inv]; linear_combination (1) * (I.root ((a + (b * x))) 2)⁻¹ *
         (I.root ((c + (d * x))) 2)⁻¹ * h5)
 
 theorem listRule48_v2fractional_real : CRule.HoldsFX listRule48.heads listRule48 .real := by

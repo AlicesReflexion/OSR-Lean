@@ -60,15 +60,28 @@ theorem zpow (L : Laws I P) (h : PowerValue P x a u) (j : ℤ) : PowerValue P x 
 
 end PowerValue
 
-/-- The logarithmic derivatives of `u` and `v` with `u = k y v`, where `y` is a power of `x` with
-the exponent `s`. -/
-theorem monomial_slope {u v u' v' k y s x : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (e : u = k * y * v)
-    (h : u' = k * y * (s * x⁻¹ * v + v')) : u' * u⁻¹ = s * x⁻¹ + v' * v⁻¹ := by
-  have : u' * v = u * (s * x⁻¹ * v + v') := by rw [h, e]; ring
-  rw [← div_eq_mul_inv, div_eq_iff u0]
+/-- An integer power of a power with a literal exponent. -/
+theorem natPow_zpow (a : 𝕜) (n : ℕ) (j : ℤ) : (a ^ n) ^ j = (a ^ j) ^ n := by
+  rw [← zpow_natCast, ← zpow_natCast, zpow_comm]
+
+/-- The logarithmic derivative of `u = k x ^ s v`, without fractions in `u` and `v`. -/
+theorem slope_monomial {u v u' v' s x : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (x0 : x ≠ 0)
+    (h : u' * v * x = u * (s * v + x * v')) : u' * u⁻¹ = s * x⁻¹ + v' * v⁻¹ := by
   field_simp
-  field_simp at this
-  linear_combination this
+  linear_combination h
+
+/-- The logarithmic derivative of `u = k x ^ s v w`. -/
+theorem slope_monomial₂ {u v w u' v' w' s x : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (x0 : x ≠ 0) (h : u' * v * w * x = u * (s * v * w + x * v' * w + x * v * w')) :
+    u' * u⁻¹ = s * x⁻¹ + v' * v⁻¹ + w' * w⁻¹ := by
+  field_simp
+  linear_combination h
+
+/-- The logarithmic derivative of `u = k v w`. -/
+theorem slope_product {u v w u' v' w' : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (h : u' * v * w = u * (v' * w + v * w')) : u' * u⁻¹ = v' * v⁻¹ + w' * w⁻¹ := by
+  field_simp
+  linear_combination h
 
 /-- A trinomial in a power of `x` varies where the power has a value. -/
 theorem varies_power_trinomial {E : Ext ℂ} {t n : ℂ} (a : ℂ) {b c : ℂ} (hn : n ≠ 0)

@@ -2179,3 +2179,138 @@ integration.rubi_4_5_9_r13	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; 
 integration.rubi_4_5_9_r13	*	-	-	sufficient	
 integration.rubi_4_5_9_r14	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_4_5_9_r14	*	-	-	sufficient	
+integration.release4173_1_1_1_1_r29	all	-	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_1_r29	*	-	-	sufficient	
+integration.release4173_1_1_1_1_r38	all	-	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_1_r38	*	-	-	sufficient	
+integration.rubi_1_1_3_1_r1	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_1_r1	*	-	-	sufficient	
+integration.release4173_1_1_3_4_r80	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_3_4_r80	*	-	-	sufficient	
+integration.rubi_1_1_3_4_r70	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r70	*	-	-	sufficient	
+integration.rubi_1_1_3_6_r2	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r2	*	-	-	sufficient	
+integration.rubi_1_1_4_1_r12	all	NeQ[Add[n, Multiply[-1, j]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_1_r12	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r97	all	EqQ[mn2, Multiply[-2, n]]; NeQ[Multiply[2, n], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r97	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_2_3_4_r97	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r98	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r98	*	-	-	sufficient	
+integration.rubi_1_3_3_r16	all	NeQ[Add[s, Multiply[-1, r]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_3_r16	*	-	-	sufficient	
+integration.rubi_3_1_2_r12	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_3_1_2_r12	*	-	-	sufficient	
+integration.release4173_1_1_1_1_r39	all	-	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_1_r39	*	-	-	sufficient	
+integration.rubi_9_1_r14	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_9_1_r14	*	-	-	sufficient	
+integration.rubi_1_1_2_3_r19	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_3_r19	*	-	-	sufficient	
+integration.rubi_1_1_2_6_r2	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_6_r2	*	-	-	sufficient	
+integration.release4173_1_1_3_3_r73	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_3_3_r73	*	-	-	sufficient	
+integration.rubi_1_1_3_3_r57	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_3_r57	*	-	-	sufficient	
+integration.rubi_1_1_3_5_r43	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_5_r43	*	-	-	sufficient	
+integration.rubi_1_1_3_6_r31	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r31	*	-	-	sufficient	
+integration.rubi_1_1_4_2_r20	all	NeQ[Add[n, Multiply[-1, j]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_2_r20	*	-	-	sufficient	
+integration.rubi_1_1_4_3_r9	all	EqQ[jn, Add[j, n]]; NeQ[n, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_3_r9	*	-	-	sufficient	
+integration.release4173_1_2_1_2_r41	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r41	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r47	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r47	*	-	-	sufficient	
+integration.rubi_1_2_1_3_r146	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r146	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r43	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r43	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r107	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r107	*	-	-	sufficient	
+integration.release4173_1_2_2_1_r27	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_1_r27	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r4	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r4	*	-	-	sufficient	
+integration.rubi_1_2_2_4_r75	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r75	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r10	all	EqQ[n2, Multiply[2, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r10	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r43	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r43	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r44	all	EqQ[n2, Multiply[-2, mn]]; NeQ[Multiply[-1, mn], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r44	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r46	all	EqQ[mn2, Multiply[-2, n]]; NeQ[Multiply[2, n], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r46	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_2_3_3_r46	*	-	-	sufficient	
+integration.release4173_1_2_3_4_r95	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_3_4_r95	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r94	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r94	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r95	all	EqQ[n2, Multiply[-2, mn]]; NeQ[Multiply[-1, mn], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r95	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r85	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r85	*	-	-	sufficient	
+integration.rubi_7_3_3_r38	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r38	*	-	-	sufficient	
+integration.rubi_7_3_3_r12	all	EqQ[Add[Power[c, 2], Multiply[-1, Power[a, 2], Power[d, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r12	*	-	-	sufficient	
+integration.release4173_7_3_6_r39	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_7_3_6_r39	*	-	-	sufficient	
+integration.release4173_7_3_6_r40	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_7_3_6_r40	*	-	-	sufficient	
+integration.rubi_9_4_r12	all	NeQ[Multiply[-1, n], 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_9_4_r12	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_9_4_r12	*	-	-	sufficient	
+integration.rubi_1_3_3_r47	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_3_r47	*	-	-	sufficient	
+integration.rubi_1_4_3_r105	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_4_3_r105	*	-	-	sufficient	
+integration.rubi_7_3_3_r37	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r37	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r6	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r6	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r11	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r11	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r13	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r13	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r2	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r2	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r3	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r3	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r5	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r5	*	-	-	sufficient	
+integration.rubi_1_1_4_4_r6	all	-	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r6	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r7	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r7	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r15	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r15	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r17	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r17	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r101	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r101	*	-	-	sufficient	
+integration.rubi_1_2_4_1_r3	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r3	*	-	-	sufficient	
+integration.rubi_1_2_4_1_r5	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r5	*	-	-	sufficient	
+integration.rubi_1_2_4_1_r8	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r8	*	-	-	sufficient	
+integration.rubi_1_2_4_2_r20	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_2_r20	*	-	-	sufficient	
+integration.rubi_1_2_3_1_r9	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_1_r9	*	-	-	sufficient	
+integration.rubi_1_2_3_2_r27	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r27	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r45	all	EqQ[mn, Multiply[-1, n]]; EqQ[mn2, Multiply[2, mn]]; NeQ[n, 0]; Or[NeQ[b, 0], NeQ[a, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r45	*	-	-	sufficient	
+integration.rubi_1_2_3_3_r48	all	EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; Or[NeQ[a, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_3_r48	*	-	-	sufficient	
+integration.rubi_1_2_4_4_r9	all	EqQ[q, Add[k, Multiply[-1, j]]]; EqQ[n, Add[Multiply[2, k], Multiply[-1, j]]]; NeQ[Add[k, Multiply[-1, j]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_4_r9	*	-	-	sufficient	
+integration.rubi_1_2_4_2_r4	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; NeQ[Add[n, Multiply[-1, q]], 0]; Or[NeQ[b, 0], NeQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_2_r4	*	-	-	sufficient	
