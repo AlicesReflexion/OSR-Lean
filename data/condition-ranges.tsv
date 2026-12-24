@@ -2554,3 +2554,29 @@ integration.rubi_7_3_3_r79	*	-	-	sufficient
 integration.rubi_7_3_3_r80	all	EqQ[Add[Multiply[b, d], Multiply[-1, 2, a, e]], 0]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[e, Add[1, Multiply[-1, Power[a, 2]]]]], 0]; Or[IntegerQ[p], GtQ[Multiply[c, Power[Add[1, Multiply[-1, Power[a, 2]]], -1]], 0]]; NeQ[Multiply[c, Power[Add[1, Multiply[-1, Power[a, 2]]], -1]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_7_3_3_r80	added	NeQ[Multiply[c, Power[Add[1, Multiply[-1, Power[a, 2]]], -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
 integration.rubi_7_3_3_r80	*	-	-	sufficient	
+integration.rubi_1_1_2_7_r31	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; Or[IntegerQ[n], GtQ[c, 0]]; Or[IntegerQ[p], GtQ[a, 0]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[a, 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_7_r31	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_7_r31	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
+integration.rubi_1_1_2_7_r31	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r49	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Or[IntegerQ[m], GtQ[d, 0]]; Or[IntegerQ[p], GtQ[a, 0]]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[a, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r49	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r49	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
+integration.rubi_1_2_1_2_r49	*	-	-	sufficient	
+integration.rubi_1_1_2_8_r135	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; Or[IntegerQ[p], GtQ[a, 0]]; Or[IntegerQ[n], Defined[Log[c]]]; NeQ[a, 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r135	follows	Or[IntegerQ[n], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_8_r135	added	Or[IntegerQ[n], Defined[Log[c]]]	has no value	-	
+integration.rubi_1_1_2_8_r135	*	-	-	sufficient	
+integration.rubi_1_1_2_7_r32	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; Or[IntegerQ[n], GtQ[c, 0]]; Or[IntegerQ[p], Defined[Log[c]]]; Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[n]]]]; NeQ[a, 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_7_r32	follows	Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_7_r32	added	Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[n]]]]	has no value	-	
+integration.rubi_1_1_2_7_r32	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_7_r32	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
+integration.rubi_1_1_2_7_r32	*	-	-	sufficient	
+integration.rubi_1_2_1_2_r51	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Or[IntegerQ[m], GtQ[d, 0]]; Or[IntegerQ[p], Defined[Log[d]]]; Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[m]]]]; NeQ[a, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r51	follows	Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[m]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r51	added	Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[m]]]]	has no value	-	
+integration.rubi_1_2_1_2_r51	follows	Or[IntegerQ[p], Defined[Log[d]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_2_r51	added	Or[IntegerQ[p], Defined[Log[d]]]	has no value	-	
+integration.rubi_1_2_1_2_r51	*	-	-	sufficient	
+integration.rubi_1_1_2_4_r31	all	Or[IntegerQ[m], GtQ[e, 0]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_4_r31	*	-	-	sufficient	
