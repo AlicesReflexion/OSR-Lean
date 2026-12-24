@@ -160,15 +160,19 @@ theorem listRule25_corrected_core {𝕜 : Type} [NontriviallyNormedField 𝕜] [
   refine ⟨⟨h1, h2, g1⟩, ⟨hd, g2⟩, ?_⟩
   linear_combination evalF I P (Function.update env "x" x) (.fn "u" (.args [.var "x"])) * g3
 
-theorem listRule25_corrected_fractional_real : listRule25_corrected.HoldsF .real :=
-  listRule25_corrected_core .real conjugates_real fun _ _ hu hv => mul_pos hu (inv_pos.2 (mul_pos hv hv))
+/-- No head has to be given a meaning: `u` is a function metavariable. -/
+noncomputable def listRule25_corrected.heads : List OSR.HeadSem := []
 
-theorem listRule25_corrected_fractional_complex : listRule25_corrected.HoldsF .complex :=
-  listRule25_corrected_core .complex conjugates_complex fun u v hu hv => by
+theorem listRule25_corrected_v2fractional_real : CRule.HoldsFX listRule25_corrected.heads listRule25_corrected .real :=
+  ⟨by simp [Supported, listRule25_corrected.heads], fun E _ => listRule25_corrected_core (.realWith E) conjugates_real fun _ _ hu hv =>
+    mul_pos hu (inv_pos.2 (mul_pos hv hv))⟩
+
+theorem listRule25_corrected_v2fractional_complex : CRule.HoldsFX listRule25_corrected.heads listRule25_corrected .complex :=
+  ⟨by simp [Supported, listRule25_corrected.heads], fun E _ => listRule25_corrected_core (.complexWith E) conjugates_complex fun u v hu hv => by
     obtain ⟨r, r0, rfl⟩ : ∃ r : ℝ, 0 < r ∧ u = r := ⟨u.re, hu.2.2, Complex.ext rfl hu.2.1⟩
     obtain ⟨q, q0, rfl⟩ : ∃ r : ℝ, 0 < r ∧ v = r := ⟨v.re, hv.2.2, Complex.ext rfl hv.2.1⟩
     have e : (r : ℂ) * ((q : ℂ) * q)⁻¹ = ((r * (q * q)⁻¹ : ℝ) : ℂ) := by push_cast; rfl
     rw [e]
-    exact ⟨rfl, Complex.ofReal_im _, by rw [Complex.ofReal_re]; exact mul_pos r0 (inv_pos.2 (mul_pos q0 q0))⟩
+    exact ⟨rfl, Complex.ofReal_im _, by rw [Complex.ofReal_re]; exact mul_pos r0 (inv_pos.2 (mul_pos q0 q0))⟩⟩
 
 end OSR.Rubi.S9_1List
