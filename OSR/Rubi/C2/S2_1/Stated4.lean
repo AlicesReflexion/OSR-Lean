@@ -49,12 +49,8 @@ def listRule14 : CRule where
   independent := ["d", "e", "k", "m", "a", "b", "F", "g", "v0", "v1", "n", "p"]
   conditions := [.ne (.var "e") (.int 0),
     .ne (.var "v1") (.int 0),
-    .nint (.var "m"),
-    .ne (.var "b") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .nint (.var "m")]
+  offCutComplex := [(.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]
   priority := 203306
   description := "RUBI 2.1 #14"
   provenance := migratedList "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:14" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#14"

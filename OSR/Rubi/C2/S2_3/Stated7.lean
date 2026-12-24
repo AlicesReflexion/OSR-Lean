@@ -278,9 +278,8 @@ def listRule107 : CRule where
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args []),
     .ne (.var "e") (.int 0),
     .ne (.var "v1") (.int 0),
-    .nint (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .nint (.var "m")]
+  offCutComplex := [(.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]
   priority := 203431
   description := "RUBI 2.3 #107"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:107" "2 Exponentials/2.3 Miscellaneous exponentials.m#107"

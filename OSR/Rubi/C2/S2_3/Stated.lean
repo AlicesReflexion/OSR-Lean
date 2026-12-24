@@ -388,10 +388,8 @@ def rule15 : CRule where
   independent := ["F", "a", "b", "c", "d", "e", "f", "n", "m"]
   conditions := [.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))),
     .eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "F") (.int 1)]
   priority := 5490
@@ -567,10 +565,7 @@ def rule17 : CRule where
   independent := ["c", "d", "m", "F", "a", "b", "n"]
   conditions := [.eq (.var "n") (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1))),
     .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "m") (.int (-1))]
   priority := 203327
   description := "RUBI 2.3 #15"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:15" "2 Exponentials/2.3 Miscellaneous exponentials.m#15"
@@ -583,17 +578,8 @@ def rule18 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")) (.app1 .ln (.var "F"))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app1 .ln (.var "F"))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))))]
   independent := ["c", "d", "m", "F", "a", "b", "n"]
-  conditions := [.int (.app2 .mul (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1))) (.pow (.var "n") (.int (-1)))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0),
-    .gt (.int 5) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .int (.var "n"),
-    .or (.gt (.var "n") (.int 0)) (.gt (.var "n") (.var "m")),
-    .or (.gt (.var "n") (.int 0)) (.gt (.int 0) (.var "n")),
-    .or (.gt (.app2 .add (.var "m") (.int 1)) (.var "n")) (.gt (.var "n") (.var "m")),
-    .or (.gt (.app2 .add (.var "m") (.int 1)) (.var "n")) (.gt (.int 0) (.var "n")),
+  conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "F") (.int 1)]
   priority := 203328
@@ -608,22 +594,15 @@ def rule20 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.app1 .ln (.var "F"))) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.var "n"))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))))]
   independent := ["c", "d", "m", "F", "a", "b", "n"]
-  conditions := [.int (.app2 .mul (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1))) (.pow (.var "n") (.int (-1)))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int (-4)),
-    .gt (.int 5) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .int (.var "n"),
-    .or (.gt (.var "n") (.int 0)) (.gt (.app2 .mul (.int (-1)) (.var "n")) (.int 0)),
-    .or (.gt (.var "n") (.int 0)) (.ge (.app2 .add (.var "m") (.int 1)) (.app2 .mul (.int (-1)) (.var "n"))),
-    .or (.gt (.int (-1)) (.var "m")) (.gt (.app2 .mul (.int (-1)) (.var "n")) (.int 0)),
-    .or (.gt (.int (-1)) (.var "m")) (.ge (.app2 .add (.var "m") (.int 1)) (.app2 .mul (.int (-1)) (.var "n"))),
-    .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int (-1)),
+    .defined (.app1 .ln (.var "F"))]
   priority := 203330
   description := "RUBI 2.3 #18"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:18" "2 Exponentials/2.3 Miscellaneous exponentials.m#18"
+
+/-- The heads `rule20` uses, with their registered meanings. -/
+noncomputable def rule20.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #22 -/
 def rule26 : CRule where
@@ -687,11 +666,8 @@ def rule35 : CRule where
   substs := [("I1", (.app2 .mul (.app2 .add (.var "g") (.app2 .mul (.var "h") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["F", "a", "b", "c", "d", "e", "f", "g", "h"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
     .ne (.var "f") (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0)]
   priority := 203345
   description := "RUBI 2.3 #31"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:31" "2 Exponentials/2.3 Miscellaneous exponentials.m#31"
@@ -726,12 +702,8 @@ def rule40 : CRule where
   substs := [("I1", (.app2 .mul (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["F", "e", "f", "a", "b", "c", "d", "g", "h", "i", "j"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "h"))) (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
     .ne (.var "h") (.int 0),
-    .ne (.var "j") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.app2 .add (.app2 .mul (.var "d") (.var "i")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "j"))) (.int 0)]
   priority := 203350
   description := "RUBI 2.3 #36"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:36" "2 Exponentials/2.3 Miscellaneous exponentials.m#36"
@@ -812,12 +784,9 @@ def rule53 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))]
   substs := [("I1", (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))]
   independent := ["F", "e", "c", "d", "n", "a", "b", "p"]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
     .ne (.var "F") (.int 1)]
   priority := 203363
   description := "RUBI 2.3 #48"
@@ -902,15 +871,16 @@ def rule84 : CRule where
   integrals := [("I1", (.app1 .exp (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app1 .ln (.var "F"))) (.app2 .mul (.var "x") (.pow (.var "n") (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "f")) (.app1 .ln (.var "F"))) (.pow (.var "x") (.int 2))))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))]
   independent := ["F", "f", "a", "b", "c", "d", "e", "n"]
-  conditions := [.ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
+  conditions := [.ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .defined (.app1 .ln (.var "F"))]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 203392
   description := "RUBI 2.3 #69"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:69" "2 Exponentials/2.3 Miscellaneous exponentials.m#69"
+
+/-- The heads `rule84` uses, with their registered meanings. -/
+noncomputable def rule84.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #70 -/
 def rule85 : CRule where
@@ -922,17 +892,17 @@ def rule85 : CRule where
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))))]
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0),
+    .ne (.var "h") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .defined (.app1 .ln (.var "F"))]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 203393
   description := "RUBI 2.3 #70"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:70" "2 Exponentials/2.3 Miscellaneous exponentials.m#70"
+
+/-- The heads `rule85` uses, with their registered meanings. -/
+noncomputable def rule85.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #71 -/
 def rule86 : CRule where
@@ -977,15 +947,16 @@ def rule88 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.var "n")) (.app1 .ln (.var "F")))) (.pow (.var "F") (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "f")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "f")) (.pow (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))) (.int 2)))))))]
   independent := ["F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.int (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 203396
   description := "RUBI 2.3 #73"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:73" "2 Exponentials/2.3 Miscellaneous exponentials.m#73"
+
+/-- The heads `rule88` uses, with their registered meanings. -/
+noncomputable def rule88.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #75 -/
 def rule90 : CRule where
@@ -997,18 +968,18 @@ def rule90 : CRule where
   independent := ["g", "h", "m", "F", "f", "a", "b", "c", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "h"))) (.int 0),
     .int (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "f")) (.app1 .ln (.var "F"))),
-    .or (.int (.var "m")) (.eq (.var "h") (.var "e")),
-    .ne (.var "h") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
+    .or (.int (.var "m")) (.gt (.app2 .mul (.var "h") (.pow (.var "e") (.int (-1)))) (.int 0)),
+    .defined (.pow (.var "h") (.var "m")),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 203398
   description := "RUBI 2.3 #75"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:75" "2 Exponentials/2.3 Miscellaneous exponentials.m#75"
+
+/-- The heads `rule90` uses, with their registered meanings. -/
+noncomputable def rule90.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #77 -/
 def rule92 : CRule where
@@ -1053,10 +1024,8 @@ def rule94 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.pow (.var "x") (.int (-1)))))]
   substs := [("I1", (.pow (.pow (.var "F") (.app2 .mul (.var "e") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.var "n")))]
   independent := ["a", "b", "F", "e", "c", "d", "n"]
-  conditions := [.gt (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
-    .ne (.var "d") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "F") (.int 1)]
   priority := 203402
@@ -1091,15 +1060,8 @@ def rule108 : CRule where
   independent := ["a", "b", "F", "c", "d", "e", "f", "g", "n", "A", "B", "C"]
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "e")) (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "C")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "B") (.int 0),
     .ne (.var "C") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)]
   priority := 203415
   description := "RUBI 2.3 #86"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:86" "2 Exponentials/2.3 Miscellaneous exponentials.m#86"
@@ -1115,15 +1077,8 @@ def rule109 : CRule where
   independent := ["a", "b", "F", "c", "d", "e", "f", "g", "n", "A", "C"]
   conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "C") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "A")) (.var "e")) (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "A") (.int 0),
     .ne (.var "C") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)]
   priority := 203416
   description := "RUBI 2.3 #87"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:87" "2 Exponentials/2.3 Miscellaneous exponentials.m#87"
@@ -1164,9 +1119,13 @@ def listRule6 : CRule where
   conditions := [.eq (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 1)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.var "e")) (.app1 .ln (.var "F")))) (.int 0),
     .ne (.var "n") (.int (-1))]
+  offCutComplex := [(.app2 .mul (.var "d") (.var "x"))]
   priority := 203424
   description := "RUBI 2.3 #6"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:6" "2 Exponentials/2.3 Miscellaneous exponentials.m#6"
+
+/-- The heads `listRule6` uses, with their registered meanings. -/
+noncomputable def listRule6.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #7 -/
 def listRule7 : CRule where
@@ -1178,9 +1137,13 @@ def listRule7 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "h")) (.app2 .add (.var "n") (.int 1)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.var "e")) (.app1 .ln (.var "F")))) (.int 0),
     .ne (.var "n") (.int (-1))]
+  offCutComplex := [(.app2 .mul (.var "d") (.var "x"))]
   priority := 203425
   description := "RUBI 2.3 #7"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:7" "2 Exponentials/2.3 Miscellaneous exponentials.m#7"
+
+/-- The heads `listRule7` uses, with their registered meanings. -/
+noncomputable def listRule7.heads : List OSR.HeadSem := []
 
 end
 
@@ -1228,16 +1191,14 @@ def rule7 : CRule where
   conditions := [.eq (.var "e") (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.app2 .add (.var "n") (.int 1))),
     .eq (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.var "v1") (.var "e")) (.app1 .ln (.var "F"))),
     .ne (.var "n") (.int (-1)),
-    .ne (.var "v1") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "v1") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "d") (.var "x"))]
   priority := 203317
   description := "Rubi 4.17.3.0 2.3 #7"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#7"
+
+/-- The heads `rule7` uses, with their registered meanings. -/
+noncomputable def rule7.heads : List OSR.HeadSem := []
 
 /-- Rubi 4.17.3.0 2.3 #8 -/
 def rule8 : CRule where
@@ -1249,17 +1210,14 @@ def rule8 : CRule where
   conditions := [.eq (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.var "f") (.var "h")) (.app2 .add (.var "n") (.int 1))),
     .eq (.app2 .mul (.app2 .mul (.var "g") (.var "h")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.app2 .mul (.var "v1") (.var "e")) (.app1 .ln (.var "F"))),
     .ne (.var "n") (.int (-1)),
-    .ne (.var "v1") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "v1") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "d") (.var "x"))]
   priority := 203318
   description := "Rubi 4.17.3.0 2.3 #8"
   provenance := release "2 Exponentials/2.3 Miscellaneous exponentials.m#8"
+
+/-- The heads `rule8` uses, with their registered meanings. -/
+noncomputable def rule8.heads : List OSR.HeadSem := []
 
 /-- RUBI 2.3 #38 -/
 def rule42 : CRule where

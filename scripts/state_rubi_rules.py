@@ -331,6 +331,9 @@ _LN_BODIES = [
       f"rubi@{RELEASE}:3 Logarithms/3.5 Miscellaneous logarithms.m:3"]),
     ([f"Add[a, Multiply[b, Power[Power[F, Multiply[e, {_CDX}]], n]]]"],
      [f"rubi@{RELEASE}:2 Exponentials/2.3 Miscellaneous exponentials.m:95"]),
+    (["Multiply[d, x]"], [f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}" for n in (6, 7)]
+     + [f"rubi@{RELEASE}:2 Exponentials/2.3 Miscellaneous exponentials.m:{n}" for n in (7, 8)]),
+    ([_LN_LINEAR], [f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}" for n in (69, 70, 73, 75)]),
     (["Multiply[b, x]"], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
                           for n in (47, 48, 49, 50)]),
     ([_CXN], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
@@ -867,6 +870,23 @@ BRANCH_CUTS = {
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_ARCTAN_BODIES for rule in rules},
+    **{f"{r}:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p{m}:1":
+       (*[["Add[1, Multiply[Multiply[b, Power[Power[F, Multiply[g, Add[e, Multiply[f, x]]]], n]], Power[a, -1]]]"]] * 2,
+        "the result contains the logarithm of 1 + b (F^(g (e + f x)))^n/a, which has no value over R and is not continuous "
+        "over C where that is a negative real number, although the integrand has a value there.")
+       for r, m in (("rubi", ""), (f"rubi@{RELEASE}", ".m"))},
+    **{f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}": ([], [_LN_LINEAR, "Add[d, Multiply[e, x]]"],
+        "the integrand contains a logarithm and the result a power of d + e x, which are not continuous over C where the "
+        "argument or the base is a negative real number.") for n in (74, 76)},
+    **{r: ([], ["Add[d, Multiply[e, x]]"],
+        "the result contains the power k m of d + e x, which has no value over C where d + e x is a negative real number, "
+        "unless the exponent is an integer, although the integrand can have a value there.", _NO_POWER) for r in (
+            "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:14",
+            "rubi:2 Exponentials/2.3 Miscellaneous exponentials:107")},
+    "rubi:2 Exponentials/2.3 Miscellaneous exponentials:52":
+       ([], ["Add[1, Multiply[b, Power[a, -1], Power[F, Multiply[e, Add[c, Multiply[d, x]]]]]]"],
+        "the result contains a power of 1 + b F^(e (c + d x))/a, which is not continuous over C where that is a negative "
+        "real number, although the integrand is."),
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":

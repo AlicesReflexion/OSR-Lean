@@ -1692,7 +1692,7 @@ integration.rubi_8_8_r14	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that loweri
 integration.rubi_1_1_2_8_r173	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_1_2_r90	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_2_3_r20	all	EqQ[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], 0]; Or[IntegerQ[m], Defined[Log[Multiply[f, Power[d, -1]]]]]; NeQ[Multiply[f, Power[d, -1]], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f/d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_2_3_r52	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_2_3_r52	all	Or[IntegerQ[p], Defined[Log[a]]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[d, 0]; NeQ[F, 1]	-	-	RUBI's tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value. For F = 1 the power of F is constant, and the cut would then be everywhere or nowhere.
 integration.rubi_3_1_4_r6	all	Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant f out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_1_5_r27	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_5_1_5_r28	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[p], Defined[Log[d]]]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
@@ -1861,3 +1861,72 @@ integration.rubi_6_7_8_r31	all	NeQ[d, 0]; NeQ[b, 0]	-	-	The formula holds for ev
 integration.rubi_6_7_8_r32	all	NeQ[d, 0]; NeQ[b, 0]	-	-	The formula holds for every p. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut. Over R the new bases are negative where the hyperbolic cotangent is positive, so there p has to be an integer (the variant _nondegenerate).
 integration.rubi_6_7_8_r17	follows	NeQ[m, -1]	yes	yes	If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
 integration.rubi_6_7_8_r18	follows	NeQ[m, -1]	yes	yes	If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
+integration.rubi_2_3_r13	all	EqQ[m, Add[n, Multiply[-1, 1]]]; EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	The formula also holds for m = 0.
+integration.rubi_2_3_r13	*	-	exact	exact	
+integration.rubi_2_3_r15	all	EqQ[n, Multiply[2, Add[m, 1]]]; NeQ[d, 0]; NeQ[m, -1]	-	-	The formula also holds for b = 0 and for F = 1.
+integration.rubi_2_3_r15	follows	NeQ[m, -1]	yes	yes	RUBI's pattern has n ≠ 0, and n = 2 (m + 1).
+integration.rubi_2_3_r15	*	-	sufficient	sufficient	For b = 0 or F = 1 the formula holds for every n.
+integration.rubi_2_3_r16	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	RUBI's tests only choose between rules.
+integration.rubi_2_3_r16	*	-	exact	exact	
+integration.rubi_2_3_r17	all	NeQ[b, 0]; NeQ[d, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	RUBI's tests only choose between rules.
+integration.rubi_2_3_r17	*	-	exact	exact	
+integration.rubi_2_3_r18	all	NeQ[d, 0]; NeQ[m, -1]; Defined[Log[F]]	-	-	RUBI's tests only choose between rules. The formula also holds for b = 0 or n = 0.
+integration.rubi_2_3_r18	follows	Defined[Log[F]]	yes	yes	RUBI's pattern has b ≠ 0 and n ≠ 0, so the exponent of F is not constant, and F has no other powers near a point unless it has a logarithm.
+integration.rubi_2_3_r18	*	-	exact	exact	
+integration.rubi_2_3_r19	all	NeQ[d, 0]; NeQ[m, -1]; Defined[Log[F]]	-	-	RUBI's tests only choose between rules. The formula also holds for b = 0 or n = 0.
+integration.rubi_2_3_r19	follows	NeQ[m, -1]	yes	yes	RUBI asks for m that is not rational.
+integration.rubi_2_3_r19	follows	Defined[Log[F]]	yes	yes	RUBI's pattern has b ≠ 0 and n ≠ 0, so the exponent of F is not constant, and F has no other powers near a point unless it has a logarithm.
+integration.rubi_2_3_r19	*	-	exact	exact	
+integration.rubi_2_3_r31	all	EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; NeQ[f, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, c, h]], 0]	-	-	The condition d g ≠ c h is needed because the result divides by d g - c h. The formula also holds for b = 0, h = 0, or F = 1.
+integration.rubi_2_3_r31	added	NeQ[Add[Multiply[d, g], Multiply[-1, c, h]], 0]	has no value	has no value	
+integration.rubi_2_3_r31	*	-	exact	exact	
+integration.rubi_2_3_r36	all	EqQ[Add[Multiply[d, g], Multiply[-1, c, h]], 0]; NeQ[h, 0]; NeQ[Add[Multiply[d, i], Multiply[-1, c, j]], 0]	-	-	The condition d i ≠ c j is needed because the result divides by d i - c j. The formula also holds if the exponent of F is constant.
+integration.rubi_2_3_r36	added	NeQ[Add[Multiply[d, i], Multiply[-1, c, j]], 0]	has no value	has no value	
+integration.rubi_2_3_r36	*	-	exact	exact	
+integration.rubi_2_3_r48	pattern	NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	The formula also holds for a = 0, b = 0, or p = 0.
+integration.rubi_2_3_r48	*	-	exact	exact	
+integration.rubi_2_3_r69	pattern	NeQ[e, 0]; NeQ[n, 0]; Defined[Log[F]]	-	-	The formula also holds for b = 0 or f = 0.
+integration.rubi_2_3_r69	follows	Defined[Log[F]]	yes	yes	RUBI's pattern has b ≠ 0, e ≠ 0, f ≠ 0, and n ≠ 0, so the exponent of F is not constant, and F has no other powers near a point unless it has a logarithm.
+integration.rubi_2_3_r69	*	-	exact	exact	
+integration.rubi_2_3_r70	all	EqQ[Add[Multiply[e, g], Multiply[-1, d, h]], 0]; NeQ[e, 0]; NeQ[h, 0]; NeQ[n, 0]; Defined[Log[F]]	-	-	The formula also holds for b = 0 or f = 0.
+integration.rubi_2_3_r70	follows	Defined[Log[F]]	yes	yes	RUBI's pattern has b ≠ 0, e ≠ 0, f ≠ 0, and n ≠ 0, so the exponent of F is not constant, and F has no other powers near a point unless it has a logarithm.
+integration.rubi_2_3_r70	*	-	exact	exact	
+integration.rubi_2_3_r74	all	NeQ[c, 0]; NeQ[e, 0]; NeQ[n, 0]; Defined[Log[F]]	-	-	RUBI's tests only choose between rules. The formula also holds for b = 0 or f = 0.
+integration.rubi_2_3_r74	follows	Defined[Log[F]]	yes	yes	RUBI's pattern has b ≠ 0, e ≠ 0, f ≠ 0, and n ≠ 0, so the exponent of F is not constant, and F has no other powers near a point unless it has a logarithm.
+integration.rubi_2_3_r74	*	-	-	sufficient	The formula also holds for e = 0, where the integrand is constant.
+integration.rubi_2_3_r76	all	EqQ[Add[Multiply[e, g], Multiply[-1, d, h]], 0]; NeQ[c, 0]; NeQ[e, 0]; NeQ[h, 0]; NeQ[n, 0]; Defined[Log[F]]	-	-	The formula also holds for b = 0, f = 0, or m = 0.
+integration.rubi_2_3_r76	follows	Defined[Log[F]]	yes	yes	RUBI's pattern has b ≠ 0, e ≠ 0, f ≠ 0, and n ≠ 0, so the exponent of F is not constant, and F has no other powers near a point unless it has a logarithm.
+integration.rubi_2_3_r76	*	-	-	sufficient	The formula also holds for e = 0, where the integrand is constant.
+integration.rubi_2_3_r75	pattern	NeQ[c, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	The formula also holds if one of the others is 0.
+integration.rubi_2_3_r75	Or[IntegerQ[m], EqQ[h, e]]	Or[IntegerQ[m], GtQ[Multiply[h, Power[e, -1]], 0]]; Defined[Power[h, m]]	-	-	Only the ratio of h and e matters.
+integration.rubi_2_3_r75	follows	Or[IntegerQ[m], GtQ[Multiply[h, Power[e, -1]], 0]]	yes	yes	For h = e the ratio is 1.
+integration.rubi_2_3_r75	added	Defined[Power[h, m]]	can have no value	can have no value	
+integration.rubi_2_3_r75	*	-	sufficient	sufficient	RUBI's test that 2 a b f Log[F] is an integer is only known to be sufficient.
+integration.rubi_2_3_r79	all	NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	RUBI's test a > 0 only chooses between rules. The formula also holds for b = 0.
+integration.rubi_2_3_r79	*	-	exact	exact	
+integration.rubi_2_3_r86	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]; NeQ[C, 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The condition e f ≠ d g is needed because the result divides by e f - d g. The formula holds for every n.
+integration.rubi_2_3_r86	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
+integration.rubi_2_3_r86	*	-	exact	exact	
+integration.rubi_2_3_r87	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[C, 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The formula holds for every n.
+integration.rubi_2_3_r87	follows	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	yes	yes	With e f = -d g it says that 2 e f ≠ 0. If f = 0, then d g = 0 and, by the other equation, A e g = 0; with g ≠ 0, e ≠ 0, and A ≠ 0 this is impossible.
+integration.rubi_2_3_r87	*	-	exact	exact	
+integration.rubi_2_1_r5	all	NeQ[d, 0]	-	-	The formula also holds if F^(g (e + f x)) is constant.
+integration.rubi_2_1_r5	*	-	exact	exact	
+integration.rubi_2_2_r1	all	IntegerQ[m]; NeQ[a, 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[g, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	RUBI's test m > 0 only chooses between rules.
+integration.rubi_2_2_r1	*	-	sufficient	sufficient	The formula also holds for other m, but over ℝ there may then be no x at which the result has a value.
+integration.release4173_2_2_r1	all	IntegerQ[m]; NeQ[a, 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[g, 0]; NeQ[n, 0]; NeQ[F, 1]	-	-	RUBI's test m > 0 only chooses between rules.
+integration.release4173_2_2_r1	*	-	sufficient	sufficient	The formula also holds for other m, but over ℝ there may then be no x at which the result has a value.
+integration.release4173_2_3_r7	pattern	-	-	-	The equations imply what the formula needs.
+integration.release4173_2_3_r7	*	-	sufficient	sufficient	It can also hold where RUBI's equations do not, if some parameters are 0.
+integration.release4173_2_3_r8	pattern	-	-	-	The equations imply what the formula needs.
+integration.release4173_2_3_r8	*	-	sufficient	sufficient	It can also hold where RUBI's equations do not, if some parameters are 0.
+integration.rubi_2_3_r73	pattern	NeQ[c, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	The formula also holds if one of the others is 0.
+integration.rubi_2_3_r73	*	-	sufficient	sufficient	If c is a positive real number, 2 a b f Log[F] need not be an integer; RUBI has another rule for that case.
+integration.rubi_2_3_r6	pattern	-	-	-	The equations imply what the formula needs.
+integration.rubi_2_3_r6	*	-	sufficient	exact	It can also hold where RUBI's equations do not, if some parameters are 0.
+integration.rubi_2_3_r7	pattern	-	-	-	The equations imply what the formula needs.
+integration.rubi_2_3_r7	*	-	sufficient	exact	It can also hold where RUBI's equations do not, if some parameters are 0.
+integration.rubi_2_1_r14	pattern	-	-	-	The formula holds for every other factor of the integrand.
+integration.rubi_2_1_r14	*	-	-	sufficient	The formula also holds for m ∈ ℤ.
+integration.rubi_2_3_r107	pattern	-	-	-	The formula holds for every other factor of the integrand.
+integration.rubi_2_3_r107	*	-	-	sufficient	The formula also holds for m ∈ ℤ.
