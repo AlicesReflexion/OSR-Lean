@@ -3,7 +3,7 @@ module
 public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_1_4.Stated
 public import OSR.Rubi.C7.S7_1_4.Stated2
-public import OSR.Toolkit.ConjugatePowers
+public import OSR.Toolkit.RealSumPowers
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReciprocalQuadratic
@@ -24,7 +24,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 noncomputable def rule30.heads : List OSR.HeadSem := []
 
-theorem rule30_linear (L : NearLaws I P) (R : ConjugatePowers I P) :
+theorem rule30_linear (L : NearLaws I P) (R : RealSumPowers I P) :
     AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule30, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,

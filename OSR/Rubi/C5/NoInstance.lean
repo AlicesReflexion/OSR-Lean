@@ -213,17 +213,6 @@ theorem rule7_nondegenerate_no_real_instance : rule7_nondegenerate.NoRealInstanc
   have k : 0 < env "c"^2+env "a"^2*env "d"^2 := by positivity
   linarith
 
-theorem rule10_no_real_instance : rule10.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_c := hc _ (List.mem_of_getElem? (i := 3) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_c
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_c
-  have k : 0 < env "c"^2+env "a"^2*env "d"^2 := by positivity
-  linarith
-
 theorem rule41_no_real_instance : rule41.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
   have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
@@ -264,28 +253,6 @@ theorem rule41_no_real_instance : rule41.NoRealInstance [] := by
     rcases h3.2 with h | h | h <;> first | linarith | exact n_c h | exact p2.ne' h
   have : env "b"^2*(env "c" + env "d"*t + env "e"*t^2) = env "e"*((env "a" + env "b"*t)^2 + 1) := by linear_combination h2 + env "b"*t*h1
   nlinarith [mul_pos b2 k, mul_nonneg (neg_nonneg.2 e0) (show 0 ≤ (env "a" + env "b"*t)^2 + 1 by positivity)]
-
-theorem rule5_no_real_instance : rule5.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_d := hc _ (List.mem_of_getElem? (i := 3) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_d
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_d
-  have k : 0 < env "a"^2*env "c"^2+env "d"^2 := by positivity
-  linarith
-
-theorem rule6_no_real_instance : rule6.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_d := hc _ (List.mem_of_getElem? (i := 4) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_d
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_d
-  have k : 0 < env "a"^2*env "c"^2+env "d"^2 := by positivity
-  linarith
 
 end OSR.Rubi.S5_3_6
 

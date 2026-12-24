@@ -413,16 +413,27 @@ class CheckMine(unittest.TestCase):
             "opens.lean": "open OSR OSR.Rubi.S1 Filter\ntheorem c : x := (a_real).trans h\n",
             # Another theorem with that name, a longer name, and the name in another namespace.
             "other.lean": "namespace OSR.Rubi.S3\ntheorem a_real : x := y\ntheorem d : x := a_real\n",
+            "both.lean": "namespace OSR.Rubi.S3\ntheorem a_real : x := y\nend OSR.Rubi.S3\n\nnamespace OSR.Rubi.S1\n"
+                         "theorem d : x := a_real\nend OSR.Rubi.S1\n",
             "longer.lean": "namespace OSR.Rubi.S1\ntheorem d : x := a_real' (a_real_2) S1.a_realistic\n",
             "another.lean": "open OSR.Rubi.S1\ntheorem d : x := S9.a_real\n"}
         self.assertEqual(check_mine.still_named(removed, texts),
-                         [("catalogue.lean", 4, "OSR.Rubi.S1.a_real"), ("opens.lean", 2, "OSR.Rubi.S1.a_real"),
-                          ("same.lean", 2, "OSR.Rubi.S2.b_real")])
+                         [("both.lean", 6, "OSR.Rubi.S1.a_real"), ("catalogue.lean", 4, "OSR.Rubi.S1.a_real"),
+                          ("opens.lean", 2, "OSR.Rubi.S1.a_real"), ("same.lean", 2, "OSR.Rubi.S2.b_real")])
 
     def test_declared_names(self):
         text = ("namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n\ndef b_nondegenerate : CRule := { b with\n"
                 "  id := \"b\" }\n\ntheorem rule1_real : x := y\ndef c := 1\n")
         self.assertEqual(check_mine.declared(text), {f"OSR.R.S1.{n}" for n in ("rule1", "b_nondegenerate", "rule1_real")})
+
+    def test_name_that_two_files_declare(self):
+        one = ("@[expose] public section\nnoncomputable section\n\nnamespace OSR.A\n\nsection\ntheorem x : p := q\nend\n"
+               "private theorem z : p := q\n@[simp] theorem y : p := q\nend OSR.A\ntheorem _root_.OSR.B.w : p := q\n")
+        two = "namespace OSR\nnamespace A\nprotected def y := 1\ntheorem z : p := q\nend A\ndef y := 1\nend OSR\n"
+        self.assertEqual(check_mine.declarations(one), {"OSR.A.x": 7, "OSR.A.y": 10, "OSR.B.w": 12})
+        self.assertEqual(check_mine.declarations(two), {"OSR.A.y": 3, "OSR.A.z": 4, "OSR.y": 6})
+        self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, {"one"}), [("OSR.A.y", "one", 10, "two", 3)])
+        self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, set()), [])
 
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))

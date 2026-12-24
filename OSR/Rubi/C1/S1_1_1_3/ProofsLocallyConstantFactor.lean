@@ -6,6 +6,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.NoCommonDomain
 
 @[expose] public section
 
@@ -2316,5 +2317,29 @@ theorem listRule43_v2fractional_complex : CRule.HoldsFX listRule43.heads listRul
       (.inl rfl)
     fun E => listRule43_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _
       (by simp [listRule43]))
+
+/-- The integrand needs `b x > 0`, and the result has a root of `-b x`. -/
+theorem rule40_no_common_real_domain : rule40.NoCommonRealDomain rule40.heads := by
+  refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, hR, -⟩ := hO
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rule40])]; simp [rule40]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rule40])]; simp [rule40]
+  simp only [rule40] at hF hR
+  simp only [DefinedF, evalF, hb, hx, ↓evalF_neg_one, ↓definedF_neg_one] at hF hR
+  simp [Interp.real, Interp.withExt] at hF hR
+  have h0 : env "b" * v = 0 := le_antisymm hR.1.2 hR.2.1.2
+  simp [h0] at hF
+
+/-- The integrand needs `b x > 0`, and the result has a root of `-b x`. -/
+theorem listRule37_no_common_real_domain : listRule37.NoCommonRealDomain listRule37.heads := by
+  refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, hR, -⟩ := hO
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [listRule37])]; simp [listRule37]
+  have hx : w "x" = v := by rw [hw "x" (by simp [listRule37])]; simp [listRule37]
+  simp only [listRule37] at hF hR
+  simp only [DefinedF, evalF, hb, hx, ↓evalF_neg_one, ↓definedF_neg_one] at hF hR
+  simp [Interp.real, Interp.withExt] at hF hR
+  have h0 : env "b" * v = 0 := le_antisymm hR.1.2 hR.2.1.2
+  simp [h0] at hF
 
 end OSR.Rubi.S1_1_1_3
