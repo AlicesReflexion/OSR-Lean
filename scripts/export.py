@@ -21,6 +21,7 @@ Lean's own page-by-page reads of them took twice as long.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
