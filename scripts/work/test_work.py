@@ -337,6 +337,13 @@ class CheckMine(unittest.TestCase):
     imports = {"L": [], "S": [], "P1": ["L", "S"], "P2": ["P1"], "Q": ["S"], "New": ["P2"]}
     old = {"L": 3, "P1": 10, "P2": 20, "Q": 5}
 
+    def test_moved_rule_needs_an_import(self):
+        imports = {"New": [], "Mid": ["New"], "A": ["Mid"], "B": [], "C": []}
+        texts = {"New": "namespace OSR.Rubi.S1", "A": "Rubi.S1.rule2", "B": "namespace OSR.Rubi.S1\n#check rule2",
+                 "C": "S1.rule20 S11.rule2"}
+        self.assertEqual(check_mine.not_reached(imports, texts, {"OSR.Rubi.S1.rule2": "New"}),
+                         [("B", "OSR.Rubi.S1.rule2", "New")])
+
     def test_dependents(self):
         self.assertEqual(check_mine.dependents(self.imports, "L"), {"P1", "P2", "New"})
         self.assertEqual(check_mine.dependents(self.imports, "New"), set())

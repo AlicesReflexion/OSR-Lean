@@ -14,6 +14,8 @@ rebuilds every module that imports a changed one.  This check therefore
 2. stops if a module newly imports a `Stated`, `Proofs`, or `RuleLemmas` module of another section:
    from then on, every change to that section checks this one again, with all that depends on it.
    What two sections need goes in a small file of `OSR/Toolkit` that imports no `Stated` module.
+   It also stops if a rule moved to another module and some module names it without importing the
+   new one, directly or through others.
    If the link is right (a list rule that reuses the proof of its twin, say, in a module that
    nothing else imports), say why with --accept-link;
 3. scans the added lines for `sorry`, `axiom`, `native_decide` and the like;
@@ -114,6 +116,36 @@ def changed_rules(old: str, new: str) -> set[str]:
     return {name for name, body in rules(old).items() if after.get(name) != body}
 
 
+def used_modules(imports: dict[str, list[str]], start: str) -> set[str]:
+    """The modules that `start` imports, directly or through others."""
+    seen, todo = set(), [start]
+    while todo:
+        for m in set(imports.get(todo.pop(), ())) - seen:
+            seen.add(m)
+            todo.append(m)
+    return seen
+
+
+def not_reached(imports: dict[str, list[str]], texts: dict[str, str], moved: dict[str, str]
+                ) -> list[tuple[str, str, str]]:
+    """The modules that name a rule of `moved` (full name -> the module that states it now) without
+    importing that module, directly or through others: (module, rule, module of the rule)."""
+    by_name, out = defaultdict(list), []
+    for rule, new in moved.items():
+        by_name[rule.rpartition(".")[2]].append((rule, new))
+    for m, text in texts.items():
+        spaces, reach = set(NAMESPACE.findall(text)), None
+        for name in set(re.findall(r"\w+", text)) & by_name.keys():
+            for rule, new in by_name[name]:
+                full, last = rule.rpartition(".")[0], ".".join(rule.split(".")[-2:])
+                named = full in spaces or re.search(rf"(?<!\w){re.escape(last)}(?!\w)", text)
+                if named and m != new:
+                    reach = used_modules(imports, m) if reach is None else reach
+                    if new not in reach:
+                        out.append((m, rule, new))
+    return sorted(out)
+
+
 def without_instance(texts: dict[str, str], changed: set[str]) -> dict[str, list[str]]:
     """The modules of `texts` that prove that one of the `changed` rules has no instance, with these rules."""
     out = {}
@@ -169,11 +201,21 @@ def main(argv: list[str]) -> int:
                   "(docs/core-v2.md, section 8), or give the reason with --accept-link.")
             return 1
         print(f"accepted: {a.accept_link}")
-    changed = set()
+    changed, gone = set(), set()
     for f in before:
         if re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
             now = (ROOT / f).read_text(encoding="utf-8") if f in edited else ""
-            changed |= changed_rules(git("show", f"{merge_base}:{f}"), now)
+            old = git("show", f"{merge_base}:{f}")
+            changed |= changed_rules(old, now)
+            gone |= rules(old).keys() - rules(now).keys()
+    if gone:
+        texts = {module(f): (ROOT / f).read_text(encoding="utf-8") for f in filter(is_source, sources)}
+        moved = {name: module(f) for f in lean if "/Stated" in f for name in rules(texts[module(f)]) if name in gone}
+        if left := not_reached(imports, texts, moved):
+            print("FAILED: these modules name a rule that moved, but do not import the module that states it now:")
+            for m, rule, new in left:
+                print(f"  {m} names {rule}, now in {new}")
+            return 1
     records = without_instance({module(str(p.relative_to(ROOT))): p.read_text(encoding="utf-8")
                                 for p in (ROOT / "OSR" / "Rubi").glob("C*/NoInstance.lean")}, changed)
     for m, names in sorted(records.items()):
