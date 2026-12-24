@@ -18,7 +18,7 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem tanh_exp (z : ℂ) : Complex.tanh z = 1 * ((Complex.exp (2 * z) - 1) * (Complex.exp (2 * z) + 1)⁻¹) ∧
+theorem tanh_eq_exp_ratio (z : ℂ) : Complex.tanh z = 1 * ((Complex.exp (2 * z) - 1) * (Complex.exp (2 * z) + 1)⁻¹) ∧
     (Complex.cosh z ≠ 0 → Complex.exp (2 * z) + 1 ≠ 0) := by
   have h := Complex.exp_ne_zero z
   have e : Complex.exp (2 * z) = Complex.exp z ^ 2 := by rw [two_mul, Complex.exp_add, sq]
@@ -32,7 +32,7 @@ theorem tanh_exp (z : ℂ) : Complex.tanh z = 1 * ((Complex.exp (2 * z) - 1) * (
   rw [c, s, Complex.tanh_eq_sinh_div_cosh, mul_inv, div_eq_mul_inv]
   field_simp
 
-theorem coth_exp (z : ℂ) : FnC.coth z = 1 * ((Complex.exp (2 * z) - -1) * (Complex.exp (2 * z) + -1)⁻¹) ∧
+theorem coth_eq_exp_ratio (z : ℂ) : FnC.coth z = 1 * ((Complex.exp (2 * z) - -1) * (Complex.exp (2 * z) + -1)⁻¹) ∧
     (Complex.sinh z ≠ 0 → Complex.exp (2 * z) + -1 ≠ 0) := by
   have h := Complex.exp_ne_zero z
   have e : Complex.exp (2 * z) = Complex.exp z ^ 2 := by rw [two_mul, Complex.exp_add, sq]
@@ -50,14 +50,14 @@ theorem coth_exp (z : ℂ) : FnC.coth z = 1 * ((Complex.exp (2 * z) - -1) * (Com
 
 theorem tan_exp (z : ℂ) : Complex.tan z = -Complex.I * ((Complex.exp (2 * (z * Complex.I)) - 1) *
     (Complex.exp (2 * (z * Complex.I)) + 1)⁻¹) ∧ (Complex.cos z ≠ 0 → Complex.exp (2 * (z * Complex.I)) + 1 ≠ 0) := by
-  obtain ⟨h1, h2⟩ := tanh_exp (z * Complex.I)
+  obtain ⟨h1, h2⟩ := tanh_eq_exp_ratio (z * Complex.I)
   rw [Complex.cosh_mul_I] at h2
   rw [one_mul, Complex.tanh_mul_I] at h1
   exact ⟨by rw [← h1]; linear_combination Complex.tan z * Complex.I_sq, h2⟩
 
 theorem cot_exp (z : ℂ) : Complex.cot z = Complex.I * ((Complex.exp (2 * (z * Complex.I)) - -1) *
     (Complex.exp (2 * (z * Complex.I)) + -1)⁻¹) ∧ (Complex.sin z ≠ 0 → Complex.exp (2 * (z * Complex.I)) + -1 ≠ 0) := by
-  obtain ⟨h1, h2⟩ := coth_exp (z * Complex.I)
+  obtain ⟨h1, h2⟩ := coth_eq_exp_ratio (z * Complex.I)
   rw [Complex.sinh_mul_I] at h2
   refine ⟨?_, fun h => h2 (mul_ne_zero h Complex.I_ne_zero)⟩
   rw [one_mul] at h1
@@ -169,8 +169,8 @@ private theorem hasDerivAt_exp_linear (a b t : ℂ) :
 theorem ExpRatio.tanh {a b t : ℂ} (h : Complex.cosh (a + b * t) ≠ 0) :
     ExpRatio (fun v => Complex.tanh (a + b * v)) (fun v => Complex.exp (2 * a + 2 * b * v)) 1 1 (2 * b) t where
   deriv := hasDerivAt_exp_linear _ _ t
-  ne := by rw [show 2 * a + 2 * b * t = 2 * (a + b * t) by ring]; exact (tanh_exp _).2 h
-  eq v := by rw [show 2 * a + 2 * b * v = 2 * (a + b * v) by ring]; exact (tanh_exp _).1
+  ne := by rw [show 2 * a + 2 * b * t = 2 * (a + b * t) by ring]; exact (tanh_eq_exp_ratio _).2 h
+  eq v := by rw [show 2 * a + 2 * b * v = 2 * (a + b * v) by ring]; exact (tanh_eq_exp_ratio _).1
   sq := one_pow 2
   exp_ne := Complex.exp_ne_zero _
   scale_ne := one_ne_zero
@@ -178,8 +178,8 @@ theorem ExpRatio.tanh {a b t : ℂ} (h : Complex.cosh (a + b * t) ≠ 0) :
 theorem ExpRatio.coth {a b t : ℂ} (h : Complex.sinh (a + b * t) ≠ 0) :
     ExpRatio (fun v => FnC.coth (a + b * v)) (fun v => Complex.exp (2 * a + 2 * b * v)) 1 (-1) (2 * b) t where
   deriv := hasDerivAt_exp_linear _ _ t
-  ne := by rw [show 2 * a + 2 * b * t = 2 * (a + b * t) by ring]; exact (coth_exp _).2 h
-  eq v := by rw [show 2 * a + 2 * b * v = 2 * (a + b * v) by ring]; exact (coth_exp _).1
+  ne := by rw [show 2 * a + 2 * b * t = 2 * (a + b * t) by ring]; exact (coth_eq_exp_ratio _).2 h
+  eq v := by rw [show 2 * a + 2 * b * v = 2 * (a + b * v) by ring]; exact (coth_eq_exp_ratio _).1
   sq := neg_one_sq
   exp_ne := Complex.exp_ne_zero _
   scale_ne := one_ne_zero

@@ -34,7 +34,7 @@ theorem rule25_fractional_complex : rule25.HoldsF .complex := by
   simp only [rule25, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_one,
-    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+    Int.cast_ofNat, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "u" = u, env "v" = v, env "s" = s, env "w" = w at *
   obtain ⟨hs, rfl⟩ := hc
   obtain ⟨hr, hA⟩ := hF
@@ -53,7 +53,7 @@ theorem rule26_fractional_complex : rule26.HoldsF .complex := by
   simp only [rule26, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
-    Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
+    Int.cast_one, Int.cast_ofNat, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "u" = u, env "v" = v, env "s" = s, env "w" = w at *
   obtain ⟨hs, rfl⟩ := hc
   obtain ⟨⟨hr, hz⟩, hA⟩ := hF
