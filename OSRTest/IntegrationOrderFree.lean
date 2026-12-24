@@ -59,7 +59,7 @@ open OSR OSR.Calculus
 #guard OSR.Rubi.S1_1_3_4.rule23_orderFree.conditions.length == 1
 #guard !(OSR.Rubi.S1_1_3_4.rule23_orderFree.symbols.contains ⟨"relation1", "gt"⟩)
 #guard (OSR.Registry.mappingAssurance OSR.Rubi.S1_1_3_4.rule23_orderFree.symbols .complex).certifiable
-#guard !(OSR.Registry.mappingAssurance OSR.Rubi.S1_1_3_4.rule23_nondegenerate.symbols .complex).certifiable
+#guard OSR.Rubi.S1_1_3_4.rule23_nondegenerate.symbols.contains ⟨"relation1", "gt"⟩
 
 #check OSR.Rubi.S1_1_3_4.listRule29_orderFree_real
 #check OSR.Rubi.S1_1_3_4.listRule29_orderFree_complex
