@@ -1,0 +1,72 @@
+module
+
+public import OSR.Rubi.C1.S1_2_1_3List.StatedLocallyConstantFactor
+public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantSquares
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.1.3: a locally constant factor taken out of the integral
+
+The factor has the logarithmic derivative 0 (`Laws.slope_rule`).
+-/
+
+namespace OSR.Rubi.S1_2_1_3List
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem listRule47_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P listRule47.conditions listRule47.body F'
+      [((.app2 .add (.app2 .mul (.var "a") (.var "d")) (.app2 .mul
+        (.app2 .mul (.var "c") (.var "e")) (.pow (.var "x") (.int 3)))), (.var "p"))]) :
+    AntiderivRecHoldsF I P "x" listRule47.conditions F' listRule47.result listRule47.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [listRule47] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" =
+      g, env "m" = m, env "p" = p at *
+  generalize I.ext.fn "k" [p] = K at *
+  obtain ⟨hm, q, q2, ⟨_, j, hj⟩, hc⟩ := hc
+  subst hm
+  obtain ⟨h1, h2⟩ := hF
+  have e0 : a * d + c * e * x ^ 3 = (d + e * x) * (a + b * x + c * x ^ 2) := by grind
+  obtain ⟨u0, v0, z0, d1, d2, d3, d4, h5⟩ := L.product_split (K := K) hj h1 h2 hz e0
+  have l := product_slope (m + -1 * K) u0 v0 e0 (show c * e * (3 * x ^ 2) = e *
+      (a + b * x + c * x ^ 2) + (d + e * x) * (b + c * (2 * x ^ 1)) by grind)
+  refine ⟨by grind, by grind, by linear_combination l, by grind⟩
+
+theorem listRule47_v2fractional_real : CRule.HoldsFX listRule47.heads listRule47 .real := by
+  refine ⟨by simp [Supported, listRule47.heads], fun E _ => listRule47_holdsF (Laws.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [listRule47] at hc hx ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" =
+      g, env "m" = m, env "p" = p at *
+  obtain ⟨hm, q, q2, -⟩ := hc
+  obtain ⟨h1, h2⟩ := hx
+  subst hm
+  exact defined_of_eq_product h1 h2 (by linear_combination (-x) * q - x ^ 2 * q2)
+
+theorem listRule47_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    listRule47.conditions listRule47.body listRule47.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [listRule47] at hc'
+  simp only [listRule47, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact varies_moves _ hc (by decide) (.of_forall fun v => by slope_values [listRule47])
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem listRule47_v2fractional_complex : CRule.HoldsFX listRule47.heads listRule47 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, listRule47.heads]) listRule47_cut
+      (.inl rfl)
+    fun E => listRule47_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _
+      (by simp [listRule47]))
+
+end OSR.Rubi.S1_2_1_3List
