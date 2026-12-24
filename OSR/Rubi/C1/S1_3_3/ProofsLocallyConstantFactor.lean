@@ -112,8 +112,8 @@ theorem rule21_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   · exact ⟨hF.mono fun v hv => by
       slope_values [rule21] at hv ⊢
       all_goals have L := Laws.complexWith E
-      all_goals have b0 : (PowerExt.complexWith E).powDefined v (((env "s") + ((-1) * (env "r"))))
-        :=
+      all_goals have b0 : (PowerExt.complexWith E).powDefined v
+                  (((env "s") + ((-1) * (env "r")))) :=
         ((((PowerValue.self (P := PowerExt.complexWith E) (x := v) (a := (env "r")) (by grind)).zpow
           L (-1)).add L (PowerValue.self (P := PowerExt.complexWith E) (x := v) (a := (env "s"))
           (by grind))).congr (by push_cast; ring)).1
@@ -122,8 +122,8 @@ theorem rule21_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
         (hF.mono fun v hv => by
       slope_values [rule21] at hv
       all_goals have L := Laws.complexWith E
-      all_goals have b0 : (PowerExt.complexWith E).powDefined v (((env "s") + ((-1) * (env "r"))))
-        :=
+      all_goals have b0 : (PowerExt.complexWith E).powDefined v
+                  (((env "s") + ((-1) * (env "r")))) :=
         ((((PowerValue.self (P := PowerExt.complexWith E) (x := v) (a := (env "r")) (by grind)).zpow
           L (-1)).add L (PowerValue.self (P := PowerExt.complexWith E) (x := v) (a := (env "s"))
           (by grind))).congr (by push_cast; ring)).1

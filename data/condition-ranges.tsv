@@ -2365,14 +2365,10 @@ integration.rubi_1_2_1_3_r146	all	NeQ[c, 0]	-	-	RUBI's other tests only choose b
 integration.rubi_1_2_1_3_r146	*	-	-	sufficient	
 integration.rubi_1_2_1_4_r43	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r43	*	-	-	sufficient	
-integration.rubi_1_2_1_4_r107	all	-	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_2_1_4_r107	*	-	-	sufficient	
 integration.release4173_1_2_2_1_r27	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.release4173_1_2_2_1_r27	*	-	-	sufficient	
 integration.rubi_1_2_2_3_r4	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_2_3_r4	*	-	-	sufficient	
-integration.rubi_1_2_2_4_r75	all	-	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_2_2_4_r75	*	-	-	sufficient	
 integration.rubi_1_2_3_3_r10	all	EqQ[n2, Multiply[2, n]]; NeQ[n, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_3_3_r10	*	-	-	sufficient	
 integration.rubi_1_2_3_3_r43	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
@@ -2382,14 +2378,10 @@ integration.rubi_1_2_3_3_r44	*	-	-	sufficient
 integration.rubi_1_2_3_3_r46	all	EqQ[mn2, Multiply[-2, n]]; NeQ[Multiply[2, n], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_3_3_r46	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
 integration.rubi_1_2_3_3_r46	*	-	-	sufficient	
-integration.release4173_1_2_3_4_r95	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
-integration.release4173_1_2_3_4_r95	*	-	-	sufficient	
 integration.rubi_1_2_3_4_r94	all	EqQ[n2, Multiply[2, n]]; EqQ[mn, Multiply[-1, n]]; NeQ[n, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_3_4_r94	*	-	-	sufficient	
 integration.rubi_1_2_3_4_r95	all	EqQ[n2, Multiply[-2, mn]]; NeQ[Multiply[-1, mn], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_3_4_r95	*	-	-	sufficient	
-integration.rubi_1_2_3_4_r85	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_2_3_4_r85	*	-	-	sufficient	
 integration.rubi_7_3_3_r38	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_7_3_3_r38	*	-	-	sufficient	
 integration.rubi_7_3_3_r12	all	EqQ[Add[Power[c, 2], Multiply[-1, Power[a, 2], Power[d, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
@@ -2401,8 +2393,6 @@ integration.release4173_7_3_6_r40	*	-	-	sufficient
 integration.rubi_9_4_r12	all	NeQ[Multiply[-1, n], 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_9_4_r12	added	NeQ[a, 0]	has no value	has no value	Otherwise the result divides by 0.
 integration.rubi_9_4_r12	*	-	-	sufficient	
-integration.rubi_1_3_3_r47	all	-	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_3_3_r47	*	-	-	sufficient	
 integration.rubi_1_4_3_r105	all	-	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_4_3_r105	*	-	-	sufficient	
 integration.rubi_7_3_3_r37	all	EqQ[Add[c, Multiply[Power[a, 2], d]], 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
@@ -2629,3 +2619,24 @@ integration.rubi_1_2_2_3_r46	added	Defined[Log[a]]	has no value	-
 integration.rubi_1_2_2_3_r46	*	-	-	sufficient	
 integration.rubi_1_2_2_3_r50	all	EqQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0]; NeQ[a, 0]; NeQ[d, 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_2_3_r50	*	-	-	sufficient	
+integration.rubi_1_2_1_4_r107	all	Or[IntegerQ[n], Defined[Log[g]]]; NeQ[g, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r107	follows	Or[IntegerQ[n], Defined[Log[g]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_1_4_r107	added	Or[IntegerQ[n], Defined[Log[g]]]	has no value	-	
+integration.rubi_1_2_1_4_r107	*	-	-	sufficient	
+integration.rubi_1_2_2_4_r75	all	Or[IntegerQ[m], Defined[Log[f]]]; NeQ[f, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r75	follows	Or[IntegerQ[m], Defined[Log[f]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_2_4_r75	added	Or[IntegerQ[m], Defined[Log[f]]]	has no value	-	
+integration.rubi_1_2_2_4_r75	*	-	-	sufficient	
+integration.release4173_1_2_3_4_r95	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], Or[Defined[Log[f]], Not[IntegerQ[n]]]]; NeQ[f, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_3_4_r95	added	NeQ[n, 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.release4173_1_2_3_4_r95	follows	Or[IntegerQ[m], Or[Defined[Log[f]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.release4173_1_2_3_4_r95	added	Or[IntegerQ[m], Or[Defined[Log[f]], Not[IntegerQ[n]]]]	has no value	-	
+integration.release4173_1_2_3_4_r95	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r85	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], Or[Defined[Log[f]], Not[IntegerQ[n]]]]; NeQ[f, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r85	follows	Or[IntegerQ[m], Or[Defined[Log[f]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_3_4_r85	added	Or[IntegerQ[m], Or[Defined[Log[f]], Not[IntegerQ[n]]]]	has no value	-	
+integration.rubi_1_2_3_4_r85	*	-	-	sufficient	
+integration.rubi_1_3_3_r47	all	Or[IntegerQ[m], Or[Defined[Log[e]], Not[IntegerQ[n]]]]; NeQ[e, 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_3_r47	follows	Or[IntegerQ[m], Or[Defined[Log[e]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_3_3_r47	added	Or[IntegerQ[m], Or[Defined[Log[e]], Not[IntegerQ[n]]]]	has no value	-	
+integration.rubi_1_3_3_r47	*	-	-	sufficient	

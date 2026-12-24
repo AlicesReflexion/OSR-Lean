@@ -3,10 +3,12 @@ module
 public import OSR.Rubi.C1.S1_2_2_4.StatedLocallyConstantFactor
 public import OSR.Toolkit.HalfAngles
 public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantExcluded
 public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 
@@ -588,5 +590,100 @@ theorem rule6_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.c
 theorem rule6_v2fractional_complex : CRule.HoldsFX rule6.heads rule6 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule6.heads]) rule6_cut (.inl rfl)
     fun E => rule6_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule6]))
+
+theorem rule107_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    (J : PowerIdentities I P) {F' : Expr}
+    (hB : Bases I P rule107.conditions rule107.body F'
+      [((.var "x"), (.var "m")), ((.app2 .add (.pow (.var "d") (.int 2))
+        (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2)))
+        (.pow (.var "x") (.int 4)))), (.int 0))]) :
+    AntiderivRecHoldsF I P "x" rule107.conditions F' rule107.result rule107.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule107] at hc hF hz ⊢
+  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "p" =
+      p, env "q" = q at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  obtain ⟨hz, hE⟩ := hz
+  have hU : P.powDefined (d + e * x ^ 2) q := by grind
+  have hg : P.powDefined (f * x) m := by grind
+  have E0 := L.pow.ne_zero _ _ hE
+  have u0 := L.pow.ne_zero _ _ hU
+  have ew : d * (d ^ 2 + -1 * e ^ 2 * x ^ 4)⁻¹ + -1 * e * x ^ 2 * (d ^ 2 + -1 * e ^ 2 * x ^ 4)⁻¹ =
+      (d + e * x ^ 2)⁻¹ := by
+    refine eq_inv_of_mul_eq_one_left ?_
+    have k := mul_inv_cancel₀ E0
+    linear_combination k
+  obtain ⟨h1, h2⟩ := J.inv _ _ hU
+  have n1 := L.pow_ne hz
+  have x0 := L.pow.ne_zero _ _ hz
+  have g0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ hg)
+  rw [ew, show -1 * q = -q by ring, h2]
+  refine ⟨by grind, by grind, by field_simp; ring, ?_⟩
+  field_simp
+
+theorem rule107_simpleZeros {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) :
+    SimpleZeros I P rule107.conditions rule107.body rule107.excluded := by
+  intro env hc t hF e he
+  slope_values [rule107] at hc
+  simp only [rule107, List.mem_singleton] at he
+  obtain rfl := he
+  refine ⟨fun v => env "d" ^ 2 + -1 * env "e" ^ 2 * v ^ 4, _, .of_forall fun v => ⟨?_, ?_⟩,
+    ((hasDerivAt_pow 4 t).const_mul _).const_add _, fun h0 h1 => ?_⟩
+  · slope_values [rule107]
+  · slope_values [rule107]
+  · have d0 : env "d" ≠ 0 := by grind
+    have e0 : env "e" ≠ 0 := by grind
+    have t0 : t = 0 := by simpa [e0] using h1
+    simp [t0, d0] at h0
+
+theorem rule107_v2fractional_real : CRule.HoldsFX rule107.heads rule107 .real := by
+  refine ⟨by simp [Supported, rule107.heads], fun E _ =>
+      ⟨(rule107_simpleZeros (Laws.realWith E)).isolated (Laws.realWith E),
+    rule107_holdsF (Laws.realWith E) (PowerIdentities.realWith E)
+    (bases_real E _ _ [(.app2 .add (.pow (.var "d") (.int 2))
+      (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2))) (.pow (.var "x") (.int 4))))]
+      _ fun env hc x hF hp => ?_)⟩⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule107] at hc hx ⊢
+  have x0 : (∃ j : ℤ, env "m" = j) ∨ 0 < env "f" := by
+    obtain ⟨q1, q2, q3, q4⟩ := hc
+    exact q1.imp id fun h => (by
+      have h := positive_of_defined h
+      slope_values [rule107] at h
+      exact h)
+  have hp := hp _ (List.mem_singleton.2 rfl)
+  slope_values [rule107] at hp
+  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "p" =
+      p, env "q" = q at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  have hg : (PowerExt.realWith E).powDefined (f * x) m := by grind
+  refine ⟨?_, .inr ⟨hp, 0, by simp⟩⟩
+  exact defined_of_mul_or hg x0 rfl
+
+theorem rule107_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule107.conditions rule107.body rule107.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule107] at hc'
+  simp only [rule107, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule107] at hv ⊢
+      try grind,
+      ((Varies.var t).const_add (0)).congr fun v => by
+      slope_values [rule107]
+      try ring⟩
+
+/-- Off the branch cut of the new base, over ℂ. -/
+theorem rule107_v2fractional_complex : CRule.HoldsFX rule107.heads rule107 .complex :=
+  holdsFX_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule107.heads]) rule107_cut 
+    (fun E => rule107_simpleZeros (Laws.complexWith E))
+    fun E => rule107_holdsF (Laws.complexWith E) (PowerIdentities.complexWith E)
+      (bases_complex E _ _ _ _ _ (by simp [rule107]))
 
 end OSR.Rubi.S1_2_2_4
