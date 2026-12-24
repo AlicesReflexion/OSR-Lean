@@ -31,11 +31,11 @@ theorem rule9_corrected_v2fractional_real : CRule.HoldsFX rule9_corrected.heads 
   subst c0
   refine ⟨Real.exp (0), .of_forall fun x hF => ?_⟩
   try casesm* _ ∧ _
-  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, j = κ := by assumption
-  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, j = κ := by assumption
   have m2 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, j + n = κ := by assumption
-  have m0n : x ^ j ≠ 0 := rpow_ne_zero_of_defined m0
-  have m1n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m1
+  have m0n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m0
+  have m1n : x ^ j ≠ 0 := rpow_ne_zero_of_defined m1
   have m2n : x ^ (j + n) ≠ 0 := rpow_ne_zero_of_defined m2
   have hx : x ≠ 0 := ne_zero_of_defined m0
   obtain ⟨q0, q0e⟩ := rpow_combination (y := j + n) m0 m1 (1) (1) (0) (by push_cast; ring)
@@ -49,7 +49,7 @@ theorem rule9_corrected_v2fractional_real : CRule.HoldsFX rule9_corrected.heads 
     intro h0; have h1 := hQ0.ne'; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (a * x ^ j + b * x ^ (j + n)) = ((j * Real.log (x)) + Real.log (a + b * x ^ n)) := by
     rw [e0]
-    exact ((Real.log_mul (rpow_ne_zero_of_defined m0) v1).trans (congrArg₂ (· + ·) ((log_rpow_of_defined m0).trans (congrArg ((j) * ·) rfl)) rfl))
+    exact ((Real.log_mul (rpow_ne_zero_of_defined m1) v1).trans (congrArg₂ (· + ·) ((log_rpow_of_defined m1).trans (congrArg ((j) * ·) rfl)) rfl))
   have ax : ∀ {v : ℝ}, v ≠ 0 → 0 < |v| := abs_pos.2
   refine ⟨?_, ?_, ?_, ?_⟩
   · repeat' apply And.intro

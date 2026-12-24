@@ -99,4 +99,26 @@ theorem rule1_corrected_v2fractional_real : CRule.HoldsFX rule1_corrected.heads 
       | (simp only [mul_inv] at core ⊢; linear_combination (((Interp.real.withExt E).ext.fn "u" [x]) * (s0 * s1)) * core)
       | (rw [← core]; ring)
 
+theorem rule9_corrected_fractional_real : rule9_corrected.HoldsF .real := by
+  refine Laws.real.same_integral (by decide) fun env hc x hF => ?_
+  simp only [rule9_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "p" = p at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, true_and, and_true] at hF ⊢
+  obtain ⟨h1, h2⟩ := hF
+  have e : a * c + b * d * x ^ 4 = (a + b * x ^ 2) * (c + d * x ^ 2) := by linear_combination (-x ^ 2) * hc
+  rw [e]
+  rcases h1 with h1 | ⟨h1, k, rfl⟩
+  · rcases h2 with h2 | ⟨h2, k, rfl⟩
+    · exact ⟨.inl (mul_pos h1 h2), Real.mul_rpow h1.le h2.le⟩
+    · simp only [Real.rpow_intCast, mul_zpow, and_true]
+      exact .inr ⟨mul_ne_zero h1.ne' h2, k, rfl⟩
+  · simp only [Real.rpow_intCast, mul_zpow, and_true]
+    exact .inr ⟨mul_ne_zero h1 (ne_zero_of_defined h2), k, rfl⟩
+
 end OSR.Rubi.S1_1_2_3

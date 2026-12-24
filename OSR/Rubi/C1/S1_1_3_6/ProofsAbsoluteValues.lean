@@ -103,14 +103,14 @@ theorem rule35_corrected_v2fractional_real : CRule.HoldsFX rule35_corrected.head
   subst c0
   refine ⟨Real.exp (0), .of_forall fun x hF => ?_⟩
   try casesm* _ ∧ _
-  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
   have m2 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, (-1) * n = κ := by assumption
-  have m0n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m0
-  have m1n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m1
+  have m0n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m0
+  have m1n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m1
   have m2n : x ^ ((-1) * n) ≠ 0 := rpow_ne_zero_of_defined m2
   have hx : x ≠ 0 := ne_zero_of_defined m0
-  obtain ⟨q0, q0e⟩ := rpow_combination (y := (-1) * n) m1 m1 (-1) (0) (0) (by push_cast; ring)
+  obtain ⟨q0, q0e⟩ := rpow_combination (y := (-1) * n) m0 m0 (-1) (0) (0) (by push_cast; ring)
   simp only [zpow_zero, mul_one, zpow_one, zpow_neg, zpow_ofNat, Int.reduceNeg] at q0e
   have hQ0 : 0 < c + d * x ^ ((-1) * n) :=
     RealRule.pos_of_not_int (p := q) c2 (by assumption)

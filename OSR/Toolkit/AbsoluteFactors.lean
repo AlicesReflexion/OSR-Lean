@@ -13,6 +13,8 @@ Over ℝ the rule `∫ u Q ^ p = C ∫ u V ^ p`, where `Q` is a constant times `
 
 * `Laws.reduction_value`: near each point the factor is a number `K`, and `K` times the new integrand
   is the old one.
+* `Laws.same_integral`: two integrands with the same values, under the conditions of a rule.
+* `rpow_near`: near a point where it has a value, `q ^ p` is a number times `|q| ^ p`.
 * `log_rpow_of_defined`, `rpow_mul_of_defined`, `rpow_add_of_defined`: powers of a negative number
   with integer exponents and powers of a positive number, together. -/
 
@@ -60,6 +62,33 @@ theorem Laws.reduction_value {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : I
   simp only []
   rw [(L.read _ _).1, (L.read _ _).1]
   exact (ht.2 ht.1).2.2.2
+
+/-- `∫ F = ∫ H` if the conditions make `H` defined where `F` is, with the same value. -/
+theorem Laws.same_integral {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+    (L : Laws I P) {cs : List Cond} {F H : Expr} {n : String} (hn : n ≠ "x")
+    (h : ∀ env : String → 𝕜, Conds I P env cs → ∀ x : 𝕜, Dom I P (Function.update env "x" x) F →
+      Dom I P (Function.update env "x" x) H ∧
+        val I P (Function.update env "x" x) H = val I P (Function.update env "x" x) F) :
+    AntiderivRecHoldsF I P "x" cs F (.var n) [(n, H)] := by
+  intro env hc t hF
+  have hc' : ∀ cs : List Cond, (∀ c ∈ cs, CondF I P env c) → Conds I P env cs := by
+    intro cs
+    induction cs with
+    | nil => exact fun _ => trivial
+    | cons c cs ih =>
+      exact fun h => ⟨(L.cond env c).1 (h c (by simp)), ih fun d hd => h d (by simp [hd])⟩
+  have hH : ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) H ∧
+      evalF I P (Function.update env "x" v) H = evalF I P (Function.update env "x" v) F :=
+    hF.mono fun v hv => by
+      obtain ⟨h1, h2⟩ := h env (hc' cs hc) v ((L.read _ _).2.1 hv)
+      exact ⟨(L.read _ _).2.2 h1, by rw [(L.read _ _).1, (L.read _ _).1, h2]⟩
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ?_⟩
+  · rw [List.mem_singleton.1 hi]
+    exact hH.mono fun v hv => hv.1
+  · have hd := hΦ _ (List.mem_singleton.2 rfl)
+    refine ⟨.of_forall fun _ => trivial, ?_⟩
+    rw [← hH.self_of_nhds.2]
+    simpa [evalF, recEnv, hn] using hd
 
 /-- The logarithm of a power that has a value. -/
 theorem log_rpow_of_defined {x n : ℝ} (h : 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, n = k) :

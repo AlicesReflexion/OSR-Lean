@@ -6,6 +6,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.NoCommonDomain
 public import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
@@ -566,5 +567,21 @@ theorem rule74_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 theorem rule74_v2fractional_complex : CRule.HoldsFX rule74.heads rule74 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule74.heads]) rule74_cut (.inl rfl)
     fun E => rule74_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule74]))
+
+/-- The integrand needs `a + b x² > 0`, and the result has an even root of `-a - b x²`. -/
+theorem rule86_no_common_real_domain : rule86.NoCommonRealDomain [] := by
+  refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, hR, -⟩ := hO
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rule86])]; simp [rule86]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rule86])]; simp [rule86]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rule86])]; simp [rule86]
+  simp only [rule86] at hF hR
+  simp only [DefinedF, evalF, ha, hb, hx, ↓evalF_neg_one, ↓definedF_neg_one] at hF hR
+  have h4 (k : ℤ) : (3 : ℝ) * 4⁻¹ ≠ k := fun h => by
+    have h1 : 0 < k := by exact_mod_cast h ▸ (by norm_num : (0 : ℝ) < (3 : ℝ) * 4⁻¹)
+    have h2 : k < 1 := by exact_mod_cast h ▸ (by norm_num : (3 : ℝ) * 4⁻¹ < (1 : ℝ))
+    omega
+  simp [Interp.real, Interp.withExt, intValue?_eq, h4] at hF hR
+  linarith [hF.1, hR.1]
 
 end OSR.Rubi.S1_1_2_8

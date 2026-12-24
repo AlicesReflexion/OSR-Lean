@@ -26,24 +26,24 @@ theorem rule29_corrected_fractional_real : rule29_corrected.HoldsF .real := by
   simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
-  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
   obtain ⟨s0, hs0⟩ := rpow_near (q := fun x => a * x ^ n) (p := p) (t := t)
-    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M1)))) (by assumption)
+    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M0)))) (by assumption)
   refine ⟨s0 * Real.exp ((p) * Real.log (a)), ?_⟩
   filter_upwards [hs0] with x ⟨hQ0, r0⟩ hF
   try casesm* _ ∧ _
-  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
-  have m0n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m0
-  have m1n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m1
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
+  have m0n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m0
+  have m1n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m1
   have hx : x ≠ 0 := ne_zero_of_defined m0
   have e0 : a * x ^ n = a * x ^ n := rfl
   have v1 : a ≠ 0 := by
     intro h0; have h1 := hQ0; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (a * x ^ n) = (Real.log (a) + (n * Real.log (x))) := by
     rw [e0]
-    exact ((Real.log_mul v1 (rpow_ne_zero_of_defined m1)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m1).trans (congrArg ((n) * ·) rfl))))
+    exact ((Real.log_mul v1 (rpow_ne_zero_of_defined m0)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m0).trans (congrArg ((n) * ·) rfl))))
   have ax : ∀ {v : ℝ}, v ≠ 0 → 0 < |v| := abs_pos.2
   refine ⟨?_, ?_, ?_, ?_⟩
   · repeat' apply And.intro
@@ -369,43 +369,43 @@ theorem rule38_corrected_fractional_real : rule38_corrected.HoldsF .real := by
   simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
-  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
-  have M2 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, k = κ := by assumption
+  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, k = κ := by assumption
+  have M2 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
   obtain ⟨s0, hs0⟩ := rpow_near (q := fun x => a * x ^ m) (p := p) (t := t)
-    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M0)))) (by assumption)
-  obtain ⟨s1, hs1⟩ := rpow_near (q := fun x => b * x ^ n) (p := q) (t := t)
-    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M1)))) (by assumption)
-  obtain ⟨s2, hs2⟩ := rpow_near (q := fun x => c * x ^ k) (p := r) (t := t)
     (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M2)))) (by assumption)
+  obtain ⟨s1, hs1⟩ := rpow_near (q := fun x => b * x ^ n) (p := q) (t := t)
+    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M0)))) (by assumption)
+  obtain ⟨s2, hs2⟩ := rpow_near (q := fun x => c * x ^ k) (p := r) (t := t)
+    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M1)))) (by assumption)
   refine ⟨s0 * s1 * s2 * Real.exp ((p) * Real.log (a) + (q) * Real.log (b) + (r) * Real.log (c)), ?_⟩
   filter_upwards [hs0, hs1, hs2] with x ⟨hQ0, r0⟩ ⟨hQ1, r1⟩ ⟨hQ2, r2⟩ hF
   try casesm* _ ∧ _
-  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
-  have m2 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, k = κ := by assumption
-  have m0n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m0
-  have m1n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m1
-  have m2n : x ^ k ≠ 0 := rpow_ne_zero_of_defined m2
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, k = κ := by assumption
+  have m2 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
+  have m0n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m0
+  have m1n : x ^ k ≠ 0 := rpow_ne_zero_of_defined m1
+  have m2n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m2
   have hx : x ≠ 0 := ne_zero_of_defined m0
   have e0 : a * x ^ m = a * x ^ m := rfl
   have v1 : a ≠ 0 := by
     intro h0; have h1 := hQ0; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (a * x ^ m) = (Real.log (a) + (m * Real.log (x))) := by
     rw [e0]
-    exact ((Real.log_mul v1 (rpow_ne_zero_of_defined m0)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m0).trans (congrArg ((m) * ·) rfl))))
+    exact ((Real.log_mul v1 (rpow_ne_zero_of_defined m2)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m2).trans (congrArg ((m) * ·) rfl))))
   have e1 : b * x ^ n = b * x ^ n := rfl
   have v2 : b ≠ 0 := by
     intro h0; have h1 := hQ1; rw [e1] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l1 : Real.log (b * x ^ n) = (Real.log (b) + (n * Real.log (x))) := by
     rw [e1]
-    exact ((Real.log_mul v2 (rpow_ne_zero_of_defined m1)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m1).trans (congrArg ((n) * ·) rfl))))
+    exact ((Real.log_mul v2 (rpow_ne_zero_of_defined m0)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m0).trans (congrArg ((n) * ·) rfl))))
   have e2 : c * x ^ k = c * x ^ k := rfl
   have v3 : c ≠ 0 := by
     intro h0; have h1 := hQ2; rw [e2] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l2 : Real.log (c * x ^ k) = (Real.log (c) + (k * Real.log (x))) := by
     rw [e2]
-    exact ((Real.log_mul v3 (rpow_ne_zero_of_defined m2)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m2).trans (congrArg ((k) * ·) rfl))))
+    exact ((Real.log_mul v3 (rpow_ne_zero_of_defined m1)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m1).trans (congrArg ((k) * ·) rfl))))
   have ax : ∀ {v : ℝ}, v ≠ 0 → 0 < |v| := abs_pos.2
   refine ⟨?_, ?_, ?_, ?_⟩
   · repeat' apply And.intro
@@ -473,32 +473,32 @@ theorem rule39_corrected_v2fractional_real : CRule.HoldsFX rule39_corrected.head
   simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
-  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
   obtain ⟨s0, hs0⟩ := rpow_near (q := fun x => a * x ^ m) (p := p) (t := t)
-    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M0)))) (by assumption)
-  obtain ⟨s1, hs1⟩ := rpow_near (q := fun x => b * x ^ n) (p := q) (t := t)
     (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M1)))) (by assumption)
+  obtain ⟨s1, hs1⟩ := rpow_near (q := fun x => b * x ^ n) (p := q) (t := t)
+    (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M0)))) (by assumption)
   refine ⟨s0 * s1 * Real.exp ((p) * Real.log (a) + (q) * Real.log (b)), ?_⟩
   filter_upwards [hs0, hs1] with x ⟨hQ0, r0⟩ ⟨hQ1, r1⟩ hF
   try casesm* _ ∧ _
-  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
-  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
-  have m0n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m0
-  have m1n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m1
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, m = κ := by assumption
+  have m0n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m0
+  have m1n : x ^ m ≠ 0 := rpow_ne_zero_of_defined m1
   have hx : x ≠ 0 := ne_zero_of_defined m0
   have e0 : a * x ^ m = a * x ^ m := rfl
   have v1 : a ≠ 0 := by
     intro h0; have h1 := hQ0; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (a * x ^ m) = (Real.log (a) + (m * Real.log (x))) := by
     rw [e0]
-    exact ((Real.log_mul v1 (rpow_ne_zero_of_defined m0)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m0).trans (congrArg ((m) * ·) rfl))))
+    exact ((Real.log_mul v1 (rpow_ne_zero_of_defined m1)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m1).trans (congrArg ((m) * ·) rfl))))
   have e1 : b * x ^ n = b * x ^ n := rfl
   have v2 : b ≠ 0 := by
     intro h0; have h1 := hQ1; rw [e1] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l1 : Real.log (b * x ^ n) = (Real.log (b) + (n * Real.log (x))) := by
     rw [e1]
-    exact ((Real.log_mul v2 (rpow_ne_zero_of_defined m1)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m1).trans (congrArg ((n) * ·) rfl))))
+    exact ((Real.log_mul v2 (rpow_ne_zero_of_defined m0)).trans (congrArg₂ (· + ·) rfl ((log_rpow_of_defined m0).trans (congrArg ((n) * ·) rfl))))
   have ax : ∀ {v : ℝ}, v ≠ 0 → 0 < |v| := abs_pos.2
   refine ⟨?_, ?_, ?_, ?_⟩
   · repeat' apply And.intro
