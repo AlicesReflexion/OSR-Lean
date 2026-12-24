@@ -37,10 +37,9 @@ theorem base_split {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜
   field_simp
   ring
 
-/-- `b x^m + a (v0 + v1 x^vn)^(-n)` is constant only for `m = -n vn`, and then only for `v0 = 0`, or for `n = -1` and
-`b = -a v1`. -/
+/-- `b x^m + a (v0 + v1 x^vn)^(-n) ≠ 0` is constant only for `n = -1`, `m = vn`, and `b = -a v1`. -/
 theorem second_base_varies {I : Interp ℂ} {P : PowerExt I} (L : Laws I P) {a b m n v0 v1 vn t : ℂ} (a0 : a ≠ 0)
-    (n0 : n ≠ 0) (hv1 : v1 ≠ 0) (hvn : vn ≠ 0) (c1 : m + n * vn ≠ 0 ∨ v0 ≠ 0)
+    (n0 : n ≠ 0) (hv1 : v1 ≠ 0) (hvn : vn ≠ 0) (hB : b * P.pow t m + a * P.pow (v0 + v1 * P.pow t vn) (-1 * n) ≠ 0)
     (c2 : m + n * vn ≠ 0 ∨ n ≠ -1 ∨ b + a * v1 ≠ 0)
     (h : ∀ᶠ v in 𝓝 t, P.powDefined v m ∧ P.powDefined v vn ∧ P.powDefined (v0 + v1 * P.pow v vn) (-1 * n)) :
     ¬∀ᶠ v in 𝓝 t, b * P.pow v m + a * P.pow (v0 + v1 * P.pow v vn) (-1 * n) =
@@ -90,7 +89,19 @@ theorem second_base_varies {I : Interp ℂ} {P : PowerExt I} (L : Laws I P) {a b
   have hm : m + n * vn = 0 := by
     have h5 := mul_ne_zero (L.alg.ne_zero _ _ d2) (mul_ne_zero hvn (inv_ne_zero x0))
     exact (mul_eq_zero.1 ((mul_eq_zero.1 e3).resolve_right h5)).resolve_left hv1
-  have v00 := c1.resolve_left (not_not.2 hm)
+  have v00 : v0 ≠ 0 := by
+    rintro rfl
+    have h6 := e1.self_of_nhds
+    have M0 := L.alg.ne_zero _ _ d2
+    rw [zero_add] at h6 hB
+    obtain rfl : m = -(n * vn) := by linear_combination hm
+    have h7 : v1 * P.pow t vn ≠ 0 := mul_ne_zero hv1 M0
+    have h8 : a * n * v1 * vn * (P.pow t vn * P.pow (v1 * P.pow t vn) (-1 * n) * (v1 * P.pow t vn)⁻¹) =
+        a * n * vn * P.pow (v1 * P.pow t vn) (-1 * n) := by
+      generalize P.pow (v1 * P.pow t vn) (-1 * n) = Q
+      field_simp
+    rw [h8] at h6
+    exact mul_ne_zero (mul_ne_zero n0 hvn) hB (by linear_combination -h6)
   have hn : n = -1 := by
     have h6 := e2.self_of_nhds
     rw [hm, mul_zero, zero_mul, add_zero] at h6
@@ -247,7 +258,7 @@ theorem rule45_both_signs_v2fractional_real : CRule.HoldsFX rule45_both_signs.he
 /-- `rule45` over ℂ, off the branch cuts of the bases, which are not constant. -/
 def rule45_nonconstant : CRule := {rule45 with
   id := rule45.id ++ "_nonconstant"
-  conditions := [.int (.fn "k" (.args [.var "p"])), .ne (.var "a") (.int 0), .ne (.var "n") (.int 0), .ne (.var "v1") (.int 0), .ne (.var "vn") (.int 0), .or (.ne (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "vn"))) (.int 0)) (.ne (.var "v0") (.int 0)), .or (.ne (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "vn"))) (.int 0)) (.or (.ne (.var "n") (.int (-1))) (.ne (.app2 .add (.var "b") (.app2 .mul (.var "a") (.var "v1"))) (.int 0)))]
+  conditions := [.int (.fn "k" (.args [.var "p"])), .ne (.var "a") (.int 0), .ne (.var "n") (.int 0), .ne (.var "v1") (.int 0), .ne (.var "vn") (.int 0), .or (.ne (.app2 .add (.var "m") (.app2 .mul (.var "n") (.var "vn"))) (.int 0)) (.or (.ne (.var "n") (.int (-1))) (.ne (.app2 .add (.var "b") (.app2 .mul (.var "a") (.var "v1"))) (.int 0)))]
   offCutComplex := [(.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))), (.app2 .add (.app2 .mul (.var "b") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))]}
 
 noncomputable def rule45_nonconstant.heads : List OSR.HeadSem := []
@@ -261,7 +272,7 @@ theorem rule45_nonconstant_v2fractional_complex :
   simp only [rule45_nonconstant, rule45] at hc hF ⊢
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
   read_powers at hc hF ⊢
-  obtain ⟨⟨k0, k, hk⟩, a0, n0, v1, vn0, c1, c2⟩ := hc
+  obtain ⟨⟨k0, k, hk⟩, a0, n0, v1, vn0, c2⟩ := hc
   have dV : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ (fun v => env "v0" + env "v1" * (PowerExt.complexWith E).pow v (env "vn")) v := hF.mono fun v ⟨u1, ⟨xm, x1, p1⟩, hu⟩ =>
     (((L.pow.deriv v _ x1).const_mul (env "v1")).const_add (env "v0")).differentiableAt
   have dB : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ (fun v => env "b" * (PowerExt.complexWith E).pow v (env "m") + env "a" * (PowerExt.complexWith E).pow (env "v0" + env "v1" * (PowerExt.complexWith E).pow v (env "vn")) (-1 * env "n")) v :=
@@ -273,7 +284,9 @@ theorem rule45_nonconstant_v2fractional_complex :
   have oB := hF.mono fun v ⟨u1, ⟨xm, x1, p1⟩, hu⟩ => (⟨xm, x1, (base_split L (a := 0) (c := 0) p1).1⟩ :
     (PowerExt.complexWith E).powDefined v (env "m") ∧ (PowerExt.complexWith E).powDefined v (env "vn") ∧
       (PowerExt.complexWith E).powDefined (env "v0" + env "v1" * (PowerExt.complexWith E).pow v (env "vn")) (-1 * env "n"))
-  refine ⟨⟨⟨hF.mono fun v ⟨u1, ⟨xm, x1, p1⟩, hu⟩ => x1, vV⟩, oB, Varies.of_nonconstant dB (second_base_varies L a0 n0 v1 vn0 c1 c2 oB)⟩, fun ⟨s1, s2⟩ => ?_⟩
+  refine ⟨⟨⟨hF.mono fun v ⟨u1, ⟨xm, x1, p1⟩, hu⟩ => x1, vV⟩, oB, Varies.of_nonconstant dB (second_base_varies L a0 n0 v1 vn0 (fun h => by
+    obtain ⟨u1, ⟨xm, x1, p1⟩, hu⟩ := hF.self_of_nhds
+    exact L.pow.ne_zero _ _ hu (by rw [(base_split L p1).2, h, mul_zero])) c2 oB)⟩, fun ⟨s1, s2⟩ => ?_⟩
   obtain ⟨u1, ⟨xm, x1, p1⟩, hu⟩ := hF.self_of_nhds
   have p2 := (base_split L (a := 0) (c := 0) p1).1
   have key := L.product_factor (U := fun v => env "a" + env "b" * (PowerExt.complexWith E).pow v (env "m") * (PowerExt.complexWith E).pow (env "v0" + env "v1" * (PowerExt.complexWith E).pow v (env "vn")) (env "n"))
