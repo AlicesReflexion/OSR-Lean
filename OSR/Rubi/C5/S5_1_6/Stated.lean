@@ -92,23 +92,23 @@ def rule13 : CRule where
 /-- The heads `rule13` uses, with their registered meanings. -/
 noncomputable def rule13.heads : List OSR.HeadSem := []
 
+/-- Integrate the release rule as printed under its source conditions. -/
 def rule36 : CRule where
-  id := "integration.release4173_5_1_6_r36"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m:36"
-  x := "x"
-  shape := .antiderivRec
-  body := (.app1 .arcsin (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.int (2)))) (.app2 .mul (.var "b") (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2))))))
-  result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arcsin (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.int (2)))) (.app2 .mul (.var "b") (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int (2))) (.var "d")) (.app2 .mul (.pow (.var "a") (.int (2))) (.pow (.var "x") (.int (2))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (2)) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2))))) (.int (2)))) (.pow (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "x") (.int (2)))) (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int (2))) (.var "d")) (.app2 .mul (.pow (.var "a") (.int (2))) (.pow (.var "x") (.int (2))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (2)) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2)))))) (.int (2))) (.int (-1)))) (.var "I1"))))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int (2)) (.var "a")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2)))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2))) (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int (2))) (.var "d")) (.app2 .mul (.pow (.var "a") (.int (2))) (.pow (.var "x") (.int (2))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (2)) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (2))))) (.int (2))))) (.int (2)))) (.int (-1)))))]
-  conditions := [.eq (.app2 .mul (.pow (.var "b") (.int (2))) (.var "c")) (.int (1)),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  id := "integration.release4173_5_1_6_r36"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m:36"
+  shape := .antiderivRec; x := "x"
+  body := (.app1 .arcsin (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.int 2))) (.app2 .mul (.var "b") (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))))
+  result := (.app2 .add (.app2 .mul (.var "x") (.app1 .arcsin (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.int 2))) (.app2 .mul (.var "b") (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))) (.int 2))) (.pow (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2))) (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))) (.int 2)) (.int (-1)))) (.var "I1"))))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
+  conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
+    .or (.ne (.var "a") (.int 0)) (.defined (.app2 .root (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.int 2)))]
+  offCutComplex := [(.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))]
   priority := 5428
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#36", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule36` uses, with their registered meanings. -/
+noncomputable def rule36.heads : List OSR.HeadSem := []
 
 end
 
@@ -231,13 +231,14 @@ def rule37 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .or (.ne (.var "a") (.int 0)) (.defined (.app2 .root (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.int 2)))]
+  offCutComplex := [(.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))]
   priority := 9615
   description := "RUBI 5.1.6 #37"
   provenance := Toolkit.Statements.Helpers.integrationRec121_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:37" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#37"
+
+/-- The heads `rule37` uses, with their registered meanings. -/
+noncomputable def rule37.heads : List OSR.HeadSem := []
 
 end
 
@@ -421,8 +422,7 @@ def rule33 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app1 .arccos (.var "x")) (.var "n")) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)))]
   independent := ["b", "n"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 19407
   description := "RUBI 5.1.6 #33"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:33" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#33"
@@ -484,8 +484,7 @@ def rule32 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app1 .arcsin (.var "x")) (.var "n")) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)))]
   independent := ["b", "n"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
   excluded := [(.var "x")]
   priority := 19660
   description := "RUBI 5.1.6 #32"

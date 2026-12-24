@@ -37,7 +37,7 @@ def rule36_real_form.negRoot : Expr :=
 def rule36_real_form : CRule := {rule36 with
   id := rule36.id ++ "_real_form"
   conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
-    .ne (.var "a") (.int 0)]
+    .or (.ne (.var "a") (.int 0)) (.ne (.var "d") (.int 0))]
   result := .app2 .add (.app2 .mul (.var "x") rule36.body) (.app2 .mul (.int (-1))
     (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") rule36_real_form.negRoot)
       (.pow (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))
@@ -46,7 +46,8 @@ def rule36_real_form : CRule := {rule36 with
       (.app2 .mul (.var "b") (.var "d"))
       (.app2 .mul (.app2 .mul (.int 2) (.var "a")) rule36_real_form.root)))
     (.pow (.app2 .mul rule36_real_form.root rule36_real_form.negRoot) (.int (-1))))]
-  excluded := [.var "x"]}
+  excluded := [.var "x"]
+  offCutComplex := []}
 
 def rule36_real_form.heads : List OSR.HeadSem := []
 
@@ -84,7 +85,7 @@ theorem one_sub_argument_sq (hb : b ^ 2 * c = 1) {v : ℝ} (hv : 0 ≤ c + d * v
   linear_combination -hb - b ^ 2 * h
 
 /-- `B < 0` for `x ≠ 0` where the arcsine is defined. -/
-theorem radicand_neg (hb : b ^ 2 * c = 1) (ha : a ≠ 0) (ht : t ≠ 0) (hS : 0 < c + d * t ^ 2)
+theorem radicand_neg (hb : b ^ 2 * c = 1) (ha : a ≠ 0 ∨ d ≠ 0) (ht : t ≠ 0) (hS : 0 < c + d * t ^ 2)
     (hw : ∀ᶠ v in 𝓝 t, -1 ≤ a * v ^ 2 + b * √(c + d * v ^ 2) ∧ a * v ^ 2 + b * √(c + d * v ^ 2) ≤ 1) :
     b ^ 2 * d + a ^ 2 * t ^ 2 + 2 * a * b * √(c + d * t ^ 2) < 0 := by
   have hS0 := Real.sqrt_pos.2 hS
@@ -111,7 +112,10 @@ theorem radicand_neg (hb : b ^ 2 * c = 1) (ha : a ≠ 0) (ht : t ≠ 0) (hS : 0 
   have h7 : b * d + 2 * a * √(c + d * t ^ 2) = 0 := by
     simpa [h6, ht, hS0.ne'] using h5
   have h8 : a ^ 2 * t ^ 2 = 0 := by linear_combination h0 - b * h7
-  exact (mul_pos (by positivity : 0 < a ^ 2) t2).ne' h8
+  have a0 : a = 0 := by simpa [ht] using h8
+  have d0 : d ≠ 0 := ha.resolve_left (not_not.2 a0)
+  have b0 : b ≠ 0 := by rintro rfl; simp at hb
+  exact mul_ne_zero b0 d0 (by simpa [a0] using h7)
 
 /-- `x arcsin w - x √(-B)/√(-x² B) y`, where `y` is the integral that remains. -/
 theorem hasDerivAt_arcsin_root {y' : ℝ} {y : ℝ → ℝ} (hb : b ^ 2 * c = 1) (ht : t ≠ 0)

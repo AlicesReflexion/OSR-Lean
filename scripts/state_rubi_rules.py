@@ -664,6 +664,7 @@ _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
          "ProductLog[a x^n] is a negative real number, although the integrand has a value there.")
+_516 = "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine"
 _TWO_LINEAR = ("Multiply[2, c, Add[d, Multiply[e, x]], "
                "Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
 BRANCH_CUTS = {
@@ -1511,6 +1512,16 @@ BRANCH_CUTS = {
         (f"rubi@{RELEASE}:{_532}.m:7", _CXN), (f"rubi@{RELEASE}:{_532}.m:8", f"Power[{_CXN}, -1]"),
         (f"rubi@{RELEASE}:{_5_3}5.3.1 (a+b arctan(c x^n))^p.m:1", _CXN),
         (f"rubi@{RELEASE}:{_5_3}5.3.1 (a+b arctan(c x^n))^p.m:2", f"Power[{_CXN}, -1]"))},
+    **{rule: ([], ["Add[Multiply[Power[b, 2], d], Multiply[Power[a, 2], Power[x, 2]], Multiply[2, a, b, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]]"],
+              "the result contains the square root of b^2 d + a^2 x^2 + 2 a b √(c + d x^2), which has no value where this is a negative "
+              "real number.", _NO_ROOT) for rule in (f"rubi@{RELEASE}:{_516}.m:36", f"rubi:{_516}:37")},
+    **{f"rubi:{_551}:{n}": ([], [f"Add[1, Multiply[{f}Add[e, {s}Sqrt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]]]{q}], "
+                                 f"Power[E, Multiply[ImaginaryI, {g}[Multiply[c, x]]]], Power[Multiply[c, d], -1]]]"
+                                 for s, q in (("Multiply[-1, ", "]"), ("", ""))]
+                            + [f"Add[1, {h}Power[E, Multiply[2, ImaginaryI, {g}[Multiply[c, x]]]]{k}]"],
+                            "the result contains three logarithms, which are not continuous where their arguments are negative real numbers, "
+                            "although the integrand has a value there.", _LN_JUMP) for n, f, g, h, k in (
+        (11, "", "Asec", "", ""), (12, "Multiply[-1, ImaginaryI], ", "Acsc", "Multiply[-1, ", "]"))},
     f"rubi:{_533}:1": ([], [_SQUARE], _ARCTAN_CUT, _JUMPS_BY_PI + " The logarithm in the result has no other jump: where its argument "
                        "is a negative real number, c x is on the cut of the arctangent."),
     f"rubi:{_533}:2": ([], ["Multiply[2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]", _SQUARE_INVERSE], _ARCTAN_LN_CUT,
