@@ -416,8 +416,9 @@ _ARCTAN_BODIES = [
                          *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104, 155)),
                          f"rubi@{RELEASE}:{_534}.m:114"]),
     (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
-                                                             for n in (55, 60)]),
-    (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:13"]),
+                                                             for n in (55, *range(56, 62))]),
+    (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
+                                                for n in (11, 12, 13, 19, 20, 21, 22)]),
     *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:{n}"])
       for f, n in (("Tanh", 47), ("Coth", 49))),
     ([f"Add[1, Power[{_ABX}, 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:74"]),

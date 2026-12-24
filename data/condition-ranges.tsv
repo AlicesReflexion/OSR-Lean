@@ -3463,3 +3463,41 @@ integration.rubi_5_1_2_r7	*	-	sufficient	sufficient
 integration.rubi_5_1_2_r8	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_1_2_r8	all	IntegerQ[m]; NeQ[n, -1]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every other exponent n. For b = 0, c = 0, or n = -1 the result has no value.
 integration.rubi_5_1_2_r8	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r11	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r11	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r11	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r12	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r12	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r12	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r19	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r19	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r19	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r19	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r20	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r20	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[p, -1]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r20	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r21	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r21	all	EqQ[d, Multiply[Power[a, 2], c]]; EqQ[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], 0]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r21	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r21	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r22	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r22	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r22	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r56	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r56	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r56	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r56	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r57	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r57	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r57	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r58	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r58	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r58	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r58	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r59	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r59	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r59	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r61	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r61	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r61	*	-	sufficient	sufficient	
