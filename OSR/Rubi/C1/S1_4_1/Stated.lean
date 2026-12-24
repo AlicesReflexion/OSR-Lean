@@ -523,30 +523,6 @@ def rule13 : CRule where
   description := "RUBI 9.1 #21"
   provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:21" "9 Miscellaneous/9.1 Integrand simplification rules.m#21"
 
-/-- RUBI 9.1 #22 -/
-def rule14 : CRule where
-  id := "integration.rubi_9_1_r22"; legacyId := some "rubi:9 Miscellaneous/9.1 Integrand simplification rules:22"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "v"))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "n")))
-  result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "v"))) (.var "m")) (.pow (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "m")) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.var "u") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.app2 .add (.var "m") (.var "n")))))]
-  independent := ["u", "a", "b", "v", "m", "c", "d", "n"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .nint (.var "m"),
-    .nint (.var "n"),
-    .ge (.int 0) (.app2 .mul (.var "b") (.pow (.var "d") (.int (-1)))),
-    .ne (.var "u") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "v") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
-  priority := 203147
-  description := "RUBI 9.1 #22"
-  provenance := migrated "rubi:9 Miscellaneous/9.1 Integrand simplification rules:22" "9 Miscellaneous/9.1 Integrand simplification rules.m#22"
-
 /-- RUBI 9.1 #24 -/
 def rule17 : CRule where
   id := "integration.rubi_9_1_r24"; legacyId := some "rubi:9 Miscellaneous/9.1 Integrand simplification rules:24"
