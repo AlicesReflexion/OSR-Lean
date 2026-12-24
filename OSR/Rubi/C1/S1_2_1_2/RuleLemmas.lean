@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.General
 public import OSR.Toolkit.TrinomialProducts
 public import OSR.Rubi.C1.S1_2_1_2.Stated
 
