@@ -2581,10 +2581,10 @@ integration.rubi_1_2_1_2_r51	*	-	-	sufficient
 integration.rubi_1_1_2_4_r31	all	Or[IntegerQ[m], GtQ[e, 0]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_1_2_4_r31	*	-	-	sufficient	
 integration.release4173_1_2_2_1_r9	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[p, q], 0]; Or[IntegerQ[q], GtQ[d, 0]]; Or[IntegerQ[q], GtQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]]; NeQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
-integration.release4173_1_2_2_1_r9	added	Or[IntegerQ[q], GtQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]]	-	has no value	Otherwise the result divides by 0.
+integration.release4173_1_2_2_1_r9	follows	Or[IntegerQ[q], GtQ[Multiply[Multiply[-1, Power[e, 2]], Power[c, -1]], 0]]	-	yes	RUBI's e^2 > 0 and c < 0 make -e^2/c positive.
 integration.release4173_1_2_2_1_r9	*	-	-	sufficient	
 integration.release4173_1_4_1_r18	all	EqQ[j, Multiply[2, n]]; EqQ[p, Multiply[-1, m]]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[Power[a, 2], d]], 0]; Or[IntegerQ[m], GtQ[a, 0]]; Or[IntegerQ[m], GtQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]]; NeQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]; NeQ[b, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
-integration.release4173_1_4_1_r18	added	Or[IntegerQ[m], GtQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]]	-	has no value	Otherwise the result divides by 0.
+integration.release4173_1_4_1_r18	follows	Or[IntegerQ[m], GtQ[Multiply[Multiply[-1, Power[b, 2]], Power[d, -1]], 0]]	-	yes	RUBI's b^2 > 0 and d < 0 make -b^2/d positive.
 integration.release4173_1_4_1_r18	*	-	-	sufficient	
 integration.rubi_1_2_3_6_r13	all	EqQ[n2, Multiply[2, n]]; IntegerQ[Add[m, Multiply[1, Power[2, -1]]]]; Defined[Log[d]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_3_6_r13	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
@@ -2594,3 +2594,6 @@ integration.rubi_1_2_3_6_r14	all	EqQ[n2, Multiply[2, n]]; IntegerQ[Add[m, Multip
 integration.rubi_1_2_3_6_r14	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_2_3_6_r14	added	Defined[Log[d]]	has no value	-	
 integration.rubi_1_2_3_6_r14	*	-	-	sufficient	
+integration.rubi_1_1_2_3_r26	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Or[IntegerQ[p], GtQ[a, 0]]; Or[IntegerQ[p], GtQ[Multiply[Multiply[-1, c], Power[a, -1]], 0]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_3_r26	added	Or[IntegerQ[p], GtQ[Multiply[Multiply[-1, c], Power[a, -1]], 0]]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_1_1_2_3_r26	*	-	-	sufficient	
