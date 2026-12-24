@@ -2,8 +2,6 @@ module
 
 public import OSR.Toolkit.WeakerConditions
 public import OSR.Rubi.C1.S1_2_1_3.Proofs3
-public import OSR.Rubi.C1.S1_1_2_9.Proofs4
-public import OSR.Rubi.C1.S1_1_2_9.Proofs2
 public import OSR.Rubi.C1.S1_1_2_9.Proofs1
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus

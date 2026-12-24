@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.C5.S5_1_6.Proofs5
 public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.OffCutThin
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
@@ -64,11 +65,11 @@ theorem rule38_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
   simp only [← sub_eq_add_neg]
   ring
 
-theorem rule38_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
+theorem rule38_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
     (dn : ReadsNonconstant (Interp.real.withExt E)) :
-    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule38_nonconstant.conditions
+    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" rule38_nonconstant.conditions
       rule38_nonconstant.body [(.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [.var "x"])) (.int 2))))] := by
-  rintro env hc ⟨t, ht⟩
+  intro env hc t ht
   have h3 : ∀ v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v)
       rule38_nonconstant.body → E.fnDefined "u" [v] := fun v h => by
     simp [rule38_nonconstant, rule38, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
@@ -82,9 +83,9 @@ theorem rule38_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Inter
     filter_upwards [eventually_eventually_nhds.2 l1, eventually_eventually_nhds.2 l2] with v l1 l2
     exact (d v l1 l2).continuousAt
   have N := Filter.not_eventually.2 (n t l1 l2)
-  obtain ⟨s, hs⟩ := ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
-    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).exists
-  refine ⟨s, (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩⟩
+  refine ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
+    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).mono fun s hs =>
+    (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   have h3 := (h3 v hv.2)
   refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, Interp.withExt] using h3, ?_⟩
@@ -98,9 +99,14 @@ theorem rule38_nonconstant_v2fractional_real : CRule.HoldsFX rule38_nonconstant.
   ⟨by simp [Supported, rule38_nonconstant.heads, Heads.derivative, Heads.differentiable,
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := readsDifferentiable_real (by simp [rule38_nonconstant.heads]) hE
-    ⟨rule38_nonconstant_covers dd (readsNonconstant_real (by simp [rule38_nonconstant.heads]) hE),
+    ⟨(rule38_nonconstant_thin dd (readsNonconstant_real (by simp [rule38_nonconstant.heads]) hE)).covers,
       rule38_nonconstant_reduction (.realWith E) (InvCalc.realWith E)
         (readsDerivative_real (by simp [rule38_nonconstant.heads]) hE) dd⟩⟩
+
+/-- No interval is left out. -/
+theorem rule38_nonconstant_offCutThin_real : rule38_nonconstant.OffCutThinReal rule38_nonconstant.heads := fun _ hE =>
+  rule38_nonconstant_thin (readsDifferentiable_real (by simp [rule38_nonconstant.heads]) hE)
+    (readsNonconstant_real (by simp [rule38_nonconstant.heads]) hE)
 
 /-- `rule39` over ℝ, off the end points of the domain of `arccos`, where the inner function is
 differentiable and not constant. -/
@@ -150,11 +156,11 @@ theorem rule39_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
   simp only [← sub_eq_add_neg]
   ring
 
-theorem rule39_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
+theorem rule39_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
     (dn : ReadsNonconstant (Interp.real.withExt E)) :
-    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule39_nonconstant.conditions
+    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" rule39_nonconstant.conditions
       rule39_nonconstant.body [(.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [.var "x"])) (.int 2))))] := by
-  rintro env hc ⟨t, ht⟩
+  intro env hc t ht
   have h3 : ∀ v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v)
       rule39_nonconstant.body → E.fnDefined "u" [v] := fun v h => by
     simp [rule39_nonconstant, rule39, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
@@ -168,9 +174,9 @@ theorem rule39_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Inter
     filter_upwards [eventually_eventually_nhds.2 l1, eventually_eventually_nhds.2 l2] with v l1 l2
     exact (d v l1 l2).continuousAt
   have N := Filter.not_eventually.2 (n t l1 l2)
-  obtain ⟨s, hs⟩ := ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
-    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).exists
-  refine ⟨s, (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩⟩
+  refine ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
+    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).mono fun s hs =>
+    (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   have h3 := (h3 v hv.2)
   refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, Interp.withExt] using h3, ?_⟩
@@ -184,9 +190,14 @@ theorem rule39_nonconstant_v2fractional_real : CRule.HoldsFX rule39_nonconstant.
   ⟨by simp [Supported, rule39_nonconstant.heads, Heads.derivative, Heads.differentiable,
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := readsDifferentiable_real (by simp [rule39_nonconstant.heads]) hE
-    ⟨rule39_nonconstant_covers dd (readsNonconstant_real (by simp [rule39_nonconstant.heads]) hE),
+    ⟨(rule39_nonconstant_thin dd (readsNonconstant_real (by simp [rule39_nonconstant.heads]) hE)).covers,
       rule39_nonconstant_reduction (.realWith E) (InvCalc.realWith E)
         (readsDerivative_real (by simp [rule39_nonconstant.heads]) hE) dd⟩⟩
+
+/-- No interval is left out. -/
+theorem rule39_nonconstant_offCutThin_real : rule39_nonconstant.OffCutThinReal rule39_nonconstant.heads := fun _ hE =>
+  rule39_nonconstant_thin (readsDifferentiable_real (by simp [rule39_nonconstant.heads]) hE)
+    (readsNonconstant_real (by simp [rule39_nonconstant.heads]) hE)
 
 /-- `rule40` over ℝ, off the end points of the domain of `arcsin`, where the inner function is
 differentiable and not constant. -/
@@ -253,11 +264,11 @@ theorem rule40_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
   linear_combination ((PowerExt.realWith E).pow (env "c" + env "d" * x) (env "m") * (env "a" + env "b" * ((Interp.real.withExt E).fn .arcsin)
       ((Interp.real.withExt E).ext.fn "u" [x]))) * mul_inv_cancel₀ hdm
 
-theorem rule40_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
+theorem rule40_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
     (dn : ReadsNonconstant (Interp.real.withExt E)) :
-    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule40_nonconstant.conditions
+    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" rule40_nonconstant.conditions
       rule40_nonconstant.body [(.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [.var "x"])) (.int 2))))] := by
-  rintro env hc ⟨t, ht⟩
+  intro env hc t ht
   have h3 : ∀ v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v)
       rule40_nonconstant.body → E.fnDefined "u" [v] := fun v h => by
     simp [rule40_nonconstant, rule40, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
@@ -271,9 +282,9 @@ theorem rule40_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Inter
     filter_upwards [eventually_eventually_nhds.2 l1, eventually_eventually_nhds.2 l2] with v l1 l2
     exact (d v l1 l2).continuousAt
   have N := Filter.not_eventually.2 (n t l1 l2)
-  obtain ⟨s, hs⟩ := ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
-    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).exists
-  refine ⟨s, (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩⟩
+  refine ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
+    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).mono fun s hs =>
+    (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   have h3 := (h3 v hv.2)
   refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, Interp.withExt] using h3, ?_⟩
@@ -287,9 +298,14 @@ theorem rule40_nonconstant_v2fractional_real : CRule.HoldsFX rule40_nonconstant.
   ⟨by simp [Supported, rule40_nonconstant.heads, Heads.derivative, Heads.differentiable,
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := readsDifferentiable_real (by simp [rule40_nonconstant.heads]) hE
-    ⟨rule40_nonconstant_covers dd (readsNonconstant_real (by simp [rule40_nonconstant.heads]) hE),
+    ⟨(rule40_nonconstant_thin dd (readsNonconstant_real (by simp [rule40_nonconstant.heads]) hE)).covers,
       rule40_nonconstant_reduction (.realWith E) (InvCalc.realWith E)
         (readsDerivative_real (by simp [rule40_nonconstant.heads]) hE) dd⟩⟩
+
+/-- No interval is left out. -/
+theorem rule40_nonconstant_offCutThin_real : rule40_nonconstant.OffCutThinReal rule40_nonconstant.heads := fun _ hE =>
+  rule40_nonconstant_thin (readsDifferentiable_real (by simp [rule40_nonconstant.heads]) hE)
+    (readsNonconstant_real (by simp [rule40_nonconstant.heads]) hE)
 
 /-- `rule41` over ℝ, off the end points of the domain of `arccos`, where the inner function is
 differentiable and not constant. -/
@@ -356,11 +372,11 @@ theorem rule41_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
   linear_combination ((PowerExt.realWith E).pow (env "c" + env "d" * x) (env "m") * (env "a" + env "b" * ((Interp.real.withExt E).fn .arccos)
       ((Interp.real.withExt E).ext.fn "u" [x]))) * mul_inv_cancel₀ hdm
 
-theorem rule41_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
+theorem rule41_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.real.withExt E))
     (dn : ReadsNonconstant (Interp.real.withExt E)) :
-    CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" rule41_nonconstant.conditions
+    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" rule41_nonconstant.conditions
       rule41_nonconstant.body [(.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.fn "u" (.args [.var "x"])) (.int 2))))] := by
-  rintro env hc ⟨t, ht⟩
+  intro env hc t ht
   have h3 : ∀ v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v)
       rule41_nonconstant.body → E.fnDefined "u" [v] := fun v h => by
     simp [rule41_nonconstant, rule41, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
@@ -374,9 +390,9 @@ theorem rule41_nonconstant_covers {E : Ext ℝ} (dd : ReadsDifferentiable (Inter
     filter_upwards [eventually_eventually_nhds.2 l1, eventually_eventually_nhds.2 l2] with v l1 l2
     exact (d v l1 l2).continuousAt
   have N := Filter.not_eventually.2 (n t l1 l2)
-  obtain ⟨s, hs⟩ := ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
-    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).exists
-  refine ⟨s, (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩⟩
+  refine ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) D
+    (l2.mono fun _ h => h) N).and_eventually (eventually_eventually_nhds.2 ht)).mono fun s hs =>
+    (hs.1.and hs.2).mono fun v hv => (definedF_cutAway_real _ _).2 ⟨hv.2, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   have h3 := (h3 v hv.2)
   refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF, Interp.withExt] using h3, ?_⟩
@@ -390,9 +406,14 @@ theorem rule41_nonconstant_v2fractional_real : CRule.HoldsFX rule41_nonconstant.
   ⟨by simp [Supported, rule41_nonconstant.heads, Heads.derivative, Heads.differentiable,
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := readsDifferentiable_real (by simp [rule41_nonconstant.heads]) hE
-    ⟨rule41_nonconstant_covers dd (readsNonconstant_real (by simp [rule41_nonconstant.heads]) hE),
+    ⟨(rule41_nonconstant_thin dd (readsNonconstant_real (by simp [rule41_nonconstant.heads]) hE)).covers,
       rule41_nonconstant_reduction (.realWith E) (InvCalc.realWith E)
         (readsDerivative_real (by simp [rule41_nonconstant.heads]) hE) dd⟩⟩
+
+/-- No interval is left out. -/
+theorem rule41_nonconstant_offCutThin_real : rule41_nonconstant.OffCutThinReal rule41_nonconstant.heads := fun _ hE =>
+  rule41_nonconstant_thin (readsDifferentiable_real (by simp [rule41_nonconstant.heads]) hE)
+    (readsNonconstant_real (by simp [rule41_nonconstant.heads]) hE)
 
 end
 

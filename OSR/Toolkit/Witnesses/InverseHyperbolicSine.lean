@@ -4,8 +4,9 @@ public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import OSR.Rubi.C7.S7_1_2.Proofs
 public import OSR.Rubi.C7.S7_1_4.Proofs1
-public import OSR.Toolkit.Witnesses.General
 public import OSR.Toolkit.Witnesses.InverseHyperbolic
+public import OSR.Toolkit.Witnesses.SampleValues
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

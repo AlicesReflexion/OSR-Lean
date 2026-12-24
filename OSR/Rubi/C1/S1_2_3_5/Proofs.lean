@@ -11,7 +11,6 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_2_3_2.Stated
 public import OSR.Rubi.C1.S1_2_3_5.Stated
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
@@ -604,8 +603,8 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S1_2_3_2.rule14 _root_.OSR.Rubi.S1_2_3_2.rule22
-  _root_.OSR.Rubi.S1_2_3_2.rule17 _root_.OSR.Rubi.S1_2_3_2.rule20 _root_.OSR.Rubi.S1_2_3_5.rule2
+attribute [local simp]
+    _root_.OSR.Rubi.S1_2_3_5.rule2
   _root_.OSR.Rubi.S1_2_3_5.rule3 _root_.OSR.Rubi.S1_2_3_5.rule5 _root_.OSR.Rubi.S1_2_3_5.rule6
   _root_.OSR.Rubi.S1_2_3_5.rule7 _root_.OSR.Rubi.S1_2_3_5.rule8
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
@@ -621,8 +620,8 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S1_2_3_2.rule14 _root_.OSR.Rubi.S1_2_3_2.rule22
-  _root_.OSR.Rubi.S1_2_3_2.rule17 _root_.OSR.Rubi.S1_2_3_2.rule20 _root_.OSR.Rubi.S1_2_3_5.rule2
+attribute [local simp]
+    _root_.OSR.Rubi.S1_2_3_5.rule2
   _root_.OSR.Rubi.S1_2_3_5.rule3 _root_.OSR.Rubi.S1_2_3_5.rule5 _root_.OSR.Rubi.S1_2_3_5.rule6
   _root_.OSR.Rubi.S1_2_3_5.rule7 _root_.OSR.Rubi.S1_2_3_5.rule8
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]

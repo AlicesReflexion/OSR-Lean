@@ -5,7 +5,7 @@ public import OSR.Rubi.C1.S1_4_1.Proofs1
 public import OSR.Rubi.C1.S1_4_1.Proofs2
 public import OSR.Rubi.C1.S1_4_3.Proofs2
 public import OSR.Toolkit.Witnesses.Algebraic
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

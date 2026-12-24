@@ -10,7 +10,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 5.5: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 5.5: where arcsine and arccosine are defined over ℝ -/
 
 namespace OSR.Rubi.S5_5
 

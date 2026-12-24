@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.PolyLogArcs
 

@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C8.S8_8.Proofs2
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.BranchCutPolyLog
 
 @[expose] public section
 noncomputable section

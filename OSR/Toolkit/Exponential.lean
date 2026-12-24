@@ -2,13 +2,12 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the exponential sections. -/
+/-! # Exponentials of linear and quadratic functions, and nested powers -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false
@@ -51,8 +50,6 @@ open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
 abbrev g1 := Cond.int Statements.e1
 
 abbrev g2 := Cond.int Statements.e2
-
-def lp49ExpSplit_repaired := {Rubi.S2_3.rule83 with id:=Rubi.S2_3.rule83.id++"_nondegenerate",conditions:=[g1,g2]}
 
 end
 

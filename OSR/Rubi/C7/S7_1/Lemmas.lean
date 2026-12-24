@@ -10,7 +10,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 7.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 7.1: taking `d` out of `√(d + e x²)` -/
 
 namespace OSR.Rubi.S7_1
 

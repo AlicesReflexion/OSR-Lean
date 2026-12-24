@@ -16,14 +16,8 @@ public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C4.S4.Lemmas
-public import OSR.Rubi.C4.S4_1_2_1.Proofs2
 public import OSR.Rubi.C4.S4_5.Lemmas
-public import OSR.Rubi.C4.S4_5_10.Stated
-public import OSR.Rubi.C4.S4_5_11.Stated
-public import OSR.Rubi.C4.S4_5_1_1.Stated
 public import OSR.Rubi.C4.S4_5_1_2.Stated
-public import OSR.Rubi.C4.S4_5_1_3.Stated
-public import OSR.Rubi.C4.S4_5_1_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
@@ -1583,32 +1577,18 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S4_5_10.rule8
+attribute [local simp]
   _root_.OSR.Rubi.S4_5_1_2.rule50
-  _root_.OSR.Rubi.S4_5_10.rule5
-  _root_.OSR.Rubi.S4_5_10.rule7
-  _root_.OSR.Rubi.S4_5_10.rule9_listRule9
   _root_.OSR.Rubi.S4_5_1_2.rule2
   _root_.OSR.Rubi.S4_5_1_2.rule23
   _root_.OSR.Rubi.S4_5_1_2.rule51_listRule50
   _root_.OSR.Rubi.S4_5_1_2.rule54
-  _root_.OSR.Rubi.S4_5_1_4.rule3_listRule3
-  _root_.OSR.Rubi.S4_5_10.rule6
   _root_.OSR.Rubi.S4_5_1_2.rule1
   _root_.OSR.Rubi.S4_5_1_2.rule53
   _root_.OSR.Rubi.S4_5_1_2.rule7
-  _root_.OSR.Rubi.S4_5_11.rule17_x
-  _root_.OSR.Rubi.S4_5_11.rule18
   _root_.OSR.Rubi.S4_5_1_2.rule26
   _root_.OSR.Rubi.S4_5_1_2.rule55
   _root_.OSR.Rubi.S4_5_1_2.rule56
-  _root_.OSR.Rubi.S4_5_1_3.rule4
-  _root_.OSR.Rubi.S4_5_1_1.rule10
-  _root_.OSR.Rubi.S4_5_1_1.rule12
-  _root_.OSR.Rubi.S4_5_1_1.rule17
-  _root_.OSR.Rubi.S4_5_1_1.rule20
-  _root_.OSR.Rubi.S4_5_1_3.rule5
-  _root_.OSR.Rubi.S4_5_1_4.rule10
   _root_.OSR.Rubi.S4_5_1_2.rule36
   _root_.OSR.Rubi.S4_5_1_2.rule37
   _root_.OSR.Rubi.S4_5_1_2.rule75

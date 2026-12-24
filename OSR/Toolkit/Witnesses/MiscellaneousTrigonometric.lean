@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.C4.S4_7_9.Proofs2
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Toolkit.Witnesses.SampleValues
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

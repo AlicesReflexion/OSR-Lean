@@ -1,15 +1,13 @@
 module
 
-public import OSR.Rubi.C7.S7_3_2.Proofs3
 public import OSR.Rubi.C7.S7_3_4.Stated3
-public import OSR.Toolkit.ArctanPolyLog
 public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.SqrtRatioCut
+public import OSR.Toolkit.BranchCutPolyLog
+public import OSR.Toolkit.ArctanhLogarithm
 
 @[expose] public section
 noncomputable section

@@ -15,7 +15,6 @@ public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C1.S1_2.Lemmas
-public import OSR.Rubi.C1.S1_2_1_2.Proofs1
 public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.C1.S1_2_1_3.Lemmas
 public import OSR.Rubi.C1.S1_2_1_3.Stated
@@ -32,6 +31,7 @@ public import OSR.Toolkit.PerfectSquarePower
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
+public import OSR.Rubi.C1.S1_2_1_2.RuleLemmas
 
 @[expose] public section
 noncomputable section

@@ -6,7 +6,6 @@ public import OSR.Registry
 public import OSR.Rubi.C4.S4_1_7.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.TanCarry
-public import OSR.Toolkit.PositiveFactor
 public import OSR.Toolkit.FreeFactor
 
 @[expose] public section

@@ -14,8 +14,6 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rewrite
-public import OSR.Rubi.C1.S1_2_1_2.Proofs6
-public import OSR.Rubi.C4.S4_3_9.Proofs1
 public import OSR.Rubi.C4.S4_7_8.Proofs1
 public import OSR.Rubi.C4.S4_7_8.Stated
 public import OSR.Rubi.Stated.Common

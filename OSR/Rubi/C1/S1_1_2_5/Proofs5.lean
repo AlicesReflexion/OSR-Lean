@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.C1.S1_1_2_5.Stated3
 public import OSR.Toolkit.EllipticPi
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.EllipticRoot
+public import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section

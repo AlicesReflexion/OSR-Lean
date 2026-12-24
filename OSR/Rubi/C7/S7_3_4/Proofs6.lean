@@ -1,7 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv

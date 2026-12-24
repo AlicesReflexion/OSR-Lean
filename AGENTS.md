@@ -125,6 +125,8 @@ Where helpers go instead:
   `OSR/Rubi/C<n>/S<section>/Lemmas/<Concept>.lean`, or
   `OSR/Toolkit/<Concept>.lean` for something general. Import it from your
   unit. A new file rebuilds nothing else and conflicts with nobody.
+  Look in [docs/shared-lemmas.md](docs/shared-lemmas.md) first, and import no
+  `Stated` or `Proofs` module of another section (`just check-mine` stops at one).
 
 ## 5. Machine etiquette (shared machines)
 
@@ -154,7 +156,10 @@ Where helpers go instead:
    variant: its declaration in your unit, its row in `data/layout-v2.tsv`,
    and its note in `data/rule-notes.tsv`.
 6. Paste the finished theorem into the unit file. Repeat for the next rule.
-7. Once per batch of rules, run the final check (step 7).
+7. Once per batch of rules, run `just check-mine`: it builds only the modules
+   you added or edited, and stops if your change would make many old proofs be
+   checked again. New statements and proofs in new `Stated<k>` and `Proofs<k>`
+   files avoid that. Before the pull request, run the final check (step 7).
 
 If a proof does not go through in reasonable time, leave the rule as it is
 and report it. Never weaken or edit a statement to make it provable.

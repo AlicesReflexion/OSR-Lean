@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.OffLogLaws
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -34,6 +33,7 @@ public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

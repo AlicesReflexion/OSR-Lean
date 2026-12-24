@@ -9,7 +9,7 @@ public import OSR.Toolkit.IntegerLiterals
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.1.3.6: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.1.3.6: sums and differences of integer exponents -/
 
 namespace OSR.Rubi.S1_1_3_6
 

@@ -6,9 +6,7 @@ public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 
-/-! # Rubi section 8.8: lemmas (core v2 layout, docs/core-v2.md)
-
-`ln (1 - z)` where `PolyLog[2, z]` is defined. -/
+/-! # Section 8.8: `ln(1 - z)` in rules with polylogarithms -/
 
 namespace OSR.Rubi.S8_8
 

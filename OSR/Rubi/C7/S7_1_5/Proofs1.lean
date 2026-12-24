@@ -38,6 +38,7 @@ public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

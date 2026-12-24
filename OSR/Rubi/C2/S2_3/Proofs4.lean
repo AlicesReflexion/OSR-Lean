@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PowerSplit
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LinearCombinationNear
@@ -32,6 +31,7 @@ public import OSR.Toolkit.ReductionExponent
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
+public import OSR.Rubi.C2.S2_3.RuleLemmas
 
 @[expose] public section
 noncomputable section

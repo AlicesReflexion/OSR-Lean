@@ -27,6 +27,7 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
+public import OSR.Rubi.C3.S3_5.RuleLemmas
 
 @[expose] public section
 noncomputable section

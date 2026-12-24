@@ -9,6 +9,7 @@ public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ReductionDerivative
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

@@ -1,25 +1,20 @@
 module
 
-public import OSR.Rubi.C8.S8_3.Stated
 public import OSR.Heads.ExpIntegralE
-public import OSR.Heads.LogIntegral
 public import OSR.Toolkit.IntegralFunctions
 public import OSR.Toolkit.MathlibImports
+public import OSR.Heads.ExpIntegralEi
 
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 8.3: proofs (core v2 layout, docs/core-v2.md)
-
-Each `…_holdsF` proves a rule in any interpretation with the power laws (`PowerCalc`) and the
-integral function (`IntegralCalc`, in `OSR.Toolkit.IntegralFunctions`); the statements over ℝ and
-over ℂ are its instances. -/
+/-! # Section 8.3: the exponential integrals `Ei` and `E_n`: `ExpIntegralECalc`, for both domains -/
 
 namespace OSR.Rubi.S8_3
 
 section
 
-open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
   {G : 𝕜 → 𝕜} {D : Set 𝕜}

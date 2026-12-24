@@ -8,12 +8,7 @@ public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 
-/-! # Rubi section 8.9: lemmas (core v2 layout, docs/core-v2.md)
-
-One proof serves both domains: `ProductLogCalc I W D` collects what the proofs use about the
-product logarithm of an interpretation, and `ProductLogCalc.real` and `ProductLogCalc.complex`
-establish it.  The rules of the section have the argument `a + b x` or `a x^n`;
-`hasDerivAt_affine_mul_pow` and `hasDerivAt_pow_monomial` are the derivatives their proofs need. -/
+/-! # Section 8.9: the product logarithm: `ProductLogCalc`, for both domains, and derivatives of its powers -/
 
 namespace OSR.Rubi.S8_9
 

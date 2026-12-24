@@ -30,6 +30,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.Statements
+public import OSR.Rubi.C7.S7_3_7.RuleLemmas
 
 @[expose] public section
 noncomputable section

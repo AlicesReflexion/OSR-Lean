@@ -149,7 +149,7 @@ UNSUPPORTED_WHY = {
     "IntPart": "IntPart[u] is the sum of the integer terms of u, which depends on how u is written, "
                "not only on its value",
     "HypergeometricPFQ": "uses HypergeometricPFQ with more upper than lower parameters, which has a cut "
-                         "from z = 1 and no semantics in OSR",
+                         "from z = 1 and no semantics in OSR except for the parameters 1, s, s; s + 1/2, s + 1",
     "PiecewiseLinearQ": "PiecewiseLinearQ[u, x] says that the derivative of u is constant between "
                         "jumps, which the rule needs and OSR has no condition for",
 }
@@ -411,6 +411,11 @@ BRANCH_CUTS = {
         ([], [_LOG_ARGUMENT], _LN_CUT),
     "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:3":
         ([], ["Multiply[c, Add[d, Multiply[e, Power[x, n]]]]"], _LN_CUT),
+    **{"rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/"
+       f"7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:{n}": (
+           [], ["Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]"],
+           "Sqrt[1 - c^2 x^2], Hypergeometric2F1, and HypergeometricPFQ in the result have branch cuts where "
+           "c^2 x^2 is a real number of at least 1, and the integrand has a value there.") for n in (34, 35)},
     "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
         ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
@@ -1114,6 +1119,13 @@ def is_successor(c, b) -> bool:
     return poly(c) == poly(["Add", b, "1"])
 
 
+def is_three_f_two(upper, lower) -> bool:
+    """Whether the parameters are (1, s, s; s + 1/2, s + 1)."""
+    return (len(upper) == 3 and len(lower) == 2 and str(upper[0]) == "1" and upper[1] == upper[2]
+            and is_successor(["Add", lower[0], ["Multiply", 1, ["Power", 2, -1]]], upper[1])
+            and is_successor(lower[1], upper[1]))
+
+
 def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
     """Core v2 readings of a compound term, or None for the v1 reading."""
     c = lambda u: conv(u, ctx, in_result, point)  # noqa: E731
@@ -1136,11 +1148,11 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         return ("head", POINT_HEADS[head], [c(a) for a in args])
     if head == "HypergeometricPFQ" and len(args) == 3:
         # The two lists one after the other, behind the number of upper parameters
-        # (OSR/Heads/HypergeometricPFQ.lean, which defines it for p <= q).
+        # (OSR/Heads/HypergeometricPFQ.lean, which defines it for p <= q and for one kind of 3F2).
         if not all(isinstance(a, list) and a and a[0] == "List" for a in args[:2]):
             raise Unsupported(head, f"{head} with parameters that are not written as lists")
         upper, lower = args[0][1:], args[1][1:]
-        if len(upper) > len(lower):
+        if len(upper) > len(lower) and not is_three_f_two(upper, lower):
             raise Unsupported(head, f"{head} with more upper than lower parameters")
         return ("head", "rubi1#" + head, [("int", len(upper))] + [c(a) for a in upper + lower + [args[2]]])
     if head == "Hypergeometric2F1" and len(args) == 4:

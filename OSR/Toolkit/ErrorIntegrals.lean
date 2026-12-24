@@ -5,9 +5,9 @@ public import OSR.Heads.Erfc
 public import OSR.Heads.FresnelC
 public import OSR.Heads.FresnelS
 public import OSR.Heads.ImaginaryUnit
-public import OSR.Toolkit.HypergeometricIntegrals
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SignCalc
+public import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section
@@ -134,61 +134,6 @@ theorem IsFresnelC.complex {E : Ext ℂ} (hl : Heads.fresnelC ∈ l)
 
 end
 
-/-- The constants and the signs these rules use beside the laws of `FunCalc`. -/
-structure SignCalc (I : Interp 𝕜) : Prop where
-  sin_neg : ∀ u, I.sin (-u) = -I.sin u
-  cos_neg : ∀ u, I.cos (-u) = I.cos u
-  pi_ne : I.pi ≠ 0
-  rootPi : I.rootDefined I.pi 2
-  rootPi_ne : I.root I.pi 2 ≠ 0
-  rootPi_sq : I.root I.pi 2 ^ 2 = I.pi
-  lt_int : ∀ j k : ℤ, I.lt (j : 𝕜) (k : 𝕜) ↔ j < k
-
-theorem SignCalc.real (E : Ext ℝ) : SignCalc (Interp.real.withExt E) where
-  sin_neg := Real.sin_neg
-  cos_neg := Real.cos_neg
-  pi_ne := Real.pi_ne_zero
-  rootPi := ((RootCalc.real E).pos _ Real.pi_pos).1
-  rootPi_ne := (RootCalc.real E).pi_ne
-  rootPi_sq := (RootCalc.real E).sq _ ((RootCalc.real E).pos _ Real.pi_pos).1
-  lt_int _ _ := Int.cast_lt
-
-theorem SignCalc.complex (E : Ext ℂ) : SignCalc (Interp.complex.withExt E) := by
-  have h : (Interp.complex.withExt E).rootDefined (Interp.complex.withExt E).pi 2 :=
-    ((RootCalc.complex E).pos (Real.pi : ℂ) ⟨by simp, by simp, by simpa using Real.pi_pos⟩).1
-  exact ⟨Complex.sin_neg, Complex.cos_neg, Complex.ofReal_ne_zero.2 Real.pi_ne_zero, h,
-    (RootCalc.complex E).pi_ne, (RootCalc.complex E).sq _ h, fun j k => by
-      simp [Interp.withExt, Interp.complex]⟩
-
-/-- `j < m` at `m = k` contradicts `k ≤ j`. -/
-theorem SignCalc.ne_of_gt (S : SignCalc I) {m : 𝕜} (j k : ℤ) (h : I.lt (j : 𝕜) m) (hk : k ≤ j) :
-    m ≠ k := fun e => absurd ((S.lt_int j k).1 (e ▸ h)) (not_lt.2 hk)
-
-/-- `m < j` at `m = k` contradicts `j ≤ k`. -/
-theorem SignCalc.ne_of_lt (S : SignCalc I) {m : 𝕜} (j k : ℤ) (h : I.lt m (j : 𝕜)) (hk : j ≤ k) :
-    m ≠ k := fun e => absurd ((S.lt_int k j).1 (e ▸ h)) (not_lt.2 hk)
-
-theorem SignCalc.add_one_ne (S : SignCalc I) {m : 𝕜}
-    (h : I.lt 0 m ∨ I.lt 1 m ∨ I.lt m (-1) ∨ I.lt m (-2)) : m + 1 ≠ 0 := fun e => by
-  have e : m = ((-1 : ℤ) : 𝕜) := by push_cast; exact eq_neg_of_add_eq_zero_left e
-  rcases h with h | h | h | h
-  · exact S.ne_of_gt 0 (-1) (by simpa using h) (by simp) e
-  · exact S.ne_of_gt 1 (-1) (by simpa using h) (by simp) e
-  · exact S.ne_of_lt (-1) (-1) (by simpa using h) (by simp) e
-  · exact S.ne_of_lt (-2) (-1) (by simpa using h) (by simp) e
-
-theorem SignCalc.add_two_ne (S : SignCalc I) {m : 𝕜} (h : I.lt m (-2)) : m + 2 ≠ 0 := fun e =>
-  S.ne_of_lt (-2) (-2) (by simpa using h) le_rfl
-    (by push_cast; exact eq_neg_of_add_eq_zero_left e)
-
-/-- The order conditions of the rules for `x^m erf(b x)²` leave out `m = -1`. -/
-theorem SignCalc.add_one_ne' (S : SignCalc I) {m : 𝕜}
-    (h : I.lt 0 m ∨ I.lt ((m + 1) * 2⁻¹) 0) : m + 1 ≠ 0 := fun e => by
-  rcases h with h | h
-  · exact S.add_one_ne (.inl h) e
-  · rw [e, zero_mul] at h
-    exact lt_irrefl _ ((S.lt_int 0 0).1 (by simpa using h))
-
 theorem powCalc_four (K : PowerCalc I P) (u : 𝕜) : P.pow u 4 = u ^ 4 := by
   have := K.pow_int u 4
   simpa using this
@@ -204,73 +149,6 @@ theorem imaginaryUnit_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.imagi
 theorem eq_or_eq_neg_of_sq_eq {q b d : 𝕜} (h : d ^ 2 = q ^ 2 * b ^ 4) :
     d = q * b ^ 2 ∨ d = -(q * b ^ 2) :=
   sq_eq_sq_iff_eq_or_eq_neg.1 (h.trans (by ring))
-
-theorem linear_deriv {b t : 𝕜} : HasDerivAt (fun v => b * v) b t := by
-  simpa using (hasDerivAt_id' t).const_mul b
-
-theorem affine_deriv' {a b t : 𝕜} : HasDerivAt (fun v => a + b * v) b t :=
-  linear_deriv.const_add a
-
-theorem square_deriv' {a b t : 𝕜} : HasDerivAt (fun v => a + b * v ^ 2) (b * (2 * t)) t := by
-  simpa using ((hasDerivAt_pow 2 t).const_mul b).const_add a
-
-theorem exp_comp (C : FunCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) :
-    HasDerivAt (fun v => I.exp (u v)) (I.exp (u t) * u') t := (C.exp (u t)).comp t hu
-
-theorem exp_inv_comp (C : FunCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) :
-    HasDerivAt (fun v => (I.exp (u v))⁻¹) (-((I.exp (u t))⁻¹ * u')) t :=
-  ((exp_comp C hu).fun_inv (C.exp_ne _)).congr_deriv (by
-    have := C.exp_ne (u t)
-    field_simp)
-
-theorem sin_comp (C : FunCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) :
-    HasDerivAt (fun v => I.sin (u v)) (I.cos (u t) * u') t := (C.sin (u t)).comp t hu
-
-theorem cos_comp (C : FunCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) :
-    HasDerivAt (fun v => I.cos (u v)) (-I.sin (u t) * u') t := (C.cos (u t)).comp t hu
-
-theorem exp_of_sub (C : FunCalc I) {u v w : 𝕜} (h : w = u - v) :
-    I.exp w = I.exp u * (I.exp v)⁻¹ := by rw [h, sub_eq_add_neg, C.exp_add, C.exp_neg]
-
-theorem exp_of_add (C : FunCalc I) {u v w : 𝕜} (h : w = u + v) :
-    I.exp w = I.exp u * I.exp v := by rw [h, C.exp_add]
-
-/-- `(ln (c xⁿ))' = n/x`. -/
-theorem ln_pow_deriv (K : PowerCalc I P) (L : LogCalc I) {c n t : 𝕜} (hp : P.powDefined t n)
-    (hl : I.lnDefined (c * P.pow t n)) :
-    HasDerivAt (fun v => I.ln (c * P.pow v n)) (n * t⁻¹) t := by
-  have h0 := L.ln_ne _ hl
-  refine ((L.ln _ hl).comp t ((K.hasDerivAt_var hp).const_mul c)).congr_deriv ?_
-  have h1 := left_ne_zero_of_mul h0
-  have h2 := right_ne_zero_of_mul h0
-  have h3 := K.ne_zero _ _ hp
-  field_simp
-
-/-- The derivative of a sum of products of functions whose derivatives are hypotheses; the value is
-left to prove. -/
-macro "deriv_sum" : tactic => `(tactic| (
-  apply HasDerivAt.congr_deriv
-  on_goal 1 =>
-    repeat' first
-      | assumption
-      | exact hasDerivAt_const _ _
-      | apply HasDerivAt.fun_add
-      | apply HasDerivAt.fun_neg
-      | apply HasDerivAt.fun_mul
-      | apply HasDerivAt.fun_pow))
-
-/-- Conjunctions and disjunctions of hypotheses. -/
-macro "from_hyps" : tactic => `(tactic|
-  repeat' first | assumption | apply And.intro | apply Or.inl)
-
-/-- `m` is defined at `t ≠ 0`, so are the integer shifts of `m`. -/
-theorem defined_near (K : PowerCalc I P) {u : 𝕜 → 𝕜} {m p t : 𝕜} (k : ℤ)
-    (h : ∀ᶠ v in 𝓝 t, P.powDefined (u v) m) (e : p = m + k) :
-    ∀ᶠ v in 𝓝 t, P.powDefined (u v) p := h.mono fun _ h => K.defined_of_eq k h e
-
-theorem defined_nhds (K : PowerCalc I P) {u p : 𝕜} (h : P.powDefined u p) :
-    ∀ᶠ w in 𝓝 u, P.powDefined w p := by
-  simpa using K.defined_affine_nhds (a := 0) (b := 1) (u := u) (p := p) (by simpa using h)
 
 /-- `S(b x)' = ε b sin (d x²)` with `ε = ±1`, for `d² = π² b⁴/4`. -/
 theorem fresnelS_deriv (S : SignCalc I) [CharZero 𝕜] {G : 𝕜 → 𝕜} (hG : IsFresnelS I G)

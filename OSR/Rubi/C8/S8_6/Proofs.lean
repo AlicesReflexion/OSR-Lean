@@ -4,9 +4,10 @@ public import OSR.Toolkit.BranchCutPoints
 public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Heads.IncompleteGamma
 public import OSR.Toolkit.ExcludedArguments
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Rubi.C8.S8_6.Stated
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

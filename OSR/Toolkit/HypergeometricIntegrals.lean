@@ -2,7 +2,6 @@ module
 
 public import OSR.Toolkit.HypergeometricPFQ
 public import OSR.Heads.HypergeometricPFQ
-public import OSR.Heads.EulerGamma
 public import OSR.Interp
 public import OSR.HeadSemantics
 public import OSR.FractionalPower.WithExt
@@ -54,11 +53,14 @@ theorem PFQCalc.real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.hypergeometric
     { toPFQLaws := realHypergeometricPFQ_laws
       head1 := ?_, head2 := ?_, head3 := ?_, dom1 := ?_, dom2 := ?_, dom3 := ?_ }
   · exact fun a b c z => (h _).1.trans (by
-      dsimp only; rw [show ⌊(1 : ℝ)⌋₊ = 1 by simp]; rfl)
+      show Heads.pfqApply realHypergeometricPFQ ⌊(1 : ℝ)⌋₊ [a, b, c, z] = _
+      rw [show ⌊(1 : ℝ)⌋₊ = 1 by simp]; rfl)
   · exact fun a a' b b' z => (h _).1.trans (by
-      dsimp only; rw [show ⌊(2 : ℝ)⌋₊ = 2 by simp]; rfl)
+      show Heads.pfqApply realHypergeometricPFQ ⌊(2 : ℝ)⌋₊ [a, a', b, b', z] = _
+      rw [show ⌊(2 : ℝ)⌋₊ = 2 by simp]; rfl)
   · exact fun a a' a'' b b' b'' z => (h _).1.trans (by
-      dsimp only; rw [show ⌊(3 : ℝ)⌋₊ = 3 by simp]; rfl)
+      show Heads.pfqApply realHypergeometricPFQ ⌊(3 : ℝ)⌋₊ [a, a', a'', b, b', b'', z] = _
+      rw [show ⌊(3 : ℝ)⌋₊ = 3 by simp]; rfl)
   · exact fun a b c z => (h _).2.trans
       ((pfqDomain_iff (k := 1) (by simp) (by simp)).trans (by simp))
   · exact fun a a' b b' z => (h _).2.trans
@@ -75,11 +77,14 @@ theorem PFQCalc.complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.hypergeomet
     { toPFQLaws := hypergeometricPFQ_laws
       head1 := ?_, head2 := ?_, head3 := ?_, dom1 := ?_, dom2 := ?_, dom3 := ?_ }
   · exact fun a b c z => (h _).1.trans (by
-      dsimp only; rw [show ⌊(1 : ℂ).re⌋₊ = 1 by simp]; rfl)
+      show Heads.pfqApply hypergeometricPFQ ⌊(1 : ℂ).re⌋₊ [a, b, c, z] = _
+      rw [show ⌊(1 : ℂ).re⌋₊ = 1 by simp]; rfl)
   · exact fun a a' b b' z => (h _).1.trans (by
-      dsimp only; rw [show ⌊(2 : ℂ).re⌋₊ = 2 by simp]; rfl)
+      show Heads.pfqApply hypergeometricPFQ ⌊(2 : ℂ).re⌋₊ [a, a', b, b', z] = _
+      rw [show ⌊(2 : ℂ).re⌋₊ = 2 by simp]; rfl)
   · exact fun a a' a'' b b' b'' z => (h _).1.trans (by
-      dsimp only; rw [show ⌊(3 : ℂ).re⌋₊ = 3 by simp]; rfl)
+      show Heads.pfqApply hypergeometricPFQ ⌊(3 : ℂ).re⌋₊ [a, a', a'', b, b', b'', z] = _
+      rw [show ⌊(3 : ℂ).re⌋₊ = 3 by simp]; rfl)
   · exact fun a b c z => (h _).2.trans
       ((pfqDomain_iff (k := 1) (by simp) (by simp)).trans (by simp))
   · exact fun a a' b b' z => (h _).2.trans

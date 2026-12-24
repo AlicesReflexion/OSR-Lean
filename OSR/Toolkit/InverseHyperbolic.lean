@@ -9,7 +9,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the inverse hyperbolic sections. -/
+/-! # Inverse hyperbolic functions over ℝ: definitions as logarithms, and derivatives -/
 
 namespace OSR.Toolkit
 
