@@ -21,6 +21,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 `(a + b arccsch (c x)) u + b c x/√(c² x²) ∫ u/(x √(1 + c² x²))` with `u = ∫ (d + e x²)^p`. -/
 def rule16_real_form : CRule := {rule16 with
   id := rule16.id ++ "_real_form"
+  offCutComplex := []
   conditions := []
   result := .app2 .add (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b")
       (.app1 .arcsinh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "I1"))
