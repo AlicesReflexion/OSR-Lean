@@ -379,7 +379,8 @@ def main(argv: list[str]) -> int:
         path = ROOT / ".lake" / "build" / "check_rows.lean"
         path.write_text(row_check(anew), encoding="utf-8")
         if (run([*launcher, "lake", "build", "--log-level=error", "OSRExport.Discovery"]).returncode != 0
-                or run([*launcher, "lake", "env", "lean", str(path)]).returncode != 0):
+                # not `lake env lean`: it does not see modules that Lake keeps only in its artifact cache
+                or run([*launcher, "lake", "lean", str(path)]).returncode != 0):
             print("FAILED: the export would refuse these rules")
             return 1
 
