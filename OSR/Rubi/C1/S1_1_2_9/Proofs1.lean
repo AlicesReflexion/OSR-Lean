@@ -18,7 +18,6 @@ public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1.Lemmas
-public import OSR.Rubi.C1.S1_1_2_7.Stated
 public import OSR.Rubi.C1.S1_1_2_9.Lemmas
 public import OSR.Rubi.C1.S1_1_2_9.Stated
 public import OSR.Rubi.Stated.Common
@@ -749,7 +748,7 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S1_1_2_7.rule10 _root_.OSR.Rubi.S1_1_2_9.rule6 _root_.OSR.Rubi.S1_1_2_9.rule26
+attribute [local simp] _root_.OSR.Rubi.S1_1_2_9.rule6 _root_.OSR.Rubi.S1_1_2_9.rule26
   _root_.OSR.Rubi.S1_1_2_9.rule29
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
@@ -802,7 +801,7 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S1_1_2_7.rule10 _root_.OSR.Rubi.S1_1_2_9.rule6 _root_.OSR.Rubi.S1_1_2_9.rule26
+attribute [local simp] _root_.OSR.Rubi.S1_1_2_9.rule6 _root_.OSR.Rubi.S1_1_2_9.rule26
   _root_.OSR.Rubi.S1_1_2_9.rule29
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]

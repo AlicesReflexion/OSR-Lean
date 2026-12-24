@@ -12,7 +12,6 @@ public import OSR.IntegrationFindings
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_1_2_5.Proofs2
 public import OSR.Rubi.C1.S1_2_2_3.Lemmas
 public import OSR.Rubi.C1.S1_2_2_3.Stated
 public import OSR.Rubi.Stated.Common

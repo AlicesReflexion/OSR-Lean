@@ -12,7 +12,7 @@ public import OSR.Toolkit.IntegerLiterals
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.7.4: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.7.4: a linear argument that is twice another -/
 
 namespace OSR.Rubi.S4_7_4
 

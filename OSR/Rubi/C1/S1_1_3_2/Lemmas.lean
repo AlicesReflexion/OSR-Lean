@@ -14,7 +14,7 @@ public import OSR.Toolkit.Statements
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.1.3.2: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.1.3.2: `1 - x⁴` is positive near 0 -/
 
 namespace OSR.Rubi.S1_1_3_2
 

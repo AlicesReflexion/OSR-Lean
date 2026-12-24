@@ -18,8 +18,6 @@ public import OSR.Rewrite
 public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_1.Lemmas
 public import OSR.Rubi.C4.S4_1_5.Stated
-public import OSR.Rubi.C4.S4_3_9.Proofs1
-public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv

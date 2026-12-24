@@ -33,6 +33,7 @@ public import OSR.Toolkit.InverseHyperbolic
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.Rubi.C7.S7_3_6.RuleLemmas
 
 @[expose] public section
 noncomputable section

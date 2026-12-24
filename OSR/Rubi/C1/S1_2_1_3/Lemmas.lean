@@ -14,7 +14,7 @@ public import OSR.RecLin
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2.1.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.2.1.3: adding real exponents -/
 
 namespace OSR.Rubi.S1_2_1_3
 

@@ -13,7 +13,6 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rewrite
-public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rubi.C6.S6_7_9.Stated
 public import OSR.Rule
 public import OSR.SymDeriv

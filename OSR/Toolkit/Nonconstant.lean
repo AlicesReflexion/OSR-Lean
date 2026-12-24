@@ -2,13 +2,13 @@ module
 
 public import OSR.Heads.Nonconstant
 public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.ReductionDerivative
 public import OSR.Toolkit.ReductionFormula
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 
@@ -172,11 +172,6 @@ theorem invCalc_offLog (E : Ext ℂ) : InvCalc (offLog E) :=
   let L := invCalc_complexWith E
   ⟨L.root_sq, L.root, L.root_nhds, L.arctanh_ne, L.arctanh, L.arctanh_nhds, L.arcsinh_root, L.arcsinh,
     L.arcsinh_nhds, L.arccos_iff, L.arcsin_root, L.arcsin, L.arccos, L.arcsin_nhds, L.arcsin_ne⟩
-
-/-- What the rules for `PolyLog[2, 1 - u]` ask of `ln`. -/
-theorem ln_offLog_polyLog {E : Ext ℂ} (z : ℂ) (h : (offLog E).lnDefined z) :
-    z ≠ 0 ∧ 1 - z ∈ Heads.polyLogPlane ∧ HasDerivAt (offLog E).ln z⁻¹ z :=
-  ⟨Complex.slitPlane_ne_zero h, one_sub_mem_polyLogPlane z h, (LogCalc.offLog E).ln z h⟩
 
 theorem Invertible.lnOffLog (E : Ext ℂ) : Invertible (offLog E).ln (offLog E).lnDefined :=
   ⟨Complex.exp, fun _ hz => ⟨Complex.exp_log (Complex.slitPlane_ne_zero hz),

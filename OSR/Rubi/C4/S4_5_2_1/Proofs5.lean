@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C4.S4_5_2_1.Stated3
 public import OSR.Toolkit.EllipticRatio
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.EllipticPi
 
 @[expose] public section
 noncomputable section

@@ -8,6 +8,8 @@ public import OSR.Toolkit.IntegralFunctions
 public import OSR.Toolkit.LogIntegral
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
+public import OSR.Rubi.C8.S8_3.Stated
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

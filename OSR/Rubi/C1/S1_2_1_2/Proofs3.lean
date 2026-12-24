@@ -17,6 +17,7 @@ public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_1.Lemmas
 public import OSR.Rubi.C1.S1_2_1_2.Lemmas
+public import OSR.Rubi.C1.S1_2_1_2.RuleLemmas
 public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule

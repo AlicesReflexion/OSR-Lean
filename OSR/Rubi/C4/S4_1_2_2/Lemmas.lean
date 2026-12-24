@@ -12,7 +12,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1.2.2: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1.2.2: changing the signs in a rule with two residual integrals -/
 
 namespace OSR.Rubi.S4_1_2_2
 

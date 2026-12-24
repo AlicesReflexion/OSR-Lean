@@ -23,7 +23,7 @@ public import OSR.Toolkit.Sine
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1: poles, and tangent and cotangent in terms of sine and cosine -/
 
 namespace OSR.Rubi.S4_1
 

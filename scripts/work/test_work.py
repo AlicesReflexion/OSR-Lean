@@ -121,6 +121,9 @@ class ProvedAsWritten(unittest.TestCase):
             self.assertEqual(status_inventory.on_part_of_domain(rule, proved), "pd")
             self.assertEqual(status_inventory.on_part_of_domain({"conditions": []}, proved), proved)
         self.assertEqual(status_inventory.on_part_of_domain(rule, "u"), "u")
+        # The exporter writes this symbol only where Lean proves that no interval is left out.
+        thin = {"conditions": [{"cd": "osr1", "name": "off_cut_real_thin"}]}
+        self.assertEqual(status_inventory.on_part_of_domain(thin, "p"), "p")
         part, variant = {"id": "r1", "R": "pd"}, {"id": "r1_nondegenerate", "R": "p"}
         extra = {("r1_nondegenerate", "R"): "a ≠ 0"}
         self.assertTrue(status_inventory.variant_only([part, variant], extra, "R"))
@@ -287,6 +290,16 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(total, 3 + 10 + 20 + 5)
         self.assertEqual(single, [(35, "S"), (33, "L")])
         self.assertEqual(check_mine.rechecked(self.imports, self.old, [])[0], 0)
+
+    def test_links_between_sections(self):
+        a, b = "OSR.Rubi.C1.S1_1_1_2", "OSR.Rubi.C1.S1_1_1_3"
+        imports = {f"{a}.Proofs2": [f"{a}.Stated", f"{b}.Lemmas", f"{b}.RuleLemmas", "OSR.Rubi.Stated.Common"],
+                   f"{a}.Proofs3": [f"{b}.Proofs5_2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
+                   f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.C1.NoInstance": [f"{a}.Stated"],
+                   "OSR.Toolkit.Witnesses.Sine": [f"{a}.Proofs2"]}
+        self.assertEqual(check_mine.section_links(imports),
+                         {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.Proofs5_2"),
+                          ("OSR.Toolkit.Sine", f"{a}.Stated2")})
 
     def test_theorem_lines(self):
         text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"

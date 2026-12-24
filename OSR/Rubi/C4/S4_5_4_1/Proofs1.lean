@@ -16,13 +16,7 @@ public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_5.Lemmas
-public import OSR.Rubi.C4.S4_5_2_1.Stated
-public import OSR.Rubi.C4.S4_5_2_2.Stated
-public import OSR.Rubi.C4.S4_5_3_1.Stated
 public import OSR.Rubi.C4.S4_5_4_1.Stated
-public import OSR.Rubi.C4.S4_5_4_2.Stated
-public import OSR.Rubi.C4.S4_5_7.Stated
-public import OSR.Rubi.C4.S4_5_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
@@ -1983,79 +1977,20 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-attribute [local simp] _root_.OSR.Rubi.S4_5_9.rule1
-  _root_.OSR.Rubi.S4_5_3_1.rule14_listRule14
-  _root_.OSR.Rubi.S4_5_3_1.rule33
-  _root_.OSR.Rubi.S4_5_3_1.rule7
+attribute [local simp]
   _root_.OSR.Rubi.S4_5_4_1.rule7
-  _root_.OSR.Rubi.S4_5_4_2.rule10
-  _root_.OSR.Rubi.S4_5_4_2.rule27
-  _root_.OSR.Rubi.S4_5_4_2.rule3
-  _root_.OSR.Rubi.S4_5_2_2.rule39
-  _root_.OSR.Rubi.S4_5_3_1.rule22_listRule22
-  _root_.OSR.Rubi.S4_5_3_1.rule26
-  _root_.OSR.Rubi.S4_5_3_1.rule34_listRule34
-  _root_.OSR.Rubi.S4_5_3_1.rule43_listRule43
-  _root_.OSR.Rubi.S4_5_3_1.rule8
   _root_.OSR.Rubi.S4_5_4_1.rule1
-  _root_.OSR.Rubi.S4_5_4_2.rule2
-  _root_.OSR.Rubi.S4_5_4_2.rule20_listRule20
-  _root_.OSR.Rubi.S4_5_4_2.rule28
-  _root_.OSR.Rubi.S4_5_4_2.rule4
-  _root_.OSR.Rubi.S4_5_4_2.rule9
-  _root_.OSR.Rubi.S4_5_9.rule2
-  _root_.OSR.Rubi.S4_5_9.rule12
-  _root_.OSR.Rubi.S4_5_2_2.rule1
-  _root_.OSR.Rubi.S4_5_3_1.rule12
-  _root_.OSR.Rubi.S4_5_3_1.rule27_listRule27
-  _root_.OSR.Rubi.S4_5_3_1.rule4
   _root_.OSR.Rubi.S4_5_4_1.rule16
   _root_.OSR.Rubi.S4_5_4_1.rule2
   _root_.OSR.Rubi.S4_5_4_1.rule3
-  _root_.OSR.Rubi.S4_5_4_2.rule1
-  _root_.OSR.Rubi.S4_5_4_2.rule19_listRule19
-  _root_.OSR.Rubi.S4_5_4_2.rule31
-  _root_.OSR.Rubi.S4_5_4_2.rule32
-  _root_.OSR.Rubi.S4_5_9.rule11
-  _root_.OSR.Rubi.S4_5_3_1.rule15
-  _root_.OSR.Rubi.S4_5_3_1.rule29
-  _root_.OSR.Rubi.S4_5_3_1.rule30
-  _root_.OSR.Rubi.S4_5_3_1.rule6
   _root_.OSR.Rubi.S4_5_4_1.rule14
   _root_.OSR.Rubi.S4_5_4_1.rule5
-  _root_.OSR.Rubi.S4_5_4_2.rule11
-  _root_.OSR.Rubi.S4_5_4_2.rule18
-  _root_.OSR.Rubi.S4_5_4_2.rule21
-  _root_.OSR.Rubi.S4_5_4_2.rule22
-  _root_.OSR.Rubi.S4_5_4_2.rule34
-  _root_.OSR.Rubi.S4_5_4_2.rule5
-  _root_.OSR.Rubi.S4_5_4_2.rule6
-  _root_.OSR.Rubi.S4_5_3_1.rule1
-  _root_.OSR.Rubi.S4_5_3_1.rule23
-  _root_.OSR.Rubi.S4_5_3_1.rule39
   _root_.OSR.Rubi.S4_5_4_1.rule15
-  _root_.OSR.Rubi.S4_5_4_2.rule12
-  _root_.OSR.Rubi.S4_5_4_2.rule17
-  _root_.OSR.Rubi.S4_5_4_2.rule23_listRule23
-  _root_.OSR.Rubi.S4_5_4_2.rule24_listRule24
-  _root_.OSR.Rubi.S4_5_4_2.rule33
-  _root_.OSR.Rubi.S4_5_4_2.rule15_listRule15
-  _root_.OSR.Rubi.S4_5_4_2.rule16_listRule16
-  _root_.OSR.Rubi.S4_5_3_1.rule18
-  _root_.OSR.Rubi.S4_5_3_1.rule2
   _root_.OSR.Rubi.S4_5_4_1.rule6
-  _root_.OSR.Rubi.S4_5_4_2.rule25
-  _root_.OSR.Rubi.S4_5_4_2.rule26
-  _root_.OSR.Rubi.S4_5_2_1.rule15
-  _root_.OSR.Rubi.S4_5_2_1.rule16
-  _root_.OSR.Rubi.S4_5_2_1.rule20
-  _root_.OSR.Rubi.S4_5_2_1.rule21
   _root_.OSR.Rubi.S4_5_4_1.rule12
   _root_.OSR.Rubi.S4_5_4_1.rule13
   _root_.OSR.Rubi.S4_5_4_1.rule20
   _root_.OSR.Rubi.S4_5_4_1.rule21
-  _root_.OSR.Rubi.S4_5_7.rule23
-  _root_.OSR.Rubi.S4_5_7.rule24
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 

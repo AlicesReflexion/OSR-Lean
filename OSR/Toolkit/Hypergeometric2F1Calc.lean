@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.WithExt
 public import OSR.Heads.Hypergeometric2F1
-public import OSR.Toolkit.PolyLog
+public import OSR.FractionalPower.Functions
 
 @[expose] public section
 

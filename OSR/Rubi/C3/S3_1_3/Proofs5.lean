@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C3.S3_1_3.Proofs
 public import OSR.Rubi.C3.S3_1_3.Stated
 public import OSR.Toolkit.NonzeroFactors
+public import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 

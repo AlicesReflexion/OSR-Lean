@@ -8,11 +8,11 @@ public import OSR.Rubi.C1.S1_1_2_6.Proofs
 public import OSR.Rubi.C1.S1_2_1_2.Proofs1
 public import OSR.Rubi.C3.S3_1_2.Proofs
 public import OSR.Rubi.C3.S3_2_2.Proofs
-public import OSR.Rubi.C4.S4_1_2_2.Proofs1
 public import OSR.Rubi.C7.S7_3_6.Proofs1
 public import OSR.Rubi.C7.S7_3_6.Proofs2
 public import OSR.Rubi.C7.S7_3_7.Proofs1
 public import OSR.Toolkit.MiscellaneousHyperbolic
+public import OSR.Toolkit.Witnesses.InverseTangentSamples
 
 @[expose] public section
 noncomputable section
@@ -58,116 +58,9 @@ end OSR.Toolkit
 
 namespace OSR.Lp49AlgebraKernels
 
-section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
-
-/-- Environment slots v and Fx can vary with the argument along with the
-weight u. A locally constant coefficient suffices for the transformed primitive. -/
-theorem varying_recurrence {K : Type} [NontriviallyNormedField K] {I : Interp K}
-    {cs : List Cond} {F H C : Expr} (cert : WeightedStep I cs F H C)
-    (ρ : K → String → K) (U : K → K) (t L : K)
-    (gs : ∀ᶠ z in 𝓝 t, ∀ c ∈ cs, c.Holds I (ρ z))
-    (src : ∀ᶠ z in 𝓝 t, Defined I (weightedEnv (ρ z) z (U z)) F)
-    (coeff : ∀ᶠ z in 𝓝 t, eval I (ρ z) C=L) :
-    (∀ᶠ z in 𝓝 t, Defined I (ρ z) C ∧ Defined I (weightedEnv (ρ z) z (U z)) H) ∧
-    ∀ Φ : K → K, HasDerivAt Φ (eval I (weightedEnv (ρ t) t (U t)) H) t →
-      HasDerivAt (fun z=>eval I (ρ z) C*Φ z) (eval I (weightedEnv (ρ t) t (U t)) F) t := by
-  refine ⟨?_,?_⟩
-  · filter_upwards [gs,src] with z g s
-    exact ⟨(cert _ g _ _ s).1,(cert _ g _ _ s).2.1⟩
-  · intro Φ deriv
-    rw [(cert _ gs.self_of_nhds _ _ src.self_of_nhds).2.2,coeff.self_of_nhds]
-    exact (deriv.const_mul L).congr_of_eventuallyEq (coeff.mono (fun z h=> congrArg (fun y=> y * Φ z) h))
-
-end
-
 end OSR.Lp49AlgebraKernels
 
 namespace OSR.Toolkit
-
-section
-open OSR OSR.Calculus Filter Topology
-
-def lp54AngleDomains_Active {K : Type} [NontriviallyNormedField K] (I : Interp K) (r : CRule) :=
-  ∃ env : String → K, (∀ g ∈ r.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" 1) r.body ≠ 0
-
-def lp54AngleDomains_sample {K : Type} [OfNat K 2] [One K] [Zero K] (s : String) : K :=
-  if s="c" then 2 else if s="a" ∨ s="u" then 1 else 0
-
-theorem realSamples (r : CRule) (hr : r=Rubi.S5_3_6.rule78 ∨ r=Rubi.S5_3_7.rule12 ∨ r=Rubi.S7_3_6.rule88 ∨ r=Rubi.S7_3_7.rule12) :
-    lp54AngleDomains_Active .real r := by
-  have neg : intValue? (-1:ℝ)=some (-1) := by simpa using intValue_real_intCast (-1)
-  have zero : intValue? (0:ℝ)=some 0 := by simpa using intValue_real_intCast 0
-  rcases hr with h|h|h|h <;> subst r <;> refine ⟨lp54AngleDomains_sample, ?_, ?_, ?_⟩ <;>
-    first | (filter_upwards with z; norm_num [Rubi.S5_3_6.rule78,Rubi.S5_3_7.rule12,Rubi.S7_3_6.rule88,Rubi.S7_3_7.rule12,Defined,eval,lp54AngleDomains_sample,Interp.real,neg,zero])
-          | norm_num [Rubi.S5_3_6.rule78,Rubi.S5_3_7.rule12,Rubi.S7_3_6.rule88,Rubi.S7_3_7.rule12,Defined,eval,lp54AngleDomains_sample,Interp.real,neg,zero]
-
-end
-
-section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
-
-def next2Samples_Admissible (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
-  (∀ h ∈ r.conditions, h.Holds Interp.real env) ∧
-  ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) r.body
-
-def finalAlgWitness_Admits {K : Type} [NontriviallyNormedField K] (I : Interp K) (R : CRule) (env : String → K) (t : K) : Prop :=
-  (∀ g ∈ R.conditions, g.Holds I env) ∧ ∀ᶠ v in 𝓝 t, Defined I (Function.update env R.x v) R.body
-
-def _root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample {R : Type} [Field R] (phase : R) (k : String) : R :=
-  if k = "n2" then 2 else if k = "d" then phase else 1
-
-def finalScaledAngleWitness_Feasible {R : Type} [NontriviallyNormedField R] (I : Interp R) (r : CRule)
-    (env : String → R) (t : R) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds I env) ∧
-    ∀ᶠ w in 𝓝 t, Defined I (Function.update env "x" w) r.body
-
-theorem sample13 (R : Type) [NontriviallyNormedField R] [CharZero R] (I : Interp R)
-    (phase : R) (near : ∀ᶠ w in 𝓝 phase, I.tanDefined w) :
-    finalScaledAngleWitness_Feasible I Rubi.S4_3_9.rule19_nondegenerate (_root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample phase) 0 := by
-  have it := (I.toInt?_eq (2:R) 2).2 (by norm_num)
-  have io := (I.toInt?_eq (1:R) 1).2 (by norm_num)
-  constructor
-  · norm_num [Rubi.S4_3_9.rule19_nondegenerate, Cond.Holds, Defined, eval, _root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample,it,io]
-  · have near0 : ∀ᶠ w in 𝓝 (0:R), I.tanDefined (phase+w) := by
-      have c : Tendsto (fun w:R => phase+w) (𝓝 0) (𝓝 phase) := by
-        have cont : ContinuousAt (fun w:R => phase+w) 0 := continuousAt_const.add continuousAt_id
-        simpa using cont.tendsto
-      exact c.eventually near
-    filter_upwards [near0] with w hw
-    norm_num [Rubi.S4_3_9.rule19_nondegenerate,Defined,eval,_root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample,it,io,hw]
-
-theorem sample14 (R : Type) [NontriviallyNormedField R] [CharZero R] (I : Interp R)
-    (phase : R) (near : ∀ᶠ w in 𝓝 phase, (I.fnDefined .cot) w) :
-    finalScaledAngleWitness_Feasible I Rubi.S4_3_9.rule20_nondegenerate (_root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample phase) 0 := by
-  have it := (I.toInt?_eq (2:R) 2).2 (by norm_num)
-  have io := (I.toInt?_eq (1:R) 1).2 (by norm_num)
-  constructor
-  · norm_num [Rubi.S4_3_9.rule20_nondegenerate, Cond.Holds, Defined, eval, _root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample,it,io]
-  · have near0 : ∀ᶠ w in 𝓝 (0:R), (I.fnDefined .cot) (phase+w) := by
-      have c : Tendsto (fun w:R => phase+w) (𝓝 0) (𝓝 phase) := by
-        have cont : ContinuousAt (fun w:R => phase+w) 0 := continuousAt_const.add continuousAt_id
-        simpa using cont.tendsto
-      exact c.eventually near
-    filter_upwards [near0] with w hw
-    norm_num [Rubi.S4_3_9.rule20_nondegenerate,Defined,eval,_root_.OSR.Handoff.FinalScaledAngleWitness.Helpers.sample,it,io,hw]
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-
-theorem realNear : ∀ᶠ w:ℝ in 𝓝 1, 0<w ∧ w≠0 ∧ 0<2*w ∧
-    -1 < (2*w)⁻¹ ∧ (2*w)⁻¹ < 1 := by
-  filter_upwards [eventually_gt_nhds (by norm_num : (3/4:ℝ)<1)] with w hw
-  have pos : 0<w := by linarith
-  have hp : 1<2*w := by linarith
-  have hq : 0<(2*w)⁻¹ := by positivity
-  exact ⟨pos,pos.ne',by linarith,by linarith,inv_lt_one_of_one_lt₀ hp⟩
-
-end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
@@ -192,15 +85,6 @@ theorem cothRadicalPowerCorrected_real_applies : ∃ (env : String → ℝ) (t :
 end
 
 section
-open OSR OSR.Calculus Filter Topology
-
-theorem bounds {u:ℝ} (h:1<u) : u≠0 ∧ -1<u⁻¹ ∧ u⁻¹<1 := by
-  have pos : 0 < u := by linarith
-  exact ⟨pos.ne',by have := inv_pos.mpr pos; linarith,inv_lt_one_of_one_lt₀ h⟩
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 
@@ -219,39 +103,6 @@ theorem cothLogRootCorrected_real_applies : ∃ (ρ : String → ℝ) (t : ℝ),
     have third := Rubi.S7_3_7.artanh_nonzero (by norm_num : 0 < (3:ℝ)⁻¹) (by norm_num)
     norm_num [Rubi.S7_3_7.rule20_correctedLogSign,Rubi.S7_3_7.rule20,Rubi.S7_3_7.env,eval,Interp.real,Real.arctan_eq_zero_iff] at *
     all_goals grind
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-open Lean.Parser.Tactic
-
-def lp55AngleWitnesses_Active (I : Interp K) (r : CRule) :=
-  ∃ env : String → K, (∀ g∈r.conditions,g.Holds I env) ∧
-    (∀ᶠ v in 𝓝 (1:K), Defined I (Function.update env "x" v) r.body) ∧
-    eval I (Function.update env "x" 1) r.body ≠ 0
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-theorem sampleActive (r : CRule)
-    (hr : r=Rubi.S5_3_6.rule32 ∨ r=Rubi.S7_3_6.rule9_nondegenerate ∨ r=Rubi.S7_3_6.rule36) : lp55AngleWitnesses_Active .real r := by
-  have two : intValue? (2:ℝ)=some 2 := by simpa using (intValue?_eq (2:ℝ) 2).2 (by norm_num)
-  have one : intValue? (1:ℝ)=some 1 := (intValue?_eq ..).2 (by norm_num)
-  have neg : intValue? (-1:ℝ)=some (-1) := (intValue?_eq ..).2 (by norm_num)
-  refine ⟨Rubi.S5_3_6.setting 1,?_,?_,?_⟩
-  · rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.S5_3_6.rule32,Rubi.S7_3_6.rule9_nondegenerate,Rubi.S7_3_6.rule9,Rubi.S7_3_6.rule36,Rubi.S5_3_6.setting,Defined,Cond.Holds,eval,Interp.real,two,one]
-  · filter_upwards [eventually_ne_nhds (one_ne_zero : (1:ℝ)≠0)] with v hv
-    rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.S5_3_6.rule32,Rubi.S7_3_6.rule9_nondegenerate,Rubi.S7_3_6.rule9,Rubi.S7_3_6.rule36,Rubi.S5_3_6.setting,Defined,eval,Interp.real,neg,two,one,hv]
-  · rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.S5_3_6.rule32,Rubi.S7_3_6.rule9_nondegenerate,Rubi.S7_3_6.rule9,Rubi.S7_3_6.rule36,Rubi.S5_3_6.setting,Defined,eval,Interp.real,neg,two,one]
 
 end
 
@@ -319,37 +170,6 @@ theorem lp53QuadraticRepair_active (I : Interp K) :
 end
 
 section
-attribute [local simp] _root_.OSR.Toolkit.intValue_neg_one _root_.OSR.Toolkit.intValue_one _root_.OSR.Toolkit.intValue_zero
-open OSR OSR.Calculus Filter Topology
-local macro "defined_at" r:ident base:ident env:ident interp:ident : tactic =>
-  `(tactic| norm_num [$r:ident, $base:ident, $env:ident, $interp:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval,
-    recEnv, Real.sin_pi_div_two, Real.sqrt_pos])
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_neg_one _root_.OSR.Toolkit.intValue_three _root_.OSR.Toolkit.intValue_two _root_.OSR.Toolkit.intValue_one
-open OSR OSR.Calculus Filter Topology
-local macro "defined_at" r:ident base:ident env:ident interp:ident : tactic =>
-  `(tactic| norm_num [$r:ident, $base:ident, $env:ident, $interp:ident, _root_.OSR.Cond.Holds, _root_.OSR.Defined, _root_.OSR.eval,
-    recEnv, Real.sin_pi_div_two, Real.sqrt_pos])
-
-end
-
-section
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
-open Lean.Parser.Tactic
-
-def inverseSample (sgn : ℤ) (key : String) : ℝ :=
-  if key="e" then sgn else if key="e2" then -1 else 1
-
-def finalInverseExamples_Feasible (r : CRule) (ρ : String → ℝ) (t : ℝ) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds Interp.real ρ) ∧
-    ∀ᶠ v in 𝓝 t, Defined Interp.real (Function.update ρ "x" v) r.body
-
-end
-
-section
 open OSR OSR.Calculus Filter Topology
 
 theorem applies : ∃ (env : String → ℝ) (t : ℝ),
@@ -358,18 +178,6 @@ theorem applies : ∃ (env : String → ℝ) (t : ℝ),
     eval .real (Function.update env "x" t) Rubi.S1_1_2_6.rule7_nondegenerate.body ≠ 0 := by
   refine ⟨Rubi.S1_1_2_6.sample 1 2 1,1,?_,(Rubi.S1_1_2_6.active 1 2 1 (by norm_num)).2⟩
   norm_num [Rubi.S1_1_2_6.rule7_nondegenerate,Rubi.S1_1_2_6.rule7,Rubi.S1_1_2_6.sample,Cond.Holds,Defined,eval,Interp.real]
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-open Lean.Parser.Tactic
-
-def lp55QuadraticWitnesses_Active (I : Interp K) (r : CRule) :=
-  ∃ env : String → K, (∀ g∈r.conditions,g.Holds I env) ∧
-    (∀ᶠ v in 𝓝 (1:K), Defined I (Function.update env "x" v) r.body) ∧
-    eval I (Function.update env "x" 1) r.body ≠ 0
 
 end
 
@@ -419,31 +227,6 @@ theorem pair_active : lp55QuadraticWitnesses_Active .real pair := by
   · filter_upwards with v
     projectNum [pair,Rubi.S1_1_2_3.coeff,Defined,eval,Interp.real,one,two]
   · projectNum [pair,Rubi.S1_1_2_3.coeff,eval,Interp.real,one,two]
-
-end
-
-section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
-open Lean.Parser.Tactic
-variable {K : Type} [NontriviallyNormedField K]
-open Filter Topology
-
-/-- Wildcards may vary with x. The guard and the source domain are checked
-pointwise in the same environment. -/
-def Varying (r : CRule) : Prop :=
-  ∀ (ρ : ℝ → String → ℝ) (U : ℝ → ℝ) (t : ℝ),
-    (∀ᶠ z in 𝓝 t, ∀ c ∈ r.conditions, c.Holds Interp.real (ρ z)) →
-    (∀ᶠ z in 𝓝 t, Defined Interp.real (weightedEnv (ρ z) z (U z)) r.body) →
-    (∀ᶠ z in 𝓝 t, Defined Interp.real (weightedEnv (ρ z) z (U z)) r.integrals[0]!.2) ∧
-    ∀ Φ : ℝ → ℝ, HasDerivAt Φ (eval Interp.real (weightedEnv (ρ t) t (U t)) r.integrals[0]!.2) t →
-      HasDerivAt Φ (eval Interp.real (weightedEnv (ρ t) t (U t)) r.body) t
-
-theorem varying (r : CRule)
-    (step : WeightedStep Interp.real r.conditions r.body r.integrals[0]!.2 (.int 1)) :
-    Varying r := by
-  intro ρ U t gs src
-  have result := varying_recurrence step ρ U t 1 gs src (Eventually.of_forall (fun _ => by simp [eval]))
-  simpa [Defined,eval] using result
 
 end
 
@@ -526,16 +309,6 @@ theorem r5_complex : ∃ env : String → ℂ, finalAlgWitness_Admits Interp.com
 end
 
 section
-open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 OSR.NextInv Filter Topology
-open Lean.Parser.Tactic
-
-def finalTrigPowersWitness_Feasible (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds Interp.real env) ∧
-    ∀ᶠ w in 𝓝 t, Defined Interp.real (Function.update env "x" w) r.body
-
-end
-
-section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
 /-- Pending a maintainer decision on children of already-strengthened rules. -/
@@ -585,36 +358,6 @@ theorem powerLogLinearNondegConstant_complex : powerLogLinearNondegConstant.Hold
       subst j
       have h := hasDerivAt_power_primitive (env "d") t (env "a"+env "b"*Complex.log (env "c")) k hd hmk base
       simpa [powerLogLinearNondegConstant,Rubi.S3_1_2.rule4_powerLogLinearNondegenerate,eval,Interp.complex,im,i2,hm,hn,incr,hz,mk] using h
-
-end
-
-section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
-
-def nextMiscWitnesses_Admissible {K : Type} [NontriviallyNormedField K] (I : Interp K) (R : CRule) : Prop :=
-  ∃ env : String → K, (∀ g ∈ R.conditions, g.Holds I env) ∧
-    ∃ t : K, ∀ᶠ w in 𝓝 t, Defined I (Function.update env "x" w) R.body
-
-def finalExamples_Admits {K : Type} [NontriviallyNormedField K] (I : Interp K) (r : CRule) (ρ : String → K) (t : K) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds I ρ) ∧ ∀ᶠ w in 𝓝 t, Defined I (Function.update ρ r.x w) r.body
-
-end
-
-section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
-open Lean.Parser.Tactic
-
-noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4112r31yreal : String → ℝ
-  | "m" => 0
-  | "n" => 2
-  | _ => 1
-
-noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p4122r1real : String → ℝ
-  | _ => 1
-
-noncomputable def _root_.OSR.Handoff.FinalExamples.Helpers.p479r49real : String → ℝ
-  | "a" => 0
-  | _ => 1
 
 end
 

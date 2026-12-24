@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.BranchCutPoints
 public import OSR.Toolkit.Nonconstant
 
 @[expose] public section

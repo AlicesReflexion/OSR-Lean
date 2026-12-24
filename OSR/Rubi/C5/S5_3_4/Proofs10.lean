@@ -4,6 +4,7 @@ public import OSR.Rubi.C5.S5_3_4.Stated3
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.SqrtRatio
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

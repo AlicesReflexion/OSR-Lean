@@ -342,7 +342,10 @@ antiderivative (`Subst` for another term than `x`, in 3.2.2 #15 and 3.3 #50) is
 not stated.  `HypergeometricPFQ` has a meaning if it has no
 more upper than lower parameters, where its series converges everywhere; for
 the others Mathlib has the series inside its disc of convergence, but not the
-analytic continuation.  `Hypergeometric2F1[a, b, c, z]` has a meaning for `c = b + 1` or
+analytic continuation.  One kind of ₃F₂ has a meaning too: with the parameters
+`1, s, s; s + 1/2, s + 1`, which RUBI uses for inverse sines and cosines, it is an
+integral, continued to all `z` off the cut `[1, ∞)`, and equal to the series for
+`|z| < 1` (`OSR/Toolkit/Hypergeometric3F2.lean`).  `Hypergeometric2F1[a, b, c, z]` has a meaning for `c = b + 1` or
 `c = a + 1`, which covers every rule with it that Rubi has; there
 it is an integral along the segment from 0 to `z`, continued to all `z` off the
 cut `[1, ∞)` (`OSR/Toolkit/Hypergeometric2F1.lean`).  In the same way

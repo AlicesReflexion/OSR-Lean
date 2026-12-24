@@ -21,7 +21,7 @@ public import OSR.Toolkit.Statements
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 7.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 7.3: derivatives of `artanh`, `artanh` as a logarithm, and `exp(n artanh(a x))` -/
 
 namespace OSR.Rubi.S7_3
 

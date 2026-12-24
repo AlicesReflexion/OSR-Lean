@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.C5.S5_3_2.Proofs
 public import OSR.Rubi.C5.S5_3_2.Stated
 public import OSR.Toolkit.NonzeroFactors
+public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 
