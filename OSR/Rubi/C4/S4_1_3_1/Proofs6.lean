@@ -32,7 +32,7 @@ theorem rule39_v2fractional_real :
     K.pow_neg_one, Interp.withExt, Interp.real, intValue?_two_real, intValue?_neg_one_real]
     at hcs hF ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "e" = e, env "f" = f at *
-  obtain ⟨hb, hab, hAB, A0, B0, f0, a0⟩ := hcs
+  obtain ⟨hb, hab, hAB, A0, B0, f0, a0, -⟩ := hcs
   subst hAB
   have hab0 : 0 < a + b := by linarith [(abs_lt.1 ((sq_lt_sq.1 hab).trans_eq (abs_of_pos hb))).1]
   have h : ∀ᶠ v in 𝓝 t, 0 < Real.sin (e + f * v) ∧ 0 < a + b * Real.sin (e + f * v) :=

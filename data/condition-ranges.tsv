@@ -1198,6 +1198,53 @@ integration.rubi_3_2_2_r15	*	-	sufficient	sufficient
 integration.rubi_3_3_r50	all	NeQ[f, 0]; Defined[Power[d, n]]	-	-	RUBI's tests only choose between rules. If d is a negative real number and n is not an integer, d^n has no value, and RUBI's result contains it.
 integration.rubi_3_3_r50	added	Defined[Power[d, n]]	has no value	has no value	
 integration.rubi_3_3_r50	*	-	-	sufficient	
+integration.rubi_4_5_2_2_r33	+	NeQ[Rt[Multiply[Add[a, b], Power[Add[c, d], -1]], 2], 0]	-	-	The result contains the root of (a + b)/(c + d), so it must have a value.
+integration.rubi_4_5_2_2_r33	added	NeQ[Rt[Multiply[Add[a, b], Power[Add[c, d], -1]], 2], 0]	has no value	has no value	
+integration.rubi_4_5_2_2_r33	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_4_1_2_3_r18	+	NeQ[Rt[Multiply[Add[a, b], Power[Add[c, d], -1]], 2], 0]	-	-	The result contains the root of (a + b)/(c + d), so it must have a value.
+integration.rubi_4_1_2_3_r18	added	NeQ[Rt[Multiply[Add[a, b], Power[Add[c, d], -1]], 2], 0]	has no value	has no value	
+integration.rubi_4_1_2_3_r18	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_4_5_2_1_r34	+	NeQ[Rt[Multiply[Add[a, b], Power[Add[c, d], -1]], 2], 0]	-	-	The result contains the root of (a + b)/(c + d), so it must have a value.
+integration.rubi_4_5_2_1_r34	added	NeQ[Rt[Multiply[Add[a, b], Power[Add[c, d], -1]], 2], 0]	has no value	has no value	
+integration.rubi_4_5_2_1_r34	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_4_5_1_1_r14	+	NeQ[Rt[Add[a, b], 2], 0]	-	-	The result contains the root of a + b, so it must have a value.
+integration.rubi_4_5_1_1_r14	added	NeQ[Rt[Add[a, b], 2], 0]	has no value	has no value	
+integration.rubi_4_5_1_1_r14	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_4_5_1_1_r18	+	NeQ[Rt[Add[a, b], 2], 0]	-	-	The result contains the root of a + b, so it must have a value.
+integration.rubi_4_5_1_1_r18	added	NeQ[Rt[Add[a, b], 2], 0]	has no value	has no value	
+integration.rubi_4_5_1_1_r18	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_2_2_7_r31	+	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]; NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	The result contains both roots, so they must have a value.
+integration.rubi_1_2_2_7_r31	added	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	has no value	has no value	
+integration.rubi_1_2_2_7_r31	added	NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	has no value	has no value	
+integration.rubi_1_2_2_7_r31	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_2_2_7_r32	+	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]; NeQ[Rt[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	The result contains both roots, so they must have a value.
+integration.rubi_1_2_2_7_r32	added	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	has no value	has no value	
+integration.rubi_1_2_2_7_r32	added	NeQ[Rt[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	has no value	has no value	
+integration.rubi_1_2_2_7_r32	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.release4173_1_2_2_7_r13	+	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	-	-	It says that m is not 1; with RUBI's conditions b^2 = 4 a c is this case or b A = 2 a B, where m = 0 and the formula holds. For m = 1 and |Re phi| > pi/2 the integral that defines EllipticPi diverges.
+integration.release4173_1_2_2_7_r13	added	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	can have no value	can have no value	
+integration.release4173_1_2_2_7_r13	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.release4173_1_2_2_7_r15	+	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	-	-	It says that m is not 1; with RUBI's conditions b^2 = 4 a c is this case or b A = 2 a B, where m = 0 and the formula holds. For m = 1 and |Re phi| > pi/2 the integral that defines EllipticPi diverges.
+integration.release4173_1_2_2_7_r15	added	NeQ[Add[Multiply[b, A], Multiply[2, a, B]], 0]	can have no value	can have no value	
+integration.release4173_1_2_2_7_r15	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_2_1_3_r161	+	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]; NeQ[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], 0]; NeQ[Rt[Add[Multiply[2, c, f], Multiply[-1, g, Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]], 2], 0]; NeQ[Rt[Add[Multiply[2, c, d], Multiply[-1, e, Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]], 2], 0]; NeQ[Add[Multiply[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], f], Multiply[-1, 2, a, g]], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The result contains these roots and divides by the other terms.
+integration.rubi_1_2_1_3_r161	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	has no value	
+integration.rubi_1_2_1_3_r161	added	NeQ[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r161	added	NeQ[Rt[Add[Multiply[2, c, f], Multiply[-1, g, Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]], 2], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r161	added	NeQ[Rt[Add[Multiply[2, c, d], Multiply[-1, e, Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]], 2], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r161	added	NeQ[Add[Multiply[Add[b, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], f], Multiply[-1, 2, a, g]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r161	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r161	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_1_2_9_r162	+	Defined[Rt[Multiply[-4, a, c], 2]]; NeQ[Rt[Add[Multiply[2, c, f], Multiply[-1, g, Rt[Multiply[-4, a, c], 2]]], 2], 0]; NeQ[Rt[Add[Multiply[2, c, d], Multiply[-1, e, Rt[Multiply[-4, a, c], 2]]], 2], 0]; NeQ[Add[Multiply[Rt[Multiply[-4, a, c], 2], f], Multiply[-1, 2, a, g]], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The result contains these roots and divides by the other terms.
+integration.rubi_1_1_2_9_r162	added	Defined[Rt[Multiply[-4, a, c], 2]]	has no value	has no value	
+integration.rubi_1_1_2_9_r162	added	NeQ[Rt[Add[Multiply[2, c, f], Multiply[-1, g, Rt[Multiply[-4, a, c], 2]]], 2], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r162	added	NeQ[Rt[Add[Multiply[2, c, d], Multiply[-1, e, Rt[Multiply[-4, a, c], 2]]], 2], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r162	added	NeQ[Add[Multiply[Rt[Multiply[-4, a, c], 2], f], Multiply[-1, 2, a, g]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r162	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r162	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_4_1_3_1_r39	+	GtQ[Power[a, 2], 0]	-	-	With RUBI's conditions this says that a is real. They also allow every imaginary a, and there the derivative of the result is minus the integrand in an open part of the plane: for example at a = i/2, b = 2, e = 0, f = 1, A = B = 1, and x = -1.653098 + 0.13413606 i, where the integral over the next 0.001 is -3.038287539*10^-6 - 8.010783619*10^-6 i and the result changes by the opposite number. The sign comes from a product of square roots; a form of the result that also holds for imaginary a is open.
+integration.rubi_4_1_3_1_r39	added	GtQ[Power[a, 2], 0]	-	fails	At a = i/2, b = 2, f = 1, e = 0, A = B = 1, and x = -1.653098 + 0.13413606 i the derivative is minus the integrand.
+integration.rubi_4_1_3_1_r39	*	-	exact	sufficient	Over ℂ the formula also holds for imaginary a in the other parts of the plane.
 integration.release4173_4_3_4_2_r23	all	NeQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_4_3_4_2_r23	*	-	sufficient, no sample outside	exact	
 integration.rubi_4_1_0_2_r4	all	NeQ[f, 0]; NeQ[Add[n, Multiply[-1, 1]], 0]	-	-	RUBI's tests only choose between rules.
