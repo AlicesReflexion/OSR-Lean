@@ -28,20 +28,20 @@ theorem rule27_near (L : Laws I P) (B : ExpBase I P) (rd : ReadsDerivative I) :
   · field_simp
 
 /-- Where the square root of `F ≠ 0` has a value, every power of `F` has one. -/
-def RootBase (I : Interp 𝕜) (P : PowerExt I) : Prop :=
+def SqrtBase (I : Interp 𝕜) (P : PowerExt I) : Prop :=
   ∀ F : 𝕜, I.rootDefined F 2 → F ≠ 0 → ∀ p, P.powDefined F p
 
-theorem rootBase_real (E : Ext ℝ) : RootBase (Interp.real.withExt E) (PowerExt.realWith E) := by
+theorem sqrtBase_real (E : Ext ℝ) : SqrtBase (Interp.real.withExt E) (PowerExt.realWith E) := by
   intro F h h0 p
   refine .inl (lt_of_le_of_ne ?_ (Ne.symm h0))
   exact h.2
 
-theorem rootBase_complex (E : Ext ℂ) : RootBase (Interp.complex.withExt E) (PowerExt.complexWith E) := by
+theorem sqrtBase_complex (E : Ext ℂ) : SqrtBase (Interp.complex.withExt E) (PowerExt.complexWith E) := by
   intro F h h0 p
   refine .inl ?_
   exact h.2.resolve_right h0
 
-theorem rule28_near (L : Laws I P) (B : RootBase I P) (rd : ReadsDerivative I) :
+theorem rule28_near (L : Laws I P) (B : SqrtBase I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule28.conditions rule28.body rule28.result rule28.integrals rule28.substs := by
   refine L.subst_near fun env hc t h => ?_
   rw [rule28] at hc h ⊢
@@ -63,11 +63,11 @@ theorem rule27_v2fractional_complex : CRule.HoldsFX rule27.heads rule27 .complex
 
 theorem rule28_v2fractional_real : CRule.HoldsFX rule28.heads rule28 .real :=
   ⟨by simp [Supported, rule28.heads, Heads.derivative], fun E hE =>
-    rule28_near (.realWith E) (rootBase_real E) (readsDerivative_real (by simp [rule28.heads]) hE)⟩
+    rule28_near (.realWith E) (sqrtBase_real E) (readsDerivative_real (by simp [rule28.heads]) hE)⟩
 
 theorem rule28_v2fractional_complex : CRule.HoldsFX rule28.heads rule28 .complex :=
   ⟨by simp [Supported, rule28.heads, Heads.derivative], fun E hE =>
-    rule28_near (.complexWith E) (rootBase_complex E) (readsDerivative_complex (by simp [rule28.heads]) hE)⟩
+    rule28_near (.complexWith E) (sqrtBase_complex E) (readsDerivative_complex (by simp [rule28.heads]) hE)⟩
 
 /-- `a I1 + b q (∫ x^n dx)[x = y]`: the first integral stays an integral over `x`. -/
 theorem rule16_near (L : Laws I P) (rd : ReadsDerivative I) :

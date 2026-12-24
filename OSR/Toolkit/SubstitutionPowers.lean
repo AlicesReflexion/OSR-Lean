@@ -147,7 +147,7 @@ theorem Laws.pow_product (L : Laws I P) {v w A B n p q : 𝕜} (hn : ∃ k : ℤ
     rw [L.pow.pow_int, mul_zpow, hp, hq, (L.alg.mul_int _ _ k pv).2, (L.alg.mul_int _ _ k pw).2]⟩
 
 /-- A factor of the base of an integer power. -/
-theorem Laws.pow_factor (L : Laws I P) {u z m : 𝕜} (hm : ∃ k : ℤ, m = k) (h : P.powDefined (u * z) m) :
+theorem Laws.int_pow_factor (L : Laws I P) {u z m : 𝕜} (hm : ∃ k : ℤ, m = k) (h : P.powDefined (u * z) m) :
     P.powDefined z m ∧ P.powDefined u m ∧ P.pow (u * z) m = P.pow u m * P.pow z m := by
   obtain ⟨k, rfl⟩ := hm
   have h0 := L.pow.ne_zero _ _ h
@@ -182,7 +182,7 @@ theorem Laws.pow_pred_exponent (L : Laws I P) {u p : 𝕜} (h : P.powDefined u p
 
 /-- A rule `∫ F dx = c (∫ H dy)[y = v(x)^A w(x)^B]` for unknown functions `v` and `w` and an `H` with values on
 an open set. -/
-theorem Laws.subst_two (L : Laws I P) (rd : ReadsDerivative I) {n : String} {cs : List Cond} {F G H g : Expr}
+theorem Laws.subst_two_functions (L : Laws I P) (rd : ReadsDerivative I) {n : String} {cs : List Cond} {F G H g : Expr}
     (A B c : (String → 𝕜) → 𝕜)
     (hF : ∀ env : String → 𝕜, Conds I P env cs → ∀ x, Dom I P (Function.update env "x" x) F → ∀ v w v' w' : 𝕜,
       v = I.ext.fn "v" [x] → w = I.ext.fn "w" [x] → v' = I.ext.bind ⟨"calculus1", "diff"⟩ [fun x => I.ext.fn "v" [x]] [x] →

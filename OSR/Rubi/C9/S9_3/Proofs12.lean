@@ -17,7 +17,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
 
 theorem rule29_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule29.conditions rule29.body rule29.result rule29.integrals rule29.substs := by
-  refine L.subst_two rd (fun env => 1) (fun env => 1) (fun env => env "k")
+  refine L.subst_two_functions rd (fun env => 1) (fun env => 1) (fun env => env "k")
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule29] at hc h ⊢
     read_powers at hc h ⊢
@@ -45,7 +45,7 @@ theorem rule29_near (L : Laws I P) (rd : ReadsDerivative I) :
 
 theorem rule30_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals rule30.substs := by
-  refine L.subst_two rd (fun env => env "r" + 1) (fun env => 1) (fun env => env "k" * env "p" * (env "r" + 1)⁻¹)
+  refine L.subst_two_functions rd (fun env => env "r" + 1) (fun env => 1) (fun env => env "k" * env "p" * (env "r" + 1)⁻¹)
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule30] at hc h ⊢
     read_powers at hc h ⊢
@@ -80,7 +80,7 @@ theorem rule30_near (L : Laws I P) (rd : ReadsDerivative I) :
 
 theorem rule31_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule31.conditions rule31.body rule31.result rule31.integrals rule31.substs := by
-  refine L.subst_two rd (fun env => env "r" + 1) (fun env => env "s" + 1) (fun env => env "k" * env "p" * (env "r" + 1)⁻¹)
+  refine L.subst_two_functions rd (fun env => env "r" + 1) (fun env => env "s" + 1) (fun env => env "k" * env "p" * (env "r" + 1)⁻¹)
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule31] at hc h ⊢
     read_powers at hc h ⊢
@@ -115,7 +115,7 @@ theorem rule31_near (L : Laws I P) (rd : ReadsDerivative I) :
 
 theorem rule34_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule34.conditions rule34.body rule34.result rule34.integrals rule34.substs := by
-  refine L.subst_two rd (fun env => env "m" * env "p" + env "r" + 1) (fun env => 1) (fun env => -1 * env "k" * env "q")
+  refine L.subst_two_functions rd (fun env => env "m" * env "p" + env "r" + 1) (fun env => 1) (fun env => -1 * env "k" * env "q")
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule34] at hc h ⊢
     read_powers at hc h ⊢
@@ -140,7 +140,7 @@ theorem rule34_near (L : Laws I P) (rd : ReadsDerivative I) :
       rw [e, (L.opposite hvp rfl).2]
       field_simp
     rw [e2] at hM ⊢
-    obtain ⟨f1, f2, f3⟩ := L.pow_factor hm hM
+    obtain ⟨f1, f2, f3⟩ := L.int_pow_factor hm hM
     rw [f3]
     have i1 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hvp)
     have i2 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hwq)
@@ -156,7 +156,7 @@ theorem rule34_near (L : Laws I P) (rd : ReadsDerivative I) :
 
 theorem rule35_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule35.conditions rule35.body rule35.result rule35.integrals rule35.substs := by
-  refine L.subst_two rd (fun env => env "m" * env "p" + 1) (fun env => env "s" + 1) (fun env => -1 * env "k" * env "q" * (env "s" + 1)⁻¹)
+  refine L.subst_two_functions rd (fun env => env "m" * env "p" + 1) (fun env => env "s" + 1) (fun env => -1 * env "k" * env "q" * (env "s" + 1)⁻¹)
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule35] at hc h ⊢
     read_powers at hc h ⊢
@@ -184,7 +184,7 @@ theorem rule35_near (L : Laws I P) (rd : ReadsDerivative I) :
       rw [e, (L.opposite hvp rfl).2]
       field_simp
     rw [e2] at hM ⊢
-    obtain ⟨f1, f2, f3⟩ := L.pow_factor hm hM
+    obtain ⟨f1, f2, f3⟩ := L.int_pow_factor hm hM
     rw [f3]
     have i1 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hvp)
     have i2 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hwq)
@@ -201,7 +201,7 @@ theorem rule35_near (L : Laws I P) (rd : ReadsDerivative I) :
 
 theorem rule36_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule36.conditions rule36.body rule36.result rule36.integrals rule36.substs := by
-  refine L.subst_two rd (fun env => env "m" * env "p" + env "r" + 1) (fun env => env "s" + 1) (fun env => -1 * env "k" * env "q" * (env "s" + 1)⁻¹)
+  refine L.subst_two_functions rd (fun env => env "m" * env "p" + env "r" + 1) (fun env => env "s" + 1) (fun env => -1 * env "k" * env "q" * (env "s" + 1)⁻¹)
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule36] at hc h ⊢
     read_powers at hc h ⊢
@@ -229,7 +229,7 @@ theorem rule36_near (L : Laws I P) (rd : ReadsDerivative I) :
       rw [e, (L.opposite hvp rfl).2]
       field_simp
     rw [e2] at hM ⊢
-    obtain ⟨f1, f2, f3⟩ := L.pow_factor hm hM
+    obtain ⟨f1, f2, f3⟩ := L.int_pow_factor hm hM
     rw [f3]
     have i1 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hvp)
     have i2 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hwq)
@@ -246,7 +246,7 @@ theorem rule36_near (L : Laws I P) (rd : ReadsDerivative I) :
 
 theorem rule32_near (L : Laws I P) (rd : ReadsDerivative I) :
     AntiderivSubstHoldsF I P "x" rule32.conditions rule32.body rule32.result rule32.integrals rule32.substs := by
-  refine L.subst_two rd (fun env => 1) (fun env => env "m" * env "q" + 1) (fun env => env "k" * env "p")
+  refine L.subst_two_functions rd (fun env => 1) (fun env => env "m" * env "q" + 1) (fun env => env "k" * env "p")
     (fun env hc x h v w v' w' ev ew ev' ew' => ?_) (fun env w h => ?_) fun env hc v z => ?_
   · rw [rule32] at hc h ⊢
     read_powers at hc h ⊢
@@ -270,7 +270,7 @@ theorem rule32_near (L : Laws I P) (rd : ReadsDerivative I) :
       field_simp
       ring
     rw [e2] at hM ⊢
-    obtain ⟨f1, f2, f3⟩ := L.pow_factor hm hM
+    obtain ⟨f1, f2, f3⟩ := L.int_pow_factor hm hM
     rw [f3]
     have i1 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hvp)
     have i2 := mul_inv_cancel₀ (L.pow.ne_zero _ _ hwq)
