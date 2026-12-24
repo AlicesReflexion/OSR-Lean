@@ -36,20 +36,21 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-/-- `S5_3_7.rule52_nondegenerate`, stated through its shared definition. -/
-def rule52_nondegenerate : CRule := Toolkit.weightedCotCothNondeg
+/-- `S5_3_7.rule52_nondegenerate`, with a positive integer `m`: it holds without a cut over ℝ. -/
+def rule52_nondegenerate : CRule := {Toolkit.weightedCotCothNondeg with
+  conditions := [.int (.var "m"), .gt (.var "m") (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0), Toolkit.slopeGuard]
+  offCutComplex := []}
 
 theorem rule52_nondegenerate_real : rule52_nondegenerate.Holds .real := by
-  show Toolkit.weightedCotCothNondeg.Holds .real
-  change AntiderivRecHolds Interp.real "x" Toolkit.weightedCotCothNondeg.conditions Toolkit.weightedCotCothNondeg.body Toolkit.weightedCotCothNondeg.result Toolkit.weightedCotCothNondeg.integrals
+  change AntiderivRecHolds Interp.real "x" rule52_nondegenerate.conditions rule52_nondegenerate.body rule52_nondegenerate.result rule52_nondegenerate.integrals
   intro env guards t source
-  have one := guards (.int (.var "m")) (by simp [Toolkit.weightedCotCothNondeg, rule52, Toolkit.lp41HyperRules_corrected])
+  have one := guards (.int (.var "m")) (by simp [rule52_nondegenerate, Toolkit.weightedCotCothNondeg, rule52, Toolkit.lp41HyperRules_corrected])
   obtain ⟨_,m,hm⟩ := one
   change intValue? (env "m") = some m at hm
   have em := (intValue?_eq _ _).mp hm
   have isu : intValue? (env "m"+1)=some (m+1) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
-  have gp := guards (.gt (.var "m") (.int 0)) (by simp [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected])
-  have gf := guards Toolkit.slopeGuard (by simp [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected])
+  have gp := guards (.gt (.var "m") (.int 0)) (by simp [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected])
+  have gf := guards Toolkit.slopeGuard (by simp [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected])
   norm_num [Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real] at gp gf
   have hmpos : (0:ℤ) < m := by rw [em] at gp; exact_mod_cast gp
   have hp : (0:ℤ) ≤ m+1 := by omega
@@ -59,18 +60,18 @@ theorem rule52_nondegenerate_real : rule52_nondegenerate.Holds .real := by
   have dbl (w:ℝ) : 2*(env "a"+env "b"*w)=2*env "a"+2*env "b"*w := by ring
   refine ⟨?_,fun Φ hΦ => ⟨?_,?_⟩⟩
   · intro i hi
-    simp only [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false] at hi
+    simp only [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false] at hi
     subst i
     filter_upwards [source] with w hw
-    norm_num [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
+    norm_num [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
     grind
   · filter_upwards [source] with w hw
-    norm_num [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
+    norm_num [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
     all_goals grind
-  · simp only [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false,forall_eq] at hΦ
-    norm_num [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hΦ ⊢
+  · simp only [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false,forall_eq] at hΦ
+    norm_num [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hΦ ⊢
     have ht := source.self_of_nhds
-    norm_num [Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at ht
+    norm_num [rule52_nondegenerate, Toolkit.weightedCotCothNondeg,rule52,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at ht
     have hang := ((OSR.Lp41HyperAngles.cotCoth (env "a"+env "b"*t))).comp t hphase
     have lin : HasDerivAt (fun w:ℝ => env "e"+env "f"*w) (env "f") t := by
       simpa using ((hasDerivAt_id t).const_mul (env "f")).const_add (env "e")
@@ -163,8 +164,3 @@ end
 end OSR.Rubi.S5_3_7
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S5_3_7.rule52_real : OSR.Rubi.S5_3_7.rule52.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule52_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S5_3_7.rule52, OSR.Rubi.S5_3_7.rule52_nondegenerate, OSR.Toolkit.weightedCotCothNondeg, OSR.Toolkit.lp41HyperRules_corrected, OSR.Toolkit.slopeGuard]) (by simp)
-    OSR.Rubi.S5_3_7.rule52_nondegenerate_real
