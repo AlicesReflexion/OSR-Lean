@@ -598,9 +598,10 @@ def rule95 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int (2))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))) (.int (2)))) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (3))) (.var "a")) (.var "e")) (.var "f"))) (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.var "g"))) (.app2 .mul (.app2 .mul (.int (2)) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")) (.var "f"))) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "g"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.var "g")))) (.var "x"))) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (3))) (.var "c")) (.var "d")) (.var "g"))) (.app2 .mul (.app2 .mul (.var "b") (.var "e")) (.var "g")))) (.pow (.var "x") (.int (2)))))))]
   conditions := [.ne (.var "e") (.int 0),
     .ne (.var "g") (.int 0),
-    .ne (.app2 .add (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c"))) (.int 0),
+    .or (.or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0))) (.ne (.var "c") (.int 0)),
     .ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 5)) (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "g", "m"]
+  excluded := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]
   priority := 1309
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#95", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
@@ -643,6 +644,9 @@ def rule97 : CRule where
 
 /-- The heads `rule97` uses, with their registered meanings. -/
 noncomputable def rule97.heads : List OSR.HeadSem := []
+
+/-- The heads of `rule95`. -/
+noncomputable def rule95.heads : List OSR.HeadSem := []
 
 def rule108 : CRule where
   id := "integration.release4173_1_2_1_3_r108"
