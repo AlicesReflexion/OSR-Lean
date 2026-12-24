@@ -25,6 +25,12 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.MiscellaneousTrigonometric
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
+public import OSR.HeadSemantics
+public import OSR.Rubi.C4.S4_7_4.Lemmas.DoubleAngle
+public import OSR.Toolkit.BranchCutOpenMap
+public import OSR.Toolkit.CutResultLaws
+public import OSR.Toolkit.EllipticRoot
+public import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 noncomputable section
@@ -2151,6 +2157,436 @@ theorem rule23_fractional_real : rule23.HoldsF .real :=
 
 theorem rule23_fractional_complex : rule23.HoldsF .complex :=
   rubi474r23_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex Toolkit.complex_ne_of_one_lt_or_lt_neg_one
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- `rule8`, for ℝ and ℂ. -/
+theorem rule8_antideriv [CharZero 𝕜] (L : Laws I P) :
+    AntiderivHoldsUnderF I P "x" rule8.conditions rule8.body rule8.result := by
+  refine L.antideriv_near fun env hc t hF => ?_
+  simp only [rule8] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨h1, ⟨-, h2⟩, hp, hm, -⟩ := hc
+  obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+  rw [hc, hd] at hF ⊢
+  have p0 : env "p" + 1 ≠ 0 := fun h => hp ⟨-1, by push_cast; linear_combination h⟩
+  have h3 : P.powDefined (env "e" * I.cos (env "a" + env "b" * t)) (env "m" + -1 * 2) :=
+    by simpa using L.pow.shift_defined _ _ (-2) hF.self_of_nhds.1
+  obtain ⟨-, hD⟩ := hasDerivAt_pow_mul_pow L (hasDerivAt_mul_cos L.fn (env "e") (env "a") (env "b") t)
+    (hasDerivAt_mul_sin L.fn (env "g") (2 * env "a") (2 * env "b") t) h3 hF.self_of_nhds.2
+  have x0 := L.pow.ne_zero _ _ hF.self_of_nhds.1
+  have y0 := L.pow.ne_zero _ _ hF.self_of_nhds.2
+  have g0 := left_ne_zero_of_mul y0
+  have hq : P.pow (env "e" * I.cos (env "a" + env "b" * t)) (env "m" + -1 * 2) * (env "e" * I.cos (env "a" + env "b" * t)) ^ 2 =
+      P.pow (env "e" * I.cos (env "a" + env "b" * t)) (env "m") := by
+    have := L.pow.pow_add_int (env "e" * I.cos (env "a" + env "b" * t)) (env "m" + -1 * 2) 2 x0
+    rw [← zpow_natCast, Nat.cast_ofNat, ← this]
+    congr 1
+    push_cast
+    ring
+  refine ⟨_, _, ((hD.const_mul (env "e" ^ 2)).mul_const (2 * env "b" * env "g" * (env "p" + 1))⁻¹), ?_, hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · obtain ⟨hs, hk⟩ := double_angle_values L.fn (env "a") (env "b") t
+    have h6 := L.fn.sq (env "a" + env "b" * t)
+    rw [← hq]
+    rw [hs] at y0
+    rw [hs, hk]
+    have c0 := right_ne_zero_of_mul (right_ne_zero_of_mul y0)
+    have s0 := right_ne_zero_of_mul (left_ne_zero_of_mul (right_ne_zero_of_mul y0))
+    have e0 := left_ne_zero_of_mul x0
+    clear hF hD hq h3
+    generalize P.pow (env "e" * I.cos (env "a" + env "b" * t)) _ = A
+    generalize P.pow (env "g" * _) _ = B
+    generalize I.sin (env "a" + env "b" * t) = s at *
+    generalize I.cos (env "a" + env "b" * t) = k at *
+    field_simp
+    linear_combination A * B * ((env "p" + 1) * h6 + s ^ 2 * hm)
+  · exact ⟨⟨by simpa using L.pow.shift_defined _ _ (-2) hv.1, by simpa using L.pow.shift_defined _ _ 1 hv.2⟩, mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero b0) g0) p0⟩
+
+theorem rule8_fractional_real : rule8.HoldsF .real := rule8_antideriv Laws.real
+
+theorem rule8_fractional_complex : rule8.HoldsF .complex := rule8_antideriv Laws.complex
+
+/-- `rule9`, for ℝ and ℂ. -/
+theorem rule9_antideriv [CharZero 𝕜] (L : Laws I P) :
+    AntiderivHoldsUnderF I P "x" rule9.conditions rule9.body rule9.result := by
+  refine L.antideriv_near fun env hc t hF => ?_
+  simp only [rule9] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨h1, ⟨-, h2⟩, hp, hm, -⟩ := hc
+  obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+  rw [hc, hd] at hF ⊢
+  have p0 : env "p" + 1 ≠ 0 := fun h => hp ⟨-1, by push_cast; linear_combination h⟩
+  have h3 : P.powDefined (env "e" * I.sin (env "a" + env "b" * t)) (env "m" + -1 * 2) :=
+    by simpa using L.pow.shift_defined _ _ (-2) hF.self_of_nhds.1
+  obtain ⟨-, hD⟩ := hasDerivAt_pow_mul_pow L (hasDerivAt_mul_sin L.fn (env "e") (env "a") (env "b") t)
+    (hasDerivAt_mul_sin L.fn (env "g") (2 * env "a") (2 * env "b") t) h3 hF.self_of_nhds.2
+  have x0 := L.pow.ne_zero _ _ hF.self_of_nhds.1
+  have y0 := L.pow.ne_zero _ _ hF.self_of_nhds.2
+  have g0 := left_ne_zero_of_mul y0
+  have hq : P.pow (env "e" * I.sin (env "a" + env "b" * t)) (env "m" + -1 * 2) * (env "e" * I.sin (env "a" + env "b" * t)) ^ 2 =
+      P.pow (env "e" * I.sin (env "a" + env "b" * t)) (env "m") := by
+    have := L.pow.pow_add_int (env "e" * I.sin (env "a" + env "b" * t)) (env "m" + -1 * 2) 2 x0
+    rw [← zpow_natCast, Nat.cast_ofNat, ← this]
+    congr 1
+    push_cast
+    ring
+  refine ⟨_, _, ((hD.const_mul (-1 * env "e" ^ 2)).mul_const (2 * env "b" * env "g" * (env "p" + 1))⁻¹), ?_, hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · obtain ⟨hs, hk⟩ := double_angle_values L.fn (env "a") (env "b") t
+    have h6 := L.fn.sq (env "a" + env "b" * t)
+    rw [← hq]
+    rw [hs] at y0
+    rw [hs, hk]
+    have c0 := right_ne_zero_of_mul (right_ne_zero_of_mul y0)
+    have s0 := right_ne_zero_of_mul (left_ne_zero_of_mul (right_ne_zero_of_mul y0))
+    have e0 := left_ne_zero_of_mul x0
+    clear hF hD hq h3
+    generalize P.pow (env "e" * I.sin (env "a" + env "b" * t)) _ = A
+    generalize P.pow (env "g" * _) _ = B
+    generalize I.sin (env "a" + env "b" * t) = s at *
+    generalize I.cos (env "a" + env "b" * t) = k at *
+    field_simp
+    linear_combination A * B * (k ^ 2 * hm - (env "p" + 1) * h6)
+  · exact ⟨⟨by simpa using L.pow.shift_defined _ _ (-2) hv.1, by simpa using L.pow.shift_defined _ _ 1 hv.2⟩, mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero b0) g0) p0⟩
+
+theorem rule9_fractional_real : rule9.HoldsF .real := rule9_antideriv Laws.real
+
+theorem rule9_fractional_complex : rule9.HoldsF .complex := rule9_antideriv Laws.complex
+
+/-- `rule10`, for ℝ and ℂ. -/
+theorem rule10_antideriv [CharZero 𝕜] (L : Laws I P) :
+    AntiderivHoldsUnderF I P "x" rule10.conditions rule10.body rule10.result := by
+  refine L.antideriv_near fun env hc t hF => ?_
+  simp only [rule10] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨h1, ⟨-, h2⟩, hp, hm⟩ := hc
+  obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+  rw [hc, hd] at hF ⊢
+  have p0 : env "p" + 1 ≠ 0 := fun h => hp ⟨-1, by push_cast; linear_combination h⟩
+  have m0 : env "m" ≠ 0 := fun h => p0 (mul_left_cancel₀ (two_ne_zero (α := 𝕜)) (by linear_combination hm - h))
+  obtain ⟨-, hD⟩ := hasDerivAt_pow_mul_pow L (hasDerivAt_mul_cos L.fn (env "e") (env "a") (env "b") t)
+    (hasDerivAt_mul_sin L.fn (env "g") (2 * env "a") (2 * env "b") t) hF.self_of_nhds.1 hF.self_of_nhds.2
+  have x0 := L.pow.ne_zero _ _ hF.self_of_nhds.1
+  have y0 := L.pow.ne_zero _ _ hF.self_of_nhds.2
+  have g0 := left_ne_zero_of_mul y0
+  refine ⟨_, _, ((hD.const_mul (-1)).mul_const (env "b" * env "g" * env "m")⁻¹), ?_, hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · obtain ⟨hs, hk⟩ := double_angle_values L.fn (env "a") (env "b") t
+    have h6 := L.fn.sq (env "a" + env "b" * t)
+
+    rw [hs] at y0
+    rw [hs, hk]
+    have c0 := right_ne_zero_of_mul (right_ne_zero_of_mul y0)
+    have s0 := right_ne_zero_of_mul (left_ne_zero_of_mul (right_ne_zero_of_mul y0))
+    have e0 := left_ne_zero_of_mul x0
+    clear hF hD
+    generalize P.pow (env "e" * I.cos (env "a" + env "b" * t)) _ = A
+    generalize P.pow (env "g" * _) _ = B
+    generalize I.sin (env "a" + env "b" * t) = s at *
+    generalize I.cos (env "a" + env "b" * t) = k at *
+    field_simp
+    linear_combination A * B * (1 - 2 * s ^ 2) * hm
+  · exact ⟨⟨hv.1, by simpa using L.pow.shift_defined _ _ 1 hv.2⟩, mul_ne_zero (mul_ne_zero b0 g0) m0⟩
+
+theorem rule10_fractional_complex : rule10.HoldsF .complex := rule10_antideriv Laws.complex
+
+/-- `rule11`, for ℝ and ℂ. -/
+theorem rule11_antideriv [CharZero 𝕜] (L : Laws I P) :
+    AntiderivHoldsUnderF I P "x" rule11.conditions rule11.body rule11.result := by
+  refine L.antideriv_near fun env hc t hF => ?_
+  simp only [rule11] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨h1, ⟨-, h2⟩, hp, hm⟩ := hc
+  obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+  rw [hc, hd] at hF ⊢
+  have p0 : env "p" + 1 ≠ 0 := fun h => hp ⟨-1, by push_cast; linear_combination h⟩
+  have m0 : env "m" ≠ 0 := fun h => p0 (mul_left_cancel₀ (two_ne_zero (α := 𝕜)) (by linear_combination hm - h))
+  obtain ⟨-, hD⟩ := hasDerivAt_pow_mul_pow L (hasDerivAt_mul_sin L.fn (env "e") (env "a") (env "b") t)
+    (hasDerivAt_mul_sin L.fn (env "g") (2 * env "a") (2 * env "b") t) hF.self_of_nhds.1 hF.self_of_nhds.2
+  have x0 := L.pow.ne_zero _ _ hF.self_of_nhds.1
+  have y0 := L.pow.ne_zero _ _ hF.self_of_nhds.2
+  have g0 := left_ne_zero_of_mul y0
+  refine ⟨_, _, (hD.mul_const (env "b" * env "g" * env "m")⁻¹), ?_, hF.mono fun v hv => ⟨?_, by ring⟩⟩
+  · obtain ⟨hs, hk⟩ := double_angle_values L.fn (env "a") (env "b") t
+    have h6 := L.fn.sq (env "a" + env "b" * t)
+
+    rw [hs] at y0
+    rw [hs, hk]
+    have c0 := right_ne_zero_of_mul (right_ne_zero_of_mul y0)
+    have s0 := right_ne_zero_of_mul (left_ne_zero_of_mul (right_ne_zero_of_mul y0))
+    have e0 := left_ne_zero_of_mul x0
+    clear hF hD
+    generalize P.pow (env "e" * I.sin (env "a" + env "b" * t)) _ = A
+    generalize P.pow (env "g" * _) _ = B
+    generalize I.sin (env "a" + env "b" * t) = s at *
+    generalize I.cos (env "a" + env "b" * t) = k at *
+    field_simp
+    linear_combination -A * B * ((1 - 2 * s ^ 2) * hm + 2 * env "m" * h6)
+  · exact ⟨⟨hv.1, by simpa using L.pow.shift_defined _ _ 1 hv.2⟩, mul_ne_zero (mul_ne_zero b0 g0) m0⟩
+
+theorem rule11_fractional_complex : rule11.HoldsF .complex := rule11_antideriv Laws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- The point `x = arccos(3/5) + π`, where `cos x = -3/5` and `sin x = -4/5`. -/
+def thirdQuadrant : ℝ := Real.arccos (3 / 5) + Real.pi
+
+theorem thirdQuadrant_cos : Complex.cos (thirdQuadrant : ℂ) = -(3 / 5) := by
+  rw [← Complex.ofReal_cos, thirdQuadrant, Real.cos_add_pi, Real.cos_arccos (by norm_num) (by norm_num)]
+  norm_num
+
+theorem thirdQuadrant_sin : Complex.sin (thirdQuadrant : ℂ) = -(4 / 5) := by
+  rw [← Complex.ofReal_sin, thirdQuadrant, Real.sin_add_pi, Real.sin_arccos,
+    show (1 : ℝ) - (3 / 5) ^ 2 = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  norm_num
+
+theorem thirdQuadrant_double : Complex.sin (2 * (thirdQuadrant : ℂ)) = ((24 / 25 : ℝ) : ℂ) := by
+  rw [Complex.sin_two_mul, thirdQuadrant_cos, thirdQuadrant_sin]
+  norm_num
+
+theorem sqrt_ofReal {r : ℝ} (h : 0 ≤ r) : FnC.sqrt (r : ℂ) = ((√r : ℝ) : ℂ) := by
+  rw [FnC.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h]
+  norm_num
+
+/-- `ln(cos x + sin x + √sin 2x)` jumps at that point. -/
+theorem thirdQuadrant_jump {f : ℂ → ℂ} {k : ℂ} (hk : k ≠ 0) (hf : ContinuousAt f (thirdQuadrant : ℂ)) :
+    ¬ ContinuousAt (fun v => f v + k * Complex.log (Complex.cos v + Complex.sin v + FnC.sqrt (Complex.sin (2 * v))))
+      (thirdQuadrant : ℂ) := by
+  intro h
+  have hS : Complex.sin (2 * (thirdQuadrant : ℂ)) ∈ Complex.slitPlane := by
+    rw [thirdQuadrant_double, Complex.ofReal_mem_slitPlane]
+    norm_num
+  have h1 : HasStrictDerivAt FnC.sqrt (2⁻¹ * (FnC.sqrt (Complex.sin (2 * (thirdQuadrant : ℂ))))⁻¹)
+      (Complex.sin (2 * (thirdQuadrant : ℂ))) := by
+    have h2 := (hasStrictDerivAt_id (Complex.sin (2 * (thirdQuadrant : ℂ)))).cpow_const (c := 2⁻¹) hS
+    have h3 := InvCalc.complex.root _ ⟨intValue?_two_complex, Or.inl hS⟩ (Complex.slitPlane_ne_zero hS)
+    exact h2.congr_deriv (h2.hasDerivAt.unique h3)
+  have h2 : HasStrictDerivAt (fun v : ℂ => Complex.sin (2 * v)) (Complex.cos (2 * (thirdQuadrant : ℂ)) * 2) (thirdQuadrant : ℂ) :=
+    (Complex.hasStrictDerivAt_sin _).comp _ (((hasStrictDerivAt_id _).const_mul 2).congr_deriv (mul_one _))
+  have h3 := ((Complex.hasStrictDerivAt_cos (thirdQuadrant : ℂ)).fun_add (Complex.hasStrictDerivAt_sin (thirdQuadrant : ℂ))).fun_add
+    (h1.comp (thirdQuadrant : ℂ) h2)
+  have r0 : (0 : ℝ) < √(24 / 25) := Real.sqrt_pos.2 (by norm_num)
+  have r1 : √(24 / 25 : ℝ) < 1 := by rw [Real.sqrt_lt' one_pos]; norm_num
+  have e : Complex.cos (thirdQuadrant : ℂ) + Complex.sin (thirdQuadrant : ℂ) + FnC.sqrt (Complex.sin (2 * (thirdQuadrant : ℂ))) =
+      ((√(24 / 25) - 7 / 5 : ℝ) : ℂ) := by
+    rw [thirdQuadrant_double, sqrt_ofReal (by norm_num), thirdQuadrant_cos, thirdQuadrant_sin]
+    push_cast
+    ring
+  refine OSR.Rubi.S1_1_1_1.cut_of_open_argument h3 ?_ ?_ ?_ ?_
+  · rw [Complex.cos_two_mul, thirdQuadrant_double, sqrt_ofReal (by norm_num), thirdQuadrant_cos, thirdQuadrant_sin]
+    have : (√(24 / 25 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast r0.ne'
+    have h5 : (√(24 / 25 : ℝ) : ℂ) ≠ ((7 / 5 : ℝ) : ℂ) := by exact_mod_cast (by linarith : √(24 / 25 : ℝ) ≠ 7 / 5)
+    intro h6
+    field_simp at h6
+    apply h5
+    push_cast
+    linear_combination h6 / 5
+  · change (Complex.cos _ + Complex.sin _ + FnC.sqrt (Complex.sin (2 * _))).re < 0
+    rw [e, Complex.ofReal_re]
+    linarith
+  · change (Complex.cos _ + Complex.sin _ + FnC.sqrt (Complex.sin (2 * _))).im = 0
+    rw [e, Complex.ofReal_im]
+  · refine ((h.sub hf).const_mul k⁻¹).congr (.of_forall fun v => ?_)
+    simp only [Pi.sub_apply, add_sub_cancel_left, Function.comp_apply]
+    field_simp
+
+/-- `b = 1`, `d = 2`, `a = c = 0`. -/
+def complexEnv (s : String) : ℂ := if s = "b" then 1 else if s = "d" then 2 else 0
+
+theorem complexEnv_near : ∀ᶠ v : ℂ in 𝓝 (thirdQuadrant : ℂ), Complex.sin (2 * v) ∈ Complex.slitPlane :=
+  (by fun_prop : ContinuousAt (fun v : ℂ => Complex.sin (2 * v)) _).eventually_mem (Complex.isOpen_slitPlane.mem_nhds (by
+    rw [thirdQuadrant_double, Complex.ofReal_mem_slitPlane]
+    norm_num))
+
+theorem arcsin_continuous : ContinuousAt (fun v : ℂ => FnC.arcsin (Complex.cos v + -Complex.sin v)) (thirdQuadrant : ℂ) := by
+  have h : 1 - (Complex.cos (thirdQuadrant : ℂ) + -Complex.sin (thirdQuadrant : ℂ)) ^ 2 ∈ Complex.slitPlane := by
+    rw [thirdQuadrant_cos, thirdQuadrant_sin, show (1 : ℂ) - (-(3 / 5) + - -(4 / 5)) ^ 2 = ((24 / 25 : ℝ) : ℂ) by norm_num,
+      Complex.ofReal_mem_slitPlane]
+    norm_num
+  exact ContinuousAt.comp (f := fun v : ℂ => Complex.cos v + -Complex.sin v) (g := FnC.arcsin)
+    (InvCalc.complex.arcsin _ h (Complex.slitPlane_ne_zero h)).continuousAt (by fun_prop)
+
+/-- counterexample: at a = c = 0, b = 1, d = 2, x = arccos(3/5) + π, the result jumps, because
+cos x + sin x + √sin 2x = √(24/25) - 7/5 < 0 is on the branch cut of the logarithm. -/
+theorem rule24_source_counterexample_complex : ¬ rule24_source.Holds .complex := by
+  intro h
+  have h1 := (h complexEnv (by
+    intro c hc
+    simp only [rule24_source, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl <;>
+      norm_num [complexEnv, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex]) (thirdQuadrant : ℂ)
+    (complexEnv_near.mono fun v hv => by
+      have h0 := (EllipticRoot.complex .none).root_ne ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
+      replace h0 : FnC.sqrt (Complex.sin (2 * v)) ≠ 0 := h0
+      simp [rule24_source, complexEnv, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex, hv, h0])).2.continuousAt
+  refine thirdQuadrant_jump (k := 2⁻¹) (f := fun v => -2⁻¹ * FnC.arcsin (Complex.cos v + -Complex.sin v)) (by norm_num)
+    (arcsin_continuous.const_mul _) (h1.congr (.of_forall fun v => ?_))
+  simp [rule24_source, complexEnv, eval, Interp.complex, intValue?_neg_one_complex]
+  ring
+
+/-- counterexample: at a = c = 0, b = 1, d = 2, x = arccos(3/5) + π, the result jumps, because
+cos x + sin x + √sin 2x = √(24/25) - 7/5 < 0 is on the branch cut of the logarithm. -/
+theorem rule25_source_counterexample_complex : ¬ rule25_source.Holds .complex := by
+  intro h
+  have h1 := (h complexEnv (by
+    intro c hc
+    simp only [rule25_source, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl <;>
+      norm_num [complexEnv, Cond.Holds, Defined, eval, Interp.complex, intValue?_neg_one_complex]) (thirdQuadrant : ℂ)
+    (complexEnv_near.mono fun v hv => by
+      have h0 := (EllipticRoot.complex .none).root_ne ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
+      replace h0 : FnC.sqrt (Complex.sin (2 * v)) ≠ 0 := h0
+      simp [rule25_source, complexEnv, Defined, eval, Interp.complex, intValue?_neg_one_complex, intValue?_two_complex, hv, h0])).2.continuousAt
+  refine thirdQuadrant_jump (k := -2⁻¹) (f := fun v => -2⁻¹ * FnC.arcsin (Complex.cos v + -Complex.sin v)) (by norm_num)
+    (arcsin_continuous.const_mul _) (h1.congr (.of_forall fun v => ?_))
+  simp [rule25_source, complexEnv, eval, Interp.complex, intValue?_neg_one_complex]
+  ring
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem arcsin_defined {E : Ext ℂ} {a b t : ℂ} (h : (offLog E).rootDefined ((offLog E).sin (2 * a + 2 * b * t)) 2)
+    (h0 : (offLog E).sin (2 * a + 2 * b * t) ≠ 0) :
+    (offLog E).fnDefined .arcsin ((offLog E).cos (a + b * t) + -1 * (offLog E).sin (a + b * t)) := by
+  have e : 1 - ((offLog E).cos (a + b * t) + -1 * (offLog E).sin (a + b * t)) ^ 2 = (offLog E).sin (2 * a + 2 * b * t) := by
+    rw [(double_angle_values (Laws.offLog E).fn a b t).1]
+    linear_combination -(Laws.offLog E).fn.sq (a + b * t)
+  change 1 - ((offLog E).cos (a + b * t) + -1 * (offLog E).sin (a + b * t)) ^ 2 ∈ Complex.slitPlane
+  rw [e]
+  exact h.2.resolve_right h0
+
+/-- `rule24_source` over ℂ with a change: the points where cos u + sin u + √sin(c + d x) is a real number ≤ 0,
+u = a + b x, are left out (`offCutComplex`). Without it: the integrand has a value there, but the logarithm jumps. -/
+def rule24_source_off_cut_nondegenerate : CRule := {rule24_source with
+  id := rule24_source.id ++ "_off_cut_nondegenerate"
+  offCutComplex := [(.app2 .add (.app2 .add (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .root (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)))]}
+
+/-- The heads `rule24_source_off_cut_nondegenerate` uses. -/
+def rule24_source_off_cut_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule24_source_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule24_source_off_cut_nondegenerate.conditions rule24_source_off_cut_nondegenerate.body
+    rule24_source_off_cut_nondegenerate.offCutComplex :=
+  cutThin_of_varies fun env hc t hF e' he' => by
+    obtain rfl := List.mem_singleton.1 he'
+    have L := Laws.complexWith E
+    replace hc := L.conds hc
+    replace hF := hF.mono fun v hv => (L.read _ _).2.1 hv
+    simp only [rule24_source_off_cut_nondegenerate, rule24_source, Toolkit.Statements.Helpers.integrationRecovered_add, Toolkit.Statements.Helpers.integrationRecovered_mul, Toolkit.Statements.Helpers.integrationRecovered_pow, Toolkit.Statements.Helpers.integrationRecovered_root, Toolkit.Statements.Helpers.integrationRecovered_v, Toolkit.Statements.Helpers.integrationRecovered_z] at hc hF
+    read_rule at hc hF
+    obtain ⟨h1, ⟨-, h2⟩, -⟩ := hc
+    obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+    rw [hc, hd] at hF
+    refine ⟨hF.mono fun v hv => (L.read _ _).2.2 ?_, fun v => env "b" * ((Interp.complex.withExt E).cos (env "a" + env "b" * v) -
+      (Interp.complex.withExt E).sin (env "a" + env "b" * v)) *
+      ((Interp.complex.withExt E).root ((Interp.complex.withExt E).sin (2 * env "a" + 2 * env "b" * v)) 2)⁻¹ *
+      ((Interp.complex.withExt E).cos (env "a" + env "b" * v) + (Interp.complex.withExt E).sin (env "a" + env "b" * v) +
+        (Interp.complex.withExt E).root ((Interp.complex.withExt E).sin (2 * env "a" + 2 * env "b" * v)) 2), ?_⟩
+    · read_rule
+      rw [hc, hd]
+      exact hv.1
+    · filter_upwards [hF.filter_mono nhdsWithin_le_nhds, cos_sub_sin_isolated (a := env "a") L.fn b0] with v hv h3
+      obtain ⟨h4, h5⟩ := hasDerivAt_cos_add_sin_add_root L (invCalc_complexWith E) hv.1 hv.2
+      simp only [(L.read _ _).1]
+      read_rule
+      rw [hc, hd]
+      exact ⟨h5, mul_ne_zero (mul_ne_zero (mul_ne_zero b0 h3) (inv_ne_zero hv.2)) h4⟩
+
+/-- Off the branch cut of the logarithm in the result. -/
+theorem rule24_source_off_cut_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule24_source_off_cut_nondegenerate.heads rule24_source_off_cut_nondegenerate .complex := by
+  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule24_source_off_cut_nondegenerate.heads])
+    (fun E _ => rule24_source_thin E) fun E _ env hc t hF => ?_
+  simp only [rule24_source_off_cut_nondegenerate, rule24_source, Toolkit.Statements.Helpers.integrationRecovered_add, Toolkit.Statements.Helpers.integrationRecovered_mul, Toolkit.Statements.Helpers.integrationRecovered_pow, Toolkit.Statements.Helpers.integrationRecovered_root, Toolkit.Statements.Helpers.integrationRecovered_v, Toolkit.Statements.Helpers.integrationRecovered_z,
+    forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨h1, ⟨-, h2⟩, -⟩ := hc
+  obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+  rw [hc, hd] at hF ⊢
+  have L := Laws.offLog E
+  have ic : InvCalc (offLog E) := invCalc_offLog E
+  have d0 : 2 * env "b" ≠ 0 := mul_ne_zero two_ne_zero b0
+  obtain ⟨⟨h3, h4⟩, h5⟩ := hF.self_of_nhds
+  have h6 := L.of_root_ne h3 h4
+  obtain ⟨h7, h8⟩ := hasDerivAt_cos_add_sin_add_root L ic h3 h4
+  refine ⟨_, _, (((hasDerivAt_arcsin_difference L.fn ic (arcsin_defined h3 h6) h6).const_mul (-1)).mul_const (2 * env "b")⁻¹).fun_add
+    (((LogOn.offLog E).comp h8 h5).mul_const (2 * env "b")⁻¹), ?_, hF.mono fun v hv => ⟨?_, rfl⟩⟩
+  · generalize (offLog E).root ((offLog E).sin (2 * env "a" + 2 * env "b" * t)) 2 = r at *
+    generalize (offLog E).sin (env "a" + env "b" * t) = s at *
+    generalize (offLog E).cos (env "a" + env "b" * t) = k at *
+    field_simp
+    ring
+  · exact ⟨⟨arcsin_defined hv.1.1 (L.of_root_ne hv.1.1 hv.1.2), d0⟩, ⟨hv.1.1, hv.2⟩, d0⟩
+
+/-- `rule25_source` over ℂ with a change: the points where cos u + sin u + √sin(c + d x) is a real number ≤ 0,
+u = a + b x, are left out (`offCutComplex`). Without it: the integrand has a value there, but the logarithm jumps. -/
+def rule25_source_off_cut_nondegenerate : CRule := {rule25_source with
+  id := rule25_source.id ++ "_off_cut_nondegenerate"
+  offCutComplex := [(.app2 .add (.app2 .add (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.app2 .root (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)))]}
+
+/-- The heads `rule25_source_off_cut_nondegenerate` uses. -/
+def rule25_source_off_cut_nondegenerate.heads : List OSR.HeadSem := []
+
+theorem rule25_source_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule25_source_off_cut_nondegenerate.conditions rule25_source_off_cut_nondegenerate.body
+    rule25_source_off_cut_nondegenerate.offCutComplex :=
+  cutThin_of_varies fun env hc t hF e' he' => by
+    obtain rfl := List.mem_singleton.1 he'
+    have L := Laws.complexWith E
+    replace hc := L.conds hc
+    replace hF := hF.mono fun v hv => (L.read _ _).2.1 hv
+    simp only [rule25_source_off_cut_nondegenerate, rule25_source, Toolkit.Statements.Helpers.integrationRecovered_add, Toolkit.Statements.Helpers.integrationRecovered_mul, Toolkit.Statements.Helpers.integrationRecovered_pow, Toolkit.Statements.Helpers.integrationRecovered_root, Toolkit.Statements.Helpers.integrationRecovered_v, Toolkit.Statements.Helpers.integrationRecovered_z] at hc hF
+    read_rule at hc hF
+    obtain ⟨h1, ⟨-, h2⟩, -⟩ := hc
+    obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+    rw [hc, hd] at hF
+    refine ⟨hF.mono fun v hv => (L.read _ _).2.2 ?_, fun v => env "b" * ((Interp.complex.withExt E).cos (env "a" + env "b" * v) -
+      (Interp.complex.withExt E).sin (env "a" + env "b" * v)) *
+      ((Interp.complex.withExt E).root ((Interp.complex.withExt E).sin (2 * env "a" + 2 * env "b" * v)) 2)⁻¹ *
+      ((Interp.complex.withExt E).cos (env "a" + env "b" * v) + (Interp.complex.withExt E).sin (env "a" + env "b" * v) +
+        (Interp.complex.withExt E).root ((Interp.complex.withExt E).sin (2 * env "a" + 2 * env "b" * v)) 2), ?_⟩
+    · read_rule
+      rw [hc, hd]
+      exact hv.1
+    · filter_upwards [hF.filter_mono nhdsWithin_le_nhds, cos_sub_sin_isolated (a := env "a") L.fn b0] with v hv h3
+      obtain ⟨h4, h5⟩ := hasDerivAt_cos_add_sin_add_root L (invCalc_complexWith E) hv.1 hv.2
+      simp only [(L.read _ _).1]
+      read_rule
+      rw [hc, hd]
+      exact ⟨h5, mul_ne_zero (mul_ne_zero (mul_ne_zero b0 h3) (inv_ne_zero hv.2)) h4⟩
+
+/-- Off the branch cut of the logarithm in the result. -/
+theorem rule25_source_off_cut_nondegenerate_v2fractional_complex :
+    CRule.HoldsFX rule25_source_off_cut_nondegenerate.heads rule25_source_off_cut_nondegenerate .complex := by
+  refine holdsFX_offCut_near (by decide) (by simp [Supported, rule25_source_off_cut_nondegenerate.heads])
+    (fun E _ => rule25_source_thin E) fun E _ env hc t hF => ?_
+  simp only [rule25_source_off_cut_nondegenerate, rule25_source, Toolkit.Statements.Helpers.integrationRecovered_add, Toolkit.Statements.Helpers.integrationRecovered_mul, Toolkit.Statements.Helpers.integrationRecovered_pow, Toolkit.Statements.Helpers.integrationRecovered_root, Toolkit.Statements.Helpers.integrationRecovered_v, Toolkit.Statements.Helpers.integrationRecovered_z,
+    forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨h1, ⟨-, h2⟩, -⟩ := hc
+  obtain ⟨b0, hc, hd⟩ := double_angle h1 h2
+  rw [hc, hd] at hF ⊢
+  have L := Laws.offLog E
+  have ic : InvCalc (offLog E) := invCalc_offLog E
+  have d0 : 2 * env "b" ≠ 0 := mul_ne_zero two_ne_zero b0
+  obtain ⟨⟨h3, h4⟩, h5⟩ := hF.self_of_nhds
+  have h6 := L.of_root_ne h3 h4
+  obtain ⟨h7, h8⟩ := hasDerivAt_cos_add_sin_add_root L ic h3 h4
+  refine ⟨_, _, (((hasDerivAt_arcsin_difference L.fn ic (arcsin_defined h3 h6) h6).const_mul (-1)).mul_const (2 * env "b")⁻¹).fun_add
+    ((((LogOn.offLog E).comp h8 h5).const_mul (-1)).mul_const (2 * env "b")⁻¹), ?_, hF.mono fun v hv => ⟨?_, rfl⟩⟩
+  · generalize (offLog E).root ((offLog E).sin (2 * env "a" + 2 * env "b" * t)) 2 = r at *
+    generalize (offLog E).sin (env "a" + env "b" * t) = s at *
+    generalize (offLog E).cos (env "a" + env "b" * t) = k at *
+    field_simp
+    ring
+  · exact ⟨⟨arcsin_defined hv.1.1 (L.of_root_ne hv.1.1 hv.1.2), d0⟩, ⟨hv.1.1, hv.2⟩, d0⟩
 
 end
 
