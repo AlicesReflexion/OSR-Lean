@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `d4808c2c`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `4221cc65`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -387,9 +387,6 @@ Generated from the status at `d4808c2c`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_3_4.Proofs6](units/C7.S7_3_4.Proofs6.md) | 7.3.4 u (a+b arctanh(c x))^p | 12 | 1 / 7 / 4 | csp256 |
 | [C7.S7_3_4.Proofs7](units/C7.S7_3_4.Proofs7.md) | 7.3.4 u (a+b arctanh(c x))^p | 5 | 0 / 1 / 4 | csp256 |
 | [C7.S7_3_5.Proofs](units/C7.S7_3_5.Proofs.md) | 7.3.5 u (a+b arctanh(c+d x))^p | 7 | 2 / 4 / 1 | open |
-| [C7.S7_3_7.Proofs1](units/C7.S7_3_7.Proofs1.md) | 7.3.7 Miscellaneous inverse hyperbolic tangent | 8 | 6 / 2 / 0 | open |
-| [C7.S7_3_7.Proofs2](units/C7.S7_3_7.Proofs2.md) | 7.3.7 Miscellaneous inverse hyperbolic tangent | 24 | 12 / 4 / 8 | open |
-| [C7.S7_3_7.Proofs3](units/C7.S7_3_7.Proofs3.md) | 7.3.7 Miscellaneous inverse hyperbolic tangent | 16 | 4 / 4 / 8 | open |
 | [C7.S7_5_1.Proofs1](units/C7.S7_5_1.Proofs1.md) | 7.5.1 u (a+b arcsech(c x))^n | 17 | 1 / 13 / 3 | open |
 | [C7.S7_5_1.Proofs2](units/C7.S7_5_1.Proofs2.md) | 7.5.1 u (a+b arcsech(c x))^n | 6 | 0 / 6 / 0 | open |
 | [C7.S7_5_1.Proofs3](units/C7.S7_5_1.Proofs3.md) | 7.5.1 u (a+b arcsech(c x))^n | 6 | 0 / 4 / 2 | open |
