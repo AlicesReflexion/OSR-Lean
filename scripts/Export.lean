@@ -1,5 +1,6 @@
 import OSR.Generated.All
 import OSRExport.Discovery
+import OSRExport.StandardForm
 
 /-!
 # Export and audit
@@ -871,9 +872,9 @@ def offCutComplexSymbol : OMSymbol := ⟨"osr1", "off_cut_complex"⟩
 
 /-- The symbols of an exported rule: its own, `osr1#away_from_zeros` if it leaves out points, and
 `osr1#off_cut_real` (or `osr1#off_cut_real_thin`) and `osr1#off_cut_complex` if it leaves out branch
-cuts. -/
+cuts, and `interval1#integer_interval` for the range of a sum. -/
 def exportedSymbols (r : Calculus.CRule) (thin : Bool) : List OMSymbol :=
-  r.symbols ++ (if r.excluded.isEmpty then [] else [awayFromZerosSymbol]) ++
+  OSRExport.standardSymbols r.symbols ++ (if r.excluded.isEmpty then [] else [awayFromZerosSymbol]) ++
     (if r.offCutReal.isEmpty then [] else [offCutRealSymbolOf thin]) ++
     if r.offCutComplex.isEmpty then [] else [offCutComplexSymbol]
 
@@ -896,6 +897,10 @@ def tableEntry? (s : OMSymbol) : Option SymbolEntry :=
     some { symbol := s, arity := 1, interpretations := [],
            fragment := "a condition on the use over the complex numbers: near the point the function \
              argument is defined and neither 0 nor a negative real number" }
+  else if s == OSRExport.integerIntervalSymbol then
+    some { symbol := s, arity := 2, interpretations := [],
+           fragment := "the range of a sum: the integers k with a ≤ k ≤ b, as in the FMP of the CD; b may be a \
+             rational number that is not an integer, and there is no such k if b < a" }
   else Registry.lookup s
 
 def offCutJson (r : Calculus.CRule) (thin : Bool) : List Json :=
@@ -960,10 +965,10 @@ def calcRuleJson (b : BuildInfo) (e : Calculus.CEntry) (vs : List Verification)
       r.result.vars.filter (· ∉ r.holes) ++ (r.integrals.map (·.2.vars)).flatten ++
         (r.substs.map (·.2.vars)).flatten)).eraseDups.map
       omv).toArray),
-    ("pattern", r.patternOM.toJson),
-    ("replacement", r.replacementOM.toJson),
-    ("conditions", Json.arr (r.conditions.map condJson ++ r.excluded.map (awayJson r.x) ++
-      offCutJson r thin).toArray),
+    ("pattern", OSRExport.standardForm r.patternOM.toJson),
+    ("replacement", OSRExport.standardForm r.replacementOM.toJson),
+    ("conditions", OSRExport.standardForm (Json.arr (r.conditions.map condJson ++
+      r.excluded.map (awayJson r.x) ++ offCutJson r thin).toArray)),
     ("orientation", jstr "forward"),
     ("applicability", jstr "defined_pattern"),
     ("profiles", jstrs ["default"]),
@@ -1114,8 +1119,8 @@ def calcCaseJson (name : String) (t : Calculus.CTerm) (res : Option (String × C
   Json.mkObj [
     ("id", jstr s!"default/{name}"),
     ("profile", jstr "default"),
-    ("input", t.toOM.toJson),
-    ("expected", ((res.map (·.2)).getD t).toOM.toJson),
+    ("input", OSRExport.standardForm t.toOM.toJson),
+    ("expected", OSRExport.standardForm ((res.map (·.2)).getD t).toOM.toJson),
     ("trace", Json.arr ((res.map fun (id, _) => #[jstr id]).getD #[])),
     ("normal", toJson true)]
 
@@ -1281,8 +1286,12 @@ def symbolTable (rules : List Calculus.CRule) (syms : List OMSymbol) : MetaM (Li
   let mut arities : Std.HashMap OMSymbol Nat := {}
   for r in rules do
     unless r.headSymbols.isEmpty do
-      arities := addArities arities (Json.arr
-        (#[r.patternOM.toJson, r.replacementOM.toJson] ++ (r.conditions.map condJson).toArray))
+      let j := Json.arr (#[r.patternOM.toJson, r.replacementOM.toJson] ++
+        ((r.conditions.map condJson) ++ r.excluded.map (awayJson r.x) ++ offCutJson r false).toArray)
+      let std := OSRExport.standardForm j
+      unless OSRExport.ruleForm std == j do
+        throwError "{r.id}: the exported form of a sum or a derivative does not give the rule back"
+      arities := addArities arities std
   syms.mapM fun s => do
     if let some e := tableEntry? s then return e
     match heads.filter (·.1 == s) with

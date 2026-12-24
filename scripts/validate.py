@@ -62,6 +62,33 @@ def bad_pfq(doc: dict) -> list[str]:
     return sorted(set(bad))
 
 
+def symbol(x) -> tuple | None:
+    return (x.get("cd"), x.get("name")) if isinstance(x, dict) and x.get("kind") == "OMS" else None
+
+
+def bad_operators(doc: dict) -> list[str]:
+    """The rules with an `arith1#sum` or a `calculus1#diff` that does not have the form of the content
+    dictionaries: `sum(integer_interval(a, b), λk. u)`, and `diff(λx. u)` with this one argument."""
+    bad = set()
+    for rule in doc.get("rules", []):
+        stack = [rule["pattern"], rule["replacement"], rule["conditions"]]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                f, args = symbol(x.get("applicant")), x.get("arguments") or []
+                kinds = [a.get("kind") for a in args]
+                if f == ("arith1", "sum") and not (
+                        len(args) == 2 and kinds[1] == "OMBIND" and len(args[0].get("arguments") or []) == 2
+                        and symbol(args[0].get("applicant")) == ("interval1", "integer_interval")):
+                    bad.add(rule["id"])
+                if f == ("calculus1", "diff") and kinds != ["OMBIND"]:
+                    bad.add(rule["id"])
+                stack.extend(x.values())
+    return sorted(bad)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__, file=sys.stderr)
@@ -91,7 +118,10 @@ def main(argv: list[str]) -> int:
         pfq = [] if errors else bad_pfq(doc)
         for rule in pfq:
             print(f"{path}: {rule}: the parameter count of rubi1#HypergeometricPFQ is not a literal in range")
-        failed = bool(errors or missing or pfq)
+        operators = [] if errors else bad_operators(doc)
+        for rule in operators:
+            print(f"{path}: {rule}: arith1#sum or calculus1#diff does not have the form of its content dictionary")
+        failed = bool(errors or missing or pfq or operators)
         bad += failed
         print(f"{path}: {'INVALID' if failed else 'ok'} ({time.monotonic() - start:.2f} s)")
     return 1 if bad else 0

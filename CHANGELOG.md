@@ -26,8 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`scripts/check_definitions.py`, `data/definition-checks.tsv`). `relation1#gt` and `relation1#geq` over ℂ and
   `osr1#defined` are settled as conventions of OSR, and the export says so. Rules that use only settled symbols are now
   certified. This is this project's own check, not a review by others. Still provisional: `arctan` and `EllipticPi` over ℂ, `Atan2`,
-  `arith1#gcd`, `arith1#sum`, and `calculus1#diff` as a head.
+  and `arith1#gcd`.
 - The schema says what the assurance levels of a symbol mean.
+- Export `arith1#sum` and `calculus1#diff` in the form of their content dictionaries: `sum(integer_interval(a, b), λk. u)`
+  instead of `sum(λk. u, a, b)`, and `diff(λx. u)(t)` instead of `diff(λx. u, t)` (`OSRExport/StandardForm.lean`). The
+  exporter checks that the exported form of each rule gives the rule back, and `scripts/validate.py` refuses the old
+  forms. With that, the meaning of the two symbols is settled. A reader of the old forms must be changed.
 - The exporter reports a domain without proof or counterexample as unproved
   whenever the registry interprets every symbol of the rule there, and as
   unsupported otherwise (`Export.openStatus`); before, an explicit `unproved`
