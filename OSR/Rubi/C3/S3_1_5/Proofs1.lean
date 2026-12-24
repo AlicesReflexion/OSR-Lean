@@ -1252,14 +1252,3 @@ theorem OSR.Rubi.S3_1_5.rule15_real : OSR.Rubi.S3_1_5.rule15.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_5.rule15_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_1_5.rule15, OSR.Rubi.S3_1_5.rule15_nondegenerate]) (by simp)
     OSR.Rubi.S3_1_5.rule15_nondegenerate_real
-
-theorem OSR.Rubi.S3_1_5.rule37_fractional_real : OSR.Rubi.S3_1_5.rule37.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_5.rule37_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_1_5.rule37, OSR.Rubi.S3_1_5.rule37_nondegenerate, OSR.Toolkit.rubi315r27Nondeg]) (by simp)
-    OSR.Rubi.S3_1_5.rule37_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_1_5.rule37_real : OSR.Rubi.S3_1_5.rule37.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_5.rule37_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_1_5.rule37, OSR.Rubi.S3_1_5.rule37_nondegenerate, OSR.Toolkit.rubi315r27Nondeg]) (by simp)
-    OSR.Rubi.S3_1_5.rule37_nondegenerate_real
-

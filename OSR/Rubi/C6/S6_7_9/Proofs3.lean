@@ -229,11 +229,6 @@ theorem rule56_complex : rule56.Holds .complex := by
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
@@ -246,45 +241,9 @@ theorem formula71 (a b z : ℝ) : (2*a+ -b)+b*Real.cosh (2*z) = 2*(a+b*(Real.sin
   rw [Real.cosh_two_mul]
   linear_combination b*(Real.cosh_sq_sub_sinh_sq z)
 
-theorem rule73_source_real : rule73_source.Holds .real := by
-  apply Toolkit.residualScale rule73_source.body (rule73_source.integrals[0]!).2 (Toolkit.sourceDoubleAngles_coefficient rule73_source.result) (by decide)
-  intro env guards t source
-  have gm := guards _ (show rule73_source.conditions[1]! ∈ rule73_source.conditions by simp [rule73_source])
-  have gn := guards _ (show rule73_source.conditions[3]! ∈ rule73_source.conditions by simp [rule73_source])
-  normalise [rule73_source,Cond.Holds, Defined, eval, Interp.real] at gm gn
-  obtain ⟨j,hj⟩ := gm
-  obtain ⟨k,hk⟩ := gn
-  have dbl (w : ℝ) : 2*env "c" + 2*env "d"*w = 2*(env "c"+env "d"*w) := by ring
-  have htwo : (2:ℝ)^k ≠ 0 := zpow_ne_zero _ (by norm_num)
-  refine ⟨?_,?_,?_⟩
-  · normalise [rule73_source,Toolkit.sourceDoubleAngles_coefficient,Defined,eval,Interp.real,hk,htwo]
-  · filter_upwards [source] with w hw
-    normalise [rule73_source,Defined,eval,Interp.real,hj,hk,dbl,formula71] at hw ⊢
-    tauto
-  · normalise [rule73_source,Toolkit.sourceDoubleAngles_coefficient,eval,Interp.real,hj,hk,dbl,formula71,mul_zpow]
-    field_simp [htwo]
-
 theorem formula72 (a b z : ℝ) : (2*a+b)+b*Real.cosh (2*z) = 2*(a+b*(Real.cosh z)^2) := by
   rw [Real.cosh_two_mul]
   linear_combination -b*(Real.cosh_sq_sub_sinh_sq z)
-
-theorem rule74_source_real : rule74_source.Holds .real := by
-  apply Toolkit.residualScale rule74_source.body (rule74_source.integrals[0]!).2 (Toolkit.sourceDoubleAngles_coefficient rule74_source.result) (by decide)
-  intro env guards t source
-  have gm := guards _ (show rule74_source.conditions[1]! ∈ rule74_source.conditions by simp [rule74_source])
-  have gn := guards _ (show rule74_source.conditions[3]! ∈ rule74_source.conditions by simp [rule74_source])
-  normalise [rule74_source,Cond.Holds, Defined, eval, Interp.real] at gm gn
-  obtain ⟨j,hj⟩ := gm
-  obtain ⟨k,hk⟩ := gn
-  have dbl (w : ℝ) : 2*env "c" + 2*env "d"*w = 2*(env "c"+env "d"*w) := by ring
-  have htwo : (2:ℝ)^k ≠ 0 := zpow_ne_zero _ (by norm_num)
-  refine ⟨?_,?_,?_⟩
-  · normalise [rule74_source,Toolkit.sourceDoubleAngles_coefficient,Defined,eval,Interp.real,hk,htwo]
-  · filter_upwards [source] with w hw
-    normalise [rule74_source,Defined,eval,Interp.real,hj,hk,dbl,formula72] at hw ⊢
-    tauto
-  · normalise [rule74_source,Toolkit.sourceDoubleAngles_coefficient,eval,Interp.real,hj,hk,dbl,formula72,mul_zpow]
-    field_simp [htwo]
 
 end
 
@@ -445,15 +404,6 @@ theorem rule75_complex : rule75.Holds .complex := by
 end
 
 section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
@@ -600,13 +550,3 @@ end
 end OSR.Rubi.S6_7_9
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S6_7_9.rule51_real : OSR.Rubi.S6_7_9.rule51.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule51_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule51, OSR.Rubi.S6_7_9.rule51_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule51_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_9.rule52_real : OSR.Rubi.S6_7_9.rule52.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_9.rule52_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S6_7_9.rule52, OSR.Rubi.S6_7_9.rule52_nondegenerate]) (by simp)
-    OSR.Rubi.S6_7_9.rule52_nondegenerate_real

@@ -211,10 +211,7 @@ def rule6 : CRule where
   integrals := [("I1", (.pow (.var "F") (.app2 .add (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.pow (.var "d") (.int (-1)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.var "g")) (.pow (.var "x") (.int 2))) (.pow (.var "d") (.int (-1)))))))]
   substs := [("I1", (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))]
   independent := ["F", "g", "e", "f", "c", "d"]
-  conditions := [.ne (.var "g") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "F") (.int 1)]
+  conditions := [.ne (.var "d") (.int 0)]
   priority := 203295
   description := "RUBI 2.1 #5"
   provenance := migrated "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:5" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#5"

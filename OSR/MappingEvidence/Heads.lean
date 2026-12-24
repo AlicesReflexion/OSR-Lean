@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.Binomial
 public import OSR.Heads.Comparison
+public import OSR.Heads.DomainConditions
 public import OSR.Heads.EulerGamma
 public import OSR.Heads.Gamma
 public import OSR.Heads.ImaginaryUnit
@@ -101,5 +102,21 @@ theorem nonconstant_id (𝕜 : Type) [RCLike 𝕜] (t : 𝕜) : ¬∀ᶠ v in �
   obtain ⟨v, h1, h2⟩ := ((h.filter_mono nhdsWithin_le_nhds).and
     (self_mem_nhdsWithin : {t}ᶜ ∈ 𝓝[≠] t)).exists
   exact h2 h1
+
+/-- What a predicate of functions of `x` says. -/
+def Holds {𝕜 : Type} (m : Meaning 𝕜) (fs : List (PFun 𝕜)) : Prop :=
+  match m with
+  | .predicate p => p fs []
+  | _ => False
+
+/-- `osr1#defined_near[u, y]` holds if `u` is defined everywhere. -/
+theorem definedNear_total {𝕜 : Type} [RCLike 𝕜] {u : PFun 𝕜} (hu : ∀ t, u.dom t) (y : PFun 𝕜) :
+    Holds definedNearMeaning [u, y] :=
+  fun _ _ => .of_forall hu
+
+/-- `osr1#open_domain[u]` implies `osr1#defined_near[u, y]`, also where the derivative of `y` is 0. -/
+theorem openDomain_definedNear {𝕜 : Type} [RCLike 𝕜] {u : PFun 𝕜} (hu : Holds openDomainMeaning [u])
+    (y : PFun 𝕜) : Holds definedNearMeaning [u, y] :=
+  fun _ h => hu _ h.self_of_nhds.2
 
 end OSR.MappingEvidence

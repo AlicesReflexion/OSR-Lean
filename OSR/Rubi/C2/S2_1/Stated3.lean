@@ -25,10 +25,11 @@ def rule4 : CRule where
   body := (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.pow (.var "d") (.int (-1))))))) (.pow (.var "d") (.int (-1)))) (.head ⟨"rubi1", "ExpIntegralEi"⟩ (.args [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.var "g")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .ln (.var "F"))) (.pow (.var "d") (.int (-1))))])))
   independent := ["F", "g", "e", "f", "c", "d"]
-  conditions := [.ne (.var "g") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "f") (.int 0),
-    .ne (.var "d") (.int 0),
+    .ne (.var "g") (.int 0),
     .ne (.var "F") (.int 1)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.var "g")) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .ln (.var "F"))) (.pow (.var "d") (.int (-1))))]
   priority := 203293
   description := "RUBI 2.1 #3"
   provenance := migrated "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:3" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#3"
@@ -84,12 +85,12 @@ def rule7 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.pow (.var "d") (.int (-1)))))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "g")) (.app1 .ln (.var "F"))) (.pow (.var "d") (.int (-1)))) (.app2 .add (.fn "k" (.args [(.var "m")])) (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "g")) (.app1 .ln (.var "F"))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.pow (.var "d") (.int (-1)))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.int (-1)))) (.head ⟨"rubi1", "Gamma"⟩ (.args [(.app2 .add (.var "m") (.int 1)), (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "g")) (.app1 .ln (.var "F"))) (.pow (.var "d") (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))])))
   independent := ["c", "d", "m", "F", "g", "e", "f"]
-  conditions := [.nint (.var "m"),
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
     .ne (.var "d") (.int 0),
-    .ne (.var "g") (.int 0),
     .ne (.var "f") (.int 0),
-    .ne (.var "F") (.int 1),
-    .int (.fn "k" (.args [(.var "m")]))]
+    .ne (.var "g") (.int 0),
+    .ne (.var "F") (.int 1)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "g")) (.app1 .ln (.var "F"))) (.pow (.var "d") (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
   priority := 203296
   description := "RUBI 2.1 #6"
   provenance := migrated "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:6" "2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p.m#6"

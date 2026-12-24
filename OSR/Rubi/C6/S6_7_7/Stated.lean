@@ -428,14 +428,8 @@ def rule25 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .cosh (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "g")) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "f") (.int 2)) (.pow (.var "g") (.int 2))) (.int 0),
-    .int (.var "n"),
-    .gt (.int 0) (.var "n"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
     .ne (.var "g") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .int (.var "n")]
   priority := 206819
   description := "RUBI 6.7.7 #23"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:23" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#23"
@@ -449,16 +443,15 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .cosh (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "g")) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "f") (.int 2)) (.pow (.var "g") (.int 2))) (.int 0),
-    .nint (.var "n"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
     .ne (.var "g") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app1 .cosh (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "g")) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1))))))]
   priority := 206822
   description := "RUBI 6.7.7 #26"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:26" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#26"
+
+/-- The heads `rule28` uses, with their registered meanings. -/
+noncomputable def rule28.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.7 #28 -/
 def rule30 : CRule where
@@ -487,17 +480,9 @@ def rule31 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .tanh (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "g")) (.int (-1)))))) (.var "m"))))]
   independent := ["F", "c", "a", "b", "d", "e", "m", "f", "g", "n"]
   conditions := [.eq (.app2 .add (.pow (.var "f") (.int 2)) (.pow (.var "g") (.int 2))) (.int 0),
-    .int (.var "m"),
-    .int (.var "n"),
-    .eq (.app2 .add (.var "m") (.var "n")) (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "f") (.int 0),
     .ne (.var "g") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .int (.var "m"),
+    .eq (.app2 .add (.var "m") (.var "n")) (.int 0)]
   priority := 206825
   description := "RUBI 6.7.7 #29"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:29" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#29"

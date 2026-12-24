@@ -96,13 +96,15 @@ def rule6 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .mul (.var "x") (.pow (.var "n") (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
   independent := ["a", "b", "c", "n", "p"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 19323
   description := "RUBI 3.1.1 #6"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:6" "3 Logarithms/3.1.1 (a+b log(c x^n))^p.m#6"
+
+/-- The heads `rule6` uses, with their registered meanings. -/
+noncomputable def rule6.heads : List OSR.HeadSem := []
 
 end
 
@@ -148,14 +150,16 @@ def rule5 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .mul (.var "x") (.pow (.var "n") (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))))]
   substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
   independent := ["a", "b", "c", "n", "p"]
-  conditions := [.int (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))),
-    .ne (.var "b") (.int 0),
+  conditions := [.int (.pow (.var "n") (.int (-1))),
     .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 203436
   description := "RUBI 3.1.1 #5"
   provenance := migrated "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:5" "3 Logarithms/3.1.1 (a+b log(c x^n))^p.m#5"
+
+/-- The heads `rule5` uses, with their registered meanings. -/
+noncomputable def rule5.heads : List OSR.HeadSem := []
 
 end
 

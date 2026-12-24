@@ -166,9 +166,9 @@ integration.source_5_3_7_r59	real	The conditions say (c - d)^2 = -1 (written wit
 integration.rubi_5_3_7_r60	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
 integration.source_5_3_7_r61	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
 integration.rubi_5_3_7_r62	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.rubi_6_7_7_r23	real	The conditions say f^2 + g^2 = 0 and f is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_6_7_7_r26	real	The conditions say f^2 + g^2 = 0 and f is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_6_7_7_r29	real	The conditions say f^2 + g^2 = 0 and f is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_6_7_7_r23	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_6_7_7_r26	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi_6_7_7_r29	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_6_7_7_r32	real	The conditions say f^2 + g^2 = 0, so f = g = 0, and the integrand divides by f + g*sinh(d + e*x), which is then 0.
 integration.source_6_7_9_r3	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_6_7_9_r7	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.

@@ -114,6 +114,7 @@ public import OSR.Rubi.C6.S6_3_12.Proofs
 public import OSR.Rubi.C6.S6_7_6.Proofs1_5
 public import OSR.Rubi.C6.S6_7_7.Proofs2
 public import OSR.Rubi.C6.S6_7_8.Proofs1
+public import OSR.Rubi.C6.S6_7_9.Proofs11
 public import OSR.Rubi.C6.S6_7_9.Proofs2
 public import OSR.Rubi.C6.S6_7_9.Proofs3
 public import OSR.Rubi.C6.S6_7_9.Proofs4
@@ -3512,22 +3513,22 @@ def integrationLp36_evidence : List integrationLp36_Evidence := [
     counterexamples := [],
     findings := ["counterexample: over ℝ, at x=1 with n=1, a=1, d=1, other parameters 0. The source conditions hold and the integrand is defined near x=1. The residual integrand is undefined at arccos(0) = π/2 (Lean theorem OSR.SourceArc.rubi514r6_refuted_real)."] },
   { id := "integration.source_6_7_9_r46",
-    proofs := [(.real, ``Rubi.S6_7_9.rule46_source_real)],
+    proofs := [(.real, ``Rubi.S6_7_9.rule46_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceIdentities.rubi_6_7_9_r46_real)."] },
   { id := "integration.source_6_7_9_r47",
-    proofs := [(.real, ``Rubi.S6_7_9.rule47_source_real)],
+    proofs := [(.real, ``Rubi.S6_7_9.rule47_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceIdentities.rubi_6_7_9_r47_real)."] },
   { id := "integration.source_6_7_9_r71",
-    proofs := [(.real, ``Rubi.S6_7_9.rule73_source_real)],
+    proofs := [(.real, ``Rubi.S6_7_9.rule73_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceDoubleAngles.rubi_6_7_9_r71_real)."] },
   { id := "integration.source_6_7_9_r72",
-    proofs := [(.real, ``Rubi.S6_7_9.rule74_source_real)],
+    proofs := [(.real, ``Rubi.S6_7_9.rule74_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceDoubleAngles.rubi_6_7_9_r72_real)."] },
   { id := "integration.source_6_7_9_r74",
-    proofs := [(.real, ``Rubi.S6_7_9.rule76_source_real)],
+    proofs := [(.real, ``Rubi.S6_7_9.rule76_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceHyperbolicPoles.rubi_6_7_9_r74_real)."] },
   { id := "integration.source_6_7_9_r77",
-    proofs := [(.real, ``Rubi.S6_7_9.rule79_source_real)],
+    proofs := [(.real, ``Rubi.S6_7_9.rule79_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceHyperbolicPoles.rubi_6_7_9_r77_real)."] },
   { id := "integration.source_7_2_3_r3",
     counterexamples := [],

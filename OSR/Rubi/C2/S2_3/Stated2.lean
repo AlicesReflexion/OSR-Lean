@@ -121,12 +121,8 @@ def rule19 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")) (.app1 .ln (.var "F"))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app1 .ln (.var "F"))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))))]
   independent := ["c", "d", "m", "F", "a", "b", "n"]
-  conditions := [.int (.app2 .mul (.int 2) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0),
-    .gt (.int 5) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .nrat (.var "m"),
+  conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "F") (.int 1)]
   priority := 203329
@@ -144,14 +140,9 @@ def rule21 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.app1 .ln (.var "F"))) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.var "n"))) (.pow (.var "F") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n")))))))]
   independent := ["c", "d", "m", "F", "a", "b", "n"]
-  conditions := [.int (.app2 .mul (.int 2) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
-    .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int (-4)),
-    .gt (.int 5) (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .nrat (.var "m"),
-    .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+  conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "m") (.int (-1)),
+    .defined (.app1 .ln (.var "F"))]
   priority := 203331
   description := "RUBI 2.3 #19"
   provenance := migrated "rubi:2 Exponentials/2.3 Miscellaneous exponentials:19" "2 Exponentials/2.3 Miscellaneous exponentials.m#19"
@@ -330,9 +321,7 @@ def rule107 : CRule where
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args []),
     .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))))]) (.args [])),
-    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.app2 .mul (.fn "w" (.args [(.var "x")])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))))]) (.args []))]))), (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])))) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args []))])))]) (.args []),
-    .ne (.var "n") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.app2 .mul (.fn "w" (.args [(.var "x")])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))))]) (.args []))]))), (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.var "F")) (.fn "v" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .add (.var "n") (.int 1)) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")])))) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "w" (.args [(.var "x")]))]) (.args []))])))]) (.args [])]
   priority := 203414
   description := "RUBI 2.3 #106"
   provenance := migratedList "rubi:2 Exponentials/2.3 Miscellaneous exponentials:106" "2 Exponentials/2.3 Miscellaneous exponentials.m#106"

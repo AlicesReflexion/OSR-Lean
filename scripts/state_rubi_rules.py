@@ -331,6 +331,9 @@ _LN_BODIES = [
       f"rubi@{RELEASE}:3 Logarithms/3.5 Miscellaneous logarithms.m:3"]),
     ([f"Add[a, Multiply[b, Power[Power[F, Multiply[e, {_CDX}]], n]]]"],
      [f"rubi@{RELEASE}:2 Exponentials/2.3 Miscellaneous exponentials.m:95"]),
+    (["Multiply[d, x]"], [f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}" for n in (6, 7)]
+     + [f"rubi@{RELEASE}:2 Exponentials/2.3 Miscellaneous exponentials.m:{n}" for n in (7, 8)]),
+    ([_LN_LINEAR], [f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}" for n in (69, 70, 73, 75)]),
     (["Multiply[b, x]"], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
                           for n in (47, 48, 49, 50)]),
     ([_CXN], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
@@ -570,6 +573,22 @@ _W_NO_VALUE = " The result has no value there, so the exclusion is necessary."
 _LN_JUMPS = " It jumps by 2 pi i there, so the exclusion is necessary."
 _W_EI = ("the result contains ExpIntegralEi[{0}] with W = {1}, which has no value over C where its argument is a "
          "negative real number, although the integrand has a value there.")
+_W_EXPEI = ("the result contains ExpIntegralEi[z] with z = {}, which has no value over C where z is a negative real "
+            "number, although the integrand has a value there.")
+_W_2F1 = ("the result contains Hypergeometric2F1 of z = -b F^(e (c + d x))/a, which has no value over C where 1 - z is a "
+          "negative real number or 0 (unless the first parameter is 0, -1, -2, ...), although the integrand can have a value there.")
+_W_LINEAR = "Multiply[f, g, Add[c, Multiply[d, x]], Log[F], Power[d, -1]]"
+_W_LINEAR_NEG = "Multiply[-1, f, g, Log[F], Power[d, -1], Add[c, Multiply[d, x]]]"
+_W_POWER = "Multiply[b, Power[Add[c, Multiply[d, x]], n], Log[F]]"
+_W_POWER_NEG = "Multiply[-1, b, Power[Add[c, Multiply[d, x]], n], Log[F]]"
+_W_SQUARE = "Multiply[Power[Add[b, Multiply[2, c, x]], 2], Log[F], Power[Multiply[4, c], -1]]"
+_W_NESTED_NEG = "Multiply[-1, d, Power[Multiply[c, Power[Add[a, Multiply[b, x]], n]], m], Log[F]]"
+_W_LN_PARTS = ("the result contains the logarithm of {}, which jumps by 2 pi i where that is a negative real number, "
+               "although the integrand has a value there. The logarithm of the integrand jumps on its own cut.")
+_W_LN_PARTS_X = ("the result contains the logarithm of d + e x, which jumps by 2 pi i where that is a negative real number, "
+                 "although the integrand has a value there.")
+_TWO_FACTORS = ("the result contains a power of 1 + e1 e2 x^2/(d1 d2), which is not continuous over C where that is a negative "
+                "real number (unless the exponent is an integer), although the integrand can have a value there.")
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -792,6 +811,7 @@ BRANCH_CUTS = {
             (10, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
             (21, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
             (22, ["Add[1, Multiply[-1, Exp[Multiply[-2, Add[d, Multiply[e, x]]]]]]"]),
+            (26, ["Cosh[Add[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[-1, f, Pi], Power[Multiply[4, g], -1]]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
             (27, ["Cosh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n", _NO_POWER, (
@@ -1344,6 +1364,55 @@ BRANCH_CUTS = {
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_ARCTAN_BODIES for rule in rules},
+    **{f"{r}:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p{m}:1":
+       (*[["Add[1, Multiply[Multiply[b, Power[Power[F, Multiply[g, Add[e, Multiply[f, x]]]], n]], Power[a, -1]]]"]] * 2,
+        "the result contains the logarithm of 1 + b (F^(g (e + f x)))^n/a, which has no value over R and is not continuous "
+        "over C where that is a negative real number, although the integrand has a value there.")
+       for r, m in (("rubi", ""), (f"rubi@{RELEASE}", ".m"))},
+    **{f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}": ([], [_LN_LINEAR, "Add[d, Multiply[e, x]]"],
+        "the integrand contains a logarithm and the result a power of d + e x, which are not continuous over C where the "
+        "argument or the base is a negative real number.") for n in (74, 76)},
+    **{r: ([], ["Add[d, Multiply[e, x]]"],
+        "the result contains the power k m of d + e x, which has no value over C where d + e x is a negative real number, "
+        "unless the exponent is an integer, although the integrand can have a value there.", _NO_POWER) for r in (
+            "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:14",
+            "rubi:2 Exponentials/2.3 Miscellaneous exponentials:107")},
+    **{f"{r}:2 Exponentials/{sec}:{n}": ([], [cut], why.format(z)) for r, sec, n, cut, why, z in (
+        ("rubi", "2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p", 3, _W_LINEAR, _W_EXPEI, "f g (c + d x) ln(F)/d"),
+        ("rubi", "2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p", 6, _W_LINEAR_NEG, _W_GAMMA, "-f g (c + d x) ln(F)/d"),
+        ("rubi", "2.3 Miscellaneous exponentials", 12, _W_POWER_NEG, _W_GAMMA, "-b (c + d x)^n ln(F)"),
+        ("rubi", "2.3 Miscellaneous exponentials", 14, _W_POWER, _W_EXPEI, "b (c + d x)^n ln(F)"),
+        ("rubi", "2.3 Miscellaneous exponentials", 21, _W_POWER_NEG, _W_GAMMA, "-b (c + d x)^n ln(F)"),
+        ("rubi", "2.3 Miscellaneous exponentials", 41, _W_SQUARE, _W_EXPEI, "(b + 2 c x)^2 ln(F)/(4 c)"),
+        (f"rubi@{RELEASE}", "2.3 Miscellaneous exponentials.m", 99, _W_NESTED_NEG, _W_GAMMA,
+         "-d (c (a + b x)^n)^m ln(F)"))},
+    **{f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}":
+       ([], ["Add[1, Multiply[b, Power[a, -1], Power[F, Multiply[e, Add[c, Multiply[d, x]]]]]]"], why) for n, why in (
+        (56, _W_2F1), (57, _W_2F1 + " The power of (a + b F^(e (c + d x)))/a in the result has its cut there, too."))},
+    "rubi:2 Exponentials/2.3 Miscellaneous exponentials:52":
+       ([], ["Add[1, Multiply[b, Power[a, -1], Power[F, Multiply[e, Add[c, Multiply[d, x]]]]]]"],
+        "the result contains a power of 1 + b F^(e (c + d x))/a, which is not continuous over C where that is a negative "
+        "real number, although the integrand is."),
+    **{f"rubi:3 Logarithms/{r}": ([], [_CXN], _LN_CUT) for r in (
+        "3.1.1 (a+b log(c x^n))^p:5", "3.1.1 (a+b log(c x^n))^p:6", "3.1.2 (d x)^m (a+b log(c x^n))^p:2",
+        "3.1.2 (d x)^m (a+b log(c x^n))^p:10", "3.1.5 u (a+b log(c x^n))^p:27",
+        "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:11", "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:12")},
+    "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:3": ([], ["Add[d, Multiply[e, x]]"], _W_LN_PARTS_X),
+    **{r: ([], [cut, _CXN], _W_LN_PARTS.format(z)) for cut, z, rules in (
+        ("Add[1, Multiply[e, x, Power[d, -1]]]", "1 + e x/d", (
+            "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4",
+            f"rubi@{RELEASE}:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m:7")),
+        ("Add[1, Multiply[e, Power[x, r], Power[d, -1]]]", "1 + e x^r/d", (
+            "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:4",
+            "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:5",
+            f"rubi@{RELEASE}:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:6",
+            f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:7")),
+        ("Add[1, Multiply[d, Power[Multiply[e, Power[x, r]], -1]]]", "1 + d/(e x^r)", (
+            "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:8",
+            "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:14")))
+       for r in rules},
+    **{f"rubi:3 Logarithms/{r}": ([], ["Add[1, Multiply[e1, e2, Power[Multiply[d1, d2], -1], Power[x, 2]]]"], _TWO_FACTORS) for r in (
+        "3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:14", "3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:15")},
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
@@ -1370,6 +1439,11 @@ BRANCH_CUTS = {
         [], ["Multiply[Add[c, Multiply[d, Power[x, 2]]], Power[c, -1]]"],
         "EllipticF[ArcSin[w], 1/2] has a branch cut where 1 - w^2/2 = c/(c + d x^2) is a negative real "
         "number, and the integrand has a value there."),
+    "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:19": (
+        [], ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"],
+        "Hypergeometric2F1 has a branch cut where 1 - z is a negative real number or 0, for its last "
+        "argument z, and the integrand has a value where 1 - z < 0. For n <= 0 the function is a polynomial "
+        "in z, and the exclusion is not necessary."),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
     "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:31": (
         [], [_QUADRATIC_RATIO],
@@ -1418,6 +1492,13 @@ BRANCH_CUTS = {
         ("8.5 Hyperbolic integral functions", (4,)), ("8.6 Gamma functions", (2, 5))) for n in ns},
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
+    **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [_ABX], _LN_CUT) for n in (18, 19)},
+    **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [
+        "Multiply[D[v, x], u, Power[Add[Multiply[D[v, x], u], Multiply[-1, D[u, x], v]], -1]]"],
+        "Hypergeometric2F1[..., z] with 1 - z = b u/(b u - a v) in the result, for a = u' and b = v', is not continuous "
+        "where this is a negative real number.", why) for n, why in (
+            (8, " The integrand can be continuous there."),
+            (17, " The power (b u/(b u - a v))^m in the result has no value there."))},
     **{f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:{n}": (
         [_SHIFTED], [_SHIFTED], _SHIFTED_WHY, _SHIFTED_JUMP.format(p=p)) for n, p in ((13, 2), (15, 3))},
     **{f"rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:{n}": (
@@ -3772,10 +3853,22 @@ def without_conditions(e):
     return type(e)(without_conditions(a) for a in e)
 
 
+def pred_heads(cs):
+    """The predicate heads of conditions, also inside `or`."""
+    for c in cs:
+        if c[0] == "or":
+            yield from pred_heads(c[1:])
+        elif c[0] == "pred":
+            yield c[1]
+
+
+NUMBER_TEST = re.compile(r"(EqQ|NeQ|GtQ|LtQ|GeQ|LeQ|IGtQ|ILtQ|IntegerQ|RationalQ)\[|Not\[(IntegerQ|RationalQ)\[")
+
+
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
-    added, marked, whole_pattern = [], [], False
+    added, marked, whole_pattern, dropped = [], [], False, set()
     for test, stated, *_ in RANGES[rule]:
         new = [] if stated == "-" else stated.split("; ")
         if test == "*":
@@ -3801,8 +3894,13 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
             conditions, result = (t.replace(test, new) for t in (conditions, result))
+            dropped |= set(re.findall(r"\b[a-z]\b", test)) if NUMBER_TEST.match(test) else set()
         else:
             raise ValueError(f"{RANGES_PATH.name}: {rule} has no test {test}")
+    # A parameter that only a dropped test names as a number is free of x.
+    dropped &= set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
+    if dropped := sorted(dropped - set(re.findall(r"\b[A-Za-z]\w*\b", conditions))):
+        conditions = conditions[:-1] + f", FreeQ[{{{', '.join(dropped)}}}, x]}}"
     d = translate_rule((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in RANGES[rule]))
     ctx = Ctx("x")
     ctx.v2, ctx.funcs = True, function_names(d["body"])
@@ -3818,6 +3916,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("nint", conv(t[1][1], ctx, False))
         if t[0] == "Defined":
             return ("defined", conv(t[1], ctx, False))
+        if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
+            return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
         if t[0] == "AboveQ":  # a > b for terms that contain x
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
@@ -3829,6 +3929,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
+    used = set(d["heads"]) | set(pred_heads(d["ranged"]))
+    d["heads"] = sorted(used, key=list(HEADS).index)
     if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
         d["v2"], d["heads"] = True, []
     return d
@@ -3870,9 +3972,13 @@ def open_math(t) -> dict:
         return om("defined", args[0])
     if h == "D":
         return {"kind": "OMV", "name": f"{t[1]}'"}
-    return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
+    if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
+        return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
+    if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
+        return om(h[:-1].lower(), *args)
+    return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
-               "Log": "ln"}[h], *args)
+               "Log": "ln", "Sinh": "sinh"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
@@ -3962,8 +4068,9 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
         elif test == "pattern":
             out.append(f"range: of the conditions that RUBI's pattern implies, the formula needs {said}. {why}")
         elif test == "all":
-            out.append(f"range: the statement has {said} in place of RUBI's tests ({rubi_tests}) and of "
-                       f"the nonzero parameters of its pattern. {why}")
+            rubi = (f"RUBI's tests ({rubi_tests}) and of the nonzero parameters" if rubi_tests else
+                    "the nonzero parameters")
+            out.append(f"range: the statement has {said} in place of {rubi} of its pattern. {why}")
         elif stated == "-":
             out.append(f"range: RUBI's test {test} is left out. {why}")
         else:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test the ranges of data/condition-ranges.tsv with numbers.
 
-    python3 scripts/check_ranges.py [RULE_ID ...] [--samples N]
+    python3 scripts/check_ranges.py [RULE_ID ...] [--samples N] [--digits N]
 
 For each rule and each domain, random small parameter values are drawn.  At a few points x where
 the integrand has a value, the derivative of the result, with the integrands in place of the
@@ -12,6 +12,8 @@ A condition is wrong if the formula fails although all conditions hold, and a ra
 the formula holds although a condition fails (and the integrand is not 0).  Both are printed with
 the values.  A sample counts as a failure only if it also fails with many more digits: a value that is
 small but not 0, such as a high power of a large base in a denominator, must not be read as 0.
+`--digits` sets their number, 120 by default.  Where exponentials get as large as 10^800, more are
+needed: the coefficient of an integral that remains is the difference of two such values.
 This is a test with samples, not a proof.  It needs mpmath.
 
 Too few points x can make an exact range look sufficient only, so a sample that seems to hold outside
@@ -49,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import fractions
 import pathlib
 import random
 import re
@@ -82,13 +85,14 @@ COMPLEX = [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
 MORE_POINTS = 32
 # A range claimed exact with fewer samples than this outside it is reported as hardly tested.
 FEW = 10
+DIGITS = 120
 
 
 @contextlib.contextmanager
-def many_digits():
+def many_digits(more: int = 0):
     global TOL
     old = TOL
-    with mp.workdps(120):
+    with mp.workdps(DIGITS + more):
         TOL = mp.mpf(10) ** -80
         try:
             yield
@@ -236,6 +240,37 @@ def real_pi_domain(n, phi, m) -> bool:
             and not (far and near(n, 1)))
 
 
+def exp_integral_ei(z, D: Domain):
+    """ExpIntegralEi as OSR/Heads/ExpIntegralEi.lean defines it; over ℝ with log |z|."""
+    if abs(z) < TOL if D.real else not slit(z):
+        raise NoValue
+    return mp.euler + mp.log(abs(z) if D.real else z) + z * mp.hyp2f2(1, 1, 2, 2, z)
+
+
+def fraction_part(name: str, z):
+    """Numerator[z] or Denominator[z], which have a value only where z is rational.  The samples are
+    fractions with small denominators, so a value without one counts as irrational."""
+    if abs(mp.im(z)) > TOL:
+        raise NoValue
+    q = fractions.Fraction(mp.nstr(mp.re(z), 25)).limit_denominator(1000)
+    if not near(z, mp.mpf(q.numerator) / q.denominator):
+        raise NoValue
+    return mp.mpf(q.numerator if name == "Numerator" else q.denominator)
+
+
+def gamma(args: list, D: Domain):
+    """Gamma[a] and the upper incomplete Gamma[a, z] (OSR/Heads/Gamma.lean, IncompleteGamma.lean)."""
+    a = args[0]
+    if len(args) == 1:
+        if nonpos_int(a):
+            raise NoValue
+        return mp.gamma(a)
+    z = args[1]
+    if not (mp.re(z) > TOL if D.real else slit(z)) and not (is_int(a) and mp.re(a) > TOL):
+        raise NoValue
+    return mp.gammainc(a, z)
+
+
 def value(e, env, D: Domain):
     k = e[0]
     if k == "var":
@@ -284,6 +319,12 @@ def value(e, env, D: Domain):
         if name == "EllipticPi" and not real_pi_domain(*args):
             raise NoValue
         try:
+            if name == "ExpIntegralEi":
+                return exp_integral_ei(*args, D)
+            if name in ("Numerator", "Denominator"):
+                return fraction_part(name, *args)
+            if name == "Gamma":
+                return gamma(args, D)
             return HEADS[name](*args)
         except (TypeError, ValueError, mp.libmp.NoConvergence):  # some complex parameters, AppellF1 far from 0
             raise NotComputed from None
@@ -308,9 +349,24 @@ def formula(d, env, points, holes, D: Domain) -> bool | None:
     `holes` has the values of the integrals that remain."""
     ok = formula_once(d, env, points, holes, D)
     if ok is False:
-        with many_digits():
+        with many_digits(size_in_digits(d["result"], env | holes, d["x"], points, D)):
             ok = formula_once(d, env, points, holes, D)
     return ok
+
+
+def size_in_digits(e, env, x, points, D: Domain) -> int:
+    """The digits before the point of the largest value of e.  The factor of a remaining integral I is
+    found as the difference between the results for I + 1 and for I, which needs them.  A sample that
+    needs more than 3000 is left out."""
+    size = 0
+    for t in points:
+        try:
+            size = max(size, mp.mag(value(e, env | {x: t}, D)) // 3)
+        except (NoValue, ZeroDivisionError, ValueError, OverflowError):
+            pass
+    if size > 3000:
+        raise NotComputed
+    return int(size)
 
 
 def on_cut(d, env, D: Domain) -> bool:
@@ -425,7 +481,79 @@ def rule_data(rule: str, layout: dict, lists: tuple, rubi: bool = False) -> dict
     legacy = re.search(r'legacyId := some "([^"]*)"', text)[1]
     where, n = legacy.split(":", 1)[1].rsplit(":", 1)
     src = lists[1][(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@") else lists[0][(where, int(n))]
-    return st.translate_rule(src[1:], legacy, None if rubi else rule)
+    if rubi or not (bases := [other for other in layout if rule.startswith(other + "_")]):
+        return st.translate_rule(src[1:], legacy, None if rubi else rule)
+    base = st.translate_rule(src[1:], legacy, max(bases, key=len))
+    return base | lean_fields(st.stated_rule(layout[rule])[1], base["conditions"])
+
+
+# The fields of a statement that the test uses, and their names in what `translate_rule` returns.
+LEAN_FIELDS = {"x": "x", "body": "body", "result": "result", "integrals": "integrals", "substs": "substs",
+               "conditions": "conditions", "offCutReal": "off_cut_real", "offCutComplex": "off_cut_complex"}
+
+
+def lean_fields(text: str, of_base: list = ()) -> dict:
+    """What the Lean statement of a variant says.  RUBI's rule, from which `translate_rule` starts, is
+    another formula or has other conditions.  A statement `{ r with ... }` keeps the fields of r that
+    it does not name, and `r.conditions ++ [...]` adds to the conditions of r, `of_base`."""
+    tokens = re.findall(r'"[^"]*"|[()\[\],⟨⟩]|:=|[^\s()\[\],⟨⟩"]+', text)
+    d = {} if re.search(r":=\s*\{", text) else {f: [] for f in ("integrals", "substs", "conditions", "off_cut_real", "off_cut_complex")}
+    for i, t in enumerate(tokens[:-1]):
+        if t in LEAN_FIELDS and tokens[i + 1] == ":=":
+            u, j = lean_term(tokens, i + 2)
+            if t == "conditions" and isinstance(u, str) and u.endswith(".conditions"):
+                u = list(of_base)
+            while t == "conditions" and isinstance(u, list) and tokens[j:j + 2] == ["++", "["]:
+                more, j = lean_term(tokens, j + 1)
+                u = [*u, *more]
+            if isinstance(u, str) and t != "x":
+                raise ValueError(f"the statement of a variant has {t} := {u}, which this script cannot read")
+            d[LEAN_FIELDS[t]] = u
+    return d
+
+
+def lean_term(tokens: list, i: int) -> tuple:
+    """The term that starts at token i, in the form of `translate_rule`, and the token after it."""
+    closing = {"(": ")", "[": "]", "⟨": "⟩"}
+    if tokens[i] not in closing:
+        if tokens[i].startswith(".") and tokens[i] != ".pi":  # a condition: its arguments follow it
+            parts, j = [tokens[i]], i + 1
+            if parts[0] in (".app1", ".app2", ".const"):
+                parts.append(tokens[j])
+                j += 1
+            while tokens[j] == "(" or tokens[j].startswith('"'):
+                u, j = lean_term(tokens, j)
+                parts.append(u)
+            return lean_node(parts), j
+        return tokens[i].strip('"'), i + 1
+    parts, j = [], i + 1
+    while tokens[j] != closing[tokens[i]]:
+        if tokens[j] == ",":
+            j += 1
+        elif tokens[i] == "(" and tokens[j].startswith(".") and tokens[j - 1] != ",":  # `.app2` and `.mul` in `(.app2 .mul a b)`
+            parts.append(tokens[j])
+            j += 1
+        else:
+            u, j = lean_term(tokens, j)
+            parts.append(u)
+    if tokens[i] == "[":
+        return parts, j + 1
+    return (lean_node(parts) if parts and isinstance(parts[0], str) and parts[0].startswith(".") else
+            parts[0] if len(parts) == 1 else tuple(parts)), j + 1
+
+
+def lean_node(parts: list) -> tuple:
+    kind, rest = parts[0][1:], parts[1:]
+    if kind == "const":
+        return (rest[0].lstrip("."),)
+    if kind == "args":
+        return rest[0]
+    if kind == "int" and not isinstance(rest[0], tuple):
+        return ("int", int(rest[0]))
+    if kind not in ("var", "int", "app1", "app2", "pow", "fn", "or", "nint", "rat", "nrat", "defined", "eq", "ne",
+                    "gt", "ge"):
+        raise ValueError(f"the statement of a variant has .{kind}, which this script cannot read")
+    return (kind, *(r.lstrip(".") if isinstance(r, str) else r for r in rest))
 
 
 def solve(d, env, D: Domain, rng) -> None:
@@ -597,7 +725,12 @@ def main() -> int:
     ap.add_argument("rules", nargs="*")
     ap.add_argument("--samples", type=int, default=400)
     ap.add_argument("--no-self-test", action="store_true")
+    ap.add_argument("--digits", type=int, default=120, help="digits of the second evaluation, at least 120")
     a = ap.parse_args()
+    if a.digits < 120:
+        ap.error("--digits must be at least 120")
+    global DIGITS
+    DIGITS = a.digits
     layout = {c[0]: c for c in (l.rstrip("\n").split("\t") for l in (
         st.ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()) if len(c) > 4}
     lists = tuple(st.load_tsv_index(st.ROOT / "data" / f) for f in ("rubi-rules.tsv", "rubi-release-rules.tsv"))
