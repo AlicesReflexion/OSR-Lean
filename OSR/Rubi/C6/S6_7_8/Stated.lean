@@ -296,21 +296,15 @@ def rule29 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.var "i") (.var "x")) (.var "r"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")))) (.pow (.app2 .mul (.int 2) (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n"))))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.var "a") (.var "d"))) (.pow (.app2 .mul (.var "i") (.var "x")) (.var "r"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.var "d")))) (.pow (.app2 .mul (.int 2) (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n"))))) (.int (-1)))) (.var "I2")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")))) (.pow (.app2 .mul (.var "h") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.app1 .ln (.app2 .mul (.var "g") (.pow (.var "x") (.var "m"))))))) (.var "q")))),
     ("I2", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")))) (.pow (.app2 .mul (.var "h") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.app1 .ln (.app2 .mul (.var "g") (.pow (.var "x") (.var "m"))))))) (.var "q"))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "m", "n", "q", "r"]
-  conditions := [.ne (.var "i") (.int 0),
-    .ne (.var "r") (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  independent := ["i", "r", "h", "e", "f", "g", "m", "q", "d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))), (.var "x")]
   priority := 12019
   description := "RUBI 6.7.8 #25"
   provenance := Toolkit.Statements.Helpers.integrationRec168_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:25" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#25"
+
+/-- The heads `rule29` uses, with their registered meanings. -/
+noncomputable def rule29.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #26 -/
 def rule30 : CRule where
@@ -320,21 +314,15 @@ def rule30 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.var "i") (.var "x")) (.var "r"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")))) (.pow (.app2 .mul (.int 2) (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n"))))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .exp (.app2 .mul (.var "a") (.var "d"))) (.pow (.app2 .mul (.var "i") (.var "x")) (.var "r"))) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.app2 .mul (.var "b") (.var "d")))) (.pow (.app2 .mul (.int 2) (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n"))))) (.int (-1)))) (.var "I2")))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "n")))) (.pow (.app2 .mul (.var "h") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.app1 .ln (.app2 .mul (.var "g") (.pow (.var "x") (.var "m"))))))) (.var "q")))),
     ("I2", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "r") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")))) (.pow (.app2 .mul (.var "h") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.app1 .ln (.app2 .mul (.var "g") (.pow (.var "x") (.var "m"))))))) (.var "q"))))]
-  independent := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "m", "n", "q", "r"]
-  conditions := [.ne (.var "i") (.int 0),
-    .ne (.var "r") (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  independent := ["i", "r", "h", "e", "f", "g", "m", "q", "d", "a", "b", "c", "n"]
+  conditions := [.ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))), (.var "x")]
   priority := 12025
   description := "RUBI 6.7.8 #26"
   provenance := Toolkit.Statements.Helpers.integrationRec168_migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:26" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#26"
+
+/-- The heads `rule30` uses, with their registered meanings. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
 
 end
 
@@ -667,12 +655,15 @@ def rule11 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app1 .sinh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))))]
   independent := ["d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))), (.var "x")]
   priority := 206851
   description := "RUBI 6.7.8 #9"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:9" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#9"
+
+/-- The heads `rule11` uses, with their registered meanings. -/
+noncomputable def rule11.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #10 -/
 def rule12 : CRule where
@@ -682,12 +673,15 @@ def rule12 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app1 .cosh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))))]
   independent := ["d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))), (.var "x")]
   priority := 206852
   description := "RUBI 6.7.8 #10"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:10" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#10"
+
+/-- The heads `rule12` uses, with their registered meanings. -/
+noncomputable def rule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #17 -/
 def rule19 : CRule where
@@ -735,14 +729,15 @@ def rule23 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app1 .sinh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p")))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))))]
   independent := ["e", "m", "d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))), (.var "x")]
   priority := 206861
   description := "RUBI 6.7.8 #19"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:19" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#19"
+
+/-- The heads `rule23` uses, with their registered meanings. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #20 -/
 def rule24 : CRule where
@@ -752,14 +747,15 @@ def rule24 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app1 .cosh (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.var "x") (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p")))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))) (.var "p"))))]
   independent := ["e", "m", "d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "d")))) (.int (-1))))), (.var "x")]
   priority := 206862
   description := "RUBI 6.7.8 #20"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:20" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#20"
+
+/-- The heads `rule24` uses, with their registered meanings. -/
+noncomputable def rule24.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #27 -/
 def rule31 : CRule where
@@ -865,12 +861,15 @@ def rule41 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app1 .sech (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p"))) (.pow (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p")) (.int (-1)))))]
   independent := ["d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))), (.var "x")]
   priority := 206879
   description := "RUBI 6.7.8 #37"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:37" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#37"
+
+/-- The heads `rule41` uses, with their registered meanings. -/
+noncomputable def rule41.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #38 -/
 def rule42 : CRule where
@@ -880,12 +879,15 @@ def rule42 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app1 .csch (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d")))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p"))) (.pow (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d")))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p")) (.int (-1)))))]
   independent := ["d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d")))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))), (.var "x")]
   priority := 206880
   description := "RUBI 6.7.8 #38"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:38" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#38"
+
+/-- The heads `rule42` uses, with their registered meanings. -/
+noncomputable def rule42.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #41 -/
 def rule45 : CRule where
@@ -931,14 +933,15 @@ def rule47 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app1 .sech (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p"))) (.pow (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p")))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p")) (.int (-1)))))]
   independent := ["e", "m", "d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d"))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))), (.var "x")]
   priority := 206885
   description := "RUBI 6.7.8 #43"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:43" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#43"
+
+/-- The heads `rule47` uses, with their registered meanings. -/
+noncomputable def rule47.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #44 -/
 def rule48 : CRule where
@@ -948,14 +951,15 @@ def rule48 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app1 .csch (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.var "x")))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d")))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p"))) (.pow (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.var "x") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p")))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d")))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))) (.var "p")) (.int (-1)))))]
   independent := ["e", "m", "d", "a", "b", "p"]
-  conditions := [.nint (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .exp (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "d")))) (.pow (.var "x") (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.var "d"))))), (.var "x")]
   priority := 206886
   description := "RUBI 6.7.8 #44"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:44" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p.m#44"
+
+/-- The heads `rule48` uses, with their registered meanings. -/
+noncomputable def rule48.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.8 #45 -/
 def rule49 : CRule where

@@ -4932,6 +4932,18 @@
 =4931	generalized: RUBI's conditions d1 > 0 and d2 < 0 only choose between rules: the proof does not use them, over ℝ and over ℂ.
 =4932	generalized: RUBI's condition c ≤ 0 only chooses between rules: the proof does not use it, over ℝ and over ℂ.
 =4933	strengthened: the condition that the cube root in the result has a value and is not 0 is appended; the result needs it. Its argument is w = -9 a d^2 + √3 d √(4 b^3 d + 27 a^2 d^2). Over ℝ the condition says 4 b^3 d + 27 a^2 d^2 ≥ 0 and w > 0; over ℂ it leaves out only the negative real numbers for the argument of the square root, and 0 and the negative real numbers for w.
+=4934	range: of the conditions that RUBI's pattern implies, the formula needs NeQ[b, 0] and NeQ[n, 0]. The result divides by b n (p + 1). RUBI's pattern also has m ≠ 0 and p ≠ 0, which the formula does not need.
+=4935	branch cut left out: the result and the integrals that remain contain powers of c x^n and of x, which have no value where the base is a negative real number, unless the exponent is an integer, although the integrand can have a value there. So the exclusion is necessary when the exponent is not an integer; for an integer exponent it is not.
+=4936	range: the statement has NeQ[n, 0] in place of RUBI's tests () and of the nonzero parameters of its pattern. Over C the branch cut of (c x^n)^(b d) is left out, and with n = 0 its base is a constant that can lie on the cut.
+=4937	range: the statement has Or[IntegerQ[n], GtQ[e, 0]], NeQ[d, 0], and NeQ[n, 0] in place of RUBI's tests (IGtQ[n, 0]; LtQ[0, n, Add[m, 1]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The identity needs (e x)^(n - 1) = e^(n - 1) x^(n - 1), which holds for an integer n or a positive e.
+=4938	range: the statement has NeQ[d, 0] and NeQ[b, 0] in place of RUBI's tests (Not[IntegerQ[p]]) and of the nonzero parameters of its pattern. RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+=4939	conditions: RUBI's Or[IntegerQ[n], GtQ[e, 0]]; RationalQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+=4940	range: RUBI's test FractionQ[m] is replaced by RationalQ[m]. Denominator[m] has a value for every rational m, and the formula holds for an integer m too, with the substitution 1/(e x).
+=4941	range: RUBI's test ILtQ[n, 0] is replaced by Or[IntegerQ[n], GtQ[e, 0]]. The identity needs (e x)^n = e^n x^n, which holds for an integer n or a positive e.
+=4942	range: of the conditions that RUBI's pattern implies, the formula needs no condition. The formula does not need the parameters that the pattern makes nonzero; for e = 0 the integrand has no value.
+=4943	range: RUBI's test IntegerQ[p] is replaced by FreeQ[p, x]. The test only chooses between rules.
+=4944	branch cut left out: the result contains (e x)^m and (1/x)^m. Over C the second has no value where x is a negative real number and m is not an integer, although the integrand can have one there. The result has no value there, so the exclusion is necessary.
+=4945	range: the statement has no condition in place of RUBI's tests (IntegerQ[p]; ILtQ[n, 0]; Not[RationalQ[m]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. Over C the formula holds for all parameters, off the branch cut.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -5627,8 +5639,8 @@ integration.rubi_6_1_12_r31	=117	=13	=535	=18	=3382
 integration.rubi_6_1_12_r32	=117	=13	=535	=18	=3382
 integration.rubi_6_1_12_r41	=71	=13	=315	=18	=3382
 integration.rubi_6_1_12_r42	=71	=13	=315	=18	=3382
-integration.rubi_6_1_12_r65	=203	=536	=3383
-integration.rubi_6_1_12_r66	=203	=536	=3383
+integration.rubi_6_1_12_r65	=203	=536	=4934
+integration.rubi_6_1_12_r66	=203	=536	=4934
 integration.rubi_6_1_13_r10	=13	=537	=33	=3303
 integration.rubi_6_1_13_r11	=85	=13	=538	=33	=3303
 integration.rubi_6_1_13_r12	=85	=13	=538	=33	=3303
@@ -5922,7 +5934,7 @@ integration.rubi_6_7_9_r73	=85	=13	=183	=184
 integration.rubi_6_7_9_r75	=542	=85	=13	=183	=615
 integration.rubi_5_3_4_r144	=13	=639	=566	=3305	=4804
 integration.rubi_6_3_12_r3	=13	=33	=3303	branch cut left out: the logarithm of Cosh[a + b x + c x^2] in the result has a value where its argument is a negative real number, but it is not continuous there, and the integrand has a value there. The new integral is continuous there and the logarithm has the factor e/(2 c), so the result jumps by pi i e/c, which is never 0 (an argument by hand, not proved in Lean): the range is exact.
-integration.rubi_6_3_12_r4	=13	=33	=3303	branch cut left out: the logarithm of Sinh[a + b x + c x^2] in the result has a value where its argument is a negative real number, but it is not continuous there, and the integrand has a value there. The new integral is continuous there and the logarithm has the factor e/(2 c), so the result jumps by pi i e/c, which is never 0 (an argument by hand, not proved in Lean): the range is exact.	domain: not proved over ℝ: Log[Sinh[a + b x + c x^2]] in the result has no value over ℝ where the hyperbolic sine is negative, and the integrand has a value there.
+integration.rubi_6_3_12_r4	=13	=33	=3303	branch cut left out: the logarithm of Sinh[a + b x + c x^2] in the result has a value where its argument is a negative real number, but it is not continuous there, and the integrand has a value there. The new integral is continuous there and the logarithm has the factor e/(2 c), so the result jumps by pi i e/c, which is never 0 (an argument by hand, not proved in Lean): the range is exact.	real: not proved for this formula; Log[Sinh[a + b x + c x^2]] in the result has no value over ℝ where the hyperbolic sine is negative, and the integrand has a value there. See the variant integration.rubi_6_3_12_r4_both_signs, which holds for both signs.
 integration.rubi_1_2_2_3_r25	=455	=13	conditions: RUBI's GtQ[Multiply[-1, a, c], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=32
 integration.rubi_5_3_5_r7	=120	=13	=587	=588	=3436	=4594
 integration.rubi_6_1_12_r27	=104	=13	=181	=182
@@ -6003,11 +6015,11 @@ integration.rubi_7_3_7_r37	=85	=13	=679	=680	=3452
 integration.rubi_7_3_4_misc_r33	=85	=13	=681	=680	=3452
 integration.rubi_7_3_7_r39	=682	=85	=13	=679	=680	=3452
 integration.rubi_7_3_4_misc_r37	=560	=85	=13	=679	=680	=3452
-integration.rubi_6_7_8_r25	=13	=683	=3453
+integration.rubi_6_7_8_r25	=2397	=2398	=4935	=13	=683	real: not proved for this formula; x^(r - b d n) and x^(r + b d n) have no real value for x < 0 when the exponent is not an integer, and the integrand can have a value there (for example with r = 1 and n = 2). See the variant integration.rubi_6_7_8_r25_both_signs, which holds wherever the integrand has a value.	=4936
 integration.rubi_7_3_4_misc_r39	=682	=85	=13	=679	=680	=3452
 integration.rubi_5_3_6_r13	=684	=685	=3454	=4594
 integration.rubi_6_7_9_r4	=85	=13	=618	=116	=3338
-integration.rubi_6_7_8_r26	=13	=683	=3453
+integration.rubi_6_7_8_r26	=2397	=2398	=4935	=13	=683	real: not proved for this formula; x^(r - b d n) and x^(r + b d n) have no real value for x < 0 when the exponent is not an integer, and the integrand can have a value there (for example with r = 1 and n = 2). See the variant integration.rubi_6_7_8_r26_both_signs, which holds wherever the integrand has a value.	=4936
 integration.rubi_7_3_7_r33	=85	=13	=681	=680	=3452
 integration.rubi_6_1_12_r1	=77	=13	=686	=687
 integration.rubi_6_1_12_r2	=77	=13	=686	=687
@@ -7913,8 +7925,8 @@ integration.source_7_3_7_r47	=1248	=1230	=560	=1226	=3431
 integration.rubi_4_1_12_r83	=104	=1225	=1272	=3383
 integration.rubi_4_1_12_r84	=104	=1225	=1272	=3383
 integration.rubi_1_1_4_1_r11	=1273	=1225	=1272	=3203
-integration.rubi_6_1_12_r25	=104	=1274	=1272	=3336
-integration.rubi_6_1_12_r26	=104	=1274	=1272	=3336
+integration.rubi_6_1_12_r25	=104	=1274	=1272	=4937
+integration.rubi_6_1_12_r26	=104	=1274	=1272	=4937
 integration.rubi_6_1_12_r35	=117	=1225	=3382
 integration.rubi_6_1_12_r36	=117	=1225	=3382
 integration.rubi_6_1_12_r37	=117	=1225
@@ -11533,7 +11545,7 @@ integration.rubi_6_7_7_r22	=1650	=13	=2027	=77	=2221	=1666	=2218	=3187	=3154	=48
 integration.rubi_6_7_7_r23	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Power[g, 2]], 0]; ILtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=340	=3863	=3154
 integration.rubi_6_7_7_r26	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Power[g, 2]], 0]; Not[IntegerQ[n]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1666	=340	=3863	=3154
 integration.rubi_6_7_7_r27	=1650	=13	=2138	=1666	=340	=3863	=3154	=4844
-integration.rubi_6_7_7_r28	=1650	=13	=2139	=1666	=340	=3863	=3154
+integration.rubi_6_7_7_r28	=2397	=2398	=4844	=13	=340	real: not proved for this formula; Sinh[d/2 + e x/2]^(2 n) has no real value where the hyperbolic sine is negative and 2 n is not an integer, and the integrand can have a value there. See the variant integration.rubi_6_7_7_r28_both_signs, which holds wherever the integrand has a value.	range: the statement has EqQ[Add[f, g], 0] and NeQ[e, 0] in place of RUBI's tests (EqQ[Add[f, g], 0]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. RUBI's test Not[IntegerQ[n]] only chooses between rules. Over C the branch cut of the new base is left out, and with e = 0 that base is a constant that can lie on the cut.
 integration.rubi_6_7_7_r29	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Power[g, 2]], 0]; IntegersQ[m, n]; EqQ[Add[m, n], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=104	=343	=3389	=3154
 integration.rubi_6_7_7_r32	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Power[g, 2]], 0]; EqQ[Add[Power[h, 2], Multiply[-1, Power[i, 2]]], 0]; EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=344
 integration.rubi_6_7_7_r35	=1650	=13	=2140	=1668	=2141	=3864	=3154
@@ -11542,27 +11554,27 @@ integration.rubi_6_7_8_r1	=1650	=13	=2222	=2223	=1960	=3615
 integration.rubi_6_7_8_r2	=1650	=13	=2222	=2223	=1960	=3615
 integration.rubi_6_7_8_r7	=1650	=13	=2224	=71	=1664	=2143	=3165
 integration.rubi_6_7_8_r8	=1650	=13	=2224	=71	=1664	=2143	=3165
-integration.rubi_6_7_8_r9	=1650	=13	=1653	=1654	=2225	=3165
-integration.rubi_6_7_8_r10	=1650	=13	=1653	=1654	=2225	=3165
+integration.rubi_6_7_8_r9	=2397	=2398	=4844	=13	=2225	=4938
+integration.rubi_6_7_8_r10	=2397	=2398	=4844	=13	=2225	=4938
 integration.rubi_6_7_8_r17	=1650	=13	=2226	=71	=1664	=2145	=3865
 integration.rubi_6_7_8_r18	=1650	=13	=2226	=71	=1664	=2145	=3865
-integration.rubi_6_7_8_r19	=1650	=13	=1653	=1654	=2227	=3865
-integration.rubi_6_7_8_r20	=1650	=13	=1653	=1654	=2227	=3865
+integration.rubi_6_7_8_r19	=2397	=2398	=4844	=13	=2227	=4938
+integration.rubi_6_7_8_r20	=2397	=2398	=4844	=13	=2227	=4938
 integration.rubi_6_7_8_r27	=1650	=13	=2143	=3881
 integration.rubi_6_7_8_r28	=1650	=13	=2143	=3881
 integration.rubi_6_7_8_r31	=1650	=13	=2145	=3882
 integration.rubi_6_7_8_r32	=1650	=13	=2145	=3882
 integration.rubi_6_7_8_r35	=1650	=13	=82	=71	=2143	=3881
 integration.rubi_6_7_8_r36	=1650	=13	=82	=71	=2143	=3881
-integration.rubi_6_7_8_r37	=1650	=13	=1653	=1654	=2143	=3165
-integration.rubi_6_7_8_r38	=1650	=13	=1653	=1654	=2143	=3165
+integration.rubi_6_7_8_r37	=2397	=2398	=4844	=13	=2143	=4938
+integration.rubi_6_7_8_r38	=2397	=2398	=4844	=13	=2143	=4938
 integration.rubi_6_7_8_r41	=1650	=13	=82	=71	=2145	=3882
 integration.rubi_6_7_8_r42	=1650	=13	=82	=71	=2145	=3882
-integration.rubi_6_7_8_r43	=1650	=13	=1653	=1654	=2145	=3865
-integration.rubi_6_7_8_r44	=1650	=13	=1653	=1654	=2145	=3865
+integration.rubi_6_7_8_r43	=2397	=2398	=4844	=13	=2145	=4938
+integration.rubi_6_7_8_r44	=2397	=2398	=4844	=13	=2145	=4938
 integration.rubi_6_7_8_r45	=1650	=13	=1138	=1139	=3606
-integration.rubi_6_7_9_r5	=1650	=13	conditions: RUBI's IGtQ[m, 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1671	=116	=3338
-integration.rubi_6_7_9_r6	=1650	=13	conditions: RUBI's IGtQ[m, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1671	=116	=3338
+integration.rubi_6_7_9_r5	=2397	=2398	root: RUBI's Rt[a^2 + b^2, 2] is stated as a constant r (a function metavariable of its parameters) with r^(2) = a^2 + b^2. More general than RUBI's rule: any such root, not only the principal one.	=13	=116	range: the statement has NeQ[m, -1], NeQ[f, 0], and NeQ[b, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]) and of the nonzero parameters of its pattern. The result divides by b f (m + 1). The formula needs neither an integer m > 0 nor two different roots.
+integration.rubi_6_7_9_r6	=2397	=2398	root: RUBI's Rt[a^2 - b^2, 2] is stated as a constant r (a function metavariable of its parameters) with r^(2) = a^2 - b^2. More general than RUBI's rule: any such root, not only the principal one.	=13	=116	root: for a^2 < b^2 no real number r has r^2 = a^2 - b^2, so over ℝ the statement says nothing there, like RUBI's formula, whose Rt[a^2 - b^2, 2] has no real value.	range: the statement has NeQ[m, -1], NeQ[f, 0], and NeQ[b, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]) and of the nonzero parameters of its pattern. The result divides by b f (m + 1). The formula needs neither an integer m > 0 nor two different roots.
 integration.rubi_6_7_9_r7	=1650	=13	conditions: RUBI's IGtQ[n, 1]; EqQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=116
 integration.rubi_6_7_9_r15	=1650	=13	conditions: RUBI's IGtQ[m, 0]; EqQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=114
 integration.rubi_6_7_9_r41	=1650	=13	=2228	=71	=1664	=1866	=2229	=3158
@@ -13333,10 +13345,10 @@ integration.rubi_6_1_12_r69	=2397	=2404	=13	=2672	=117	=1670	=1746	=2673	=3953
 integration.rubi_6_1_12_r70	=2397	=2404	=13	=2672	=117	=1670	=1746	=2673	=3953
 integration.rubi_6_1_12_r39	=2397	=2398	=2665	=13	=2236	=127	=2674
 integration.rubi_6_1_12_r40	=2397	=2398	=2665	=13	=2236	=127	=2674
-integration.rubi_6_1_12_r71	=2397	=2404	=13	=2809	=117	=1670	=1746	=2673	=3953
-integration.rubi_6_1_12_r72	=2397	=2404	=13	=2809	=117	=1670	=1746	=2673	=3953
-integration.rubi_6_1_12_r47	=2397	=2398	=2408	=13	=2810	=127	=2673	=3953
-integration.rubi_6_1_12_r48	=2397	=2398	=2408	=13	=2810	=127	=2673	=3953
+integration.rubi_6_1_12_r71	=2397	=2404	=13	=4939	=104	=1670	=2673	=4940	=4941	=4942	=4943
+integration.rubi_6_1_12_r72	=2397	=2404	=13	=4939	=104	=1670	=2673	=4940	=4941	=4942	=4943
+integration.rubi_6_1_12_r47	=2397	=2398	=4944	=13	=2673	=4945
+integration.rubi_6_1_12_r48	=2397	=2398	=4944	=13	=2673	=4945
 integration.rubi_6_1_12_r75	=2397	=2404	=13	=2677	=127	=1670	=1666	=2086	=3854
 integration.rubi_6_1_12_r76	=2397	=2404	=13	=2677	=127	=1670	=1666	=2086	=3854
 integration.rubi_6_1_12_r49	=2397	=2398	=2402	=13	=2677	=127	=1666	=2098	=3954
@@ -14370,7 +14382,7 @@ integration.rubi_4_1_10_r3	=2397	v2: the rule uses core v2 constructs; it is sta
 integration.rubi_4_1_10_r5	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0]; NegQ[Multiply[c, f, fz, Power[d, -1]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1652	=889	=4414
 integration.rubi_4_1_10_r6	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply[d, Add[e, Multiply[-1, Pi, Power[2, -1]]]], Multiply[-1, c, f, fz, ImaginaryI]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=889	=4414
 integration.rubi_6_1_12_r17	=2397	=3140	=3284	=16
-integration.rubi_6_1_12_r18	=2397	=3141	=3284	=16
+integration.rubi_6_1_12_r18	=2397	=3141	=3284	branch cut left out: the result contains CoshIntegral[d x^n], which over C is not continuous where d x^n is a negative real number, although the integrand has a value there. It jumps by 2 pi i there, so the exclusion is necessary.	=16
 integration.rubi_6_1_12_r18_nondegenerate	strengthened: adds the conditions d > 0 and n ∉ ℤ or n/2 ∈ ℤ.  The result has CoshIntegral[d x^n], which has no value over ℝ where d x^n < 0.	complex: not proved; the result has CoshIntegral of d x^n, and OSR gives CoshIntegral no value on its branch cut, the negative real axis, which the argument can reach where the integrand has a value.
 integration.rubi_7_1_6_r7	=2397	=3142	=3157	=2847	=279	=4422
 integration.rubi_7_1_6_r10	=2397	=3142	=3157	=2847	=279	=4422
@@ -14433,7 +14445,7 @@ integration.rubi_8_3_r7_nondegenerate	=4393
 integration.rubi_8_3_r8	=2397	=3148	=3285	=13	conditions: RUBI's Or[IGtQ[n, 0], And[LtQ[m, -1], GtQ[n, 0]]]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1218
 integration.rubi_8_3_r9	=2397	=3148	=3285	=13	=1765	=1218
 integration.rubi_8_3_r10	=2397	=3145	=3155	=6
-integration.rubi_8_3_r11	=2397	=4897	=3155	branch cut left out: the result contains ln(x), which is not continuous over C on the negative real axis, and ExpIntegralE[1, -b x], which has no value where -b x is a negative real number, although the integrand has a value there. On the first cut the result jumps by a constant that is not 0 (ln(x) jumps by 2 pi i, and its factor ExpIntegralEi[b x] + ExpIntegralE[1, -b x] is pi i or -pi i), and on the second the integral that remains has no value, so both exclusions are necessary.	=13	=128	real: not proved; the result has ln(x) and ExpIntegralE[1, -b x], which over R both have a value only for x > 0 and b < 0. See the variant integration.rubi_8_3_r11_corrected.
+integration.rubi_8_3_r11	=2397	=4897	=3155	branch cut left out: the result contains ln(x), which is not continuous over C on the negative real axis, and ExpIntegralE[1, -b x], which has no value where -b x is a negative real number, although the integrand has a value there. On the first cut the result jumps by a constant that is not 0 (ln(x) jumps by 2 pi i, and its factor ExpIntegralEi[b x] + ExpIntegralE[1, -b x] is pi i or -pi i), and on the second the integral that remains has no value, so both exclusions are necessary.	=13	=128	real: not proved; the result has ln(x) and ExpIntegralE[1, -b x], which over R both have a value only for x > 0 and b < 0. See the variant integration.rubi_8_3_r11_both_signs, which holds wherever the integrand has a value.
 integration.rubi_8_3_r12	=2397	=3145	=3158	=13	=1765	=23
 integration.rubi_8_3_r13	=2397	=3145	=3160	=13	=58	=621
 integration.rubi_8_3_r14	=2397	=3145	=3155	=13	=6
@@ -14443,7 +14455,7 @@ integration.rubi_8_3_r17	=2397	=3145	=3158	=13	=23
 integration.rubi_8_3_r18	=2397	=3145	=3158	=13	=86	=85	=623
 integration.rubi_8_3_r19	=2397	=3145	=3158	=13	=695	=85	=23
 integration.rubi_8_3_r20	=2397	=3145	=3167	=4499	=13	=187
-integration.rubi_8_3_r21	=2397	=3145	=3167	=187	wrong as printed: RUBI's result is 1/n Subst[ExpIntegralEi[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[ExpIntegralEi[…], x], x, Log[c x^n]] is meant. For a = 0, b = c = d = n = 1, and x = e the integrand is 0.6972 and the derivative of the result is 1.0000. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_3_r21_corrected.
+integration.rubi_8_3_r21	=2397	=3145	=3167	=187	wrong as printed: RUBI's result is 1/n Subst[ExpIntegralEi[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[ExpIntegralEi[…], x], x, Log[c x^n]] is meant. For a = 0, b = c = d = n = 1, and x = e the integrand is 0.6972 and the derivative of the result is 1.0000. RUBI doesn't reach this rule in our tests, because a general rule, Int[F[Log[a x^n]]/x], comes first; so only the text of the rule is wrong, and RUBI's answers are right. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_3_r21_corrected.
 integration.rubi_8_3_r22	=2397	=3145	=3168	=4595	=13	=58	=112	=4596
 integration.rubi_8_3_r22_nondegenerate	strengthened: adds the condition m ∉ ℤ.  For an integer m, (e x)^m has a value over ℝ where e x < 0, but the result has the power (e x)^(b d n), which has none there unless b d n is an integer.	=4597
 integration.rubi_8_3_r23	=2397	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralEi and rubi1#LogIntegral). CRule.Holds and CRule.HoldsF do not apply to it.	=3155	=6
@@ -14459,7 +14471,7 @@ integration.rubi_8_6_r7	=2397	=3146	nonzero: RUBI's pattern cannot match with c 
 integration.rubi_8_6_r8	=2397	=3146	=3158	=13	=686	=77	points left out: RUBI's residual integrals have (a + b x)^(n - 1), which has no value here where a + b x = 0, although Gamma[n, a + b x] has one there.	=23
 integration.rubi_8_6_r9	=2397	=3146	=3160	=13	=1765	=621
 integration.rubi_8_6_r18	=2397	=3146	=3167	=4499	points left out: RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it has no value where u = 0, although Gamma[p, u] has one for p > 0.	=13	=187
-integration.rubi_8_6_r19	=2397	=3146	=3167	=187	wrong as printed: RUBI's result is 1/n Subst[Gamma[p, …], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[Gamma[p, …], x], x, Log[c x^n]] is meant. For p = 2, a = 0, b = c = d = n = 1, and x = e the integrand is 0.2707 and the derivative of the result is -0.1353. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_6_r19_corrected.
+integration.rubi_8_6_r19	=2397	=3146	=3167	=187	wrong as printed: RUBI's result is 1/n Subst[Gamma[p, …], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[Gamma[p, …], x], x, Log[c x^n]] is meant. For p = 2, a = 0, b = c = d = n = 1, and x = e the integrand is 0.2707 and the derivative of the result is -0.1353. RUBI doesn't reach this rule in our tests, because a general rule, Int[F[Log[a x^n]]/x], comes first; so only the text of the rule is wrong, and RUBI's answers are right. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_6_r19_corrected.
 integration.rubi_8_6_r20	=2397	=3146	=3168	=4598	=4595	=13	=58	=112	=4596
 integration.rubi_8_6_r20_nondegenerate	strengthened: adds the condition m ∉ ℤ.  For an integer m, (e x)^m has a value over ℝ where e x < 0, but (e x)^(b d n) in the result has none there unless b d n is an integer.	=4598	=4597
 integration.rubi_8_6_r21	=2397	=3146	=4113	=13	=4114
@@ -15142,12 +15154,12 @@ integration.rubi_7_3_1_r141	=2397	=4337	=2399	=4321	=3182	=4181	=13	=4335	=71	=4
 integration.rubi_7_3_1_r142	=2397	=4337	=2399	=4321	=3182	=4181	=13	=4335	=71	=491
 integration.rubi_7_3_1_r143	=2397	=4337	=2399	=4321	=3182	=4181	=13	=4336	=71	=491
 integration.rubi_7_3_1_r144	=2397	=4337	=2399	=4321	=3182	=4181	=13	=4336	=71	=491
-integration.rubi_8_1_r52	=2397	=2398	=4210	=4898	=3167	conditions: RUBI's MemberQ[{Erf, Erfc, Erfi}, F] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = Erf, a = 0, b = c = d = n = 1, and x = e the integrand is 0.3100 and the derivative of the result is 0.1527. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_1_r52_corrected.
+integration.rubi_8_1_r52	=2397	=2398	=4210	=4898	=3167	conditions: RUBI's MemberQ[{Erf, Erfc, Erfi}, F] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = Erf, a = 0, b = c = d = n = 1, and x = e the integrand is 0.3100 and the derivative of the result is 0.1527. RUBI doesn't reach this rule in our tests, because a general rule, Int[F[Log[a x^n]]/x], comes first; so only the text of the rule is wrong, and RUBI's answers are right. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_1_r52_corrected.
 integration.rubi_8_1_r68	=2397	=2398	=4210	=4341	=4113	=13	conditions: RUBI's MemberQ[{Erf, Erfc, Erfi, FresnelS, FresnelC, ExpIntegralEi, SinIntegral, CosIntegral, SinhIntegral, CoshIntegral}, F] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=4114
 integration.rubi_8_1_r69	=2397	=2398	=4210	correction: RUBI's rule has EqQ[e f - d g, 0] and no FreeQ test for h, and its result does not contain h. The result is right where g + h x is a multiple of d + e x, that is, where e g - d h = 0; stated with that condition and with h free of x.	=4341	=4115	=13	conditions: RUBI's EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; MemberQ[{Erf, Erfc, Erfi, FresnelS, FresnelC, ExpIntegralEi, SinIntegral, CosIntegral, SinhIntegral, CoshIntegral}, F] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=4116
-integration.rubi_8_2_r53	=2397	=2398	=4210	=4899	=3167	conditions: RUBI's MemberQ[{FresnelS, FresnelC}, F] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = FresnelS, a = 0, b = c = d = n = 1, and x = e the integrand is 0.1612 and the derivative of the result is 0.3679. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_2_r53_corrected.
-integration.rubi_8_4_r27	=2397	=2398	=4210	=4895	=4900	=3167	conditions: RUBI's MemberQ[{SinIntegral, CosIntegral}, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = SinIntegral, a = 0, b = c = d = n = 1, and x = e the integrand is 0.3480 and the derivative of the result is 0.3096. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_4_r27_corrected.
-integration.rubi_8_5_r27	=2397	=2398	=4210	=4895	=4901	=3167	conditions: RUBI's MemberQ[{SinhIntegral, CoshIntegral}, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = SinhIntegral, a = 0, b = c = d = n = 1, and x = e the integrand is 0.3889 and the derivative of the result is 0.4323. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_5_r27_corrected.
+integration.rubi_8_2_r53	=2397	=2398	=4210	=4899	=3167	conditions: RUBI's MemberQ[{FresnelS, FresnelC}, F] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = FresnelS, a = 0, b = c = d = n = 1, and x = e the integrand is 0.1612 and the derivative of the result is 0.3679. RUBI doesn't reach this rule in our tests, because a general rule, Int[F[Log[a x^n]]/x], comes first; so only the text of the rule is wrong, and RUBI's answers are right. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_2_r53_corrected.
+integration.rubi_8_4_r27	=2397	=2398	=4210	=4895	=4900	=3167	conditions: RUBI's MemberQ[{SinIntegral, CosIntegral}, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = SinIntegral, a = 0, b = c = d = n = 1, and x = e the integrand is 0.3480 and the derivative of the result is 0.3096. RUBI doesn't reach this rule in our tests, because a general rule, Int[F[Log[a x^n]]/x], comes first; so only the text of the rule is wrong, and RUBI's answers are right. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_4_r27_corrected.
+integration.rubi_8_5_r27	=2397	=2398	=4210	=4895	=4901	=3167	conditions: RUBI's MemberQ[{SinhIntegral, CoshIntegral}, x] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=187	wrong as printed: RUBI's result is 1/n Subst[F[…], x, Log[c x^n]] without an integral, in the release and in the later rule list, where 1/n Subst[Int[F[…], x], x, Log[c x^n]] is meant. For F = SinhIntegral, a = 0, b = c = d = n = 1, and x = e the integrand is 0.3889 and the derivative of the result is 0.4323. RUBI doesn't reach this rule in our tests, because a general rule, Int[F[Log[a x^n]]/x], comes first; so only the text of the rule is wrong, and RUBI's answers are right. The rule stays unproved; the formula that is meant is proved as integration.rubi_8_5_r27_corrected.
 integration.rubi_8_6_r23	=2397	=3146	=4284	=3160	=13	conditions: RUBI's Or[Or[IGtQ[m, 0], IGtQ[n, 0]], IntegersQ[m, n]]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	points left out: RUBI integrates Gamma[n, a + b x] by parts, which leaves (a + b x)^(n - 1) in the residual integral; it has no value here where a + b x = 0, although Gamma[n, a + b x] has one there for n = 1, 2, ….	=621
 integration.rubi_8_6_r24	=2397	=4117	factorial: RUBI's z! is Gamma[z + 1].	=3159	conditions: RUBI's EqQ[c, Add[a, 1]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards a., b., n. and c. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
 integration.rubi_8_8_r25	=2397	=4213	=2592	=4342	=2282	=1670
@@ -15918,3 +15930,8 @@ integration.rubi_1_3_1_u_r4_complex_coefficients	=4933
 integration.rubi_1_3_1_r15_complex_coefficients	=4933
 integration.rubi_2_3_r10_complex_coefficients	strengthened: the condition that √(-b ln(F)) has a value and is not 0 replaces RUBI's test b < 0: the result divides by this root. Over ℝ the condition is -b ln(F) > 0; over ℂ it leaves out only 0 and the negative real numbers.
 integration.rubi_2_3_r66_complex_coefficients	strengthened: the conditions that √(-a ln(F)) and √(-b ln(F)) have a value and are not 0 are appended; the result contains both roots and divides by the second one. Over ℝ they say -a ln(F) > 0 and -b ln(F) > 0; over ℂ they leave out only 0 and the negative real numbers.
+integration.rubi_6_3_12_r4_both_signs	corrected: a variant of integration.rubi_6_3_12_r4 for R. RUBI's formula has ln(Sinh[a + b x + c x^2]), which has no real value where the hyperbolic sine is negative. This one has ln|Sinh[a + b x + c x^2]| and holds for both signs. It is proved for every c ≠ 0, wherever the integrand has a value.	=2398	=13	=33
+integration.rubi_6_7_8_r25_both_signs	corrected: a variant of integration.rubi_6_7_8_r25 for R. RUBI's formula has powers of x with the exponents r - b d n and r + b d n, which have no real value for x < 0, unless the exponent is an integer. This one has the same powers of |x| in the result and in the integrals that are left, and holds for both signs of x. It is proved without a condition, wherever the integrand has a value.	=2398	=13	=683
+integration.rubi_6_7_8_r26_both_signs	corrected: a variant of integration.rubi_6_7_8_r26 for R. RUBI's formula has powers of x with the exponents r - b d n and r + b d n, which have no real value for x < 0, unless the exponent is an integer. This one has the same powers of |x| in the result and in the integrals that are left, and holds for both signs of x. It is proved without a condition, wherever the integrand has a value.	=2398	=13	=683
+integration.rubi_6_7_7_r28_both_signs	corrected: a variant of integration.rubi_6_7_7_r28 for R. RUBI's formula has Sinh[d/2 + e x/2]^(2 n), which has no real value where the hyperbolic sine is negative, unless 2 n is an integer. This one has (Sinh[d/2 + e x/2]^2)^n in the result and in the integral that is left, and holds for both signs. It is proved wherever the integrand has a value.	=2398	=13	=340
+integration.rubi_8_3_r11_both_signs	corrected: a variant of integration.rubi_8_3_r11 for R, with a closed formula instead of RUBI's: b x HypergeometricPFQ[{1,1,1},{2,2,2}, b x] + EulerGamma ln|x| + 1/2 (ln|b x|)^2. RUBI's formula has no real value for b x > 0; this one, which RUBI itself uses for the integral that is left (rule #3 of the section, ExpIntegralE[1, b x]/x), holds for both signs. It is proved for every b ≠ 0 and every x ≠ 0, which is everywhere the integrand has a value.	v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX under fractional_powers/1) with the head list `<rule>.heads` (rubi1#ExpIntegralEi, rubi1#HypergeometricPFQ, and nums1#gamma). CRule.Holds and CRule.HoldsF do not apply to it.	=3155

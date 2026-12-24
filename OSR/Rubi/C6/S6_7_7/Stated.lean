@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.IntegrationFindings
@@ -468,16 +469,14 @@ def rule30 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.pow (.app1 .sinh (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["F", "c", "a", "b", "f", "g", "d", "e", "n"]
   conditions := [.eq (.app2 .add (.var "f") (.var "g")) (.int 0),
-    .nint (.var "n"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "F") (.int 1)]
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app1 .sinh (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1))))))]
   priority := 206824
   description := "RUBI 6.7.7 #28"
   provenance := migrated "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n:28" "6 Hyperbolic functions/6.7 Miscellaneous/6.7.7 F^(c (a+b x)) hyper(d+e x)^n.m#28"
+
+/-- The heads `rule30` uses, with their registered meanings. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
 
 /-- RUBI 6.7.7 #29 -/
 def rule31 : CRule where

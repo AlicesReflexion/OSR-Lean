@@ -1798,3 +1798,30 @@ integration.rubi_1_1_1_2_r15	NegQ[Multiply[Power[a, 2], Power[b, 2]]]	-	-	-	RUBI
 integration.rubi_1_1_1_2_r17	NegQ[Multiply[Power[a, 2], Power[b, 2]]]	-	-	-	RUBI's test only chooses between rules, and no real numbers a and b pass it. The proof does not use it, over ℝ and over ℂ.
 integration.rubi_4_7_6_r25	IGtQ[Multiply[b, Power[d, -1]], 1]	-	-	-	The rule only writes a + b x as (b/d) (c + d x), which holds for every b/d.
 integration.rubi_6_7_6_r25	IGtQ[Multiply[b, Power[d, -1]], 1]	-	-	-	The rule only writes a + b x as (b/d) (c + d x), which holds for every b/d.
+integration.rubi_6_1_12_r65	pattern	NeQ[b, 0]; NeQ[n, 0]	-	-	The result divides by b n (p + 1). RUBI's pattern also has m ≠ 0 and p ≠ 0, which the formula does not need.
+integration.rubi_6_1_12_r66	pattern	NeQ[b, 0]; NeQ[n, 0]	-	-	The result divides by b n (p + 1). RUBI's pattern also has m ≠ 0 and p ≠ 0, which the formula does not need.
+integration.rubi_6_1_12_r25	all	Or[IntegerQ[n], GtQ[e, 0]]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The identity needs (e x)^(n - 1) = e^(n - 1) x^(n - 1), which holds for an integer n or a positive e.
+integration.rubi_6_1_12_r26	all	Or[IntegerQ[n], GtQ[e, 0]]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The identity needs (e x)^(n - 1) = e^(n - 1) x^(n - 1), which holds for an integer n or a positive e.
+integration.rubi_6_1_12_r47	all	-	-	-	RUBI's tests only choose between rules. Over C the formula holds for all parameters, off the branch cut.
+integration.rubi_6_1_12_r48	all	-	-	-	RUBI's tests only choose between rules. Over C the formula holds for all parameters, off the branch cut.
+integration.rubi_6_1_12_r71	FractionQ[m]	RationalQ[m]	-	-	Denominator[m] has a value for every rational m, and the formula holds for an integer m too, with the substitution 1/(e x).
+integration.rubi_6_1_12_r71	ILtQ[n, 0]	Or[IntegerQ[n], GtQ[e, 0]]	-	-	The identity needs (e x)^n = e^n x^n, which holds for an integer n or a positive e.
+integration.rubi_6_1_12_r71	pattern	-	-	-	The formula does not need the parameters that the pattern makes nonzero; for e = 0 the integrand has no value.
+integration.rubi_6_1_12_r72	FractionQ[m]	RationalQ[m]	-	-	Denominator[m] has a value for every rational m, and the formula holds for an integer m too, with the substitution 1/(e x).
+integration.rubi_6_1_12_r72	ILtQ[n, 0]	Or[IntegerQ[n], GtQ[e, 0]]	-	-	The identity needs (e x)^n = e^n x^n, which holds for an integer n or a positive e.
+integration.rubi_6_1_12_r72	pattern	-	-	-	The formula does not need the parameters that the pattern makes nonzero; for e = 0 the integrand has no value.
+integration.rubi_6_1_12_r71	IntegerQ[p]	FreeQ[p, x]	-	-	The test only chooses between rules.
+integration.rubi_6_1_12_r72	IntegerQ[p]	FreeQ[p, x]	-	-	The test only chooses between rules.
+integration.rubi_6_7_8_r9	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r10	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r19	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r20	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r37	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r38	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r43	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r44	all	NeQ[d, 0]; NeQ[b, 0]	-	-	RUBI's test only chooses between rules. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r25	all	NeQ[n, 0]	-	-	Over C the branch cut of (c x^n)^(b d) is left out, and with n = 0 its base is a constant that can lie on the cut.
+integration.rubi_6_7_8_r26	all	NeQ[n, 0]	-	-	Over C the branch cut of (c x^n)^(b d) is left out, and with n = 0 its base is a constant that can lie on the cut.
+integration.rubi_6_7_7_r28	all	EqQ[Add[f, g], 0]; NeQ[e, 0]	-	-	RUBI's test Not[IntegerQ[n]] only chooses between rules. Over C the branch cut of the new base is left out, and with e = 0 that base is a constant that can lie on the cut.
+integration.rubi_6_7_9_r5	all	NeQ[m, -1]; NeQ[f, 0]; NeQ[b, 0]	-	-	The result divides by b f (m + 1). The formula needs neither an integer m > 0 nor two different roots.
+integration.rubi_6_7_9_r6	all	NeQ[m, -1]; NeQ[f, 0]; NeQ[b, 0]	-	-	The result divides by b f (m + 1). The formula needs neither an integer m > 0 nor two different roots.
