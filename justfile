@@ -54,7 +54,13 @@ work out="generated/work":
 scope handle base="sharom/main":
 	git diff --name-status {{base}}...HEAD | python3 scripts/work/claims.py scope {{handle}} - --base {{base}}
 
-# Verify a change against `base`: build and test (only what changed is
+# Check your change while you work and before you hand it in: builds only the modules that you
+# added or edited, and stops if the change would make many old proofs be checked again.
+# `just check-mine --plan` only counts them (scripts/check_mine.py).
+check-mine *options:
+	python3 scripts/check_mine.py {{options}}
+
+# Verify a change against `base` when it is merged: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay
 # (leanchecker replay of the modules changed since `base`, OSR_CHECK_JOBS in
 # parallel), --replay-since REV (see the script).
