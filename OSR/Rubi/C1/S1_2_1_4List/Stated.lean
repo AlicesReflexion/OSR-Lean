@@ -1327,7 +1327,8 @@ def listRule51 : CRule where
   independent := ["d", "e", "m", "f", "g", "n", "a", "b", "c", "p"]
   conditions := [.eq (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
-    .ne (.var "g") (.int 0)]
+    .or (.int (.var "m")) (.gt (.var "d") (.int 0)),
+    .or (.int (.var "m")) (.gt (.var "f") (.int 0))]
   priority := 201979
   description := "RUBI 1.2.1.4 #51"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:51" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#51"
