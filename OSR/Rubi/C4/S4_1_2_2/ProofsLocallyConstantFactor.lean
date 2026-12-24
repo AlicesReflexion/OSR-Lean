@@ -4,6 +4,8 @@ public import OSR.Rubi.C4.S4_1_2_2.Stated
 public import OSR.Rubi.C4.S4_1_2_2.Stated2
 public import OSR.Rubi.C4.S4_1_2_2.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantMonomials
+public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
 
@@ -213,8 +215,15 @@ theorem rule76_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (d * I.sin ((e + (f * x)))) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((d * I.sin ((e + (f * x))))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -229,11 +238,11 @@ theorem rule76_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
   · first | ring1 | linear_combination (-2⁻¹) * l
   · first
       | linear_combination (I.root ((g * I.cos ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+            ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
       | linear_combination (norm := (ring_nf; done)) (I.root ((g * I.cos ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+            ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
       | (simp only [mul_inv]; linear_combination (I.root ((g * I.cos ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
+            ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
 
 theorem rule76_source_v2fractional_real : CRule.HoldsFX rule76_source.heads rule76_source .real :=
     by
@@ -307,8 +316,15 @@ theorem rule78_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (g * I.cos ((e + (f * x)))) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((g * I.cos ((e + (f * x))))) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -323,11 +339,11 @@ theorem rule78_source_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
   · first | ring1 | linear_combination (-2⁻¹) * l
   · first
       | linear_combination (I.root ((d * I.sin ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+            ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
       | linear_combination (norm := (ring_nf; done)) (I.root ((d * I.sin ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
+            ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5
       | (simp only [mul_inv]; linear_combination (I.root ((d * I.sin ((e + (f * x))))) 2) *
-        ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
+            ((a + (b * I.sin ((e + (f * x))))))⁻¹ * h5)
 
 theorem rule78_source_v2fractional_real : CRule.HoldsFX rule78_source.heads rule78_source .real :=
     by
@@ -378,5 +394,101 @@ theorem rule78_source_v2fractional_complex : CRule.HoldsFX rule78_source.heads r
       (.inl rfl)
     fun E => rule78_source_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _
       (by simp [rule78_source]))
+
+theorem rule21_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule21.conditions rule21.body F'
+      [((.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e")
+        (.app2 .mul (.var "f") (.var "x"))))), (.app2 .mul (.int 2) (.var "m"))),
+        ((.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin
+        (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))), (.var "m"))]) :
+    AntiderivRecHoldsF I P "x" rule21.conditions F' rule21.result rule21.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule21] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" =
+      g, env "m" = m, env "n" = n, env "p" = p at *
+  obtain ⟨⟨k0, j, hj⟩, q1, q2, f0, g0, a0, b0, c0, d0⟩ := hc
+  obtain ⟨z1, z2⟩ := hz
+  obtain ⟨⟨hp, h1⟩, h2⟩ := hF
+  generalize I.ext.fn "k" [m] = K at *
+  subst hj
+  have s := L.fn.sq (e + f * x)
+  have q3 : a * c + b * d = 0 := mul_left_cancel₀ a0 (by linear_combination c * q2 + b * q1)
+  have eq : (a + b * (I.sin (e + f * x))) * (c + d * (I.sin (e + f * x))) = a * c *
+      (I.cos (e + f * x)) ^ 2 := by
+    linear_combination (I.sin (e + f * x)) * q1 + (I.sin (e + f * x)) ^ 2 * q3 - a * c * s
+  obtain ⟨u0, v0, w0, d1, d2, d3, d4, e1⟩ := L.conjugate_square (K := (j : 𝕜)) rfl h1 z2
+    (w := g * (I.cos (e + f * x))) (c := a * c * (g ^ 2)⁻¹) (fun _ => z1) (by simp [*]) (by
+      first | exact eq | (rw [eq]; field_simp))
+  have w1 : (I.cos (e + f * x)) ≠ 0 := by simp_all
+  have l := product_slope (m + -1 * (j : 𝕜)) u0 v0 eq.symm (u' := b * ((I.cos (e + f * x)) * f))
+    (v' := d * ((I.cos (e + f * x)) * f)) (z' := a * c *
+      (2 * (I.cos (e + f * x)) * (-(I.sin (e + f * x)) * f))) (by
+      linear_combination -(I.cos (e + f * x)) * f * q1 - 2 * (I.cos (e + f * x)) *
+        (I.sin (e + f * x)) * f * q3)
+  have l2 : a * c * (2 * (I.cos (e + f * x)) * (-(I.sin (e + f * x)) * f)) *
+      (a * c * (I.cos (e + f * x)) ^ 2)⁻¹ =
+      2 * (-(I.sin (e + f * x)) * f * ((I.cos (e + f * x)))⁻¹) := by field_simp
+  rw [l2] at l
+  obtain ⟨d5, e2⟩ := L.alg.combo L.pow 1 (-1) 0 (n + -1 * m) h2 z2 (by push_cast; ring)
+  have i1 := L.pow.int_defined a j a0
+  have i2 := L.pow.int_defined c j c0
+  have n1 := L.alg.ne_zero _ _ d4
+  have n2 := L.alg.ne_zero _ _ z2
+  obtain ⟨d6, e3⟩ := L.alg.add _ _ _ z1 hp
+  have i3 := L.pow.int_defined g (2 * j) g0
+  have e4 := L.pow.pow_int g (2 * j)
+  rw [mul_comm 2 j, zpow_mul] at e4
+  push_cast at i3 e4
+  rw [mul_comm (j : 𝕜) 2] at e4
+  have g1 := zpow_ne_zero j g0
+  have e5 : (g ^ j) ^ (2 : ℤ) = (g ^ j) ^ 2 := by norm_cast
+  have e6 : (g ^ 2) ^ j = (g ^ j) ^ 2 := by
+    rw [← zpow_natCast, ← zpow_natCast, zpow_comm]
+  refine ⟨by grind, by grind, by linear_combination l, ?_⟩
+  rw [mul_zpow, mul_zpow, inv_zpow, e6] at e1
+  rw [e2, e3, e4, e5, L.pow.pow_int, L.pow.pow_int]
+  simp only [zpow_neg, zpow_one, zpow_zero, mul_one]
+  generalize P.pow (g * (I.cos (e + f * x))) (2 * (m + -1 * (j : 𝕜))) = X1 at *
+  generalize P.pow (g * (I.cos (e + f * x))) (2 * m) = X2 at *
+  generalize P.pow (c + d * (I.sin (e + f * x))) (m + -1 * (j : 𝕜)) = X3 at *
+  generalize P.pow (c + d * (I.sin (e + f * x))) m = X4 at *
+  generalize P.pow (c + d * (I.sin (e + f * x))) n = X5 at *
+  generalize P.pow (a + b * (I.sin (e + f * x))) (m + -1 * (j : 𝕜)) = X6 at *
+  generalize P.pow (a + b * (I.sin (e + f * x))) m = X7 at *
+  generalize P.pow (g * (I.cos (e + f * x))) p = X8 at *
+  field_simp
+  field_simp at e1
+  linear_combination X5 * X8 * e1
+
+theorem rule21_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule21.conditions rule21.body rule21.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule21] at hc'
+  simp only [rule21, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rule21] at hv ⊢
+      try grind,
+      (((varies_cosine (E := E) (t := t) (a := (env "e")) (b := (env "f")) (by simp_all)).const_mul
+        (c := (env "g")) (by grind)).const_add (0)).congr fun v => by
+      slope_values [rule21]
+      try ring⟩
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rule21] at hv ⊢
+      try grind,
+      (((varies_sine (E := E) (t := t) (a := (env "e")) (b := (env "f")) (by simp_all)).const_mul
+        (c := (env "d")) (by grind)).const_add ((env "c"))).congr fun v => by
+      slope_values [rule21]
+      try ring⟩
+
+/-- Off the branch cuts of the new bases, over ℂ. -/
+theorem rule21_v2fractional_complex : CRule.HoldsFX rule21.heads rule21 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule21.heads]) rule21_cut (.inl rfl)
+    fun E => rule21_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule21]))
 
 end OSR.Rubi.S4_1_2_2

@@ -1077,11 +1077,14 @@ BRANCH_CUTS = {
             (26, ["Add[Multiply[a, Power[Add[a, b], -1]], Multiply[Multiply[b, Power[Add[a, b], -1]], Sin[Add[c, Multiply[d, x]]]]]"]),
         )),
         ("rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n", _NO_POWER, (
+            (12, ["Cos[Add[e, Multiply[f, x]]]", "Add[c, Multiply[d, Sin[Add[e, Multiply[f, x]]]]]"]),
             (74, ["Add[Multiply[c, Power[Add[c, d], -1]], Multiply[Multiply[d, Power[Add[c, d], -1]], Sin[Add[e, Multiply[f, x]]]]]"]),
             (77, ["Multiply[Multiply[-1, b], Sin[Add[e, Multiply[f, x]]]]"]),
             (79, ["Add[Multiply[-1, c], Multiply[Multiply[-1, d], Sin[Add[e, Multiply[f, x]]]]]"]),
             (84, ["Multiply[Multiply[-1, d], Sin[Add[e, Multiply[f, x]]]]"]),
             (86, ["Add[Multiply[-1, a], Multiply[Multiply[-1, b], Sin[Add[e, Multiply[f, x]]]]]"]),
+            (98, ["Sin[Add[e, Multiply[f, x]]]", "Add[d, Multiply[c, Sin[Add[e, Multiply[f, x]]]]]"]),
+            (99, ["Cos[Add[e, Multiply[f, x]]]", "Add[d, Multiply[c, Cos[Add[e, Multiply[f, x]]]]]"]),
         )),
         ("rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin)", _NO_POWER, (
             (30, ["Multiply[Multiply[-1, b], Sin[Add[e, Multiply[f, x]]]]"]),
@@ -1092,6 +1095,7 @@ BRANCH_CUTS = {
             (13, ["Add[1, Multiply[Multiply[b, Power[Sin[Add[e, Multiply[f, x]]], 2]], Power[a, -1]]]"]),
         )),
         ("rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n", _NO_POWER, (
+            (21, ["Multiply[g, Cos[Add[e, Multiply[f, x]]]]", "Add[c, Multiply[d, Sin[Add[e, Multiply[f, x]]]]]"]),
             (74, ["Sin[Add[e, Multiply[f, x]]]"]),
             (75, ["Cos[Add[e, Multiply[f, x]]]"]),
         )),
@@ -1216,6 +1220,33 @@ BRANCH_CUTS = {
         )),
         ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p", _NO_POWER, (
             (19, ["Add[Add[Add[Power[c, 3], Multiply[Multiply[Multiply[Multiply[-1, 4], b], c], d]], Multiply[Multiply[9, a], Power[d, 2]]], Multiply[Multiply[d, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]", "Add[Add[Multiply[b, c], Multiply[Multiply[Multiply[-1, 9], a], d]], Multiply[Multiply[2, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]"]),
+        )),
+        ("rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n", _NO_POWER, (
+            (11, ["Sin[Add[Multiply[2, e], Multiply[Multiply[2, f], x]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n", _NO_POWER, (
+            (24, ["Cos[Add[e, Multiply[f, x]]]", "Sin[Add[e, Multiply[f, x]]]"]),
+            (25, ["Cos[Add[e, Multiply[f, x]]]", "Sin[Add[e, Multiply[f, x]]]"]),
+            (26, ["Multiply[b, Sin[Add[e, Multiply[f, x]]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.1 Sine/4.1.1.3 (g tan)^p (a+b sin)^m", _NO_POWER, (
+            (24, ["Cos[Add[e, Multiply[f, x]]]", "Sin[Add[e, Multiply[f, x]]]"]),
+            (25, ["Cos[Add[e, Multiply[f, x]]]", "Sin[Add[e, Multiply[f, x]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n", _NO_POWER, (
+            (31, ["Csc[Add[e, Multiply[f, x]]]"]),
+            (37, ["Sin[Add[e, Multiply[f, x]]]"]),
+            (38, ["Multiply[g, Csc[Add[e, Multiply[f, x]]]]", "Add[b, Multiply[a, Csc[Add[e, Multiply[f, x]]]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.3 Tangent/4.3.2.3 (g tan)^p (a+b tan)^m (c+d tan)^n", _NO_POWER, (
+            (7, ["Cot[Add[e, Multiply[f, x]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.5 Secant/4.5.1.3 (d sin)^n (a+b sec)^m", _NO_POWER, (
+            (5, ["Sin[Add[e, Multiply[f, x]]]", "Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]"]),
+        )),
+        ("rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n", _NO_POWER, (
+            (40, ["Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]", "Add[d, Multiply[c, Sin[Add[e, Multiply[f, x]]]]]"]),
+            (41, ["Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]", "Add[d, Multiply[c, Sin[Add[e, Multiply[f, x]]]]]"]),
         )),
     ) for n, cuts in rules},
     # end of the locally constant factors
