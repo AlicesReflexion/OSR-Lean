@@ -10,6 +10,7 @@
 id	domain	reason
 integration.release4173_7_3_6_r47	real	arccoth(a x) is real only for |a x| > 1, and arctanh(a x) in the integral that remains only for |a x| < 1, so no real x has a value of both sides.
 integration.release4173_7_3_6_r47_off_cut	real	arccoth(a x) is real only for |a x| > 1, and arctanh(a x) in the integral that remains only for |a x| < 1, so no real x has a value of both sides.
+integration.release4173_7_3_6_r82	real	arctanh(1/(c (a + b x))) is real only for |c (a + b x)| > 1, and arctanh(c (a + b x)) in the integral that remains only for |c (a + b x)| < 1, so no real x has a value of both sides.
 integration.release4173_1_1_1_3_r40	real	The integrand has √(b x) in a denominator, so it needs b x > 0, and the result has √(-b x), which has a real value only for b x ≤ 0. So no real x has a value of both sides.
 integration.rubi_1_1_1_3_r37	real	The integrand has √(b x) in a denominator, so it needs b x > 0, and the result has √(-b x), which has a real value only for b x ≤ 0. So no real x has a value of both sides.
 integration.rubi_1_1_2_7_r59	real	The integrand has a + b x^2 to the power 1/4 in a denominator, so it needs a + b x^2 > 0, and the result has -a - b x^2 to the power 1/4, which has a real value only for a + b x^2 ≤ 0. So no real x has a value of both sides.
