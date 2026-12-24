@@ -433,11 +433,7 @@ def rule29 : CRule where
   substs := [("I1", (.app2 .mul (.fn "v" (.args [(.var "x")])) (.fn "w" (.args [(.var "x")]))))]
   independent := ["k", "a", "b", "p", "m"]
   conditions := [.int (.var "p"),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "m") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208167
   description := "RUBI 9.3 #26"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:26" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#26"
@@ -457,13 +453,7 @@ def rule30 : CRule where
   conditions := [.eq (.var "p") (.app2 .mul (.var "q") (.app2 .add (.var "r") (.int 1))),
     .ne (.var "r") (.int (-1)),
     .int (.app2 .mul (.var "p") (.pow (.app2 .add (.var "r") (.int 1)) (.int (-1)))),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "r") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208168
   description := "RUBI 9.3 #27"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:27" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#27"
@@ -483,14 +473,7 @@ def rule31 : CRule where
   conditions := [.eq (.app2 .mul (.var "p") (.app2 .add (.var "s") (.int 1))) (.app2 .mul (.var "q") (.app2 .add (.var "r") (.int 1))),
     .ne (.var "r") (.int (-1)),
     .int (.app2 .mul (.var "p") (.pow (.app2 .add (.var "r") (.int 1)) (.int (-1)))),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "r") (.int 0),
-    .ne (.var "s") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208169
   description := "RUBI 9.3 #28"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:28" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#28"
@@ -510,12 +493,7 @@ def rule32 : CRule where
   conditions := [.eq (.app2 .add (.var "p") (.app2 .mul (.var "q") (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.int 1)))) (.int 0),
     .int (.var "p"),
     .int (.var "m"),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208170
   description := "RUBI 9.3 #29"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:29" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#29"
@@ -535,13 +513,7 @@ def rule34 : CRule where
   conditions := [.eq (.app2 .add (.var "p") (.app2 .mul (.var "q") (.app2 .add (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.var "r")) (.int 1)))) (.int 0),
     .int (.var "q"),
     .int (.var "m"),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "r") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208171
   description := "RUBI 9.3 #30"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:30" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#30"
@@ -562,13 +534,7 @@ def rule35 : CRule where
     .ne (.var "s") (.int (-1)),
     .int (.app2 .mul (.var "q") (.pow (.app2 .add (.var "s") (.int 1)) (.int (-1)))),
     .int (.var "m"),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "s") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208172
   description := "RUBI 9.3 #31"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:31" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#31"
@@ -589,14 +555,7 @@ def rule36 : CRule where
     .ne (.var "s") (.int (-1)),
     .int (.app2 .mul (.var "q") (.pow (.app2 .add (.var "s") (.int 1)) (.int (-1)))),
     .int (.var "m"),
-    .ne (.var "k") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "r") (.int 0),
-    .ne (.var "s") (.int 0)]
+    .ne (.var "k") (.int 0)]
   priority := 208173
   description := "RUBI 9.3 #32"
   provenance := migratedList "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:32" "9 Miscellaneous/9.3 Miscellaneous integration rules.m#32"
