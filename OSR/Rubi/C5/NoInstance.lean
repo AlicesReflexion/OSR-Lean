@@ -21,10 +21,10 @@ namespace OSR.Rubi.S5_3_3
 
 theorem rule1_no_real_instance : rule1.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 6) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 1) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
@@ -32,10 +32,10 @@ theorem rule1_no_real_instance : rule1.NoRealInstance [] := by
 
 theorem rule2_no_real_instance : rule2.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
   simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 6) rfl)
+  have n_e := hc _ (List.mem_of_getElem? (i := 1) rfl)
   simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
   have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity

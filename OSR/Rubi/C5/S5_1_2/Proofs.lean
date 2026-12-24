@@ -629,6 +629,12 @@ macro_rules
 def rule4_sourceNondegenerate : CRule :=
   { rule4_source with
     id := rule4_source.id ++ "_nondegenerate"
+    body := (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "a") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "b") (.app1 .arccos (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))) (Toolkit.Statements.Helpers.integrationBounds_v "n")) (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "x") (Toolkit.Statements.Helpers.integrationBounds_z
+      (-1))))
+    result := (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_v "osrIntegral1"))
+    integrals := [("osrIntegral1", (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_v "a") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "b") (Toolkit.Statements.Helpers.integrationBounds_v "x"))) (Toolkit.Statements.Helpers.integrationBounds_v "n")) (.app1 .tan (Toolkit.Statements.Helpers.integrationBounds_v
+      "x"))))]
+    substs := [("osrIntegral1", (.app1 .arccos (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
     conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0))] ++ [.ne (.var "c") (.int 0)] }
 
 theorem rule4_sourceNondegenerate_real : rule4_sourceNondegenerate.Holds .real := by
@@ -1876,8 +1882,3 @@ theorem OSR.Rubi.S5_1_2.rule11_real : OSR.Rubi.S5_1_2.rule11.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S5_1_2.rule11_nondegenerate_real
-
-theorem OSR.Rubi.S5_1_2.rule4_source_real : OSR.Rubi.S5_1_2.rule4_source.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_1_2.rule4_sourceNondegenerate) rfl []
-    (by simp [OSR.Rubi.S5_1_2.rule4_source, OSR.Rubi.S5_1_2.rule4_sourceNondegenerate, OSR.Toolkit.Statements.Helpers.integrationBounds_v, OSR.Toolkit.Statements.Helpers.integrationBounds_z]) (by simp)
-    OSR.Rubi.S5_1_2.rule4_sourceNondegenerate_real

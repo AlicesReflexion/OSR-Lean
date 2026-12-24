@@ -5389,11 +5389,40 @@
 =5388	range: the statement has NeQ[Add[m, 1], 0] and NeQ[f, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Power[Add[c, Multiply[ImaginaryI, d]], 2], 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers.
 =5389	range: the statement has NeQ[Add[m, 1], 0] and NeQ[f, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Power[Add[c, Multiply[-1, ImaginaryI, d]], 2], 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for positive integers.
 =5390	range: the formula needs only the condition b = c².
-=5391	range: the statement has IntegerQ[p] in place of RUBI's tests (IGtQ[n, 0]; IntegersQ[m, p]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponents m and n can be any numbers.
-=5392	range: the statement has NeQ[d, 0] and Or[IntegerQ[m], GtQ[d, 0]] in place of RUBI's tests (IGtQ[p, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For a positive d the exponent m can be any number; m, p, b, c, and f need no condition.
-=5393	range: the statement has no condition in place of RUBI's tests (Or[IGtQ[p, 0], ILtQ[Add[p, Multiply[1, Power[2, -1]]], 0]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (d + e x^2)^p.
-=5394	range: the statement has no condition in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
-=5395	range: sufficient. The statement has the relation between c, d, and e, b ≠ 0, and c ≠ 0 in place of RUBI's tests.
+=5391	branch cut left out: the result contains the square root of b^2 d + a^2 x^2 + 2 a b √(c + d x^2), which has no value where this is a negative real number. The integrand has a value there. The result has none, so for the formula as RUBI writes it the range is exact.
+=5392	range: the statement has EqQ[Multiply[Power[b, 2], c], 1] and Or[NeQ[a, 0], Defined[Rt[Multiply[Power[b, 2], d], 2]]] in place of RUBI's tests (EqQ[Multiply[Power[b, 2], c], 1]) and of the nonzero parameters of its pattern. RUBI's test is the first condition. For a = 0 the root in the result is the constant Sqrt[b^2 d], which has no value where b^2 d is a negative real number.
+=5393	range: the statement has EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0] and NeQ[e, 0] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number.
+=5394	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], EqQ[Add[m, Multiply[2, p], 3], 0], and NeQ[Add[m, 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5395	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], EqQ[Add[m, Multiply[2, p], 1], 0], NeQ[Add[n, 1], 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; LtQ[n, -1]; EqQ[Add[m, Multiply[2, p], 1], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5396	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], NeQ[Add[p, 1], 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; NeQ[p, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5397	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0] and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5398	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0] and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For c = 0 the new integrand has no value.
+=5399	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], Or[IntegerQ[m], GtQ[c, 0]], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[Add[Multiply[2, p], 2], 0]; IGtQ[m, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value. For a positive c the exponent m can be any number.
+=5400	range: the statement has NeQ[b, 0] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent n can be any number.
+=5401	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], Or[IntegerQ[m], GtQ[c, 0]], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value. For a positive c the exponent m can be any number.
+=5402	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0] and NeQ[Add[Multiply[2, p], 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; GtQ[p, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5403	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0] and NeQ[Add[p, 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; LtQ[p, -1]; NeQ[p, Multiply[-3, Power[2, -1]]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5404	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], Or[IntegerQ[m], GtQ[c, 0]], GtQ[d, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; GtQ[d, 0]; Or[GtQ[m, 0], IGtQ[n, 0]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent m can be any number if c > 0. The condition d > 0 is needed for the factor 1/Sqrt[d].
+=5405	matching: the optional wildcards m., a., b., c., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.
+=5406	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[Multiply[2, p], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value. The exponents can be any numbers.
+=5407	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], Or[IntegerQ[p], GtQ[d, 0]], and NeQ[Add[m, 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[p, 0]; ILtQ[Multiply[Add[m, 1], Power[2, -1]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For a positive d the exponent p can be any number. The last condition says that the result has a value.
+=5408	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0] and NeQ[Add[m, 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; GtQ[p, 0]; LtQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.
+=5409	range: the statement has Not[IntegerQ[p]] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; IGtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e.
+=5410	range: the statement has Not[IntegerQ[p]] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; ILtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e.
+=5411	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]; IGtQ[m, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only leaves the integral as it is, for a later rule or as an unknown integral.
+=5412	branch cut left out: the result contains a ln(x), which jumps by 2 pi i a where x is a negative real number; and the rule writes arctan(z) as (i/2) ln(1 - i z) - (i/2) ln(1 + i z). Where 1 - i z is a negative real number, that is z = -i y with y > 1, the principal arctangent used here differs from this by pi, and the integrand has a value there. The other half of the cut of the arctangent is not left out, since the formula holds there. With RUBI's own arctangent, which has the other value on this half line, the two sides are equal there too. The first exclusion is needed only for a ≠ 0.
+=5413	range: the statement has no condition in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and holds for every a, b, and c for which the integrand has a value.
+=5414	range: the statement has NeQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0], NeQ[c, 0], and NeQ[e, 0] in place of RUBI's tests (NeQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For c^2 d^2 + e^2 = 0 the two logarithms in the result have the factor 1/(c d + i e) or the argument is constant.
+=5415	branch cut left out: the result contains three logarithms, which are not continuous where their arguments are negative real numbers, although the integrand has a value there. The logarithm in the result jumps by 2 pi i there (an argument by hand, not proved in Lean), so the exclusion is necessary for general parameters.
+=5416	range: the statement has NeQ[d, 0], NeQ[e, 0], and Defined[Rt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]], 2]] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules, but they do not imply every condition that the formula needs. For d = 0 or e = 0 the result has no value, and neither if the root in it has none.
+=5417	added: defined(√(-c^2 d^2 + e^2)), RUBI's rule has no value without it
+=5418	range: the statement has Not[IntegerQ[p]] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; IGtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
+=5419	range: the statement has Not[IntegerQ[p]] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; ILtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
+=5420	range: the statement has IntegerQ[p] in place of RUBI's tests (IGtQ[n, 0]; IntegersQ[m, p]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponents m and n can be any numbers.
+=5421	range: the statement has NeQ[d, 0] and Or[IntegerQ[m], GtQ[d, 0]] in place of RUBI's tests (IGtQ[p, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For a positive d the exponent m can be any number; m, p, b, c, and f need no condition.
+=5422	range: the statement has no condition in place of RUBI's tests (Or[IGtQ[p, 0], ILtQ[Add[p, Multiply[1, Power[2, -1]]], 0]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (d + e x^2)^p.
+=5423	range: the statement has no condition in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
+=5424	range: sufficient. The statement has the relation between c, d, and e, b ≠ 0, and c ≠ 0 in place of RUBI's tests.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -6031,9 +6060,9 @@ integration.rubi_5_1_6_r13	=474	=77	=13	=486	=279	=3157	=4482
 integration.rubi_5_1_6_r26	=485	=77	=13	=487	=279	=3157	points left out: RUBI's result has the factor 1/x, which has no value at x = 0, although a power of a + b ArcSin[c + d x^2] with c^2 = 1 can have one there. Leaving out x = 0 is necessary: for a = 4, b = 1, c = 1, d = -1, n = -3 the rule is false over ℝ at x = 0 (checked in Lean).
 integration.rubi_5_1_6_r27	=474	=77	=13	=487	=279	=3157	points left out: RUBI's result has the factor 1/x, which has no value at x = 0, although a power of a + b ArcCos[c + d x^2] with c^2 = 1 can have one there. Leaving out x = 0 is necessary: for a = 4, b = 1, c = 1, d = -1, n = -3 the rule is false over ℝ at x = 0 (checked in Lean).
 integration.rubi_5_1_6_r36	=485	=13	=488	=279	=3180
-integration.rubi_5_1_6_r37	=474	=13	=488	=279	=3180
+integration.rubi_5_1_6_r37	=2397	=4722	=5391	=13	=279	=5175	=5392	=4495
 integration.rubi_5_3_2_r15	=13	=489	=1	=3300	=4594
-integration.rubi_5_3_3_r1	=71	=13	=490	=491	=3182
+integration.rubi_5_3_3_r1	=2397	=2398	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the integrand has a value there. The arctangent, and with it the integrand, jumps there, so for general parameters no function has the integrand as its derivative there, and the exclusion is necessary (an argument by hand, not proved in Lean). The logarithm in the result has no other jump: where its argument is a negative real number, c x is on the cut of the arctangent.	=13	=491	=5183	=5393	=4495
 integration.rubi_5_3_3_r13	=2397	=2398	=5242	=13	=70	=5183	=5243	=4495
 integration.rubi_5_3_3_r15	=13	=58	=493	=3419	=4594
 integration.rubi_5_3_3_r9	=13	=55	=494	=3420	=4594
@@ -6516,7 +6545,7 @@ integration.rubi_1_1_3_6_r10	=117	=13	=725	=359	=3467
 integration.rubi_1_1_3_4_r27	=104	=13	=439	=440	=3470
 integration.rubi_1_2_3_3_r26	=371	=13	=372	=383	=3460
 integration.rubi_1_2_3_2_r13	=374	=13	=726	=376	=3393
-integration.rubi_5_1_4_r7	=77	=13	=727	=728	=3471
+integration.rubi_5_1_4_r7	=1650	=13	=1682	=728	=5175	=5394	=4545	=4495
 integration.rubi_5_1_4_r21	=1650	=13	=1682	=728	=5175	=5176	=4545	=4495
 integration.rubi_5_1_4_r28	=1650	=13	=1682	=728	=5175	=5177	=4545	=4495
 integration.rubi_5_1_4_r33	=104	=13	=731	=732	=3421
@@ -6524,7 +6553,7 @@ integration.rubi_7_1_4_r15	=77	=13	=734	=5175	=5281	=4545	=4495
 integration.rubi_7_1_3_r2	=735	=736	=3314
 integration.rubi_5_1_3_r1	=2397	=2398	branch cut left out: the result contains ln(a + b arcsin(c x)), which is not continuous over C where a + b arcsin(c x) is a negative real number, although the integrand has a value there. The logarithm in the result jumps by 2 pi i there (an argument by hand, not proved in Lean), so the exclusion is necessary for general parameters.	=1682	=319	=5183	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For b = 0 or c = 0 the result has no value.	=4495
 integration.rubi_5_1_3_r15	=1650	=13	=1682	=553	=5175	=5178	=4545	=4495
-integration.rubi_5_1_4_r8	=77	=13	=727	=728	=3471
+integration.rubi_5_1_4_r8	=1650	=13	=1682	=728	=5175	=5394	=4545	=4495
 integration.rubi_5_1_4_r22	=1650	=13	=1682	=728	=5175	=5176	=4545	=4495
 integration.rubi_5_1_4_r29	=77	=13	=739	=734	=3471
 integration.rubi_5_1_4_r34	=104	=13	=731	=732	=3421
@@ -6535,7 +6564,7 @@ integration.rubi_7_2_4_r24	=558	=104	=13	=728	=5175	range: the statement has EqQ
 integration.rubi_5_1_3_r2	=474	=737	=319	=3360
 integration.rubi_5_1_3_r16	=1650	=13	=1682	=553	=5175	=5178	=4545	=4495
 integration.rubi_5_1_4_r23	=1650	=13	=1682	=728	=5175	=5179	=4545	=4495
-integration.rubi_5_1_4_r30	=77	=13	=739	=734	=3471
+integration.rubi_5_1_4_r30	=1650	=13	=1682	=734	=5175	=5395	=4545	=4495
 integration.rubi_5_1_4_r39	=1650	=13	=1682	=743	=5175	=5178	=4545	=4495
 integration.rubi_7_1_4_r4	=77	=13	=728	=5175	=5284	=4545	=4495
 integration.rubi_7_1_4_r11	=104	=13	=728	=5175	range: the statement has EqQ[e, Multiply[Power[c, 2], d]] and NeQ[Add[m, 1], 0] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]; GtQ[n, 0]; ILtQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value.	=4545	=4495
@@ -6552,7 +6581,7 @@ integration.rubi_7_1_3_r1	=319	=5175	range: the statement has EqQ[e, Multiply[Po
 integration.rubi_7_1_3_r8	=77	=13	=553	=5175	=5286	=4545	=4495
 integration.rubi_7_2_4_r6	=558	=77	=13	=751	=5175	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0], EqQ[Add[m, Multiply[2, p], 3], 0], and NeQ[Add[m, 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; GtQ[n, 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.	=4545	=4495
 integration.rubi_5_1_3_r3	=747	=736	=3314
-integration.rubi_5_1_4_r3	=77	=13	=745	=740	=3433
+integration.rubi_5_1_4_r3	=1650	=13	=1682	=740	=5175	=5396	=4545	=4495
 integration.rubi_5_1_4_r24	=1650	=13	=1682	=728	=5175	=5179	=4545	=4495
 integration.rubi_5_1_4_r31	=1650	=13	=1682	=734	=5175	=5180	=4545	=4495
 integration.rubi_5_1_4_r40	=1650	=13	=1682	=743	=5175	=5178	=4545	=4495
@@ -7209,9 +7238,9 @@ integration.rubi_1_2_1_6_r32	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multipl
 integration.rubi_1_2_2_8_r11	=13	conditions: RUBI's NeQ[Add[Multiply[B, d], Multiply[-1, A, e]], 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 6]], Multiply[a, Power[e, 4], Add[Multiply[13, c, Power[d, 2]], Multiply[b, Power[e, 2]]]]], 0]; EqQ[Add[Multiply[Power[b, 2], Power[e, 4]], Multiply[-1, 12, c, Power[d, 2], Add[Multiply[c, Power[d, 2]], Multiply[-1, b, Power[e, 2]]]]], 0]; EqQ[Add[Multiply[4, A, c, d, e], Multiply[B, Add[Multiply[2, c, Power[d, 2]], Multiply[-1, b, Power[e, 2]]]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=676	=3278
 integration.rubi_5_1_6_r4	=13	=1163	=3619
 integration.rubi_5_1_6_r28	=1650	=13	=1127	=5183	=5184	=4531	=4532
-integration.rubi_5_1_3_r14	=77	=13	=1164	=736	=3182
-integration.rubi_5_1_4_r5	=1650	=13	=736	=5183	range: the statement has EqQ[Add[Multiply[Power[c, 2], d], e], 0] and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For c = 0 the new integrand has no value.	=4545	=4495
-integration.rubi_5_1_4_r42	=120	=13	=1165	=1166	=3620
+integration.rubi_5_1_3_r14	=1650	=13	=736	=5175	=5397	=4545	=4495
+integration.rubi_5_1_4_r5	=1650	=13	=736	=5183	=5398	=4545	=4495
+integration.rubi_5_1_4_r42	=1650	=13	=1682	=1166	=5175	=5399	=4545	=4495
 integration.rubi_5_1_1_r5	=13	=37	=3269
 integration.rubi_5_3_5_r9	=13	=91	=1129	=3602
 integration.rubi_5_3_5_r20	=13	=1167	=1148	=3610
@@ -7262,9 +7291,9 @@ integration.rubi_1_2_1_6_r31	=13	conditions: RUBI's EqQ[Add[Multiply[a, Power[h,
 integration.rubi_1_2_2_7_r9	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; EqQ[Add[Multiply[B, d], Multiply[A, e]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=676	=3278
 integration.rubi_5_1_6_r3	=13	=1163	=3619
 integration.rubi_5_1_6_r8	=13	=1125	=1190	=3628
-integration.rubi_5_1_3_r13	=77	=13	=1164	=736	=3182
-integration.rubi_5_1_4_r2	=77	=13	=1164	=736	=3182
-integration.rubi_5_1_4_r41	=120	=13	=1165	=1166	=3620
+integration.rubi_5_1_3_r13	=1650	=13	=736	=5175	=5397	=4545	=4495
+integration.rubi_5_1_4_r2	=1650	=13	=736	=5175	=5397	=4545	=4495
+integration.rubi_5_1_4_r41	=1650	=13	=1682	=1166	=5175	=5399	=4545	=4495
 integration.rubi_5_1_2_r12	=85	=13	=86	=476	=3269
 integration.rubi_5_3_5_r6	=71	=13	=1147	=1129	=3602
 integration.rubi_5_3_5_r19	=13	=1167	=1148	=3610
@@ -7314,9 +7343,9 @@ integration.rubi_1_2_1_1_r11	=455	=13	=166	=3184
 integration.rubi_1_2_1_6_r30	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Power[e, 2], Multiply[-1, 4, d, f]], 0]; NeQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; EqQ[Add[Multiply[Power[h, 2], Add[Multiply[b, d], Multiply[-1, a, e]]], Multiply[-1, 2, g, h, Add[Multiply[c, d], Multiply[-1, a, f]]], Multiply[Power[g, 2], Add[Multiply[c, e], Multiply[-1, b, f]]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1203	=3631
 integration.rubi_5_1_6_r2	=13	=1146	=3609
 integration.rubi_5_1_6_r7	=13	=1125	=1190	=3628
-integration.rubi_5_1_6_r33	=474	=13	=1149	=3159
-integration.rubi_5_1_4_r1	=77	=13	=1164	=736	=3182
-integration.rubi_5_1_4_r36	=104	=13	=1204	=736	=3632
+integration.rubi_5_1_6_r33	=474	=13	=1149	=5175	=5400	=4545	=4495
+integration.rubi_5_1_4_r1	=1650	=13	=736	=5175	=5397	=4545	=4495
+integration.rubi_5_1_4_r36	=1650	=13	=1682	=736	=5175	=5401	=4545	=4495
 integration.rubi_5_1_2_r11	=85	=13	=86	=476	=3269
 integration.rubi_5_1_5_r2	=1650	=13	=736	=5183	=5185	=4531	=4532
 integration.rubi_5_3_4_r19	=1650	=13	=491	=5183	range: the statement has EqQ[e, Multiply[Power[c, 2], d]], GtQ[d, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[p, 0]; GtQ[d, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number.	=4495
@@ -7373,8 +7402,8 @@ integration.rubi_1_2_1_4_r30	=13	conditions: RUBI's NeQ[Add[Multiply[e, f], Mult
 integration.rubi_1_2_1_6_r28	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Power[e, 2], Multiply[-1, 4, d, f]], 0]; EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; EqQ[Add[Multiply[2, h, d], Multiply[-1, g, e]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=675	=3451
 integration.rubi_5_1_6_r1	=13	=1146	=3609
 integration.rubi_5_1_6_r6	=13	=1125	=1126	=3600
-integration.rubi_5_1_6_r32	=2397	=2398	=3159	points left out: RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, although ArcSin[Sqrt[1 + b x^2]]^n/Sqrt[1 + b x^2] has one there.	=13	=1149
-integration.rubi_5_1_4_r35	=104	=13	=1204	=736	=3632
+integration.rubi_5_1_6_r32	=2397	=2398	points left out: RUBI's result has the factor Sqrt[-b x^2]/(b x), which changes sign and has no value at x = 0, although ArcSin[Sqrt[1 + b x^2]]^n/Sqrt[1 + b x^2] has one there.	=13	=1149	=5175	=5400	=4545	=4495
+integration.rubi_5_1_4_r35	=1650	=13	=1682	=736	=5175	=5401	=4545	=4495
 integration.rubi_5_1_5_r1	=1650	=13	=736	=5183	=5185	=4531	=4532
 integration.rubi_5_3_4_r85	=1650	=13	=70	=5183	range: the statement has EqQ[e, Multiply[Power[c, 2], d]], GtQ[d, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[p, 0]; GtQ[d, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number. For c = 0 the new integrand has no value.	=4545	=4495
 integration.rubi_5_3_5_r2	=71	=13	=91	=1128	=3157
@@ -8298,8 +8327,8 @@ integration.source_4_5_1_4_r20	=1248	=1261	=1250	=1226	real: proved under the so
 integration.source_4_5_2_2_r7	=1248	=1227	=1226	=3589
 integration.source_4_7_9_r69	=1248	=1261	=1249	=1226	real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S4_7_9.rule71_source_real).
 integration.source_4_7_9_r70	=1248	=1261	=1249	=1226	real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S4_7_9.rule72_source_real).
-integration.source_5_1_2_r2	=1248	=1227	=474	=1226	=3184
-integration.source_5_1_4_r6	=1248	=1227	=474	=1226	=3182
+integration.source_5_1_2_r2	=1248	=1227	=474	=1226	=5175	range: the statement has NeQ[c, 0] in place of RUBI's tests (IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent n can be any number. For c = 0 the new integrand has a value although nothing is substituted, and the formula fails.	=4545	=4495
+integration.source_5_1_4_r6	=1650	=13	=736	=5175	=5398	=4545	=4495
 integration.source_5_3_4_r21	=2397	=2398	=5186	=13	=491	=5183	=5187	=4545	=4495
 integration.source_5_3_4_r87	=2397	=2398	=5186	=13	=491	=5183	=5187	=4545	=4495
 integration.source_5_3_7_r59	=2397	=2398	=4594	=13	=680	=5183	=5298	=4495
@@ -8941,12 +8970,12 @@ integration.release4173_5_1_1_r4	=1356	=3184
 integration.release4173_5_1_2_r5	=1356	=3414
 integration.release4173_5_1_3_r9	=1557	=1558	=1359
 integration.release4173_5_1_3_r10	=1557	=1558	=1359
-integration.release4173_5_1_3_r11	=1559	scope: The counterexample is only for the reading with integer powers, in which a half-integer power has no value, so an integral that remains has none. With fractional powers rule 5.1.3 #11 is proved as it is stated.	=1560	=1359	=3360
-integration.release4173_5_1_3_r12	=1559	scope: The counterexample is only for the reading with integer powers, in which a half-integer power has no value, so an integral that remains has none. With fractional powers rule 5.1.3 #12 is proved as it is stated.	=1560	=1359	=3360
-integration.release4173_5_1_3_r15	=1561	scope: The counterexample is only for the reading with integer powers, in which a half-integer power has no value, so an integral that remains has none. With fractional powers rule 5.1.3 #15 is proved as it is stated.	=1560	=1359	=3360
-integration.release4173_5_1_3_r16	=1561	scope: The counterexample is only for the reading with integer powers, in which a half-integer power has no value, so an integral that remains has none. With fractional powers rule 5.1.3 #16 is proved as it is stated.	=1560	=1359	=3360
+integration.release4173_5_1_3_r11	=1650	=13	=1682	=740	=5175	=5402	=4545	=4495
+integration.release4173_5_1_3_r12	=1650	=13	=1682	=740	=5175	=5402	=4545	=4495
+integration.release4173_5_1_3_r15	=1650	=13	=1682	=155	=5175	=5403	=4545	=4495
+integration.release4173_5_1_3_r16	=1650	=13	=1682	=155	=5175	=5403	=4545	=4495
 integration.release4173_5_1_3_r22	=1650	=13	=1682	=553	=5175	=5178	=4545	=4495
-integration.release4173_5_1_4_r4	=1356	=3433
+integration.release4173_5_1_4_r4	=1650	=13	=1682	=740	=5175	=5396	=4545	=4495
 integration.release4173_5_1_4_r9	=1562	scope: The counterexample is only for the reading with integer powers, in which a half-integer power has no value, so an integral that remains has none. With fractional powers rule 5.1.4 #9 is proved as it is stated.	=1563	=1359	=3360
 integration.release4173_5_1_4_r10	=1562	scope: The counterexample is only for the reading with integer powers, in which a half-integer power has no value, so an integral that remains has none. With fractional powers rule 5.1.4 #10 is proved as it is stated.	=1563	=1359	=3360
 integration.release4173_5_1_4_r17	=1564	=1565	=1327
@@ -8958,7 +8987,7 @@ integration.release4173_5_1_4_r27	=1650	=13	=1682	=728	=5175	=5179	=4545	=4495
 integration.release4173_5_1_4_r28	=1650	=13	=1682	=728	=5175	=5179	=4545	=4495
 integration.release4173_5_1_4_r30	=1650	=13	=1682	=728	=5175	=5182	=4545	=4495
 integration.release4173_5_1_4_r32	=1650	=13	=1682	=728	=5175	=5177	=4545	=4495
-integration.release4173_5_1_4_r33	=1356	=3471
+integration.release4173_5_1_4_r33	=1650	=13	=1682	=734	=5175	=5395	=4545	=4495
 integration.release4173_5_1_4_r35	=1650	=13	=1682	=734	=5175	=5180	=4545	=4495
 integration.release4173_5_1_4_r36	=1650	=13	=1682	=734	=5175	=5180	=4545	=4495
 integration.release4173_5_1_4_r40	=1298	=3421
@@ -8970,19 +8999,19 @@ integration.release4173_5_1_5_r8	=1567	=1568	=1569	=3703
 integration.release4173_5_1_5_r8_nondegenerate	=1567	=1568	=1570	=1569
 integration.release4173_5_1_5_r27	=1298	=3415	=4854
 integration.release4173_5_1_5_r33	=1298	=3416	=4854
-integration.release4173_5_1_5_r35	=1571	=1572	=1401	=3704
+integration.release4173_5_1_5_r35	=1571	=1572	=1401	=5175	=5404	=4545	=4495
 integration.release4173_5_1_5_r35_nondegenerate	=1571	=1572	=1573	=1401
-integration.release4173_5_1_5_r36	=1571	=1572	=1401	=3704
+integration.release4173_5_1_5_r36	=1571	=1572	=1401	=5175	=5404	=4545	=4495
 integration.release4173_5_1_5_r36_nondegenerate	=1571	=1572	=1573	=1401
 integration.release4173_5_1_5_r41	=1356	=3417	=4593	=4854
 integration.release4173_5_1_6_r12	=1356	=3157	=4481
 integration.release4173_5_1_6_r13	=1356	=3157	=4482
-integration.release4173_5_3_1_r1	=1574	=1575	=1576
-integration.release4173_5_3_1_r2	scope: The monomial exponent n must evaluate to an integer. The derivative proof covers every point in the represented open input domain including negative exponents where the base is nonzero. The real ArcCot to reciprocal-arctan lowering excludes c*x^n=0. The principal real source fails at a=0,b=c=n=p=1,t=0 where the angle equals π/2 and the residual slope is zero.	=1575	=1576
+integration.release4173_5_3_1_r1	=2397	=2398	=5191	=13	=19	=5183	range: the statement has Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]] in place of RUBI's tests (IGtQ[p, 0]; Or[EqQ[n, 1], EqQ[p, 1]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all n and p. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.	=4545	=4495
+integration.release4173_5_3_1_r2	=2397	=2398	=5191	=13	=19	=5183	range: the statement has Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]] in place of RUBI's tests (IGtQ[p, 0]; Or[EqQ[n, 1], EqQ[p, 1]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all n and p. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.	=4545	=4495
 integration.release4173_5_3_1_r6	=1577	scope: The real Wolfram ArcCot(0) equals pi/2. The pinned source projection encodes ArcCot(u) as atan(u^-1), which excludes u=0. The Lean proof applies on that represented domain. Native zero-input evidence is in Lp40ArcCotBoundary.lean.	source domain: the native rule fails at c=0 under its written guards. The real OSR proof applies only after the ArcCot-to-reciprocal projection.	=1385	complex: proved with the principal arctangent off ±i and the order conditions read between real values wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S5_3_1.rule6_complex).
-integration.release4173_5_3_2_r7	=1578	=1575	=1579
-integration.release4173_5_3_2_r8	scope: The source excludes m=-1. The proof covers all represented integer monomial exponents m and n, including zero and negative values wherever the source is defined in a neighbourhood. The real source also permits noninteger powers in some branches, outside the interpreter. The real ArcCot to reciprocal-arctan lowering excludes c*x^n=0. At m=a=0, b=c=p=n=1 and t=0, the native principal ArcCot equals π/2 and the residual slope is zero; the native rule is false there.	=1575	=1579
-integration.release4173_5_3_2_r16	independence: the v1 scalar environment keeps m, n, p constant in x in addition to the source FreeQ list.	=1580
+integration.release4173_5_3_2_r7	=2397	=2398	=5191	=13	=5405	=5183	range: the statement has NeQ[Add[m, 1], 0] and Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]] in place of RUBI's tests (IGtQ[p, 0]; Or[EqQ[p, 1], And[EqQ[n, 1], IntegerQ[m]]]; NeQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all m ≠ -1, n, and p. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.	=4545	=4495
+integration.release4173_5_3_2_r8	=2397	=2398	=5191	=13	=5405	=5183	range: the statement has NeQ[Add[m, 1], 0] and Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]] in place of RUBI's tests (IGtQ[p, 0]; Or[EqQ[p, 1], And[EqQ[n, 1], IntegerQ[m]]]; NeQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for all m ≠ -1, n, and p. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.	=4545	=4495
+integration.release4173_5_3_2_r16	=1650	=13	=85	=476	=5183	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]; ILtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only writes 1/(c x^n) as x^(-n)/c.	=4619	=4620
 integration.release4173_5_3_4_r1	=1650	=13	=495	=5183	=5351	=4531	=4532
 integration.release4173_5_3_4_r2	=1650	=13	=495	=5183	=5351	=4531	=4532
 integration.release4173_5_3_4_r4	=2397	=2398	=5242	=13	=491	range: the statement has NeQ[d, 0] and NeQ[e, 0] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]) and of the nonzero parameters of its pattern. The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.release4173_5_3_4_r4_real_form has its absolute value.	=4697
@@ -11685,8 +11714,8 @@ integration.rubi_5_1_2_r13	=1650	=13	=1765	=154
 integration.rubi_5_1_2_r14	=1650	=13	=1765	=154
 integration.rubi_5_1_3_r9	=1650	=13	=2146	=77	=1682	=1663	=736
 integration.rubi_5_1_3_r10	=1650	=13	=2146	=77	=1682	=1663	=736
-integration.rubi_5_1_3_r17	=1650	=13	=2147	=71	=1682	=740	=3620
-integration.rubi_5_1_3_r18	=1650	=13	=2147	=71	=1682	=740	=3620
+integration.rubi_5_1_3_r17	=1650	=13	=1682	=740	=5175	=5406	=4545	=4495
+integration.rubi_5_1_3_r18	=1650	=13	=1682	=740	=5175	=5406	=4545	=4495
 integration.rubi_5_1_3_r19	=1650	=13	=2148	=71	=1664	=740
 integration.rubi_5_1_3_r20	=1650	=13	=2148	=71	=1664	=740
 integration.rubi_5_1_3_r21	=1650	=13	=1765	=740
@@ -11695,10 +11724,10 @@ integration.rubi_5_1_3_r23	=1650	=13	=2149	=93	=1872	=2150	=3866	=4910	=4911	=49
 integration.rubi_5_1_3_r24	=1650	=13	=2149	=93	=1872	=2150	=3866	=4910	=4911	=4912
 integration.rubi_5_1_3_r25	=1650	=13	=2150	=5183	=5189	=4545	=4495	=5190
 integration.rubi_5_1_3_r26	=1650	=13	=2150	=5183	=5189	=4545	=4495	=5190
-integration.rubi_5_1_4_r11	=1650	=13	=2152	=120	=2153
-integration.rubi_5_1_4_r12	=1650	=13	=2152	=120	=2153
-integration.rubi_5_1_4_r17	=1650	=13	=2154	=117	=1682	=751
-integration.rubi_5_1_4_r18	=1650	=13	=2154	=117	=1682	=751
+integration.rubi_5_1_4_r11	=1650	=13	=2153	=5175	=5407	=4545	=4495
+integration.rubi_5_1_4_r12	=1650	=13	=2153	=5175	=5407	=4545	=4495
+integration.rubi_5_1_4_r17	=1650	=13	=1682	=751	=5175	=5408	=4545	=4495
+integration.rubi_5_1_4_r18	=1650	=13	=1682	=751	=5175	=5408	=4545	=4495
 integration.rubi_5_1_4_r43	=1650	=13	=71	=1664	=1746	=728	=4559	=4545	=4495
 integration.rubi_5_1_4_r44	=1650	=13	=71	=1664	=1746	=728	=4559	=4545	=4495
 integration.rubi_5_1_4_r47	=1650	=13	=2156	=117	=1664	=2157
@@ -11711,12 +11740,12 @@ integration.rubi_5_1_5_r5	=1650	=13	=2159	=104	=1664	=493
 integration.rubi_5_1_5_r6	=1650	=13	=2159	=104	=1664	=493
 integration.rubi_5_1_5_r13	=1650	=13	=2160	=117	=1664	=2161	superseded: integration.rubi_5_1_5_r13_complex_coefficients is proved with a wider condition.
 integration.rubi_5_1_5_r14	=1650	=13	=2160	=117	=1664	=2161	superseded: integration.rubi_5_1_5_r14_complex_coefficients is proved with a wider condition.
-integration.rubi_5_1_5_r17	=1650	=13	=2162	=117	=1664	=2161
-integration.rubi_5_1_5_r18	=1650	=13	=2162	=117	=1664	=2161
+integration.rubi_5_1_5_r17	=1650	=13	=117	=1664	=2161	=5175	=5418	=4545	=4495
+integration.rubi_5_1_5_r18	=1650	=13	=117	=1664	=2161	=5175	=5418	=4545	=4495
 integration.rubi_5_1_5_r19	=1650	=13	=2163	=117	=1664	=2161	=3869	=4854
 integration.rubi_5_1_5_r20	=1650	=13	=2163	=117	=1664	=2161	=3869	=4854
-integration.rubi_5_1_5_r25	=1650	=13	=2164	=117	=1664	=2161
-integration.rubi_5_1_5_r26	=1650	=13	=2164	=117	=1664	=2161
+integration.rubi_5_1_5_r25	=1650	=13	=117	=1664	=2161	=5175	=5419	=4545	=4495
+integration.rubi_5_1_5_r26	=1650	=13	=117	=1664	=2161	=5175	=5419	=4545	=4495
 integration.rubi_5_1_5_r27	=1650	=13	=120	=1682	=2161	=4843	=4844	=4850	=4851	=4852
 integration.rubi_5_1_5_r28	=1650	=13	=120	=1682	=2161	=4843	=4844	=4850	=4851	=4852
 integration.rubi_5_1_5_r31	=1650	=13	=71	=1682	=2167	=4843	=4844	=4853	=4851	=4852
@@ -11733,11 +11762,11 @@ integration.rubi_5_3_2_r9	=1650	=13	=2171	=71	=1657	=2172	=3872
 integration.rubi_5_3_2_r10	=1650	=13	=2171	=71	=1657	=2172	=3872
 integration.rubi_5_3_2_r19	=1650	=13	=1765	=90
 integration.rubi_5_3_2_r20	=1650	=13	=1765	=90
-integration.rubi_5_3_3_r2	=1650	=13	=490	=71	=491	=3182
+integration.rubi_5_3_3_r2	=2397	=2398	=5242	=13	=491	=5183	=5393	=4495
 integration.rubi_5_3_3_r11	=1650	=13	=2173	=93	=1664	=494	=3420	=4594
 integration.rubi_5_3_3_r12	=1650	=13	=2173	=93	=1664	=494	=3420	=4594
-integration.rubi_5_3_3_r17	=1650	=13	=2174	=120	=1664	=493
-integration.rubi_5_3_3_r18	=1650	=13	=2174	=120	=1664	=493
+integration.rubi_5_3_3_r17	=1650	=13	=1664	=493	=5183	=5411	=4619	=4620
+integration.rubi_5_3_3_r18	=1650	=13	=1664	=493	=5183	=5411	=4619	=4620
 integration.rubi_5_3_3_r19	=1650	=13	=1765	=258
 integration.rubi_5_3_3_r20	=1650	=13	=1765	=258
 integration.rubi_5_3_4_r7	=1650	=13	=2175	=93	=1664	=521	=4594
@@ -11773,7 +11802,7 @@ integration.rubi_5_3_4_r106	=1650	=13	=91	=71	=1671	=491	=3182
 integration.rubi_5_3_4_r106_nondegenerate	=4451	superseded: integration.rubi_5_3_4_r106_complex_coefficients is proved with a wider condition.
 integration.rubi_5_3_4_r109	=1650	=13	=2186	=120	=1664	=2187	=4594
 integration.rubi_5_3_4_r110	=1650	=13	=2186	=120	=1664	=2187	=4594
-integration.rubi_5_3_4_r116	=2397	=2398	=4804	=13	=499	range: the statement has EqQ[e, Multiply[Power[c, 2], d]], NeQ[Add[p, 1], 0], NeQ[b, 0], and Or[NeQ[g, 0], GtQ[f, 0]] in place of RUBI's tests (IGtQ[p, 0]; EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[Multiply[Power[c, 2], Power[f, 2]], Power[g, 2]], 0]) and of the nonzero parameters of its pattern. The rule as RUBI prints it is false for general parameters, since its two terms have the wrong sign. The conditions are those that the variant integration.rubi_5_3_4_r116_corrected needs: RUBI's tests only choose between rules, and the relation between c, f, and g is not needed, so the variant has real cases.
+integration.rubi_5_3_4_r116	=2397	=2398	=4804	=13	=499	range: the statement has EqQ[e, Multiply[Power[c, 2], d]], NeQ[Add[p, 1], 0], NeQ[b, 0], and Or[NeQ[g, 0], GtQ[f, 0]] in place of RUBI's tests (IGtQ[p, 0]; EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[Multiply[Power[c, 2], Power[f, 2]], Power[g, 2]], 0]) and of the nonzero parameters of its pattern. The rule as RUBI prints it is false for general parameters, since its two terms have the wrong sign (confirmed with RUBI's own Int, its rule 5526). The conditions are those that the variant integration.rubi_5_3_4_r116_corrected needs: RUBI's tests only choose between rules, and the relation between c, f, and g is not needed, so the variant has real cases.
 integration.rubi_5_3_4_r126	=1650	=13	=2188	=93	=2189	=3873	=4594
 integration.rubi_5_3_4_r127	=1650	=13	=2188	=93	=2189	=3873	=4594
 integration.rubi_5_3_5_r3	=1650	=13	=1765	=1654	=279	=4560	=4619	=4620
@@ -12160,8 +12189,8 @@ integration.rubi_7_5_1_r19	=1650	=13	=71	=1258	=2205	=5183	=5196	=4545	=4495	=51
 integration.rubi_7_5_1_r20	=1650	=13	=71	=2205	=5183	range: the statement has IntegerQ[Add[p, Power[2, -1]]] and NeQ[d, 0] in place of RUBI's tests (IGtQ[n, 0]; EqQ[Add[e, Multiply[-1, Power[c, 2], d]], 0]; IntegerQ[Add[p, Multiply[1, Power[2, -1]]]]; Not[And[GtQ[e, 0], LtQ[d, 0]]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula needs no relation between c, d, and e; the exponents m and n can be any numbers.	=4545	=4495	=5197
 integration.rubi_7_5_1_r21	=1650	=13	=1258	=2208	=5175	range: the statement has NeQ[Add[p, 1], 0] and NeQ[e, 0] in place of RUBI's tests (NeQ[p, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds wherever the integrand has a value, p is not -1, and e is not 0.	=4531	=4532
 integration.rubi_7_5_1_r22	=1650	=13	=2208	=5175	range: the statement has NeQ[Add[p, 1], 0] and NeQ[e, 0] in place of RUBI's tests (NeQ[p, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds wherever the integrand has a value, p is not -1, and e is not 0. Over ℝ neither root of the result has a value; the variant _real_form has the opposite signs under both.	=4532
-integration.rubi_7_5_1_r23	=1650	=13	=120	=1258	=2210	=5183	=5391	=4545	=4495
-integration.rubi_7_5_1_r24	=1650	=13	=120	=2210	=5183	=5391	=4545	=4495
+integration.rubi_7_5_1_r23	=1650	=13	=120	=1258	=2210	=5183	=5420	=4545	=4495
+integration.rubi_7_5_1_r24	=1650	=13	=120	=2210	=5183	=5420	=4545	=4495
 integration.rubi_7_5_1_r25	=1650	=13	=120	=1258	=2212	=5183	=5200	=4545	=4495
 integration.rubi_7_5_1_r26	=1650	=13	=120	=2212	=5183	range: the statement has IntegerQ[Add[p, Power[2, -1]]], GtQ[e, 0], and LtQ[d, 0] in place of RUBI's tests (IGtQ[n, 0]; EqQ[Add[e, Multiply[-1, Power[c, 2], d]], 0]; IntegerQ[m]; IntegerQ[Add[p, Multiply[1, Power[2, -1]]]]; GtQ[e, 0]; LtQ[d, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. Over ℝ the signs of d and e do not matter, over ℂ they do; the exponents m and n can be any numbers.	=4545	=4495
 integration.rubi_7_5_1_r27	=1650	=13	=120	=1258	=2212	=5183	=5201	=4545	=4495	=5197
@@ -12176,8 +12205,8 @@ integration.rubi_7_5_2_r5	=1650	=13	=1765	=1654	=1258	=279	=4560	=4619	=4620
 integration.rubi_7_5_2_r6	=1650	=13	=1765	=1654	=279	=4560	=4619	=4620
 integration.rubi_7_5_2_r7	=1650	=13	=1147	=71	=1258	=1129	=3602
 integration.rubi_7_5_2_r8	=1650	=13	=1147	=71	=1129	=3602
-integration.rubi_7_5_2_r9	=1650	=13	=120	=1258	=1129	=5175	=5392	=4545	=4495
-integration.rubi_7_5_2_r10	=1650	=13	=120	=1129	=5175	=5392	=4545	=4495
+integration.rubi_7_5_2_r9	=1650	=13	=120	=1258	=1129	=5175	=5421	=4545	=4495
+integration.rubi_7_5_2_r10	=1650	=13	=120	=1129	=5175	=5421	=4545	=4495
 integration.rubi_7_5_2_r11	=1650	=13	=91	=71	=1258	=1129	=3602
 integration.rubi_7_5_2_r12	=1650	=13	=91	=71	=1129	=3602
 integration.rubi_7_5_2_r13	=1650	=13	=1765	=1654	=1258	=2191	=4560	=4619	=4620
@@ -13490,22 +13519,22 @@ integration.release4173_5_1_6_r42	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	
 integration.release4173_5_1_6_r43	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=6	=3155
 integration.rubi_5_1_6_r42	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2601	=1670	=6	=3155
 integration.rubi_5_1_6_r43	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2601	=1670	=6	=3155
-integration.rubi_5_3_1_r3	=2397	=2584	=13	=2236	=127	=1664	=37	=3184
-integration.rubi_5_3_1_r4	=2397	=2584	=13	=2236	=127	=1664	=37	=3184
+integration.rubi_5_3_1_r3	=2397	=2584	=5302	=13	=1664	=37	=5183	range: the statement has Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]] in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.	=4495
+integration.rubi_5_3_1_r4	=2397	=2584	=5302	=13	=1664	=37	=5183	range: the statement has Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]] in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.	=4495
 integration.rubi_5_3_1_r9	=2397	=2404	=13	=2755	=127	=1670	=1666	=37	=3184
 integration.rubi_5_3_1_r10	=2397	=2404	=13	=2755	=127	=1670	=1666	=37	=3184
-integration.rubi_5_3_2_r1	=2397	=2584	=13	=37	=3184
-integration.rubi_5_3_2_r2	=2397	=2584	=13	=37	=3184
-integration.rubi_5_3_2_r3	=2397	=2584	=13	=575	=71	=37	=3184
-integration.rubi_5_3_2_r4	=2397	=2584	=13	=575	=71	=37	=3184
-integration.rubi_5_3_2_r11	=2397	=2584	=13	=2239	=117	=1664	=476	=3569
-integration.rubi_5_3_2_r12	=2397	=2584	=13	=2239	=117	=1664	=476	=3569
+integration.rubi_5_3_2_r1	=2397	=2584	=5412	=13	=37	=5183	=5413	=4620
+integration.rubi_5_3_2_r2	=2397	=2584	=5412	=13	=37	=5183	=5413	=4620
+integration.rubi_5_3_2_r3	=2397	=2584	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there; and the result contains arctanh(1 - 2/(1 + i c x)), which has no value where i c x is a negative real number, although the integrand has a value there. The arctangent, and with it the integrand, jumps there, so for general parameters no function has the integrand as its derivative there, and the exclusion is necessary (an argument by hand, not proved in Lean).	=13	=37	=5183	range: the statement has NeQ[c, 0] in place of RUBI's tests (IGtQ[p, 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number. For c = 0 the argument of arctanh is -1, where it has no value.	=4495
+integration.rubi_5_3_2_r4	=2397	=2584	branch cut left out: arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there; and the result contains arctanh(1/(1 - 2/(1 + i c x))), which has no value where -i c x is a negative real number, although the integrand has a value there. The arctangent, and with it the integrand, jumps there, so for general parameters no function has the integrand as its derivative there, and the exclusion is necessary (an argument by hand, not proved in Lean).	=13	=37	=5183	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number.	=4620
+integration.rubi_5_3_2_r11	=2397	=2584	=5302	=13	=1664	=476	=5183	range: the statement has Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]] in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.	=4495
+integration.rubi_5_3_2_r12	=2397	=2584	=5302	=13	=1664	=476	=5183	range: the statement has Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]] in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the exponents can be any numbers. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent. It is sufficient, since > holds only between real numbers.	=4495
 integration.rubi_5_3_2_r21	=2397	=2404	=13	=2756	=117	=1670	=1746	=476	=3184
 integration.rubi_5_3_2_r22	=2397	=2404	=13	=2756	=117	=1670	=1746	=476	=3184
 integration.rubi_5_3_2_r17	=2397	=2398	=2402	=13	=71	=2758	=5028	=4495
 integration.rubi_5_3_2_r18	=2397	=2398	=2402	=13	=71	=2758	=5028	=4495
-integration.rubi_5_3_3_r3	=2397	=2584	=13	=2759	=70	=3182
-integration.rubi_5_3_3_r4	=2397	=2584	=13	=2759	=70	=3182
+integration.rubi_5_3_3_r3	=2397	=2584	=5242	=13	=70	=5183	=5414	=4495
+integration.rubi_5_3_3_r4	=2397	=2584	=5242	=13	=70	=5183	=5414	=4495
 integration.rubi_5_3_3_r21	=2397	=2404	=13	=2376	=77	=1670	=1666	=70	=3182
 integration.rubi_5_3_3_r22	=2397	=2404	=13	=2376	=77	=1670	=1666	=70	=3182
 integration.release4173_5_3_4_r7	=2397	=2398	=2498	=13	=2760	=85	=2221	=1670	=2761	=3985	=4594
@@ -13544,8 +13573,8 @@ integration.rubi_5_3_4_r158	=2397	=2398	=2498	=13	=2380	=85	=2773	=1670	=601	=39
 integration.rubi_5_3_4_r159	=2397	=2398	=2498	=13	=2380	=85	=2773	=1670	=601	=3989	=4804
 integration.rubi_5_3_4_r160	=2397	=2398	=2498	=13	=2769	=85	=2773	=1670	=601	=3989	=4804
 integration.rubi_5_3_4_r161	=2397	=2398	=2498	=13	=2769	=85	=2773	=1670	=601	=3989	=4804
-integration.rubi_5_3_5_r13	=2397	=2584	=13	=2031	=77	=2774	=3990
-integration.rubi_5_3_5_r14	=2397	=2584	=13	=2031	=77	=2774	=3990
+integration.rubi_5_3_5_r13	=2397	=2584	=5302	=13	=2774	=5183	range: the statement has Or[NeQ[b, 0], GtQ[Add[1, Power[a, 2]], 0]] in place of RUBI's tests (RationalQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and n can be any number. With b = 0 the argument of the arctangent is constant, and the condition says that this constant is off its branch cut. It is sufficient, since > holds only between real numbers.	=4495
+integration.rubi_5_3_5_r14	=2397	=2584	=5302	=13	=2774	=5183	range: the statement has Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]] in place of RUBI's tests (RationalQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and n can be any number. With b = 0 the argument of the arctangent is constant, and the condition says that this constant is off its branch cut. It is sufficient, since > holds only between real numbers.	=4495
 integration.rubi_5_3_5_r15	=2397	=2398	=2408	=13	=2775	=1765	=24
 integration.rubi_5_3_5_r16	=2397	=2398	=2408	=13	=2775	=1765	=24
 integration.rubi_5_3_6_r1	=2397	=2584	=4594	=13	=1655	=5183	=5270	=4620
@@ -13657,8 +13686,8 @@ integration.rubi_5_3_7_r76	=2397	=2574	=2583	=2802	=2498	=13	=2803	=2282	=2601	=
 integration.rubi_5_3_7_r77	=2397	=2574	=2583	=2804	=2498	=13	=2805	=2282	=2601	=1670	=6	=3155
 integration.rubi_5_3_7_r78	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2601	=1670
 integration.rubi_5_3_7_r79	=2397	=2574	=2596	=2639	=2498	=13	=2638	=2282	=2601	=1670
-integration.rubi_5_5_1_r11	=2397	=2584	=13	=26	=3183
-integration.rubi_5_5_1_r12	=2397	=2584	=13	=26	=3183
+integration.rubi_5_5_1_r11	=2397	=2584	=5415	=13	=26	=5175	=5416	=5348	=5417	=4495
+integration.rubi_5_5_1_r12	=2397	=2584	=5415	=13	=26	=5175	=5416	=5348	=5417	=4495
 integration.release4173_5_5_1_r15	=2397	=2398	=4745	=2498	=13	=2221	=1670	=2208	=5183	=5204	=4619	=4620
 integration.release4173_5_5_1_r16	=2397	=2398	=4745	=2498	=13	=2221	=1670	=2208	=5183	=5204	=4619	=4620
 integration.release4173_5_5_1_r33	=2397	=2398	=2399	=2629	=2498	=13	=2221	=1670	=37	=3184
@@ -13859,13 +13888,13 @@ integration.release4173_7_3_7_r71	=2397	=2574	=2583	=2835	=2498	=13	=2836	=2282	
 integration.release4173_7_3_7_r72	=2397	=2574	=2583	=2837	=2498	=13	=2838	=2282	=2221	=1670	=6	=3155
 integration.rubi_7_3_7_r71	=2397	=2574	=2583	=2835	=2498	=13	=2836	=2282	=2601	=1670	=6	=3155
 integration.rubi_7_3_7_r72	=2397	=2574	=2583	=2837	=2498	=13	=2838	=2282	=2601	=1670	=6	=3155
-integration.release4173_7_5_1_r15	=2397	=2398	=2498	=13	=71	=2221	=1670	=1258	=2208	=5175	=5393	=4619	=4620
-integration.release4173_7_5_1_r16	=2397	=2398	=2498	=13	=71	=2221	=1670	=2208	=5175	=5393	=4620
-integration.release4173_7_5_1_r33	=2397	=2398	=2399	=2629	=2498	=13	=2221	=1670	=1258	=37	=5175	=5394	=4545	=4495
+integration.release4173_7_5_1_r15	=2397	=2398	=2498	=13	=71	=2221	=1670	=1258	=2208	=5175	=5422	=4619	=4620
+integration.release4173_7_5_1_r16	=2397	=2398	=2498	=13	=71	=2221	=1670	=2208	=5175	=5422	=4620
+integration.release4173_7_5_1_r33	=2397	=2398	=2399	=2629	=2498	=13	=2221	=1670	=1258	=37	=5175	=5423	=4545	=4495
 integration.release4173_7_5_1_r34	=2397	=2398	=2399	=2629	=2498	=13	=2221	=1670	=37	=3184
-integration.rubi_7_5_1_r31	=2397	=2398	=2498	=13	=71	=2601	=1670	=1258	=2208	=5175	=5393	=4619	=4620
-integration.rubi_7_5_1_r32	=2397	=2398	=2498	=13	=71	=2601	=1670	=2208	=5175	=5393	=4620
-integration.rubi_7_5_1_r35	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=1258	=37	=5175	=5394	=4545	=4495
+integration.rubi_7_5_1_r31	=2397	=2398	=2498	=13	=71	=2601	=1670	=1258	=2208	=5175	=5422	=4619	=4620
+integration.rubi_7_5_1_r32	=2397	=2398	=2498	=13	=71	=2601	=1670	=2208	=5175	=5422	=4620
+integration.rubi_7_5_1_r35	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=1258	=37	=5175	=5423	=4545	=4495
 integration.rubi_7_5_1_r36	=2397	=2398	=2399	=2629	=2498	=13	=2601	=1670	=37	=3184
 integration.release4173_7_5_2_r37	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=1258	=6	=3155
 integration.release4173_7_5_2_r38	=2397	=2574	=2583	=2753	=2498	=13	=2754	=2282	=2221	=1670	=6	=3155
@@ -15008,7 +15037,7 @@ integration.release4173_4_5_3_1_r43	=3557
 integration.release4173_4_5_7_r8	=3246
 integration.release4173_4_7_9_r79	=3432
 integration.release4173_4_7_9_r85	=3388
-integration.release4173_5_1_6_r36	=3180
+integration.release4173_5_1_6_r36	=2397	=4722	=5391	=13	=279	=5175	=5392	=4495
 integration.release4173_5_3_2_r19	=3300
 integration.release4173_5_3_3_r9	=3420
 integration.release4173_5_3_3_r13	=2397	=2398	=5242	=13	=70	=5183	=5243	=4495
@@ -16501,7 +16530,7 @@ integration.rubi_1_3_4_r13_corrected	corrected: this variant has |a + b x^n| and
 integration.rubi_1_3_4_r23_corrected	corrected: this variant has |a + b x^n| and |c + d x^n| in the denominator and in the new integral: ∫ u(x) (e (a + b x^n)^r)^p (f (c + d x^n)^s)^q dx = (e (a + b x^n)^r)^p (f (c + d x^n)^s)^q/(|a + b x^n|^(p r) |c + d x^n|^(q s)) ∫ u(x) |a + b x^n|^(p r) |c + d x^n|^(q s) dx. There is no condition on the parameters. u can be any function of x. integration.rubi_1_3_4_r23 itself is as RUBI prints it: where one of these factors is negative, the integrand can have a value (for example with the exponents 2 and 1/2), but over ℝ a power of the factor with an exponent that is not an integer has none. The quotient in front of the integral is constant near each point.
 integration.rubi_1_1_1_4_r44_corrected	corrected: this variant has |a + b x|, |c + d x|, |e + f x|, and |g + h x| in the denominator and in the new integral: ∫ (i (a + b x)^m (c + d x)^n (e + f x)^p (g + h x)^q)^r dx = (i (a + b x)^m (c + d x)^n (e + f x)^p (g + h x)^q)^r/P ∫ P dx, with P = |a + b x|^(m r) |c + d x|^(n r) |e + f x|^(p r) |g + h x|^(q r). There is no condition on the parameters. integration.rubi_1_1_1_4_r44 itself is as RUBI prints it: where one of these factors is negative, the integrand can have a value (for example with the exponents 2 and 1/2), but over ℝ a power of the factor with an exponent that is not an integer has none. The quotient in front of the integral is constant near each point.
 integration.rubi_1_2_1_2_r69_nondegenerate	range: the rule for integers m > 0 and p, with c ≠ 0 and p ≠ -1. It covers d = 0, where d^(m - 1) has a value only as an integer power, so integration.rubi_1_2_1_2_r69, which is stated for all exponents p, needs d ≠ 0.
-integration.rubi_5_3_4_r116_corrected	corrected: the two terms of the result with the other sign, since the derivative of arccot(c x) is -c/(1 + c^2 x^2). integration.rubi_5_3_4_r116 itself is as RUBI prints it, and it is false: for a = 0, b = c = d = e = f = p = 1, g = i, and x = 2 the integrand ln(1 + 2 i) arccot(2)/5 is about 0.0746 + 0.1027 i, and the derivative of the result is about -0.0746 - 0.1027 i.
+integration.rubi_5_3_4_r116_corrected	corrected: the two terms of the result with the other sign, since the derivative of arccot(c x) is -c/(1 + c^2 x^2). integration.rubi_5_3_4_r116 itself is as RUBI prints it, and it is false: for a = 0, b = c = d = e = f = p = 1, g = i, and x = 2 the integrand ln(1 + 2 i) arccot(2)/5 is about 0.0746 + 0.1027 i, and the derivative of the result is about -0.0746 - 0.1027 i. This is confirmed with RUBI's own Int (its rule 5526).
 integration.rubi_5_3_4_r3_real_form	corrected: for ℝ, ln|2 - 2/(1 + e x/d)| for ln(2 - 2/(1 + e x/d)) in the result and in the remaining integral. The argument is 2 e x/(d + e x), and where it is negative the printed result has no value over ℝ, although the integrand has one. integration.rubi_5_3_4_r3 itself is as RUBI prints it, and is proved over ℂ.
 integration.release4173_5_3_4_r4_real_form	corrected: for ℝ, ln|2 - 2/(1 + e x/d)| for ln(2 - 2/(1 + e x/d)) in the result and in the remaining integral. The argument is 2 e x/(d + e x), and where it is negative the printed result has no value over ℝ, although the integrand has one. integration.release4173_5_3_4_r4 itself is as RUBI prints it, and is proved over ℂ.
 integration.rubi_4_1_0_1_r21_off_cut	branch cut left out: a variant of integration.rubi_4_1_0_1_r21 for ℂ. RUBI takes a power of b cos(e + f x) out of the integral, and this base is not in the integrand. The factor taken out is locally constant only off the branch cut, so the points where b cos(e + f x) is a negative real number or 0 are left out. The conditions are b ≠ 0 and f ≠ 0. They are sufficient, and RUBI's other tests are not needed. Over ℝ see integration.rubi_4_1_0_1_r21.
@@ -16646,8 +16675,8 @@ integration.rubi_7_3_3_r81_corrected_real_form	corrected: for ℝ, |1 - (a + b x
 integration.rubi_7_3_7_r15_real_form	corrected: for ℝ, ln|x| for ln(x) in the result and in the remaining integral. integration.rubi_7_3_7_r15 itself has ln(x), which has no real value for x < 0.	range: the formula needs only the condition b = c²; it also holds for c = 0.
 integration.rubi_7_3_4_misc_r16_real_form	corrected: for ℝ, ln|x| for ln(x) in the result and in the remaining integral. integration.rubi_7_3_4_misc_r16 itself has ln(x), which has no real value for x < 0.	=5390
 integration.release4173_7_3_7_r20_corrected	corrected: the sign of the printed result is changed. integration.release4173_7_3_7_r20 has -(1/c) ln(arctanh(√(a+b x²)/(c x))), but the derivative of that arctanh is c/√(a+b x²), so the formula needs (1/c) ln(…). It holds over ℂ off the branch cut of the logarithm; integration.release4173_7_3_7_r20_corrected_log_sign has ln|…| for ℝ.	=5390
-integration.rubi_7_1_3_r1_real_form	corrected: for ℝ, ln|a + b arcsinh(c x)| for ln(a + b arcsinh(c x)) in the result. integration.rubi_7_1_3_r1 itself has ln(a + b arcsinh(c x)), which has no real value where a + b arcsinh(c x) is negative.	=5395
-integration.rubi_7_2_3_r2_real_form	corrected: for ℝ, ln|a + b arccosh(c x)| for ln(a + b arccosh(c x)) in the result. integration.rubi_7_2_3_r2 itself has ln(a + b arccosh(c x)), which has no real value where a + b arccosh(c x) is negative.	=5395
+integration.rubi_7_1_3_r1_real_form	corrected: for ℝ, ln|a + b arcsinh(c x)| for ln(a + b arcsinh(c x)) in the result. integration.rubi_7_1_3_r1 itself has ln(a + b arcsinh(c x)), which has no real value where a + b arcsinh(c x) is negative.	=5424
+integration.rubi_7_2_3_r2_real_form	corrected: for ℝ, ln|a + b arccosh(c x)| for ln(a + b arccosh(c x)) in the result. integration.rubi_7_2_3_r2 itself has ln(a + b arccosh(c x)), which has no real value where a + b arccosh(c x) is negative.	=5424
 integration.source_7_2_3_r3_real_form	corrected: for ℝ, ln|a + b arccosh(c x)| for ln(a + b arccosh(c x)) in the result. integration.source_7_2_3_r3 itself has ln(a + b arccosh(c x)), which has no real value where a + b arccosh(c x) is negative.	range: sufficient. The statement has the relations between c, d1, e1, d2, and e2, b ≠ 0, and c ≠ 0 in place of RUBI's tests.
 integration.rubi_7_5_1_r22_real_form	=4764	range: exact. The conditions p ≠ -1 and e ≠ 0 are needed: the result divides by both.
 integration.rubi_7_5_1_r32_real_form	=4764	=4765

@@ -22,7 +22,8 @@ def rule37_real_form : CRule := {rule37 with
       (.pow (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))
         rule36_real_form.radicand) (.int 2)) (.int (-1)))) (.var "I1"))
   integrals := rule36_real_form.integrals
-  excluded := [.var "x"]}
+  excluded := [.var "x"]
+  offCutComplex := []}
 
 def rule37_real_form.heads : List OSR.HeadSem := []
 

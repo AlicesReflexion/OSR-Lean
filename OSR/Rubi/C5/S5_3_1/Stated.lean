@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -41,37 +42,39 @@ open OSR OSR.Calculus
 
 abbrev atan := Expr.app1 .arctan
 
-/-- Rubi 5.3.1, release cell 1. -/
+/-- Rubi 5.3.1 cell 1 from the 4.17.3.0 release. -/
 def rule1 : CRule where
-  id := "integration.release4173_5_3_1_r1"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.1 (a+b arctan(c x^n))^p.m:1"
-  x := "x"
-  shape := .antiderivRec
-  body := (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.var "a") (Toolkit.Statements.lp44HyperRules_mul (.var "b") (atan (Toolkit.Statements.lp44HyperRules_mul (.var "c") (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n")))))) (.var "p"))
-  result := (Toolkit.Statements.lp44HyperRules_add (Toolkit.Statements.lp44HyperRules_mul (.var "x") (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.var "a") (Toolkit.Statements.lp44HyperRules_mul (.var "b") (atan (Toolkit.Statements.lp44HyperRules_mul (.var "c") (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n")))))) (.var "p"))) (Toolkit.Statements.lp44HyperRules_mul (.int (-1)) (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (.var "b") (.var "c")) (.var "n")) (.var "p")) (.var "I1"))))
-  integrals := [("I1",(Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n")) (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.var "a") (Toolkit.Statements.lp44HyperRules_mul (.var "b") (atan (Toolkit.Statements.lp44HyperRules_mul (.var "c") (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n")))))) (Toolkit.Statements.lp44HyperRules_add (.var "p") (Toolkit.Statements.lp44HyperRules_mul (.int (-1)) (.int (1)))))) (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.int (1)) (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_pow (.var "c") (.int (2))) (Toolkit.Statements.lp44HyperRules_pow (.var "x") (Toolkit.Statements.lp44HyperRules_mul (.int (2)) (.var "n"))))) (.int (-1)))))]
-  substs := []
+  id := "integration.release4173_5_3_1_r1"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.1 (a+b arctan(c x^n))^p.m:1"
+  shape := .antiderivRec; x := "x"
+  body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))
+  result := (.app2 .add (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "n")) (.var "p")) (.var "I1"))))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.int (-1)))))]
   independent := ["a", "b", "c", "n", "p"]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int (0)), .or (.eq (.var "n") (.int (1))) (.eq (.var "p") (.int (1)))]
+  conditions := [.or (.ne (.var "n") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.var "c") (.int 2))) (.int 0))]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int 2)))]
   priority := 5436
   description := "Rubi 5.3.1 cell 1 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp44HyperRules_revision, locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.1 (a+b arctan(c x^n))^p.m#1", license := some "MIT"}]}
 
-/-- Rubi 5.3.1, release cell 2. -/
+/-- The heads `rule1` uses, with their registered meanings. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
+
+/-- Rubi 5.3.1 cell 2 from the 4.17.3.0 release. -/
 def rule2 : CRule where
-  id := "integration.release4173_5_3_1_r2"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.1 (a+b arctan(c x^n))^p.m:2"
-  x := "x"
-  shape := .antiderivRec
-  body := (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.var "a") (Toolkit.Statements.lp44HyperRules_mul (.var "b") (atan (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_mul (.var "c") (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n"))) (.int (-1)))))) (.var "p"))
-  result := (Toolkit.Statements.lp44HyperRules_add (Toolkit.Statements.lp44HyperRules_mul (.var "x") (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.var "a") (Toolkit.Statements.lp44HyperRules_mul (.var "b") (atan (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_mul (.var "c") (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n"))) (.int (-1)))))) (.var "p"))) (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (.var "b") (.var "c")) (.var "n")) (.var "p")) (.var "I1")))
-  integrals := [("I1",(Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n")) (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.var "a") (Toolkit.Statements.lp44HyperRules_mul (.var "b") (atan (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_mul (.var "c") (Toolkit.Statements.lp44HyperRules_pow (.var "x") (.var "n"))) (.int (-1)))))) (Toolkit.Statements.lp44HyperRules_add (.var "p") (Toolkit.Statements.lp44HyperRules_mul (.int (-1)) (.int (1)))))) (Toolkit.Statements.lp44HyperRules_pow (Toolkit.Statements.lp44HyperRules_add (.int (1)) (Toolkit.Statements.lp44HyperRules_mul (Toolkit.Statements.lp44HyperRules_pow (.var "c") (.int (2))) (Toolkit.Statements.lp44HyperRules_pow (.var "x") (Toolkit.Statements.lp44HyperRules_mul (.int (2)) (.var "n"))))) (.int (-1)))))]
-  substs := []
+  id := "integration.release4173_5_3_1_r2"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.1 (a+b arctan(c x^n))^p.m:2"
+  shape := .antiderivRec; x := "x"
+  body := (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int (-1)))))) (.var "p"))
+  result := (.app2 .add (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int (-1)))))) (.var "p"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "n")) (.var "p")) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.int (-1)))))]
   independent := ["a", "b", "c", "n", "p"]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int (0)), .or (.eq (.var "n") (.int (1))) (.eq (.var "p") (.int (1)))]
+  conditions := [.or (.ne (.var "n") (.int 0)) (.gt (.app2 .add (.int 1) (.pow (.var "c") (.int (-2)))) (.int 0))]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))) (.int (-1))) (.int 2)))]
   priority := 5437
   description := "Rubi 5.3.1 cell 2 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp44HyperRules_revision, locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.1 (a+b arctan(c x^n))^p.m#2", license := some "MIT"}]}
+
+/-- The heads `rule2` uses, with their registered meanings. -/
+noncomputable def rule2.heads : List OSR.HeadSem := []
 
 end
 
