@@ -20,8 +20,6 @@ Of Rubi's 8,208 integration rules, from the export of the main line at commit `5
 | Proved for every exponent | 5,886 | 5,153 (3,776 with a provisional mapping) |
 | ... of these, only with an extra condition | 746 | 652 |
 | Proved for integer exponents only | 28 | 23 (7 with a provisional mapping) |
-| Refuted as transcribed | 0 | 0 |
-| Refuted, but may hold at ordinary points | 0 | 0 |
 | Unproved | 1,773 | 2,916 |
 | Unsupported (a symbol OSR has no semantics for) | 86 | 110 |
 | Not applicable (uses the imaginary unit, has no instance, or has no point where both sides have a value) | 435 | 6 |
