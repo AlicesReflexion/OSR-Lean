@@ -43,6 +43,8 @@ by default, as for `verify-changed`.
 from __future__ import annotations
 
 import argparse
+import bisect
+import functools
 import re
 import shutil
 import sys
@@ -112,20 +114,23 @@ def rechecked(imports: dict[str, list[str]], old_theorems: dict[str, int], edite
     return sum(old_theorems.get(x, 0) for x in everything), sorted(single, reverse=True)
 
 
+@functools.lru_cache(maxsize=4)
+def namespaces(text: str) -> list[tuple[int, str]]:
+    """Where each `namespace` line starts, and its name."""
+    return [(m.start(), m[1]) for m in NAMESPACE.finditer(text)]
+
+
 def last_namespace(text: str, at: int) -> str:
-    names = NAMESPACE.findall(text, 0, at)
-    return names[-1] if names else ""
+    spaces = namespaces(text)
+    n = bisect.bisect_left(spaces, (at, ""))
+    return spaces[n - 1][1] if n else ""
 
 
 def theorems(text: str) -> set[str]:
     """The full names of the theorems of a module, as data/layout-v2.tsv writes them."""
-    out, spaces = set(), [(m.start(), m[1]) for m in NAMESPACE.finditer(text)]
-    at, space = 0, ""
+    out = set()
     for m in THEOREM_NAME.finditer(text):
-        while at < len(spaces) and spaces[at][0] < m.start():
-            space = spaces[at][1]
-            at += 1
-        name = m[1].removeprefix("_root_.")
+        space, name = last_namespace(text, m.start()), m[1].removeprefix("_root_.")
         out.add(name if name.startswith("OSR.") or not space else f"{space}.{name}")
     return out
 
