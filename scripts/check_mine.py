@@ -151,6 +151,23 @@ def out_of_reach(rows: list[str], old_rows: set[str], proved: dict[str, set[str]
     return out
 
 
+def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[tuple[str, str, str]]:
+    """The rules (rule, "ℝ" or "ℂ", condition) with a proof for all exponents in a domain where an
+    `added` row of data/condition-ranges.tsv says "not examined".  The status page needs an outcome
+    there (`status_inventory.check_examined`)."""
+    theorems_of = {c[0]: c[5].split() for c in (r.split("\t") for r in rows) if len(c) > 5}
+    out = []
+    for row in ranges:
+        c = row.split("\t")
+        if row.startswith("#") or len(c) < 5 or c[1] != "added":
+            continue
+        for domain, suffix, said in (("ℝ", "fractional_real", c[3]), ("ℂ", "fractional_complex", c[4])):
+            if said == "not examined" and any(t in proved and t.endswith(suffix)
+                                              for t in theorems_of.get(c[0], ())):
+                out.append((c[0], domain, c[2]))
+    return out
+
+
 def rules(text: str) -> dict[str, str]:
     """The rules that a `Stated` module defines: full name -> the text of the definition."""
     return {f"{last_namespace(text, m.start())}.{m[1]}": re.split(r"\n\s*\n", text[m.start():], maxsplit=1)[0]
@@ -259,6 +276,14 @@ def main(argv: list[str]) -> int:
             print(f"  {t} is in {m}, and {row}, which the row of the rule names, does not import that")
         print("FAILED: the export would not find these theorems. Import the module with the older proof in the one "
               f"that the row names, or change the row ({layout}).")
+        return 1
+    open_rows = not_examined((ROOT / "data/condition-ranges.tsv").read_text(encoding="utf-8").splitlines(),
+                             (ROOT / layout).read_text(encoding="utf-8").splitlines(),
+                             set().union(*proved.values()))
+    if open_rows:
+        for rule, domain, condition in open_rows:
+            print(f"  {rule} is proved over {domain}, but its added condition {condition} is \"not examined\" there")
+        print("FAILED: say in data/condition-ranges.tsv what RUBI's rule does there without the condition.")
         return 1
     changed, gone = set(), set()
     for f in before:

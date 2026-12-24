@@ -196,6 +196,13 @@ class ProvedAsWritten(unittest.TestCase):
             with self.assertRaises(ValueError):
                 status_inventory.check_examined(rule, {"R": "p", "C": proved})
 
+    def test_not_examined_and_proved_stops_check_mine(self):
+        ranges = ["# id", "r1\tadded\tNeQ[a, 0]\thas no value\tnot examined\tx", "r1\t*\t-\t-\tsufficient\t"]
+        rows = ["r1\t1.1\tM\tP\tr1\tr1_fractional_real r1_v2fractional_complex r1_counterexample_complex"]
+        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_fractional_real", "r1_counterexample_complex"}), [])
+        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_v2fractional_complex"}),
+                         [("r1", "ℂ", "NeQ[a, 0]")])
+
 
 class FullForm(unittest.TestCase):
     def test_exponents(self):
