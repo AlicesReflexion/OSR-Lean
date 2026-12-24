@@ -5,6 +5,7 @@ public import OSR.Toolkit.LocallyConstantSlope
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.HalfAngles
+public import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 
@@ -153,27 +154,6 @@ theorem cutThin_bases {E : Ext ℂ} {cs : List Cond} {F : Expr} {es : List Expr}
         hs.2.self_of_nhds.1⟩
   exact frequently_frequently_nhds.1 (key.frequently.filter_mono nhdsWithin_le_nhds)
 
-/-- `c + b y + a y ^ 2` varies with `y`. -/
-theorem varies_quadratic {t : ℂ} {y : ℂ → ℂ} (h : Varies t y)
-    (hd : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ y v) {a b : ℂ} (c : ℂ) (ha : a ≠ 0) :
-    Varies t fun v => c + b * y v + a * y v ^ 2 := by
-  obtain ⟨y', hy⟩ := h
-  have hy2 : ∀ᶠ v in 𝓝[≠] t, HasDerivAt (fun v => c + b * y v + a * y v ^ 2)
-      ((b + 2 * a * y v) * y' v) v := hy.mono fun v hv =>
-    (((hv.1.const_mul b).const_add c).fun_add ((hv.1.fun_pow 2).const_mul a)).congr_deriv (by
-      simp; ring)
-  have ha' : AnalyticAt ℂ (fun v => b + 2 * a * y v) t :=
-    analyticAt_const.fun_add (analyticAt_const.fun_mul
-      (Complex.analyticAt_iff_eventually_differentiableAt.2 hd))
-  rcases ha'.eventually_eq_zero_or_eventually_ne_zero with h0 | h0
-  · exfalso
-    obtain ⟨s, hs, hs'⟩ := (hy.and (nhdsWithin_le_nhds (eventually_eventually_nhds.2 h0))).exists
-    have h1 : HasDerivAt (fun v => b + 2 * a * y v) (2 * a * y' s) s :=
-      (hs.1.const_mul (2 * a)).const_add b
-    have h2 := h1.unique ((hasDerivAt_const s (0 : ℂ)).congr_of_eventuallyEq hs')
-    exact mul_ne_zero (mul_ne_zero two_ne_zero ha) hs.2 h2
-  · exact ⟨_, by filter_upwards [hy, hy2, h0] with v h1 h2 h3 using ⟨h2, mul_ne_zero h3 h1.2⟩⟩
-
 theorem Laws.condF_of {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     {env : String → 𝕜} : ∀ {cs : List Cond}, Conds I P env cs → ∀ c ∈ cs, CondF I P env c
   | [], _, _, h => by simp at h
@@ -203,11 +183,13 @@ theorem varies_inv_quadratic {t a b : ℂ} (c : ℂ) (h0 : t ≠ 0) (ha : a ≠ 
   have hy : ∀ v : ℂ, v ≠ 0 → HasDerivAt (fun v => (v ^ 2)⁻¹) (-(2 * v) / (v ^ 2) ^ 2) v :=
     fun v hv => by simpa using (hasDerivAt_pow 2 v).fun_inv (pow_ne_zero 2 hv)
   have hn := eventually_ne_nhds h0
-  refine (varies_quadratic (y := fun v => (v ^ 2)⁻¹) (b := b) ⟨_, nhdsWithin_le_nhds (hn.mono fun v hv =>
+  have h1 : Varies t fun v => (v ^ 2)⁻¹ := ⟨_, nhdsWithin_le_nhds (hn.mono fun v hv =>
     ⟨hy v hv, div_ne_zero (neg_ne_zero.2 (mul_ne_zero two_ne_zero hv))
-      (pow_ne_zero _ (pow_ne_zero _ hv))⟩)⟩ (hn.mono fun v hv => (hy v hv).differentiableAt) c
-    ha).congr fun v => ?_
-  rw [inv_pow, ← pow_mul]
+      (pow_ne_zero _ (pow_ne_zero _ hv))⟩)⟩
+  have h2 := varies_quadratic (b := b) h1 (hn.mono fun v hv => (hy v hv).differentiableAt)
+    (.inr ha)
+  refine (h2.const_add c).congr fun v => ?_
+  rw [inv_pow, ← pow_mul, add_assoc]
 
 /-- `c + k exp (a + b x)` varies. -/
 theorem varies_exp (t c a : ℂ) {k b : ℂ} (hk : k ≠ 0) (hb : b ≠ 0) :
