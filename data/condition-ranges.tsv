@@ -5603,3 +5603,36 @@ integration.rubi_7_5_2_r9	*	-	sufficient	sufficient
 integration.rubi_7_5_2_r10	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_5_2_r10	all	NeQ[d, 0]; Or[IntegerQ[m], GtQ[d, 0]]	-	-	RUBI's tests only choose between rules. For a positive d the exponent m can be any number; m, p, b, c, and f need no condition.
 integration.rubi_7_5_2_r10	*	-	sufficient	sufficient	
+integration.rubi_7_5_1_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r1	all	-	-	-	RUBI's tests only choose between rules. The formula holds wherever the integrand has a value.
+integration.rubi_7_5_1_r1	*	-	exact	exact	
+integration.rubi_7_5_1_r7	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r7	all	NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The formula holds wherever the integrand has a value and m is not -1.
+integration.rubi_7_5_1_r7	*	-	exact	exact	
+integration.rubi_7_5_1_r12	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r12	all	NeQ[Add[m, 1], 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula holds wherever the integrand has a value, m is not -1, and e is not 0.
+integration.rubi_7_5_1_r12	*	-	exact	exact	
+integration.rubi_7_5_1_r21	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r21	all	NeQ[Add[p, 1], 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula holds wherever the integrand has a value, p is not -1, and e is not 0.
+integration.rubi_7_5_1_r21	*	-	exact	exact	
+integration.rubi_7_5_1_r22	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r22	all	NeQ[Add[p, 1], 0]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula holds wherever the integrand has a value, p is not -1, and e is not 0. Over ℝ neither root of the result has a value; the variant _real_form has the opposite signs under both.
+integration.rubi_7_5_1_r22	*	-	-	exact	
+integration.release4173_7_5_1_r15	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_5_1_r15	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (d + e x^2)^p.
+integration.release4173_7_5_1_r15	*	-	exact	exact	
+integration.rubi_7_5_1_r31	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r31	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (d + e x^2)^p.
+integration.rubi_7_5_1_r31	*	-	exact	exact	
+integration.release4173_7_5_1_r16	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_5_1_r16	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (d + e x^2)^p.
+integration.release4173_7_5_1_r16	*	-	-	exact	
+integration.rubi_7_5_1_r32	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r32	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (d + e x^2)^p.
+integration.rubi_7_5_1_r32	*	-	-	exact	
+integration.release4173_7_5_1_r33	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.release4173_7_5_1_r33	all	-	-	-	RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
+integration.release4173_7_5_1_r33	*	-	exact	exact	
+integration.rubi_7_5_1_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_5_1_r35	all	-	-	-	RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
+integration.rubi_7_5_1_r35	*	-	exact	exact	

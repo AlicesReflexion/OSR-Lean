@@ -1471,7 +1471,8 @@ BRANCH_CUTS = {
     **{rule: ([], ["Multiply[-1, Power[c, 2], Power[x, 2]]"],
               "the result contains √(-c^2 x^2), which has no value where c x is a real number other than 0.",
               _NO_ROOT + " For real c and x this is everywhere, so over ℝ the formula as RUBI writes it has no value.")
-       for rule in (f"rubi:{_751}:34", f"rubi@{RELEASE}:{_751}.m:26")},
+       for rule in (*(f"rubi:{_751}:{n}" for n in (22, 32, 34)),
+                    *(f"rubi@{RELEASE}:{_751}.m:{n}" for n in (16, 26)))},
     f"rubi@{RELEASE}:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p.m:4":
         ([], ["Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]"],
          "the result contains the root of a + b x^(n - q) + c x^(2 (n - q)), which has no value where this term is a "
