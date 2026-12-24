@@ -419,6 +419,11 @@ class CheckMine(unittest.TestCase):
                          [("catalogue.lean", 4, "OSR.Rubi.S1.a_real"), ("opens.lean", 2, "OSR.Rubi.S1.a_real"),
                           ("same.lean", 2, "OSR.Rubi.S2.b_real")])
 
+    def test_declared_names(self):
+        text = ("namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n\ndef b_nondegenerate : CRule := { b with\n"
+                "  id := \"b\" }\n\ntheorem rule1_real : x := y\ndef c := 1\n")
+        self.assertEqual(check_mine.declared(text), {f"OSR.R.S1.{n}" for n in ("rule1", "b_nondegenerate", "rule1_real")})
+
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
                          for i, m, d in (("r1", "P1", "a"), ("r1_nondegenerate", "P2", "a_n"), ("r1_x_y", "P3", "a_xy"),
