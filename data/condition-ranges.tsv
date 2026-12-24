@@ -5632,7 +5632,7 @@ integration.rubi_7_5_1_r32	all	-	-	-	RUBI's tests only choose between rules. RUB
 integration.rubi_7_5_1_r32	*	-	-	exact	
 integration.release4173_7_5_1_r33	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.release4173_7_5_1_r33	all	-	-	-	RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
-integration.release4173_7_5_1_r33	*	-	exact	exact	
+integration.release4173_7_5_1_r33	*	-	sufficient	sufficient	
 integration.rubi_7_5_1_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_5_1_r35	all	-	-	-	RUBI's tests only choose between rules. The formula holds for all parameters and any function u.
-integration.rubi_7_5_1_r35	*	-	exact	exact	
+integration.rubi_7_5_1_r35	*	-	sufficient	sufficient	
