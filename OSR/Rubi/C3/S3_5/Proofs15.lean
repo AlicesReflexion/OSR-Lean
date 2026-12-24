@@ -1,7 +1,9 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Rubi.C3.S3_5.Proofs2
 public import OSR.Toolkit.BasePowers
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -31,10 +33,20 @@ theorem rule41_defined_linear [CharZero 𝕜] (L : Laws I P) (X : PowExp I P) :
   rw [X _ _ h1, X _ _ h3]
   congr 1; ring
 
-theorem rule41_defined_fractional_real : rule41_defined.HoldsF .real :=
-    rule41_defined_linear Laws.real PowExp.real
+def rule41_defined.heads : List OSR.HeadSem := []
 
-theorem rule41_defined_fractional_complex : rule41_defined.HoldsF .complex :=
-    rule41_defined_linear Laws.complex PowExp.complex
+theorem rule41_defined_v2fractional_real :
+    CRule.HoldsFX rule41_defined.heads rule41_defined .real :=
+  ⟨by simp [Supported, rule41_defined.heads], fun E _ =>
+    rule41_defined_linear (.realWith E) fun u q h => by
+      change u ^ q = Real.exp (q * Real.log u)
+      rw [Real.rpow_def_of_pos h, mul_comm]⟩
+
+theorem rule41_defined_v2fractional_complex :
+    CRule.HoldsFX rule41_defined.heads rule41_defined .complex :=
+  ⟨by simp [Supported, rule41_defined.heads], fun E _ =>
+    rule41_defined_linear (.complexWith E) fun u q h => by
+      change u ^ q = Complex.exp (q * Complex.log u)
+      rw [Complex.cpow_def_of_ne_zero h, mul_comm]⟩
 
 end OSR.Rubi.S3_5
