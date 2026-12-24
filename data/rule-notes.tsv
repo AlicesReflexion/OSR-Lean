@@ -15471,10 +15471,10 @@ integration.rubi_5_3_2_r23	=2397	=2404	=4316	=13	=5208	=77	=1670	=1666	=476	=518
 integration.rubi_5_3_2_r24	=2397	=2404	=4316	=13	=5208	=77	=1670	=1666	=476	=5183	=5209	=5210	=5211
 integration.rubi_5_3_4_r13	=2397	=2398	constant factor: RUBI's RemoveContent[a + b Atan[c x], x] is the term divided by a constant factor, which depends on how it is written. It is stated as k times the term, k being any constant other than 0 (a function metavariable of the parameters). More general than RUBI's rule; the factor does not change the derivative of the logarithm. A counterexample refutes the rule as RUBI applies it only if its constant is RUBI's.	=5242	=319	=5183	=5247	=4495
 integration.rubi_5_3_4_r14	=2397	=2398	constant factor: RUBI's RemoveContent[a + b Acot[c x], x] is the term divided by a constant factor, which depends on how it is written. It is stated as k times the term, k being any constant other than 0 (a function metavariable of the parameters). More general than RUBI's rule; the factor does not change the derivative of the logarithm. A counterexample refutes the rule as RUBI applies it only if its constant is RUBI's.	=5242	=319	=5183	=5247	=4495
-integration.rubi_5_3_4_r111	=2397	=2398	=2399	=13	=491	=5183	=5330	=4619	=4620
-integration.rubi_5_3_4_r112	=2397	=2398	=2399	=13	=2221	=491	=5183	=5330	=4619	=4620
-integration.rubi_5_3_4_r113	=2397	=2398	=2399	=13	=491	=5183	=5331	=4619	=4620
-integration.rubi_5_3_4_r114	=2397	=2398	=2399	=13	=2221	=491	=5183	=5331	=4619	=4620
+integration.rubi_5_3_4_r111	=2397	=2398	=2399	=13	=491	=5183	=5330	=4545	=4495
+integration.rubi_5_3_4_r112	=2397	=2398	=2399	=13	=2221	=491	=5183	=5330	=4545	=4495
+integration.rubi_5_3_4_r113	=2397	=2398	=2399	=13	=491	=5183	=5331	=4545	=4495
+integration.rubi_5_3_4_r114	=2397	=2398	=2399	=13	=2221	=491	=5183	=5331	=4545	=4495
 integration.rubi_5_3_4_r117	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4322	=71	=491
 integration.rubi_5_3_4_r118	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4322	=71	=491
 integration.rubi_5_3_4_r119	=2397	=4320	=2399	=4321	=3182	=4517	=4181	=13	=4323	=71	=491

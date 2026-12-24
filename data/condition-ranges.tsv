@@ -4502,16 +4502,16 @@ integration.rubi_5_3_4_r54	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 
 integration.rubi_5_3_4_r54	*	-	-	sufficient	
 integration.rubi_5_3_4_r111	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r111	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
-integration.rubi_5_3_4_r111	*	-	exact	exact	
+integration.rubi_5_3_4_r111	*	-	sufficient	sufficient	
 integration.rubi_5_3_4_r112	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r112	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
-integration.rubi_5_3_4_r112	*	-	exact	exact	
+integration.rubi_5_3_4_r112	*	-	sufficient	sufficient	
 integration.rubi_5_3_4_r113	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r113	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
-integration.rubi_5_3_4_r113	*	-	exact	exact	
+integration.rubi_5_3_4_r113	*	-	sufficient	sufficient	
 integration.rubi_5_3_4_r114	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r114	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
-integration.rubi_5_3_4_r114	*	-	exact	exact	
+integration.rubi_5_3_4_r114	*	-	sufficient	sufficient	
 integration.release4173_5_3_4_r127	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.release4173_5_3_4_r127	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; NeQ[c, 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1. The relation between c, f, and g is not needed. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
 integration.release4173_5_3_4_r127	*	-	-	sufficient	
