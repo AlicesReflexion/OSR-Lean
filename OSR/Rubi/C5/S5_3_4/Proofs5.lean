@@ -58,57 +58,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-/-- Two residuals eliminate or introduce a quadratic factor. At every
-projected source point x and the quadratic polynomial are nonzero. -/
-theorem rule104_real : rule104.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule104.conditions rule104.body rule104.result rule104.integrals
-  intro env gs t source
-  have eqn := gs _ (show rule104.conditions[0]! ∈ rule104.conditions by simp [rule104])
-  have pi := gs _ (show rule104.conditions[1]! ∈ rule104.conditions by simp [rule104])
-  have ltq := gs _ (show rule104.conditions[3]! ∈ rule104.conditions by simp [rule104])
-  have mi := gs _ (show rule104.conditions[4]! ∈ rule104.conditions by simp [rule104])
-  norm_num [rule104,Defined,eval,Interp.real,Cond.Holds] at eqn pi ltq mi
-  obtain ⟨p,hp⟩ := pi
-  obtain ⟨m,hm⟩ := mi
-  rcases hq : intValue? (env "q") with _ | q
-  · have hs := source.self_of_nhds
-    simp [rule104,Defined,eval,Interp.real,hq] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have eq := (intValue?_eq _ _).1 hq
-  have negq : q < -1 := by exact_mod_cast (show (q:ℝ) < -1 by rwa [←eq])
-  have q1 : intValue? (env "q"+1) = some (q+1) := (intValue?_eq _ _).2 (by rw [eq]; push_cast; rfl)
-  have m2 : intValue? (env "m"+(2)) = some (m+(2)) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
-  have reg (z:ℝ) (h : Defined Interp.real (Function.update env "x" z) rule104.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ env "d"+env "e"*z^2 ≠ 0 := by
-    norm_num [rule104,Defined,eval,Interp.real,hq,hm,hp] at h
-    grind
-  obtain ⟨hc,ht,hQ⟩ := reg t source.self_of_nhds
-  have hd : env "d" ≠ 0 := by
-    intro dz
-    have ez : env "e"=0 := by simpa [dz] using eqn
-    simp [dz,ez] at hQ
-  have he : env "e" ≠ 0 := by
-    intro ez
-    simp [ez,hd,hc] at eqn
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule104,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl|rfl <;> filter_upwards [source] with z h <;> have hz := reg z h <;>
-      norm_num [rule104,Defined,eval,Interp.real,hq,hp,hm,q1,m2] at h ⊢ <;> grind
-  · filter_upwards with z
-    norm_num [rule104,Defined,eval,Interp.real,recEnv,he,hd]
-  · have s₁ := slopes _ (show rule104.integrals[0]! ∈ rule104.integrals by simp [rule104])
-    have s₂ := slopes _ (show rule104.integrals[1]! ∈ rule104.integrals by simp [rule104])
-    norm_num [rule104,Defined,eval,Interp.real,recEnv,hm,hp,hq,q1,m2] at s₁ s₂ ⊢
-    apply ((s₁.const_mul (env "d")⁻¹).add (s₂.const_mul (env "e"*(env "d")⁻¹)).neg).congr_deriv
-    have qstep := zpow_add_one₀ hQ q
-    have mstep : t^(m : ℤ)*t^2 = t^(m+2 : ℤ) := by
-      rw [← zpow_natCast t 2, ← zpow_add₀ ht]
-      congr 1
-    rw [qstep, ← mstep]
-    field_simp [hd,he]
-    ring
-
 end
 
 section
@@ -323,60 +272,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-theorem rule103_real : rule103.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule103.conditions rule103.body rule103.result rule103.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  rcases hk_m : intValue? (env "m") with _ | km
-  · exfalso; have h := hF.self_of_nhds; simp [rule103, Defined, eval, Interp.real, hk_m, i2, im1] at h
-  rcases hk_q : intValue? (env "q") with _ | kq
-  · exfalso; have h := hF.self_of_nhds; simp [rule103, Defined, eval, Interp.real, hk_m, hk_q, i2, im1] at h
-  rcases hk_p : intValue? (env "p") with _ | kp
-  · exfalso; have h := hF.self_of_nhds; simp [rule103, Defined, eval, Interp.real, hk_m, hk_q, hk_p, i2, im1] at h
-  have h_m : env "m" = (km : ℝ) := (intValue?_eq _ _).1 hk_m
-  have h_q : env "q" = (kq : ℝ) := (intValue?_eq _ _).1 hk_q
-  have hkm : km < 0 := by
-    have h := hc (.gt (.int 0) (.var "m")) (by simp [rule103])
-    simp [Cond.Holds, Defined, eval, Interp.real, h_m] at h; exact_mod_cast h
-  have hkq : kq < -1 := by
-    have h := hc (.gt (.int (-1)) (.var "q")) (by simp [rule103])
-    simp [Cond.Holds, Defined, eval, Interp.real, h_q] at h; exact_mod_cast h
-  have heq : env "e" = env "c" ^ 2 * env "d" := by
-    have h := hc (.eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d"))) (by simp [rule103])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h; linear_combination h
-  have em2 : intValue? (env "m" + 2) = some (km + 2) := (intValue?_eq _ _).2 (by rw [h_m]; push_cast; ring)
-  have eq1 : intValue? (env "q" + 1) = some (kq + 1) := (intValue?_eq _ _).2 (by rw [h_q]; push_cast; ring)
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule103.body →
-      w ≠ 0 ∧ env "d" + env "e" * w ^ 2 ≠ 0 ∧ (kp < 0 → env "a" + env "b" * Real.arctan (env "c" * w) ≠ 0) := by
-    intro w h
-    simp [rule103, Defined, eval, Interp.real, hk_m, hk_q, hk_p, i2, im1, hkm, show kq < 0 by omega] at h
-    first | tauto | (trace_state; sorry)
-  obtain ⟨ht0, hB, -⟩ := hBody t hF.self_of_nhds
-  have hd0 : env "d" ≠ 0 := by
-    intro h0; apply hB; rw [heq, h0]; ring
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule103, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    · have hb := hBody w hw
-      simp [Defined, eval, Interp.real, hk_m, hk_q, hk_p, em2, eq1, i2, im1, show kq + 1 < 0 by omega] at hw ⊢
-      first | tauto | (trace_state; sorry)
-  · exact Eventually.of_forall fun w => by simp [rule103, Defined, eval, recEnv, Interp.real, i2, im1, hd0]
-  · simp only [rule103, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨h1, h2⟩ := hΦ
-    have hfun : (fun w => eval Interp.real (recEnv env (rule103.integrals.map (·.1)) Φ "x" w) rule103.result) =
-        fun w => 1 * (env "d")⁻¹ * Φ "I1" w + -1 * env "e" * (env "d")⁻¹ * Φ "I2" w := by
-      funext w; simp [rule103, eval, recEnv, Interp.real, i2, im1]
-    rw [hfun]
-    refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule103, eval, Interp.real, hk_m, hk_q, hk_p, em2, eq1, i2, im1]
-    rw [zpow_add_one₀ hB kq, zpow_add₀ ht0 km 2]
-    generalize t ^ km = X
-    generalize (env "a" + env "b" * Real.arctan (env "c" * t)) ^ kp = P
-    generalize (env "d" + env "e" * t ^ 2) ^ kq = Q
-    field_simp
-    ring
 
 end
 
@@ -642,9 +537,6 @@ theorem rubi534r95_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hz4
   grind
 
-theorem rule103_fractional_real : rule103.HoldsF .real :=
-  rubi534r95_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 /-- 5.3.4 #103: raising `q` by 1. -/
 theorem rubi534r103Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (atc : ArctanCalc I) :
@@ -801,9 +693,6 @@ theorem cotRaiseTwo_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   subst hz7
   grind
 
-theorem rule104_fractional_real : rule104.HoldsF .real :=
-  cotRaiseTwo_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 omit [CharZero 𝕜] in
 /-- 5.3.4 #120: splitting into two integrals. -/
 theorem cotPolynomialSplit_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -890,9 +779,6 @@ theorem rubi534r109_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize hz3 : a + b * z1 = z3 at *
   field_simp
 
-theorem rule121_fractional_real : rule121.HoldsF .real :=
-  rubi534r109_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
-
 /-- 5.3.4 #110: rewriting as another integral. -/
 theorem rubi534r110_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (atc : ArctanCalc I) (oc : OrdCalc I) :
@@ -932,9 +818,6 @@ theorem rubi534r110_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize hz1 : f + g * t = z1 at *
   generalize hz6 : a + b * z1 = z6 at *
   field_simp
-
-theorem rule122_fractional_real : rule122.HoldsF .real :=
-  rubi534r110_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
 
 end
 

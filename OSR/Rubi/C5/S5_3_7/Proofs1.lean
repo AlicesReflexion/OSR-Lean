@@ -91,50 +91,6 @@ theorem rule14_real : rule14.Holds .real := by
     simp only [id_eq,one_mul]
     ring
 
-theorem rule22_real : rule22.Holds .real := by
-  change AntiderivHoldsUnder Interp.real "x" rule22.conditions rule22.body rule22.result
-  intro env guards t source
-  have hb := guards _ (show rule22.conditions[0]! ∈ rule22.conditions by simp [rule22])
-  norm_num [rule22,Cond.Holds,Defined,eval,Interp.real] at hb
-  have gm := guards _ (show rule22.conditions[1]! ∈ rule22.conditions by simp [rule22])
-  norm_num [rule22,Cond.Holds,Defined,eval,Interp.real] at gm
-  rcases hm : intValue? (env "m") with _ | m
-  · have hs := source.self_of_nhds
-    simp [rule22,Defined,eval,Interp.real,hm] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have m1 : intValue? (env "m"+1)=some (m+1) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
-  have no : env "m"+1≠0 := by intro eq; apply gm; linarith
-  have atPt := source.self_of_nhds
-  norm_num [rule22,Defined,eval,recEnv,Interp.real,hm,m1] at atPt
-  have pos : 0 < env "a"+env "b"*t^2 := by
-    by_contra! h
-    have := Real.sqrt_eq_zero_of_nonpos h
-    grind
-  have ct : env "c"*t ≠ 0 := by simp; tauto
-  have angle := cot_deriv (env "a") (env "b") (env "c") t hb pos ct
-  simp only [Toolkit.ratio,Toolkit.rad,div_eq_mul_inv,mul_inv_rev] at angle
-  have nzrat := Toolkit.cNonzero (env "a") (env "b") (env "c") t pos ct
-  simp only [Toolkit.ratio,Toolkit.rad,div_eq_mul_inv,mul_inv_rev] at nzrat
-  have nz : Real.arctan (Real.sqrt (env "a"+env "b"*t^2)*(t⁻¹*(env "c")⁻¹)) ≠ 0 := by
-    simpa [Real.arctan_eq_zero_iff] using nzrat
-  refine ⟨?_,?_⟩
-  · filter_upwards [source] with z h
-    norm_num [rule22,Defined,eval,recEnv,Interp.real,hm,m1] at h ⊢
-    have phase : Real.sqrt (env "a"+env "b"*z^2)*(z⁻¹*(env "c")⁻¹) ≠ 0 := by
-      simp
-      grind
-    have nza : Real.arctan (Real.sqrt (env "a"+env "b"*z^2)*(z⁻¹*(env "c")⁻¹)) ≠ 0 := by
-      rw [ne_eq,Real.arctan_eq_zero_iff]
-      grind
-    grind
-  · have p := (hasDerivAt_zpow (m+1) _ (Or.inl nz)).comp t angle
-    norm_num [rule22,Defined,eval,recEnv,Interp.real,hm,m1]
-    apply ((p.mul_const ((env "m"+1)⁻¹*(env "c")⁻¹)).neg).congr_deriv
-    simp only [add_sub_cancel_right,Int.cast_add,Int.cast_one]
-    rw [← em]
-    have hn := (mul_ne_zero_iff.mp ct).1
-    field_simp [hn,no]
-
 end
 
 section
@@ -188,39 +144,6 @@ end
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
-
-theorem rule24_real : rule24.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule24.conditions rule24.body rule24.result rule24.integrals
-  intro env guards t source
-  have dep := guards _ (show rule24.conditions[1]! ∈ rule24.conditions by simp [rule24])
-  norm_num [rule24,Cond.Holds,Defined,eval,Interp.real] at dep
-  have atPt := source.self_of_nhds
-  rcases hm : intValue? (env "m") with _ | m
-  · simp [rule24,Defined,eval,Interp.real,hm] at atPt
-  norm_num [rule24,Defined,eval,Interp.real,hm] at atPt
-  have pos : 0 < env "a"+env "b"*t^2 := by
-    by_contra! h
-    grind [Real.sqrt_eq_zero_of_nonpos]
-  have pos₂ : 0 < env "d"+env "e"*t^2 := by
-    by_contra! h
-    grind [Real.sqrt_eq_zero_of_nonpos]
-  have coef := Toolkit.lp43HyperKernels_root_ratio (env "a") (env "b") (env "d") (env "e") t (by linarith) pos pos₂
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule24,List.mem_cons,List.not_mem_nil,or_false] at hj
-    subst j
-    filter_upwards [source] with z h
-    norm_num [rule24,Defined,eval,recEnv,Interp.real,hm] at h ⊢
-    tauto
-  · filter_upwards [source] with z h
-    norm_num [rule24,Defined,eval,recEnv,Interp.real,hm] at h ⊢
-    tauto
-  · have s := slopes (rule24.integrals[0]!) (by simp [rule24])
-    norm_num [rule24,Defined,eval,recEnv,Interp.real,hm] at s ⊢
-    apply (coef.mul s).congr_deriv
-    have rootnz := (Real.sqrt_pos.mpr pos).ne'
-    field_simp [rootnz]
-    all_goals ring
 
 end
 
@@ -477,56 +400,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-theorem rule23_real : rule23.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule23.conditions rule23.body rule23.result rule23.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  rcases hk_m : intValue? (env "m") with _ | km
-  · exfalso; have h := hF.self_of_nhds; simp [rule23, Defined, eval, Interp.real, hk_m] at h
-  have hbd : env "b" * env "d" = env "a" * env "e" := by
-    have h := hc (.eq (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e"))) (.int 0)) (by simp [rule23])
-    simp [Cond.Holds, Defined, eval] at h; linear_combination h
-  have hpt : ∀ w, Defined Interp.real (Function.update env "x" w) rule23.body →
-      0 < env "a" + env "b" * w ^ 2 ∧ 0 < env "d" + env "e" * w ^ 2 := by
-    intro w hw
-    simp [rule23, Defined, eval, Interp.real, i2, im1, hk_m] at hw
-    have k1 : Real.sqrt (env "a" + env "b" * w ^ 2) ≠ 0 := by tauto
-    have k2 : Real.sqrt (env "d" + env "e" * w ^ 2) ≠ 0 := by tauto
-    exact ⟨Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm k1)),
-      Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm k2))⟩
-  have hK : ∀ w, 0 < env "a" + env "b" * w ^ 2 → 0 < env "d" + env "e" * w ^ 2 → 0 < env "a" + env "b" * t ^ 2 → 0 < env "d" + env "e" * t ^ 2 →
-      Real.sqrt (env "a" + env "b" * w ^ 2) * (Real.sqrt (env "d" + env "e" * w ^ 2))⁻¹ = Real.sqrt (env "a" + env "b" * t ^ 2) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹ := by
-    intro w h1 h2 h3 h4
-    rw [← div_eq_mul_inv, ← div_eq_mul_inv, ← Real.sqrt_div' _ h2.le, ← Real.sqrt_div' _ h4.le]
-    congr 1
-    rw [div_eq_div_iff h2.ne' h4.ne']
-    linear_combination (w ^ 2 - t ^ 2) * hbd
-  obtain ⟨hA0, hD0⟩ := hpt t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule23, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    simp [rule23, Defined, eval, Interp.real, i2, im1, hk_m] at hw ⊢
-    first | tauto | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    obtain ⟨h1, h2⟩ := hpt w hw
-    simp [rule23, Defined, eval, recEnv, Interp.real, i2, im1, hk_m]
-    first | exact ⟨h1.le, h2.le, (Real.sqrt_pos.2 h2).ne'⟩ | (trace_state; sorry)
-  · simp only [rule23, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hev : (fun w => eval Interp.real (recEnv env (rule23.integrals.map (·.1)) Φ "x" w) rule23.result) =ᶠ[𝓝 t]
-        fun w => Real.sqrt (env "a" + env "b" * t ^ 2) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹ * Φ "I1" w := by
-      filter_upwards [hF] with w hw
-      obtain ⟨h1, h2⟩ := hpt w hw
-      simp [rule23, eval, recEnv, Interp.real, i2, im1]
-      first | exact Or.inl rfl | (left; exact hK w h1 h2 hA0 hD0) | (rw [hK w h1 h2 hA0 hD0]) | (trace_state; sorry)
-    refine HasDerivAt.congr_of_eventuallyEq ?_ hev
-    refine (hΦ.const_mul _).congr_deriv ?_
-    simp [rule23, eval, Interp.real, i2, im1, hk_m]
-    have hsA : Real.sqrt (env "a" + env "b" * t ^ 2) ≠ 0 := (Real.sqrt_pos.2 hA0).ne'
-    have hsD : Real.sqrt (env "d" + env "e" * t ^ 2) ≠ 0 := (Real.sqrt_pos.2 hD0).ne'
-    first | (field_simp) | (trace_state; sorry)
 
 end
 
@@ -1032,9 +905,6 @@ theorem rubi537r23_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   field_simp
   grind
 
-theorem rule23_fractional_real : rule23.HoldsF .real :=
-  rubi537r23_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-
 /-- 5.3.7 #17: raising `m` by 1. -/
 theorem rubi537r17Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (atc : ArctanCalc I) :
@@ -1357,9 +1227,6 @@ theorem cotRadicalPower_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
   subst hw1 hz11
   grind
 
-theorem rule22_fractional_real : rule22.HoldsF .real :=
-  cotRadicalPower_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-
 /-- 5.3.7 #24: rewriting as another integral. -/
 theorem cotRootRatio_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (atc : ArctanCalc I) :
@@ -1406,9 +1273,6 @@ theorem cotRootRatio_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I 
   field_simp
   subst hz11
   grind
-
-theorem rule24_fractional_real : rule24.HoldsF .real :=
-  cotRootRatio_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
 
 end
 
@@ -1603,72 +1467,6 @@ theorem OSR.Rubi.S5_3_7.rule17_listRule17_real : OSR.Rubi.S5_3_7.rule17_listRule
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S5_3_7.rule17_nondegenerate_real
-
-theorem OSR.Rubi.S5_3_7.rule18_fractional_real : OSR.Rubi.S5_3_7.rule18.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S5_3_7.rule18_nondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_7.rule18, OSR.Rubi.S5_3_7.rule18_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S5_3_7.rule18])
-      have h1 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule18])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule18])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_7.rule18_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S5_3_7.rule18_real : OSR.Rubi.S5_3_7.rule18.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule18_nondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_7.rule18, OSR.Rubi.S5_3_7.rule18_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S5_3_7.rule18])
-      have h1 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule18])
-      have h2 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule18])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_7.rule18_nondegenerate_real
-
-theorem OSR.Rubi.S5_3_7.rule21_fractional_real : OSR.Rubi.S5_3_7.rule21.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S5_3_7.rule21_nondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_7.rule21, OSR.Rubi.S5_3_7.rule21_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule21])
-      have h1 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S5_3_7.rule21])
-      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule21])
-      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule21])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_7.rule21_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S5_3_7.rule21_real : OSR.Rubi.S5_3_7.rule21.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_7.rule21_nondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.var "m") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S5_3_7.rule21, OSR.Rubi.S5_3_7.rule21_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule21])
-      have h1 := h (.ne (.var "m") (.int (-1))) (by simp [OSR.Rubi.S5_3_7.rule21])
-      have h2 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule21])
-      have h3 := h (.ne (.var "m") (.int 0)) (by simp [OSR.Rubi.S5_3_7.rule21])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S5_3_7.rule21_nondegenerate_real
 
 /-! ### Results that are linear combinations of integrals -/
 

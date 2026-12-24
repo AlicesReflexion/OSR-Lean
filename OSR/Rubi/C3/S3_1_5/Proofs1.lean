@@ -1238,36 +1238,6 @@ end OSR.Rubi.S3_1_5
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S3_1_5.rule1_fractional_real : OSR.Rubi.S3_1_5.rule1.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_5.rule1_nondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "e")) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_5.rule1, OSR.Rubi.S3_1_5.rule1_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_1_5.rule1])
-      have h1 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_5.rule1])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_5.rule1_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_1_5.rule1_real : OSR.Rubi.S3_1_5.rule1.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_5.rule1_nondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "e")) (.int 0))]
-    (by simp [OSR.Rubi.S3_1_5.rule1, OSR.Rubi.S3_1_5.rule1_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S3_1_5.rule1])
-      have h1 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S3_1_5.rule1])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S3_1_5.rule1_nondegenerate_real
-
 theorem OSR.Rubi.S3_1_5.rule15_complex : OSR.Rubi.S3_1_5.rule15.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_1_5.rule15_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_1_5.rule15, OSR.Rubi.S3_1_5.rule15_nondegenerate]) (by simp)

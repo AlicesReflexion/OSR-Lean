@@ -38,9 +38,13 @@ def rule1 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 9518
   description := "RUBI 3.1.5 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec120_migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:1" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#1"
+
+/-- The heads `rule1` uses, with their registered meanings. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
 
 end
 

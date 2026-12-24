@@ -611,9 +611,13 @@ def rule5_listRule3 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
   priority := 19647
   description := "RUBI 3.1.4 #3"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:3" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#3"
+
+/-- The heads `rule5_listRule3` uses, with their registered meanings. -/
+noncomputable def rule5_listRule3.heads : List OSR.HeadSem := []
 
 end
 

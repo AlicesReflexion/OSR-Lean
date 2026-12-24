@@ -345,7 +345,7 @@ _LN_BODIES = [
         *(f"rubi@{RELEASE}:{_3_1}.m:{n}" for n in (3, 16, 24, 26)),
         *(f"rubi@{RELEASE}:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:{n}" for n in (3, 59, 60)),
         *(f"rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:{n}" for n in (17, 18, 19, 20)),
-        *(f"rubi:{_3_1}:{n}" for n in (23, 24, 25, 26, 27)),
+        *(f"rubi:{_3_1}:{n}" for n in (3, 23, 24, 25, 26, 27)),
         *(f"rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:{n}" for n in (42, 43, 58, 59)),
     ]),
     ([_CXN, "Multiply[f, Power[x, r]]"], [
@@ -363,7 +363,9 @@ _LN_BODIES = [
     ([_LN_LINEAR], [
         *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (26, 59)),
         *(f"rubi:{_3_3}:{n}" for n in (52, 55, 61)),
+        "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:1",
     ]),
+    ([_LN_RATIO], ["rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:1"]),
     (["Multiply[f, Power[x, m]]", _LN_LINEAR], [
         *(f"rubi@{RELEASE}:{_3_3}.m:{n}" for n in (35, 40)),
         *(f"rubi:{_3_3}:{n}" for n in (59, 60)),
@@ -380,7 +382,9 @@ _LN_BODIES = [
 _5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
 _532 = f"{_5_3}5.3.2 (d x)^m (a+b arctan(c x^n))^p"
 _533, _534 = f"{_5_3}5.3.3 (d+e x)^m (a+b arctan(c x^n))^p", f"{_5_3}5.3.4 u (a+b arctan(c x))^p"
+_537 = f"{_5_3}5.3.7 Miscellaneous inverse tangent"
 _SQUARE = "Add[1, Power[Multiply[c, x], 2]]"
+_OVER_ROOT = "Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]"
 _SQUARE_INVERSE = "Add[1, Power[Power[Multiply[c, x], -1], 2]]"
 # The same for arctangents: 1 + z^2 for their arguments z -> the rules.
 _ARCTAN_BODIES = [
@@ -406,13 +410,16 @@ _ARCTAN_BODIES = [
                                                          f"rubi@{RELEASE}:{_533}.m:17"]),
     (["Add[1, Power[Power[Multiply[c, Power[x, n]], -1], 2]]"], [f"rubi:{_532}:6", f"rubi:{_532}:16", f"rubi:{_533}:16"]),
     ([_SQUARE], [
-        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (7, 49)),
-        *(f"rubi:{_534}:{n}" for n in (148, 152)),
+        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (7, 49, 89)),
+        *(f"rubi:{_534}:{n}" for n in (5, 7, 43, 57, 79, 89, 91, 95, 109, 148, 152)),
     ]),
     ([_SQUARE_INVERSE], [
-        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (8, 50)),
-        *(f"rubi:{_534}:{n}" for n in (149, 153)),
+        *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (8, 14, 16, 34, 50, 72, 76, 78, 90, 98, 100, 102, 104)),
+        *(f"rubi:{_534}:{n}" for n in (8, 26, 30, 32, 44, 58, 80, 110, 149, 153)),
     ]),
+    ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi@{RELEASE}:{_537}.m:17", f"rubi:{_537}:21", f"rubi:{_537}:23"]),
+    ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"],
+     [f"rubi:{_537}:18", f"rubi@{RELEASE}:{_537}.m:22", f"rubi@{RELEASE}:{_537}.m:24"]),
 ]
 # Both a logarithm and an arctangent.
 _LN_ARCTAN_BODIES = [

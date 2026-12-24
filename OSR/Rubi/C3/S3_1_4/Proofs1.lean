@@ -3891,16 +3891,6 @@ theorem OSR.Rubi.S3_1_4.rule25_listRule18_real : OSR.Rubi.S3_1_4.rule25_listRule
     (by simp [OSR.Rubi.S3_1_4.rule25_listRule18, OSR.Rubi.S3_1_4.rule25_listRule18_nondegenerate]) (by simp)
     OSR.Rubi.S3_1_4.rule25_listRule18_nondegenerate_real
 
-theorem OSR.Rubi.S3_1_4.rule5_listRule3_fractional_real : OSR.Rubi.S3_1_4.rule5_listRule3.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_1_4.rule5_listRule3, OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate]) (by simp)
-    OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S3_1_4.rule5_listRule3_real : OSR.Rubi.S3_1_4.rule5_listRule3.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S3_1_4.rule5_listRule3, OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate]) (by simp)
-    OSR.Rubi.S3_1_4.rule5_listRule3_nondegenerate_real
-
 theorem OSR.Rubi.S3_1_4.rule14_complex : OSR.Rubi.S3_1_4.rule14.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S3_1_4.rule14_nondegenerate) rfl []
     (by simp [OSR.Rubi.S3_1_4.rule14, OSR.Rubi.S3_1_4.rule14_nondegenerate]) (by simp)

@@ -123,9 +123,13 @@ def rule22 : CRule where
   integrals := []
   independent := ["a", "b", "c", "m"]
   conditions := [.eq (Toolkit.Statements.lp42HyperRules_add (.var "b") (Toolkit.Statements.lp42HyperRules_pow (.var "c") (.int (2)))) (.int (0)), .ne (.var "m") (.int (-1))]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1))) (.int 2)))]
   priority := 5770
   description := "Rubi 5.3.7 cell 22 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp42HyperRules_revision, locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#22", license := some "MIT"}]}
+
+/-- The heads `rule22` uses, with their registered meanings. -/
+noncomputable def rule22.heads : List OSR.HeadSem := []
 
 end
 
@@ -160,9 +164,13 @@ def rule24 : CRule where
   integrals := [("I1",(Toolkit.Statements.lp43HyperRules_mul (Toolkit.Statements.lp43HyperRules_pow (lp43HyperRules_atan (Toolkit.Statements.lp43HyperRules_pow (Toolkit.Statements.lp43HyperRules_mul (Toolkit.Statements.lp43HyperRules_mul (.var "c") (.var "x")) (Toolkit.Statements.lp43HyperRules_pow (Toolkit.Statements.lp43HyperRules_root (Toolkit.Statements.lp43HyperRules_add (.var "a") (Toolkit.Statements.lp43HyperRules_mul (.var "b") (Toolkit.Statements.lp43HyperRules_pow (.var "x") (.int (2))))) (.int (2))) (.int (-1)))) (.int (-1)))) (.var "m")) (Toolkit.Statements.lp43HyperRules_pow (Toolkit.Statements.lp43HyperRules_root (Toolkit.Statements.lp43HyperRules_add (.var "a") (Toolkit.Statements.lp43HyperRules_mul (.var "b") (Toolkit.Statements.lp43HyperRules_pow (.var "x") (.int (2))))) (.int (2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "m"]
   conditions := [.eq (Toolkit.Statements.lp43HyperRules_add (.var "b") (Toolkit.Statements.lp43HyperRules_pow (.var "c") (.int (2)))) (.int (0)), .eq (Toolkit.Statements.lp43HyperRules_add (Toolkit.Statements.lp43HyperRules_mul (.var "b") (.var "d")) (Toolkit.Statements.lp43HyperRules_mul (Toolkit.Statements.lp43HyperRules_mul (.int (-1)) (.var "a")) (.var "e"))) (.int (0))]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1))) (.int 2)))]
   priority := 5772
   description := "Rubi 5.3.7 cell 24 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp43HyperRules_revision, locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#24", license := some "MIT"}]}
+
+/-- The heads `rule24` uses, with their registered meanings. -/
+noncomputable def rule24.heads : List OSR.HeadSem := []
 
 end
 
@@ -205,9 +213,13 @@ def rule17 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
   independent := ["a", "b", "c", "d", "m"]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int 2)))]
   priority := 5765
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#17", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule17` uses, with their registered meanings. -/
+noncomputable def rule17.heads : List OSR.HeadSem := []
 
 def rule49 : CRule where
   id := "integration.release4173_5_3_7_r49"
@@ -371,9 +383,13 @@ def rule21 : CRule where
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "m") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int 2)))]
   priority := 9714
   description := "RUBI 5.3.7 #21"
   provenance := Toolkit.Statements.Helpers.integrationRec122_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:21" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#21"
+
+/-- The heads `rule21` uses, with their registered meanings. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.7 #47 -/
 def rule49_listRule47 : CRule where
@@ -516,9 +532,13 @@ def rule23 : CRule where
   independent := ["a", "b", "c", "d", "e", "m"]
   conditions := [.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e"))) (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int 2)))]
   priority := 11835
   description := "RUBI 5.3.7 #23"
   provenance := Toolkit.Statements.Helpers.integrationRec150_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:23" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#23"
+
+/-- The heads `rule23` uses, with their registered meanings. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 end
 
@@ -543,9 +563,13 @@ def rule18 : CRule where
     .ne (.var "m") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))) (.int (-1))) (.int 2)))]
   priority := 17269
   description := "RUBI 5.3.7 #18"
   provenance := Toolkit.Statements.Helpers.integrationRec188_migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent:18" "5 Inverse trig functions/5.3 Inverse tangent/5.3.7 Miscellaneous inverse tangent.m#18"
+
+/-- The heads `rule18` uses, with their registered meanings. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.7 #16 -/
 def rule16 : CRule where

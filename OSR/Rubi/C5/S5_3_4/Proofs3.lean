@@ -47,171 +47,12 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem rule72_real : rule72.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule72.conditions rule72.body rule72.result rule72.integrals
-  intro env gs t source
-  have gE := gs _ (show rule72.conditions[0]! ∈ rule72.conditions by simp [rule72])
-  have gQ := gs _ (show rule72.conditions[1]! ∈ rule72.conditions by simp [rule72])
-  norm_num [rule72,Defined,eval,Interp.real,Cond.Holds] at gE gQ
-  have EE : env "e"=((env "c")^2*env "d") := by linarith
-  rcases hq : intValue? (env "q") with _ | k
-  · have hs := source.self_of_nhds
-    simp [rule72,Defined,eval,Interp.real,hq] at hs
-  have eq := (intValue?_eq _ _).1 hq
-  have hK : k < -1 := by exact_mod_cast (show (k:ℝ) < -1 by rwa [←eq])
-  have shift : intValue? (env "q"+(1))=some (k+1) := (intValue?_eq _ _).2 (by rw [eq];push_cast;ring)
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule72.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule72,Defined,eval,Interp.real,hq] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have base : (env "d"+env "e"*t^2)≠0 := by
-    have h:=source.self_of_nhds
-    norm_num [rule72,Defined,eval,Interp.real,hq] at h
-    grind
-  have hd : (env "d")≠0 := by intro z; simp [EE,z] at base
-  have hden : env "q"+1≠0 := by linarith
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule72,List.mem_singleton] at hj
-    subst j
-    filter_upwards [source] with z h
-    norm_num [rule72,Defined,eval,Interp.real,hq,shift] at h ⊢
-    grind
-  · filter_upwards [source] with z h
-    norm_num [rule72,Defined,eval,Interp.real,recEnv,hq,shift,hden,hc,hd] at h ⊢
-    grind
-  · have sr := slopes _ (show rule72.integrals[0]! ∈ rule72.integrals by simp [rule72])
-    norm_num [rule72,Defined,eval,Interp.real,recEnv,hq,shift] at sr ⊢
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have qSlope := (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
-    have pSlope := (hasDerivAt_zpow (k+1) (env "d"+env "e"*t^2) (Or.inl base)).comp t qSlope
-    have ans := (((pSlope.const_mul ((env "b"))).mul_const ((4*(env "c")^3*(env "d")*((env "q")+1)^2)⁻¹)).add ((((hasDerivAt_id' t).mul pSlope).mul aSlope).mul_const ((2*(env "c")^2*(env "d")*((env "q")+1))⁻¹))).add (sr.const_mul ((2*(env "c")^2*(env "d")*((env "q")+1))⁻¹)).neg
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      simp only [mul_inv_rev,inv_pow,neg_mul]
-      ring
-    · dsimp only [Pi.mul_apply, Function.comp_apply, id_eq] 
-      simp only [add_sub_cancel_right, pow_one, one_mul]
-      push_cast
-      rw [←eq]
-      have step := zpow_add_one₀ base k
-      rw [step]
-      simp only [mul_inv_rev, inv_pow, div_eq_mul_inv, neg_mul, mul_one, sub_self, zpow_zero] at *
-      generalize (env "d"+env "e"*t^2)^k = P
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      rw [EE]
-      field_simp [hc,den,hden,hd]
-      ring
-
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
-
-theorem rule76_real : rule76.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule76.conditions rule76.body rule76.result rule76.integrals
-  intro env gs t source
-  have g0 := gs _ (show rule76.conditions[0]! ∈ rule76.conditions by simp [rule76])
-  norm_num [rule76,Defined,eval,Interp.real,Cond.Holds] at g0
-  have g1 := gs _ (show rule76.conditions[1]! ∈ rule76.conditions by simp [rule76])
-  norm_num [rule76,Defined,eval,Interp.real,Cond.Holds] at g1
-  have g2 := gs _ (show rule76.conditions[2]! ∈ rule76.conditions by simp [rule76])
-  norm_num [rule76,Defined,eval,Interp.real,Cond.Holds] at g2
-  have EE : (env "e")=((env "c")^2*(env "d")) := by linarith
-  rcases hq : intValue? (env "q") with _ | q
-  · have hs := source.self_of_nhds
-    simp [rule76,Defined,eval,Interp.real,hq] at hs
-  have eq := (intValue?_eq _ _).1 hq
-  have hq1 : intValue? (env "q" + (1))=some (q+(1)) := (intValue?_eq _ _).2 (by rw [eq];push_cast;ring)
-  rcases hm : intValue? (env "m") with _ | m
-  · have hs := source.self_of_nhds
-    simp [rule76,Defined,eval,Interp.real,hm,hq,hq1] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have hm1 : intValue? (env "m" + (-1))=some (m+(-1)) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  have hm2 : intValue? (env "m" + (-2))=some (m+(-2)) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  have kq : q < -1 := by exact_mod_cast (show (q:ℝ) < -1 by rwa [←eq])
-  have bm : 1 < m := by
-    have H : (env "m") ≥ 2 := by
-      have Q0 : (q:ℝ)≤ -2 := by exact_mod_cast (show q≤ -2 by omega)
-      linarith
-    have HH : (m:ℝ)>1 := by linarith
-    exact_mod_cast HH
-  have NZ : (env "m") ≠ 0 := by
-    have v : (1:ℝ)<(m:ℝ) := by exact_mod_cast bm
-    linarith
-  have EQ : (env "q")=-((env "m")+2)/2 := by linarith
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule76.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule76,Defined,eval,Interp.real,hq,hq1,hm,hm1,hm2] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have base : ((env "d")+(env "e")*t^2)≠0 := by
-    have hs := source.self_of_nhds
-    norm_num [rule76,Defined,eval,Interp.real,hq,hq1,hm,hm1,hm2] at hs
-    grind
-  have hd : (env "d")≠0 := by intro z;simp [EE,z] at base
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    simp only [rule76,List.mem_cons,List.not_mem_nil,or_false] at hj
-    subst j
-    norm_num [rule76,Defined,eval,Interp.real,hq,hq1,hm,hm1,hm2,NZ,hd,hc,hz,dz] at h ⊢ ; grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule76,Defined,eval,Interp.real,recEnv,hq,hq1,hm,hm1,hm2,NZ,hd,hc,hz,dz] at h ⊢ ; grind
-  · have s1 := slopes _ (show rule76.integrals[0]! ∈ rule76.integrals by simp [rule76])
-    norm_num [rule76,Defined,eval,Interp.real,recEnv,hq,hq1,hm,hm1,hm2] at s1  ⊢
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have qSlope := (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
-    have wSlope := (hasDerivAt_id' t).const_mul (env "f")
-    have q1 := (hasDerivAt_zpow (q+1) ((env "d")+(env "e")*t^2) (Or.inl base)).comp t qSlope
-    have w1 := (hasDerivAt_zpow (m-1) ((env "f")*t) (Or.inr (by omega))).comp t wSlope
-    have w0 := (hasDerivAt_zpow m ((env "f")*t) (Or.inr (by omega))).comp t wSlope
-    have first := ((w0.const_mul (-(env "b"))).mul q1).mul_const ((env "c")*(env "d")*(env "m")^2)⁻¹
-    have second := (((w1.const_mul (-(env "f"))).mul q1).mul aSlope).mul_const ((env "c")^2*(env "d")*(env "m"))⁻¹
-    have ans := (first.add second).add (s1.const_mul ((env "f")^2*((env "m")-1)*((env "c")^2*(env "d")*(env "m"))⁻¹))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      simp only [mul_inv_rev, div_eq_mul_inv, inv_pow, neg_mul, sub_eq_add_neg]
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq,Pi.neg_apply,Pi.inv_apply]
-      simp only [pow_one,one_mul,div_eq_mul_inv,mul_inv_rev,sub_eq_add_neg, neg_mul]
-      push_cast
-      rw [←eq,←em]
-      have wA := Toolkit.zpow_eq_zpow_sub_one_mul ((env "f")*t) m (by omega)
-      have wB := Toolkit.zpow_eq_zpow_sub_one_mul ((env "f")*t) (m-1) (by omega)
-      have qA := zpow_add_one₀ base q
-      simp only [sub_eq_add_neg] at wA wB
-      rw [show m + -2 = m + -1 + -1 by ring,wA,wB,qA]
-      generalize ((env "f")*t)^(m + -1 + -1) = U
-      simp only [show q+1 + -1=q by ring]
-      generalize ((env "d")+(env "e")*t^2)^q = V
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      rw [EE]
-      field_simp [hc,ht,den,NZ,hd]
-      rw [EQ]
-      ring_nf
 
 end
 
@@ -3032,9 +2873,6 @@ theorem cotNegQuadX2_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I 
   subst hw1 hw2
   grind
 
-theorem rule72_fractional_real : rule72.HoldsF .real :=
-  cotNegQuadX2_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 /-- 5.3.4 #76: lowering `m` by 2 and raising `q` by 1. -/
 theorem cotQuadBalance_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (atc : ArctanCalc I)
@@ -3113,9 +2951,6 @@ theorem cotQuadBalance_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   field_simp
   grind
 
-theorem rule76_fractional_real : rule76.HoldsF .real :=
-  cotQuadBalance_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 end
 
 section
@@ -3152,9 +2987,6 @@ theorem rubi534r57_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   generalize hz3 : d + e * t ^ 2 = z3 at *
   field_simp
 
-theorem rule65_fractional_real : rule65.HoldsF .real :=
-  rubi534r57_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real
-
 omit [CharZero 𝕜] in
 /-- 5.3.4 #58: rewriting as another integral. -/
 theorem rubi534r58_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -3186,9 +3018,6 @@ theorem rubi534r58_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   generalize hzW : 1 + c ^ 2 * t ^ 2 = zW at *
   generalize hz6 : d + e * t ^ 2 = z6 at *
   field_simp
-
-theorem rule66_fractional_real : rule66.HoldsF .real :=
-  rubi534r58_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real
 
 end
 

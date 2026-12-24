@@ -57,57 +57,12 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-/-- Two residuals eliminate or introduce a quadratic factor. At every
-projected source point x and the quadratic polynomial are nonzero. -/
-theorem rule102_real : rule102.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule102.conditions rule102.body rule102.result rule102.integrals
-  intro env gs t source
-  have eqn := gs _ (show rule102.conditions[0]! ∈ rule102.conditions by simp [rule102])
-  have pi := gs _ (show rule102.conditions[1]! ∈ rule102.conditions by simp [rule102])
-  have ltq := gs _ (show rule102.conditions[3]! ∈ rule102.conditions by simp [rule102])
-  have mi := gs _ (show rule102.conditions[4]! ∈ rule102.conditions by simp [rule102])
-  norm_num [rule102,Defined,eval,Interp.real,Cond.Holds] at eqn pi ltq mi
-  obtain ⟨p,hp⟩ := pi
-  obtain ⟨m,hm⟩ := mi
-  rcases hq : intValue? (env "q") with _ | q
-  · have hs := source.self_of_nhds
-    simp [rule102,Defined,eval,Interp.real,hq] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have eq := (intValue?_eq _ _).1 hq
-  have negq : q < -1 := by exact_mod_cast (show (q:ℝ) < -1 by rwa [←eq])
-  have q1 : intValue? (env "q"+1) = some (q+1) := (intValue?_eq _ _).2 (by rw [eq]; push_cast; rfl)
-  have m2 : intValue? (env "m"+(-2)) = some (m+(-2)) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
-  have reg (z:ℝ) (h : Defined Interp.real (Function.update env "x" z) rule102.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ env "d"+env "e"*z^2 ≠ 0 := by
-    norm_num [rule102,Defined,eval,Interp.real,hq,hm,hp] at h
-    grind
-  obtain ⟨hc,ht,hQ⟩ := reg t source.self_of_nhds
-  have hd : env "d" ≠ 0 := by
-    intro dz
-    have ez : env "e"=0 := by simpa [dz] using eqn
-    simp [dz,ez] at hQ
-  have he : env "e" ≠ 0 := by
-    intro ez
-    simp [ez,hd,hc] at eqn
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule102,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl|rfl <;> filter_upwards [source] with z h <;> have hz := reg z h <;>
-      norm_num [rule102,Defined,eval,Interp.real,hq,hp,hm,q1,m2] at h ⊢ <;> grind
-  · filter_upwards with z
-    norm_num [rule102,Defined,eval,Interp.real,recEnv,he,hd]
-  · have s₁ := slopes _ (show rule102.integrals[0]! ∈ rule102.integrals by simp [rule102])
-    have s₂ := slopes _ (show rule102.integrals[1]! ∈ rule102.integrals by simp [rule102])
-    norm_num [rule102,Defined,eval,Interp.real,recEnv,hm,hp,hq,q1,m2] at s₁ s₂ ⊢
-    apply ((s₁.const_mul (env "e")⁻¹).add (s₂.const_mul (env "d"*(env "e")⁻¹)).neg).congr_deriv
-    have qstep := zpow_add_one₀ hQ q
-    have mstep : t^(m+(-2:ℤ) : ℤ)*t^2 = t^(m : ℤ) := by
-      rw [← zpow_natCast t 2, ← zpow_add₀ ht]
-      congr 1
-      ring
-    rw [qstep, ← mstep]
-    field_simp [hd,he]
-    ring
+end
+
+section
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
+open OSR OSR.Calculus Filter Topology
+set_option linter.unusedSimpArgs false
 
 end
 
@@ -116,387 +71,12 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem rule90_real : rule90.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule90.conditions rule90.body rule90.result rule90.integrals
-  intro env gs t source
-  have gE := gs _ (show rule90.conditions[0]! ∈ rule90.conditions by simp [rule90])
-  norm_num [rule90,Defined,eval,Interp.real,Cond.Holds] at gE
-  have EE : env "e"=((env "c")^2*env "d") := by linarith
-  have gp := gs _ (show rule90.conditions[1]! ∈ rule90.conditions by simp [rule90])
-  norm_num [rule90,Defined,eval,Interp.real,Cond.Holds] at gp
-  rcases hp : intValue? (env "p") with _ | p
-  · have hs := source.self_of_nhds
-    simp [rule90,Defined,eval,Interp.real,hp] at hs
-  have ep := (intValue?_eq _ _).1 hp
-  have kp : 0 < p := by exact_mod_cast (show (0:ℝ)<(p:ℝ) by rwa [←ep])
-  have hp1 : intValue? (env "p" + (-1))=some (p-1) := (intValue?_eq _ _).2 (by rw [ep];push_cast;ring)
-  have gm := gs _ (show rule90.conditions[2]! ∈ rule90.conditions by simp [rule90])
-  norm_num [rule90,Defined,eval,Interp.real,Cond.Holds] at gm
-  rcases hm : intValue? (env "m") with _ | m
-  · have hs := source.self_of_nhds
-    simp [rule90,Defined,eval,Interp.real,hm,hp,hp1] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have km : 1 < m := by exact_mod_cast (show (1:ℝ)<(m:ℝ) by rwa [←em])
-  have hm1 : intValue? (env "m" + (-1))=some (m-1) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  have hm2 : intValue? (env "m" + (-2))=some (m-2) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule90.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule90,Defined,eval,Interp.real,hp,hp1,hm,hm1,hm2] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have qpos (z:ℝ) (hz:Defined Interp.real (Function.update env "x" z) rule90.body) : 0<env "d"+env "e"*z^2 := by
-    norm_num [rule90,Defined,eval,Interp.real,hp,hp1,hm,hm1,hm2,Real.sqrt_ne_zero] at hz
-    grind
-  have pos := qpos t source.self_of_nhds
-  have hd : (env "d")≠0 := by intro z;simp [EE,z] at pos
-  have hr := (Real.sqrt_pos.mpr pos).ne'
-  have sq := Real.sq_sqrt pos.le
-  have mNZ : env "m"≠0 := by linarith
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    simp only [rule90,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> norm_num [rule90,Defined,eval,Interp.real,hp,hp1,hm,hm1,hm2,hd,hc,mNZ,hz,dz] at h ⊢ <;> grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule90,Defined,eval,Interp.real,recEnv,hp,hp1,hm,hm1,hm2,hd,hc,mNZ,hz,dz] at h ⊢ ; grind
-  · have s1 := slopes _ (show rule90.integrals[0]! ∈ rule90.integrals by simp [rule90])
-    have s2 := slopes _ (show rule90.integrals[1]! ∈ rule90.integrals by simp [rule90])
-    norm_num [rule90,Defined,eval,Interp.real,recEnv,hp,hp1,hm,hm1,hm2] at s1 s2 ⊢
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have qSlope := (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
-    have aP := (hasDerivAt_zpow p ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) (Or.inr (by omega))).comp t aSlope
-    have rt := (Real.hasDerivAt_sqrt pos.ne').comp t qSlope
-    have w := (hasDerivAt_id' t).const_mul (env "f")
-    have wP := (hasDerivAt_zpow (m-1) ((env "f")*t) (Or.inr (by omega))).comp t w
-    have first := ((((wP.const_mul ((env "f"))).mul rt).mul aP).mul_const (((env "c")^2*(env "d")*(env "m"))⁻¹))
-    have ans := (first.add (s1.const_mul ((env "b")*(env "f")*(env "p")*((env "c")*(env "m"))⁻¹))).add (s2.const_mul (-(env "f")^2*((env "m")-1)*((env "c")^2*(env "m"))⁻¹))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      simp only [mul_inv_rev, div_eq_mul_inv, inv_pow, neg_mul, sub_eq_add_neg]
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq,Pi.neg_apply,Pi.inv_apply]
-      simp only [pow_one,one_mul,div_eq_mul_inv,mul_inv_rev,sub_eq_add_neg, neg_mul]
-      push_cast
-      rw [←ep,←em]
-      rw [show m + -2=m + -1 + -1 by ring]
-      have w1 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "f")*t) m (by omega)
-      have w2 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "f")*t) (m-1) (by omega)
-      simp only [sub_eq_add_neg] at w1 w2
-      rw [w1,w2]
-      generalize ((env "f")*t)^(m + -1 + -1) = U
-      have a1 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) p kp
-      simp only [sub_eq_add_neg] at a1
-      rw [a1]
-      generalize ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹))^(p + -1) = R
-      generalize hS : Real.sqrt ((env "d")+(env "e")*t^2) = S at sq hr ⊢
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      rw [EE] at sq
-      rw [EE]
-      field_simp [hc,ht,den,hr,hd,mNZ]
-      ring_nf
-      rw [sq]
-      ring
-
-theorem rule98_real : rule98.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule98.conditions rule98.body rule98.result rule98.integrals
-  intro env gs t source
-  have gE := gs _ (show rule98.conditions[0]! ∈ rule98.conditions by simp [rule98])
-  norm_num [rule98,Defined,eval,Interp.real,Cond.Holds] at gE
-  have EE : env "e"=((env "c")^2*env "d") := by linarith
-  have gp := gs _ (show rule98.conditions[1]! ∈ rule98.conditions by simp [rule98])
-  norm_num [rule98,Defined,eval,Interp.real,Cond.Holds] at gp
-  rcases hp : intValue? (env "p") with _ | p
-  · have hs := source.self_of_nhds
-    simp [rule98,Defined,eval,Interp.real,hp] at hs
-  have ep := (intValue?_eq _ _).1 hp
-  have kp : 0 < p := by exact_mod_cast (show (0:ℝ)<(p:ℝ) by rwa [←ep])
-  have hp1 : intValue? (env "p" + (-1))=some (p-1) := (intValue?_eq _ _).2 (by rw [ep];push_cast;ring)
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule98.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule98,Defined,eval,Interp.real,hp,hp1] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have qpos (z:ℝ) (hz:Defined Interp.real (Function.update env "x" z) rule98.body) : 0<env "d"+env "e"*z^2 := by
-    norm_num [rule98,Defined,eval,Interp.real,hp,hp1,Real.sqrt_ne_zero] at hz
-    grind
-  have pos := qpos t source.self_of_nhds
-  have hd : (env "d")≠0 := by intro z;simp [EE,z] at pos
-  have hr := (Real.sqrt_pos.mpr pos).ne'
-  have sq := Real.sq_sqrt pos.le
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    simp only [rule98,List.mem_cons,List.not_mem_nil,or_false] at hj
-    subst j
-    norm_num [rule98,Defined,eval,Interp.real,hp,hp1,hd,hc,hz,dz] at h ⊢ ; grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule98,Defined,eval,Interp.real,recEnv,hp,hp1,hd,hc,hz,dz] at h ⊢ ; grind
-  · have s1 := slopes _ (show rule98.integrals[0]! ∈ rule98.integrals by simp [rule98])
-    norm_num [rule98,Defined,eval,Interp.real,recEnv,hp,hp1] at s1  ⊢
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have qSlope := (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
-    have aP := (hasDerivAt_zpow p ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) (Or.inr (by omega))).comp t aSlope
-    have rt := (Real.hasDerivAt_sqrt pos.ne').comp t qSlope
-    have iw := (hasDerivAt_id' t).inv ht
-    have first := (((rt.neg.mul aP).mul iw).mul_const (env "d")⁻¹)
-    have ans := first.add (s1.const_mul (-(env "b")*(env "c")*(env "p")))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      simp only [mul_inv_rev, div_eq_mul_inv, inv_pow, neg_mul, sub_eq_add_neg] ; ring
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq,Pi.neg_apply,Pi.inv_apply]
-      simp only [pow_one,one_mul,div_eq_mul_inv,mul_inv_rev,sub_eq_add_neg, neg_mul]
-      push_cast
-      rw [←ep]
-      have a1 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) p kp
-      simp only [sub_eq_add_neg] at a1
-      rw [a1]
-      generalize ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹))^(p + -1) = R
-      generalize hS : Real.sqrt ((env "d")+(env "e")*t^2) = S at sq hr ⊢
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      rw [EE] at sq
-      rw [EE]
-      field_simp [hc,ht,den,hr,hd]
-      ring_nf
-      rw [sq]
-      ring
-
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
-
-theorem rule78_real : rule78.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule78.conditions rule78.body rule78.result rule78.integrals
-  intro env gs t source
-  have g0 := gs _ (show rule78.conditions[0]! ∈ rule78.conditions by simp [rule78])
-  norm_num [rule78,Defined,eval,Interp.real,Cond.Holds] at g0
-  have g1 := gs _ (show rule78.conditions[1]! ∈ rule78.conditions by simp [rule78])
-  norm_num [rule78,Defined,eval,Interp.real,Cond.Holds] at g1
-  have g2 := gs _ (show rule78.conditions[2]! ∈ rule78.conditions by simp [rule78])
-  norm_num [rule78,Defined,eval,Interp.real,Cond.Holds] at g2
-  have g3 := gs _ (show rule78.conditions[3]! ∈ rule78.conditions by simp [rule78])
-  norm_num [rule78,Defined,eval,Interp.real,Cond.Holds] at g3
-  have EE : (env "e")=((env "c")^2*(env "d")) := by linarith
-  rcases hq : intValue? (env "q") with _ | q
-  · have hs := source.self_of_nhds
-    simp [rule78,Defined,eval,Interp.real,hq] at hs
-  have eq := (intValue?_eq _ _).1 hq
-  have hq1 : intValue? (env "q" + (1))=some (q+(1)) := (intValue?_eq _ _).2 (by rw [eq];push_cast;ring)
-  rcases hm : intValue? (env "m") with _ | m
-  · have hs := source.self_of_nhds
-    simp [rule78,Defined,eval,Interp.real,hm,hq,hq1] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have hm1 : intValue? (env "m" + (-1))=some (m+(-1)) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  have hm2 : intValue? (env "m" + (-2))=some (m+(-2)) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  rcases hp : intValue? (env "p") with _ | p
-  · have hs := source.self_of_nhds
-    simp [rule78,Defined,eval,Interp.real,hp,hq,hq1,hm,hm1,hm2] at hs
-  have ep := (intValue?_eq _ _).1 hp
-  have hp1 : intValue? (env "p" + (-1))=some (p+(-1)) := (intValue?_eq _ _).2 (by rw [ep];push_cast;ring)
-  have hp2 : intValue? (env "p" + (-2))=some (p+(-2)) := (intValue?_eq _ _).2 (by rw [ep];push_cast;ring)
-  have kq : q < -1 := by exact_mod_cast (show (q:ℝ) < -1 by rwa [←eq])
-  have bm : 1 < m := by
-    have H : (env "m") ≥ 2 := by
-      have Q0 : (q:ℝ)≤ -2 := by exact_mod_cast (show q≤ -2 by omega)
-      linarith
-    have HH : (m:ℝ)>1 := by linarith
-    exact_mod_cast HH
-  have NZ : (env "m") ≠ 0 := by
-    have v : (1:ℝ)<(m:ℝ) := by exact_mod_cast bm
-    linarith
-  have EQ : (env "q")=-((env "m")+2)/2 := by linarith
-  have bp : 1 < p := by exact_mod_cast (show (1:ℝ)<(p:ℝ) by rwa [←ep])
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule78.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule78,Defined,eval,Interp.real,hq,hq1,hm,hm1,hm2,hp,hp1,hp2] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have base : ((env "d")+(env "e")*t^2)≠0 := by
-    have hs := source.self_of_nhds
-    norm_num [rule78,Defined,eval,Interp.real,hq,hq1,hm,hm1,hm2,hp,hp1,hp2] at hs
-    grind
-  have hd : (env "d")≠0 := by intro z;simp [EE,z] at base
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    simp only [rule78,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> norm_num [rule78,Defined,eval,Interp.real,hq,hq1,hm,hm1,hm2,hp,hp1,hp2,NZ,hd,hc,hz,dz] at h ⊢ <;> grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule78,Defined,eval,Interp.real,recEnv,hq,hq1,hm,hm1,hm2,hp,hp1,hp2,NZ,hd,hc,hz,dz] at h ⊢ ; grind
-  · have s1 := slopes _ (show rule78.integrals[0]! ∈ rule78.integrals by simp [rule78])
-    have s2 := slopes _ (show rule78.integrals[1]! ∈ rule78.integrals by simp [rule78])
-    norm_num [rule78,Defined,eval,Interp.real,recEnv,hq,hq1,hm,hm1,hm2,hp,hp1,hp2] at s1 s2 ⊢
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have qSlope := (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
-    have wSlope := (hasDerivAt_id' t).const_mul (env "f")
-    have aP := (hasDerivAt_zpow p ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) (Or.inr (by omega))).comp t aSlope
-    have q1 := (hasDerivAt_zpow (q+1) ((env "d")+(env "e")*t^2) (Or.inl base)).comp t qSlope
-    have w1 := (hasDerivAt_zpow (m-1) ((env "f")*t) (Or.inr (by omega))).comp t wSlope
-    have w0 := (hasDerivAt_zpow m ((env "f")*t) (Or.inr (by omega))).comp t wSlope
-    have aP1 := (hasDerivAt_zpow (p-1) ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) (Or.inr (by omega))).comp t aSlope
-    have first := (((w0.const_mul (-(env "b")*(env "p"))).mul q1).mul aP1).mul_const ((env "c")*(env "d")*(env "m")^2)⁻¹
-    have second := (((w1.const_mul (-(env "f"))).mul q1).mul aP).mul_const ((env "c")^2*(env "d")*(env "m"))⁻¹
-    have ans := ((first.add second).add (s1.const_mul (-(env "b")^2*(env "p")*((env "p")-1)*((env "m")^2)⁻¹))).add (s2.const_mul ((env "f")^2*((env "m")-1)*((env "c")^2*(env "d")*(env "m"))⁻¹))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      simp only [mul_inv_rev, div_eq_mul_inv, inv_pow, neg_mul, sub_eq_add_neg]
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq,Pi.neg_apply,Pi.inv_apply]
-      simp only [pow_one,one_mul,div_eq_mul_inv,mul_inv_rev,sub_eq_add_neg, neg_mul]
-      push_cast
-      rw [←eq,←em,←ep]
-      have wA := Toolkit.zpow_eq_zpow_sub_one_mul ((env "f")*t) m (by omega)
-      have wB := Toolkit.zpow_eq_zpow_sub_one_mul ((env "f")*t) (m-1) (by omega)
-      have qA := zpow_add_one₀ base q
-      simp only [sub_eq_add_neg] at wA wB
-      rw [show m + -2 = m + -1 + -1 by ring,wA,wB,qA]
-      generalize ((env "f")*t)^(m + -1 + -1) = U
-      simp only [show q+1 + -1=q by ring]
-      generalize ((env "d")+(env "e")*t^2)^q = V
-      have a1 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) p (by omega)
-      have a2 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) (p-1) (by omega)
-      simp only [sub_eq_add_neg] at a1 a2
-      rw [show p + -2 = p + -1 + -1 by ring,a1,a2]
-      generalize ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹))^(p + -1 + -1) = R
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      rw [EE]
-      field_simp [hc,ht,den,NZ,hd]
-      rw [EQ]
-      ring_nf
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
-open OSR OSR.Calculus Filter Topology
-set_option linter.unusedSimpArgs false
-
-theorem rule100_real : rule100.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule100.conditions rule100.body rule100.result rule100.integrals
-  intro env gs t source
-  have g0 := gs _ (show rule100.conditions[0]! ∈ rule100.conditions by simp [rule100])
-  norm_num [rule100,Defined,eval,Interp.real,Cond.Holds] at g0
-  have g1 := gs _ (show rule100.conditions[1]! ∈ rule100.conditions by simp [rule100])
-  norm_num [rule100,Defined,eval,Interp.real,Cond.Holds] at g1
-  have g2 := gs _ (show rule100.conditions[2]! ∈ rule100.conditions by simp [rule100])
-  norm_num [rule100,Defined,eval,Interp.real,Cond.Holds] at g2
-  have EE : (env "e")=((env "c")^2*(env "d")) := by linarith
-  rcases hm : intValue? (env "m") with _ | m
-  · have hs := source.self_of_nhds
-    simp [rule100,Defined,eval,Interp.real,hm] at hs
-  have em := (intValue?_eq _ _).1 hm
-  have hm1 : intValue? (env "m" + (1))=some (m+(1)) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  have hm2 : intValue? (env "m" + (2))=some (m+(2)) := (intValue?_eq _ _).2 (by rw [em];push_cast;ring)
-  rcases hp : intValue? (env "p") with _ | p
-  · have hs := source.self_of_nhds
-    simp [rule100,Defined,eval,Interp.real,hp,hm,hm1,hm2] at hs
-  have ep := (intValue?_eq _ _).1 hp
-  have hp1 : intValue? (env "p" + (-1))=some (p+(-1)) := (intValue?_eq _ _).2 (by rw [ep];push_cast;ring)
-  have bm : m < -1 := by exact_mod_cast (show (m:ℝ) < -1 by rwa [←em])
-  have NZ : (env "m")+1 ≠ 0 := by linarith
-  have bp : 0 < p := by exact_mod_cast (show (0:ℝ)<(p:ℝ) by rwa [←ep])
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule100.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule100,Defined,eval,Interp.real,hm,hm1,hm2,hp,hp1] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have pos : 0 < ((env "d")+(env "e")*t^2) := by
-    have hs := source.self_of_nhds
-    norm_num [rule100,Defined,eval,Interp.real,hm,hm1,hm2,hp,hp1,Real.sqrt_ne_zero] at hs
-    grind
-  have hd : (env "d")≠0 := by intro z;simp [EE,z] at pos
-  have hf : (env "f")≠0 := by
-    have hs := source.self_of_nhds
-    norm_num [rule100,Defined,eval,Interp.real,hm,hm1,hm2,hp,hp1] at hs
-    grind
-  have nzW := mul_ne_zero hf ht
-  have hr := (Real.sqrt_pos.mpr pos).ne'
-  have sq := Real.sq_sqrt pos.le
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    simp only [rule100,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> norm_num [rule100,Defined,eval,Interp.real,hm,hm1,hm2,hp,hp1,NZ,hd,hc,hf,hz,dz] at h ⊢ <;> grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule100,Defined,eval,Interp.real,recEnv,hm,hm1,hm2,hp,hp1,NZ,hd,hc,hf,hz,dz] at h ⊢ ; grind
-  · have s1 := slopes _ (show rule100.integrals[0]! ∈ rule100.integrals by simp [rule100])
-    have s2 := slopes _ (show rule100.integrals[1]! ∈ rule100.integrals by simp [rule100])
-    norm_num [rule100,Defined,eval,Interp.real,recEnv,hm,hm1,hm2,hp,hp1] at s1 s2 ⊢
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have qSlope := (((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d"))
-    have wSlope := (hasDerivAt_id' t).const_mul (env "f")
-    have aP := (hasDerivAt_zpow p ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) (Or.inr (by omega))).comp t aSlope
-    have rt := (Real.hasDerivAt_sqrt pos.ne').comp t qSlope
-    have w1 := (hasDerivAt_zpow (m+1) ((env "f")*t) (Or.inl nzW)).comp t wSlope
-    have first := ((w1.mul rt).mul aP).mul_const ((env "d")*(env "f")*((env "m")+1))⁻¹
-    have ans := (first.add (s1.const_mul ((env "b")*(env "c")*(env "p")*((env "f")*((env "m")+1))⁻¹))).add (s2.const_mul (-(env "c")^2*((env "m")+2)*((env "f")^2*((env "m")+1))⁻¹))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      simp only [mul_inv_rev, div_eq_mul_inv, inv_pow, neg_mul, sub_eq_add_neg]
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq,Pi.neg_apply,Pi.inv_apply]
-      simp only [pow_one,one_mul,div_eq_mul_inv,mul_inv_rev,sub_eq_add_neg, neg_mul]
-      push_cast
-      rw [←em,←ep]
-      have wA := zpow_add_one₀ nzW m
-      have wB := zpow_add_one₀ nzW (m+1)
-      rw [show m+2=(m+1)+1 by ring,wB,wA]
-      simp only [show m+1 + -1=m by ring]
-      generalize ((env "f")*t)^m = U
-      have a1 := Toolkit.zpow_eq_zpow_sub_one_mul ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹)) p (by omega)
-      simp only [sub_eq_add_neg] at a1
-      rw [a1]
-      generalize ((env "a")+(env "b")*Real.arctan (t⁻¹*(env "c")⁻¹))^(p + -1) = R
-      generalize hS : Real.sqrt ((env "d")+(env "e")*t^2) = S at sq hr ⊢
-      generalize Real.arctan (t⁻¹*(env "c")⁻¹) = A
-      rw [EE] at sq ⊢
-      field_simp [hc,ht,den,NZ,hd,hf,hr]
-      ring_nf
-      rw [sq]
-      ring
 
 end
 
@@ -921,82 +501,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-theorem rule97_real : rule97.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule97.conditions rule97.body rule97.result rule97.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have he : env "e" = env "c" ^ 2 * env "d" := by
-    have h := hc (.eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d"))) (by simp [rule97])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h
-    linear_combination h
-  rcases hk : intValue? (env "p") with _ | k
-  · exfalso; have h := hF.self_of_nhds; simp [rule97, Defined, eval, Interp.real, hk, i2, im1] at h
-  have h_p : env "p" = (k : ℝ) := (intValue?_eq _ _).1 hk
-  have hk0 : 0 < k := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule97])
-    simp [Cond.Holds, Defined, eval, Interp.real, h_p] at h
-    exact_mod_cast h
-  have ep : intValue? (env "p" + -1 * 1) = some (k - 1) := (intValue?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have ep' : intValue? (env "p" + -1) = some (k - 1) := (intValue?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule97.body →
-      0 < (env "d" + env "e" * w ^ 2) ∧ w ≠ 0 := by
-    intro w h
-    simp [rule97, Defined, eval, Interp.real, hk, i2, im1, show ¬ k < 0 by omega] at h
-    exact ⟨lt_of_le_of_ne h.1 (fun h0 => h.2.2 (by rw [← h0, Real.sqrt_zero])), h.2.1⟩
-  obtain ⟨hQ, ht0⟩ := hBody t hF.self_of_nhds
-  have hd0 : env "d" ≠ 0 := by
-    intro h0; rw [he, h0] at hQ; simp at hQ
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule97, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have hb := hBody w hw
-    have hs := Real.sqrt_ne_zero'.2 (hb.1)
-    have hle := (hb.1).le
-    simp [Defined, eval, Interp.real, hk, i2, im1, ep, ep', show ¬ k - 1 < 0 by omega]
-    first | done | tauto | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    have hb := hBody w hw
-    have hle := (hb.1).le
-    simp [rule97, Defined, eval, recEnv, Interp.real, hk, i2, im1, show ¬ k < 0 by omega, hd0]
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule97, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") ((env "a" + env "b" * Real.arctan (env "c" * t)) ^ (k - 1) * (t * Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
-      convert hΦ using 1; simp [eval, Interp.real, hk, i2, im1, ep, ep']
-    have hfun : (fun w => eval Interp.real (recEnv env (rule97.integrals.map (·.1)) Φ "x" w) rule97.result) =
-        fun w => -1 * Real.sqrt (env "d" + env "e" * w ^ 2) * (env "a" + env "b" * Real.arctan (env "c" * w)) ^ k * (env "d" * w)⁻¹ + env "b" * env "c" * env "p" * Φ "I1" w := by
-      funext w; simp [rule97, eval, recEnv, Interp.real, hk, i2, im1]
-      try ring1
-    have hEF : eval Interp.real (Function.update env "x" t) rule97.body = (env "a" + env "b" * Real.arctan (env "c" * t)) ^ k * (t ^ 2 * Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹ := by
-      simp [rule97, eval, Interp.real, hk, i2, im1]
-    rw [hfun, hEF]
-    have hQd : HasDerivAt (fun w => (env "d" + env "e" * w ^ 2)) (env "e" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d")
-    have hq := hQd.sqrt hQ.ne'
-    have hcx : HasDerivAt (fun w => env "c" * w) (env "c") t := by
-      simpa using (hasDerivAt_id t).const_mul (env "c")
-    have hM := (((Real.hasDerivAt_arctan' _).comp t hcx).const_mul (env "b")).const_add (env "a")
-    have hMk := (hasDerivAt_zpow k _ (Or.inr hk0.le)).comp t hM
-    have hdx := ((hasDerivAt_id t).const_mul (env "d")).inv (mul_ne_zero hd0 ht0)
-    refine ((((hq.const_mul (-1)).mul hMk).mul hdx).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.mul_apply, Pi.inv_apply, id, mul_one]
-    have hD1 : (1 + (env "c" * t) ^ 2) ≠ 0 := (by positivity)
-    have hD1' : (1 + env "c" ^ 2 * t ^ 2) ≠ 0 := by rw [show (1 + env "c" ^ 2 * t ^ 2) = (1 + (env "c" * t) ^ 2) by ring]; exact hD1
-    rw [show (env "a" + env "b" * Real.arctan (env "c" * t)) ^ k = (env "a" + env "b" * Real.arctan (env "c" * t)) ^ (k - 1) * (env "a" + env "b" * Real.arctan (env "c" * t)) by
-      rw [← Toolkit.real_zpow_succ_of_nonneg _ _ (by omega)]; congr 1; ring, h_p]
-    have hq2 : Real.sqrt (env "d" + env "e" * t ^ 2) ^ 2 = (env "d" + env "e" * t ^ 2) := Real.sq_sqrt hQ.le
-    have hq0 : Real.sqrt (env "d" + env "e" * t ^ 2) ≠ 0 := Real.sqrt_ne_zero'.2 hQ
-    generalize Real.arctan (env "c" * t) = AT
-    generalize (env "a" + env "b" * AT) ^ (k - 1) = Mk
-    rw [he] at hq2 ⊢
-    generalize Real.sqrt (env "d" + (env "c" ^ 2 * env "d") * t ^ 2) = q at hq2 hq0 ⊢
-    have hd : env "d" = q ^ 2 / (1 + (env "c" * t) ^ 2) := by
-      rw [eq_div_iff hD1]; linear_combination -hq2
-    rw [hd]
-    field_simp
-    ring
-
 end
 
 section
@@ -1005,110 +509,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-theorem rule99_real : rule99.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule99.conditions rule99.body rule99.result rule99.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have he : env "e" = env "c" ^ 2 * env "d" := by
-    have h := hc (.eq (.var "e") (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d"))) (by simp [rule99])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h
-    linear_combination h
-  rcases hk : intValue? (env "p") with _ | k
-  · exfalso; have h := hF.self_of_nhds; simp [rule99, Defined, eval, Interp.real, hk, i2, im1] at h
-  rcases hkm : intValue? (env "m") with _ | km
-  · exfalso; have h := hF.self_of_nhds; simp [rule99, Defined, eval, Interp.real, hk, hkm, i2, im1] at h
-  have h_p : env "p" = (k : ℝ) := (intValue?_eq _ _).1 hk
-  have h_m : env "m" = (km : ℝ) := (intValue?_eq _ _).1 hkm
-  have hk0 : 0 < k := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule99])
-    simp [Cond.Holds, Defined, eval, Interp.real, h_p] at h
-    exact_mod_cast h
-  have hkm0 : km < -1 := by
-    have h := hc (.gt (.int (-1)) (.var "m")) (by simp [rule99])
-    simp [Cond.Holds, Defined, eval, Interp.real, h_m] at h
-    exact_mod_cast h
-  have hm1 : (km : ℝ) + 1 ≠ 0 := by
-    have : (km + 1 : ℤ) ≠ 0 := by omega
-    exact_mod_cast this
-  have hm1' : env "m" + 1 ≠ 0 := by rw [h_m]; exact hm1
-  have ep : intValue? (env "p" + -1 * 1) = some (k - 1) := (intValue?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have ep' : intValue? (env "p" + -1) = some (k - 1) := (intValue?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have em1 : intValue? (env "m" + 1) = some (km + 1) := (intValue?_eq _ _).2 (by rw [h_m]; push_cast; ring)
-  have em2 : intValue? (env "m" + 2) = some (km + 2) := (intValue?_eq _ _).2 (by rw [h_m]; push_cast; ring)
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule99.body →
-      0 < (env "d" + env "e" * w ^ 2) ∧ env "f" ≠ 0 ∧ w ≠ 0 := by
-    intro w h
-    simp [rule99, Defined, eval, Interp.real, hk, hkm, i2, im1, show ¬ k < 0 by omega, show km < 0 by omega] at h
-    have hsq : Real.sqrt (env "d" + env "e" * w ^ 2) ≠ 0 := by tauto
-    have hle : 0 ≤ (env "d" + env "e" * w ^ 2) := by tauto
-    have hlt : 0 < (env "d" + env "e" * w ^ 2) := lt_of_le_of_ne hle (fun h0 => hsq (by rw [← h0, Real.sqrt_zero]))
-    first | tauto | (trace_state; sorry)
-  obtain ⟨hQ, hf0, ht0⟩ := hBody t hF.self_of_nhds
-  have hd0 : env "d" ≠ 0 := by
-    intro h0; rw [he, h0] at hQ; simp at hQ
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule99, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    · have hb := hBody w hw
-      have hs := Real.sqrt_ne_zero'.2 (hb.1)
-      have hle := (hb.1).le
-      simp [Defined, eval, Interp.real, hk, i2, im1, ep, ep', em1, em2, show ¬ k - 1 < 0 by omega, show ¬ k < 0 by omega]
-      first | done | tauto | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    have hb := hBody w hw
-    have hle := (hb.1).le
-    simp [rule99, Defined, eval, recEnv, Interp.real, hk, i2, im1, em1, show ¬ k < 0 by omega, hd0, hm1']
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule99, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((env "f" * t) ^ (km + 1) * (env "a" + env "b" * Real.arctan (env "c" * t)) ^ (k - 1) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
-      convert hΦ1 using 1; simp [eval, Interp.real, hk, i2, im1, ep, ep', em1]
-    have hΦ2' : HasDerivAt (Φ "I2") ((env "f" * t) ^ (km + 2) * (env "a" + env "b" * Real.arctan (env "c" * t)) ^ k * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
-      convert hΦ2 using 1; simp [eval, Interp.real, hk, i2, im1, em2]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule99.integrals.map (·.1)) Φ "x" w) rule99.result) =
-        fun w => (env "f" * w) ^ (km + 1) * Real.sqrt (env "d" + env "e" * w ^ 2) * (env "a" + env "b" * Real.arctan (env "c" * w)) ^ k * (env "d" * env "f" * (env "m" + 1))⁻¹
-          + -1 * env "b" * env "c" * env "p" * (env "f" * (env "m" + 1))⁻¹ * Φ "I1" w
-          + -1 * env "c" ^ 2 * (env "m" + 2) * (env "f" ^ 2 * (env "m" + 1))⁻¹ * Φ "I2" w := by
-      funext w; simp [rule99, eval, recEnv, Interp.real, hk, i2, im1, em1]
-      try ring1
-    have hEF : eval Interp.real (Function.update env "x" t) rule99.body = (env "f" * t) ^ km * (env "a" + env "b" * Real.arctan (env "c" * t)) ^ k * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹ := by
-      simp [rule99, eval, Interp.real, hk, hkm, i2, im1]
-    rw [hfun, hEF]
-    have hft : env "f" * t ≠ 0 := mul_ne_zero hf0 ht0
-    have hQd : HasDerivAt (fun w => (env "d" + env "e" * w ^ 2)) (env "e" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "e")).const_add (env "d")
-    have hq := hQd.sqrt hQ.ne'
-    have hcx : HasDerivAt (fun w => env "c" * w) (env "c") t := by
-      simpa using (hasDerivAt_id t).const_mul (env "c")
-    have hfx : HasDerivAt (fun w => env "f" * w) (env "f") t := by
-      simpa using (hasDerivAt_id t).const_mul (env "f")
-    have hM := (((Real.hasDerivAt_arctan' _).comp t hcx).const_mul (env "b")).const_add (env "a")
-    have hMk := (hasDerivAt_zpow k _ (Or.inr hk0.le)).comp t hM
-    have hX := (hasDerivAt_zpow (km + 1) _ (Or.inl hft)).comp t hfx
-    refine (((((hX.mul hq).mul hMk).mul_const _).add (hΦ1'.const_mul _)).add (hΦ2'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.mul_apply, Pi.inv_apply, id, mul_one, add_sub_cancel_right]
-    have hD1 : (1 + (env "c" * t) ^ 2) ≠ 0 := (by positivity)
-    have hD1' : (1 + env "c" ^ 2 * t ^ 2) ≠ 0 := by rw [show (1 + env "c" ^ 2 * t ^ 2) = (1 + (env "c" * t) ^ 2) by ring]; exact hD1
-    have hD1'' : (1 + t ^ 2 * env "c" ^ 2) ≠ 0 := by rw [show (1 + t ^ 2 * env "c" ^ 2) = (1 + (env "c" * t) ^ 2) by ring]; exact hD1
-    rw [show (env "a" + env "b" * Real.arctan (env "c" * t)) ^ k = (env "a" + env "b" * Real.arctan (env "c" * t)) ^ (k - 1) * (env "a" + env "b" * Real.arctan (env "c" * t)) by
-      rw [← Toolkit.real_zpow_succ_of_nonneg _ _ (by omega)]; congr 1; ring,
-      zpow_add₀ hft km 2, zpow_add_one₀ hft km, h_p, h_m]
-    have hq2 : Real.sqrt (env "d" + env "e" * t ^ 2) ^ 2 = (env "d" + env "e" * t ^ 2) := Real.sq_sqrt hQ.le
-    have hq0 : Real.sqrt (env "d" + env "e" * t ^ 2) ≠ 0 := Real.sqrt_ne_zero'.2 hQ
-    generalize Real.arctan (env "c" * t) = AT
-    generalize (env "a" + env "b" * AT) ^ (k - 1) = Mk
-    generalize (env "f" * t) ^ km = X
-    rw [he] at hq2 ⊢
-    generalize Real.sqrt (env "d" + (env "c" ^ 2 * env "d") * t ^ 2) = q at hq2 hq0 ⊢
-    have hd : env "d" = q ^ 2 / (1 + (env "c" * t) ^ 2) := by
-      rw [eq_div_iff hD1]; linear_combination -hq2
-    rw [hd]
-    push_cast
-    have hm1x : 1 + (km : ℝ) ≠ 0 := by rw [add_comm]; exact hm1
-    field_simp
-    first | ring1 | (push_cast; ring1) | (simp only [Int.cast_add, Int.cast_one]; ring1) | (trace_state; sorry)
 
 end
 
@@ -1202,10 +602,6 @@ theorem rubi534r89_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hz2
   grind
 
-theorem rule97_fractional_real : rule97.HoldsF .real :=
-  rubi534r89_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-    OrdCalc.real
-
 /-- 5.3.4 #91: splitting into two integrals. -/
 theorem rubi534r91_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (atc : ArctanCalc I) (oc : OrdCalc I)
@@ -1282,10 +678,6 @@ theorem rubi534r91_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   field_simp
   subst hw1 hz3
   grind
-
-theorem rule99_fractional_real : rule99.HoldsF .real :=
-  rubi534r91_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 /-- 5.3.4 #73: raising `m` by 1 and lowering `p` by 1. -/
 theorem rubi534r73Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1617,9 +1009,6 @@ theorem cotPowerBalance_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc
   subst hz7
   grind
 
-theorem rule78_fractional_real : rule78.HoldsF .real :=
-  cotPowerBalance_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 /-- 5.3.4 #90: splitting into two integrals. -/
 theorem cotRootWeight_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (atc : ArctanCalc I) (oc : OrdCalc I)
@@ -1702,10 +1091,6 @@ theorem cotRootWeight_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I
   subst hz6
   grind
 
-theorem rule90_fractional_real : rule90.HoldsF .real :=
-  cotRootWeight_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 /-- 5.3.4 #98: lowering `p` by 1. -/
 theorem cotRootInverse_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (ic : InvCalc I) (atc : ArctanCalc I) (oc : OrdCalc I) :
@@ -1777,10 +1162,6 @@ theorem cotRootInverse_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc 
   field_simp
   subst hz5
   grind
-
-theorem rule98_fractional_real : rule98.HoldsF .real :=
-  cotRootInverse_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-    OrdCalc.real
 
 /-- 5.3.4 #100: splitting into two integrals. -/
 theorem cotRootRaise_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -1862,10 +1243,6 @@ theorem cotRootRaise_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I 
   subst hw1 hz6
   grind
 
-theorem rule100_fractional_real : rule100.HoldsF .real :=
-  cotRootRaise_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real ArctanCalc.real
-    OrdCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
-
 /-- 5.3.4 #102: splitting into two integrals. -/
 theorem cotLowerTwo_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (atc : ArctanCalc I)
@@ -1923,9 +1300,6 @@ theorem cotLowerTwo_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   field_simp
   subst hz7
   grind
-
-theorem rule102_fractional_real : rule102.HoldsF .real :=
-  cotLowerTwo_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real Toolkit.real_ne_of_one_lt_or_lt_neg_one
 
 end
 
@@ -2032,9 +1406,6 @@ theorem rubi534r79_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   subst hz4
   grind
 
-theorem rule87_fractional_real : rule87.HoldsF .real :=
-  rubi534r79_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
-
 /-- 5.3.4 #80: splitting into two integrals. -/
 theorem rubi534r80_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     (atc : ArctanCalc I) (oc : OrdCalc I) :
@@ -2097,9 +1468,6 @@ theorem rubi534r80_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   field_simp
   subst hz7
   grind
-
-theorem rule88_fractional_real : rule88.HoldsF .real :=
-  rubi534r80_holdsF Interp.real PowerExt.real PowerCalc.real ArctanCalc.real OrdCalc.real
 
 end
 
