@@ -72,38 +72,6 @@ theorem rule21_real : rule21.Holds .real := quartic Interp.real
 
 theorem rule21_complex : rule21.Holds .complex := quartic Interp.complex
 
-theorem negativeBinomial_real : S1_1_3_1.rule35.Holds .real := by
-  apply Toolkit.holds_of_residual_obligations
-  intro env guards t source
-  obtain ⟨n,hn⟩ := (guards (.int (.var "n")) (by simp [S1_1_3_1.rule35])).2
-  obtain ⟨p,hp⟩ := (guards (.int (.var "p")) (by simp [S1_1_3_1.rule35])).2
-  change intValue? (env "n") = some n at hn
-  change intValue? (env "p") = some p at hp
-  have nval : env "n" = (n:ℝ) := (intValue?_eq _ _).1 hn
-  have pval : env "p" = (p:ℝ) := (intValue?_eq _ _).1 hp
-  have hn0 : n<0 := by
-    have H := (guards (.gt (.int 0) (.var "n")) (by simp [S1_1_3_1.rule35])).2.2
-    have H : env "n"<0 := by simpa [eval,Interp.real] using H
-    rw [nval] at H;exact_mod_cast H
-  have negn : intValue? (-env "n")=some (-n) := (intValue?_eq _ _).2 (by rw [nval];push_cast;rfl)
-  have np : intValue? (env "n"*env "p")=some (n*p) := (intValue?_eq _ _).2 (by rw [nval,pval];push_cast;rfl)
-  have fact (z:ℝ) (nz:z≠0) : env "a"+env "b"*z^n = z^n*(env "b"+env "a"*z^(-n)) := by
-    rw [zpow_neg];field_simp;ring
-  have H (z:ℝ) (hs : Defined Interp.real (Function.update env "x" z) S1_1_3_1.rule35.body) :
-      z≠0 ∧ (p<0 → env "a"+env "b"*z^n≠0) := by
-    simpa [S1_1_3_1.rule35,Defined,eval,Interp.real,hn,hp,hn0] using hs
-  refine ⟨?_,?_⟩
-  · filter_upwards [source] with z hz
-    obtain ⟨nz,cond⟩ := H z hz
-    simp [Defined,eval,Interp.real,np,negn,hp,nz]
-    intro sign
-    have h := cond sign
-    rw [fact z nz] at h
-    simpa [zpow_neg] using right_ne_zero_of_mul h
-  · have nz := (H t source.self_of_nhds).1
-    simp [S1_1_3_1.rule35,eval,Interp.real,np,negn,hp,hn]
-    rw [fact t nz,mul_zpow,zpow_mul,zpow_neg]
-
 end
 
 section

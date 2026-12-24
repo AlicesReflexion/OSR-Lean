@@ -405,6 +405,20 @@ class CheckMine(unittest.TestCase):
         # A variant that is removed with its row is no error.
         self.assertEqual(lost([r for r in rows if not r.startswith("b\t")], old, now, before), [])
 
+    def test_removed_theorem_that_is_still_named(self):
+        removed = {"OSR.Rubi.S1.a_real", "OSR.Rubi.S2.b_real"}
+        texts = {
+            "catalogue.lean": "import X\n\nopen OSR\nproofs := [``Rubi.S1.a_real]\n",
+            "same.lean": "namespace OSR.Rubi.S2\ntheorem c : x := b_real\n",
+            "opens.lean": "open OSR OSR.Rubi.S1 Filter\ntheorem c : x := (a_real).trans h\n",
+            # Another theorem with that name, a longer name, and the name in another namespace.
+            "other.lean": "namespace OSR.Rubi.S3\ntheorem a_real : x := y\ntheorem d : x := a_real\n",
+            "longer.lean": "namespace OSR.Rubi.S1\ntheorem d : x := a_real' (a_real_2) S1.a_realistic\n",
+            "another.lean": "open OSR.Rubi.S1\ntheorem d : x := S9.a_real\n"}
+        self.assertEqual(check_mine.still_named(removed, texts),
+                         [("catalogue.lean", 4, "OSR.Rubi.S1.a_real"), ("opens.lean", 2, "OSR.Rubi.S1.a_real"),
+                          ("same.lean", 2, "OSR.Rubi.S2.b_real")])
+
     def test_rows_to_check(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{i}", f"OSR.R.{i}_real OSR.R.{i}_complex"))
                          for i, m in (("a", "P1"), ("b", "P1"), ("c", "P2"), ("d", "P3")))]

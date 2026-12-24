@@ -24,7 +24,8 @@ rebuilds every module that imports a changed one.  This check therefore
    its row in data/layout-v2.tsv names, or in a module of the same section that this one imports,
    directly or not.  It stops if a rule whose row changed, or that a changed file proves, has a
    theorem elsewhere.  It also stops if a rule that BASE proves (or refutes) still has its row, but no
-   theorem in that domain is left.  If that is right, say why with --accept-unproved;
+   theorem in that domain is left.  If that is right, say why with --accept-unproved.  And it stops if
+   a file of OSR, OSRExport, or OSRTest still names a theorem that the change removes or renames;
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold;
@@ -60,6 +61,7 @@ RECORDS = re.compile(r"OSR\.Toolkit\.(?:Witnesses\.\w+|Retired\w+)|OSR\.Rubi\.C\
 THEOREM_NAME = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|public)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
 NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
 NAMESPACE = re.compile(r"^namespace (\S+)", re.M)
+OPEN = re.compile(r"^open (?!scoped)([^\n(]+)", re.M)
 RULE = re.compile(r"^(?:noncomputable )?def (\w+) : CRule\b", re.M)
 THEOREM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|public)\s+)*(?:theorem|lemma)\s", re.M)
 
@@ -117,9 +119,13 @@ def last_namespace(text: str, at: int) -> str:
 
 def theorems(text: str) -> set[str]:
     """The full names of the theorems of a module, as data/layout-v2.tsv writes them."""
-    out = set()
+    out, spaces = set(), [(m.start(), m[1]) for m in NAMESPACE.finditer(text)]
+    at, space = 0, ""
     for m in THEOREM_NAME.finditer(text):
-        space, name = last_namespace(text, m.start()), m[1].removeprefix("_root_.")
+        while at < len(spaces) and spaces[at][0] < m.start():
+            space = spaces[at][1]
+            at += 1
+        name = m[1].removeprefix("_root_.")
         out.add(name if name.startswith("OSR.") or not space else f"{space}.{name}")
     return out
 
@@ -170,6 +176,28 @@ def no_longer_proved(rows: list[str], old_rows: set[str], now: set[str], before:
                     and not any(t in now for t in names if t.endswith(suffix))):
                 out.append((rule, domain))
     return out
+
+
+def still_named(removed: set[str], texts: dict[str, str]) -> list[tuple[str, int, str]]:
+    """The places (file, line, theorem) in `texts` (path -> text) that name a theorem of `removed` (full
+    names): with its namespace, or without it in a file that opens or continues that namespace."""
+    by_name, out = defaultdict(list), []
+    for full in removed:
+        by_name[full.rpartition(".")[2]].append(full)
+    for path, text in texts.items():
+        found = [name for name in by_name if name in text]
+        if not found:
+            continue
+        spaces = set(NAMESPACE.findall(text)) | {s for l in OPEN.findall(text) for s in l.split()}
+        for name in found:
+            for m in re.finditer(rf"(?<![\w'?!]){re.escape(name)}(?![\w'?!])", text):
+                before = re.search(r"[\w.'?!]*$", text[max(0, m.start() - 200):m.start()])[0].rstrip(".")
+                for full in by_name[name]:
+                    space = full.rpartition(".")[0]
+                    if before.rpartition(".")[2] == space.rpartition(".")[2] or not before and any(
+                            space == s or space.endswith("." + s) for s in spaces):
+                        out.append((path, text.count("\n", 0, m.start()) + 1, full))
+    return sorted(out)
 
 
 def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[tuple[str, str, str]]:
@@ -300,13 +328,16 @@ def main(argv: list[str]) -> int:
 
     sources = [str(p.relative_to(ROOT)) for top in ("OSR", "OSRTest") for p in (ROOT / top).rglob("*.lean")]
     imports, old_imports, old_theorems = {}, {}, {}
+    texts, old_names = {}, set()  # the text of each source; the theorems of BASE in files that change
     for f in filter(is_source, sources):
-        text = (ROOT / f).read_text(encoding="utf-8")
+        text = texts[f] = (ROOT / f).read_text(encoding="utf-8")
         imports[module(f)] = IMPORT.findall(text)
         if f in before:
             old = git("show", f"{merge_base}:{f}") if f in edited else text
             old_theorems[module(f)] = len(THEOREM.findall(old))
             old_imports[module(f)] = IMPORT.findall(old)
+            if f in edited:
+                old_names |= theorems(old)
     total, single = rechecked(imports, old_theorems, [module(f) for f in edited])
     print(f"check-mine: {len(lean) - len(edited)} new and {len(edited)} edited modules since {base}; "
           f"{total} old theorems would be checked again")
@@ -329,6 +360,17 @@ def main(argv: list[str]) -> int:
                   "(docs/core-v2.md, section 8), or give the reason with --accept-link.")
             return 1
         print(f"accepted: {a.accept_link}")
+    for f in before:
+        if is_source(f) and not (ROOT / f).exists():
+            old_names |= theorems(git("show", f"{merge_base}:{f}"))
+    if old_names:  # a theorem that moved to another file is not removed
+        removed = old_names - set().union(*map(theorems, texts.values()))
+        others = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in (ROOT / "OSRExport").rglob("*.lean")}
+        if places := still_named(removed, texts | others) if removed else []:
+            for path, n, name in places:
+                print(f"  {path}:{n} names {name}, which this change removes")
+            print("FAILED: put these theorems back, or change the places that name them.")
+            return 1
     layout = "data/layout-v2.tsv"
     proved = {m: theorems((ROOT / f"{m.replace('.', '/')}.lean").read_text(encoding="utf-8"))
               for m in imports if m.startswith("OSR.Rubi.")}
@@ -343,10 +385,7 @@ def main(argv: list[str]) -> int:
         return 1
     # Files that did not change have the same theorems as before.
     now, fresh = set().union(*proved.values()), {module(f) for f in lean}
-    old_proved = set().union(*(names for m, names in proved.items() if m not in fresh))
-    for f in before:
-        if f.startswith("OSR/Rubi/") and f.endswith(".lean") and (f in edited or not (ROOT / f).exists()):
-            old_proved |= theorems(git("show", f"{merge_base}:{f}"))
+    old_proved = old_names.union(*(names for m, names in proved.items() if m not in fresh))
     if missing := no_longer_proved(rows, old_rows, now, old_proved):
         for rule, domain in missing:
             print(f"  {rule} has a row in {layout}, but its theorems over {domain} are gone")
@@ -371,9 +410,8 @@ def main(argv: list[str]) -> int:
             changed |= changed_rules(old, now)
             gone |= rules(old).keys() - rules(now).keys()
     if gone:
-        texts = {module(f): (ROOT / f).read_text(encoding="utf-8") for f in filter(is_source, sources)}
-        moved = {name: module(f) for f in lean if "/Stated" in f for name in rules(texts[module(f)]) if name in gone}
-        if left := not_reached(imports, texts, moved):
+        moved = {name: module(f) for f in lean if "/Stated" in f for name in rules(texts[f]) if name in gone}
+        if left := not_reached(imports, {module(f): text for f, text in texts.items()}, moved):
             print("FAILED: these modules name a rule that moved, but do not import the module that states it now:")
             for m, rule, new in left:
                 print(f"  {m} names {rule}, now in {new}")
