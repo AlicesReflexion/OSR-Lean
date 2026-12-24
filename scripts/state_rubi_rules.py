@@ -766,8 +766,10 @@ BRANCH_CUTS = {
             (10, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
             (27, ["Add[1, Multiply[Multiply[c, Power[x, 4]], Power[a, -1]]]"]),
             (36, ["Add[1, Multiply[Multiply[c, Power[x, 4]], Power[a, -1]]]"]),
+            (46, ["Add[1, Multiply[Multiply[e, Power[d, -1]], Power[x, 2]]]", "Add[Add[1, Multiply[Multiply[b, Power[a, -1]], Power[x, 2]]], Multiply[Multiply[c, Power[a, -1]], Power[x, 4]]]"]),
             (47, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]"]),
             (48, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[c, Multiply[a, Power[Power[x, 4], -1]]]"]),
+            (50, ["Add[1, Multiply[Multiply[e, Power[d, -1]], Power[x, 2]]]", "Add[Add[1, Multiply[Multiply[b, Power[a, -1]], Power[x, 2]]], Multiply[Multiply[c, Power[a, -1]], Power[x, 4]]]"]),
             (51, ["Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]", "Add[e, Multiply[d, Power[Power[x, 2], -1]]]"]),
             (52, ["Add[c, Multiply[a, Power[Power[x, 4], -1]]]", "Add[e, Multiply[d, Power[Power[x, 2], -1]]]"]),
         )),
@@ -824,6 +826,7 @@ BRANCH_CUTS = {
             (22, ["Add[c, Multiply[d, Power[x, n]]]"]),
             (26, ["Add[Multiply[-1, c], Multiply[Multiply[-1, d], Power[x, 2]]]", "Add[Multiply[Multiply[-1, a], c], Multiply[Multiply[Multiply[-1, b], d], Power[x, 4]]]"]),
             (27, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 4]]]"]),
+            (65, ["Add[1, Multiply[Multiply[b, Power[x, 2]], Power[a, -1]]]", "Add[1, Multiply[Multiply[Multiply[-1, b], Power[x, 2]], Power[a, -1]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q", _NO_POWER, (
             (29, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 4]]]"]),
@@ -1047,6 +1050,7 @@ BRANCH_CUTS = {
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p", _NO_POWER, (
             (135, ["Add[1, Multiply[Multiply[d, x], Power[c, -1]]]", "Add[1, Multiply[Multiply[Multiply[-1, d], x], Power[c, -1]]]"]),
+            (136, ["Add[c, Multiply[d, x]]", "Add[Multiply[a, Power[c, -1]], Multiply[Multiply[b, x], Power[d, -1]]]"]),
             (148, ["Add[Multiply[-1, a], Multiply[Multiply[-1, b], Power[x, 2]]]"]),
             (170, ["Add[1, Multiply[Multiply[b, Power[x, 2]], Power[a, -1]]]"]),
         )),

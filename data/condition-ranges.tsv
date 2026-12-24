@@ -2609,3 +2609,23 @@ integration.rubi_1_1_1_2_r24	all	NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's other tests onl
 integration.rubi_1_1_1_2_r24	*	-	-	sufficient	
 integration.rubi_1_1_1_2_r25	all	NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_1_1_2_r25	*	-	-	sufficient	
+integration.rubi_1_1_2_8_r136	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[n]]]]; Or[IntegerQ[p], Or[Defined[Log[c]], Not[IntegerQ[n]]]]; NeQ[a, 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r136	follows	Or[IntegerQ[p], Or[Defined[Log[c]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_8_r136	added	Or[IntegerQ[p], Or[Defined[Log[c]], Not[IntegerQ[n]]]]	has no value	-	
+integration.rubi_1_1_2_8_r136	follows	Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_8_r136	added	Or[IntegerQ[p], Or[Defined[Log[a]], Not[IntegerQ[n]]]]	has no value	-	
+integration.rubi_1_1_2_8_r136	*	-	-	sufficient	
+integration.rubi_1_1_2_3_r65	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Defined[Log[a]]; Defined[Log[c]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_3_r65	follows	Defined[Log[c]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_3_r65	added	Defined[Log[c]]	has no value	-	
+integration.rubi_1_1_2_3_r65	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_3_r65	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_1_2_3_r65	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r46	all	EqQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0]; Defined[Log[a]]; Defined[Log[d]]; NeQ[a, 0]; NeQ[d, 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r46	follows	Defined[Log[d]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_2_3_r46	added	Defined[Log[d]]	has no value	-	
+integration.rubi_1_2_2_3_r46	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_2_2_3_r46	added	Defined[Log[a]]	has no value	-	
+integration.rubi_1_2_2_3_r46	*	-	-	sufficient	
+integration.rubi_1_2_2_3_r50	all	EqQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0]; NeQ[a, 0]; NeQ[d, 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r50	*	-	-	sufficient	

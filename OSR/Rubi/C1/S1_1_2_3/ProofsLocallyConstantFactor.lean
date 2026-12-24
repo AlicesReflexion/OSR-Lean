@@ -552,4 +552,155 @@ theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
     fun E => rule9_holdsF (Laws.complexWith E) (PowerIdentities.complexWith E)
       (bases_complex E _ _ _ _ _ (by simp [rule9]))
 
+theorem rule53_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    (J : PowerIdentities I P) {F' : Expr}
+    (hB : Bases I P rule53.conditions rule53.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
+        (.pow (.var "a") (.int (-1))))), (.pow (.int 2) (.int (-1)))),
+        ((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b"))
+        (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1))))), (.pow (.int 2) (.int (-1))))])
+        :
+    AntiderivRecHoldsF I P "x" rule53.conditions F' rule53.result rule53.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule53] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨q1, q2, q3, q4, q5, q6⟩ := hc
+  obtain ⟨h1, h2⟩ := hz
+  have ew : 1 + -1 * b * x ^ 2 * a⁻¹ = 1 - b * x ^ 2 * a⁻¹ := by ring
+  have ep : 1 + -1 * b ^ 2 * x ^ 4 * (a ^ 2)⁻¹ =
+      (1 + b * x ^ 2 * a⁻¹) * (1 - b * x ^ 2 * a⁻¹) := by
+    field_simp
+    ring
+  have et : a + b * x ^ 2 = a * (1 + b * x ^ 2 * a⁻¹) := by
+    field_simp
+  have es : c + d * x ^ 2 = c * (1 - b * x ^ 2 * a⁻¹) := by
+    field_simp
+    linear_combination x ^ 2 * q1
+  rw [ew] at h2 ⊢
+  rw [ep]
+  obtain ⟨h3, m2⟩ := J.conj 1 (b * x ^ 2 * a⁻¹) 2⁻¹ J.one h1 h2
+  have p0 := L.pow.ne_zero _ _ h1
+  have p1 := L.pow.ne_zero _ _ h2
+  have r1 := L.root_of_half _ _ 1 h1 (by norm_num)
+  have r2 := L.root_of_half _ _ 1 h2 (by norm_num)
+  have r3 := L.root_of_half _ _ 1 h3 (by norm_num)
+  rw [L.pow_half _ p0, L.pow_half _ p1, L.pow_half _ (mul_ne_zero p0 p1)] at m2
+  have t0 : a + b * x ^ 2 ≠ 0 := et ▸ mul_ne_zero (by grind) p0
+  have s0 : c + d * x ^ 2 ≠ 0 := es ▸ mul_ne_zero (by grind) p1
+  have r4 : I.rootDefined (a + b * x ^ 2) 2 := by grind
+  have r5 : I.rootDefined (c + d * x ^ 2) 2 := by grind
+  have n1 := L.root_ne r1 p0
+  have n2 := L.root_ne r2 p1
+  have n4 := L.root_ne r4 t0
+  have n5 := L.root_ne r5 s0
+  have q0 := mul_ne_zero p0 p1
+  refine ⟨by grind, ⟨⟨q4, ⟨pow_ne_zero 2 q4, q0⟩, r3⟩, ⟨t0, r4⟩, s0, r5⟩, ?_, ?_⟩
+  · have d0 : d = -(b * c) * a⁻¹ := by
+      field_simp
+      linear_combination q1
+    have g : a - b * x ^ 2 ≠ 0 := by
+      intro h
+      refine p1 ?_
+      field_simp
+      linear_combination h
+    rw [es, d0]
+    have p2 : 1 - b * x ^ 2 * a⁻¹ = (a - b * x ^ 2) * a⁻¹ := by field_simp
+    have p3 : 1 + b * x ^ 2 * a⁻¹ = (a + b * x ^ 2) * a⁻¹ := by field_simp
+    rw [p2, p3]
+    field_simp
+    ring
+  · have s1 := L.root_sq _ r1
+    have s4 := L.root_sq _ r4
+    rw [m2]
+    nth_rw 2 [et] at s4
+    generalize I.root (1 + b * x ^ 2 * a⁻¹) 2 = y1 at *
+    generalize I.root (1 - b * x ^ 2 * a⁻¹) 2 = y2 at *
+    generalize I.root (a + b * x ^ 2) 2 = y3 at *
+    generalize I.root (c + d * x ^ 2) 2 = y4 at *
+    rw [← s1] at s4
+    clear s1 m2
+    field_simp
+    linear_combination -s4
+
+theorem rule53_v2fractional_real : CRule.HoldsFX rule53.heads rule53 .real := by
+  refine ⟨by simp [Supported, rule53.heads], fun E _ => rule53_holdsF (Laws.realWith E)
+      (PowerIdentities.realWith E)
+    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
+  have L := Laws.realWith E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rule53] at hc hx ⊢
+  have x0 : 0 < env "a" := by
+    obtain ⟨q1, q2, q3, q4, q5, q6⟩ := hc
+    have h := positive_of_defined q2
+    slope_values [rule53] at h
+    exact h
+  have x1 : 0 < env "c" := by
+    obtain ⟨q1, q2, q3, q4, q5, q6⟩ := hc
+    have h := positive_of_defined q3
+    slope_values [rule53] at h
+    exact h
+  have t1 : env "a" + env "b" * x ^ 2 ≠ 0 := by
+    intro h
+    have m : IsLocalMin (fun v => env "a" + env "b" * v ^ 2) x := hF.mono fun v hv => by
+      slope_values [rule53] at hv
+      have k := L.root_sq _ hv.1
+      change env "a" + env "b" * x ^ 2 ≤ env "a" + env "b" * v ^ 2
+      rw [h, ← k]
+      exact sq_nonneg _
+    have k := m.hasDerivAt_eq_zero (((hasDerivAt_pow 2 x).const_mul _).const_add _)
+    have b0 : env "b" ≠ 0 := by grind
+    have hx0 : x = 0 := by simpa [b0] using k
+    rw [hx0] at h
+    simp at h
+    exact x0.ne' h
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨q1, q2, q3, q4, q5, q6⟩ := hc
+  have r1 : (Interp.real.withExt E).rootDefined (a + b * x ^ 2) 2 := by grind
+  have r2 : (Interp.real.withExt E).rootDefined (c + d * x ^ 2) 2 := by grind
+  have t2 : 0 ≤ a + b * x ^ 2 := L.root_sq _ r1 ▸ sq_nonneg _
+  have s2 : 0 ≤ c + d * x ^ 2 := L.root_sq _ r2 ▸ sq_nonneg _
+  have s1 : c + d * x ^ 2 ≠ 0 := by
+    intro h
+    have k := (L.root_sq _ r2).trans h
+    exact (show _ ≠ (0 : ℝ) from hx.2.2) (pow_eq_zero_iff two_ne_zero |>.1 k)
+  have e1 : a + b * x ^ 2 = a * (1 + b * x ^ 2 * a⁻¹) := by
+    field_simp
+  have e2 : c + d * x ^ 2 = c * (1 + -1 * b * x ^ 2 * a⁻¹) := by
+    field_simp
+    linear_combination x ^ 2 * q1
+  exact ⟨.inl ((mul_pos_iff_of_pos_left x0).1 (e1 ▸ lt_of_le_of_ne t2 t1.symm)),
+    .inl ((mul_pos_iff_of_pos_left x1).1 (e2 ▸ lt_of_le_of_ne s2 s1.symm))⟩
+
+theorem rule53_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule53.conditions rule53.body rule53.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule53] at hc'
+  simp only [rule53, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rule53] at hv ⊢
+      try grind,
+      (((Varies.sq t).const_mul (c := (env "b") * ((env "a"))⁻¹) (by grind)).const_add (1)).congr
+        fun v => by
+      slope_values [rule53]
+      try ring⟩
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rule53] at hv ⊢
+      try grind,
+      (((Varies.sq t).const_mul (c := ((-1) * (env "b")) * ((env "a"))⁻¹) (by grind)).const_add
+        (1)).congr fun v => by
+      slope_values [rule53]
+      try ring⟩
+
+/-- Off the branch cuts of the new bases, over ℂ. -/
+theorem rule53_v2fractional_complex : CRule.HoldsFX rule53.heads rule53 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule53.heads]) rule53_cut (.inl rfl)
+    fun E => rule53_holdsF (Laws.complexWith E) (PowerIdentities.complexWith E)
+      (bases_complex E _ _ _ _ _ (by simp [rule53]))
+
 end OSR.Rubi.S1_1_2_3
