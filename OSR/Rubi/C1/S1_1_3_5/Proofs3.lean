@@ -39,7 +39,7 @@ theorem powerRatioNondeg_holds (I : Interp 𝕜) :
       simp [rule9_powerRatioSplit, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rule9_powerRatioSplit, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, hN0] at hw ⊢
-    first | done | exact hw | tauto | (trace_state; sorry)
+    first | done | exact hw | tauto
   · simp only [rule9_powerRatioSplit, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
@@ -53,7 +53,7 @@ theorem powerRatioNondeg_holds (I : Interp 𝕜) :
     rw [hfun]
     refine ((hΦ1.const_mul _).add (hΦ2.const_mul _)).congr_deriv ?_
     simp [rule9_powerRatioSplit, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem pfGeneralNondeg_holds (I : Interp 𝕜) :
     AntiderivRecHolds I "x" rule2_partialFractionsGeneral.conditions rule2_partialFractionsGeneral.body rule2_partialFractionsGeneral.result rule2_partialFractionsGeneral.integrals := by
@@ -70,7 +70,7 @@ theorem pfGeneralNondeg_holds (I : Interp 𝕜) :
       simp [rule2_partialFractionsGeneral, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rule2_partialFractionsGeneral, Defined, eval, recEnv, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hN0] at hw ⊢
-    first | done | exact hw | tauto | (trace_state; sorry)
+    first | done | exact hw | tauto
   · simp only [rule2_partialFractionsGeneral, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
@@ -84,7 +84,7 @@ theorem pfGeneralNondeg_holds (I : Interp 𝕜) :
     rw [hfun]
     refine ((hΦ1.const_mul _).add (hΦ2.const_mul _)).congr_deriv ?_
     simp [rule2_partialFractionsGeneral, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rule9_powerRatioSplit_real : rule9_powerRatioSplit.Holds .real := powerRatioNondeg_holds Interp.real
 

@@ -135,7 +135,7 @@ theorem binomRatioNondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q :
     filter_upwards [hF] with w hw
     obtain ⟨hw0, hAw⟩ := hBody w hw
     simp [Defined, eval, em, em', Toolkit.toInt_neg_one]
-    first | exact hBne w hw0 hAw | exact ⟨fun _ => hw0, hBne w hw0 hAw⟩ | (trace_state; sorry)
+    first | exact hBne w hw0 hAw | exact ⟨fun _ => hw0, hBne w hw0 hAw⟩
   · exact Eventually.of_forall fun w => by
       simp [rule17_binomialRatioNegativePowerNondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, hA0]
   · simp only [rule17_binomialRatioNegativePowerNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -152,7 +152,7 @@ theorem binomRatioNondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q :
     simp [rule17_binomialRatioNegativePowerNondegenerate, eval, hk_n, em, em', Toolkit.toInt_neg_one]
     have hAt1 : env "b" * t ^ j + env "a" ≠ 0 := by rwa [add_comm] at hAt
     have hAt2 : t ^ j * env "b" + env "a" ≠ 0 := by rwa [add_comm, mul_comm] at hAt
-    first | (field_simp; ring) | (field_simp [hAt, hAt1, hAt2, hBt, hTt, hA0]; ring) | (trace_state; sorry)
+    first | (field_simp; ring) | (field_simp [hAt, hAt1, hAt2, hBt, hTt, hA0]; ring)
 
 theorem rule17_binomialRatioNegativePowerNondegenerate_real : rule17_binomialRatioNegativePowerNondegenerate.Holds .real :=
   binomRatioNondeg_holds Interp.real Interp.real_lt_rat
