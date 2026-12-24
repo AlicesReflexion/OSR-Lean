@@ -51,7 +51,7 @@ def rule41 : CRule where
     .int (.var "m"),
     .gt (.var "m") (.int 0),
     .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.var "m"),
-    .gt (.app2 .mul (.var "a") (.pow (.var "b") (.int (-1)))) (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "a") (.pow (.var "b") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.fn "s" (.args [(.var "a"), (.var "b")])) (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
