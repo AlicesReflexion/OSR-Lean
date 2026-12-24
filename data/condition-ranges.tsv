@@ -3852,7 +3852,7 @@ integration.rubi_7_1_6_r16	all	NeQ[b, 0]	-	-	RUBI's tests only choose between ru
 integration.rubi_7_1_6_r16	*	-	exact	exact	
 integration.rubi_7_1_6_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_1_6_r14	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules. For b = 0 the result has no value.
-integration.rubi_7_1_6_r14	*	-	exact	exact	
+integration.rubi_7_1_6_r14	*	-	sufficient	sufficient	
 integration.release4173_7_1_5_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.release4173_7_1_5_r14	all	EqQ[e, Multiply[Power[c, 2], d]]; GtQ[d, 0]; NeQ[Add[n, 1], 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Over ℝ d > 0 follows where the integrand has a value. Over ℂ it can't be wider: for every other d ≠ 0, √(d w) = √d √w with w = 1 + c^2 x^2 is false in an open set of x.
 integration.release4173_7_1_5_r14	*	-	sufficient	sufficient	
