@@ -2125,3 +2125,55 @@ integration.source_4_1_7_r13	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[f, 0
 integration.source_4_1_7_r13	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.source_4_1_7_r13	added	Defined[Log[a]]	has no value	-	
 integration.source_4_1_7_r13	*	-	-	sufficient	
+integration.rubi_4_1_9_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r3	*	-	-	sufficient	
+integration.rubi_4_1_9_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r4	*	-	-	sufficient	
+integration.rubi_4_1_9_r7	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r7	*	-	-	sufficient	
+integration.rubi_4_1_9_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r8	*	-	-	sufficient	
+integration.rubi_4_1_9_r13	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r13	*	-	-	sufficient	
+integration.rubi_4_1_9_r14	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r14	*	-	-	sufficient	
+integration.rubi_4_1_9_r19	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r19	*	-	-	sufficient	
+integration.rubi_4_1_9_r20	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r20	*	-	-	sufficient	
+integration.rubi_4_1_9_r25	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r25	*	-	-	sufficient	
+integration.rubi_4_1_9_r26	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r26	*	-	-	sufficient	
+integration.rubi_4_1_9_r31	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r31	*	-	-	sufficient	
+integration.rubi_4_1_9_r32	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_1_9_r32	*	-	-	sufficient	
+integration.rubi_4_3_9_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r3	*	-	-	sufficient	
+integration.rubi_4_3_9_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r4	*	-	-	sufficient	
+integration.rubi_4_3_9_r11	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r11	*	-	-	sufficient	
+integration.rubi_4_3_9_r12	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r12	*	-	-	sufficient	
+integration.rubi_4_3_9_r17	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r17	*	-	-	sufficient	
+integration.rubi_4_3_9_r18	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r18	*	-	-	sufficient	
+integration.rubi_4_3_9_r21	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r21	*	-	-	sufficient	
+integration.rubi_4_3_9_r22	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_3_9_r22	*	-	-	sufficient	
+integration.rubi_4_5_9_r3	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r3	*	-	-	sufficient	
+integration.rubi_4_5_9_r4	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r4	*	-	-	sufficient	
+integration.rubi_4_5_9_r7	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r7	*	-	-	sufficient	
+integration.rubi_4_5_9_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[n, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r8	*	-	-	sufficient	
+integration.rubi_4_5_9_r13	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r13	*	-	-	sufficient	
+integration.rubi_4_5_9_r14	all	EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_4_5_9_r14	*	-	-	sufficient	
