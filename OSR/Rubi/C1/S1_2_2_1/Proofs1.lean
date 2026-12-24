@@ -276,10 +276,6 @@ theorem r1221c9_weighted  :
   have weighted := congrArg (fun x : ℝ => w*x) val
   grind
 
-theorem rule9_real : rule9.Holds .real := scaled (C:=_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff5) (by decide) (r1221c9_weighted)
-
-end
-
 section
 open OSR OSR.Calculus
 
@@ -725,14 +721,6 @@ theorem r1221c9_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     rw [show q + q * ((-1 : ℤ) : 𝕜) = ((0 : ℤ) : 𝕜) by push_cast; ring, K.pow_int, h0] at h1
     simp at h1
   field_simp
-
-theorem rule9_fractional_real : rule9.HoldsF .real :=
-  r1221c9_holdsF Interp.real PowerExt.real PowerCalc.real
-    Toolkit.real_pow_add_mul_intCast Toolkit.real_pow_product real_factors real_posMul Toolkit.real_sign_products
-
-theorem rule9_fractional_complex : rule9.HoldsF .complex :=
-  r1221c9_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product complex_factors complex_posMul complex_signs
 
 /-- The factors of #10 over `ℝ`: `c / e^2 < 0`, so they cannot both be negative. -/
 theorem real_split (a c d e y p : ℝ) (hd : d ≠ 0) (he : e ≠ 0)

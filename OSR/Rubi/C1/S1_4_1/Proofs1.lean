@@ -147,10 +147,6 @@ theorem r141c18_weighted  :
   have weighted := congrArg (fun x : ℝ => w*x) val
   grind
 
-theorem rule18_real : rule18.Holds .real := scaled (C:=_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4) (by decide) (r141c18_weighted)
-
-end
-
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
@@ -569,16 +565,6 @@ theorem r141c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     rw [show m + m * ((-1 : ℤ) : 𝕜) = ((0 : ℤ) : 𝕜) by push_cast; ring, K.pow_int, h0] at h1
     simp at h1
   field_simp
-
-theorem rule18_fractional_real : rule18.HoldsF .real :=
-  r141c18_holdsF Interp.real PowerExt.real PowerCalc.real
-    Toolkit.real_pow_add_mul_intCast Toolkit.real_pow_product real_factors real_posMul Toolkit.real_sign_products
-
-theorem rule18_fractional_complex : rule18.HoldsF .complex :=
-  r141c18_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    Toolkit.complex_pow_add_mul_intCast Toolkit.complex_pow_product complex_factors complex_posMul complex_signs
-
-end
 
 end OSR.Rubi.S1_4_1
 
