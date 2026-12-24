@@ -102,6 +102,14 @@ theorem slope_product {u v w u' v' w' : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 
   field_simp
   linear_combination h
 
+/-- The logarithmic derivative of `u = k v w`, from the derivative of the equation. -/
+theorem slope_of_product {u v w u' v' w' k : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (e : u = k * (v) * (w)) (h : u' = k * (v' * w + v * w')) :
+    u' * u⁻¹ = v' * v⁻¹ + w' * w⁻¹ := by
+  field_simp
+  rw [h, e]
+  ring
+
 /-- A trinomial in a power of `x` varies where the power has a value. -/
 theorem varies_power_trinomial {E : Ext ℂ} {t n : ℂ} (a : ℂ) {b c : ℂ} (hn : n ≠ 0)
     (h : b ≠ 0 ∨ c ≠ 0) (hd : ∀ᶠ v in 𝓝 t, (PowerExt.complexWith E).powDefined v n) :

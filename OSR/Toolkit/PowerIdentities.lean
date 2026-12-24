@@ -1,0 +1,116 @@
+module
+
+public import OSR.Toolkit.PositiveFactor
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+@[expose] public section
+
+/-! # Identities of powers with principal values
+
+A power of `u⁻¹` is the power of `u` with the opposite exponent wherever it has a value, and for
+`a > 0` a power of `(a + z) (a - z)` is the product of the powers: over ℂ the imaginary parts of the
+two factors are opposite, so their angles add without a jump. -/
+
+namespace OSR.Toolkit
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+/-- Identities of powers that hold wherever the powers have a value. -/
+structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
+  /-- A power of an inverse. -/
+  inv : ∀ u p, P.powDefined u p → P.powDefined u⁻¹ (-p) ∧ P.pow u⁻¹ (-p) = P.pow u p
+  /-- A power of a difference of two squares. -/
+  conj : ∀ a z p, I.lt 0 a → P.powDefined (a + z) p → P.powDefined (a - z) p →
+    P.powDefined ((a + z) * (a - z)) p ∧
+      P.pow ((a + z) * (a - z)) p = P.pow (a + z) p * P.pow (a - z) p
+
+theorem PowerIdentities.realWith (E : Ext ℝ) :
+    PowerIdentities (Interp.real.withExt E) (PowerExt.realWith E) where
+  inv u p h := by
+    rcases h with h | ⟨h, k, rfl⟩
+    · refine ⟨.inl (inv_pos.2 h), ?_⟩
+      change u⁻¹ ^ (-p) = u ^ p
+      rw [Real.inv_rpow h.le, Real.rpow_neg h.le, inv_inv]
+    · refine ⟨.inr ⟨inv_ne_zero h, -k, by push_cast; rfl⟩, ?_⟩
+      change u⁻¹ ^ (-(k : ℝ)) = u ^ (k : ℝ)
+      rw [← Int.cast_neg, Real.rpow_intCast, Real.rpow_intCast, inv_zpow, zpow_neg, inv_inv]
+  conj a z p _ h1 h2 := by
+    rcases h1 with h1 | ⟨h1, k, rfl⟩
+    · rcases h2 with h2 | ⟨h2, k, rfl⟩
+      · exact ⟨.inl (mul_pos h1 h2), Real.mul_rpow h1.le h2.le⟩
+      · refine ⟨.inr ⟨mul_ne_zero h1.ne' h2, k, rfl⟩, ?_⟩
+        change ((a + z) * (a - z)) ^ (k : ℝ) = (a + z) ^ (k : ℝ) * (a - z) ^ (k : ℝ)
+        rw [Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, mul_zpow]
+    · have h2 : a - z ≠ 0 := h2.elim (fun h => ne_of_gt h) fun h => h.1
+      refine ⟨.inr ⟨mul_ne_zero h1 h2, k, rfl⟩, ?_⟩
+      change ((a + z) * (a - z)) ^ (k : ℝ) = (a + z) ^ (k : ℝ) * (a - z) ^ (k : ℝ)
+      rw [Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, mul_zpow]
+
+/-- For `r > 0` the angles of `r + z` and `r - z` add without a jump. -/
+theorem arg_conj {r : ℝ} {z : ℂ} (h1 : (r : ℂ) + z ∈ Complex.slitPlane)
+    (h2 : (r : ℂ) - z ∈ Complex.slitPlane) :
+    Complex.arg (r + z) + Complex.arg (r - z) ∈ Set.Ioo (-Real.pi) Real.pi := by
+  have a1 := Complex.arg_lt_pi_iff.2 (Complex.mem_slitPlane_iff.1 h1 |>.imp le_of_lt id)
+  have a2 := Complex.arg_lt_pi_iff.2 (Complex.mem_slitPlane_iff.1 h2 |>.imp le_of_lt id)
+  have b1 := Complex.neg_pi_lt_arg ((r : ℂ) + z)
+  have b2 := Complex.neg_pi_lt_arg ((r : ℂ) - z)
+  have i1 : ((r : ℂ) + z).im = z.im := by simp
+  have i2 : ((r : ℂ) - z).im = -z.im := by simp
+  have p := Real.pi_pos
+  rcases lt_trichotomy z.im 0 with h | h | h
+  · have c1 := Complex.arg_neg_iff.2 (i1 ▸ h)
+    have c2 := Complex.arg_nonneg_iff.2 (i2 ▸ (neg_pos.2 h).le)
+    constructor <;> linarith
+  · have c1 : Complex.arg (r + z) = 0 := Complex.arg_eq_zero_iff.2
+      ⟨((Complex.mem_slitPlane_iff.1 h1).resolve_right (by rw [i1]; exact not_not.2 h)).le,
+        i1.trans h⟩
+    have c2 : Complex.arg (r - z) = 0 := Complex.arg_eq_zero_iff.2
+      ⟨((Complex.mem_slitPlane_iff.1 h2).resolve_right (by rw [i2, h]; simp)).le,
+        by rw [i2, h, neg_zero]⟩
+    rw [c1, c2]
+    constructor <;> linarith
+  · have c1 := Complex.arg_nonneg_iff.2 (i1 ▸ h.le)
+    have c2 := Complex.arg_neg_iff.2 (i2 ▸ neg_neg_of_pos h)
+    constructor <;> linarith
+
+theorem PowerIdentities.complexWith (E : Ext ℂ) :
+    PowerIdentities (Interp.complex.withExt E) (PowerExt.complexWith E) where
+  inv u p h := by
+    rcases h with h | ⟨h, k, rfl⟩
+    · have hs : u⁻¹ ∈ Complex.slitPlane := by
+        rw [Complex.mem_slitPlane_iff_arg, Complex.arg_inv,
+          if_neg (Complex.slitPlane_arg_ne_pi h)]
+        exact ⟨fun e => by linarith [Complex.neg_pi_lt_arg u],
+          inv_ne_zero (Complex.slitPlane_ne_zero h)⟩
+      refine ⟨.inl hs, ?_⟩
+      change u⁻¹ ^ (-p) = u ^ p
+      rw [Complex.inv_cpow _ _ (Complex.slitPlane_arg_ne_pi h), Complex.cpow_neg, inv_inv]
+    · refine ⟨.inr ⟨inv_ne_zero h, -k, by push_cast; rfl⟩, ?_⟩
+      change u⁻¹ ^ (-(k : ℂ)) = u ^ (k : ℂ)
+      rw [← Int.cast_neg, Complex.cpow_intCast, Complex.cpow_intCast, inv_zpow, zpow_neg, inv_inv]
+  conj a z p ha h1 h2 := by
+    have hz : ∀ k : ℤ, p = k → a + z ≠ 0 → a - z ≠ 0 →
+        (PowerExt.complexWith E).powDefined ((a + z) * (a - z)) p ∧
+          ((a + z) * (a - z)) ^ p = (a + z) ^ p * (a - z) ^ p := by
+      rintro k rfl h1 h2
+      exact ⟨.inr ⟨mul_ne_zero h1 h2, k, rfl⟩, by
+        rw [Complex.cpow_intCast, Complex.cpow_intCast, Complex.cpow_intCast, mul_zpow]⟩
+    rcases h1 with h1 | ⟨h1, k, hk⟩
+    · rcases h2 with h2 | ⟨h2, k, hk⟩
+      · obtain ⟨r, hr, rfl⟩ := exists_real_of_pos ha
+        have h := arg_conj h1 h2
+        have n1 := Complex.slitPlane_ne_zero h1
+        have n2 := Complex.slitPlane_ne_zero h2
+        have hs : (r + z) * (r - z) ∈ Complex.slitPlane := by
+          rw [Complex.mem_slitPlane_iff_arg]
+          refine ⟨?_, mul_ne_zero n1 n2⟩
+          rw [Complex.arg_mul n1 n2 ⟨h.1, h.2.le⟩]
+          exact h.2.ne
+        refine ⟨.inl hs, ?_⟩
+        change ((r + z) * (r - z)) ^ p = (r + z) ^ p * (r - z) ^ p
+        exact Complex.mul_cpow (by rw [Set.mem_Ioc]; exact ⟨h.1, h.2.le⟩) p
+      · exact hz k hk (Complex.slitPlane_ne_zero h1) h2
+    · exact hz k hk h1 (h2.elim Complex.slitPlane_ne_zero fun h => h.1)
+
+end OSR.Toolkit
