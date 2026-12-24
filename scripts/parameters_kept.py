@@ -10,8 +10,8 @@ are solved for a variable that is linear in them; the values are small, and ofte
 
 If the new conditions refuse the parameters, that is right only where the integrand, the result, or
 an integral in it, as BASE states them, has no value for any x: a denominator that is 0, or a base that is 0 with an exponent
-that contains a variable (`HoldsF` gives such a power no value).  If BASE proves the rule only with
-integer powers (`Holds`), 0 has a value with every integer exponent >= 0.
+that contains a variable (`HoldsF` gives such a power no value).  If BASE proves the rule with integer
+powers (`Holds`), too, 0 has a value with every integer exponent >= 0.
 
 This is a sample, not a proof: it finds parameters that are lost, and does not show that none are.
 Rules with fewer than FEW samples are listed.
@@ -250,7 +250,7 @@ def compare(old: dict[str, dict], new: dict[str, dict], integer_powers: set[str]
             continue
         done += 1
         rng = random.Random(r)
-        plain = old[r]["name"] in integer_powers
+        plain = r in integer_powers
         before = Conditions(old[r]["conditions"], plain)
         after = [Conditions(new[o]["conditions"], plain) for o in others]
         powers = [compiled(expression(p, plain)) for t in old[r]["read"] for p in parts(t)]
@@ -311,8 +311,7 @@ def report(base: str, samples: int = 100) -> bool:
         old |= here
         new |= rules([(ROOT / f).read_text(encoding="utf-8") for f in sorted(now, key=stated_first)])
         proved = {d.split(".")[-1] for t in texts for d in re.findall(r"^theorem (\S+)_(?:real|complex)\b", t, re.M)}
-        integer_powers |= {r["name"] for r in here.values()
-                           if r["name"] in proved and not {r["name"] + x for x in ("_fractional", "_v2fractional")} & proved}
+        integer_powers |= {i for i, r in here.items() if r["name"] in proved}
     lost, few, done = compare(old, new, integer_powers, samples)
     print(f"{done} rules with other conditions compared; {len(few)} have fewer than {FEW} samples"
           + (f": {', '.join(few[:10])}{' ...' if len(few) > 10 else ''}" if few else ""))

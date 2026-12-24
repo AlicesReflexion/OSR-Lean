@@ -462,7 +462,7 @@ class CheckMine(unittest.TestCase):
         power = '(.pow (.var "b") (.var "m"))'
         integer = f'.int (.var "m"), {c}'
         self.assertEqual(lost(rule(integer, power), rule(f"{integer}, {b}", power)), [])
-        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rule1"})), 1)
+        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rubi_1_r1"})), 1)
 
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
