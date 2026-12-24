@@ -5053,6 +5053,10 @@
 =5052	added over ℝ: p ∈ ℤ or (defined(ln(a)) or n ∉ ℤ), RUBI's rule has no value without it
 =5053	range: m ∈ ℤ or (defined(ln(f)) or n ∉ ℤ) follows from RUBI's tests over ℂ. Over ℂ, ln has a value at every number that is not 0.
 =5054	added over ℝ: m ∈ ℤ or (defined(ln(f)) or n ∉ ℤ), RUBI's rule has no value without it
+=5055	range: the statement has Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], NeQ[a, 0], and NeQ[c, 0] in place of RUBI's tests () and of the nonzero parameters of its pattern. RUBI's other tests only choose between rules.
+=5056	range: defined(√(b^2 - 4 a c)) follows from RUBI's tests over ℂ. Over ℂ, ln has a value at every number that is not 0.
+=5057	added over ℝ: defined(√(b^2 - 4 a c)), RUBI's rule has no value without it
+=5058	range: defined(√(b^2 - 4 a c)) follows from RUBI's tests over ℂ. Over ℂ, every number has a square root.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -12565,10 +12569,10 @@ integration.rubi_1_2_2_1_r18	=2397	=2398	=2400	=13	=457	=1670	=1671	=166	=3206
 integration.rubi_1_2_2_1_r2	=2397	=2398	=2400	=13	=1654	=166	=5015	=4495
 integration.rubi_1_2_2_1_r19	=2397	=2425	=2493	=2494	=13	conditions: RUBI's PolyQ[P4, x, 4]; NeQ[p, 2]; NeQ[p, 3] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2221	=1670	=3209
 integration.rubi_1_2_2_2_r22	=2397	=2404	=13	=2524	=85	=1670	=1746	=143	=3224
-integration.release4173_1_2_2_2_r43	=2397	=2398	=2400	=13	=1671	=143	=3210
+integration.release4173_1_2_2_2_r43	=2397	=2398	=2400	=13	=1671	=143	=5055	=5058	=5057	=4495
 integration.rubi_1_2_2_2_r6	=2397	=2398	=2400	=13	=2353	=1059	=3210
 integration.rubi_1_2_2_2_r7	=2397	=2398	=2400	=13	=1654	=1059	=5015	=4495
-integration.rubi_1_2_2_2_r20	=2397	=2398	=2400	=13	=1671	=1059	=3210
+integration.rubi_1_2_2_2_r20	=2397	=2398	=2400	=13	=1671	=1059	=5055	=5058	=5057	=4495
 integration.rubi_1_2_2_3_r4	=2397	=2398	=2400	=13	=1654	=1926	=4989	=4495
 integration.rubi_1_2_2_3_r13	=2397	=2525	=13	conditions: RUBI's NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IGtQ[p, 0]; ILtQ[Add[q, Multiply[1, Power[2, -1]]], 0]; LtQ[Add[Multiply[4, p], Multiply[2, q], 1], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=93	=1918	=3782
 integration.rubi_1_2_2_3_r14	=2397	=2525	=13	conditions: RUBI's NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IGtQ[p, 0]; ILtQ[Add[q, Multiply[1, Power[2, -1]]], 0]; LtQ[Add[Multiply[4, p], Multiply[2, q], 1], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=93	=21	=3783
@@ -12629,7 +12633,7 @@ integration.rubi_1_2_2_8_r21	=2397	=2425	=2418	=4440	=13	conditions: RUBI's Poly
 integration.rubi_1_2_2_8_r12	=2397	=2417	=2418	=4440	=13	=2534	=71	=2356	=3784
 integration.rubi_1_2_2_8_r13	=2397	=2417	=2418	=4440	=13	=2534	=71	=2357	=3785
 integration.rubi_1_2_3_1_r10	=2397	=2404	=13	=2535	=1958	=1670	=1666	=373	=3206
-integration.rubi_1_2_3_1_r6	=2397	=2398	=2400	=13	=360	=1671	=1654	=373	range: the statement has EqQ[n2, Multiply[2, n]], NeQ[c, 0], NeQ[d, 0], NeQ[e, 0], and NeQ[n, 0] in place of RUBI's tests (EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; Not[IntegerQ[p]]) and of the nonzero parameters of its pattern. RUBI's other tests only choose between rules.	=4495
+integration.rubi_1_2_3_1_r6	=2397	=2398	=2400	=13	=360	=1671	=1654	=373	range: the statement has EqQ[n2, Multiply[2, n]], Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], NeQ[a, 0], NeQ[c, 0], and NeQ[n, 0] in place of RUBI's tests (EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; Not[IntegerQ[p]]) and of the nonzero parameters of its pattern. RUBI's other tests only choose between rules.	=5058	=5057	=4495
 integration.rubi_1_2_3_1_r9	=2397	=2398	=2400	=13	=400	=1654	=2358	=5018	=4495
 integration.release4173_1_2_3_2_r9	=2397	=2398	=2402	=13	=1964	=360	=1657	=1962	=3223
 integration.rubi_1_2_3_2_r32	=2397	=2404	=13	=2537	=377	=1670	=1746	=379	=3224
@@ -12638,7 +12642,7 @@ integration.rubi_1_2_3_2_r20	=2397	=2398	=2402	=2408	=13	=2539	=1958	=379	=3224
 integration.rubi_1_2_3_2_r38	=2397	=2404	=13	=2540	=1958	=1670	=1666	=1963	=3211
 integration.rubi_1_2_3_2_r21	=2397	=2398	=2402	=13	=2540	=1958	=1666	=373	=3210
 integration.rubi_1_2_3_2_r23	=2397	=2398	=2402	=13	=1966	=360	=1657	=1666	=373	=3210
-integration.rubi_1_2_3_2_r25	=2397	=2398	=2400	=13	=1216	=360	=1671	=376	=3223
+integration.rubi_1_2_3_2_r25	=2397	=2398	=2400	=13	=360	=1671	=376	range: the statement has EqQ[n2, Multiply[2, n]], Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], NeQ[a, 0], NeQ[c, 0], and NeQ[n, 0] in place of RUBI's tests (EqQ[n2, Multiply[2, n]]) and of the nonzero parameters of its pattern. RUBI's other tests only choose between rules.	=5058	=5057	=4495
 integration.rubi_1_2_3_2_r27	=2397	=2398	=2400	=13	=400	=1654	=2359	=5018	=4495
 integration.rubi_1_2_3_2_r28	=2397	=2398	=2402	=13	=400	=2359	=4844	range: the statement has EqQ[mn, Multiply[-1, n]], Or[IntegerQ[m], Defined[Log[d]]], and NeQ[d, 0] in place of RUBI's tests (EqQ[mn, Multiply[-1, n]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules, but they do not imply every condition that the formula needs. The formula takes the constant d out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.	=4832	=4833
 integration.rubi_1_2_3_2_r4	=2397	=2398	=2400	=13	=2390	=360	=2541	=3223

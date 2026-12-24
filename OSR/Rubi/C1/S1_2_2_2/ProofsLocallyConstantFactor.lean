@@ -8,6 +8,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 
@@ -197,5 +198,285 @@ theorem rule13_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 theorem rule13_v2fractional_complex : CRule.HoldsFX rule13.heads rule13 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule13.heads]) rule13_cut (.inl rfl)
     fun E => rule13_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule13]))
+
+theorem rule43_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P rule43.conditions rule43.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c"))
+        (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b")
+        (.app2 .root (.app2 .add (.pow (.var "b") (.int 2))
+        (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))
+        (.int 2))) (.int (-1))))), (.var "p")), ((.app2 .add (.int 1)
+        (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2)))
+        (.pow (.app2 .add (.var "b") (.app2 .mul (.int (-1))
+        (.app2 .root (.app2 .add (.pow (.var "b") (.int 2))
+        (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))
+        (.int 2)))) (.int (-1))))), (.var "p"))]) :
+    AntiderivRecHoldsF I P "x" rule43.conditions F' rule43.result rule43.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rule43] at hc hF hz ⊢
+  have qd := L.dom_of_defined hc.2.1
+  slope_values [rule43] at qd
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "p" = p at *
+  generalize I.ext.fn "k" [p] = K1 at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  obtain ⟨k0, j, hj⟩ := q1
+  subst hj
+  have s2 := L.root_sq _ qd
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = s at *
+  obtain ⟨hU, hV⟩ := hz
+  have hT : P.powDefined (a + b * x ^ 2 + c * x ^ 4) p := by grind
+  have pr : (b + s) * (b + -1 * s) = 4 * a * c := by linear_combination -s2
+  have a0 : a ≠ 0 := by grind
+  have h0 : c ≠ 0 := by grind
+  have pn : (b + s) * (b + -1 * s) ≠ 0 := pr ▸ mul_ne_zero (mul_ne_zero (by norm_num) a0) h0
+  have b1 := left_ne_zero_of_mul pn
+  have b2 := right_ne_zero_of_mul pn
+  have h1 := mul_inv_cancel₀ b1
+  have h2 := mul_inv_cancel₀ b2
+  have p1 : 4 * a * c * ((b + s)⁻¹ * (b + -1 * s)⁻¹) = 1 := by
+    linear_combination (b + s) * (b + s)⁻¹ * h2 + h1 - (b + s)⁻¹ * (b + -1 * s)⁻¹ * pr
+  have p2 : 2 * a * c * ((b + s)⁻¹ + (b + -1 * s)⁻¹) = b := by
+    linear_combination -2 * a * c * (b + s)⁻¹ * h2 - 2 * a * c * (b + -1 * s)⁻¹ * h1 + b * p1
+  have ev : a + b * x ^ 2 + c * x ^ 4 = a * (1 + 2 * c * x ^ 2 * (b + s)⁻¹) *
+      (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) := by
+    linear_combination -x ^ 2 * p2 - c * x ^ 2 ^ 2 * p1
+  have t0 := L.pow.ne_zero _ _ hT
+  have u0 := L.pow.ne_zero _ _ hU
+  have v0 := L.pow.ne_zero _ _ hV
+  obtain ⟨m1, g1⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hU hU (by push_cast; ring)
+  obtain ⟨m2, g2⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hV hV (by push_cast; ring)
+  obtain ⟨m3, g3⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hT hT (by push_cast; ring)
+  have m4 := L.pow.int_defined a j (by grind)
+  have ej : (a + b * x ^ 2 + c * x ^ 4) ^ j = a ^ j * (1 + 2 * c * x ^ 2 * (b + s)⁻¹) ^ j *
+      (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) ^ j := by
+    rw [ev, mul_zpow, mul_zpow]
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · have s := slope_of_product (u' := b * (2 * x ^ 1) + c * (4 * x ^ 3))
+      (v' := 2 * c * (2 * x ^ 1) * (b + s)⁻¹)
+      (w' := 2 * c * (2 * x ^ 1) * (b + -1 * s)⁻¹) t0 u0 v0 ev (by
+        linear_combination -(2 * x ^ 1) * p2 - 2 * c * x ^ 2 * (2 * x ^ 1) * p1)
+    linear_combination (p + -1 * j) * s
+  · have n1 := L.pow_ne hU
+    have n2 := L.pow_ne hV
+    have n3 := zpow_ne_zero j u0
+    have n4 := zpow_ne_zero j v0
+    have n5 := zpow_ne_zero j a0
+    rw [g1, g2, g3, L.pow.pow_int]
+    simp only [zpow_neg, zpow_zero, zpow_one, mul_one]
+    rw [ej]
+    generalize P.pow (1 + 2 * c * x ^ 2 * (b + s)⁻¹) p = y1 at *
+    generalize P.pow (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) p = y2 at *
+    generalize (1 + 2 * c * x ^ 2 * (b + s)⁻¹) ^ j = y3 at *
+    generalize (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) ^ j = y4 at *
+    generalize a ^ j = y5 at *
+    field_simp
+
+theorem rule43_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule43.conditions rule43.body rule43.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rule43] at hc'
+  simp only [rule43, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · have L := Laws.complexWith E
+    have qd := L.dom_of_defined hc.2.1
+    slope_values [rule43] at qd
+    have s2 := L.root_sq _ qd
+    have a0 : env "a" ≠ 0 := by grind
+    have h0 : env "c" ≠ 0 := by grind
+    have pn : (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+      2) * (env "b" + -1 * (Interp.complex.withExt E).root
+      (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) ≠ 0 := by
+      rw [show (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+        2) * (env "b" + -1 * (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) = 4 * env "a" * env "c" by
+        linear_combination -s2]
+      exact mul_ne_zero (mul_ne_zero (by norm_num) a0) h0
+    have b1 := inv_ne_zero (left_ne_zero_of_mul pn)
+    have b2 := inv_ne_zero (right_ne_zero_of_mul pn)
+    have c1 : 2 * env "c" ≠ 0 := mul_ne_zero (by norm_num) h0
+    exact ⟨hF.mono fun v hv => by
+        slope_values [rule43] at hv ⊢
+        grind,
+      (((Varies.sq t).const_mul (c := 2 * env "c" * (env "b" + (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2)⁻¹) (mul_ne_zero c1 (by assumption))).const_add
+        1).congr fun v => by
+        slope_values [rule43]
+        ring⟩
+  · have L := Laws.complexWith E
+    have qd := L.dom_of_defined hc.2.1
+    slope_values [rule43] at qd
+    have s2 := L.root_sq _ qd
+    have a0 : env "a" ≠ 0 := by grind
+    have h0 : env "c" ≠ 0 := by grind
+    have pn : (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+      2) * (env "b" + -1 * (Interp.complex.withExt E).root
+      (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) ≠ 0 := by
+      rw [show (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+        2) * (env "b" + -1 * (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) = 4 * env "a" * env "c" by
+        linear_combination -s2]
+      exact mul_ne_zero (mul_ne_zero (by norm_num) a0) h0
+    have b1 := inv_ne_zero (left_ne_zero_of_mul pn)
+    have b2 := inv_ne_zero (right_ne_zero_of_mul pn)
+    have c1 : 2 * env "c" ≠ 0 := mul_ne_zero (by norm_num) h0
+    exact ⟨hF.mono fun v hv => by
+        slope_values [rule43] at hv ⊢
+        grind,
+      (((Varies.sq t).const_mul (c := 2 * env "c" * (env "b" + -1 * (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2)⁻¹) (mul_ne_zero c1 (by assumption))).const_add
+        1).congr fun v => by
+        slope_values [rule43]
+        ring⟩
+
+/-- Off the branch cuts of the new bases, over ℂ. -/
+theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule43.heads]) rule43_cut (.inl rfl)
+    fun E => rule43_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule43]))
+
+theorem listRule20_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
+    Expr}
+    (hB : Bases I P listRule20.conditions listRule20.body F'
+      [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c"))
+        (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b")
+        (.app2 .root (.app2 .add (.pow (.var "b") (.int 2))
+        (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))
+        (.int 2))) (.int (-1))))), (.var "p")), ((.app2 .add (.int 1)
+        (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2)))
+        (.pow (.app2 .add (.var "b") (.app2 .mul (.int (-1))
+        (.app2 .root (.app2 .add (.pow (.var "b") (.int 2))
+        (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))
+        (.int 2)))) (.int (-1))))), (.var "p"))]) :
+    AntiderivRecHoldsF I P "x" listRule20.conditions F' listRule20.result listRule20.integrals := by
+  refine L.slope_bases hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [listRule20] at hc hF hz ⊢
+  have qd := L.dom_of_defined hc.2.1
+  slope_values [listRule20] at qd
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "p" = p at *
+  generalize I.ext.fn "k" [p] = K1 at *
+  obtain ⟨q1, q2, q3, q4⟩ := hc
+  obtain ⟨k0, j, hj⟩ := q1
+  subst hj
+  have s2 := L.root_sq _ qd
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = s at *
+  obtain ⟨hU, hV⟩ := hz
+  have hT : P.powDefined (a + b * x ^ 2 + c * x ^ 4) p := by grind
+  have pr : (b + s) * (b + -1 * s) = 4 * a * c := by linear_combination -s2
+  have a0 : a ≠ 0 := by grind
+  have h0 : c ≠ 0 := by grind
+  have pn : (b + s) * (b + -1 * s) ≠ 0 := pr ▸ mul_ne_zero (mul_ne_zero (by norm_num) a0) h0
+  have b1 := left_ne_zero_of_mul pn
+  have b2 := right_ne_zero_of_mul pn
+  have h1 := mul_inv_cancel₀ b1
+  have h2 := mul_inv_cancel₀ b2
+  have p1 : 4 * a * c * ((b + s)⁻¹ * (b + -1 * s)⁻¹) = 1 := by
+    linear_combination (b + s) * (b + s)⁻¹ * h2 + h1 - (b + s)⁻¹ * (b + -1 * s)⁻¹ * pr
+  have p2 : 2 * a * c * ((b + s)⁻¹ + (b + -1 * s)⁻¹) = b := by
+    linear_combination -2 * a * c * (b + s)⁻¹ * h2 - 2 * a * c * (b + -1 * s)⁻¹ * h1 + b * p1
+  have ev : a + b * x ^ 2 + c * x ^ 4 = a * (1 + 2 * c * x ^ 2 * (b + s)⁻¹) *
+      (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) := by
+    linear_combination -x ^ 2 * p2 - c * x ^ 2 ^ 2 * p1
+  have t0 := L.pow.ne_zero _ _ hT
+  have u0 := L.pow.ne_zero _ _ hU
+  have v0 := L.pow.ne_zero _ _ hV
+  obtain ⟨m1, g1⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hU hU (by push_cast; ring)
+  obtain ⟨m2, g2⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hV hV (by push_cast; ring)
+  obtain ⟨m3, g3⟩ := L.alg.combo L.pow 1 0 (-j) (p + -1 * j) hT hT (by push_cast; ring)
+  have m4 := L.pow.int_defined a j (by grind)
+  have ej : (a + b * x ^ 2 + c * x ^ 4) ^ j = a ^ j * (1 + 2 * c * x ^ 2 * (b + s)⁻¹) ^ j *
+      (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) ^ j := by
+    rw [ev, mul_zpow, mul_zpow]
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · have s := slope_of_product (u' := b * (2 * x ^ 1) + c * (4 * x ^ 3))
+      (v' := 2 * c * (2 * x ^ 1) * (b + s)⁻¹)
+      (w' := 2 * c * (2 * x ^ 1) * (b + -1 * s)⁻¹) t0 u0 v0 ev (by
+        linear_combination -(2 * x ^ 1) * p2 - 2 * c * x ^ 2 * (2 * x ^ 1) * p1)
+    linear_combination (p + -1 * j) * s
+  · have n1 := L.pow_ne hU
+    have n2 := L.pow_ne hV
+    have n3 := zpow_ne_zero j u0
+    have n4 := zpow_ne_zero j v0
+    have n5 := zpow_ne_zero j a0
+    rw [g1, g2, g3, L.pow.pow_int]
+    simp only [zpow_neg, zpow_zero, zpow_one, mul_one]
+    rw [ej]
+    generalize P.pow (1 + 2 * c * x ^ 2 * (b + s)⁻¹) p = y1 at *
+    generalize P.pow (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) p = y2 at *
+    generalize (1 + 2 * c * x ^ 2 * (b + s)⁻¹) ^ j = y3 at *
+    generalize (1 + 2 * c * x ^ 2 * (b + -1 * s)⁻¹) ^ j = y4 at *
+    generalize a ^ j = y5 at *
+    field_simp
+
+theorem listRule20_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    listRule20.conditions listRule20.body listRule20.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [listRule20] at hc'
+  simp only [listRule20, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · have L := Laws.complexWith E
+    have qd := L.dom_of_defined hc.2.1
+    slope_values [listRule20] at qd
+    have s2 := L.root_sq _ qd
+    have a0 : env "a" ≠ 0 := by grind
+    have h0 : env "c" ≠ 0 := by grind
+    have pn : (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+      2) * (env "b" + -1 * (Interp.complex.withExt E).root
+      (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) ≠ 0 := by
+      rw [show (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+        2) * (env "b" + -1 * (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) = 4 * env "a" * env "c" by
+        linear_combination -s2]
+      exact mul_ne_zero (mul_ne_zero (by norm_num) a0) h0
+    have b1 := inv_ne_zero (left_ne_zero_of_mul pn)
+    have b2 := inv_ne_zero (right_ne_zero_of_mul pn)
+    have c1 : 2 * env "c" ≠ 0 := mul_ne_zero (by norm_num) h0
+    exact ⟨hF.mono fun v hv => by
+        slope_values [listRule20] at hv ⊢
+        grind,
+      (((Varies.sq t).const_mul (c := 2 * env "c" * (env "b" + (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2)⁻¹) (mul_ne_zero c1 (by assumption))).const_add
+        1).congr fun v => by
+        slope_values [listRule20]
+        ring⟩
+  · have L := Laws.complexWith E
+    have qd := L.dom_of_defined hc.2.1
+    slope_values [listRule20] at qd
+    have s2 := L.root_sq _ qd
+    have a0 : env "a" ≠ 0 := by grind
+    have h0 : env "c" ≠ 0 := by grind
+    have pn : (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+      2) * (env "b" + -1 * (Interp.complex.withExt E).root
+      (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) ≠ 0 := by
+      rw [show (env "b" + (Interp.complex.withExt E).root (env "b" ^ 2 + -1 * 4 * env "a" * env "c")
+        2) * (env "b" + -1 * (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2) = 4 * env "a" * env "c" by
+        linear_combination -s2]
+      exact mul_ne_zero (mul_ne_zero (by norm_num) a0) h0
+    have b1 := inv_ne_zero (left_ne_zero_of_mul pn)
+    have b2 := inv_ne_zero (right_ne_zero_of_mul pn)
+    have c1 : 2 * env "c" ≠ 0 := mul_ne_zero (by norm_num) h0
+    exact ⟨hF.mono fun v hv => by
+        slope_values [listRule20] at hv ⊢
+        grind,
+      (((Varies.sq t).const_mul (c := 2 * env "c" * (env "b" + -1 * (Interp.complex.withExt E).root
+        (env "b" ^ 2 + -1 * 4 * env "a" * env "c") 2)⁻¹) (mul_ne_zero c1 (by assumption))).const_add
+        1).congr fun v => by
+        slope_values [listRule20]
+        ring⟩
+
+/-- Off the branch cuts of the new bases, over ℂ. -/
+theorem listRule20_v2fractional_complex : CRule.HoldsFX listRule20.heads listRule20 .complex :=
+  holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, listRule20.heads]) listRule20_cut
+      (.inl rfl)
+    fun E => listRule20_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _
+      (by simp [listRule20]))
 
 end OSR.Rubi.S1_2_2_2

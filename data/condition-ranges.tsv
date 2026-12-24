@@ -2640,3 +2640,19 @@ integration.rubi_1_3_3_r47	all	Or[IntegerQ[m], Or[Defined[Log[e]], Not[IntegerQ[
 integration.rubi_1_3_3_r47	follows	Or[IntegerQ[m], Or[Defined[Log[e]], Not[IntegerQ[n]]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_3_3_r47	added	Or[IntegerQ[m], Or[Defined[Log[e]], Not[IntegerQ[n]]]]	has no value	-	
 integration.rubi_1_3_3_r47	*	-	-	sufficient	
+integration.release4173_1_2_2_2_r43	all	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_2_r43	follows	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	yes	Over ℂ, every number has a square root.
+integration.release4173_1_2_2_2_r43	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	-	
+integration.release4173_1_2_2_2_r43	*	-	-	sufficient	
+integration.rubi_1_2_2_2_r20	all	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_2_r20	follows	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	yes	Over ℂ, every number has a square root.
+integration.rubi_1_2_2_2_r20	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	-	
+integration.rubi_1_2_2_2_r20	*	-	-	sufficient	
+integration.rubi_1_2_3_2_r25	all	EqQ[n2, Multiply[2, n]]; Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]; NeQ[a, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r25	follows	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	yes	Over ℂ, every number has a square root.
+integration.rubi_1_2_3_2_r25	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	-	
+integration.rubi_1_2_3_2_r25	*	-	-	sufficient	
+integration.rubi_1_2_3_1_r6	all	EqQ[n2, Multiply[2, n]]; Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]; NeQ[a, 0]; NeQ[c, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_1_r6	follows	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	yes	Over ℂ, every number has a square root.
+integration.rubi_1_2_3_1_r6	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	-	
+integration.rubi_1_2_3_1_r6	*	-	-	sufficient	
