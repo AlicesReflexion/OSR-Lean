@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `941d68e3`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `5716bfeb`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -22,7 +22,6 @@ Generated from the status at `941d68e3`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_1_4.Proofs2](units/C1.S1_1_1_4.Proofs2.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 4 | 0 / 0 / 4 | open |
 | [C1.S1_1_1_4.Proofs3](units/C1.S1_1_1_4.Proofs3.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_1_4.Proofs4](units/C1.S1_1_1_4.Proofs4.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 4 | 0 / 0 / 4 | open |
-| [C1.S1_1_1_4.ProofsLocallyConstantFactor](units/C1.S1_1_1_4.ProofsLocallyConstantFactor.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_1_5.Proofs](units/C1.S1_1_1_5.Proofs.md) | 1.1.1.5 P(x) (a+b x)^m (c+d x)^n | 5 | 0 / 0 / 5 | open |
 | [C1.S1_1_1_6.Proofs](units/C1.S1_1_1_6.Proofs.md) | 1.1.1.6 P(x) (a+b x)^m (c+d x)^n (e+f x)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_1_1_7.Proofs](units/C1.S1_1_1_7.Proofs.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
@@ -112,10 +111,9 @@ Generated from the status at `941d68e3`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_1_1.Proofs3](units/C1.S1_2_1_1.Proofs3.md) | 1.2.1.1 (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_2_1_1.Proofs4](units/C1.S1_2_1_1.Proofs4.md) | 1.2.1.1 (a+b x+c x^2)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_1_1.Proofs5](units/C1.S1_2_1_1.Proofs5.md) | 1.2.1.1 (a+b x+c x^2)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_1_2.Proofs1](units/C1.S1_2_1_2.Proofs1.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 5 | 1 / 3 / 1 | open |
+| [C1.S1_2_1_2.Proofs1](units/C1.S1_2_1_2.Proofs1.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 6 | 1 / 4 / 1 | open |
 | [C1.S1_2_1_2.Proofs12](units/C1.S1_2_1_2.Proofs12.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_2_1_2.Proofs13](units/C1.S1_2_1_2.Proofs13.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 2 | 1 / 1 / 0 | open |
-| [C1.S1_2_1_2.Proofs2](units/C1.S1_2_1_2.Proofs2.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_1_2.Proofs3](units/C1.S1_2_1_2.Proofs3.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 6 | 1 / 3 / 2 | open |
 | [C1.S1_2_1_2.Proofs4](units/C1.S1_2_1_2.Proofs4.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 6 | 0 / 0 / 6 | open |
 | [C1.S1_2_1_2.Proofs5](units/C1.S1_2_1_2.Proofs5.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | open |
@@ -219,7 +217,6 @@ Generated from the status at `941d68e3`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_4_1.Proofs3](units/C1.S1_4_1.Proofs3.md) | 1.4.1 Algebraic function simplification | 9 | 0 / 8 / 1 | open |
 | [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md) | 1.4.1 Algebraic function simplification | 4 | 1 / 1 / 2 | open |
 | [C1.S1_4_1.Proofs6](units/C1.S1_4_1.Proofs6.md) | 1.4.1 Algebraic function simplification | 6 | 0 / 4 / 2 | open |
-| [C1.S1_4_1.ProofsLocallyConstantFactor](units/C1.S1_4_1.ProofsLocallyConstantFactor.md) | 1.4.1 Algebraic function simplification | 6 | 4 / 2 / 0 | open |
 | [C1.S1_4_3.Proofs1](units/C1.S1_4_3.Proofs1.md) | 1.4.3 Miscellaneous algebraic functions | 7 | 0 / 1 / 6 | open |
 | [C1.S1_4_3.Proofs2](units/C1.S1_4_3.Proofs2.md) | 1.4.3 Miscellaneous algebraic functions | 15 | 2 / 7 / 6 | open |
 | [C1.S1_4_3.Proofs3](units/C1.S1_4_3.Proofs3.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |

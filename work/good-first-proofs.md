@@ -730,23 +730,6 @@ conditions: {FreeQ[{m, p}, x], Not[IntegerQ[p]], Not[InertTrigFreeQ[v]]}
 result:     With[{Set[uu, ActivateTrig[u]], Set[vv, ActivateTrig[v]]}, Star[Multiply[Power[Power[vv, m], FracPart[p]], Power[Power[vv, Multiply[m, FracPart[p]]], -1]], Int[Multiply[uu, Power[vv, Multiply[m, p]]], x]]]
 ```
 
-## [C1.S1_4_1.ProofsLocallyConstantFactor](units/C1.S1_4_1.ProofsLocallyConstantFactor.md)
-
-### 1.4.1 #48 `rule48_normalized` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `rule48_normalized_v2_real`, `rule48_normalized_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (p, q): fully proved only with a `_v2fractional_` proof.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.4.1 #48, `OSR.Rubi.S1_4_1.rule48_normalized_v2fractional_complex` in `OSR.Rubi.C1.S1_4_1.ProofsLocallyConstantFactor` (similarity 1.0).
-- Finding: branch cut over C: stated where a + b x is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.
-
-```
-pattern:    Int[Multiply[u., Power[Multiply[c., Power[Multiply[d_, Add[a., Multiply[b., x_]]], q_]], p_]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, q, p}, x], Not[IntegerQ[q]], Not[IntegerQ[p]]}
-result:     Star[Multiply[Power[Multiply[c, Power[Multiply[d, Add[a, Multiply[b, x]]], q]], p], Power[Power[Add[a, Multiply[b, x]], Multiply[p, q]], -1]], Int[Multiply[u, Power[Add[a, Multiply[b, x]], Multiply[p, q]]], x]]
-```
-
 ## [C7.S7_3_7.Proofs1](units/C7.S7_3_7.Proofs1.md)
 
 ### 7.3.7 #15 `rule15_miscellaneous` (easy)
@@ -865,23 +848,6 @@ conditions: {FreeQ[{b, c, d, e}, x], NeQ[Add[Multiply[c, d], Multiply[-1, b, e]]
 result:     Star[Multiply[Sqrt[x], Sqrt[Add[b, Multiply[c, x]]], Power[Sqrt[Add[Multiply[b, x], Multiply[c, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, x]], m], Power[Multiply[Sqrt[x], Sqrt[Add[b, Multiply[c, x]]]], -1]], x]]
 ```
 
-## [C1.S1_4_1.ProofsLocallyConstantFactor](units/C1.S1_4_1.ProofsLocallyConstantFactor.md)
-
-### 1.4.1 #49 `rule49_normalized` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `rule49_normalized_v2_real`, `rule49_normalized_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (n, p, q): fully proved only with a `_v2fractional_` proof.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.4.1 #49, `OSR.Rubi.S1_4_1.rule49_normalized_v2fractional_complex` in `OSR.Rubi.C1.S1_4_1.ProofsLocallyConstantFactor` (similarity 1.0).
-- Finding: branch cut over C: stated where a + b x is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.
-
-```
-pattern:    Int[Multiply[u., Power[Multiply[c., Power[Multiply[d., Power[Add[a., Multiply[b., x_]], n_]], q_]], p_]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, n, q, p}, x], Not[IntegerQ[q]], Not[IntegerQ[p]]}
-result:     Star[Multiply[Power[Multiply[c, Power[Multiply[d, Power[Add[a, Multiply[b, x]], n]], q]], p], Power[Power[Add[a, Multiply[b, x]], Multiply[n, p, q]], -1]], Int[Multiply[u, Power[Add[a, Multiply[b, x]], Multiply[n, p, q]]], x]]
-```
-
 ## [C4.S4_1_0_2.ProofsLocallyConstantFactor](units/C4.S4_1_0_2.ProofsLocallyConstantFactor.md)
 
 ### 4.1.0.2 #27 `rule27` (easy)
@@ -982,4 +948,37 @@ result:     Star[Power[d, Multiply[n, p]], Int[Multiply[Power[Multiply[d, Csc[Ad
 pattern:    Int[Multiply[Sqrt[Multiply[a., sin[Add[e., Multiply[f., x_]]]]], Sqrt[Multiply[b., cos[Add[e., Multiply[f., x_]]]]]], x_symbol]
 conditions: {FreeQ[{a, b, e, f}, x]}
 result:     Star[Multiply[Sqrt[Multiply[a, Sin[Add[e, Multiply[f, x]]]]], Sqrt[Multiply[b, Cos[Add[e, Multiply[f, x]]]]], Power[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], -1]], Int[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], x]]
+```
+
+## [C1.S1_1_1_3.Proofs1](units/C1.S1_1_1_3.Proofs1.md)
+
+### 1.1.1.3 #8 `rule8` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule8_real`, `rule8_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a v1 proof is complete.
+- Closest proved rule: 1.1.1.3 #33, `OSR.Rubi.S1_1_1_3.listRule33_v2fractional_real` in `OSR.Rubi.C1.S1_1_1_3.ProofsLocallyConstantFactor` (similarity 0.76).
+- Finding: nonzero: RUBI's pattern cannot match with b = 0 or d = 0 or f = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, d ≠ 0, f ≠ 0, which RUBI's rule leaves to its pattern.
+
+```
+pattern:    Int[Multiply[Add[a., Multiply[b., x_]], Sqrt[Add[c_, Multiply[d., x_]]], Power[Sqrt[Add[e_, Multiply[f., x_]]], -1]], x_]
+conditions: {FreeQ[{a, b, c, d, e, f}, x], EqQ[Add[Multiply[d, e], Multiply[c, f]], 0], GtQ[c, 0], GtQ[e, 0]}
+result:     Add[Multiply[Sqrt[Multiply[c, e]], Add[Multiply[b, f, x], Multiply[-1, 2, Add[Multiply[b, e], Multiply[-1, a, f]]]], Sqrt[Add[Power[e, 2], Multiply[-1, Power[f, 2], Power[x, 2]]]], Power[Multiply[2, e, Power[f, 2]], -1]], Multiply[-1, Sqrt[Multiply[c, e]], Add[Multiply[b, e], Multiply[-1, 2, a, f]], Asin[Multiply[f, x, Power[e, -1]]], Power[Multiply[2, Power[f, 2]], -1]]]
+```
+
+## [C4.S4_1_0_1.ProofsLocallyConstantFactor](units/C4.S4_1_0_1.ProofsLocallyConstantFactor.md)
+
+### 4.1.0.1 #12 `rule12_source` (easy)
+
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rule12_source_v2_real`, `rule12_source_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a `_v2_` proof is complete.
+- Result has 1 residual integral(s).
+- Closest proved rule: 4.1.0.1 #12, `OSR.Rubi.S4_1_0_1.rule12_source_v2fractional_complex` in `OSR.Rubi.C4.S4_1_0_1.ProofsLocallyConstantFactor` (similarity 1.0).
+- Finding: branch cut over C: stated where sin(2 e + 2 f x) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.
+
+```
+pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Multiply[a., sin[Add[e., Multiply[f., x_]]]]], Sqrt[Multiply[b., cos[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]
+conditions: {FreeQ[{a, b, e, f}, x]}
+result:     Star[Multiply[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], Power[Multiply[Sqrt[Multiply[a, Sin[Add[e, Multiply[f, x]]]]], Sqrt[Multiply[b, Cos[Add[e, Multiply[f, x]]]]]], -1]], Int[Multiply[1, Power[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], -1]], x]]
 ```
