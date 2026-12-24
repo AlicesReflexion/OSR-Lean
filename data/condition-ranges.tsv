@@ -2039,7 +2039,7 @@ integration.rubi_4_1_2_1_r86	*	-	-	sufficient
 integration.rubi_4_1_3_1_r32	all	EqQ[A, B]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_4_1_3_1_r32	*	-	-	sufficient	
 integration.rubi_4_1_7_r9	all	Defined[Log[a]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[Add[a, b], 0]	-	-	RUBI's other tests only choose between rules. The formula takes the constant a out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive. Over ℂ every constant that is not 0 will do; there ln has a value.
-integration.rubi_4_1_7_r9	added	NeQ[Add[a, b], 0]	has no value	not examined	For b = -a the base is a cos(e + f x)^2, and the result has no value at its zeros.
+integration.rubi_4_1_7_r9	added	NeQ[Add[a, b], 0]	has no value	has no value	For b = -a the base is a cos(e + f x)^2, and the result has no value at its zeros.
 integration.rubi_4_1_7_r9	follows	Defined[Log[a]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_4_1_7_r9	added	Defined[Log[a]]	has no value	-	
 integration.rubi_4_1_7_r9	*	-	-	sufficient	
