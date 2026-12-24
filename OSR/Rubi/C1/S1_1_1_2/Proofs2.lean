@@ -39,6 +39,7 @@ public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.RootsOfRealSum
 public import OSR.TrinomialPrimitive
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.General
@@ -461,7 +462,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem rule30_linear [CharZero 𝕜] (L : NearLaws I P) :
+theorem rule30_linear [CharZero 𝕜] (L : NearLaws I P) (R : RealSumRoots I) :
     AntiderivRecHoldsF I P "x" rule30.conditions rule30.body rule30.result rule30.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule30, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
@@ -471,18 +472,17 @@ theorem rule30_linear [CharZero 𝕜] (L : NearLaws I P) :
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
   obtain ⟨hq, hs, -⟩ := hc
   obtain ⟨⟨h1, h2⟩, h0⟩ := hF
-  have h3 : I.lt 0 ((a + c) * 2⁻¹) := L.lt_mul _ _ hs (L.lt_inv _ (L.lt_ofNat 2))
-  have h4 := L.root_conj (a + b * x) (c + d * x) ((a + c) * 2⁻¹) ((a + c) * 2⁻¹) h3 h3
-    (by linear_combination x * (a + c) * 2⁻¹ * hq)
-  have h5 := h4.1.2 ⟨h1, h2⟩
-  rw [← h4.2 h5] at h0 ⊢
+  obtain ⟨h4, h5⟩ := R.mul (a + b * x) (c + d * x)
+    (by rwa [show a + b * x + (c + d * x) = a + c by linear_combination x * hq]) h1 h2
+    (left_ne_zero_of_mul h0) (right_ne_zero_of_mul h0)
+  rw [← h5] at h0 ⊢
   rw [show a * c + -1 * b * (a + -1 * c) * x + -1 * b ^ 2 * x ^ 2 = (a + b * x) * (c + d * x) by
     linear_combination (-(a * x) - b * x ^ 2) * hq]
-  exact ⟨⟨h5, h0⟩, rfl⟩
+  exact ⟨⟨h4, h0⟩, rfl⟩
 
-theorem rule30_fractional_real : rule30.HoldsF .real := rule30_linear NearLaws.real
+theorem rule30_fractional_real : rule30.HoldsF .real := rule30_linear NearLaws.real RealSumRoots.real
 
-theorem rule30_fractional_complex : rule30.HoldsF .complex := rule30_linear NearLaws.complex
+theorem rule30_fractional_complex : rule30.HoldsF .complex := rule30_linear NearLaws.complex RealSumRoots.complex
 
 end
 

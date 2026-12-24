@@ -1,8 +1,6 @@
 module
 
 public import OSR.Toolkit.NoInstance
-public import OSR.Rubi.C1.S1_1_1_2.Stated
-public import OSR.Rubi.C1.S1_1_1_2.Stated2
 public import OSR.Rubi.C1.S1_1_2_2.Stated
 public import OSR.Rubi.C1.S1_1_4_1.Stated
 public import OSR.Rubi.C1.S1_2_1_4.Stated2
@@ -22,26 +20,6 @@ One proof for each rule and domain of the chapter that `data/no-instance.tsv` li
 set_option linter.unusedSimpArgs false
 
 open OSR OSR.Calculus OSR.FractionalPower
-
-namespace OSR.Rubi.S1_1_1_2
-
-theorem rule24_no_real_instance : rule24.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  replace h1 := h1.2.2
-  simp only [Interp.real, Interp.withExt, Int.cast_zero] at h1
-  nlinarith [mul_nonneg (sq_nonneg (env "a")) (sq_nonneg (env "b"))]
-
-theorem rule26_no_real_instance : rule26.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  replace h1 := h1.2.2
-  simp only [Interp.real, Interp.withExt, Int.cast_zero] at h1
-  nlinarith [mul_nonneg (sq_nonneg (env "a")) (sq_nonneg (env "b"))]
-
-end OSR.Rubi.S1_1_1_2
 
 namespace OSR.Rubi.S1_1_2_2
 

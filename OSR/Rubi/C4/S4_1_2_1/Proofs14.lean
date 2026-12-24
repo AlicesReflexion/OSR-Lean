@@ -151,11 +151,8 @@ theorem rule77_v2fractional_complex : CRule.HoldsFX rule77.heads rule77 .complex
   have hcd : c + d ≠ 0 := fun h => h3 (by linear_combination (c - d) * h)
   have hcd' : c + -d ≠ 0 := fun h => h3 (by linear_combination (c + d) * h)
   have hr : (c + d) * b⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := (c + d) * b⁻¹)
-      (by simpa [div_eq_mul_inv, Complex.inv_re, Complex.inv_im] using h.2.1)
-      (by have := h.2.2
-          simp [div_eq_mul_inv, Complex.inv_re, Complex.inv_im] at this ⊢; linarith)
-    exact hr ▸ ofReal_slit r0
+    refine slit_of_sqrt_ne (h.1.2.imp_right fun h => ?_) h.2
+    rcases h with h | h <;> simp [h]
   have hs := hF.1.eventually_nhds.mono fun s h1 => (((sine_varies (e := e) f0 s).const_mul b0).slit
       (.of_forall fun v => by fun_prop) (h1.mono fun v hv => hv.imp_right mul_eq_zero.2))
   have S := hs.and ((hF.2.1.and hF.2.2).mono fun v hv =>
@@ -389,10 +386,8 @@ theorem rule81_v2fractional_complex : CRule.HoldsFX rule81.heads rule81 .complex
   have hcd : c + d ≠ 0 := fun h => h3 (by linear_combination (c - d) * h)
   have hcd' : c + -d ≠ 0 := fun h => h3 (by linear_combination (c + d) * h)
   have hr : (a + b) * (c + d)⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := (a + b) * (c + d)⁻¹)
-      (by simpa [div_eq_mul_inv, Complex.inv_re, Complex.inv_im] using h.1.2.1)
-      (by simpa [div_eq_mul_inv, Complex.inv_re, Complex.inv_im] using h.1.2.2)
-    exact hr ▸ ofReal_slit r0
+    refine slit_of_sqrt_ne (h.1.1.2.imp_right fun h => ?_) h.1.2
+    rcases h with h | h <;> simp [h]
   have qr := complexSqrt_ne_zero hr
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]
   have S : ∀ᶠ v in 𝓝 t, a + b * Complex.sin (e + f * v) ∈ Complex.slitPlane ∧

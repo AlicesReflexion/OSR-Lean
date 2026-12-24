@@ -27,7 +27,7 @@ def rule39 : CRule where
   independent := ["e", "f", "b", "c", "d"]
   conditions := [.gt (.var "c") (.int 0),
     .gt (.var "e") (.int 0),
-    .ge (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 0),
+    .ne (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
@@ -271,7 +271,7 @@ def listRule36 : CRule where
   conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
     .gt (.var "c") (.int 0),
     .gt (.var "e") (.int 0),
-    .ge (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 0),
+    .ne (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]

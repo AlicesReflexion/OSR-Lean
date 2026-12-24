@@ -1460,12 +1460,12 @@ theorem rule48_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "f" = f, env "m" = m, env "d1" = d1, env "e1" = e1, env "p" = p, env "d2" = d2,
       env "e2" = e2, env "a" = a, env "b" = b, env "c" = c, env "n" = n at *
-  obtain ⟨rfl, rfl, Hg1, -, ⟨k1, hi1⟩, Hg2, -, -, H1, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain ⟨rfl, rfl, ⟨k1, hi1⟩, Hg2, -, -, H1, H2, hn0, H3, H4, -, H5, H6, H7, H8⟩ := hc
   obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
   obtain ⟨⟨⟨H9, H10⟩, H11⟩, H12, H13⟩ := hF
   have hr1 := L.root_of_half _ _ k1 H10 (by ring)
   have hz1 : d1 ^ (k1 - 1) = d1 ^ k1
-      * d1⁻¹ := zpow_shift (n := k1) (L.root_of_pos _ Hg1).2 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+      * d1⁻¹ := zpow_shift (n := k1) hn0 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
   have hn1 : c * x + 1 ≠ 0 := fun h => (L.pow.ne_zero _ _ H10) (by linear_combination d1 * h)
   have hz2 : (c * x + 1) ^ (k1 - 1) = (c * x + 1) ^ k1 * (c
       * x + 1)⁻¹ := zpow_shift (n := k1) hn1 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat,
@@ -1516,13 +1516,13 @@ theorem rule48_linear [CharZero 𝕜] (L : Laws I P) :
       rw [L.root_sq _ hr2]; ring
     have hq_2 : I.root (d1 + c * d1 * x) 2 ^ 2 = c * d1 * x + d1 := by
       rw [L.root_sq _ hr1]; ring
-    have hx1 : d1 ≠ 0 := (L.root_of_pos _ Hg1).2
+    have hx1 : d1 ≠ 0 := hn0
     have hn5 : c * x + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
     have hn6 : (-1 : 𝕜) ≠ 0 := by
       rw [show (-1 : 𝕜) = (-1) by ring]
       exact by norm_num
     have hn8 : c * x - 1 ≠ 0 := fun h => hn3 (by linear_combination h)
-    have hx2 : d1 ≠ 0 := (L.root_of_pos _ Hg1).2
+    have hx2 : d1 ≠ 0 := hn0
     have hx3 : I.root (d2 + -1 * c * d2 * x) 2 ≠ 0 := (L.root_ne hr2 (L.pow.ne_zero _ _ H11))
     have hx4 : I.root (d1 + c * d1 * x) 2 ≠ 0 := (L.root_ne hr1 (L.pow.ne_zero _ _ H10))
     linear_combination (norm := (field_simp; ring))
@@ -1537,13 +1537,13 @@ theorem rule48_linear [CharZero 𝕜] (L : Laws I P) :
       rw [L.root_sq _ hr2]; ring
     have hq_2 : I.root (d1 + c * d1 * x) 2 ^ 2 = c * d1 * x + d1 := by
       rw [L.root_sq _ hr1]; ring
-    have hx1 : d1 ≠ 0 := (L.root_of_pos _ Hg1).2
+    have hx1 : d1 ≠ 0 := hn0
     have hn5 : c * x + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
     have hn6 : (-1 : 𝕜) ≠ 0 := by
       rw [show (-1 : 𝕜) = (-1) by ring]
       exact by norm_num
     have hn8 : c * x - 1 ≠ 0 := fun h => hn3 (by linear_combination h)
-    have hx2 : d1 ≠ 0 := (L.root_of_pos _ Hg1).2
+    have hx2 : d1 ≠ 0 := hn0
     have hx3 : I.root (d2 + -1 * c * d2 * x) 2 ≠ 0 := (L.root_ne hr2 (L.pow.ne_zero _ _ H11))
     have hx4 : I.root (d1 + c * d1 * x) 2 ≠ 0 := (L.root_ne hr1 (L.pow.ne_zero _ _ H10))
     linear_combination (norm := (field_simp; ring))

@@ -49,8 +49,6 @@ def rule28 : CRule where
     .int (.var "q"),
     .gt (.var "q") (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .int (.app2 .mul (.var "b") (.pow (.var "d") (.int (-1)))),
-    .gt (.app2 .mul (.var "b") (.pow (.var "d") (.int (-1)))) (.int 1),
     .ne (.var "f") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "b") (.int 0),

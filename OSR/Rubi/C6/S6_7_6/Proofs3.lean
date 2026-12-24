@@ -53,7 +53,7 @@ theorem rule28_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_one, Int.cast_zero] at hc hF ⊢
   generalize env "e" = e, env "f" = f, env "m" = m, env "a" = a, env "b" = b, env "p" = p,
       env "c" = c, env "d" = d, env "q" = q at *
-  obtain ⟨-, -, -, -, hq, -, -, -, -, -, hd⟩ := hc
+  obtain ⟨-, -, -, -, hq, -, -, -, hd⟩ := hc
   obtain ⟨⟨h1, h2, h3⟩, h4, h5⟩ := hF
   have hp := L.int_pow (e := -1) (r := d⁻¹) (-1) hd (by push_cast; ring) (zpow_neg_one d)
   have ha : b * d⁻¹ * (c + d * x) = a + b * x := by

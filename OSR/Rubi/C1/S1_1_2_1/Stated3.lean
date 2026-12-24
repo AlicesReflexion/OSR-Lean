@@ -26,7 +26,7 @@ def rule6 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1))))) (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticE"⟩ (.args [(.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app1 .arctan (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")))), (.int 2)])))
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "b") (.int 0)]
   priority := 200393
   description := "RUBI 1.1.3.1 #8"
@@ -60,7 +60,7 @@ def rule23 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1))))) (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2))) (.int (-1)))) (.head ⟨"rubi1", "EllipticF"⟩ (.args [(.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app1 .arctan (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")))), (.int 2)])))
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "b") (.int 0)]
   priority := 200410
   description := "RUBI 1.1.3.1 #29"
