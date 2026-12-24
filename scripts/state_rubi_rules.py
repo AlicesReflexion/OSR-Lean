@@ -573,6 +573,16 @@ _W_NO_VALUE = " The result has no value there, so the exclusion is necessary."
 _LN_JUMPS = " It jumps by 2 pi i there, so the exclusion is necessary."
 _W_EI = ("the result contains ExpIntegralEi[{0}] with W = {1}, which has no value over C where its argument is a "
          "negative real number, although the integrand has a value there.")
+_W_EXPEI = ("the result contains ExpIntegralEi[z] with z = {}, which has no value over C where z is a negative real "
+            "number, although the integrand has a value there.")
+_W_2F1 = ("the result contains Hypergeometric2F1 of z = -b F^(e (c + d x))/a, which has no value over C where 1 - z is a "
+          "negative real number or 0 (unless the first parameter is 0, -1, -2, ...), although the integrand can have a value there.")
+_W_LINEAR = "Multiply[f, g, Add[c, Multiply[d, x]], Log[F], Power[d, -1]]"
+_W_LINEAR_NEG = "Multiply[-1, f, g, Log[F], Power[d, -1], Add[c, Multiply[d, x]]]"
+_W_POWER = "Multiply[b, Power[Add[c, Multiply[d, x]], n], Log[F]]"
+_W_POWER_NEG = "Multiply[-1, b, Power[Add[c, Multiply[d, x]], n], Log[F]]"
+_W_SQUARE = "Multiply[Power[Add[b, Multiply[2, c, x]], 2], Log[F], Power[Multiply[4, c], -1]]"
+_W_NESTED_NEG = "Multiply[-1, d, Power[Multiply[c, Power[Add[a, Multiply[b, x]], n]], m], Log[F]]"
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -1255,6 +1265,18 @@ BRANCH_CUTS = {
         "unless the exponent is an integer, although the integrand can have a value there.", _NO_POWER) for r in (
             "rubi:2 Exponentials/2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p:14",
             "rubi:2 Exponentials/2.3 Miscellaneous exponentials:107")},
+    **{f"{r}:2 Exponentials/{sec}:{n}": ([], [cut], why.format(z)) for r, sec, n, cut, why, z in (
+        ("rubi", "2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p", 3, _W_LINEAR, _W_EXPEI, "f g (c + d x) ln(F)/d"),
+        ("rubi", "2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p", 6, _W_LINEAR_NEG, _W_GAMMA, "-f g (c + d x) ln(F)/d"),
+        ("rubi", "2.3 Miscellaneous exponentials", 12, _W_POWER_NEG, _W_GAMMA, "-b (c + d x)^n ln(F)"),
+        ("rubi", "2.3 Miscellaneous exponentials", 14, _W_POWER, _W_EXPEI, "b (c + d x)^n ln(F)"),
+        ("rubi", "2.3 Miscellaneous exponentials", 21, _W_POWER_NEG, _W_GAMMA, "-b (c + d x)^n ln(F)"),
+        ("rubi", "2.3 Miscellaneous exponentials", 41, _W_SQUARE, _W_EXPEI, "(b + 2 c x)^2 ln(F)/(4 c)"),
+        (f"rubi@{RELEASE}", "2.3 Miscellaneous exponentials.m", 99, _W_NESTED_NEG, _W_GAMMA,
+         "-d (c (a + b x)^n)^m ln(F)"))},
+    **{f"rubi:2 Exponentials/2.3 Miscellaneous exponentials:{n}":
+       ([], ["Add[1, Multiply[b, Power[a, -1], Power[F, Multiply[e, Add[c, Multiply[d, x]]]]]]"], why) for n, why in (
+        (56, _W_2F1), (57, _W_2F1 + " The power of (a + b F^(e (c + d x)))/a in the result has its cut there, too."))},
     "rubi:2 Exponentials/2.3 Miscellaneous exponentials:52":
        ([], ["Add[1, Multiply[b, Power[a, -1], Power[F, Multiply[e, Add[c, Multiply[d, x]]]]]]"],
         "the result contains a power of 1 + b F^(e (c + d x))/a, which is not continuous over C where that is a negative "
@@ -3876,8 +3898,9 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
         elif test == "pattern":
             out.append(f"range: of the conditions that RUBI's pattern implies, the formula needs {said}. {why}")
         elif test == "all":
-            out.append(f"range: the statement has {said} in place of RUBI's tests ({rubi_tests}) and of "
-                       f"the nonzero parameters of its pattern. {why}")
+            rubi = (f"RUBI's tests ({rubi_tests}) and of the nonzero parameters" if rubi_tests else
+                    "the nonzero parameters")
+            out.append(f"range: the statement has {said} in place of {rubi} of its pattern. {why}")
         elif stated == "-":
             out.append(f"range: RUBI's test {test} is left out. {why}")
         else:
