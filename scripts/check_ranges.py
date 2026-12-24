@@ -166,7 +166,8 @@ INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arccos": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arcsinh": (lambda u: True, lambda u: slit(u ** 2 + 1)),
            "arccosh": (lambda u: u >= 1, lambda u: slit(u - 1)),
-           "arctanh": (lambda u: abs(u) < 1, lambda u: slit(1 + u) and slit(1 - u)),
+           # 1 and -1 themselves, computed with a rounding error, are not inside either.
+           "arctanh": (lambda u: 1 - abs(u) > TOL, lambda u: slit(1 + u) and slit(1 - u)),
            "arctan": (lambda u: True, lambda u: not near(u, 1j) and not near(u, -1j))}
 HEADS = {"Erf": mp.erf, "Erfi": mp.erfi, "ProductLog": mp.lambertw,
          "EllipticF": mp.ellipf, "EllipticE": lambda *a: mp.ellipe(*a), "AppellF1": mp.appellf1,
