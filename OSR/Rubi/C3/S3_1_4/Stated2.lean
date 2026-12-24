@@ -106,18 +106,11 @@ def rule20 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "d") (.fn "k" (.args [(.var "q")]))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "q")])))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.pow (.var "d") (.int (-1)))) (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "q")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.pow (.var "d") (.int (-1)))) (.pow (.var "x") (.int 2)))) (.var "q"))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
   independent := ["m", "d", "e", "q", "a", "b", "c", "n"]
-  conditions := [.int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
-    .int (.app2 .add (.var "q") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
-    .ge (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "q"))) (.int (-2)),
-    .ge (.int 0) (.var "d"),
-    .int (.fn "k" (.args [(.var "q")])),
-    .ne (.var "m") (.int 0),
+  conditions := [.int (.fn "k" (.args [(.var "q")])),
+    .or (.int (.var "q")) (.defined (.app1 .ln (.var "d"))),
     .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.pow (.var "d") (.int (-1)))) (.pow (.var "x") (.int 2))))]
   priority := 203488
   description := "RUBI 3.1.4 #14"
   provenance := migrated "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:14" "3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m#14"

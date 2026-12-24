@@ -197,13 +197,10 @@ def rule31 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "c") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   independent := ["c", "m", "a", "b", "p"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "p")) (.int 0),
-    .gt (.var "p") (.int 0),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "c") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "c"))),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 200451
   description := "RUBI 1.1.2.2 #32"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:32" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p.m#32"
@@ -219,15 +216,10 @@ def rule34 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "c") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   independent := ["c", "m", "a", "b", "p"]
-  conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))),
-    .gt (.var "p") (.int (-1)),
-    .gt (.int 0) (.var "p"),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "c") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "c"))),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 200454
   description := "RUBI 1.1.2.2 #35"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:35" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p.m#35"
@@ -243,13 +235,10 @@ def rule38 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "c") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["c", "m", "a", "b"]
-  conditions := [.rat (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .int (.fn "k" (.args [(.var "m")])),
-    .ne (.var "c") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "c"))),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 200458
   description := "RUBI 1.1.2.2 #39"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:39" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p.m#39"
@@ -265,15 +254,11 @@ def rule40 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.fn "k" (.args [(.var "p")]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1))))) (.var "p"))))]
   independent := ["c", "m", "a", "b", "p"]
-  conditions := [.or (.nint (.var "p")) (.ge (.int 0) (.var "p")),
-    .or (.nint (.var "p")) (.ge (.var "p") (.int 0)),
-    .ge (.int 0) (.var "a"),
-    .int (.fn "k" (.args [(.var "p")])),
-    .ne (.var "c") (.int 0),
-    .ne (.var "m") (.int 0),
+  conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .or (.int (.var "p")) (.defined (.app1 .ln (.var "a"))),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1)))))]
   priority := 200460
   description := "RUBI 1.1.2.2 #41"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:41" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p.m#41"

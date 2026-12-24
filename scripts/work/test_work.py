@@ -361,6 +361,19 @@ class CheckMine(unittest.TestCase):
         text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"
         self.assertEqual(len(check_mine.THEOREM.findall(text)), 3)
 
+    def test_changed_rules_without_an_instance(self):
+        stated = ("namespace OSR.Rubi.S1\n\n/-- A. -/\ndef rule1 : CRule where\n  id := \"a\"\n\ndef rule2 : CRule where\n"
+                  "  id := \"b\"\n\ndef rule3 : CRule where\n  id := \"c\"\n\nend OSR.Rubi.S1\n")
+        new = stated.replace('"b"', '"x"').replace('def rule3 : CRule where\n  id := "c"\n\n', "")
+        changed = check_mine.changed_rules(stated, new)
+        self.assertEqual(changed, {"OSR.Rubi.S1.rule2", "OSR.Rubi.S1.rule3"})
+        proofs = {"A": "namespace OSR.Rubi.S1\ntheorem rule2_no_real_instance : x\nend OSR.Rubi.S1\n",
+                  "B": "namespace OSR.Rubi.S2\ntheorem rule2_no_real_instance : x\n"
+                       "theorem OSR.Rubi.S1.rule3_no_complex_instance :\n    x\n",
+                  "C": "namespace OSR.Rubi.S1\ntheorem rule1_no_real_instance : x\n"}
+        self.assertEqual(check_mine.without_instance(proofs, changed),
+                         {"A": ["OSR.Rubi.S1.rule2"], "B": ["OSR.Rubi.S1.rule3"]})
+
 
 if __name__ == "__main__":
     unittest.main()
