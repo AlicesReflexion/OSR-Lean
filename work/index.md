@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `22b55ef7`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `a2a48418`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -526,18 +526,12 @@ Generated from the status at `22b55ef7`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_5_2.Proofs2](units/C5.S5_5_2.Proofs2.md) | 5.5.2 Miscellaneous inverse secant | 4 | 0 / 4 / 0 | open |
 | [C5.S5_5_2.Proofs3](units/C5.S5_5_2.Proofs3.md) | 5.5.2 Miscellaneous inverse secant | 4 | 0 / 4 / 0 | open |
 | [C5.S5_5_2.Proofs4](units/C5.S5_5_2.Proofs4.md) | 5.5.2 Miscellaneous inverse secant | 2 | 0 / 2 / 0 | open |
-| [C6.S6_1_12.Proofs1](units/C6.S6_1_12.Proofs1.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C6.S6_1_12.Proofs2](units/C6.S6_1_12.Proofs2.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 4 | 2 / 2 / 0 | open |
-| [C6.S6_1_12.Proofs3](units/C6.S6_1_12.Proofs3.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C6.S6_1_12.Proofs5](units/C6.S6_1_12.Proofs5.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 4 | 0 / 4 / 0 | open |
-| [C6.S6_1_12.Proofs7](units/C6.S6_1_12.Proofs7.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 1 | 1 / 0 / 0 | open |
-| [C6.S6_3_12.Proofs3](units/C6.S6_3_12.Proofs3.md) | 6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n | 1 | 1 / 0 / 0 | open |
 | [C6.S6_7_7.Proofs1](units/C6.S6_7_7.Proofs1.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 1 | 1 / 0 / 0 | open |
-| [C6.S6_7_7.Proofs2](units/C6.S6_7_7.Proofs2.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 3 | 1 / 2 / 0 | open |
+| [C6.S6_7_7.Proofs2](units/C6.S6_7_7.Proofs2.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 2 | 1 / 1 / 0 | open |
 | [C6.S6_7_7.Proofs5](units/C6.S6_7_7.Proofs5.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 1 | 0 / 1 / 0 | open |
-| [C6.S6_7_8.Proofs1](units/C6.S6_7_8.Proofs1.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 21 | 5 / 7 / 9 | open |
-| [C6.S6_7_8.Proofs2](units/C6.S6_7_8.Proofs2.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 23 | 10 / 12 / 1 | open |
-| [C6.S6_7_9.Proofs1](units/C6.S6_7_9.Proofs1.md) | 6.7.9 Active hyperbolic functions | 10 | 1 / 0 / 9 | open |
+| [C6.S6_7_8.Proofs1](units/C6.S6_7_8.Proofs1.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 16 | 5 / 7 / 4 | open |
+| [C6.S6_7_8.Proofs2](units/C6.S6_7_8.Proofs2.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 18 | 10 / 8 / 0 | open |
+| [C6.S6_7_9.Proofs1](units/C6.S6_7_9.Proofs1.md) | 6.7.9 Active hyperbolic functions | 8 | 1 / 0 / 7 | open |
 | [C6.S6_7_9.Proofs2](units/C6.S6_7_9.Proofs2.md) | 6.7.9 Active hyperbolic functions | 10 | 0 / 2 / 8 | open |
 | [C6.S6_7_9.Proofs3](units/C6.S6_7_9.Proofs3.md) | 6.7.9 Active hyperbolic functions | 4 | 2 / 2 / 0 | open |
 | [C6.S6_7_9.Proofs4](units/C6.S6_7_9.Proofs4.md) | 6.7.9 Active hyperbolic functions | 10 | 8 / 2 / 0 | open |

@@ -274,38 +274,6 @@ conditions: {FreeQ[{F, a, b, c, n}, x]}
 result:     Multiply[Power[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], n], Power[Multiply[b, c, n, Log[F]], -1]]
 ```
 
-## [C6.S6_1_12.Proofs3](units/C6.S6_1_12.Proofs3.md)
-
-### 6.1.12 #73 `rule73` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule73_real`, `rule73_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m, n, p): fully proved only under fractional_powers/1.
-- Closest proved rule: 6.1.12 #65, `OSR.Rubi.S6_1_12.rule65_v2fractional_real` in `OSR.Rubi.C6.S6_1_12.Proofs5` (similarity 0.72).
-- Finding: conditions: RUBI's EqQ[m, Add[n, Multiply[-1, 1]]]; NeQ[p, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
-
-```
-pattern:    Int[Multiply[Power[x_, m.], Power[Sinh[Add[a., Multiply[b., Power[x_, n_]]]], p.], Cosh[Add[a., Multiply[b., Power[x_, n.]]]]], x_symbol]
-conditions: {FreeQ[{a, b, m, n, p}, x], EqQ[m, Add[n, Multiply[-1, 1]]], NeQ[p, -1]}
-result:     Multiply[Power[Sinh[Add[a, Multiply[b, Power[x, n]]]], Add[p, 1]], Power[Multiply[b, n, Add[p, 1]], -1]]
-```
-
-## [C6.S6_1_12.Proofs3](units/C6.S6_1_12.Proofs3.md)
-
-### 6.1.12 #74 `rule74` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule74_real`, `rule74_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m, n, p): fully proved only under fractional_powers/1.
-- Closest proved rule: 6.1.12 #66, `OSR.Rubi.S6_1_12.rule66_v2fractional_real` in `OSR.Rubi.C6.S6_1_12.Proofs5` (similarity 0.72).
-- Finding: conditions: RUBI's EqQ[m, Add[n, Multiply[-1, 1]]]; NeQ[p, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
-
-```
-pattern:    Int[Multiply[Power[x_, m.], Power[Cosh[Add[a., Multiply[b., Power[x_, n_]]]], p.], Sinh[Add[a., Multiply[b., Power[x_, n.]]]]], x_symbol]
-conditions: {FreeQ[{a, b, m, n, p}, x], EqQ[m, Add[n, Multiply[-1, 1]]], NeQ[p, -1]}
-result:     Multiply[Power[Cosh[Add[a, Multiply[b, Power[x, n]]]], Add[p, 1]], Power[Multiply[b, n, Add[p, 1]], -1]]
-```
-
 ## [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md)
 
 ### 1.1.2.1 #12 `rule12` (easy)
@@ -960,4 +928,36 @@ result:     Add[Multiply[b, B, x, Power[Add[Power[b, 2], Power[c, 2]], -1]], Mul
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[f., Multiply[g., x_]], n_], Power[Add[a_, Multiply[c., Power[x_, 2]]], p_]], x_symbol]
 conditions: {FreeQ[{a, c, d, e, f, g, m, n, p}, x], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0], EqQ[Add[m, p], 0], EqQ[Add[m, Multiply[-1, n], Multiply[-1, 2]], 0]}
 result:     Multiply[-1, Power[e, 2], Power[Add[d, Multiply[e, x]], Add[m, Multiply[-1, 1]]], Power[Add[f, Multiply[g, x]], Add[n, 1]], Power[Add[a, Multiply[c, Power[x, 2]]], Add[p, 1]], Power[Multiply[c, Add[n, 1], Add[Multiply[e, f], Multiply[d, g]]], -1]]
+```
+
+## [C4.S4_1_6.Proofs1](units/C4.S4_1_6.Proofs1.md)
+
+### 4.1.6 #25 `rule25` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule25_real`, `rule25_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a v1 proof is complete.
+- Closest proved rule: 4.1.6 #31, `OSR.Rubi.S4_1_6.rule31_fractional_real` in `OSR.Rubi.C4.S4_1_6.Proofs2` (similarity 0.85).
+- Finding: conditions: RUBI's NeQ[Add[Power[b, 2], Power[c, 2]], 0]; EqQ[Add[Multiply[A, Add[Power[b, 2], Power[c, 2]]], Multiply[-1, a, c, C]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
+
+```
+pattern:    Int[Multiply[Add[A., Multiply[C., sin[Add[d., Multiply[e., x_]]]]], Power[Add[a., Multiply[b., cos[Add[d., Multiply[e., x_]]]], Multiply[c., sin[Add[d., Multiply[e., x_]]]]], -1]], x_symbol]
+conditions: {FreeQ[{a, b, c, d, e, A, C}, x], NeQ[Add[Power[b, 2], Power[c, 2]], 0], EqQ[Add[Multiply[A, Add[Power[b, 2], Power[c, 2]]], Multiply[-1, a, c, C]], 0]}
+result:     Add[Multiply[c, C, x, Power[Add[Power[b, 2], Power[c, 2]], -1]], Multiply[-1, b, C, Log[Add[a, Multiply[b, Cos[Add[d, Multiply[e, x]]]], Multiply[c, Sin[Add[d, Multiply[e, x]]]]]], Power[Multiply[e, Add[Power[b, 2], Power[c, 2]]], -1]]]
+```
+
+## [C4.S4_5_2_2.Proofs1](units/C4.S4_5_2_2.Proofs1.md)
+
+### 4.5.2.2 #3 `rule3_source` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule3_source_real`, `rule3_source_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a v1 proof is complete.
+- Closest proved rule: 4.5.2.2 #1, `OSR.Rubi.S4_5_2_2.rule1_fractional_real` in `OSR.Rubi.C4.S4_5_2_2.Proofs1` (similarity 0.81).
+- Finding: The source conditions are transcribed.
+
+```
+pattern:    Int[Multiply[csc[Add[e., Multiply[f., x_]]], Sqrt[Add[c_, Multiply[d., csc[Add[e., Multiply[f., x_]]]]]], Power[Sqrt[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]
+conditions: {FreeQ[{a, b, c, d, e, f}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}
+result:     Multiply[a, c, Log[Add[1, Multiply[b, Power[a, -1], Csc[Add[e, Multiply[f, x]]]]]], Cot[Add[e, Multiply[f, x]]], Power[Multiply[b, f, Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]], Sqrt[Add[c, Multiply[d, Csc[Add[e, Multiply[f, x]]]]]]], -1]]
 ```
