@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
+public import OSR.Rubi.C4.S4_1_3_1.Stated
 public import OSR.Rubi.C4.S4_1_0_2.Proofs1
 public import OSR.Rubi.C4.S4_1_0_3.Proofs
 public import OSR.Rubi.C4.S4_1_10.Stated
