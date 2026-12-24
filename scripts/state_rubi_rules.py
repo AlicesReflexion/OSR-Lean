@@ -802,6 +802,11 @@ BRANCH_CUTS = {
     "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
         ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
+    "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:25": (
+        [], ["Multiply[Add[c, Multiply[d, Power[x, 2]]], Power[c, -1]]"],
+        "EllipticF[ArcSin[w], 1/2] has a branch cut where 1 - w^2/2 = c/(c + d x^2) is a negative real "
+        "number, and the integrand has a value there."),
+    "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
     "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:31": (
         [], [_QUADRATIC_RATIO],
         "Hypergeometric2F1 has a branch cut where 1 - z is a negative real number or 0, for its last "

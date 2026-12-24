@@ -938,10 +938,10 @@ integration.rubi_1_1_3_2_r92	all	Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[
 integration.rubi_1_1_3_2_r92	*	-	exact	exact	
 integration.rubi_1_1_3_2_r93	all	Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Not[IntegerQ[m]]]	-	-	RUBI's tests only choose between rules. RUBI uses Not[GtQ[a/b, 0]] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root. The condition on n says that x^(n/2) has a value where the integrand has one; RUBI asks that 4 divides n.
 integration.rubi_1_1_3_2_r93	*	-	exact	exact	
-integration.rubi_1_1_3_1_r57	all	GtQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
-integration.rubi_1_1_3_1_r57	*	-	exact	sufficient	
-integration.rubi_1_1_3_1_r58	all	GtQ[0, a]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
-integration.rubi_1_1_3_1_r58	*	-	exact	sufficient	
+integration.rubi_1_1_3_1_r57	all	Defined[Log[a]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln a has a value for exactly these a.
+integration.rubi_1_1_3_1_r57	*	-	exact	exact	For a = 0 and b ≠ 0, no r and s ≠ 0 with a r^3 = b s^3 exist.
+integration.rubi_1_1_3_1_r58	all	Defined[Log[Multiply[-1, a]]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln(-a) has a value for exactly these a.
+integration.rubi_1_1_3_1_r58	*	-	exact	exact	For a = 0 and b ≠ 0, no r and s ≠ 0 with a r^3 = b s^3 exist.
 integration.rubi_1_1_3_2_r94	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
 integration.rubi_1_1_3_2_r94	*	-	exact	exact	
 integration.rubi_1_1_3_2_r95	all	-	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
@@ -954,10 +954,10 @@ integration.rubi_1_1_3_7_r21	all	NeQ[a, 0]	-	-	RUBI's tests only choose between 
 integration.rubi_1_1_3_7_r21	*	-	exact	exact	
 integration.rubi_1_1_3_7_r22	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
 integration.rubi_1_1_3_7_r22	*	-	exact	exact	
-integration.rubi_1_1_3_7_r38	all	GtQ[a, 0]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[-3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
-integration.rubi_1_1_3_7_r38	*	-	exact	sufficient	
-integration.rubi_1_1_3_7_r40	all	GtQ[0, a]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
-integration.rubi_1_1_3_7_r40	*	-	exact	sufficient	
+integration.rubi_1_1_3_7_r38	all	Defined[Log[a]]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[-3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln a has a value for exactly these a.
+integration.rubi_1_1_3_7_r38	*	-	exact	exact	For a = 0, the last condition gives b = 0, and the integrand has no value.
+integration.rubi_1_1_3_7_r40	all	Defined[Log[Multiply[-1, a]]]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a. Over ℂ the formula holds for every a ≠ 0, and ln(-a) has a value for exactly these a.
+integration.rubi_1_1_3_7_r40	*	-	exact	exact	For a = 0, the last condition gives b = 0, and the integrand has no value.
 integration.rubi_1_2_1_1_r16	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[b^2 - 4 a c] and PerfectSquareQ[b^2 - 4 a c] to choose this form of the result. The statement needs no sign: r is any constant with r^2 = b^2 - 4 a c, and over ℝ this is the sign.
 integration.rubi_1_2_1_1_r16	*	-	exact	exact	
 integration.rubi_1_2_1_4_r11	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[p, -1]	-	-	RUBI's tests only choose between rules. RUBI also accepts this rule only for p < -1 and q > 0, where the new integral is simpler.
@@ -1645,3 +1645,10 @@ integration.rubi_7_3_3_r34	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-
 integration.rubi_7_3_3_r34	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_7_3_3_r75	added	Or[IntegerQ[p], Defined[Log[c]]]	has no value	-	
 integration.rubi_7_3_3_r75	follows	Or[IntegerQ[p], Defined[Log[c]]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
+integration.rubi_1_1_2_3_r25	GtQ[d, 0]	NeQ[Rt[d, 2], 0]	-	-	The result contains the square root of 2 d, and over ℂ it has a value for every d that is not a negative real number.
+integration.rubi_1_1_3_1_r57	follows	Defined[Log[a]]	yes	yes	RUBI's test PosQ[a] means a > 0 over ℝ, and RUBI's pattern excludes a = 0.
+integration.rubi_1_1_3_1_r58	follows	Defined[Log[Multiply[-1, a]]]	yes	yes	RUBI's test NegQ[a] means a < 0 over ℝ, and RUBI's pattern excludes a = 0.
+integration.rubi_1_1_3_7_r38	follows	Defined[Log[a]]	yes	yes	RUBI's test PosQ[a] means a > 0 over ℝ, and RUBI's pattern excludes a = 0.
+integration.rubi_1_1_3_7_r40	follows	Defined[Log[Multiply[-1, a]]]	yes	yes	RUBI's test NegQ[a] means a < 0 over ℝ, and RUBI's pattern excludes a = 0.
+integration.rubi_1_1_2_1_r32	*	-	-	sufficient	Over ℂ, the condition a > 0 can't be wider: for every other a ≠ 0, (a w)^p = a^p w^p with w = 1 + b x^2/a is false in an open set of x, where the arguments of a and w add up to a number outside (-π, π].
+integration.rubi_1_2_1_4_r44	*	-	-	sufficient	Over ℂ, the formula also holds for a > 0 and d < 0, but only off a branch cut. For other a, or other d with a > 0, (u v)^p = u^p v^p is false in an open set of x.
