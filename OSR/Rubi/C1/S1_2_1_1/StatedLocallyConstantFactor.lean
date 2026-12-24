@@ -32,6 +32,42 @@ def rule3 : CRule where
 /-- The heads `rule3` uses, with their registered meanings. -/
 noncomputable def rule3.heads : List OSR.HeadSem := []
 
+def rule21 : CRule where
+  id := "integration.release4173_1_2_1_1_r21"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m:21"
+  x := "x"
+  shape := .antiderivRec
+  body := (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))) (.var "p"))
+  result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))) (.var "p")) (.pow (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2)))))) (.pow (.pow (.var "b") (.int (2))) (.int (-1)))) (.var "p")) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.pow (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int (2)))) (.pow (.var "x") (.int (2)))) (.pow (.pow (.var "b") (.int (2))) (.int (-1))))) (.var "p")))]
+  conditions := [.or (.int (.var "p")) (.defined (.app1 .ln (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int (-1)))))),
+    .ne (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int (-1)))) (.int 0)]
+  independent := ["b", "c", "p"]
+  offCutComplex := [(.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))]
+  priority := 1130
+  description := "Integrate the release rule as printed under its source conditions."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#21", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+noncomputable def rule21.heads : List OSR.HeadSem := []
+
+/-- RUBI 1.2.1.1 #13 -/
+def listRule13 : CRule where
+  id := "integration.rubi_1_2_1_1_r13"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:13"
+  shape := .antiderivRec; x := "x"
+  body := (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))
+  result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))) (.var "p")) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.pow (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))) (.pow (.pow (.var "b") (.int 2)) (.int (-1))))) (.var "p")))]
+  independent := ["b", "c", "p"]
+  conditions := [.or (.int (.var "p")) (.defined (.app1 .ln (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int (-1)))))),
+    .ne (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int (-1)))) (.int 0)]
+  offCutComplex := [(.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "x")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2))) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))]
+  priority := 201499
+  description := "RUBI 1.2.1.1 #13"
+  provenance := migratedList "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p:13" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#13"
+
+/-- The heads `listRule13` uses, with their registered meanings. -/
+noncomputable def listRule13.heads : List OSR.HeadSem := [OSR.Heads.denominator]
+
 end
 
 end OSR.Rubi.S1_2_1_1

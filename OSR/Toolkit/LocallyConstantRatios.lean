@@ -3,6 +3,8 @@ module
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantSquares
 public import OSR.Toolkit.OffCutWeights
+public import OSR.Toolkit.DefinedCondition
+public import OSR.Toolkit.LinearCombinationNear
 
 @[expose] public section
 
@@ -94,6 +96,43 @@ theorem defined_of_mul_or {E : Ext ℝ} {u z k p : ℝ} (h : (PowerExt.realWith 
   · refine .inr ⟨fun hz => ?_, hk⟩
     exact (Laws.realWith E).pow.ne_zero _ _ h (by rw [e, hz, mul_zero])
   · exact defined_of_eq_mul h hk e
+
+/-- Over ℝ, a condition that `ln e` has a value says that `e` is positive. -/
+theorem positive_of_defined {E : Ext ℝ} {env : String → ℝ} {e : Expr}
+    (h : CondF (Interp.real.withExt E) (PowerExt.realWith E) env (.defined (.app1 .ln e))) :
+    0 < val (Interp.real.withExt E) (PowerExt.realWith E) env e :=
+  have L := Laws.realWith E
+  ((L.read _ _).2.1 ((L.cond env (.defined (.app1 .ln e))).2 h)).2
+
+/-- `a + b sin (c + d x)` with `a ^ 2 ≠ b ^ 2` has no zero where its square root is defined
+nearby. -/
+theorem radicand_sin {E : Ext ℝ} {a b c d t : ℝ}
+    (hd : ∀ᶠ y in 𝓝 t, (Interp.real.withExt E).rootDefined (a + b * Real.sin (c + d * y)) 2)
+    (hb : b ≠ 0) (hd0 : d ≠ 0) (h : a ^ 2 + -1 * b ^ 2 ≠ 0) : a + b * Real.sin (c + d * t) ≠ 0 := by
+  refine (NearLaws.realWith E).radicand (fun y => a + b * Real.sin (c + d * y)) _ t
+    ((((((hasStrictDerivAt_id t).const_mul d).const_add c).sin).const_mul b).const_add a) hd
+    fun h0 h1 => h ?_
+  have h2 : Real.cos (c + d * t) = 0 := by simpa [hb, hd0] using h1
+  have h3 := Real.sin_sq_add_cos_sq (c + d * t)
+  have h0 : a + b * Real.sin (c + d * t) = 0 := h0
+  rw [h2] at h3
+  linear_combination (a - b * Real.sin (c + d * t)) * h0 + b ^ 2 * h3
+
+/-- The same for `a + b sin (c + d x) ^ 2` with `a ≠ 0` and `a + b ≠ 0`. -/
+theorem radicand_sin_sq {E : Ext ℝ} {a b c d t : ℝ}
+    (hd : ∀ᶠ y in 𝓝 t, (Interp.real.withExt E).rootDefined (a + b * Real.sin (c + d * y) ^ 2) 2)
+    (hb : b ≠ 0) (hd0 : d ≠ 0) (ha : a ≠ 0) (h : a + b ≠ 0) :
+    a + b * Real.sin (c + d * t) ^ 2 ≠ 0 := by
+  refine (NearLaws.realWith E).radicand (fun y => a + b * Real.sin (c + d * y) ^ 2) _ t
+    (((((((hasStrictDerivAt_id t).const_mul d).const_add c).sin).pow 2).const_mul b).const_add a) hd
+    fun h0 h1 => ?_
+  have h0 : a + b * Real.sin (c + d * t) ^ 2 = 0 := h0
+  have h2 : Real.sin (c + d * t) = 0 ∨ Real.cos (c + d * t) = 0 := by simpa [hb, hd0] using h1
+  rcases h2 with h2 | h2
+  · exact ha (by rw [h2] at h0; linear_combination h0)
+  · have h3 := Real.sin_sq_add_cos_sq (c + d * t)
+    rw [h2] at h3
+    exact h (by linear_combination h0 - b * h3)
 
 /-- `sin (a + b x) ^ 2` varies. -/
 theorem varies_sin_sq (a : ℂ) {b : ℂ} (hb : b ≠ 0) (t : ℂ) :
