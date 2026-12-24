@@ -1687,3 +1687,35 @@ integration.rubi_2_3_r84	*	-	sufficient	sufficient
 integration.rubi_2_3_r85	+	Or[NeQ[Add[Multiply[Log[G], w1], Multiply[Multiply[-1, Log[F]], v1]], 0], Defined[Power[Add[a, Multiply[b, Multiply[Power[G, w0], Power[Power[F, v0], -1]]]], n]]]	-	-	If a + b G^w/F^v is a constant, it must not be a negative real number. Over ℝ this follows wherever the integrand has a value.
 integration.rubi_2_3_r85	added	Or[NeQ[Add[Multiply[Log[G], w1], Multiply[Multiply[-1, Log[F]], v1]], 0], Defined[Power[Add[a, Multiply[b, Multiply[Power[G, w0], Power[Power[F, v0], -1]]]], n]]]	has no value	can have no value	Over ℝ the integrand has no value there either: if the base is a constant, the integrand has the power n of that constant times a positive number.
 integration.rubi_2_3_r85	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_2_r9	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_1_2_r9	*	-	sufficient	sufficient	
+integration.release4173_1_1_1_3_r59	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[n, m]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.release4173_1_1_1_3_r59	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_3_r51	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[n, m]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_1_3_r51	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_3_r27	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_2_3_r27	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_4_r29	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[Multiply[b, d], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_2_4_r29	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_1_r49	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_1_r49	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_2_r82	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_2_r82	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_6_r36	all	EqQ[n2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[e2, f1], Multiply[e1, f2]], 0]; NeQ[Multiply[f1, f2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_6_r36	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r53	all	EqQ[Add[m, Multiply[-1, n]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[Multiply[e, g], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_1_4_r53	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r54	all	EqQ[Add[m, Multiply[-1, n]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[Multiply[e, g], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_1_4_r54	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r67	all	EqQ[Add[m, Multiply[-1, p]], 0]; EqQ[Add[Multiply[b, d], Multiply[a, e]], 0]; EqQ[Add[Multiply[c, d], Multiply[b, e]], 0]; NeQ[Multiply[c, e], 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_1_4_r67	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_3_r55	all	EqQ[n2, Multiply[2, n]]; EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]; NeQ[Multiply[e1, e2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_3_3_r55	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_4_r104	all	EqQ[n2, Multiply[2, n]]; EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[d2, e1], Multiply[d1, e2]], 0]; NeQ[Multiply[e1, e2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_2_3_4_r104	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_4_r74	all	EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_4_r74	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_4_r75	all	EqQ[non2, Multiply[n, Power[2, -1]]]; EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Multiply[b1, b2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_4_r75	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_5_r45	all	EqQ[n2, Multiply[n, Power[2, -1]]]; EqQ[Add[Multiply[e2, f1], Multiply[e1, f2]], 0]; NeQ[Multiply[f1, f2], 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules. The base of the new integral must not be a constant.
+integration.rubi_1_1_3_5_r45	*	-	sufficient	sufficient	

@@ -724,6 +724,7 @@ BRANCH_CUTS = {
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p", _FIXED_POWER, (
             (21, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 4]], -1]]]"]),
             (24, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 2]], -1]]]"]),
+            (82, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p", _FIXED_POWER, (
             (47, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]"]),
@@ -745,6 +746,45 @@ BRANCH_CUTS = {
             (21, ["Add[1, Exp[Multiply[2, Add[d, Multiply[e, x]]]]]"]),
             (22, ["Add[1, Multiply[-1, Exp[Multiply[-2, Add[d, Multiply[e, x]]]]]]"]),
             (27, ["Cosh[Add[Multiply[d, Power[2, -1]], Multiply[Multiply[e, x], Power[2, -1]]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n", _NO_POWER, (
+            (9, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+        )),
+        ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m", _NO_POWER, (
+            (59, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p", _NO_POWER, (
+            (51, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q", _NO_POWER, (
+            (27, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 4]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q", _NO_POWER, (
+            (29, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 4]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p", _NO_POWER, (
+            (49, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r", _NO_POWER, (
+            (36, ["Add[Multiply[e1, e2], Multiply[Multiply[f1, f2], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p", _NO_POWER, (
+            (53, ["Add[Multiply[d, f], Multiply[Multiply[e, g], Power[x, 2]]]"]),
+            (54, ["Add[Multiply[d, f], Multiply[Multiply[e, g], Power[x, 2]]]"]),
+            (67, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (55, ["Add[Multiply[d1, d2], Multiply[Multiply[e1, e2], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (104, ["Add[Multiply[d1, d2], Multiply[Multiply[e1, e2], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q", _NO_POWER, (
+            (74, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, n]]]"]),
+            (75, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r", _NO_POWER, (
+            (45, ["Add[Multiply[e1, e2], Multiply[Multiply[f1, f2], Power[x, n]]]"]),
         )),
     ) for n, cuts in rules},
     # end of the locally constant factors

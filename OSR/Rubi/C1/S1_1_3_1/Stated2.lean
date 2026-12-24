@@ -201,27 +201,6 @@ def rule51 : CRule where
 /-- The heads `rule51` uses, with their registered meanings. -/
 noncomputable def rule51.heads : List OSR.HeadSem := [OSR.Heads.denominator]
 
-/-- RUBI 1.1.3.1 #49 -/
-def rule52 : CRule where
-  id := "integration.rubi_1_1_3_1_r49"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:49"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.pow (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n")))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.pow (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.pow (.app2 .add (.app2 .mul (.var "a1") (.var "a2")) (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.pow (.app2 .add (.app2 .mul (.var "a1") (.var "a2")) (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")))]
-  independent := ["a1", "b1", "n", "p", "a2", "b2"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
-    .nint (.var "p"),
-    .int (.fn "k" (.args [(.var "p")])),
-    .ne (.var "b1") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "b2") (.int 0)]
-  priority := 201009
-  description := "RUBI 1.1.3.1 #49"
-  provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:49" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#49"
-
-/-- The heads `rule52` uses, with their registered meanings. -/
-noncomputable def rule52.heads : List OSR.HeadSem := []
-
 /-- Rubi 4.17.3.0 1.1.3.1 #57 -/
 def rule57 : CRule where
   id := "integration.release4173_1_1_3_1_r57"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m:57"

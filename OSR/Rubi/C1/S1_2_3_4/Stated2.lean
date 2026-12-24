@@ -953,36 +953,6 @@ def rule114 : CRule where
 /-- The heads `rule114` uses, with their registered meanings. -/
 noncomputable def rule114.heads : List OSR.HeadSem := []
 
-/-- RUBI 1.2.3.4 #104 -/
-def rule116 : CRule where
-  id := "integration.rubi_1_2_3_4_r104"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:104"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.fn "m" (.args [(.var "x")]))) (.pow (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.pow (.var "x") (.var "non2")))) (.var "q"))) (.pow (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.pow (.var "x") (.var "non2")))) (.var "q"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "q")]))))) (.pow (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "q")])))))) (.pow (.pow (.app2 .add (.app2 .mul (.var "d1") (.var "d2")) (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "q")]))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.fn "m" (.args [(.var "x")]))) (.pow (.app2 .add (.app2 .mul (.var "d1") (.var "d2")) (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.var "x") (.var "n")))) (.var "q"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))))]
-  independent := ["f", "d1", "e1", "non2", "q", "d2", "e2", "a", "b", "n", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .eq (.var "non2") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
-    .eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int 0),
-    .int (.fn "k" (.args [(.var "q")])),
-    .ne (.var "f") (.int 0),
-    .ne (.var "d1") (.int 0),
-    .ne (.var "e1") (.int 0),
-    .ne (.var "non2") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "d2") (.int 0),
-    .ne (.var "e2") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
-  priority := 202923
-  description := "RUBI 1.2.3.4 #104"
-  provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:104" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#104"
-
-/-- The heads `rule116` uses, with their registered meanings. -/
-noncomputable def rule116.heads : List OSR.HeadSem := []
-
 /-- RUBI 1.2.3.4 #12 -/
 def listRule12 : CRule where
   id := "integration.rubi_1_2_3_4_r12"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:12"
