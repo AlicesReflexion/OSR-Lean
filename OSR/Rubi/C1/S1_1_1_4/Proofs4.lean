@@ -313,11 +313,6 @@ end OSR.Rubi.S1_1_1_4
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S1_1_1_4.listRule39_fractional_real : OSR.Rubi.S1_1_1_4.listRule39.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_4.rule41) rfl []
-    (by simp [OSR.Rubi.S1_1_1_4.listRule39, OSR.Rubi.S1_1_1_4.rule41]) (by simp)
-    OSR.Rubi.S1_1_1_4.rule41_fractional_real
-
 /-! ### Results that are linear combinations of integrals -/
 
 namespace OSR.Rubi.S1_1_1_4

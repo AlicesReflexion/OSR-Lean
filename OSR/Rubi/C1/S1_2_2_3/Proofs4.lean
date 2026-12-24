@@ -343,16 +343,6 @@ end OSR.Rubi.S1_2_2_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S1_2_2_3.rule95_fractional_complex : OSR.Rubi.S1_2_2_3.rule95.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_2_3.rule95_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_2_3.rule95, OSR.Rubi.S1_2_2_3.rule95_nondegenerate, OSR.Toolkit.r1223c95]) (by simp)
-    OSR.Rubi.S1_2_2_3.rule95_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_2_3.rule95_fractional_real : OSR.Rubi.S1_2_2_3.rule95.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_2_3.rule95_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_2_3.rule95, OSR.Rubi.S1_2_2_3.rule95_nondegenerate, OSR.Toolkit.r1223c95]) (by simp)
-    OSR.Rubi.S1_2_2_3.rule95_nondegenerate_fractional_real
-
 /-! ### Results that are linear combinations of integrals -/
 
 namespace OSR.Rubi.S1_2_2_3

@@ -250,11 +250,6 @@ theorem OSR.Rubi.S1_1_1_3.rule61_fractional_real : OSR.Rubi.S1_1_1_3.rule61.Hold
     (by simp [OSR.Rubi.S1_1_1_3.rule61, OSR.Rubi.S1_1_1_3.rule61_nondegenerate]) (by simp)
     OSR.Rubi.S1_1_1_3.rule61_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S1_1_1_3.rule70_fractional_real : OSR.Rubi.S1_1_1_3.rule70.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_1_3.listRule60) rfl []
-    (by simp [OSR.Rubi.S1_1_1_3.rule70, OSR.Rubi.S1_1_1_3.listRule60]) (by simp)
-    OSR.Rubi.S1_1_1_3.listRule60_fractional_real
-
 theorem OSR.Rubi.S1_1_1_3.listRule53_fractional_complex : OSR.Rubi.S1_1_1_3.listRule53.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_1_3.rule61_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_1_1_3.listRule53, OSR.Rubi.S1_1_1_3.rule61_nondegenerate, OSR.Rubi.S1_1_1_3.rule61]) (by simp)
