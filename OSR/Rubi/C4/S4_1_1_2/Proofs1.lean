@@ -589,7 +589,7 @@ theorem rubi4112r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hn2, hn1, he1⟩ := hcs
+  casesm* _ ∧ _
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (g * I.cos (e + f * x)) (p + (-2)) :=
@@ -640,6 +640,9 @@ theorem rubi4112r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hba_cs1 : cs1 ≠ 0 := by
     rintro rfl
     simp at hba0
+  have q1 : (p + -1) * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * sn1 = z2 at *
   generalize hw1 : 2 * m + p + 1 = w1 at *
   field_simp
@@ -933,7 +936,7 @@ theorem rubi4112r6_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hk1, hn2, hk2, hn1⟩ := hcs
+  casesm* _ ∧ _
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * I.sin (e + f * x)) (m + 1) :=
@@ -970,6 +973,9 @@ theorem rubi4112r6_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   have hba_cs1 : cs1 ≠ 0 := by
     rintro rfl
     simp at hba0
+  have q1 : m * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * sn1 = z2 at *
   generalize hw1 : 2 * m + p + 1 = w1 at *
   field_simp

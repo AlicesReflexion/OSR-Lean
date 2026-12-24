@@ -3898,7 +3898,7 @@ theorem rubi4122r49_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     AntiderivRecHoldsF I P "x" rule49.conditions
       rule49.body rule49.result
       rule49.integrals := by
-  intro env - t hF
+  intro env _ t hF
   simp [rule49, CondF, DefinedF, evalF, recEnv] at hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env
     "n" = n at *

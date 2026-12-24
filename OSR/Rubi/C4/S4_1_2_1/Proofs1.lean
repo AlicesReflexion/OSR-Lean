@@ -2570,7 +2570,7 @@ theorem rubi4121r11_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨hk1, hk2, hk3, hn1, hk4, hk5⟩ := hcs
+  casesm* _ ∧ _
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * I.sin (e + f * x)) (m + 1) :=
@@ -2597,6 +2597,15 @@ theorem rubi4121r11_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc3 := fc.sq (e + f * t)
   generalize I.sin (e + f * t) = sn1 at *
   generalize I.cos (e + f * t) = cs1 at *
+  have q1 : m * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : n * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q3 : n * (b * c + a * d) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz1 : a + b * sn1 = z1 at *
   generalize hz2 : c + d * sn1 = z2 at *
   generalize hw1 : 2 * m + 1 = w1 at *
@@ -2850,14 +2859,9 @@ theorem rubi4121r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   clear trig
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : m + 1 = w2 at *
-  · field_simp
-    subst hw1 hw2 hz1
-    clear hn1 hn2 hn3 hg1 hb10
-    grind
-  · field_simp
-    subst hw1 hw2 hz1
-    clear hn1 hn2 hn3 hg1 hb10
-    grind
+  field_simp
+  subst hw1 hw2 hz1
+  grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
   rubi4121r18_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives

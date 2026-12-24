@@ -3804,10 +3804,13 @@ theorem rubi4542r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn2, hn5, hn4⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine ((((((hco.const_mul _).mul (K.hasDerivAt_comp'
@@ -3821,17 +3824,15 @@ theorem rubi4542r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
   generalize hw1 : m + n + 1 = w1 at *
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hw1 hz2 hz4
+  grind
 
 theorem rule17_fractional_real : rule17.HoldsF .real :=
   rubi4542r17_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -4109,10 +4110,13 @@ theorem rubi4542r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn2, hn4, hn5⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine ((((((hco.const_mul _).mul (K.hasDerivAt_comp'
@@ -4126,17 +4130,15 @@ theorem rubi4542r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
   generalize hw1 : m + n + 1 = w1 at *
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hw1 hz2 hz4
+  grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
   rubi4542r18_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -4433,7 +4435,6 @@ theorem rubi4542r19Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize hw2 : m + 1 = w2 at *
   field_simp
   subst hw1 hw2 hz2
-  clear hn1 hn2 hn3 hn4 hn5 hg1 hb20
   grind
 
 theorem rule19_nondegenerate_fractional_real : rule19_nondegenerate.HoldsF .real :=
@@ -5245,11 +5246,14 @@ theorem rubi4542r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn5, hn1, hn3⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   have hb4p := hb4.mono fun x h => K.defined_add_one h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine (((((hco.const_mul _).mul (K.hasDerivAt_comp' (f := fun v => a + b * I.fn Op1.csc
@@ -5263,16 +5267,14 @@ theorem rubi4542r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * A * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hz2 hz4
+  grind
 
 theorem rule15_listRule15_fractional_real : rule15_listRule15.HoldsF .real :=
   rubi4542r15_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -5297,11 +5299,14 @@ theorem rubi4542r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn5, hn4, hn1⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   have hb4p := hb4.mono fun x h => K.defined_add_one h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine (((((hco.const_mul _).mul (K.hasDerivAt_comp' (f := fun v => a + b * I.fn Op1.csc
@@ -5315,16 +5320,14 @@ theorem rubi4542r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * A * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hz2 hz4
+  grind
 
 theorem rule16_listRule16_fractional_real : rule16_listRule16.HoldsF .real :=
   rubi4542r16_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear

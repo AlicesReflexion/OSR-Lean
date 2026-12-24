@@ -3203,7 +3203,9 @@ theorem rubi4142r11_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hb1, hb2⟩ := hF
-  obtain ⟨hk1, hn3, hk2, hn6, hn7, hn5⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb2p := hb2.mono fun x h => K.defined_add_one h
@@ -3221,18 +3223,20 @@ theorem rubi4142r11_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := trig.2.2 (e + f * t)
   generalize I.sin (e + f * t) = sn at *
   generalize I.cos (e + f * t) = cs at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : m * C * (b * c + a * d) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz1 : a + b * sn = z1 at *
   generalize hz2 : c + d * sn = z2 at *
   clear trig
   generalize hw1 : m + n + 2 = w1 at *
-  · field_simp
-    subst hw1 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hn7 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hn7 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hz1 hz2
+  linear_combination (-C*U*V*b*(a*d*n + a*d + b*c*m + b*d*m*sn + b*d*n*sn + b*d*sn)) * hsc +
+    (U*V*(c + d*sn)) * q1 + (-U*V*sn*(a + b*sn)) * q2
 
 theorem rule11_fractional_real : rule11.HoldsF .real :=
   rubi4142r11_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -3330,7 +3334,9 @@ theorem rubi4142r12_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hb1, hb2⟩ := hF
-  obtain ⟨hk1, hk2, hn3, hn7, hn6, hn5⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb2p := hb2.mono fun x h => K.defined_add_one h
@@ -3348,18 +3354,20 @@ theorem rubi4142r12_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := trig.2.2 (e + f * t)
   generalize I.sin (e + f * t) = sn at *
   generalize I.cos (e + f * t) = cs at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : m * C * (b * c + a * d) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz1 : a + b * sn = z1 at *
   generalize hz2 : c + d * sn = z2 at *
   clear trig
   generalize hw1 : m + n + 2 = w1 at *
-  · field_simp
-    subst hw1 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hn7 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hn7 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hz1 hz2
+  linear_combination (-C*U*V*b*(a*d*n + a*d + b*c*m + b*d*m*sn + b*d*n*sn + b*d*sn)) * hsc +
+    (U*V*(c + d*sn)) * q1 + (-U*V*sn*(a + b*sn)) * q2
 
 theorem rule12_fractional_real : rule12.HoldsF .real :=
   rubi4142r12_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -3567,7 +3575,9 @@ theorem rubi4142r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hb1, hb2⟩ := hF
-  obtain ⟨hn6, hn5, hn3, hn4, he1⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb2p := hb2.mono fun x h => K.defined_add_one h
@@ -3586,21 +3596,19 @@ theorem rubi4142r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := trig.2.2 (e + f * t)
   generalize I.sin (e + f * t) = sn at *
   generalize I.cos (e + f * t) = cs at *
+  have q1 : m * (c ^ 2 * C + -(B * c * d) + A * d ^ 2) * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz1 : a + b * sn = z1 at *
   generalize hz2 : c + d * sn = z2 at *
   clear trig
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : c ^ 2 + -d ^ 2 = w2 at *
   generalize hw3 : n + 1 = w3 at *
-  obtain rfl | rfl := sq_eq_sq_iff_eq_or_eq_neg.1 (add_neg_eq_zero.1 he1)
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hw2 hw3 hz1 hz2
+  linear_combination (-U*V*b*(A*d^2 - B*c*d + C*c^2)*(a*d*n + a*d + b*c*m + b*d*m*sn + b*d*n*sn +
+    b*d*sn)) * hsc + (U*V*(c + d*sn)) * q1
 
 theorem rule15_fractional_real : rule15.HoldsF .real :=
   rubi4142r15_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -4163,7 +4171,9 @@ theorem rubi4142r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hb1, hb2⟩ := hF
-  obtain ⟨hk1, hk2, hn4, hn6, hn3, hn5, hk3⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb2p := hb2.mono fun x h => K.defined_add_one h
@@ -4182,20 +4192,22 @@ theorem rubi4142r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := trig.2.2 (e + f * t)
   generalize I.sin (e + f * t) = sn at *
   generalize I.cos (e + f * t) = cs at *
+  have q1 : m * A * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : m * c * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz1 : a + b * sn = z1 at *
   generalize hz2 : c + d * sn = z2 at *
   clear trig
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : c ^ 2 + -d ^ 2 = w2 at *
   generalize hw3 : n + 1 = w3 at *
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hw2 hw3 hz1 hz2
+  linear_combination (-U*V*b*(A*d^2 + C*c^2)*(a*d*n + a*d + b*c*m + b*d*m*sn + b*d*n*sn +
+    b*d*sn)) * hsc + (U*V*d^2*(c + d*sn)) * q1 + (C*U*V*c*(c + d*sn)) * q2
 
 theorem rule16_fractional_real : rule16.HoldsF .real :=
   rubi4142r16_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -4769,14 +4781,9 @@ theorem rubi4142r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : c ^ 2 + -d ^ 2 = w2 at *
   generalize hw3 : m + n + 2 = w3 at *
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hw2 hw3 hz1 hz2
+  grind
 
 theorem rule17_fractional_real : rule17.HoldsF .real :=
   rubi4142r17_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -4863,7 +4870,9 @@ theorem rubi4142r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hb1, hb2⟩ := hF
-  obtain ⟨hk1, hn5, hn4, hk2, hn6⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb2p := hb2.mono fun x h => K.defined_add_one h
@@ -4882,20 +4891,18 @@ theorem rubi4142r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := trig.2.2 (e + f * t)
   generalize I.sin (e + f * t) = sn at *
   generalize I.cos (e + f * t) = cs at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz1 : a + b * sn = z1 at *
   generalize hz2 : c + d * sn = z2 at *
   clear trig
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : c ^ 2 + -d ^ 2 = w2 at *
   generalize hw3 : m + n + 2 = w3 at *
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hn6 hg1 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hw2 hw3 hz1 hz2
+  grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
   rubi4142r18_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives

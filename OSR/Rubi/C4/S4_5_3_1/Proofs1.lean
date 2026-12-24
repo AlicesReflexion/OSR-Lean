@@ -1891,14 +1891,9 @@ theorem rubi4531r6_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   generalize hw1 : A * b + -(a * B) = w1 at *
   generalize hw2 : a * B * m + A * b * (m + 1) = w2 at *
   generalize hw3 : m + 1 = w3 at *
-  · field_simp
-    subst hw1 hw2 hw3 hz2
-    clear hn1 hn2 hn3 hn4 hg1 hb20
-    grind
-  · field_simp
-    subst hw1 hw2 hw3 hz2
-    clear hn1 hn2 hn3 hn4 hg1 hb20
-    grind
+  field_simp
+  subst hw1 hw2 hw3 hz2
+  grind
 
 theorem rule6_fractional_real : rule6.HoldsF .real :=
   rubi4531r6_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -2397,13 +2392,16 @@ theorem rubi4531r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hk2, hk3, hn2, hn3⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   have hb4p := hb4.mono fun x h => K.defined_add_one h
   have hg1 : ¬b = 0 := by grind
   have hg2 : ¬d = 0 := by grind
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine (((((hco.const_mul _).mul (K.hasDerivAt_comp' (f := fun v => a + b * I.fn Op1.csc
@@ -2417,17 +2415,18 @@ theorem rubi4531r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * A * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : A * (m + n + 1) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
   generalize hw1 : A * b + -(a * B) = w1 at *
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hg1 hg2 hb20 hb40
-    grind
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hg1 hg2 hb20 hb40
-    grind
+  field_simp
+  subst hw1 hz2 hz4
+  grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
   rubi4531r18_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -2606,11 +2605,14 @@ theorem rubi4531r23_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hn5, hn2, he1⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   have hb2m := hb2.mono fun x h => K.defined_add_neg_one h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine ((((((hco.const_mul _).mul (K.hasDerivAt_comp'
@@ -2625,19 +2627,16 @@ theorem rubi4531r23_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : B * (m + -1) * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
   generalize hw1 : A * b + -(a * B) = w1 at *
   generalize hw2 : m + n = w2 at *
-  obtain rfl | rfl := sq_eq_sq_iff_eq_or_eq_neg.1 (add_neg_eq_zero.1 he1)
-  · field_simp
-    subst hw1 hw2 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hw1 hw2 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hw1 hw2 hz2 hz4
+  grind
 
 theorem rule23_fractional_real : rule23.HoldsF .real :=
   rubi4531r23_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear

@@ -2061,9 +2061,14 @@ theorem rubi4141r5_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   generalize env "A" = A, env "C" = C, env "b" = b, env "e" = e, env "f" = f, env "m" = m at *
   simp only [K.pow_two, K.pow_neg_one] at *
   have hb1 := hF
-  obtain ⟨hn2, hn3⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb1p := hb1.mono fun x h => K.defined_add_one h
+  have hd0 : b ≠ 0 := by
+    rintro rfl
+    exact hb10 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   have hs := Toolkit.hasDerivAt_interp_sin_linear trig e f t
   have hc := Toolkit.hasDerivAt_interp_cos_linear trig e f t
@@ -2080,7 +2085,6 @@ theorem rubi4141r5_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   generalize hw1 : m + 2 = w1 at *
   field_simp
   subst hw1 hz1
-  clear hn2 hn3 hb10
   grind
 
 theorem rule5_fractional_real : rule5.HoldsF .real :=

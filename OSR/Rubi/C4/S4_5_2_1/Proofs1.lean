@@ -1210,7 +1210,8 @@ theorem rubi4521r2_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K 
   simp [rule2, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "m" = m, env "n" = n at *
-  obtain ⟨hk1, hk2, hk3, hk4, hk5⟩ := hcs
+  obtain ⟨q1, q2, M, hM⟩ := hcs
+  have hM := (I.toInt?_eq _ _).1 hM
   subst hM
   obtain ⟨⟨h4, h1⟩, -, h2⟩ := hF
   have h3 : ∀ᶠ x in 𝓝 t, I.sin (e + f * x) ≠ 0 := h4.mono fun x h => fc.csc_ne _ h
@@ -1250,9 +1251,11 @@ theorem rubi4521r2_holdsF [CharZero 𝕜] (I : Interp 𝕜) (P : PowerExt I) (K 
   have v0 := hv.self_of_nhds
   have b1 := K.ne_zero _ _ h1.self_of_nhds
   have b2 := K.ne_zero _ _ h2.self_of_nhds
+  have e2 := congrArg (· ^ M) (e1 t h3.self_of_nhds)
   simp only [mul_zpow] at e2
   rw [K.pow_eq (-M) b2 (show n + -(M : 𝕜) = n + ((-M : ℤ) : 𝕜) by push_cast; ring), zpow_neg,
     zpow_mul]
+  have b3 := zpow_ne_zero M b2
   field_simp
   first
     | linear_combination -P.pow (c + d * I.fn .csc (e + f * t)) n * e2

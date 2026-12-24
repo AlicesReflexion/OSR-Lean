@@ -1683,14 +1683,9 @@ theorem rubi4121r26_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize hz1 : a + b * sn = z1 at *
   clear trig
   generalize hw1 : m + 2 = w1 at *
-  · field_simp
-    subst hw1 hz1
-    clear hn1 hn2 hn3 hb10
-    grind
-  · field_simp
-    subst hw1 hz1
-    clear hn1 hn2 hn3 hb10
-    grind
+  field_simp
+  subst hw1 hz1
+  grind
 
 theorem rule26_fractional_real : rule26.HoldsF .real :=
   rubi4121r26_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -1918,7 +1913,9 @@ theorem rubi4121r28_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "m" = m at *
   simp only [K.pow_two, K.pow_neg_one] at *
   have hb1 := hF
-  obtain ⟨hn3, hn2, hn4⟩ := hcs
+  revert trig
+  casesm* _ ∧ _
+  intro trig
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb1p := hb1.mono fun x h => K.defined_add_one h
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
@@ -1937,14 +1934,9 @@ theorem rubi4121r28_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   clear trig
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : m + 2 = w2 at *
-  · field_simp
-    subst hw1 hw2 hz1
-    clear hn1 hn2 hn3 hn4 hb10
-    grind
-  · field_simp
-    subst hw1 hw2 hz1
-    clear hn1 hn2 hn3 hn4 hb10
-    grind
+  field_simp
+  subst hw1 hw2 hz1
+  grind
 
 theorem rule28_fractional_real : rule28.HoldsF .real :=
   rubi4121r28_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives
@@ -2213,15 +2205,9 @@ theorem rubi4121r30_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize hw1 : b * c + -(a * d) = w1 at *
   generalize hw2 : c ^ 2 + -d ^ 2 = w2 at *
   generalize hw3 : m + n = w3 at *
-  obtain rfl | rfl := sq_eq_sq_iff_eq_or_eq_neg.1 (add_neg_eq_zero.1 he1)
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hb10 hb20
-    grind
-  · field_simp
-    subst hw1 hw2 hw3 hz1 hz2
-    clear hn1 hn2 hn3 hn4 hn5 hb10 hb20
-    grind
+  field_simp
+  subst hw1 hw2 hw3 hz1 hz2
+  grind
 
 theorem rule30_fractional_real : rule30.HoldsF .real :=
   rubi4121r30_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_trig_derivatives

@@ -2062,14 +2062,9 @@ theorem rubi4541r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   generalize I.fn .cot (e + f * t) = kn at *
   generalize hz2 : a + b * cn = z2 at *
   generalize hw1 : m + 1 = w1 at *
-  · field_simp
-    subst hw1 hz2
-    clear hn1 hn2 hn3 hn4 hb20
-    grind
-  · field_simp
-    subst hw1 hz2
-    clear hn1 hn2 hn3 hn4 hb20
-    grind
+  field_simp
+  subst hw1 hz2
+  grind
 
 theorem rule14_fractional_real : rule14.HoldsF .real :=
   rubi4541r14_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -2216,7 +2211,7 @@ theorem rubi4541r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "m" = m at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨hb1, hb2⟩, hb3⟩ := hF
-  obtain ⟨hk1, hn3, hn4, hn1⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
@@ -2229,16 +2224,14 @@ theorem rubi4541r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hw1 : m + 1 = w1 at *
-  · field_simp
-    subst hw1 hz2
-    clear hn1 hn2 hn3 hn4 hb20
-    grind
-  · field_simp
-    subst hw1 hz2
-    clear hn1 hn2 hn3 hn4 hb20
-    grind
+  field_simp
+  subst hw1 hz2
+  grind
 
 theorem rule15_fractional_real : rule15.HoldsF .real :=
   rubi4541r15_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -2403,7 +2396,6 @@ theorem rubi4541r16Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize hw2 : m + 1 = w2 at *
   field_simp
   subst hw1 hw2 hz2
-  clear hn1 hn2 hn3 hb20
   grind
 
 theorem rule16_nondegenerate_fractional_real : rule16_nondegenerate.HoldsF .real :=
