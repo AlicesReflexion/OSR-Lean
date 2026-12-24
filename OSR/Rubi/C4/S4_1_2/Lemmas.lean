@@ -15,7 +15,7 @@ public import OSR.Toolkit.Sine
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1.2: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1.2: the product `√(a + b sin) √(c + d sin)` where the radicands are proportional to conjugates -/
 
 namespace OSR.Rubi.S4_1_2
 

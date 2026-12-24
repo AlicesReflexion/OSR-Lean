@@ -12,12 +12,4 @@ noncomputable section
 
 namespace OSR.Toolkit
 
-section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
-
-def param (m n : ℤ) : String → ℝ
-  | "m" => m | "n" => n | _ => 1
-
-end
-
 end OSR.Toolkit

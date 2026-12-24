@@ -33,6 +33,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.ErrorFunctions
 public import OSR.Toolkit.Hypergeometric2F1Calc
 public import OSR.Toolkit.BranchCuts
 public import OSR.Calculus
@@ -8,6 +7,7 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_2_3.Stated5
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SquareRootCalc
 
 @[expose] public section
 noncomputable section

@@ -7,7 +7,7 @@ public import OSR.SymDeriv
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the inverse trigonometric sections. -/
+/-! # Inverse sine and cosine over ℝ as other inverse functions -/
 
 namespace OSR.NextInv
 

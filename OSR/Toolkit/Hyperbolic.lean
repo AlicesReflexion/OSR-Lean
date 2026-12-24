@@ -11,7 +11,7 @@ public import OSR.Toolkit.TrinomialSupport
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the hyperbolic sections. -/
+/-! # Derivatives of the hyperbolic functions -/
 
 namespace OSR.Toolkit
 

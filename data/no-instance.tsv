@@ -76,6 +76,7 @@ integration.rubi_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0
 integration.release4173_4_3_2_1_r37	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r37_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r38	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.release4173_4_3_2_1_r38_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r39	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r39_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
 integration.release4173_4_3_2_1_r40	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
@@ -117,6 +118,7 @@ integration.source_4_3_10_r9	real	The conditions say a^2 + b^2 = 0, so a = b = 0
 integration.source_4_3_10_r9_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_4_3_10_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.source_4_3_10_r11	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.source_4_3_10_r11_off_cut	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_4_3_10_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_10_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_10_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.

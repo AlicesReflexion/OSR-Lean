@@ -47,6 +47,33 @@ def excluded : CRule where
   description := "excluded points test"
   provenance := Helpers.migrated "excluded-points-test"
 
+/-- `∫ 1 dx = x`, stated over ℝ only where `x x > 0`: the point `0` is left out, and
+`offCutThin_offCutThin_real` proves that this is no interval. -/
+def offCutThin : CRule where
+  id := "test.off_cut_thin"
+  shape := .antideriv
+  x := "x"
+  body := .int 1
+  result := .var "x"
+  offCutReal := [.app2 .mul (.var "x") (.var "x")]
+  priority := 0
+  description := "branch cuts test"
+  provenance := Helpers.migrated "branch-cuts-test"
+def offCutThin.heads : List HeadSem := []
+
+/-- The same where `x > 0`: an interval is left out, and the rule is proved on part of the domain. -/
+def offCutHalf : CRule :=
+  { offCutThin with id := "test.off_cut_half", offCutReal := [.var "x"] }
+def offCutHalf.heads : List HeadSem := []
+
+/-- `offCutHalfWrong_offCutThin_real` says only that some interval is left. -/
+def offCutHalfWrong : CRule := { offCutHalf with id := "test.off_cut_half_wrong" }
+def offCutHalfWrong.heads : List HeadSem := []
+
+/-- `offCutUnproved_offCutThin_real` goes with no proof of the rule. -/
+def offCutUnproved : CRule := { offCutThin with id := "test.off_cut_unproved" }
+def offCutUnproved.heads : List HeadSem := []
+
 end OSRTest.Discovery.Fix
 
 -- The fixture rules pass the exporter's checks of a rule's value.

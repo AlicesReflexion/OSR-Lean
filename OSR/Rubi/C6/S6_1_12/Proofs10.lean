@@ -3,9 +3,9 @@ module
 public import OSR.Rubi.C6.S6_1_12.Stated4
 public import OSR.Rubi.C8.S8_5.Lemmas
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section

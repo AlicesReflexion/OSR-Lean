@@ -8,12 +8,12 @@ public import OSR.Rubi.C8.S8_6.Stated2
 public import OSR.Rubi.C8.S8_6.Stated4
 public import OSR.Toolkit.BranchCutBody
 public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.ExcludedArguments
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section

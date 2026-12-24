@@ -1,5 +1,6 @@
 import OSR.Export
 import OSR.HeadSemantics
+import OSR.Toolkit.OffCutThin
 import OSR.Registry
 
 /-!
@@ -15,9 +16,10 @@ The exporter (`scripts/Export.lean`) no longer reads hand-written catalogue list
 | `<decl>_fractional_real` / `_complex` | `OSR.Calculus.CRule.HoldsF <decl> <domain>` |
 | `<decl>_v2_real` / `_complex` | `OSR.Calculus.CRule.HoldsX <decl>.heads <decl> <domain>` |
 | `<decl>_v2fractional_real` / `_complex` | `OSR.Calculus.CRule.HoldsFX <decl>.heads <decl> <domain>` |
+| `<decl>_offCutThin_real` | `OSR.Calculus.CRule.OffCutThinReal <decl>.heads <decl>`: what the rule leaves out over ℝ contains no interval |
 | `<decl>[_fractional|_v2|_v2fractional]_counterexample_<d>` | the negation (`Not …`) |
 
-The candidates are these sixteen names together with the row's `theorems` column (every name
+The candidates of a proof are the sixteen names of the other rows together with the row's `theorems` column (every name
 listed there must be one of them).  For each candidate that exists:
 
 1. it is a theorem whose type is *exactly* the expression above (a correctly named theorem with
@@ -32,6 +34,9 @@ listed there must be one of them).  For each candidate that exists:
    counterexample: those statements are vacuous (or meaningless) under the v1 interpretation;
 6. the head list `<decl>.heads` names exactly the rule's head symbols;
 7. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`).
+
+`<decl>_offCutThin_real` is not a proof of the rule and goes with one: checks 1 to 3 hold for it too, and
+the rule needs a `HoldsFX` proof over ℝ and branch cuts there.
 
 A candidate that does not exist is unproved.  The rule declaration must evaluate to a `CRule`
 whose `id` is the row's `id`.
@@ -248,6 +253,8 @@ structure Discovered where
   found : Array Found
   /-- The domains where one of the rule's heads has no meaning. -/
   headless : List Domain := []
+  /-- Whether `<decl>_offCutThin_real` exists. -/
+  offCutThin : Bool := false
   deriving Inhabited
 
 /-- The mapping assurance of a rule, `syms` being its symbols that count.  Head symbols have their
@@ -303,25 +310,30 @@ def isProofsModule (env : Environment) (main m : Name) : Bool := Id.run do
 def strip (s : String) : String :=
   String.ofList ((s.toList.dropWhile Char.isWhitespace).reverse.dropWhile Char.isWhitespace).reverse
 
-/-- The checks of an existing candidate that need no type comparison and no axiom traversal
-(cheap: the incremental export runs them on every row every time): it is a theorem, not a v1
-statement of a rule that is not v1, in the row's proofs module, and a counterexample has a
-docstring.  Returns the found theorem with no axioms yet. -/
-def locateCandidate (row : Row) (isV1 : Bool) (c : Claim) (thm : Name) : MetaM Found := do
+/-- An existing theorem of the row, in its proofs module. -/
+def checkPlace (row : Row) (thm : Name) : MetaM Unit := do
   let env ← getEnv
   let some info := env.find? thm | throwError "{row.id}: {thm} does not exist"
   unless info matches .thmInfo _ do
     throwError "{row.id}: {thm} is not a theorem"
-  if !isV1 && (c.kind == .holds || c.kind == .holdsF) then
-    throwError "{row.id}: {thm} states {c.kind.statementConst} of a rule that is not v1 \
-      (CRule.isV1 = false); state it with {if c.kind == .holds then "HoldsX" else "HoldsFX"} \
-      (`{candidateName row.ruleDecl { c with kind := if c.kind == .holds then .holdsX else .holdsFX }}`)"
   match moduleOf env thm with
   | some m =>
     unless isProofsModule env row.proofsModule m do
       throwError "{row.id}: {thm} is declared in {m}; the proofs of this rule must be in {row.proofsModule}"
   | none =>
     throwError "{row.id}: {thm} is not declared in an imported module; it must be in {row.proofsModule}"
+
+/-- The checks of an existing candidate that need no type comparison and no axiom traversal
+(cheap: the incremental export runs them on every row every time): it is a theorem, not a v1
+statement of a rule that is not v1, in the row's proofs module, and a counterexample has a
+docstring.  Returns the found theorem with no axioms yet. -/
+def locateCandidate (row : Row) (isV1 : Bool) (c : Claim) (thm : Name) : MetaM Found := do
+  let env ← getEnv
+  checkPlace row thm
+  if !isV1 && (c.kind == .holds || c.kind == .holdsF) then
+    throwError "{row.id}: {thm} states {c.kind.statementConst} of a rule that is not v1 \
+      (CRule.isV1 = false); state it with {if c.kind == .holds then "HoldsX" else "HoldsFX"} \
+      (`{candidateName row.ruleDecl { c with kind := if c.kind == .holds then .holdsX else .holdsFX }}`)"
   let mut finding := none
   if c.refuted then
     let doc := strip ((← findDocString? env thm).getD "")
@@ -331,18 +343,29 @@ def locateCandidate (row : Row) (isV1 : Bool) (c : Claim) (thm : Name) : MetaM F
     finding := some doc
   return { claim := c, thm, axioms := [], finding }
 
-/-- The remaining checks of a located theorem: its type is exactly the claim's statement and it
-uses the standard axioms only.  Returns it with its axioms. -/
-def checkFound (row : Row) (f : Found) : MetaM Found := do
-  let some info := (← getEnv).find? f.thm | throwError "{row.id}: {f.thm} does not exist"
-  let expected := expectedType row.ruleDecl f.claim
+/-- The theorem `thm` has exactly the type `expected` and uses the standard axioms only.  Returns its
+axioms. -/
+def checkTheorem (row : Row) (thm : Name) (expected : Lean.Expr) : MetaM (List Name) := do
+  let some info := (← getEnv).find? thm | throwError "{row.id}: {thm} does not exist"
   unless info.type == expected do
-    throwError "{row.id}: {f.thm} has type{indentExpr info.type}\nexpected exactly{indentExpr expected}"
-  let axioms := (← collectAxioms f.thm).toList.mergeSort (·.toString ≤ ·.toString)
+    throwError "{row.id}: {thm} has type{indentExpr info.type}\nexpected exactly{indentExpr expected}"
+  let axioms := (← collectAxioms thm).toList.mergeSort (·.toString ≤ ·.toString)
   let forbidden := axioms.filter (· ∉ standardAxioms)
   unless forbidden.isEmpty do
-    throwError "{row.id}: {f.thm} depends on forbidden axioms {forbidden}"
-  return { f with axioms }
+    throwError "{row.id}: {thm} depends on forbidden axioms {forbidden}"
+  return axioms
+
+/-- The remaining checks of a located theorem: its type is exactly the claim's statement and it
+uses the standard axioms only.  Returns it with its axioms. -/
+def checkFound (row : Row) (f : Found) : MetaM Found :=
+  return { f with axioms := ← checkTheorem row f.thm (expectedType row.ruleDecl f.claim) }
+
+/-- The name of the theorem that a rule leaves out no interval over ℝ. -/
+def offCutThinName (decl : Name) : Name := .str decl.getPrefix s!"{decl.getString!}_offCutThin_real"
+
+/-- Its type. -/
+def offCutThinType (decl : Name) : Lean.Expr :=
+  mkApp2 (mkConst ``OSR.Calculus.CRule.OffCutThinReal) (mkConst (decl ++ `heads)) (mkConst decl)
 
 /-- The domains where one of the rule's heads (`<decl>.heads`) has no meaning.  The list must name
 exactly the rule's head symbols. -/
@@ -401,11 +424,19 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
         throwError "{row.id}: both {p.thm} and its negation {f.thm}"
     if row.noInstance.contains f.claim.domain then
       throwError "{row.id}: {f.thm} is vacuous: the rule has no instance over that domain (data/no-instance.tsv)"
-  return { row, rule, found, headless := ← headlessDomains row rule }
+  let thin := offCutThinName row.ruleDecl
+  let offCutThin := env.contains thin
+  if offCutThin then
+    checkPlace row thin
+    unless !rule.offCutReal.isEmpty && found.any (·.claim == ⟨.holdsFX, false, .real⟩) do
+      throwError "{row.id}: {thin} needs a HoldsFX proof over ℝ and branch cuts there"
+  return { row, rule, found, headless := ← headlessDomains row rule, offCutThin }
 
 /-- Discover and audit the proofs of one row (see the module docstring). -/
 unsafe def discoverRow (row : Row) : MetaM Discovered := do
   let d ← locateRow row
+  if d.offCutThin then
+    let _ ← checkTheorem row (offCutThinName row.ruleDecl) (offCutThinType row.ruleDecl)
   return { d with found := ← d.found.mapM (checkFound row) }
 
 end OSRExport.Discovery

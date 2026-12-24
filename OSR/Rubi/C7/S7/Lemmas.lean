@@ -20,7 +20,7 @@ public import OSR.Toolkit.InverseHyperbolic
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 7: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 7: linear arguments, and canceling a factor -/
 
 namespace OSR.Rubi.S7
 

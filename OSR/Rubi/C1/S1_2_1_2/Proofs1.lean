@@ -35,6 +35,7 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Rubi.C1.S1_2_1_2.RuleLemmas
 
 @[expose] public section
 noncomputable section

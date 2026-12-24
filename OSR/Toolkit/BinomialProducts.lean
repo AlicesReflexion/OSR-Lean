@@ -21,19 +21,14 @@ public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 public import Mathlib.Tactic
 public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Rubi.C1.S1_1_1_1.Stated
-public import OSR.Rubi.C1.S1_1_2_2.Stated
-public import OSR.Rubi.C1.S1_1_2_4.Stated
-public import OSR.Rubi.C1.S1_1_2_5.Stated
-public import OSR.Rubi.C1.S1_1_2_7.Stated
-public import OSR.Rubi.C1.S1_1_2_9.Stated
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.General
+public import OSR.Rubi.Stated.Common
 
 @[expose] public section
 noncomputable section
 
-/-! Lemmas shared by the proofs of the binomial products sections. -/
+/-! # Products of powers of `a + b x^n`: recurrences, proportional factors, and corrected rules -/
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false
@@ -1198,49 +1193,6 @@ def r1131c35 : CRule where
 end
 
 section
-open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-variable [CharZero K]
-
-theorem r1124c2_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_4.rule2.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_4.rule2.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_4.rule2.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_4.rule2.result := by
-  let env (s:String) : K := if s="d" ∨ s="p" then (-1:K) else 1
-  refine ⟨env,2,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_4.rule2,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    have v (z:K) : ContinuousAt (fun w:K => 1+-1*w^2) z := by fun_prop
-    have H := (v 2).tendsto.eventually (eventually_ne_nhds (show (1+ -1*(2:K)^2)≠0 by norm_num))
-    have P := (show ContinuousAt (fun w:K => 1+w^2) 2 by fun_prop).tendsto.eventually (eventually_ne_nhds (show (1+(2:K)^2)≠0 by norm_num))
-    filter_upwards [H,P,eventually_ne_nhds (show (2:K)≠0 by norm_num)] with z hz hp nz
-    norm_num at hz hp
-    norm_num [Rubi.S1_1_2_4.rule2,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,hz,hp,nz]
-  · norm_num [Rubi.S1_1_2_4.rule2,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_4.rule2,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
-theorem r1124c3_failure (I : Interp K) : ∃ (env : String → K) (t:K),
-    (∀ g∈Rubi.S1_1_2_4.rule3.conditions, g.Holds I env) ∧
-    (∀ᶠ z in 𝓝 t, Defined I (Function.update env "x" z) Rubi.S1_1_2_4.rule3.body) ∧
-    eval I (Function.update env "x" t) Rubi.S1_1_2_4.rule3.body≠0 ∧
-    ¬Defined I (Function.update env "x" t) Rubi.S1_1_2_4.rule3.result := by
-  let env (s:String) : K := if s="d" ∨ s="m" ∨ s="p" then (-1:K) else 1
-  refine ⟨env,2,?_,?_,?_,?_⟩
-  · norm_num [Rubi.S1_1_2_4.rule3,env,Cond.Holds,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  ·
-    have v (z:K) : ContinuousAt (fun w:K => 1+-1*w^2) z := by fun_prop
-    have H := (v 2).tendsto.eventually (eventually_ne_nhds (show (1+ -1*(2:K)^2)≠0 by norm_num))
-    have P := (show ContinuousAt (fun w:K => 1+w^2) 2 by fun_prop).tendsto.eventually (eventually_ne_nhds (show (1+(2:K)^2)≠0 by norm_num))
-    filter_upwards [H,P,eventually_ne_nhds (show (2:K)≠0 by norm_num)] with z hz hp nz
-    norm_num at hz hp
-    norm_num [Rubi.S1_1_2_4.rule3,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p,hz,hp,nz]
-  · norm_num [Rubi.S1_1_2_4.rule3,env,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-  · norm_num [Rubi.S1_1_2_4.rule3,env,Defined,eval,cast5n,toInt_neg_four,toInt_neg_three,toInt_neg_two,toInt_neg_one,toInt_zero,toInt_one,toInt_two,toInt_three,toInt_four,cast5p,cast6p,cast7p]
-
-end
-
-section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
 open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
@@ -1399,52 +1351,6 @@ open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem mx : ("m" : String) ≠ "x" := by decide
-
-/-- `∫ x^m = x^(m+1)/(m+1)` for `m ≠ -1`, in any interpretation.  The
-integrand is defined only where `m` takes an integer value. -/
-theorem power_holds (I : Interp 𝕜) :
-    AntiderivHoldsUnder I "x" Rubi.S1_1_1_1.listRule2.conditions Rubi.S1_1_1_1.listRule2.body Rubi.S1_1_1_1.listRule2.result := by
-  intro env hc t hF
-  have hm : env "m" ≠ -1 := by
-    have h := hc (Statements.Helpers.neMinusOne "m") (by simp [Rubi.S1_1_1_1.listRule2])
-    simpa [Cond.Holds, Defined, eval] using h
-  rcases hk : I.toInt? (env "m") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [Rubi.S1_1_1_1.listRule2, Defined, eval, mx, hk] at h
-  have hmk : env "m" = (k : 𝕜) := (I.toInt?_eq _ _).1 hk
-  have hk1 : I.toInt? (env "m" + 1) = some (k + 1) :=
-    (I.toInt?_eq _ _).2 (by rw [hmk]; push_cast; ring)
-  have hm1 : env "m" + 1 ≠ 0 := fun h => hm (by linear_combination h)
-  have hD : ∀ w, Defined I (Function.update env "x" w) Rubi.S1_1_1_1.listRule2.body ↔ (k < 0 → w ≠ 0) := by
-    intro w
-    simp [Rubi.S1_1_1_1.listRule2, Defined, eval, mx, hk]
-  have hDG : ∀ w, Defined I (Function.update env "x" w) Rubi.S1_1_1_1.listRule2.result ↔
-      (k + 1 < 0 → w ≠ 0) := by
-    intro w
-    simp [Rubi.S1_1_1_1.listRule2, Defined, eval, mx, hk1, toInt_neg_one, hm1]
-  have hE : ∀ w, eval I (Function.update env "x" w) Rubi.S1_1_1_1.listRule2.result =
-      w ^ (k + 1) * (env "m" + 1)⁻¹ := by
-    intro w
-    simp [Rubi.S1_1_1_1.listRule2, eval, mx, hk1, toInt_neg_one]
-  have hEF : eval I (Function.update env "x" t) Rubi.S1_1_1_1.listRule2.body = t ^ k := by
-    simp [Rubi.S1_1_1_1.listRule2, eval, mx, hk]
-  have ht := (hD t).1 hF.self_of_nhds
-  refine ⟨?_, ?_⟩
-  · filter_upwards [hF] with w hw
-    exact (hDG w).2 fun h => (hD w).1 hw (by omega)
-  · have hne : t ≠ 0 ∨ 0 ≤ k + 1 := by
-      by_cases h : k + 1 < 0
-      · exact Or.inl (ht (by omega))
-      · exact Or.inr (by omega)
-    have hfun : (fun w => eval I (Function.update env "x" w) Rubi.S1_1_1_1.listRule2.result) =
-        fun w => w ^ (k + 1) * (env "m" + 1)⁻¹ := funext hE
-    rw [hEF, hfun]
-    refine ((hasDerivAt_zpow (k + 1) t hne).mul_const _).congr_deriv ?_
-    have h0 : (k : 𝕜) + 1 ≠ 0 := by rw [← hmk]; exact hm1
-    rw [add_sub_cancel_right, hmk]
-    push_cast
-    rw [mul_comm ((k : 𝕜) + 1) (t ^ k), mul_inv_cancel_right₀ h0]
 
 end
 

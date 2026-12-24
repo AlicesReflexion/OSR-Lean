@@ -1,7 +1,6 @@
 module
 
 public import OSR.ComplexArctan
-public import OSR.Heads.ImaginaryUnit
 public import OSR.Toolkit.HalfAngles
 public import OSR.Toolkit.PolyLogArcs
 

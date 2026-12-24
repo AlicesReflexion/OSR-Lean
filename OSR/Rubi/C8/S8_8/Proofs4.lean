@@ -2,11 +2,11 @@ module
 
 public import OSR.Rubi.C8.S8_8.Stated
 public import OSR.Toolkit.MathlibImports
-public import OSR.Rubi.C8.S8_8.Lemmas
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.BranchCutPoints
 public import OSR.Toolkit.ExcludedPoints
+public import OSR.Toolkit.BranchCutPolyLog
 
 @[expose] public section
 noncomputable section

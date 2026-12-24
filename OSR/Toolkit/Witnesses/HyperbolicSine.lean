@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.C6.S6_1_11.Proofs
 public import OSR.Rubi.C6.S6_1_12.Proofs2
-public import OSR.Toolkit.Witnesses.General
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

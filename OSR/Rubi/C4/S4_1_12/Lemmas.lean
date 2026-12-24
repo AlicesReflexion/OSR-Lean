@@ -8,7 +8,7 @@ public import OSR.Toolkit.Provenance
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 4.1.12: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 4.1.12: the record of the source of older rules -/
 
 namespace OSR.Rubi.S4_1_12
 

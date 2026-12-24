@@ -10,7 +10,6 @@ public import OSR.IntegrationNum1.Provenance
 public import OSR.Interp
 public import OSR.Registry
 public import OSR.Rubi.C4.S4.Lemmas
-public import OSR.Rubi.C4.S4_1_6.Proofs2
 public import OSR.Rubi.C4.S4_1_9.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule

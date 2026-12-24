@@ -21,7 +21,6 @@ public import OSR.Registry
 public import OSR.Rewrite
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2.Lemmas
-public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.C1.S1_2_3_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
@@ -51,7 +50,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 attribute [local simp] _root_.OSR.FractionalPower.CondF _root_.OSR.FractionalPower.DefinedF _root_.OSR.FractionalPower.evalF _root_.OSR.FractionalPower.PowerExt.real _root_.OSR.FractionalPower.PowerExt.complex _root_.OSR.Interp.real
   _root_.OSR.Interp.complex Function.update _root_.OSR.Toolkit.Statements.trinomialWeight_coeff _root_.OSR.Toolkit.Statements.trinomialWeight_weight
-  _root_.OSR.Toolkit.Statements.trinomial _root_.OSR.Toolkit.Statements.xn _root_.OSR.Toolkit.Statements.total _root_.OSR.Rubi.S1_2_1_2.rule1
+  _root_.OSR.Toolkit.Statements.trinomial _root_.OSR.Toolkit.Statements.xn _root_.OSR.Toolkit.Statements.total
 
 /-- 1.2.3.4 #35 with the numerator split: at `f = -1`, `m = 1/2` and `x = -1` the integrand is
 defined, but the first integral contains `x^(1/2)`. -/

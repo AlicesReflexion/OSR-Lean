@@ -1,18 +1,14 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Heads.Gamma
-public import OSR.Heads.PolyGamma
 public import OSR.Toolkit.IncompleteGamma
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.PolyGamma
 
 @[expose] public section
 
-/-! # Rubi section 8.6: more lemmas (core v2 layout, docs/core-v2.md)
-
-The derivative and the recurrence of `Γ(s, z)` with the powers of the statement, the derivative of
-`Gamma`, and where `PolyGamma[n - 1, z]` is defined. -/
+/-! # Section 8.6: the powers in the derivative of `Γ(s, x)`: `IncompleteGammaPow`; the functions `Γ` and `ψ`: `GammaCalc` -/
 
 namespace OSR.Rubi.S8_6
 

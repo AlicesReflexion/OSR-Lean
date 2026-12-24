@@ -11,7 +11,7 @@ public import OSR.Toolkit.IntegerLiterals
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 3.5: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 3.5: reading the exponent `n + 1` -/
 
 namespace OSR.Rubi.S3_5
 

@@ -6,7 +6,6 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
 public import OSR.IntegrationNum1.Provenance
-public import OSR.Rubi.C1.S1_1_3_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
@@ -16,7 +15,7 @@ public import OSR.Toolkit.Statements
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.1.3.4: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 1.1.3.4: a sum of exponents in `x^m (a + b x^n)^p (c + d x^n)^q` -/
 
 namespace OSR.Rubi.S1_1_3_4
 

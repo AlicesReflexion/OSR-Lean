@@ -5,8 +5,8 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.C5.S5_3_1.Stated2
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

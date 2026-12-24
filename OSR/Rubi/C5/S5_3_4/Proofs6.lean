@@ -27,6 +27,7 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
+public import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

@@ -494,10 +494,11 @@ def screen_rule(rule, real, rng, points=10):
     away = [parse(c["arguments"][0]["object"]) for c in rule.get("conditions", [])
             if c["applicant"]["name"] == "away_from_zeros"]
     conds = [parse_cond(c) for c in rule.get("conditions", [])
-             if c["applicant"]["name"] not in ("away_from_zeros", "off_cut_real", "off_cut_complex")]
+             if c["applicant"]["name"] not in ("away_from_zeros", "off_cut_real", "off_cut_real_thin",
+                                               "off_cut_complex")]
     # branch cuts: the rule claims nothing where one of these is 0 or a negative real number
     cuts = [parse(c["arguments"][0]["object"]) for c in rule.get("conditions", [])
-            if c["applicant"]["name"] == ("off_cut_real" if real else "off_cut_complex")]
+            if c["applicant"]["name"] in (("off_cut_real", "off_cut_real_thin") if real else ("off_cut_complex",))]
     params = sorted((tree_vars(F, set()) | tree_vars(G, set())) - {x})
     good, tried = 0, 0
     for _ in range(150):

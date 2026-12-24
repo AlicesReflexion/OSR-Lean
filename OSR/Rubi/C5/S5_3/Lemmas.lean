@@ -13,7 +13,7 @@ public import OSR.Toolkit.MathlibImports
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 5.3: lemmas (core v2 layout, docs/core-v2.md) -/
+/-! # Section 5.3: the derivative of `arctan(1 / f)` -/
 
 namespace OSR.Rubi.S5_3
 

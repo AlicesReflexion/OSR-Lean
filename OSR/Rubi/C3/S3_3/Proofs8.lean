@@ -1,11 +1,11 @@
 module
 
 public import OSR.Rubi.C3.S3_3.Stated3
-public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section

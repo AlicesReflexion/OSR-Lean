@@ -2,10 +2,10 @@ module
 
 public import OSR.Rubi.C4.S4_1_10.Stated4
 public import OSR.Rubi.C8.S8_5.Lemmas
-public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctionsAffine
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ErrorIntegrals
 
 @[expose] public section
 noncomputable section

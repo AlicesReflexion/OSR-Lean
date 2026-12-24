@@ -10,7 +10,9 @@ public import OSR.Rubi.C4.S4_1_12.Proofs2
 public import OSR.Rubi.C4.S4_1_1_1.Proofs1
 public import OSR.Rubi.C4.S4_1_1_3.Proofs1
 public import OSR.Rubi.C4.S4_1_5.Proofs1
-public import OSR.Toolkit.Witnesses.Trigonometric
+public import OSR.Rubi.C4.S4_1_1_2.Stated
+public import OSR.Toolkit.Witnesses.SampleValues
+public import OSR.Toolkit.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,7 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Toolkit.Hypergeometric3F2
 public import OSR.Toolkit.HypergeometricPFQ
 
 @[expose] public section
@@ -17,11 +18,14 @@ number of upper parameters in front:
 
 `p` is a literal: the generator writes the length of the first list, and `scripts/validate.py`
 refuses an exported rule with any other expression there, or with a `p` that is out of range.  Here
-the function is defined only if the value of `p` is a natural number, at most `q`, and `p`, `q` and
-the number of arguments agree.
+the function is defined only if the value of `p` is a natural number and `p`, `q` and the number of
+arguments agree.
 
 It is defined for `p ≤ q`, where the series converges for every `z`, and for lower parameters that
-are not `0, -1, -2, …`.  RUBI also uses `₃F₂`, which has a cut from `z = 1`; it has no meaning here.
+are not `0, -1, -2, …`.  RUBI also uses `₃F₂`, which has a branch cut along `[1, ∞)`.  It is defined
+here only in RUBI's form `₃F₂(1, s, s; s + 1/2, s + 1; z)`, for `z` off the cut and for `s` with neither
+`s` nor `s - 1/2` among `0, -1, -2, …` (OSR/Toolkit/Hypergeometric3F2.lean, with the proof that this is
+the sum of the series for `|z| < 1`).
 `hypergeometricPFQ_ofReal` says that the complex function extends the real one.
 
 Convention: Mathematica's `HypergeometricPFQ`
@@ -47,12 +51,31 @@ def PFQDomain {𝕜 : Type} [Field 𝕜] : List 𝕜 → Prop
   | p :: xs => ∃ k : ℕ, p = k ∧ 2 * k + 1 ≤ xs.length ∧
       ∀ b ∈ (xs.drop k).dropLast, ∀ m : ℕ, b ≠ -m
 
+/-- Where `₃F₂` is defined, for the arguments `(3, 1, s, s, s + 1/2, s + 1, z)`; `Off z` says that `z` is
+not on the cut. -/
+def ThreeF2Domain {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) (p a s s' c d z : 𝕜) : Prop :=
+  p = 3 ∧ a = 1 ∧ s' = s ∧ c = s + 1 / 2 ∧ d = s + 1 ∧ ¬NonposInt s ∧ ¬NonposInt (s - 1 / 2) ∧ Off z
+
+/-- Where `HypergeometricPFQ` is defined: `p ≤ q`, or `₃F₂` in RUBI's form. -/
+def PFQCutDomain {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) : List 𝕜 → Prop
+  | [p, a, s, s', c, d, z] => PFQDomain [p, a, s, s', c, d, z] ∨ ThreeF2Domain Off p a s s' c d z
+  | xs => PFQDomain xs
+
+/-- The value: `T s z` for `(3, a, s, s', c, d, z)`, and otherwise that of `F` for `p` upper
+parameters. -/
+noncomputable def pfqCutApply {𝕜 : Type} [Field 𝕜] (T : 𝕜 → 𝕜 → 𝕜) (nat : 𝕜 → ℕ)
+    (F : Multiset 𝕜 → Multiset 𝕜 → 𝕜 → 𝕜) : List 𝕜 → 𝕜
+  | [p, a, s, s', c, d, z] =>
+    open Classical in if p = 3 then T s z else pfqApply F (nat p) [a, s, s', c, d, z]
+  | p :: xs => pfqApply F (nat p) xs
+  | [] => 0
+
 /-- RUBI's `HypergeometricPFQ`, with the arguments `(p, a₁, …, a_p, b₁, …, b_q, z)`. -/
 noncomputable def hypergeometricPFQ : HeadSem where
   sym := ⟨"rubi1", "HypergeometricPFQ"⟩
-  real := some (.point (fun xs => match xs with
-    | p :: xs => pfqApply realHypergeometricPFQ ⌊p⌋₊ xs | [] => 0) PFQDomain)
-  complex := some (.point (fun xs => match xs with
-    | p :: xs => pfqApply Toolkit.hypergeometricPFQ ⌊p.re⌋₊ xs | [] => 0) PFQDomain)
+  real := some (.point (pfqCutApply realHypergeometric3F2 (⌊·⌋₊) realHypergeometricPFQ)
+    (PFQCutDomain (· < 1)))
+  complex := some (.point (pfqCutApply hypergeometric3F2 (⌊·.re⌋₊) Toolkit.hypergeometricPFQ)
+    (PFQCutDomain fun z => 1 - z ∈ Complex.slitPlane))
 
 end OSR.Heads

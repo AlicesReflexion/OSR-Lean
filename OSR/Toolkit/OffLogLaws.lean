@@ -1,10 +1,11 @@
 module
 
-public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.General
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

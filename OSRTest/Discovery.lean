@@ -14,7 +14,10 @@ counterexample, and refuses
 * a correctly named and typed theorem outside the row's proofs module;
 * a counterexample without a docstring, or with a blank one;
 * a `Holds` theorem of a rule that is not v1;
-* a layout row whose declaration has another identifier.
+* a layout row whose declaration has another identifier;
+* a theorem named as "no interval is left out" that says less, or without a proof of the rule.
+
+A rule that leaves out an interval over ℝ is accepted, and is not marked as leaving out none.
 -/
 
 namespace OSRTest.Discovery
@@ -52,7 +55,15 @@ unsafe def tests : MetaM Unit := do
     unless f.finding == some "False for `a = 2`, `u = 1`: the result is off by a factor of `a`." do
       throwError "test.bad: finding {f.finding}"
   | none => throwError "test.bad: counterexample not found"
+  -- What is left out over ℝ: no interval, or an interval.
+  unless (← discoverRow (row "test.off_cut_thin" `offCutThin)).offCutThin do
+    throwError "test.off_cut_thin: offCutThin_offCutThin_real not found"
+  let d ← discoverRow (row "test.off_cut_half" `offCutHalf)
+  unless d.found.size == 1 && !d.offCutThin do
+    throwError "test.off_cut_half: expected one proof on part of the domain"
   -- Refused.
+  mustFail (row "test.off_cut_half_wrong" `offCutHalfWrong) "expected exactly"
+  mustFail (row "test.off_cut_unproved" `offCutUnproved) "needs a HoldsFX proof"
   mustFail (row "test.wrong_type" `wrongType) "expected exactly"
   mustFail (row "test.wrong_module" `wrongModule) "is declared in OSRTest.Discovery.Elsewhere"
   mustFail (row "test.no_doc" `noDoc) "has no docstring"

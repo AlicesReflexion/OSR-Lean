@@ -18,7 +18,6 @@ public import OSR.Interp
 public import OSR.RecLin
 public import OSR.Registry
 public import OSR.Rewrite
-public import OSR.Rubi.C5.S5_3_6.Proofs1
 public import OSR.Rubi.C7.S7_3.Lemmas
 public import OSR.Rubi.C7.S7_3_6.Lemmas
 public import OSR.Rubi.C7.S7_3_6.Stated

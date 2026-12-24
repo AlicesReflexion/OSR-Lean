@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.TrigReduction
 

@@ -11,6 +11,8 @@ public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.ReadsDerivative
 
 @[expose] public section
 noncomputable section
