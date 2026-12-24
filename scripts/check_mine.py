@@ -321,7 +321,30 @@ def rows_to_check(rows: list[str], old_rows: set[str], proved: dict[str, set[str
 # Runs the export's checks on some rows; {imports} and {ids} are filled in.
 ROW_CHECK = """import OSRExport.Discovery
 {imports}
-open Lean OSRExport.Discovery
+open Lean OSRExport.Discovery OSR.Calculus
+
+/-- Why the export refuses the form of a rule (`checkIntRule` in scripts/Export.lean), with the variables that
+are the problem. RUBI's integrand has to give every variable of the result a value. -/
+def formProblems (r : CRule) : List String :=
+  let residual := r.shape == .antiderivRec || r.shape == .antiderivSubst || r.shape == .antiderivShared
+  let free (what : String) (e : OSR.Expr) (known : List String) (why : String) :=
+    match (e.varList.filter fun n => n != r.x && !known.contains n).eraseDups with
+    | [] => []
+    | ns => [s!"{what} has {", ".intercalate ns}, {why}"]
+  let undeclared := "which `independent` does not list"
+  let found := free "the integrand" r.body r.independent undeclared ++
+    free "the result" r.result (r.body.varList ++ if residual then r.holes else [])
+      "which the integrand does not have, so matching it gives them no value" ++
+    (if residual then
+      (r.integrals.map fun (h, H) => free s!"the remaining integral {h}" H
+        (r.independent ++ if r.shape == .antiderivShared then r.holes else []) undeclared).flatten ++
+      (r.substs.map fun (h, g) => free s!"the substitution of {h}" g r.independent undeclared).flatten
+    else [])
+  let checks := [(residual || r.wellFormed, "ill-formed calculus rule"), (r.recOk, "ill-formed residual integrals"),
+    (r.excludedOk, "ill-formed excluded points"), (r.offCutOk, "ill-formed branch cuts"),
+    (r.conditionsOk, "conditions that name the variable of integration or a variable that `independent` does not list")]
+  let failed := (checks.filter (!·.1)).map (·.2)
+  if failed.isEmpty then [] else failed ++ found
 
 unsafe def checkRows : MetaM Unit := do
   let ids := [{ids}]
@@ -332,7 +355,10 @@ unsafe def checkRows : MetaM Unit := do
     (attachNoCommonDomain · (← marked "data/no-common-domain.tsv"))).mapError IO.userError
   for row in rows do
     if ids.contains row.id then
-      try discard <| discoverRow row catch e => logError e.toMessageData
+      try
+        let problems := formProblems (← discoverRow row).rule
+        unless problems.isEmpty do throwError "{row.id}: {"; ".intercalate problems}"
+      catch e => logError e.toMessageData
 
 #eval checkRows
 """

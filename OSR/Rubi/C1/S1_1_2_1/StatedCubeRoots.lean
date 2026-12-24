@@ -9,7 +9,7 @@ public import OSR.Rubi.Stated.Common
 /-!
 # Rubi section 1.1.2.1: substitutions with a cube root or a fourth root
 
-Variants with absolute values under the square roots of the result, and variants for any cube root of a parameter.
+Variants with absolute values under the square roots of the result.
 -/
 
 namespace OSR.Rubi.S1_1_2_1

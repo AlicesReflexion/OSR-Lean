@@ -494,6 +494,8 @@ class CheckMine(unittest.TestCase):
         text = check_mine.row_check(found)
         self.assertIn("import P1\nimport P2\nimport Stated\n", text)
         self.assertIn('let ids := ["a", "c"]', text)
+        for check in ("wellFormed", "recOk", "excludedOk", "offCutOk", "conditionsOk"):  # as the export
+            self.assertIn(f"r.{check}, ", text)
 
     def test_theorem_lines(self):
         text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"

@@ -5992,10 +5992,10 @@ integration.release4173_1_1_1_3_r35	*	-	exact	exact	For all other parameters the
 integration.release4173_1_1_1_3_r37	all	NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_1_1_1_3_r37	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_1_3_3_r67	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
-integration.rubi_1_1_3_3_r67	added	Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]	has no value	has no value	RUBI chooses the cube root by the form of b/a; the statement has the principal one, and the variant for any cube root covers the other cases.
+integration.rubi_1_1_3_3_r67	added	Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]	has no value	has no value	RUBI chooses the cube root by the form of b/a; the statement has the principal one, and the variant with the cube root of -b/a covers the other cases.
 integration.rubi_1_1_3_3_r67	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
 integration.rubi_1_1_3_4_r83	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
-integration.rubi_1_1_3_4_r83	added	Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]	has no value	has no value	RUBI chooses the cube root by the form of b/a; the statement has the principal one, and the variant for any cube root covers the other cases.
+integration.rubi_1_1_3_4_r83	added	Defined[Power[Multiply[b, Power[a, -1]], Power[3, -1]]]	has no value	has no value	RUBI chooses the cube root by the form of b/a; the statement has the principal one, and the variant with the cube root of -b/a covers the other cases.
 integration.rubi_1_1_3_4_r83	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
 integration.release4173_1_1_1_2_r10	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; GtQ[c, 0]; NeQ[b, 0]	-	-	RUBI's other conditions follow from these.
 integration.release4173_1_1_1_2_r10	*	-	exact	sufficient	For all other parameters the result has no value.

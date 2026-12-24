@@ -5447,7 +5447,7 @@
 =5446	added over ℝ: p ∉ ℤ or c > 0, RUBI's rule can have no value without it
 =5447	added over ℝ: p ∉ ℤ or 4 a c - b^2 > 0 or 4 a c - b^2 = 0, RUBI's rule can have no value without it
 =5448	range over ℝ: sufficient; not known to be necessary. For all other parameters the result has no value where a + b x + c x^2 is negative; at other points the formula also holds there.
-=5449	range: the same formula for any q with a q^3 = b in place of q = (b/a)^(1/3). Over ℝ that covers b/a < 0 with the real cube root q, where the principal power has no value; over ℂ it covers all three cube roots.
+=5449	range: the same formula with q = -(-b/a)^(1/3) in place of q = (b/a)^(1/3). Over ℝ it covers b/a < 0, where (b/a)^(1/3) has no value, so the two statements together cover all parameters. Over ℂ it covers every b/a that is not a positive number.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -16744,6 +16744,6 @@ integration.rubi_1_1_2_1_r31_corrected	corrected: with the absolute values of a/
 integration.rubi_1_1_3_3_r21_corrected	corrected: with absolute values under the square roots of the result and of the new integrand. The conditions are a ≠ 0 and b ≠ 0. The point x = 0 is left out (`excluded`: x). integration.rubi_1_1_3_3_r21 itself is as RUBI prints it: where b/a > 0, the integrand can have a value, but over ℝ the printed result has none.
 integration.rubi_1_1_3_3_r23_corrected	corrected: with absolute values under the square roots of the result and of the new integrand. The conditions are a ≠ 0 and b ≠ 0. The point x = 0 is left out (`excluded`: x). integration.rubi_1_1_3_3_r23 itself is as RUBI prints it: where b/a > 0, the integrand can have a value, but over ℝ the printed result has none.
 integration.rubi_1_1_3_3_r28_corrected	corrected: with absolute values under the square roots of the result and of the new integrand. The condition is a ≠ 0. integration.rubi_1_1_3_3_r28 itself is as RUBI prints it: where a < 0, the integrand can have a value, but over ℝ the printed result has none.
-integration.rubi_1_1_3_3_r67_any_root	=5449
-integration.rubi_1_1_3_4_r83_any_root	=5449
+integration.rubi_1_1_3_3_r67_negative_ratio	=5449
+integration.rubi_1_1_3_4_r83_negative_ratio	=5449
 integration.rubi_1_1_3_1_r10_corrected	corrected: with the absolute values of a/(a + b x^2) and of the base in the new integrand, and with the sign a/|a| as a factor. The condition is a ≠ 0. integration.rubi_1_1_3_1_r10 itself is as RUBI prints it: where a < 0, the integrand can have a value, but over ℝ the printed result has none. integration.rubi_1_1_3_1_r10_nondegenerate has the printed result, for a > 0.
