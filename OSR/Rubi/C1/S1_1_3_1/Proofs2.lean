@@ -260,34 +260,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.3.1 c35: `(a + b x^n)^p = x^(n p) (b + a x^(-n))^p` for integers `n < 0` and `p`. -/
-theorem rule35_fractional_real : rule35.HoldsF .real := by
-  show Toolkit.r1131c35.HoldsF .real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" Toolkit.r1131c35.conditions
-    Toolkit.r1131c35.body Toolkit.r1131c35.result
-      Toolkit.r1131c35.integrals
-  intro env hcs t hF
-  simp [Toolkit.r1131c35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
-  obtain ⟨⟨n1, hn⟩, -, ⟨k, hk⟩⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hn hk
-  subst hn hk
-  simp only [← Int.cast_neg, ← Int.cast_mul, Real.rpow_intCast] at *
-  have key : ∀ x : ℝ, x ≠ 0 → b + a * x ^ (-n1) = x ^ (-n1) * (a + b * x ^ n1) := fun x hx => by
-    rw [zpow_neg]
-    field_simp
-    ring
-  have hU : ∀ᶠ x in 𝓝 t, x ≠ 0 ∧ b + a * x ^ (-n1) ≠ 0 := (hF.1.and hF.2).mono fun x h => by
-    have hx : x ≠ 0 := by rcases h.1 with h | h; exacts [h.ne', h.1]
-    have hq : a + b * x ^ n1 ≠ 0 := by rcases h.2 with h | h; exacts [h.ne', h.1]
-    exact ⟨hx, by rw [key x hx]; exact mul_ne_zero (zpow_ne_zero _ hx) hq⟩
-  refine ⟨⟨hU.mono fun x h => Or.inr ⟨h.1, n1 * k, rfl⟩, hU.mono fun x h => Or.inr ⟨h.1, -n1, rfl⟩,
-    hU.mono fun x h => Or.inr ⟨h.2, k, rfl⟩⟩, fun Φ i1 => i1.congr_deriv ?_⟩
-  have ht := hU.self_of_nhds.1
-  rw [key t ht, mul_zpow, zpow_mul, ← mul_assoc, ← mul_zpow, ← zpow_add₀ ht]
-  simp
-
 end
 
 section

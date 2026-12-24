@@ -1526,6 +1526,31 @@ theorem mul_pow_r {u v m : ℝ} (hu : 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, m = k)
     · exact ⟨Or.inr ⟨mul_ne_zero hu.ne' hv, k, hk⟩, hz k hk⟩
   · exact ⟨Or.inr ⟨mul_ne_zero hu (hv.elim (fun h => h.ne') fun h => h.1), k, hk⟩, hz k hk⟩
 
+/-- 1.2.1.4 #51: the two linear factors multiply to `d f + e g x²`. -/
+theorem listRule51_fractional_real : listRule51.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x"
+    listRule51.conditions
+    listRule51.body listRule51.result
+      listRule51.integrals
+  intro env hcs t hF
+  simp [listRule51, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "g" = g, env "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_two] at *
+  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff] at *
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  obtain ⟨hmn, hE, -, -⟩ := hcs
+  obtain rfl : m = n := by linarith
+  have he : ∀ x : ℝ, d * f + e * g * x ^ 2 = (d + e * x) * (f + g * x) := by
+    intro x
+    linear_combination -x * hE
+  refine ⟨⟨?_, h3⟩, fun Φ i => i.congr_deriv ?_⟩
+  · filter_upwards [h1, h2] with x h h'
+    rw [he]
+    exact (mul_pow_r h h').1
+  rw [he, (mul_pow_r h1.self_of_nhds h2.self_of_nhds).2]
+
 /-- 1.2.1.4 #52: the two linear factors multiply to `d f + e g x²`. -/
 theorem listRule52_fractional_real : listRule52.HoldsF .real := by
   have K := PowerCalc.real

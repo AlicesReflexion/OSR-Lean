@@ -355,30 +355,6 @@ theorem rule33_fractional_real : rule33.HoldsF .real := by
   rw [he]
   field_simp
 
-/-- 1.2.2.3 #74: the integrand is a combination of the two integrands. -/
-theorem rule35_fractional_real : rule35.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule35.conditions
-    rule35.body rule35.result
-      rule35.integrals
-  intro env hcs t hF
-  simp [rule35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  simp only [K.pow_neg_one, K.pow_two] at *
-  simp only [Toolkit.real_pow_four, Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨h1, h2⟩ := hF
-  obtain ⟨-, ⟨ha, hl⟩, -⟩ := hcs
-  have a0 : a ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id ha
-  have q0 : √(c * a⁻¹) ≠ 0 := (Real.sqrt_pos.2 hl).ne'
-  refine ⟨⟨⟨h1, h2⟩, ⟨Or.inl a0, hl.le⟩, h1, h2⟩, fun Φ i1 i2 =>
-    ⟨⟨⟨Or.inl a0, hl.le⟩, Or.inl q0⟩, ?_⟩⟩
-  have s0 : √(a + b * t ^ 2 + c * t ^ 4) ≠ 0 := Toolkit.base_ne_zero_of_neg_one_power id h2.self_of_nhds
-  refine ((i1.const_mul _).fun_add ((i2.const_mul _).fun_neg)).congr_deriv ?_
-  generalize √(a + b * t ^ 2 + c * t ^ 4) = S at *
-  generalize √(c * a⁻¹) = q at *
-  field_simp
-  ring
-
 theorem rule49_linear {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
     {P : PowerExt I} (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule49.conditions rule49.body rule49.result rule49.integrals := by

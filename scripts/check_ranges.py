@@ -361,7 +361,9 @@ def size_in_digits(e, env, x, points, D: Domain) -> int:
     size = 0
     for t in points:
         try:
-            size = max(size, mp.mag(value(e, env | {x: t}, D)) // 3)
+            found = value(e, env | {x: t}, D)
+            if found and mp.isfinite(found):  # mp.mag(0) is not an integer
+                size = max(size, mp.mag(found) // 3)
         except (NoValue, ZeroDivisionError, ValueError, OverflowError):
             pass
     if size > 3000:
