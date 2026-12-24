@@ -5416,6 +5416,8 @@
 =5415	branch cut left out: the result contains three logarithms, which are not continuous where their arguments are negative real numbers, although the integrand has a value there. The logarithm in the result jumps by 2 pi i there (an argument by hand, not proved in Lean), so the exclusion is necessary for general parameters.
 =5416	range: the statement has NeQ[d, 0], NeQ[e, 0], and Defined[Rt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]], 2]] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules, but they do not imply every condition that the formula needs. For d = 0 or e = 0 the result has no value, and neither if the root in it has none.
 =5417	added: defined(√(-c^2 d^2 + e^2)), RUBI's rule has no value without it
+=5418	range: the statement has Not[IntegerQ[p]] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; IGtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
+=5419	range: the statement has Not[IntegerQ[p]] in place of RUBI's tests (EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[m]; ILtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -11733,12 +11735,12 @@ integration.rubi_5_1_5_r5	=1650	=13	=2159	=104	=1664	=493
 integration.rubi_5_1_5_r6	=1650	=13	=2159	=104	=1664	=493
 integration.rubi_5_1_5_r13	=1650	=13	=2160	=117	=1664	=2161	superseded: integration.rubi_5_1_5_r13_complex_coefficients is proved with a wider condition.
 integration.rubi_5_1_5_r14	=1650	=13	=2160	=117	=1664	=2161	superseded: integration.rubi_5_1_5_r14_complex_coefficients is proved with a wider condition.
-integration.rubi_5_1_5_r17	=1650	=13	=117	=1664	=2161	=5175	=5409	=4545	=4495
-integration.rubi_5_1_5_r18	=1650	=13	=117	=1664	=2161	=5175	=5409	=4545	=4495
+integration.rubi_5_1_5_r17	=1650	=13	=117	=1664	=2161	=5175	=5418	=4545	=4495
+integration.rubi_5_1_5_r18	=1650	=13	=117	=1664	=2161	=5175	=5418	=4545	=4495
 integration.rubi_5_1_5_r19	=1650	=13	=2163	=117	=1664	=2161	=3869	=4854
 integration.rubi_5_1_5_r20	=1650	=13	=2163	=117	=1664	=2161	=3869	=4854
-integration.rubi_5_1_5_r25	=1650	=13	=117	=1664	=2161	=5175	=5410	=4545	=4495
-integration.rubi_5_1_5_r26	=1650	=13	=117	=1664	=2161	=5175	=5410	=4545	=4495
+integration.rubi_5_1_5_r25	=1650	=13	=117	=1664	=2161	=5175	=5419	=4545	=4495
+integration.rubi_5_1_5_r26	=1650	=13	=117	=1664	=2161	=5175	=5419	=4545	=4495
 integration.rubi_5_1_5_r27	=1650	=13	=120	=1682	=2161	=4843	=4844	=4850	=4851	=4852
 integration.rubi_5_1_5_r28	=1650	=13	=120	=1682	=2161	=4843	=4844	=4850	=4851	=4852
 integration.rubi_5_1_5_r31	=1650	=13	=71	=1682	=2167	=4843	=4844	=4853	=4851	=4852

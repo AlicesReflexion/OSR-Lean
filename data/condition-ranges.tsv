@@ -5675,16 +5675,16 @@ integration.rubi_5_3_5_r14	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_5_r14	all	Or[NeQ[b, 0], GtQ[Add[1, Power[a, -2]], 0]]	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and n can be any number. With b = 0 the argument of the arctangent is constant, and the condition says that this constant is off its branch cut. It is sufficient, since > holds only between real numbers.
 integration.rubi_5_3_5_r14	*	-	-	sufficient	
 integration.rubi_5_1_5_r17	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
-integration.rubi_5_1_5_r17	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e.
+integration.rubi_5_1_5_r17	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
 integration.rubi_5_1_5_r17	*	-	sufficient	sufficient	
 integration.rubi_5_1_5_r18	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
-integration.rubi_5_1_5_r18	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e.
+integration.rubi_5_1_5_r18	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
 integration.rubi_5_1_5_r18	*	-	sufficient	sufficient	
 integration.rubi_5_1_5_r25	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
-integration.rubi_5_1_5_r25	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e.
+integration.rubi_5_1_5_r25	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
 integration.rubi_5_1_5_r25	*	-	sufficient	sufficient	
 integration.rubi_5_1_5_r26	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
-integration.rubi_5_1_5_r26	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e.
+integration.rubi_5_1_5_r26	all	Not[IntegerQ[p]]	-	-	RUBI's tests only choose between rules. The rule only takes a square root out of the power, and holds for all c, d, and e. For an integer p it holds too where Sqrt[d + e x^2] has a value.
 integration.rubi_5_1_5_r26	*	-	sufficient	sufficient	
 integration.release4173_5_1_5_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.release4173_5_1_5_r35	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; Or[IntegerQ[m], GtQ[c, 0]]; GtQ[d, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent m can be any number if c > 0. The condition d > 0 is needed for the factor 1/Sqrt[d].
