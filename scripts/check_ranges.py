@@ -89,10 +89,10 @@ DIGITS = 120
 
 
 @contextlib.contextmanager
-def many_digits():
+def many_digits(more: int = 0):
     global TOL
     old = TOL
-    with mp.workdps(DIGITS):
+    with mp.workdps(DIGITS + more):
         TOL = mp.mpf(10) ** -80
         try:
             yield
@@ -349,9 +349,24 @@ def formula(d, env, points, holes, D: Domain) -> bool | None:
     `holes` has the values of the integrals that remain."""
     ok = formula_once(d, env, points, holes, D)
     if ok is False:
-        with many_digits():
+        with many_digits(size_in_digits(d["result"], env | holes, d["x"], points, D)):
             ok = formula_once(d, env, points, holes, D)
     return ok
+
+
+def size_in_digits(e, env, x, points, D: Domain) -> int:
+    """The digits before the point of the largest value of e.  The factor of a remaining integral I is
+    found as the difference between the results for I + 1 and for I, which needs them.  A sample that
+    needs more than 3000 is left out."""
+    size = 0
+    for t in points:
+        try:
+            size = max(size, mp.mag(value(e, env | {x: t}, D)) // 3)
+        except (NoValue, ZeroDivisionError, ValueError, OverflowError):
+            pass
+    if size > 3000:
+        raise NotComputed
+    return int(size)
 
 
 def on_cut(d, env, D: Domain) -> bool:
@@ -466,7 +481,79 @@ def rule_data(rule: str, layout: dict, lists: tuple, rubi: bool = False) -> dict
     legacy = re.search(r'legacyId := some "([^"]*)"', text)[1]
     where, n = legacy.split(":", 1)[1].rsplit(":", 1)
     src = lists[1][(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@") else lists[0][(where, int(n))]
-    return st.translate_rule(src[1:], legacy, None if rubi else rule)
+    if rubi or not (bases := [other for other in layout if rule.startswith(other + "_")]):
+        return st.translate_rule(src[1:], legacy, None if rubi else rule)
+    base = st.translate_rule(src[1:], legacy, max(bases, key=len))
+    return base | lean_fields(st.stated_rule(layout[rule])[1], base["conditions"])
+
+
+# The fields of a statement that the test uses, and their names in what `translate_rule` returns.
+LEAN_FIELDS = {"x": "x", "body": "body", "result": "result", "integrals": "integrals", "substs": "substs",
+               "conditions": "conditions", "offCutReal": "off_cut_real", "offCutComplex": "off_cut_complex"}
+
+
+def lean_fields(text: str, of_base: list = ()) -> dict:
+    """What the Lean statement of a variant says.  RUBI's rule, from which `translate_rule` starts, is
+    another formula or has other conditions.  A statement `{ r with ... }` keeps the fields of r that
+    it does not name, and `r.conditions ++ [...]` adds to the conditions of r, `of_base`."""
+    tokens = re.findall(r'"[^"]*"|[()\[\],⟨⟩]|:=|[^\s()\[\],⟨⟩"]+', text)
+    d = {} if re.search(r":=\s*\{", text) else {f: [] for f in ("integrals", "substs", "conditions", "off_cut_real", "off_cut_complex")}
+    for i, t in enumerate(tokens[:-1]):
+        if t in LEAN_FIELDS and tokens[i + 1] == ":=":
+            u, j = lean_term(tokens, i + 2)
+            if t == "conditions" and isinstance(u, str) and u.endswith(".conditions"):
+                u = list(of_base)
+            while t == "conditions" and isinstance(u, list) and tokens[j:j + 2] == ["++", "["]:
+                more, j = lean_term(tokens, j + 1)
+                u = [*u, *more]
+            if isinstance(u, str) and t != "x":
+                raise ValueError(f"the statement of a variant has {t} := {u}, which this script cannot read")
+            d[LEAN_FIELDS[t]] = u
+    return d
+
+
+def lean_term(tokens: list, i: int) -> tuple:
+    """The term that starts at token i, in the form of `translate_rule`, and the token after it."""
+    closing = {"(": ")", "[": "]", "⟨": "⟩"}
+    if tokens[i] not in closing:
+        if tokens[i].startswith(".") and tokens[i] != ".pi":  # a condition: its arguments follow it
+            parts, j = [tokens[i]], i + 1
+            if parts[0] in (".app1", ".app2", ".const"):
+                parts.append(tokens[j])
+                j += 1
+            while tokens[j] == "(" or tokens[j].startswith('"'):
+                u, j = lean_term(tokens, j)
+                parts.append(u)
+            return lean_node(parts), j
+        return tokens[i].strip('"'), i + 1
+    parts, j = [], i + 1
+    while tokens[j] != closing[tokens[i]]:
+        if tokens[j] == ",":
+            j += 1
+        elif tokens[i] == "(" and tokens[j].startswith(".") and tokens[j - 1] != ",":  # `.app2` and `.mul` in `(.app2 .mul a b)`
+            parts.append(tokens[j])
+            j += 1
+        else:
+            u, j = lean_term(tokens, j)
+            parts.append(u)
+    if tokens[i] == "[":
+        return parts, j + 1
+    return (lean_node(parts) if parts and isinstance(parts[0], str) and parts[0].startswith(".") else
+            parts[0] if len(parts) == 1 else tuple(parts)), j + 1
+
+
+def lean_node(parts: list) -> tuple:
+    kind, rest = parts[0][1:], parts[1:]
+    if kind == "const":
+        return (rest[0].lstrip("."),)
+    if kind == "args":
+        return rest[0]
+    if kind == "int" and not isinstance(rest[0], tuple):
+        return ("int", int(rest[0]))
+    if kind not in ("var", "int", "app1", "app2", "pow", "fn", "or", "nint", "rat", "nrat", "defined", "eq", "ne",
+                    "gt", "ge"):
+        raise ValueError(f"the statement of a variant has .{kind}, which this script cannot read")
+    return (kind, *(r.lstrip(".") if isinstance(r, str) else r for r in rest))
 
 
 def solve(d, env, D: Domain, rng) -> None:
