@@ -483,7 +483,6 @@ _LN_ARCTAN_BODIES = [
     ([_LN_SQUARE, _SQUARE_INVERSE], [f"rubi@{RELEASE}:{_534}.m:{n}" for n in (147, 155, 161)]),
     ([_LN_SQUARE, "Multiply[Power[c, 2], Power[x, 2]]", _SQUARE_INVERSE], [f"rubi:{_534}:137"]),
     (["Add[f, Multiply[g, x]]", _SQUARE], [f"rubi@{RELEASE}:{_534}.m:127", f"rubi:{_534}:115"]),
-    (["Add[f, Multiply[g, x]]", _SQUARE_INVERSE], [f"rubi:{_534}:116"]),
 ]
 _SHIFTED = ("Multiply[2, c, Add[d, Multiply[e, x]], "
             "Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]")

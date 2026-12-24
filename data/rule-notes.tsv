@@ -11813,7 +11813,7 @@ integration.rubi_5_3_4_r106	=1650	=13	=91	=71	=1671	=491	=3182
 integration.rubi_5_3_4_r106_nondegenerate	=4451	superseded: integration.rubi_5_3_4_r106_complex_coefficients is proved with a wider condition.
 integration.rubi_5_3_4_r109	=1650	=13	=2186	=120	=1664	=2187	=4594
 integration.rubi_5_3_4_r110	=1650	=13	=2186	=120	=1664	=2187	=4594
-integration.rubi_5_3_4_r116	=2397	=2398	=4804	=13	=499	=5183	range: the statement has EqQ[e, Multiply[Power[c, 2], d]], NeQ[Add[p, 1], 0], NeQ[b, 0], and Or[NeQ[g, 0], GtQ[f, 0]] in place of RUBI's tests (IGtQ[p, 0]; EqQ[e, Multiply[Power[c, 2], d]]; EqQ[Add[Multiply[Power[c, 2], Power[f, 2]], Power[g, 2]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number except -1. The relation between c, f, and g is not needed. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.	=4495
+integration.rubi_5_3_4_r116	=1650	=3423	=13	=498	=71	=499
 integration.rubi_5_3_4_r126	=1650	=13	=2188	=93	=2189	=3873	=4594
 integration.rubi_5_3_4_r127	=1650	=13	=2188	=93	=2189	=3873	=4594
 integration.rubi_5_3_5_r3	=1650	=13	=1765	=1654	=279	=4560	=4619	=4620
