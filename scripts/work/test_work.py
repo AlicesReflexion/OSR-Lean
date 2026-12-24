@@ -16,6 +16,7 @@ import extra_conditions  # noqa: E402
 import fullform as ff  # noqa: E402
 import implied  # noqa: E402
 import layout  # noqa: E402
+import rubi_readings  # noqa: E402
 import scratch  # noqa: E402
 import state_rubi_rules  # noqa: E402
 import status_inventory  # noqa: E402
@@ -93,6 +94,14 @@ class AddedConditions(unittest.TestCase):
             self.assertFalse(implied.follows(("ne", self.a, self.zero), [("or", ne[0], ne[1])], domain))
             self.assertFalse(implied.follows(("ne", self.a, self.zero), [("ge", self.a, self.zero)], domain))
 
+    def test_many_alternatives(self):
+        """Not all combinations are tried: these are 4^20."""
+        known = [("or", ("or", ("int", ("var", f"p{i}")), ("int", ("var", f"q{i}"))),
+                  ("or", ("nint", ("var", f"r{i}")), ("ne", ("var", f"s{i}"), self.zero))) for i in range(20)]
+        self.assertFalse(implied.follows(("ne", self.a, self.zero), known, "R"))
+        both = ("or", ("gt", self.a, self.zero), ("gt", self.zero, self.a))
+        self.assertTrue(implied.follows(("ne", self.a, self.zero), [*known, both], "R"))
+
     def test_a_condition_without_a_row_is_an_error(self):
         rows, c = [("all", "NeQ[a, 0]", "-", "-", "")], ("ne", self.a, self.zero)
         with self.assertRaises(ValueError):
@@ -103,6 +112,53 @@ class AddedConditions(unittest.TestCase):
                          ["added: a ≠ 0, RUBI's rule has no value without it"])
         with self.assertRaises(ValueError):  # it follows, so it must not be counted as added
             state_rubi_rules.check_added("r1", [*rows, added], [c], [c], {("added", "NeQ[a, 0]"): c})
+
+
+class AnyRoot(unittest.TestCase):
+    """Rules that RUBI chooses by the sign of a/b are stated for any root of it."""
+    SECTION = "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:"
+
+    def conditions(self, number: int) -> list:
+        rules = state_rubi_rules.load_tsv_index(state_rubi_rules.ROOT / "data" / "rubi-rules.tsv")
+        legacy = f"{self.SECTION}{number}"
+        self.assertIn(rubi_readings.key(legacy), rubi_readings.ANY_ROOT)
+        where, n = legacy.split(":", 1)[1].rsplit(":", 1)
+        return state_rubi_rules.translate_rule(rules[(where, int(n))][1:], legacy, f"integration.rubi_1_1_3_1_r{n}")["conditions"]
+
+    def test_the_square_of_the_quotient_is_a_condition_and_its_sign_is_none(self):
+        kinds = [c[0] for c in self.conditions(54)]
+        self.assertEqual(kinds.count("eq"), 1)  # b r^2 = -a s^2
+        self.assertIn("ne", kinds)
+        self.assertFalse({"gt", "lt", "ge", "le"} & set(kinds))
+
+    def test_constants_that_need_no_relation(self):
+        self.assertNotIn("eq", [c[0] for c in self.conditions(53)])
+
+    def translate(self, legacy: str, name: str) -> dict:
+        rules = state_rubi_rules.load_tsv_index(state_rubi_rules.ROOT / "data" / "rubi-rules.tsv")
+        where, n = legacy.split(":", 1)[1].rsplit(":", 1)
+        return state_rubi_rules.translate_rule(rules[(where, int(n))][1:], legacy, name)
+
+    def test_the_other_factor_is_a_function(self):
+        """`Fx` stands for any factor of the integrand, so it must not be a constant."""
+        legacy = "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:87"
+        rule = self.translate(legacy, "integration.rubi_1_4_1_r87")
+        self.assertIn(("fn", "Fx", [("var", "x")]), rule["body"])
+        self.assertNotIn("Fx", rule["independent"])
+
+    def test_piecewise_linear_is_a_condition_for_each_function(self):
+        legacy = "rubi:9 Miscellaneous/9.2 Piecewise linear functions:12"
+        tests = [c for c in self.translate(legacy, "integration.rubi_9_2_piec_r12")["conditions"]
+                 if c[0] == "pred" and c[1] == "osr1#piecewiseLinear"]
+        self.assertEqual([len(c[3]) for c in tests], [1, 1])
+
+    def test_the_cut_of_a_logarithm_with_a_constant_factor(self):
+        legacy = "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:34"
+        rule = self.translate(legacy, "integration.rubi_1_1_1_2_r34")
+        factor = ("fn", "k", [("var", "a"), ("var", "b")])
+        self.assertEqual([(c[1], c[2]) for c in rule["off_cut_complex"]], [("mul", factor)])
+        self.assertIn(("ne", factor, ("int", 0)), rule["conditions"])
+        self.assertEqual(rule["off_cut_real"], [])
 
 
 class ProvedAsWritten(unittest.TestCase):

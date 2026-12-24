@@ -24,8 +24,9 @@ The integrals that remain get random values that are not 0, new ones in each sam
 linear in them, so a coefficient that contains x adds its derivative times such a value: a formula
 with a wrong coefficient of this kind fails here, although it would pass with the value 0.
 
-A rule with free functions such as v(x) is not tested, and the script says so; it must not be claimed
-exact by samples.
+Points on a branch cut that the rule leaves out are not sampled.  A rule with free functions such as v(x) is not tested, and the script says so; it must not be claimed
+exact by samples.  A function of parameters only, such as s(a, b), is a constant: it gets random values
+like a parameter.
 
 Some samples make one condition u ≠ 0 of the statement false, by the value of a parameter that u is
 linear in, so that a rare case such as b² = 4 a c occurs.  A range without a single sample outside it
@@ -136,7 +137,7 @@ NONZERO = {"tan": mp.cos, "sec": mp.cos, "csc": mp.sin, "cot": mp.sin, "csch": m
 FUNCTIONS = {n: getattr(mp, n) for n in ("sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "sech",
                                         "csch", "coth", "exp")} | {"arctan": mp.atan, "neg": lambda u: -u, "arcsin": mp.asin,
                                                     "arccos": mp.acos, "arcsinh": mp.asinh, "arccosh": mp.acosh,
-                                                    "arctanh": mp.atanh}
+                                                    "arctanh": mp.atanh, "abs": abs}
 # Where the inverse functions have a value, over ℝ and over ℂ, as in OSR/Interp.lean.
 INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arccos": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
@@ -163,6 +164,22 @@ def time_limit(seconds: float):
         signal.signal(signal.SIGALRM, old)
 
 
+def constant(e) -> str:
+    """The name in `env` of a function of parameters, as a constant."""
+    return e[1] + "()"
+
+
+def constants(e, x: str) -> dict:
+    """The functions in e whose arguments are free of x, as names in `env`."""
+    out = {}
+    if isinstance(e, (tuple, list)):
+        if isinstance(e, tuple) and len(e) > 2 and e[0] == "fn" and x not in names(list(e[2]), {}):
+            out[constant(e)] = None
+        for a in e:
+            out |= constants(a, x)
+    return out
+
+
 def nonpos_int(u) -> bool:
     return is_int(u) and mp.re(u) < 0.5
 
@@ -185,6 +202,11 @@ def value(e, env, D: Domain):
         return env[e[1]]
     if k == "int":
         return mp.mpf(e[1])
+    if k == "fn" and constant(e) in env:
+        return env[constant(e)]
+    if k == "bind" and e[1] == "arith1#sum":
+        lo, hi = (mp.re(value(a, env, D)) for a in e[4])
+        return mp.fsum(value(e[3][0], env | {e[2]: mp.mpf(i)}, D) for i in range(int(lo), int(mp.floor(hi + TOL)) + 1))
     if k == "pi" or e == ("const", "pi"):
         return mp.pi
     if k == "app1":
@@ -247,6 +269,15 @@ def formula(d, env, points, holes, D: Domain) -> bool | None:
     return ok
 
 
+def on_cut(d, env, D: Domain) -> bool:
+    """Whether the point is on a branch cut that the rule leaves out."""
+    for e in d.get("off_cut_real" if D.real else "off_cut_complex", ()):
+        z = value(e, env, D)
+        if near(mp.im(z), 0) and mp.re(z) < TOL:
+            return True
+    return False
+
+
 def formula_once(d, env, points, I0, D: Domain) -> bool | None:
     x, seen = d["x"], False
     for t in points:
@@ -254,7 +285,7 @@ def formula_once(d, env, points, I0, D: Domain) -> bool | None:
             F = value(d["body"], env | {x: t}, D)
         except NoValue:
             continue
-        if abs(F) < TOL:
+        if abs(F) < TOL or on_cut(d, env | {x: t}, D):
             continue
         seen = True
         try:
@@ -266,7 +297,7 @@ def formula_once(d, env, points, I0, D: Domain) -> bool | None:
                 if h in inner:  # the remaining integral is taken at inner[h]
                     at = value(inner[h], env | {x: t}, D)
                     slope = mp.diff(lambda s: value(inner[h], env | {x: s}, D), t)
-                dG += slope * value(H, env | {x: at}, D) * (value(d["result"], env | {x: t} | I0 | {h: I0[h] + 1}, D) - base)
+                dG += slope * value(H, env | I0 | {x: at}, D) * (value(d["result"], env | {x: t} | I0 | {h: I0[h] + 1}, D) - base)
         except (NoValue, ZeroDivisionError):
             return False
         if abs(dG - F) > mp.mpf(10) ** -8 * abs(F):
@@ -322,6 +353,12 @@ def names(e, out: dict) -> dict:
         for a in e:
             names(a, out)
     return out
+
+
+def bound(e, v: str) -> bool:
+    """Whether v is the index of a sum in e."""
+    return isinstance(e, (tuple, list)) and (
+        isinstance(e, tuple) and len(e) > 2 and e[:3] == ("bind", "arith1#sum", v) or any(bound(a, v) for a in e))
 
 
 def free_functions(e) -> set:
@@ -472,11 +509,13 @@ def main() -> int:
         d = d | {"conditions": [*kept, *extra]}
         used = [d["body"], d["result"], *[list(c) for c in d["conditions"]], *[H for _, H in d["integrals"]]]
         holes = {h for h, _ in d["integrals"]}
-        if fs := free_functions(used):
+        fixed = constants(used, d["x"])
+        if fs := {f for f in free_functions(used) if f + "()" not in fixed}:
             print(f"{rule}: not tested, the functions {', '.join(sorted(fs))} are free; claimed {claims[0]}, {claims[1]}")
             bad += "exact" in claims
             continue
         vs = [v for v in names([u if isinstance(u, tuple) else list(u) for u in used], {}) if v != d["x"] and v not in holes]
+        vs = [v for v in vs if not bound(used, v)] + list(fixed)
         for D, claim in zip((Domain("real"), Domain("complex")), claims):
             if claim is None:
                 continue
