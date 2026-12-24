@@ -111,7 +111,8 @@ theorem second_base_varies {I : Interp ℂ} {P : PowerExt I} (L : Laws I P) {a b
 def rule44_both_signs : CRule := {rule44 with
   id := rule44.id ++ "_both_signs"
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.var "n")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.pow (.app2 .mul (.pow (.app1 .abs (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn"))))) (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .abs (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn"))))) (.app2 .mul (.var "n") (.var "p")))) (.pow (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))) (.var "p"))))]}
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .abs (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn"))))) (.app2 .mul (.var "n") (.var "p")))) (.pow (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))) (.var "p"))))]
+  conditions := [.nint (.var "p"), .int (.fn "k" (.args [.var "p"]))]}
 
 noncomputable def rule44_both_signs.heads : List OSR.HeadSem := []
 
@@ -124,7 +125,7 @@ theorem rule44_both_signs_v2fractional_real : CRule.HoldsFX rule44_both_signs.he
     have hB : ∀ᶠ v in 𝓝 t, env "b" + env "a" * (PowerExt.realWith E).pow (env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (-1 * env "n") ≠ 0 :=
       hF.mono fun v ⟨u1, ⟨x1, p1⟩, hu⟩ h => L.pow.ne_zero _ _ hu (by
         rw [(base_split L p1).2, h, mul_zero])
-    obtain ⟨hp, -, -, k0, k, hk⟩ := hc
+    obtain ⟨hp, k0, k, hk⟩ := hc
     have key := real_factor (E := E) (U := fun v => env "a" + env "b" * (PowerExt.realWith E).pow (env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (env "n"))
       (V := fun v => env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (W := fun v => env "b" + env "a" * (PowerExt.realWith E).pow (env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (-1 * env "n"))
       (Z := fun _ => 1) (a := 1) (m := env "n") (n := 1) (q := 0) (p := env "p")
@@ -198,14 +199,13 @@ theorem rule44_nonconstant_v2fractional_complex :
     all_goals first
       | exact k2
       | tauto
-      | exact .inl s1
-      | exact .inl s2
 
 /-- `rule45` over ℝ for both signs of the bases. -/
 def rule45_both_signs : CRule := {rule45 with
   id := rule45.id ++ "_both_signs"
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.var "m"))) (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.var "n")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.pow (.app2 .mul (.pow (.app1 .abs (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn"))))) (.app2 .mul (.var "n") (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app1 .abs (.app2 .add (.app2 .mul (.var "b") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .abs (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn"))))) (.app2 .mul (.var "n") (.var "p")))) (.pow (.app1 .abs (.app2 .add (.app2 .mul (.var "b") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))) (.var "p"))))]}
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app1 .abs (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn"))))) (.app2 .mul (.var "n") (.var "p")))) (.pow (.app1 .abs (.app2 .add (.app2 .mul (.var "b") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n")))))) (.var "p"))))]
+  conditions := [.nint (.var "p"), .int (.fn "k" (.args [.var "p"]))]}
 
 noncomputable def rule45_both_signs.heads : List OSR.HeadSem := []
 
@@ -218,7 +218,7 @@ theorem rule45_both_signs_v2fractional_real : CRule.HoldsFX rule45_both_signs.he
     have hB : ∀ᶠ v in 𝓝 t, env "b" * (PowerExt.realWith E).pow v (env "m") + env "a" * (PowerExt.realWith E).pow (env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (-1 * env "n") ≠ 0 :=
       hF.mono fun v ⟨u1, ⟨xm, x1, p1⟩, hu⟩ h => L.pow.ne_zero _ _ hu (by
         rw [(base_split L p1).2, h, mul_zero])
-    obtain ⟨hp, -, -, k0, k, hk⟩ := hc
+    obtain ⟨hp, k0, k, hk⟩ := hc
     have key := real_factor (E := E) (U := fun v => env "a" + env "b" * (PowerExt.realWith E).pow v (env "m") * (PowerExt.realWith E).pow (env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (env "n"))
       (V := fun v => env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (W := fun v => env "b" * (PowerExt.realWith E).pow v (env "m") + env "a" * (PowerExt.realWith E).pow (env "v0" + env "v1" * (PowerExt.realWith E).pow v (env "vn")) (-1 * env "n"))
       (Z := fun _ => 1) (a := 1) (m := env "n") (n := 1) (q := 0) (p := env "p")
@@ -294,8 +294,6 @@ theorem rule45_nonconstant_v2fractional_complex :
     all_goals first
       | exact k2
       | tauto
-      | exact .inl s1
-      | exact .inl s2
 
 /-- `|x|` has the logarithmic derivative `1/x`. -/
 theorem slopeAt_abs {x : ℝ} (h : x ≠ 0) : SlopeAt (fun v : ℝ => |v|) x⁻¹ x := by

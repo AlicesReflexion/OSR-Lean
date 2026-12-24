@@ -2729,3 +2729,11 @@ integration.rubi_9_4_r13	pattern	-	-	-	The formula also holds where a parameter 
 integration.rubi_9_4_r13	ILtQ[n, 0]	-	-	-	The exponent n can be any number.
 integration.rubi_9_4_r14	pattern	-	-	-	The formula also holds where a parameter is 0.
 integration.rubi_9_4_r14	ILtQ[n, 0]	-	-	-	The exponent n can be any number.
+integration.rubi_9_3_r56	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_3_r56	IGtQ[Multiply[n, Power[2, -1]], 1]	IntegerQ[Multiply[n, Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI takes this rule for an even n > 2. The formula holds for n = 2 too.
+integration.rubi_9_4_r19	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_4_r19	IGtQ[Multiply[n, Power[2, -1]], 1]	IntegerQ[Multiply[n, Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI takes this rule for an even n > 2. The formula holds for n = 2 too.
+integration.rubi_9_3_r57	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_3_r57	IGtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]	IntegerQ[n]; GtQ[n, 0]	-	-	RUBI takes this rule for an odd n > 1. The formula holds for every positive integer n.
+integration.rubi_9_4_r20	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_4_r20	IGtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]	IntegerQ[n]; GtQ[n, 0]	-	-	RUBI takes this rule for an odd n > 1. The formula holds for every positive integer n.
