@@ -392,7 +392,7 @@ def noCommonDomainName (decl : Name) : Name :=
 
 /-- Its type.  A v1 rule has no list of heads. -/
 def noCommonDomainType (decl : Name) (isV1 : Bool) : Lean.Expr :=
-  let heads := if isV1 then mkApp (mkConst ``List.nil [levelZero]) (mkConst ``HeadSem)
+  let heads := if isV1 then mkApp (mkConst ``List.nil [Level.zero]) (mkConst ``HeadSem)
     else mkConst (decl ++ `heads)
   mkApp2 (mkConst ``OSR.Calculus.CRule.NoCommonRealDomain) heads (mkConst decl)
 
