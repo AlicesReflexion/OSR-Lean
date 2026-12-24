@@ -7,7 +7,7 @@ public import OSR.Rubi.C9.S9_1.Stated2
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionExponent
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReadsDerivative
+public import OSR.Toolkit.ReductionDerivative
 
 @[expose] public section
 noncomputable section
