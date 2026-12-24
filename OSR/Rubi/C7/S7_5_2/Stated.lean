@@ -263,6 +263,9 @@ def rule17 : CRule where
   description := "RUBI 7.5.2 #15"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:15" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#15"
 
+/-- The heads `rule17` uses. -/
+noncomputable def rule17.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.2 #16 -/
 def rule18 : CRule where
   id := "integration.rubi_7_5_2_r16"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:16"
@@ -274,6 +277,9 @@ def rule18 : CRule where
   priority := 207756
   description := "RUBI 7.5.2 #16"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:16" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#16"
+
+/-- The heads `rule18` uses. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #17 -/
 def rule19 : CRule where
