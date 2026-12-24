@@ -28,7 +28,7 @@ def rule35 : CRule where
   result := .var "I1"
   integrals := [("I1", .app2 .mul (.pow (.var "x") (.app2 .mul (.var "n") (.var "p"))) (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p")))]
   independent := ["a", "b", "n", "p"]
-  conditions := [.int (.var "n"), .gt (.int (0)) (.var "n"), .int (.var "p")]
+  conditions := [.int (.var "p")]
   priority := 200996
   description := "Rubi 4.17.3.0 1.1.3.1 #35"
   provenance := { method := .derived, sources := [{ name := "Rubi", locator := "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#35", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT" }] }
@@ -257,9 +257,7 @@ def rule39_nondegenerate : CRule where
   independent := ["a", "b", "n", "p"]
   conditions := [.eq (.app2 .add (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "p")) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
     .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.int (.var "p"))) (.gt (.int 0) (.var "a")),
     .or (.or (.or (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (.nint (.var "n"))) (.int (.var "p"))) (.gt (.var "b") (.int 0))]
   priority := 201000

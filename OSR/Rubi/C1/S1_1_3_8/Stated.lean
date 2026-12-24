@@ -89,16 +89,9 @@ def rule1 : CRule where
     .eq (.var "r") (.app2 .mul (.app2 .mul (.int 3) (.var "n")) (.pow (.int 4) (.int (-1)))),
     .eq (.app2 .add (.app2 .add (.app2 .mul (.int 4) (.var "m")) (.app2 .mul (.int (-1)) (.var "n"))) (.int 4)) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "c") (.var "e")) (.app2 .mul (.var "a") (.var "h"))) (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "r") (.int 0),
     .ne (.var "h") (.int 0),
     .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .ne (.var "a") (.int 0)]
   priority := 201383
   description := "RUBI 1.1.3.8 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:1" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#1"

@@ -113,7 +113,7 @@ theorem quotient_base (h : 0 < v ^ n ∨ (∃ k : ℤ, p = k) ∨ a < 0 ∧ 0 < 
 
 /-- For an odd integer `n`, `x ^ n < 0 < a + b x ^ n` at some `x`, unless `a < 0 < b`. -/
 theorem exists_neg_quotient (hn : ¬ ((∃ k : ℤ, n * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, n = k)) (ha : a ≠ 0)
-    (hb : b ≠ 0) (hab : ¬ (a < 0 ∧ 0 < b)) :
+    (hb : b ≠ 0 ∨ 0 < a) (hab : ¬ (a < 0 ∧ 0 < b)) :
     ∃ v : ℝ, v ≠ 0 ∧ v ^ n < 0 ∧ 0 < a + b * v ^ n := by
   push Not at hn
   obtain ⟨h₁, j, rfl⟩ := hn
@@ -132,7 +132,9 @@ theorem exists_neg_quotient (hn : ¬ ((∃ k : ℤ, n * 2⁻¹ = k) ∨ ¬ ∃ k
       rw [Real.rpow_intCast, hj.neg_zpow, ← Real.rpow_intCast, Real.rpow_inv_rpow hs.le hj₀]
     refine ⟨-(s ^ (j : ℝ)⁻¹), neg_ne_zero.2 (Real.rpow_pos_of_pos hs _).ne', ?_, ?_⟩ <;> rw [e] <;>
       linarith
-  rcases lt_or_gt_of_ne hb with hb | hb
+  obtain rfl | hb0 := eq_or_ne b 0
+  · exact key 1 one_pos (by simpa using hb)
+  rcases lt_or_gt_of_ne hb0 with hb | hb
   · refine key ((|a| + 1) * (-b)⁻¹) (mul_pos (by positivity) (inv_pos.2 (neg_pos.2 hb))) ?_
     have : b * ((|a| + 1) * (-b)⁻¹) = -(|a| + 1) := by
       field_simp

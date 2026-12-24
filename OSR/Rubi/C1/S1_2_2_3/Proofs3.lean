@@ -41,9 +41,6 @@ namespace OSR.Rubi.S1_2_2_3
 section
 open OSR OSR.Calculus
 
-def rule62_nondegenerate : CRule := {rule62 with
-  id := rule62.id ++ "_nondegenerate", conditions := [.ne (.app2 .add (.pow (.var "b") (.int (2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (4))) (.var "a")) (.var "c"))) (.int (0)), .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int (2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int (2))))) (.int (0)), .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int (2)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int (2))))) (.int (0))] ++ [.or (.ne (.var "a") (.int 0)) (.gt (.int 0) (.var "b"))]}
-
 end
 
 section
@@ -56,64 +53,6 @@ local syntax "projectGuard" simpArgs "from" term : tactic
 macro_rules
   | `(tactic| projectGuard [$xs,*] from $h) => `(tactic| simpa [$xs,*] using $h)
 variable {K : Type} [NontriviallyNormedField K]
-
-theorem r1223c62Nondeg_proof  : AntiderivRecHolds Interp.real "x" rule62_nondegenerate.conditions rule62_nondegenerate.body rule62_nondegenerate.result rule62_nondegenerate.integrals := by
-  intro env guards t source
-  have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
-  have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq _ _).2 (by norm_num)
-  have i3 : intValue? (3:ℝ)=some (3:ℤ) := (intValue?_eq _ _).2 (by norm_num)
-  have i4 : intValue? (4:ℝ)=some (4:ℤ) := (intValue?_eq _ _).2 (by norm_num)
-  have rel : env "c"*env "d"^2 + -(env "a"*env "e"^2) = 0 := by
-    have tmp := guards (rule62_nondegenerate.conditions[2]) (by exact List.getElem_mem ..)
-    projectGuard [rule62_nondegenerate,rule62,Cond.Holds,Defined,eval,im,i2,i3,i4,Interp.real] from tmp
-  have delta : env "c"*env "d"^2 + -(env "b"*env "d"*env "e") + env "a"*env "e"^2≠0 := by
-    have tmp := guards (rule62_nondegenerate.conditions[1]) (by exact List.getElem_mem ..)
-    projectGuard [rule62_nondegenerate,rule62,Cond.Holds,Defined,eval,im,i2,i3,i4,Interp.real] from tmp
-  have disc : env "b"^2 + -4*env "a"*env "c" ≠0 := by
-    have tmp := guards (rule62_nondegenerate.conditions[0]) (by exact List.getElem_mem ..)
-    projectGuard [rule62_nondegenerate,rule62,Cond.Holds,Defined,eval,im,i2,i3,i4,Interp.real] from tmp
-  have protect : env "a"≠0 ∨ env "b"<0 := by
-    have tmp := guards (rule62_nondegenerate.conditions[3]) (by exact List.getElem_mem ..)
-    projectGuard [rule62_nondegenerate,rule62,Cond.Holds,Defined,eval,im,i2,i3,i4,Interp.real] from tmp
-  have srcNonneg : ∀ᶠ z in 𝓝 t, 0 ≤ env "a"+env "b"*z^2+env "c"*z^4 := by
-    filter_upwards [source] with z h
-    esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real] at h
-    tauto
-  have strict : ∀ᶠ z in 𝓝 t, env "e"≠0 ∧ 0 < env "a"+env "b"*z^2+env "c"*z^4 := by
-    filter_upwards [eventually_eventually_nhds.2 srcNonneg] with z hz
-    exact Lp46AlgebraKernels.quartic62_domain rel delta disc protect hz
-  have nz := strict.self_of_nhds.1
-  constructor
-  · intro j mem
-    esimp [rule62_nondegenerate,rule62,List.mem_cons] at mem
-    rcases mem with rfl|rfl <;> filter_upwards [source,strict] with z h hp <;> esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real] at h ⊢
-    all_goals
-      have rootNZ := (Real.sqrt_pos.mpr hp.2).ne'
-      grind
-  · intro Φ slopes
-    have h1 := slopes (rule62_nondegenerate.integrals[0]) (by exact List.getElem_mem ..)
-    have h2 := slopes (rule62_nondegenerate.integrals[1]) (by exact List.getElem_mem ..)
-    esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real] at h1 h2
-    refine ⟨?_,?_⟩
-    · filter_upwards with z
-      esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real,recEnv,nz]
-    · have h := (h1.const_mul (((-1:ℝ)*(env "c")*(((env "e")^2)⁻¹)))).add (h2.const_mul ((1:ℝ)))
-      have hs := source.self_of_nhds
-      esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real] at hs
-      convert h using 1
-      · funext z
-        esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real,recEnv]
-      · esimp [rule62_nondegenerate,rule62,Defined,eval,im,i2,i3,i4,Interp.real]
-        have hR := Real.sq_sqrt strict.self_of_nhds.2.le
-        have rn := (Real.sqrt_pos.mpr strict.self_of_nhds.2).ne'
-        have bn : env "d"+env "e"*t^2≠0 := by grind
-        generalize eR : Real.sqrt (env "a"+env "b"*t^2+env "c"*t^4) = R at hR rn ⊢
-        generalize eB : env "d"+env "e"*t^2 = B at bn ⊢
-        field_simp [nz,rn,bn]
-        subst B
-        linear_combination (env "e")^2*hR + rel
-
-theorem rule62_nondegenerate_real : rule62_nondegenerate.Holds .real := r1223c62Nondeg_proof
 
 theorem r1223c63_proof  : AntiderivRecHolds Interp.real "x" rule63.conditions rule63.body rule63.result rule63.integrals := by
   intro env guards t source
@@ -165,8 +104,6 @@ theorem r1223c63_proof  : AntiderivRecHolds Interp.real "x" rule63.conditions ru
         subst B
         linear_combination (env "e")^2*hR + rel
 
-theorem rule63_real : rule63.Holds .real := r1223c63_proof
-
 end
 
 section
@@ -189,47 +126,6 @@ macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 local macro "solve_linear" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | assumption | positivity | (solve_by_elim (maxDepth := 5) [And.left, And.right]) | (grind (splits := 3)) | ((repeat' rcases ‹_ ∧ _› with ⟨_, _⟩); field_simp [*] <;> first | ring | grobner | grind))
-
-theorem rule77_source_real : rule77_source.Holds .real := by
-  apply Toolkit.pointwise rule77_source.body (rule77_source.integrals[0]!).2 (rule77_source.integrals[1]!).2 (Toolkit.firstCoeff rule77_source.result) (Toolkit.secondCoeff rule77_source.result) (by decide) (by decide)
-  intro env guards w hw
-  have g0 := guards _ (show rule77_source.conditions[0]! ∈ rule77_source.conditions by simp [rule77_source])
-  have g1 := guards _ (show rule77_source.conditions[1]! ∈ rule77_source.conditions by simp [rule77_source])
-  have g2 := guards _ (show rule77_source.conditions[2]! ∈ rule77_source.conditions by simp [rule77_source])
-  normalise [rule77_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 g1 g2 hw ⊢
-  have hd : env "d" ≠ 0 := by
-    intro hz
-    apply g1
-    rw [hz] at g2 ⊢
-    linear_combination -g2
-  obtain ⟨hpos,hq,hr⟩ := hw
-  refine ⟨?_, ⟨hpos,hr⟩, ⟨hpos,hq,hr⟩, ?_⟩
-  · exact hd
-  · generalize root_eq : √(env "a" + env "b" * w ^ 2 + env "c" * w ^ 4) = R at hr ⊢
-    generalize sum_eq : env "d" + env "e" * w^2 = Q at hq ⊢
-    field_simp [hd,hq,hr]
-    rw [← sum_eq]
-    ring
-
-theorem rule78_source_real : rule78_source.Holds .real := by
-  apply Toolkit.pointwise rule78_source.body (rule78_source.integrals[0]!).2 (rule78_source.integrals[1]!).2 (Toolkit.firstCoeff rule78_source.result) (Toolkit.secondCoeff rule78_source.result) (by decide) (by decide)
-  intro env guards w hw
-  have g0 := guards _ (show rule78_source.conditions[0]! ∈ rule78_source.conditions by simp [rule78_source])
-  have g1 := guards _ (show rule78_source.conditions[1]! ∈ rule78_source.conditions by simp [rule78_source])
-  normalise [rule78_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 g1 hw ⊢
-  have hd : env "d" ≠ 0 := by
-    intro hz
-    apply g0
-    rw [hz] at g1 ⊢
-    linear_combination -g1
-  obtain ⟨hpos,hq,hr⟩ := hw
-  refine ⟨?_, ⟨hpos,hr⟩, ⟨hpos,hq,hr⟩, ?_⟩
-  · exact hd
-  · generalize root_eq : √(env "a" + env "c" * w ^ 4) = R at hr ⊢
-    generalize sum_eq : env "d" + env "e" * w^2 = Q at hq ⊢
-    field_simp [hd,hq,hr]
-    rw [← sum_eq]
-    ring
 
 end
 
@@ -480,24 +376,6 @@ end
 end OSR.Rubi.S1_2_2_3
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S1_2_2_3.rule62_real : OSR.Rubi.S1_2_2_3.rule62.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_2_3.rule62_nondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.gt (.int 0) (.var "b")))]
-    (by simp [OSR.Rubi.S1_2_2_3.rule62, OSR.Rubi.S1_2_2_3.rule62_nondegenerate]) (by
-      intro env h
-      have h0 := h (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule62])
-      have h1 := h (.ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule62])
-      have h2 := h (.eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule62])
-      have h3 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule62])
-      have h4 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S1_2_2_3.rule62])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S1_2_2_3.rule62_nondegenerate_real
 
 /-! ### Results that are linear combinations of integrals -/
 

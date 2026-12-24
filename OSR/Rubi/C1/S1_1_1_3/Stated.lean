@@ -1519,16 +1519,7 @@ def rule70 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))) (.pow (.app2 .mul (.var "f") (.var "x")) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))))))]
   independent := ["a", "b", "m", "c", "d", "n", "f", "p"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
-    .int (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))),
-    .gt (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.var "p")) (.int 2)) (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.int (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))]
   priority := 200173
   description := "Rubi 4.17.3.0 1.1.1.3 #70"
   provenance := release "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#70"
@@ -1931,10 +1922,7 @@ def listRule60 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "n"))) (.pow (.app2 .mul (.var "f") (.var "x")) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))))))]
   independent := ["a", "b", "m", "c", "d", "n", "f", "p"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
-    .int (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))),
-    .gt (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.var "p")) (.int 2)) (.int 0)]
+  conditions := [.int (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n")))]
   priority := 200244
   description := "RUBI 1.1.1.3 #60"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:60" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m#60"

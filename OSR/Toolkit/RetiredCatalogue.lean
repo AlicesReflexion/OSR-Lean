@@ -37,8 +37,11 @@ public import OSR.Rubi.C1.S1_2_1_4List.Proofs4
 public import OSR.Rubi.C1.S1_2_1_5.Proofs2
 public import OSR.Rubi.C1.S1_2_1_7List.Proofs2
 public import OSR.Rubi.C1.S1_2_2_3.Proofs3
+public import OSR.Rubi.C1.S1_2_2_3.ProofsReductions
 public import OSR.Rubi.C1.S1_2_2_7.Proofs3
+public import OSR.Rubi.C1.S1_2_2_7.ProofsReductions
 public import OSR.Rubi.C1.S1_2_2_8.Proofs
+public import OSR.Rubi.C1.S1_2_2_8.ProofsReductions
 public import OSR.Rubi.C1.S1_4_1.Proofs1
 public import OSR.Rubi.C1.S1_4_3.Proofs1
 public import OSR.Rubi.C1.S1_4_3.Proofs2
@@ -3312,16 +3315,16 @@ def integrationLp36_evidence : List integrationLp36_Evidence := [
     counterexamples := [],
     findings := ["counterexample: over ℝ, at x=1 with a=1, b=0, c=1, d=0, other parameters 0. The source conditions hold and the integrand is defined near x=1. A residual integrand is undefined (Lean theorem OSR.SourceChecks.rubi_1_1_2_7_r47_refuted_real)."] },
   { id := "integration.source_1_2_2_3_r34",
-    proofs := [(.real, ``Rubi.S1_2_2_3.rule77_source_real)],
+    proofs := [(.real, ``Rubi.S1_2_2_3.rule77_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceLinear.rubi_1_2_2_3_r34_real)."] },
   { id := "integration.source_1_2_2_3_r35",
-    proofs := [(.real, ``Rubi.S1_2_2_3.rule78_source_real)],
+    proofs := [(.real, ``Rubi.S1_2_2_3.rule78_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceLinear.rubi_1_2_2_3_r35_real)."] },
   { id := "integration.source_1_2_2_7_r11",
-    proofs := [(.real, ``Rubi.S1_2_2_7.listRule11_source_real)],
+    proofs := [(.real, ``Rubi.S1_2_2_7.listRule11_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceLinear.rubi_1_2_2_7_r11_real)."] },
   { id := "integration.source_1_2_2_7_r12",
-    proofs := [(.real, ``Rubi.S1_2_2_7.listRule12_source_real)],
+    proofs := [(.real, ``Rubi.S1_2_2_7.listRule12_source_fractional_real)],
     findings := ["real: proved under the source conditions wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.SourceLinear.rubi_1_2_2_7_r12_real)."] },
   { id := "integration.source_4_1_0_1_r11",
     counterexamples := [],
@@ -3799,10 +3802,10 @@ def evidence0 : List integrationLp37_Evidence := [
     proofs := [(.real, ``Rubi.S1_2_2_7.listRule10_source_real)],
     findings := ["real: For Q=a+c*x⁴ and u=x/sqrt(Q), d*(d+2*a*e*u²)*Q=a*(d+e*x²)². The guards force a,d to be nonzero. The numerator guard supplies the final derivative identity."]},
   { id := "integration.source_1_2_2_8_r3",
-    proofs := [(.real, ``Rubi.S1_2_2_8.rule3_source_real)],
+    proofs := [(.real, ``Rubi.S1_2_2_8.rule3_source_fractional_real)],
     findings := ["real: The guard q < -1 and the integer exponent imply d+e*x ≠ 0 throughout the source neighbourhood. The reciprocal radical forces a+b*x²+c*x⁴ > 0. Differentiating the explicit term leaves exactly the stated polynomial residual."]},
   { id := "integration.source_1_2_2_8_r4",
-    proofs := [(.real, ``Rubi.S1_2_2_8.rule4_source_real)],
+    proofs := [(.real, ``Rubi.S1_2_2_8.rule4_source_fractional_real)],
     findings := ["real: The guard q < -1 and the integer exponent imply d+e*x ≠ 0 throughout the source neighbourhood. The reciprocal radical forces a+c*x⁴ > 0. The coefficient c multiplies the residual polynomial in the differentiated identity."]},
   { id := "integration.source_3_3_r5",
     proofs := [(.real, ``Rubi.S3_3.rule5_source_real), (.complex, ``Rubi.S3_3.rule5_source_complex)],

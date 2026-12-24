@@ -260,34 +260,6 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 1.1.3.1 c35: `(a + b x^n)^p = x^(n p) (b + a x^(-n))^p` for integers `n < 0` and `p`. -/
-theorem rule35_fractional_real : rule35.HoldsF .real := by
-  show Toolkit.r1131c35.HoldsF .real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" Toolkit.r1131c35.conditions
-    Toolkit.r1131c35.body Toolkit.r1131c35.result
-      Toolkit.r1131c35.integrals
-  intro env hcs t hF
-  simp [Toolkit.r1131c35, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff] at *
-  obtain ⟨⟨n1, hn⟩, -, ⟨k, hk⟩⟩ := hcs
-  rw [Interp.real.toInt?_eq] at hn hk
-  subst hn hk
-  simp only [← Int.cast_neg, ← Int.cast_mul, Real.rpow_intCast] at *
-  have key : ∀ x : ℝ, x ≠ 0 → b + a * x ^ (-n1) = x ^ (-n1) * (a + b * x ^ n1) := fun x hx => by
-    rw [zpow_neg]
-    field_simp
-    ring
-  have hU : ∀ᶠ x in 𝓝 t, x ≠ 0 ∧ b + a * x ^ (-n1) ≠ 0 := (hF.1.and hF.2).mono fun x h => by
-    have hx : x ≠ 0 := by rcases h.1 with h | h; exacts [h.ne', h.1]
-    have hq : a + b * x ^ n1 ≠ 0 := by rcases h.2 with h | h; exacts [h.ne', h.1]
-    exact ⟨hx, by rw [key x hx]; exact mul_ne_zero (zpow_ne_zero _ hx) hq⟩
-  refine ⟨⟨hU.mono fun x h => Or.inr ⟨h.1, n1 * k, rfl⟩, hU.mono fun x h => Or.inr ⟨h.1, -n1, rfl⟩,
-    hU.mono fun x h => Or.inr ⟨h.2, k, rfl⟩⟩, fun Φ i1 => i1.congr_deriv ?_⟩
-  have ht := hU.self_of_nhds.1
-  rw [key t ht, mul_zpow, zpow_mul, ← mul_assoc, ← mul_zpow, ← zpow_add₀ ht]
-  simp
-
 end
 
 section
@@ -498,14 +470,12 @@ theorem rule39_nondegenerate_fractional_real : CRule.HoldsF rule39_nondegenerate
   antiderivSubstHoldsF_deriv (by decide) fun env H₀ => by
     have ha₀ : env "a" ≠ 0 := value_ne_zero (e := .var "a") (H₀ _ (List.mem_of_getElem? (i := 1)
       rfl))
-    have hb₀ : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 2)
-      rfl))
-    have hn₀ : env "n" ≠ 0 := value_ne_zero (e := .var "n") (H₀ _ (List.mem_of_getElem? (i := 3)
+    have hn₀ : env "n" ≠ 0 := value_ne_zero (e := .var "n") (H₀ _ (List.mem_of_getElem? (i := 2)
       rfl))
     have he : ((∃ k : ℤ, env "n" * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, env "n" = k) ∨ (∃ k : ℤ, env "p" = k) ∨
         env "a" < 0 ∧ 0 < env "b" := by
       have h := (RealRule.cond_pair (a := "a") (b := "b")).1
-        ⟨H₀ _ (List.mem_of_getElem? (i := 5) rfl), H₀ _ (List.mem_of_getElem? (i := 6) rfl)⟩
+        ⟨H₀ _ (List.mem_of_getElem? (i := 3) rfl), H₀ _ (List.mem_of_getElem? (i := 4) rfl)⟩
       rw [RealRule.cond_even_or (n := "n") (p := "p")] at h
       tauto
     have hp : (env "n")⁻¹ + env "p" = 0 := by
@@ -565,9 +535,12 @@ theorem rule39_nondegenerate_fractional_real : CRule.HoldsF rule39_nondegenerate
       generalize v ^ env "n" = P at *
       field_simp
 
-/-- The range of the rule is exact: with RUBI's conditions, it holds for these parameters only. -/
+/-- The range of the rule is exact, for `b = 0` and `p = 0` too: with RUBI's test, `a ≠ 0`, and
+`n ≠ 0`, it holds for these parameters only.  (For `b = 0` and `a < 0` it says nothing more: there
+the integrand has no value if `p` is not an integer.) -/
 theorem rule39_nondegenerate_range (env : String → ℝ)
-    (H₀ : ∀ c ∈ rule39.conditions, CondF Interp.real PowerExt.real env c) :
+    (H₀ : ∀ c ∈ rule39_nondegenerate.conditions.take 3, CondF Interp.real PowerExt.real env c)
+    (hb₀ : env "b" ≠ 0 ∨ 0 < env "a") :
     AntiderivSubstAt Interp.real PowerExt.real "x" env rule39.body rule39.result
         rule39.integrals rule39.substs ↔
       ((∃ k : ℤ, env "n" * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, env "n" = k) ∨ (∃ k : ℤ, env "p" = k) ∨
@@ -577,8 +550,6 @@ theorem rule39_nondegenerate_range (env : String → ℝ)
     by_contra hr
     simp only [not_or] at hr
     have ha₀ : env "a" ≠ 0 := value_ne_zero (e := .var "a") (H₀ _ (List.mem_of_getElem? (i := 1)
-      rfl))
-    have hb₀ : env "b" ≠ 0 := value_ne_zero (e := .var "b") (H₀ _ (List.mem_of_getElem? (i := 2)
       rfl))
     obtain ⟨v, hv, h₁, h₂⟩ := RealRule.exists_neg_quotient (not_or.2 hr.1) ha₀ hb₀ hr.2.2
     have hd := AntiderivSubstAt.defined h (t := v) (by
@@ -600,12 +571,10 @@ theorem rule39_nondegenerate_range (env : String → ℝ)
     obtain ⟨h₁, h₂⟩ := (RealRule.cond_pair (a := "a") (b := "b")).2 (Or.imp_left
       (RealRule.cond_even_or (n := "n") (p := "p")).2 (by tauto))
     simp only [rule39_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
-    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    rcases hc with rfl | rfl | rfl | rfl | rfl
     · exact H₀ _ (List.mem_of_getElem? (i := 0) rfl)
     · exact H₀ _ (List.mem_of_getElem? (i := 1) rfl)
     · exact H₀ _ (List.mem_of_getElem? (i := 2) rfl)
-    · exact H₀ _ (List.mem_of_getElem? (i := 3) rfl)
-    · exact H₀ _ (List.mem_of_getElem? (i := 4) rfl)
     · exact h₁
     · exact h₂
 
