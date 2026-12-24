@@ -127,8 +127,7 @@ def rule19 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app1 .arccosh (.var "x")) (.var "n")) (.pow (.app2 .mul (.app2 .root (.app2 .add (.int (-1)) (.var "x")) (.int 2)) (.app2 .root (.app2 .add (.int 1) (.var "x")) (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)))]
   independent := ["b", "n"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 19064
   description := "RUBI 7.2.6 #19"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:19" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#19"
@@ -151,10 +150,7 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.app1 .tanh (.var "x"))))]
   substs := [("I1", (.app1 .arccosh (.app2 .mul (.var "a") (.pow (.var "x") (.var "p")))))]
   independent := ["a", "p", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.ne (.var "p") (.int 0)]
   priority := 19321
   description := "RUBI 7.2.6 #17"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:17" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#17"
@@ -264,11 +260,7 @@ def rule20 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "f") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.app1 .sinh (.var "x"))))]
   substs := [("I1", (.app1 .arccosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))]
   independent := ["f", "c", "a", "b", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 1)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207257
   description := "RUBI 7.2.6 #20"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:20" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#20"
@@ -282,13 +274,7 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app1 .cosh (.var "x")) (.pow (.var "b") (.int (-1))))) (.var "m")) (.pow (.var "f") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))) (.app1 .sinh (.var "x"))))]
   substs := [("I1", (.app1 .arccosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))]
   independent := ["m", "f", "c", "a", "b", "n"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 1)]
+  conditions := [.ne (.var "b") (.int 0)]
   priority := 207258
   description := "RUBI 7.2.6 #21"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:21" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#21"

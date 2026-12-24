@@ -57,147 +57,12 @@ local syntax "simplifyOnly" simpArgs : tactic
 macro_rules
   | `(tactic| simplifyOnly [$xs,*]) => `(tactic| simp only [$xs,*])
 
-theorem rule1_source_real : rule1_source.Holds .real := by
-  show AntiderivSubstHolds Interp.real "x" rule1_source.conditions rule1_source.body rule1_source.result rule1_source.integrals rule1_source.substs
-  intro env guards t source
-  have gi := guards _ (show rule1_source.conditions[0]! ∈ rule1_source.conditions by simp [rule1_source])
-  have gp := guards _ (show rule1_source.conditions[1]! ∈ rule1_source.conditions by simp [rule1_source])
-  normalise [rule1_source, Cond.Holds, Defined, eval, Interp.real] at gi gp
-  obtain ⟨k, hk⟩ := gi
-  have kp : 0 < k := by
-    rw [(intValue?_eq _ _).1 hk] at gp
-    exact_mod_cast gp
-  have kn : ¬ k < 0 := by omega
-  have domain : ∀ᶠ v in 𝓝 t, 1 ≤ env "c" * v := by
-    filter_upwards [source] with v hv
-    normalise [rule1_source, Defined, eval, Interp.real, hk, kn] at hv
-    unpack
-  have interior := Toolkit.one_lt_mul_of_eventually_one_le domain
-  have c0 : env "c" ≠ 0 := by intro hz; norm_num [hz] at interior
-  have t0 : t ≠ 0 := by intro hz; norm_num [hz] at interior
-  have cut : 0 < (env "c"*t)^2-1 := by nlinarith [sq_nonneg (env "c"*t-1)]
-  have root0 := (Real.sqrt_pos.2 cut).ne'
-  have sq := Real.sq_sqrt cut.le
-  have ch := Real.cosh_arcosh interior.le
-  have sh := Real.sinh_arcosh interior.le
-  have nearSinh : ∀ᶠ u in 𝓝 (Real.arcosh (env "c"*t)), Real.sinh u ≠ 0 :=
-    Real.continuous_sinh.continuousAt.eventually_ne (by rw [sh]; exact root0)
-  have dn : env "d" + env "e" * t ≠ 0 := by
-    have ht := source.self_of_nhds
-    normalise [rule1_source, Defined, eval, Interp.real, hk, kn] at ht
-    unpack
-  have rn : env "c" * env "d" + env "e" * Real.cosh (Real.arcosh (env "c" * t)) ≠ 0 := by
-    rw [ch, show env "c" * env "d" + env "e" * (env "c" * t) =
-       env "c" * (env "d" + env "e" * t) by ring]
-    exact mul_ne_zero c0 dn
-  have residual : ∀ᶠ u in 𝓝 (Real.arcosh (env "c"*t)), env "c"*env "d" + env "e"*Real.cosh u ≠ 0 :=
-    (show Continuous (fun u : ℝ => env "c"*env "d" + env "e"*Real.cosh u) by fun_prop).continuousAt.eventually_ne rn
-  have hg := (Real.hasDerivAt_arcosh interior).comp t ((hasDerivAt_id t).const_mul (env "c"))
-  constructor
-  · intro i hi
-    simp only [rule1_source, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst i
-    constructor
-    · filter_upwards [domain] with v hv
-      normalise [rule1_source, Defined, eval, Interp.real, hv]
-    · change ∀ᶠ u in 𝓝 (Real.arcosh (env "c"*t)), _
-      filter_upwards [residual] with u hu
-      normalise [rule1_source, Defined, eval, Interp.real, hk, kn, hu, (Real.cosh_pos u).ne']
-  · intro Φ hΦ
-    have h := hΦ _ (show rule1_source.integrals[0]! ∈ rule1_source.integrals by simp [rule1_source])
-    normalise [rule1_source, substAt, eval, Interp.real, hk] at h
-    constructor
-    · apply Filter.Eventually.of_forall
-      intro v
-      normalise [rule1_source, substAt, substEnv, Defined, eval, Interp.real, c0]
-    · have hcomp := h.comp t hg
-      normalise [rule1_source, substEnv, substAt, eval, Interp.real, hk]
-      apply (hcomp).congr_deriv
-      simplifyOnly [Function.comp_apply,id_eq,one_mul,mul_one,Fn.csch,Fn.coth,Real.tanh_eq_sinh_div_cosh, sh, ch, one_div, inv_div, div_eq_mul_inv, inv_inv]
-      rw [ch] at rn
-      generalize hZ : (env "a" + env "b" * Real.arcosh (env "c" * t)) ^ k = Z
-      generalize hR : Real.sqrt ((env "c"*t)^2-1) = R at sq root0 ⊢
-      field_simp [dn, root0, rn, c0]
-
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 set_option linter.unusedSimpArgs false
-
-theorem rule20_real : rule20.Holds .real := by
-  change AntiderivSubstHolds Interp.real "x" rule20.conditions rule20.body rule20.result rule20.integrals rule20.substs
-  intro env gs t source
-  have gE1 := gs _ (show rule20.conditions[0]! ∈ rule20.conditions by simp [rule20,rule20])
-  norm_num [rule20,Defined,eval,Interp.real,Cond.Holds] at gE1
-  have gE2 := gs _ (show rule20.conditions[1]! ∈ rule20.conditions by simp [rule20,rule20])
-  norm_num [rule20,Defined,eval,Interp.real,Cond.Holds] at gE2
-  have gM := gs _ (show rule20.conditions[2]! ∈ rule20.conditions by simp [rule20,rule20])
-  norm_num [rule20,Defined,eval,Interp.real,Cond.Holds] at gM
-  have gD1 := gs _ (show rule20.conditions[3]! ∈ rule20.conditions by simp [rule20,rule20])
-  norm_num [rule20,Defined,eval,Interp.real,Cond.Holds] at gD1
-  have gD2 := gs _ (show rule20.conditions[4]! ∈ rule20.conditions by simp [rule20,rule20])
-  norm_num [rule20,Defined,eval,Interp.real,Cond.Holds] at gD2
-  obtain ⟨m,hm⟩ := gM
-  have em := (intValue?_eq _ _).1 hm
-  have m1 : intValue? (env "m"+1)=some (m+1) := (intValue?_eq _ _).2 (by rw [em];push_cast;rfl)
-  rcases hn : intValue? (env "n") with _ | k
-  · have hs := source.self_of_nhds
-    simp [rule20,Defined,eval,Interp.real,hn] at hs
-  have hs := source.self_of_nhds
-  norm_num [rule20,Defined,eval,Interp.real,hm,hn] at hs
-  have L : 0 < env "d1"+env "e1"*t := by
-    apply Real.sqrt_pos.mp
-    exact lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm (by tauto))
-  have R : 0 < env "d2"+env "e2"*t := by
-    apply Real.sqrt_pos.mp
-    exact lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm (by tauto))
-  have e1 : env "e1"=env "c"*env "d1" := by linarith
-  have e2 : env "e2"= -(env "c"*env "d2") := by linarith
-  have bound : 1 < env "c"*t := by
-    by_contra! h
-    have := mul_nonpos_of_nonpos_of_nonneg gD2.le (sub_nonneg.mpr h)
-    rw [e2] at R
-    nlinarith only [R,this]
-  have hc : env "c" ≠ 0 := by intro z;norm_num [z] at bound
-  have dp : 0 < (env "c"*t)^2-1 := by nlinarith [mul_pos (by linarith : 0<env "c"*t-1) (by linarith : 0<env "c"*t+1)]
-  have gD : 0 < (-(env "d1"*env "d2")) := neg_pos.mpr (mul_neg_of_pos_of_neg gD1 gD2)
-  have rootNZ := (Real.sqrt_pos.mpr dp).ne'
-  have rootD := (Real.sqrt_pos.mpr gD).ne'
-  have scaleNZ := zpow_ne_zero (m+1) hc
-  have inverse : Real.cosh (Real.arcosh (env "c"*t)) = env "c"*t := Real.cosh_arcosh bound.le
-  have factor : env "c"*env "f"+env "g"*(env "c"*t) = env "c"*(env "f"+env "g"*t) := by ring
-  have b1 := Toolkit.powerDomain (f:=fun u:ℝ => env "a"+env "b"*u) (y:=Real.arcosh (env "c"*t)) k (by fun_prop) (by dsimp;tauto)
-  have b2 := Toolkit.powerDomain (f:=fun u:ℝ => env "c"*env "f"+env "g"*Real.cosh u) (y:=Real.arcosh (env "c"*t)) m (by fun_prop) (by
-    dsimp; rw [inverse,factor]; intro neg;exact mul_ne_zero hc (by tauto))
-  have roots : Real.sqrt (env "d1"+env "e1"*t)*Real.sqrt (env "d2"+env "e2"*t) =
-      Real.sqrt (-(env "d1"*env "d2")) * Real.sqrt ((env "c"*t)^2-1) := by
-    rw [←Real.sqrt_mul L.le,←Real.sqrt_mul gD.le]
-    congr 1;rw [e1,e2];ring
-  have line := (hasDerivAt_id' t).const_mul (env "c")
-  have curve := (Real.hasDerivAt_arcosh (show env "c"*t ∈ Set.Ioi 1 from bound)).comp t line
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule20,List.mem_singleton] at hj
-    subst j
-    constructor
-    · filter_upwards [source] with z hz
-      norm_num [rule20,Defined,eval,Interp.real,hm,hn] at hz ⊢
-      tauto
-    · change ∀ᶠ u in 𝓝 (Real.arcosh (env "c"*t)), _
-      filter_upwards [b1,b2] with z hz hy
-      norm_num [rule20,Defined,eval,Interp.real,hm,hn]
-      exact ⟨hz,hy⟩
-  · filter_upwards with z
-    norm_num [rule20,Defined,eval,Interp.real,substEnv,hm,m1,gD.le,rootD,scaleNZ,hc,(mul_neg_of_pos_of_neg gD1 gD2).le]
-  · have slope := slopes _ (show rule20.integrals[0]! ∈ rule20.integrals by simp [rule20])
-    norm_num [rule20,Defined,eval,Interp.real,substEnv,substAt,hm,hn,m1] at slope ⊢
-    have derivative := (slope.comp t curve).const_mul (((Real.sqrt (-(env "d1"*env "d2")))⁻¹*(env "c"^(m+1))⁻¹))
-    apply derivative.congr_deriv
-    rw [← mul_inv_rev (Real.sqrt (env "d1"+env "e1"*t)) (Real.sqrt (env "d2"+env "e2"*t))]
-    simp only [Function.comp_apply,inverse,factor,mul_zpow,roots,zpow_add_one₀ hc]
-    field_simp [hc,rootD,rootNZ]
 
 end
 
@@ -373,29 +238,6 @@ end
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-/-- 7.2.5 #11: moving a square root out of a half-integer power. -/
-theorem rule17_fractional_real : rule17.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule17.conditions
-    rule17.body rule17.result
-      rule17.integrals
-  intro env hcs t hF
-  simp [rule17, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d1" = d1, env "d2" = d2, env "e1" = e1,
-    env "e2" = e2, env "f" = f, env "g" = g, env "m" = m, env "n" = n, env "p" = p at *
-  simp only [K.pow_neg_one] at *
-  simp only [Toolkit.real_powDefined_iff, Toolkit.real_lt_iff, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff] at *
-  obtain ⟨⟨⟨h1, h2⟩, h5⟩, h3, h4⟩ := hF
-  obtain ⟨-, -, -, hi, -⟩ := hcs
-  have hu : ∀ᶠ x in 𝓝 t, 0 < d1 + e1 * x := h2.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  have hv : ∀ᶠ x in 𝓝 t, 0 < d2 + e2 * x := h5.mono fun x h => Toolkit.pos_of_half_integer_power hi h
-  refine ⟨⟨⟨⟨hu.mono fun x h => h.le, hv.mono fun x h => h.le⟩, h3, h4⟩,
-    ⟨h1, hu.mono fun x h => Or.inl h⟩, hv.mono fun x h => Or.inl h⟩,
-    fun Φ i => i.congr_deriv ?_⟩
-  rw [Toolkit.half_down p hu.self_of_nhds]
-  rw [Toolkit.half_down p hv.self_of_nhds]
-  ring
 
 end
 
@@ -644,69 +486,6 @@ theorem arcosh_d {c t : ℝ} (h : 1 < c * t) :
   rw [show (c * t) ^ 2 - 1 = (1 + c * t) * (-1 + c * t) by ring,
     Real.sqrt_mul (by linarith)]
   ring
-
-/-- 7.2.5 #4, the substitution `x = cosh(u) / c` for an integer `m > 0`: at `u = arcosh(c x)`,
-`cosh u = c x` and `sinh u = √(-1 + c x) √(1 + c x)`. -/
-theorem rule4_fractional_real : rule4.HoldsF .real := by
-  have K := PowerCalc.real
-  change AntiderivSubstHoldsF Interp.real PowerExt.real "x" rule4.conditions
-    rule4.body rule4.result
-      rule4.integrals rule4.substs
-  intro env hcs t hF
-  simp [rule4, CondF, DefinedF, evalF, substEnvF, substAtF] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
-    env "n" = n at *
-  simp only [K.pow_neg_one] at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arccosh_eq, Toolkit.real_arccosh_defined_iff] at *
-  obtain ⟨⟨k, hk⟩, -⟩ := hcs
-  obtain rfl : m = k := (Interp.real.toInt?_eq _ _).1 hk
-  obtain ⟨hD, hC, hA⟩ := hF
-  have ht := Toolkit.one_lt_mul_of_eventually_one_le hC
-  have hc : c ≠ 0 := by
-    rintro rfl
-    rw [zero_mul] at ht
-    linarith
-  have hD0 : d + e * t ≠ 0 := by
-    rcases hD.self_of_nhds with h | h
-    · exact h.ne'
-    · exact h.1
-  have hA0 : a + b * Real.arcosh (c * t) ≠ 0 := by
-    rcases hA.self_of_nhds with h | h
-    · exact h.ne'
-    · exact h.1
-  have hch : Interp.real.fn .cosh (Real.arcosh (c * t)) = c * t :=
-    CoshValues.real.cosh_arccosh _ ht.le
-  have hsh : Interp.real.fn .sinh (Real.arcosh (c * t)) = √(-1 + c * t) * √(1 + c * t) :=
-    CoshValues.real.sinh_arccosh _ ht.le
-  have hcf : Interp.real.fn .cosh = Real.cosh := rfl
-  have hu1 : ∀ᶠ x in 𝓝 (Real.arcosh (c * t)), 0 < a + b * x ∨ a + b * x ≠ 0 ∧ ∃ j : ℤ, n = ↑j := by
-    have hc1 : ContinuousAt (fun x : ℝ => a + b * x) (Real.arcosh (c * t)) := by fun_prop
-    rcases hA.self_of_nhds with h | h
-    · exact (hc1.eventually (lt_mem_nhds h)).mono fun x hx => Or.inl hx
-    · exact (hc1.eventually_ne h.1).mono fun x hx => Or.inr ⟨hx, h.2⟩
-  have hu2 : ∀ᶠ x in 𝓝 (Real.arcosh (c * t)), 0 < c * d + e * Interp.real.fn .cosh x ∨
-      c * d + e * Interp.real.fn .cosh x ≠ 0 ∧ ∃ j : ℤ, (k : ℝ) = ↑j := by
-    have hc1 : ContinuousAt (fun x : ℝ => c * d + e * Real.cosh x) (Real.arcosh (c * t)) := by
-      fun_prop
-    have h0 : c * d + e * Real.cosh (Real.arcosh (c * t)) ≠ 0 := by
-      rw [← hcf, hch, show c * d + e * (c * t) = c * (d + e * t) by ring]
-      exact mul_ne_zero hc hD0
-    exact (hc1.eventually_ne h0).mono fun x hx => Or.inr ⟨hx, k, rfl⟩
-  have hck : c ^ ((k : ℝ) + 1) = c ^ (k : ℝ) * c := Real.rpow_add_one hc _
-  refine ⟨⟨hC, ⟨hu1, Filter.Eventually.of_forall fun x => by simp [Interp.real]⟩,
-    Filter.Eventually.of_forall fun x => by simp [Interp.real], hu2⟩, fun Φ i1 => ⟨?_, ?_⟩⟩
-  · refine ⟨Or.inr ⟨hc, k + 1, by push_cast; ring⟩, Or.inl ?_⟩
-    rw [hck, Real.rpow_intCast]
-    exact mul_ne_zero (zpow_ne_zero _ hc) hc
-  refine ((i1.comp t (arcosh_d ht)).const_mul _).congr_deriv ?_
-  rw [hch, hsh, hck, show c * d + e * (c * t) = c * (d + e * t) by ring, Real.rpow_intCast,
-    Real.rpow_intCast, Real.rpow_intCast, mul_zpow]
-  have hU0 : 0 < 1 + c * t := by linarith
-  have hW0 : 0 < -1 + c * t := by linarith
-  have u0 : √(1 + c * t) ≠ 0 := Real.sqrt_ne_zero'.2 hU0
-  have w0 : √(-1 + c * t) ≠ 0 := Real.sqrt_ne_zero'.2 hW0
-  have z0 : c ^ k ≠ 0 := zpow_ne_zero _ hc
-  field_simp
 
 end
 
