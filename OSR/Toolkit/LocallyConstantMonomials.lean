@@ -77,6 +77,25 @@ theorem slope_monomial₂ {u v w u' v' w' s x : 𝕜} (u0 : u ≠ 0) (v0 : v ≠
   field_simp
   linear_combination h
 
+/-- The logarithmic derivative of `u = k v`. -/
+theorem slope_ratio {u v u' v' : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (h : u' * v = u * v') :
+    u' * u⁻¹ = v' * v⁻¹ := by
+  field_simp
+  linear_combination h
+
+/-- The logarithmic derivative of `u = k v ^ p`. -/
+theorem slope_power {u v u' v' p : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (h : u' * v = p * u * v') :
+    u' * u⁻¹ = p * (v' * v⁻¹) := by
+  field_simp
+  linear_combination h
+
+/-- The logarithmic derivative of `u = k v ^ p w ^ q`. -/
+theorem slope_powers {u v w u' v' w' p q : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (h : u' * v * w = u * (p * v' * w + q * v * w')) :
+    u' * u⁻¹ = p * (v' * v⁻¹) + q * (w' * w⁻¹) := by
+  field_simp
+  linear_combination h
+
 /-- The logarithmic derivative of `u = k v w`. -/
 theorem slope_product {u v w u' v' w' : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
     (h : u' * v * w = u * (v' * w + v * w')) : u' * u⁻¹ = v' * v⁻¹ + w' * w⁻¹ := by
