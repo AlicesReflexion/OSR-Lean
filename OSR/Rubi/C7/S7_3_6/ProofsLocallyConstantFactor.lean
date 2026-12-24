@@ -411,9 +411,9 @@ theorem rule86_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     and_true] at hz
   slope_values [rule86] at hc hF hz ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n, env "p" =
-      p, env "u" = u at *
+      p at *
   obtain ⟨q1, q2, q3, q4, q5⟩ := hc
-  obtain ⟨g1, w0, g2⟩ := hF
+  obtain ⟨⟨hu, g1⟩, w0, g2⟩ := hF
   obtain ⟨h1, h2, h3, h4⟩ := hz
   obtain ⟨a0, k0⟩ := q4
   have c0 : c ≠ 0 := left_ne_zero_of_mul k0
@@ -448,12 +448,13 @@ theorem rule86_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   rw [ep]
   have n1 := L.pow_ne h3
   have n2 := L.pow_ne h1
-  refine ⟨⟨m7, m5⟩, by grind, ?_, ?_⟩
+  refine ⟨⟨⟨hu, m7⟩, m5⟩, by grind, ?_, ?_⟩
   · have w4 : 1 - w = -(-1 + w) := by ring
     rw [w4]
     field_simp
     ring
   · rw [e2, m4, m2, m6, m8, L.pow_neg h3]
+    generalize I.ext.fn "u" [x] = u
     generalize P.pow (w * (1 + w)⁻¹) (n * 2⁻¹) = A at *
     generalize P.pow ((1 + w) * w⁻¹) (n * 2⁻¹) = B at *
     have e3 := mul_inv_cancel₀ n1

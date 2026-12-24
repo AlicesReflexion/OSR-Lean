@@ -43,4 +43,35 @@ theorem Laws.pow_mul_int (L : Laws I P) {t U p : 𝕜} (hp : ∃ k : ℤ, p = k)
   · exact L.pow.shift_defined _ _ _ hq
   · rw [L.pow.pow_add_int _ _ _ (inv_ne_zero t0), inv_zpow]
 
+/-- Where a power of `1 - z²` has a value, so have the powers of `1 + z` and `1 - z`, over ℝ. -/
+theorem split_square_real {E : Ext ℝ} {z p : ℝ} (h : (PowerExt.realWith E).powDefined (1 + -z ^ 2) p) :
+    (PowerExt.realWith E).powDefined (1 + z) p ∧ (PowerExt.realWith E).powDefined (1 - z) p := by
+  have e : 1 + -z ^ 2 = (1 + z) * (1 - z) := by ring
+  rw [e] at h
+  rcases h with h | ⟨h0, k⟩
+  · rcases mul_pos_iff.1 h with h | h
+    · exact ⟨.inl h.1, .inl h.2⟩
+    · linarith
+  · exact ⟨.inr ⟨left_ne_zero_of_mul h0, k⟩, .inr ⟨right_ne_zero_of_mul h0, k⟩⟩
+
+/-- The same over ℂ. -/
+theorem split_square_complex {E : Ext ℂ} {z p : ℂ} (h : (PowerExt.complexWith E).powDefined (1 + -z ^ 2) p) :
+    (PowerExt.complexWith E).powDefined (1 + z) p ∧ (PowerExt.complexWith E).powDefined (1 - z) p := by
+  have e : 1 + -z ^ 2 = (1 + z) * (1 - z) := by ring
+  rw [e] at h
+  rcases h with h | ⟨h0, k⟩
+  · obtain ⟨h1, h2, -⟩ := slitPlane_conjugate (u := 1 + z) (v := 1 - z) (by ring) h
+    exact ⟨.inl h1, .inl h2⟩
+  · exact ⟨.inr ⟨left_ne_zero_of_mul h0, k⟩, .inr ⟨right_ne_zero_of_mul h0, k⟩⟩
+
+/-- `(1 + 1/w)^k/(1 - 1/w)^k = (-1)^k (1 + w)^k/(1 - w)^k` for an integer `k`. -/
+theorem reciprocal_ratio {F : Type} [Field F] {w : F} (hw : w ≠ 0) (k : ℤ) :
+    (-1) ^ k * ((1 + w⁻¹) ^ k * ((1 + -w⁻¹) ^ k)⁻¹) = (1 + w) ^ k * ((1 + -w) ^ k)⁻¹ := by
+  have e1 : 1 + w⁻¹ = (1 + w) * w⁻¹ := by field_simp; ring
+  have e2 : 1 + -w⁻¹ = -1 * (1 + -w) * w⁻¹ := by field_simp; ring
+  have hi := zpow_ne_zero k hw
+  have h4 : ((-1 : F) ^ k) ≠ 0 := zpow_ne_zero k (by norm_num)
+  rw [e1, e2, mul_zpow, mul_zpow, mul_zpow, inv_zpow]
+  field_simp
+
 end OSR.Toolkit
