@@ -93,7 +93,7 @@ theorem rule7_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   read_rule at hc hF ht ⊢
   have he := hc
   have hy : P.powDefined (env "d" + env "e" * t ^ 2) (3 * 2⁻¹) := by
-    have := fun n : ℤ => three_halves_ne_int (𝕜 := 𝕜) n
+    have := fun n : ℤ => three_halves_ne_cast (𝕜 := 𝕜) n
     tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arcsinh (env "c" * t)) (env "n") := by tauto
   have hN : I.fnDefined .arcsinh (env "c" * t) := by tauto

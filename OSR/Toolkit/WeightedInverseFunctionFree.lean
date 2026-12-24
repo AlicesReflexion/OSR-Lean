@@ -17,7 +17,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 variable {W : 𝕜 → 𝕜} {d e q w t f m n p m₁ m₂ p₀ p₁ p' n₀ : 𝕜}
 
-theorem _root_.OSR.Toolkit.three_halves_ne_int [CharZero 𝕜] (k : ℤ) : (3 * 2⁻¹ : 𝕜) ≠ k := by
+theorem _root_.OSR.Toolkit.three_halves_ne_cast [CharZero 𝕜] (k : ℤ) : (3 * 2⁻¹ : 𝕜) ≠ k := by
   intro h
   have h2 : (3 : 𝕜) = 2 * k := by rw [← h]; field_simp
   have h3 : (3 : ℤ) = 2 * k := by exact_mod_cast h2
