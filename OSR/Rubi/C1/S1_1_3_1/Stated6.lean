@@ -164,6 +164,7 @@ def rule19 : CRule where
     .eq (.app2 .mul (.var "a") (.pow (.fn "r" (.args [(.var "b"), (.var "a")])) (.int 3))) (.app2 .mul (.var "b") (.pow (.fn "s" (.args [(.var "b"), (.var "a")])) (.int 3))),
     .gt (.var "a") (.int 0),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .add (.app2 .add (.pow (.fn "s" (.args [(.var "b"), (.var "a")])) (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "b"), (.var "a")]))) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.var "x"))) (.app2 .mul (.pow (.fn "r" (.args [(.var "b"), (.var "a")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.pow (.pow (.app2 .add (.app2 .mul (.app2 .add (.int 1) (.app2 .root (.int 3) (.int 2))) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.app2 .mul (.fn "r" (.args [(.var "b"), (.var "a")])) (.var "x"))) (.int 2)) (.int (-1)))), (.app2 .mul (.app2 .mul (.fn "s" (.args [(.var "b"), (.var "a")])) (.app2 .add (.fn "s" (.args [(.var "b"), (.var "a")])) (.app2 .mul (.fn "r" (.args [(.var "b"), (.var "a")])) (.var "x")))) (.pow (.pow (.app2 .add (.app2 .mul (.app2 .add (.int 1) (.app2 .root (.int 3) (.int 2))) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.app2 .mul (.fn "r" (.args [(.var "b"), (.var "a")])) (.var "x"))) (.int 2)) (.int (-1))))]
   priority := 200983
   description := "RUBI 1.1.3.1 #57"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:57" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#57"
@@ -182,6 +183,7 @@ def rule22 : CRule where
     .eq (.app2 .mul (.var "a") (.pow (.fn "r" (.args [(.var "b"), (.var "a")])) (.int 3))) (.app2 .mul (.var "b") (.pow (.fn "s" (.args [(.var "b"), (.var "a")])) (.int 3))),
     .gt (.int 0) (.var "a"),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .add (.app2 .add (.pow (.fn "s" (.args [(.var "b"), (.var "a")])) (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "b"), (.var "a")]))) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.var "x"))) (.app2 .mul (.pow (.fn "r" (.args [(.var "b"), (.var "a")])) (.int 2)) (.pow (.var "x") (.int 2)))) (.pow (.pow (.app2 .add (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .root (.int 3) (.int 2)))) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.app2 .mul (.fn "r" (.args [(.var "b"), (.var "a")])) (.var "x"))) (.int 2)) (.int (-1)))), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.app2 .add (.fn "s" (.args [(.var "b"), (.var "a")])) (.app2 .mul (.fn "r" (.args [(.var "b"), (.var "a")])) (.var "x")))) (.pow (.pow (.app2 .add (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .root (.int 3) (.int 2)))) (.fn "s" (.args [(.var "b"), (.var "a")]))) (.app2 .mul (.fn "r" (.args [(.var "b"), (.var "a")])) (.var "x"))) (.int 2)) (.int (-1))))]
   priority := 200984
   description := "RUBI 1.1.3.1 #58"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:58" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#58"
