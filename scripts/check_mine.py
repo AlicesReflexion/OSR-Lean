@@ -28,7 +28,9 @@ rebuilds every module that imports a changed one.  This check therefore
    a file of OSR, OSRExport, or OSRTest still names a theorem that the change removes or renames;
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
-   statement of such a rule changes, that file is built too, for the proof may no longer hold;
+   statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
+   modules with the proofs of the variants (`<rule>_*`) of a rule whose statement changes are built
+   too, for a variant `{rule with ...}` changes with it;
 6. checks the rules whose row changed, or that a changed file proves, as the export does
    (`OSRExport.Discovery.discoverRow`): the type of each theorem, its axioms, that the head list
    `<decl>.heads` is the one of the statement, and that a rule with open heads is not stated with
@@ -219,6 +221,20 @@ def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[t
             if said == "not examined" and any(t in proved and t.endswith(suffix)
                                               for t in theorems_of.get(c[0], ())):
                 out.append((c[0], domain, c[2]))
+    return out
+
+
+def variant_modules(rows: list[str], changed: set[str], proved: dict[str, set[str]]) -> set[str]:
+    """The modules with the proofs of the variants (ids `<base>_*`) of the `changed` rules (full names).
+    A variant written as `{base with ...}` takes over what changes in its base, cuts for instance."""
+    fields = [c for c in (r.split("\t") for r in rows if not r.startswith(("#", "id\t"))) if len(c) > 5]
+    bases = {c[0] for c in fields if c[4] in changed}
+    out = set()
+    for rule, _, _, proofs, _, names, *_ in fields:
+        parts = rule.split("_")
+        if (any("_".join(parts[:k]) in bases for k in range(1, len(parts)))
+                and proved.get(proofs, set()) & set(names.split())):
+            out.add(proofs)
     return out
 
 
@@ -436,7 +452,10 @@ def main(argv: list[str]) -> int:
         print("FAILED: forbidden tokens")
         return 1
 
-    build = list(dict.fromkeys([*map(module, lean), *sorted(records)]))
+    variants = variant_modules(rows, changed, proved) - {module(f) for f in lean}
+    build = list(dict.fromkeys([*map(module, lean), *sorted(records), *sorted(variants)]))
+    if variants:
+        print(f"{len(variants)} of the modules are built for the variants of rules whose statements change")
     step(f"build {len(build)} modules")
     if run([sys.executable, "scripts/aggregate.py"]).returncode != 0:
         print("FAILED: scripts/aggregate.py")

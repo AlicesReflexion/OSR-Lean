@@ -419,6 +419,14 @@ class CheckMine(unittest.TestCase):
                          [("catalogue.lean", 4, "OSR.Rubi.S1.a_real"), ("opens.lean", 2, "OSR.Rubi.S1.a_real"),
                           ("same.lean", 2, "OSR.Rubi.S2.b_real")])
 
+    def test_variants_of_a_changed_rule(self):
+        rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
+                         for i, m, d in (("r1", "P1", "a"), ("r1_nondegenerate", "P2", "a_n"), ("r1_x_y", "P3", "a_xy"),
+                                         ("r12", "P4", "b"), ("r12_off_cut", "P5", "b_o"), ("r1_open", "P6", "a_o")))]
+        proved = {f"P{k}": {f"OSR.R.{d}_real"} for k, d in enumerate(("a", "a_n", "a_xy", "b", "b_o"), 1)} | {"P6": set()}
+        self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a"}, proved), {"P2", "P3"})
+        self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a_n"}, proved), set())
+
     def test_rows_to_check(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{i}", f"OSR.R.{i}_real OSR.R.{i}_complex"))
                          for i, m in (("a", "P1"), ("b", "P1"), ("c", "P2"), ("d", "P3")))]
