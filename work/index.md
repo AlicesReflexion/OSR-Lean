@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `30668ebb`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `5a70168c`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -90,10 +90,8 @@ Generated from the status at `30668ebb`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_3_1.Proofs5](units/C1.S1_1_3_1.Proofs5.md) | 1.1.3.1 (a+b x^n)^p | 2 | 0 / 1 / 1 | open |
 | [C1.S1_1_3_1.Proofs7](units/C1.S1_1_3_1.Proofs7.md) | 1.1.3.1 (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
 | [C1.S1_1_3_1.Proofs8](units/C1.S1_1_3_1.Proofs8.md) | 1.1.3.1 (a+b x^n)^p | 7 | 0 / 6 / 1 | open |
-| [C1.S1_1_3_1.Proofs9](units/C1.S1_1_3_1.Proofs9.md) | 1.1.3.1 (a+b x^n)^p | 10 | 0 / 0 / 10 | open |
 | [C1.S1_1_3_2.Proofs1](units/C1.S1_1_3_2.Proofs1.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_3_2.Proofs10](units/C1.S1_1_3_2.Proofs10.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 9 | 1 / 3 / 5 | open |
-| [C1.S1_1_3_2.Proofs11](units/C1.S1_1_3_2.Proofs11.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 8 | 0 / 0 / 8 | open |
 | [C1.S1_1_3_2.Proofs14](units/C1.S1_1_3_2.Proofs14.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_3_2.Proofs2](units/C1.S1_1_3_2.Proofs2.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_3_2.Proofs3](units/C1.S1_1_3_2.Proofs3.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 4 | 0 / 3 / 1 | open |
@@ -121,7 +119,6 @@ Generated from the status at `30668ebb`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_3_7.Proofs5](units/C1.S1_1_3_7.Proofs5.md) | 1.1.3.7 P(x) (a+b x^n)^p | 5 | 0 / 3 / 2 | open |
 | [C1.S1_1_3_7.Proofs6](units/C1.S1_1_3_7.Proofs6.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_3_7.Proofs7](units/C1.S1_1_3_7.Proofs7.md) | 1.1.3.7 P(x) (a+b x^n)^p | 2 | 0 / 0 / 2 | open |
-| [C1.S1_1_3_7.Proofs8](units/C1.S1_1_3_7.Proofs8.md) | 1.1.3.7 P(x) (a+b x^n)^p | 2 | 0 / 0 / 2 | open |
 | [C1.S1_1_3_8.Proofs1](units/C1.S1_1_3_8.Proofs1.md) | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
 | [C1.S1_1_3_8.Proofs3](units/C1.S1_1_3_8.Proofs3.md) | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 5 | 2 / 1 / 2 | open |
 | [C1.S1_1_3_8.Proofs4](units/C1.S1_1_3_8.Proofs4.md) | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 8 | 2 / 5 / 1 | open |
@@ -612,7 +609,7 @@ Generated from the status at `30668ebb`. One row per unit of work (a `Proofs<k>`
 | [C9.S9_1.Proofs](units/C9.S9_1.Proofs.md) | 9.1 Derivative integration rules | 5 | 3 / 1 / 1 | open |
 | [C9.S9_1List.Proofs](units/C9.S9_1List.Proofs.md) | 9.1 Integrand simplification rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_2.Proofs](units/C9.S9_2.Proofs.md) | 9.2 Piecewise linear functions | 13 | 1 / 8 / 4 | open |
-| [C9.S9_2.Proofs2](units/C9.S9_2.Proofs2.md) | 9.2 Piecewise linear functions | 4 | 0 / 4 / 0 | open |
+| [C9.S9_2.Proofs3](units/C9.S9_2.Proofs3.md) | 9.2 Piecewise linear functions | 1 | 1 / 0 / 0 | open |
 | [C9.S9_2List.Proofs](units/C9.S9_2List.Proofs.md) | 9.2 Derivative integration rules | 14 | 3 / 8 / 3 | open |
 | [C9.S9_3.Proofs3](units/C9.S9_3.Proofs3.md) | 9.3 Miscellaneous integration rules | 2 | 1 / 1 / 0 | open |
 | [C9.S9_3.Proofs4](units/C9.S9_3.Proofs4.md) | 9.3 Miscellaneous integration rules | 1 | 1 / 0 / 0 | open |
