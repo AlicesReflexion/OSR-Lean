@@ -12,6 +12,7 @@ public import OSR.Rubi.C7.S7_3_4.Stated
 public import OSR.Rubi.C7.S7_3_4.Stated3
 public import OSR.Rubi.C7.S7_3_6.Stated
 public import OSR.Rubi.C7.S7_3_6.Stated2
+public import OSR.Rubi.C7.S7_3_6.StatedConstantFactor
 public import OSR.Rubi.C7.S7_5_1.Stated
 
 @[expose] public section
