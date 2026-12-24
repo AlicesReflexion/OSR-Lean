@@ -3841,7 +3841,6 @@ theorem rule17_fractional_real : rule17.HoldsF .real :=
 theorem rule17_fractional_complex : rule17.HoldsF .complex :=
   rubi4542r17_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -3978,7 +3977,6 @@ theorem rule18_fractional_real : rule18.HoldsF .real :=
 theorem rule18_fractional_complex : rule18.HoldsF .complex :=
   rubi4542r18_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -4928,11 +4926,13 @@ theorem rule15_listRule15_nondegenerate_complex : rule15_listRule15_nondegenerat
   rubi4542r15_integer IntegerReading.complex FunCalc.complex rule15_listRule15_fractional_complex
 
 theorem rule15_listRule15_nondegenerate_fractional_real : rule15_listRule15_nondegenerate.HoldsF .real :=
-  CRule.HoldsF.real_of (r := rule15_listRule15) rfl [] (by simp [rule15_listRule15_nondegenerate]) (by simp)
+  CRule.HoldsF.real_of (r := rule15_listRule15) rfl [] (by simp +contextual [rule15_listRule15_nondegenerate])
+    (by simp)
     rule15_listRule15_fractional_real
 
 theorem rule15_listRule15_nondegenerate_fractional_complex : rule15_listRule15_nondegenerate.HoldsF .complex :=
-  CRule.HoldsF.complex_of (r := rule15_listRule15) rfl [] (by simp [rule15_listRule15_nondegenerate]) (by simp)
+  CRule.HoldsF.complex_of (r := rule15_listRule15) rfl [] (by simp +contextual [rule15_listRule15_nondegenerate])
+    (by simp)
     rule15_listRule15_fractional_complex
 
 end
@@ -4973,11 +4973,13 @@ theorem rule16_listRule16_nondegenerate_complex : rule16_listRule16_nondegenerat
   rubi4542r16_integer IntegerReading.complex FunCalc.complex rule16_listRule16_fractional_complex
 
 theorem rule16_listRule16_nondegenerate_fractional_real : rule16_listRule16_nondegenerate.HoldsF .real :=
-  CRule.HoldsF.real_of (r := rule16_listRule16) rfl [] (by simp [rule16_listRule16_nondegenerate]) (by simp)
+  CRule.HoldsF.real_of (r := rule16_listRule16) rfl [] (by simp +contextual [rule16_listRule16_nondegenerate])
+    (by simp)
     rule16_listRule16_fractional_real
 
 theorem rule16_listRule16_nondegenerate_fractional_complex : rule16_listRule16_nondegenerate.HoldsF .complex :=
-  CRule.HoldsF.complex_of (r := rule16_listRule16) rfl [] (by simp [rule16_listRule16_nondegenerate]) (by simp)
+  CRule.HoldsF.complex_of (r := rule16_listRule16) rfl [] (by simp +contextual [rule16_listRule16_nondegenerate])
+    (by simp)
     rule16_listRule16_fractional_complex
 
 end

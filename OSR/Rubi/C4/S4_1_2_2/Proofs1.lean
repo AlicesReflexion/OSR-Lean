@@ -1500,12 +1500,24 @@ theorem rubi4122r20_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hba_cs1 : cs1 ≠ 0 := by
     rintro rfl
     simp at hba0
+  have q1 : m * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : n * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q3 : n * (b * c + a * d) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * sn1 = z2 at *
   generalize hz3 : c + d * sn1 = z3 at *
   generalize hw1 : 2 * m + p + 1 = w1 at *
   field_simp
   subst hw1 hz2 hz3
-  grind
+  linear_combination
+    (W3 * W4 * W5 * b * (a * d * n + b * c * m + b * d * m * sn1 + b * d * n * sn1)) * hsc5 -
+      W3 * W4 * W5 * (c + d * sn1) * q1 + W3 * W4 * W5 * (c - d * sn1) * q2 +
+      W3 * W4 * W5 * (2 * a * sn1 + b * sn1 ^ 2 + b) * q3
 
 theorem rule20_fractional_real : rule20.HoldsF .real
   :=
@@ -1660,12 +1672,24 @@ theorem rubi4122r14_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hba_cs1 : cs1 ≠ 0 := by
     rintro rfl
     simp at hba0
+  have q1 : n * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  have q2 : n * (b * c + a * d) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * sn1 = z2 at *
   generalize hz3 : c + d * sn1 = z3 at *
   generalize hw1 : m + n + p = w1 at *
   field_simp
   subst hw1 hz2 hz3
-  grind
+  have q3 : (m + -1) * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
+  linear_combination
+    (-W3 * W4 * W5 * b * (a * d * n + b * c * m - b * c + b * d * m * sn1 + b * d * n * sn1 -
+      b * d * sn1)) * hsc5 - W3 * W4 * W5 * (c - d * sn1) * q1 -
+      W3 * W4 * W5 * (2 * a * sn1 + b * sn1 ^ 2 + b) * q2 + W3 * W4 * W5 * (c + d * sn1) * q3
 
 theorem rule14_fractional_real : rule14.HoldsF .real
   :=

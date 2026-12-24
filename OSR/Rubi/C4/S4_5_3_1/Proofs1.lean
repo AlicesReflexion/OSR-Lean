@@ -1902,7 +1902,6 @@ theorem rule6_fractional_real : rule6.HoldsF .real :=
 theorem rule6_fractional_complex : rule6.HoldsF .complex :=
   rubi4531r6_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1000000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
@@ -2347,7 +2346,6 @@ theorem rule18_fractional_real : rule18.HoldsF .real :=
 theorem rule18_fractional_complex : rule18.HoldsF .complex :=
   rubi4531r18_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
-set_option maxHeartbeats 1750000 in
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
