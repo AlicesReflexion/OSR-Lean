@@ -574,6 +574,8 @@ _TAKEN_OUT = ("the new integral has a power of the listed expression, which has 
 _NO_POWER = " So the exclusion is necessary when the exponent is not an integer; for an integer exponent it is not."
 _FIXED_POWER = " The exponent is not an integer, so the exclusion is necessary."
 _W_NO_VALUE = " The result has no value there, so the exclusion is necessary."
+_INNER_JUMPS = (" The logarithm jumps by 2 pi i there, and with it the point at which the new integral is taken (an argument by "
+                "hand, not proved in Lean), so the exclusion is necessary for general functions f.")
 _LN_JUMPS = " It jumps by 2 pi i there, so the exclusion is necessary."
 _W_EI = ("the result contains ExpIntegralEi[{0}] with W = {1}, which has no value over C where its argument is a "
          "negative real number, although the integrand has a value there.")
@@ -615,6 +617,9 @@ _Y_FGX = f"Multiply[e, {_FGX}, Power[Add[Multiply[e, f], Multiply[-1, d, g]], -1
 _LN_X_CUT = _W_LN_PARTS.format("x")
 _W_ROOT_FACTOR = ("the result contains the square root of 1 + g1 g2 x^2/(f1 f2), which has no value over C where that is a "
                   "negative real number, although the integrand can have a value there.")
+_3_5 = "3 Logarithms/3.5 Miscellaneous logarithms"
+_CXN = "Multiply[c, Power[x, n]]"
+_LN_ROOT = "Add[d, Multiply[e, x], Multiply[f, Sqrt[Add[a, {}Multiply[c, Power[x, 2]]]]]]"
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -1495,6 +1500,17 @@ BRANCH_CUTS = {
     f"rubi:{_3_3}:43": ([], ["Add[i, Multiply[j, x]]", "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"],
                         _W_LN_PARTS.format("i + j x")),
     f"rubi:{_3_4}:13": ([], [_FGX, "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"], _W_LN_PARTS.format("f + g x")),
+    f"rubi:{_3_5}:2": ([], ["x", "Multiply[c, Power[Log[Multiply[d, Power[x, n]]], p]]", "Multiply[d, Power[x, n]]"], _LN_X_CUT),
+    f"rubi:{_3_5}:8": ([], ["Add[1, Multiply[e, Power[d, -1], Power[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], n]]]",
+                            "Add[d, Multiply[e, Power[Power[F, Multiply[c, Add[a, Multiply[b, x]]]], n]]]"],
+                       _W_LN_PARTS.format("1 + e (F^(c (a + b x)))^n/d")),
+    **{r: ([], [_LN_ROOT.format(m)], _LN_CUT) for r, m in (
+        (f"rubi:{_3_5}:9", "Multiply[b, x], "), (f"rubi:{_3_5}:10", ""), (f"rubi@{RELEASE}:{_3_5}.m:17", ""),
+        (f"rubi:{_3_5}:11", "Multiply[b, x], "), (f"rubi:{_3_5}:12", ""), (f"rubi@{RELEASE}:{_3_5}.m:19", ""))},
+    **{f"rubi:{_3_5}:{n}": ([], [f"Add[Multiply[a, Power[x, m]], Multiply[b, Power[Log[{_CXN}], q]]]", _CXN],
+                            _W_LN_PARTS.format("a x^m + b ln(c x^n)^q")) for n in (14, 17, 18, 19)},
+    f"rubi:{_3_5}:22": ([], [_CXN], _LN_CUT),
+    f"rubi:{_3_5}:44": ([], ["Multiply[a, Power[x, n]]"], _LN_CUT, _INNER_JUMPS),
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
@@ -3490,14 +3506,15 @@ def findings(rule: dict) -> list[str]:
         out.append(HEURISTIC_FINDING.format(tests=and_list(tests),
                                             them="it" if len(tests) == 1 else "them"))
     for v, cs in sorted(rule["linear"].items()):
+        kept = ("ne", ("var", cs[-1]), ("int", 0)) in rule["conditions"]  # not if a range row replaces them
         if len(cs) == 2:
             v0, v1 = cs
             out.append(
                 f"linear: RUBI's LinearQ[{v}, x] holds when {v} is a polynomial of degree 1 in x "
                 f"(PolyQ[{v}, x, 1]: degree 1 and NeQ[Coefficient[{v}, x, 1], 0]). Every such {v} has "
                 f"the value {v0} + {v1} x with {v0} and {v1} free of x, so {v} is stated as {v0} + {v1} x "
-                f"with {v0} and {v1} independent of x and the condition {v1} ≠ 0 (relation1#neq, read on "
-                f"values as NeQ is); Coefficient[{v}, x, k] is read as {v0}, {v1} or 0 for k = 0, 1 or "
+                f"with {v0} and {v1} independent of x" + (f" and the condition {v1} ≠ 0 (relation1#neq, read on "
+                "values as NeQ is)" if kept else "") + f"; Coefficient[{v}, x, k] is read as {v0}, {v1} or 0 for k = 0, 1 or "
                 f"more.")
         else:
             v0, v1, v2 = cs
@@ -3506,8 +3523,8 @@ def findings(rule: dict) -> list[str]:
                 f"(PolyQ[{v}, x, 2]) that is not a monomial c x^2 (Coefficient[{v}, x, 0] and "
                 f"Coefficient[{v}, x, 1] not both the literal 0). Every such {v} has the value "
                 f"{v0} + {v1} x + {v2} x^2 with {v0}, {v1} and {v2} free of x, so {v} is stated so, with "
-                f"{v0}, {v1} and {v2} independent of x and the conditions {v2} ≠ 0 and ({v0} ≠ 0 or "
-                f"{v1} ≠ 0), read on values as NeQ is; Coefficient[{v}, x, k] is read as {v0}, {v1}, "
+                f"{v0}, {v1} and {v2} independent of x" + (f" and the conditions {v2} ≠ 0 and ({v0} ≠ 0 or "
+                f"{v1} ≠ 0), read on values as NeQ is" if kept else "") + f"; Coefficient[{v}, x, k] is read as {v0}, {v1}, "
                 f"{v2} or 0 for k = 0, 1, 2 or more.")
     out += tied_findings(rule)
     if "identity" in rule["features"]:
@@ -3951,7 +3968,7 @@ NUMBER_TEST = re.compile(r"(EqQ|NeQ|GtQ|LtQ|GeQ|LeQ|IGtQ|ILtQ|IntegerQ|RationalQ
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
-    added, marked, whole_pattern, dropped = [], [], False, set()
+    added, marked, whole_pattern, dropped, shapes = [], [], False, set(), []
     for test, stated, *_ in RANGES[rule]:
         new = [] if stated == "-" else stated.split("; ")
         if test == "*":
@@ -3966,6 +3983,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 free = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "FreeQ"]
                 # A parameter that RUBI only tests as a number is free of x too.
                 bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
+                # LinearQ[u, x] and QuadraticQ[u, x] also say what u is: a polynomial with these coefficients.
+                shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in POLY_TESTS]
+                bound -= {n for c in shapes for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 tested = {n for c in si.parse_full_form(conditions)[1:]
                           if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
@@ -3977,7 +3997,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
-                conditions = ff(["List", *free])
+                conditions = ff(["List", *free, *shapes])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
@@ -4011,7 +4031,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
                 "LtQ": ("gt", b, a), "LeQ": ("ge", b, a)}[t[0]]
-    if whole_pattern:
+    if shapes:  # only for the coefficients
+        d["conditions"] = []
+    elif whole_pattern:
         left_out = [literal(t) for t in d["pattern_conditions"]]
         d["conditions"] = [c for c in d["conditions"] if c not in left_out]
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
@@ -4173,8 +4195,9 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
     """The file, the text, and the conditions of a rule's statement, from its row in
     data/layout-v2.tsv."""
     name = row[4].rsplit(".", 1)[-1]
-    for module in (row[2], row[3]):  # a variant can be stated with its proof
-        path = ROOT / (module.replace(".", "/") + ".lean")
+    files = [ROOT / (module.replace(".", "/") + ".lean") for module in (row[2], row[3])]
+    # A variant can be stated with its proof, or in another file of the section.
+    for path in files + sorted(set(files[0].parent.glob("*.lean")) - set(files)):
         text = path.read_text(encoding="utf-8")
         for form in (r" where\n(?:(?!\n\n).)*?\n  conditions := (\[.*?\])\n  \w+ :=.*?(?=\n\n)",
                      r" :=\s*\{ ?[\w.]+ with(?:(?!\n\n).)*? conditions := (.*?) ?\}(?=\n\n)"):
@@ -4185,6 +4208,17 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
                 and "\n  conditions := " not in m[0]:
             return path, m[0], "[]"
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
+
+
+def legacy_id(row: list[str], text: str) -> str:
+    """The legacyId in the text of a statement; `s!"{name}:2"` has the string `name` of a file of the section."""
+    legacy = re.search(r'legacyId := some (?:s!)?"([^"]*)"', text)[1]
+    if name := re.search(r"\{([\w.]+)\}", legacy):
+        section = (ROOT / (row[2].replace(".", "/") + ".lean")).parent
+        found = (re.search(rf'def {re.escape(name[1])} : String := "([^"]*)"', f.read_text(encoding="utf-8"))
+                 for f in sorted(section.glob("*.lean")))
+        legacy = legacy.replace(name[0], next(m[1] for m in found if m))
+    return legacy
 
 
 def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
@@ -4215,7 +4249,7 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
         path, text, old = stated_rule(rows[i])
         main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("_nondegenerate")])[1]
-        legacy = re.search(r'legacyId := some "([^"]*)"', main)[1]
+        legacy = legacy_id(rows[i], main)
         where, n = legacy.split(":", 1)[1].rsplit(":", 1)
         src = (rel_idx[(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@")
                else list_idx[(where, int(n))])
@@ -4373,6 +4407,8 @@ def stated_left_out(texts) -> dict[str, dict[str, str]]:
     `Stated` modules. Variants (`<rule id>_<suffix>`) choose their own and are not included."""
     found = collections.defaultdict(dict)
     for text in texts:
+        strings = dict(re.findall(r'^def ([\w.]+) : String := "([^"]*)"', text, re.M))
+        text = re.sub(r's!"\{([\w.]+)\}', lambda m: '"' + strings.get(m[1], m[1]), text)  # s!"{name}:2"
         for block in re.split(r"^def ", text, flags=re.M)[1:]:
             head = re.search(r'id := "([^"]*)";?\s+legacyId := some "([^"]*)"', block)
             if head:

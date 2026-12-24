@@ -61,13 +61,8 @@ def rule6 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.var "p")))))) (.var "n"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.var "p")))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1))))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
+    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args [])]
   priority := 203724
   description := "RUBI 3.5 #4"
   provenance := migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:4" "3 Logarithms/3.5 Miscellaneous logarithms.m#4"
@@ -83,13 +78,8 @@ def rule7 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.var "p")))))) (.var "n"))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.var "p")))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1))))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.int (-1)))))]
   independent := ["a", "b", "c", "p", "n", "d", "e"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0),
     .ne (.var "e") (.int 0)]
   priority := 203725
   description := "RUBI 3.5 #5"
@@ -106,17 +96,10 @@ def rule8 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.var "p")))))) (.var "n"))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.var "p")))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1))))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.int (-1)))))]
   independent := ["d", "e", "m", "a", "b", "c", "p", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .or (.eq (.var "n") (.int 1)) (.int (.var "m")),
-    .ne (.var "m") (.int (-1)),
+  conditions := [.ne (.var "m") (.int (-1)),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .ne (.var "e") (.int 0)]
   priority := 203726
   description := "RUBI 3.5 #6"
   provenance := migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:6" "3 Logarithms/3.5 Miscellaneous logarithms.m#6"
@@ -134,11 +117,7 @@ def rule9 : CRule where
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1))))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))) (.int (-1)))))]
   independent := ["c", "n", "d", "e"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
+    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args [])]
   priority := 203727
   description := "RUBI 3.5 #35"
   provenance := migratedList "rubi:3 Logarithms/3.5 Miscellaneous logarithms:35" "3 Logarithms/3.5 Miscellaneous logarithms.m#35"
@@ -155,15 +134,7 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.app2 .add (.var "Qx0") (.app2 .mul (.var "Qx1") (.var "x"))) (.app2 .mul (.var "Qx2") (.pow (.var "x") (.int 2)))) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .mul (.var "I1") (.app2 .add (.var "Px1") (.app2 .mul (.var "Px2") (.app2 .mul (.int 2) (.var "x"))))) (.pow (.app2 .add (.app2 .add (.var "Px0") (.app2 .mul (.var "Px1") (.var "x"))) (.app2 .mul (.var "Px2") (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   independent := ["c", "Px0", "Px1", "Px2", "n", "Qx0", "Qx1", "Qx2"]
-  conditions := [.eq (.app2 .mul (.var "Px0") (.var "Qx1")) (.app2 .mul (.var "Px1") (.var "Qx0")),
-    .eq (.app2 .mul (.var "Px0") (.var "Qx2")) (.app2 .mul (.var "Px2") (.var "Qx0")),
-    .eq (.app2 .mul (.var "Px1") (.var "Qx2")) (.app2 .mul (.var "Px2") (.var "Qx1")),
-    .ne (.var "Qx2") (.int 0),
-    .or (.ne (.var "Qx0") (.int 0)) (.ne (.var "Qx1") (.int 0)),
-    .ne (.var "Px2") (.int 0),
-    .or (.ne (.var "Px0") (.int 0)) (.ne (.var "Px1") (.int 0)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := []
   priority := 203728
   description := "RUBI 3.5 #36"
   provenance := migratedList "rubi:3 Logarithms/3.5 Miscellaneous logarithms:36" "3 Logarithms/3.5 Miscellaneous logarithms.m#36"
@@ -229,9 +200,8 @@ def rule13 : CRule where
   substs := [("I1", (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1))))))]
   independent := ["d", "e", "n", "a", "b"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .ne (.var "e") (.int 0),
-    .ne (.var "b") (.int 0)]
+    .ne (.var "n") (.int 0),
+    .ne (.var "e") (.int 0)]
   priority := 203731
   description := "RUBI 3.5 #39"
   provenance := migratedList "rubi:3 Logarithms/3.5 Miscellaneous logarithms:39" "3 Logarithms/3.5 Miscellaneous logarithms.m#39"
@@ -298,6 +268,7 @@ def rule43 : CRule where
   independent := ["a", "n"]
   conditions := [.ne (.var "a") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]
   priority := 203760
   description := "RUBI 3.5 #44"
   provenance := migratedList "rubi:3 Logarithms/3.5 Miscellaneous logarithms:44" "3 Logarithms/3.5 Miscellaneous logarithms.m#44"
