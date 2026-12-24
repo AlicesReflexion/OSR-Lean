@@ -64,13 +64,6 @@ theorem rule43_constant_complex : rule43_constant.Holds .complex :=
 end
 
 section
-open OSR OSR.Calculus
-
-def rule29_nondegenerate : CRule := {rule29 with id := rule29.id ++ "_nondegenerate", conditions := [.eq (Toolkit.Statements.lp50HyperRules_add (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (2))) (.var "c")) (.var "d")) (.int (0)), .or (.int (.var "p")) (.gt (.var "c") (.int (0)))] ++ [.int (Toolkit.Statements.lp50HyperRules_mul (.var "n") (Toolkit.Statements.lp50HyperRules_pow (.int 2) (.int (-1))))]}
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
@@ -191,19 +184,6 @@ end
 section
 open OSR OSR.Calculus
 
-def rule33_nondegenerate : CRule := {Toolkit.quadraticAtanh with
-  id := Toolkit.quadraticAtanh.id ++ "_nondegenerate"
-  conditions := Toolkit.quadraticAtanh.conditions ++ [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))]}
-
-end
-
-section
-open OSR OSR.Calculus
-
-def rule41_nondegenerate : CRule := {Toolkit.atanhExp with
-  id := Toolkit.atanhExp.id ++ "_nondegenerate"
-  conditions := Toolkit.atanhExp.conditions ++ [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))]}
-
 def rule43_nondegenerate : CRule := {Toolkit.weightedAtanhExp with
   id := Toolkit.weightedAtanhExp.id ++ "_nondegenerate"
   conditions := Toolkit.weightedAtanhExp.conditions ++ [.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))]}
@@ -213,27 +193,28 @@ end
 section
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
 
-theorem step (r : CRule) (hr : r = rule41_nondegenerate ∨ r = rule43_nondegenerate) :
+theorem step (r : CRule) (hr : r = rule43_nondegenerate) :
     WeightedStep Interp.real r.conditions r.body r.integrals[0]!.2 (.int 1) := by
   intro env guards x u src
   have hg := guards (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))
-    (by rcases hr with h|h <;> subst r <;> exact List.Mem.head _)
+    (by subst r; exact List.Mem.head _)
   simp [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_neg_one] at hg
   obtain ⟨j,hj⟩ := hg
   have hz : -1 < env "c"*(env "a"+env "b"*x) ∧ env "c"*(env "a"+env "b"*x) < 1 := by
-    rcases hr with h|h <;> subst r <;>
-      simp [rule41_nondegenerate,Toolkit.atanhExp,rule43_nondegenerate,Toolkit.weightedAtanhExp,
-        Defined,eval,Interp.real,weightedEnv] at src <;> tauto
+    subst r
+    simp [rule43_nondegenerate,Toolkit.weightedAtanhExp,
+      Defined,eval,Interp.real,weightedEnv] at src
+    tauto
   obtain ⟨hp,hm,he⟩ := Toolkit.atanh_core _ _ _ _ _ j ((intValue?_eq ..).1 hj) hz
   have hmj := zpow_ne_zero j hm
   simp only [neg_mul, mul_assoc] at hp hm hmj he
-  rcases hr with h|h <;> subst r <;>
-    simp [rule41_nondegenerate,Toolkit.atanhExp,rule43_nondegenerate,Toolkit.weightedAtanhExp,
+  subst r
+  simp [rule43_nondegenerate,Toolkit.weightedAtanhExp,
       Defined,eval,Interp.real,weightedEnv,Toolkit.intValue_real_neg_one,hj,hp,hm,hmj,he,mul_assoc] at src ⊢
-  all_goals tauto
+  tauto
 
 theorem rule43_nondegenerate_real : rule43_nondegenerate.Holds .real :=
-  single (step _ (Or.inr rfl))
+  single (step _ rfl)
 
 end
 
@@ -246,13 +227,6 @@ end
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
-
-theorem quadratic_active :
-    ∃ env : String → ℝ, (∀ g ∈ rule33_nondegenerate.conditions, g.Holds .real env) ∧
-        (∀ᶠ x in 𝓝 (0:ℝ), Defined .real (Function.update env "x" x) Toolkit.quadraticAtanh.body) ∧
-        eval .real (Function.update env "x" 0) Toolkit.quadraticAtanh.body ≠ 0 := by
-  refine ⟨Toolkit.lp56QuadraticDomain_sample 2,?_,Filter.Eventually.of_forall fun x => ?_,?_⟩ <;>
-    norm_num [rule33_nondegenerate,Toolkit.quadraticAtanh,Toolkit.lp56QuadraticDomain_sample,Cond.Holds,Defined,eval,Interp.real]
 
 end
 

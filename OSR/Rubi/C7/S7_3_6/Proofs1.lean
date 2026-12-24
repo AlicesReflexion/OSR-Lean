@@ -85,13 +85,6 @@ theorem splitEvenNecessary {r n : ℝ} {p j : ℤ} (h : intValue? r=some p)
 end
 
 section
-open OSR OSR.Calculus
-
-def rule18_nondegenerate : CRule := {rule18 with id := rule18.id ++ "_nondegenerate", conditions := [.eq (Toolkit.Statements.lp50HyperRules_add (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "a") (.int (2))) (.var "c")) (.var "d")) (.int (0)), .or (.int (.var "p")) (.gt (.var "c") (.int (0)))] ++ [.int (Toolkit.Statements.lp50HyperRules_mul (.var "n") (Toolkit.Statements.lp50HyperRules_pow (.int 2) (.int (-1))))]}
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false

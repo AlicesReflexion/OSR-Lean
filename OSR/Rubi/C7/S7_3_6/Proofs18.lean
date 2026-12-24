@@ -56,12 +56,8 @@ theorem rule39_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have nv00 := v00.ne_zero L
   have d2 := v00.1
   have e0 : (c + (d * ((x) ^ 2)⁻¹)) = (d) * (x ^ 2)⁻¹ * ((1 + (((-1) * (a) ^ 2) * (x) ^ 2))) := by
-    try generalize P.pow x ((2 * p)) = y0 at *
-    first
-      | ring1
-      | (field_simp; done)
-      | (field_simp; ring1)
-      | grind
+    generalize P.pow x ((2 * p)) = y0 at *
+    grind
   have u00 : PowerValue P ((c + (d * ((x) ^ 2)⁻¹))) (p) (P.pow ((c + (d * ((x) ^ 2)⁻¹))) (p)) :=
       ⟨by grind, rfl⟩
   have u0n := L.pow.ne_zero _ _ u00.1
